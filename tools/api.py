@@ -416,7 +416,7 @@ TOOLS: list[dict] = [
         "name": "scale_skills",
         "description": "List the SCALE skills (versioned procedures: index-sources, fetch-corpus, curate-corpus, "
                        "query-graph, map-coverage, scan-conflicts, export-graph, evolve-schema, triage-feedback, "
-                       "first-paper, upgrade-curation, add-source), or "
+                       "first-paper, upgrade-curation, add-source, harmonize-graphs), or "
                        "return one "
                        "skill's text, or one of the reference files its text points to (e.g. curate-corpus's "
                        "references/recipes.md). curate-source and curate-dataset name curate-corpus.",

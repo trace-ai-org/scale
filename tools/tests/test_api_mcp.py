@@ -20,7 +20,7 @@ TOOL_NAMES = {"scale_status", "scale_domains", "scale_describe", "scale_template
               "scale_data_add", "scale_data_match", "scale_data_verify", "scale_add_source", "scale_data_new"}
 SKILLS = {"index-sources", "fetch-corpus", "curate-corpus", "query-graph", "map-coverage", "scan-conflicts",
           "export-graph", "evolve-schema", "triage-feedback", "first-paper", "upgrade-curation",
-          "add-source"}  # the head's skills (scale-release.yaml)
+          "add-source", "harmonize-graphs"}  # the head's skills (scale-release.yaml)
 
 
 @pytest.fixture()

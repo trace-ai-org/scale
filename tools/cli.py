@@ -259,6 +259,36 @@ def cmd_graph_contribute(args):
     return 0
 
 
+def cmd_graph_harmonize(args):
+    """Several graphs into one graph kept as parts: one schema version, merged where they can be (tools/harmonize.py)."""
+    from . import harmonize, upgrade
+    from .util import write_json
+    import datetime
+    res = harmonize.harmonize(args.graphs, args.into, _repo(args), version=args.version, rights_file=args.rights,
+                              contributor=args.by, on=datetime.date.today().isoformat() if args.by else None,
+                              title=args.title, description=args.description)
+    out = Path(args.report_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    md = out / "harmonize-report.md"
+    md.write_text(harmonize.render(res["report"]), encoding="utf-8")
+    write_json(out / "harmonize-report.json", res["report"])
+    for name, rep in res["upgrades"].items():                  # what each upgrade means: the upgrade-curation report
+        stem = Path(name).name.removesuffix(".json").removesuffix(".graph")
+        (out / f"upgrade-{stem}-{rep['from']}-to-{rep['to']}.md").write_text(upgrade.render(rep), encoding="utf-8")
+        write_json(out / f"upgrade-{stem}-{rep['from']}-to-{rep['to']}.json", rep)
+    r = res["report"]
+    summary = {"into": args.into, "schema_version": r["target"]["schema_version"], **r["totals"],
+               "validation_errors": r["validation"]["errors"], "report": str(md)}
+    if args.write:
+        if r["validation"]["errors"] or not r["validation"]["quotes_within_cap"]:
+            raise ScaleError(f"not written: the harmonized graph does not validate or quotes beyond the cap; see {md}")
+        summary["written"] = harmonize.write(res, args.into)
+    else:
+        summary["would_write"] = sorted(res["files"])
+    print(to_json(summary))
+    return 0
+
+
 def cmd_graph_export(args):
     from . import pgraph
     if args.to == "kg-bundle":
@@ -1582,6 +1612,21 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--rights", help="the source's rights file (default: rights.yaml beside the graph)")
     sp.add_argument("--write", action="store_true", help="write the files (default: report what would change)")
     sp.add_argument("--by", metavar="LOGIN", help="credit the contribution to this GitHub login in contributors.yaml")
+    sp = add("harmonize", cmd_graph_harmonize, "several graphs (any schema versions and scopes) into one graph kept as "
+             "parts: each upgraded to one version, folded in source by source, a source held already kept once, shared "
+             "records merged by identity, differing values reported and not written; a report for the pull request", gr)
+    sp.add_argument("graphs", nargs="+", help="graph files or parts folders, in priority order: for a source held "
+                    "twice, the first curation is kept")
+    sp.add_argument("--into", required=True, help="the parts folder (an existing one, such as graphs/catal-commons, "
+                    "or a new one, started from the first graph)")
+    sp.add_argument("--version", help="for a new folder: the schema version (default: the highest the graphs pin)")
+    sp.add_argument("--rights", help="a rights file with entries for the sources (beside each graph's own "
+                    "rights.yaml); a source with none is taken as in copyright")
+    sp.add_argument("--title", help="for a new folder: its title"); sp.add_argument("--description")
+    sp.add_argument("--by", metavar="LOGIN", help="credit each added source to this GitHub login in contributors.yaml")
+    sp.add_argument("--report-dir", default=".", help="where to write harmonize-report.md and .json, and each "
+                    "upgraded graph's upgrade report (default: the current directory)")
+    sp.add_argument("--write", action="store_true", help="write the files into the folder (default: report only)")
     sp = add("build", cmd_graph_build, "build a graph kept as parts (FOLDER/parts/) into one document, sorted by id", gr)
     sp.add_argument("folder"); sp.add_argument("--out", help="the built graph (default: the folder's one *.graph.json, else <folder>.graph.json)")
     sp.add_argument("--check", action="store_true", help="write nothing; exit 1 unless the parts build and a built copy, "

@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **Several graphs into one, for one pull request (a tool and a skill; no schema change, no migration).**
+  `scale graph harmonize G1 G2 … --into FOLDER` joins graphs curated apart, of different schema versions and scopes,
+  into one graph kept as parts: each is upgraded to one version (the folder's, or for a new folder the highest the
+  graphs pin) as `scale graph upgrade` does, its upgrade report written for the upgrade-curation skill, then folded in
+  source by source by the rules of `scale graph contribute`: a source held already is kept once (the first graph
+  given wins), shared records are merged by id or identity, and a value that differs from the one held is reported,
+  never written. Records that only one source states move under that source and link ids under their source, so
+  local ids of graphs curated apart never collide. It writes a report for the pull request and writes the folder
+  only with `--write`, when the result validates with every quote within the cap. The harmonize-graphs skill says
+  what to read and decide at each step.
+
 - **Two fixes to adding a source to a graph kept as parts (tools; no schema change, no migration).**
   `scale graph contribute` no longer takes the same title and year for the same source when both sources state an
   identifier of one kind that differs (sibling patents share a title and a year), so such a source is added instead

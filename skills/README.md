@@ -22,6 +22,7 @@ answers:
 | [first-paper](first-paper/SKILL.md) | a new contributor's first run: one DOI in, a checked graph of the paper, its digest (conditions and results, "has this been done?", negative results) and a review sheet out; a contribution only after the person approves |
 | [add-source](add-source/SKILL.md) | any source a person has (a publication, patent, thesis or report as a PDF, a DOI or its text; a CSV or Excel table; a graph file) into their own document, in their own data repository, by one entry point (`scale add-source`): a table imported when nothing about it is uncertain, else questions back; a publication started for curation and folded in; a graph merged on request |
 | [upgrade-curation](upgrade-curation/SKILL.md) | on demand, bring a curated graph to a newer schema version: a step-by-step report first, the mechanical upgrade on approval, and a re-reading of only the passages the worklist names |
+| [harmonize-graphs](harmonize-graphs/SKILL.md) | join several graphs of different versions and scopes into one graph kept as parts for one pull request: each upgraded to one version, folded in source by source, a source held twice kept once, shared records merged by identity, differing values reported and never written |
 
 ## Which skill for a request
 
@@ -40,6 +41,7 @@ answers:
 | "export / share the graph" | export-graph; a contribution to a graph in `graphs/` only when a person asks |
 | a concept the schema lacks | evolve-schema (a person decides) |
 | "upgrade / migrate this graph to the new schema", "what does the new version mean for our curations" | upgrade-curation |
+| "harmonize / merge / unify these graphs", a batch of curations into catal-commons in one pull request | harmonize-graphs (it reads the upgrade-curation reports) |
 
 What catalysis brings to the literature skills (the topic vocabulary index-sources uses, the catalysis index's
 tools) is kept with the commons, in [graphs/catal-commons/literature/](../graphs/catal-commons/literature/README.md).
