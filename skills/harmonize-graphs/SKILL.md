@@ -1,7 +1,7 @@
 ---
 name: harmonize-graphs
 version: 0.1.0
-description: Join several graphs curated with SCALE - of different sizes, schema versions and scopes, by different people - into one graph kept as parts, ready for one pull request. Each graph is first brought to one schema version (the upgrade-curation report, read and approved), then folded in source by source by the commons' rules - ids moved into the target's namespace, quotes capped under its rights, a source held twice kept once, shared records (species, reactions, people) merged by identity, a value that differs from the one held reported and never written - and the result is checked and summarized for the reviewer. Use when asked to harmonize, unify, merge, combine or consolidate several knowledge graphs, to bring a batch of curations into catal-commons or into a new shared graph in one pull request, or to see what joining graphs of different versions would give.
+description: Join several graphs curated with SCALE - of different sizes, schema versions and scopes, by different people - into one graph kept as parts, ready for one pull request. Each graph is first brought to one schema version mechanically (the same tool as upgrade-curation, its report written), and for each graph the new version asks something of, the person chooses whether upgrade-curation re-reads those passages first; then every graph is folded in source by source by the commons' rules - ids moved into the target's namespace, quotes capped under its rights, a source held twice kept once, shared records (species, reactions, people) merged by identity, a value that differs from the one held reported and never written - and the result is checked and summarized for the reviewer. Use when asked to harmonize, unify, merge, combine or consolidate several knowledge graphs (one graph to a newer version only is upgrade-curation), to bring a batch of curations into catal-commons or into a new shared graph in one pull request, or to see what joining graphs of different versions would give.
 scale_release: ">v0.4.0"
 inputs:
   - The graphs (graph files, or folders of parts with their rights.yaml), in priority order - for a source curated in two of them, the first is kept
@@ -32,7 +32,7 @@ validation:
   - Every source of every graph is accounted for in the report - added, held already (with what matched), refused (with why), or in a graph left out (with why)
   - No value of a held record changed - a differing value is in the report's conflicts, not in the graph
 human-review:
-  - Always before an upgrade is applied - the person reads each graph's upgrade report (upgrade-curation step 1) and chooses
+  - Always for each upgraded graph - the person reads its upgrade report and chooses a mechanical upgrade only, or a re-reading of its worklist by the upgrade-curation skill (model time, the sources' texts needed)
   - Always before --write - the person reads harmonize-report.md - the conflicts, the sources held twice and which curation was kept, the sources refused, and the rights taken as in copyright
   - Always before the pull request - as for any contribution, a person approves it; the agent never approves or merges
 ---
@@ -45,9 +45,15 @@ computed energies; two may hold the same paper, curated twice; both name copper,
 one-source contribution to catal-commons follows (`scale graph contribute`), so that a batch goes in one pull request
 and nothing is merged by guesswork.
 
-Not this skill: one graph into one's own document (`scale add-source --merge`, the add-source skill, which refuses on
-any difference); one graph to a newer version only (upgrade-curation); querying several graphs without joining them
-(`scale graph query --graph A=… --graph B=…`, federation, docs/querying.md).
+Which skill:
+
+- **One graph to a newer schema version** (and, if wanted, re-reading what the new version asks): upgrade-curation.
+- **Several graphs joined and contributed at once**: this skill. It does not repeat upgrade-curation: it brings every
+  graph to one version mechanically, and for each graph whose new version asks something worth reading, it asks the
+  person and, on a yes, runs upgrade-curation's re-reading on that graph before joining it.
+- Not this skill either: one graph into one's own document (`scale add-source --merge`, the add-source skill, which
+  refuses on any difference); querying several graphs without joining them (`scale graph query --graph A=… --graph
+  B=…`, federation, docs/querying.md).
 
 ## 1. Look at the graphs
 
@@ -88,15 +94,26 @@ copy of the folder, and writes `harmonize-report.md`. Read it, and each upgrade 
   person gives their real entries (`--rights`) to keep what an open licence allows.
 - The result: records and links, new records, and **0 validation errors**, quotes within the cap.
 
-Then ask: **write**, **change something first** (the order, a graph left out, rights given, a graph upgraded and
-re-read first), or **stop**. Stop until they answer.
+## 3. Ask, for each upgraded graph: mechanical upgrade, or re-read too?
 
-## 3. Upgrade and re-read first (only if asked)
+`scale graph harmonize` upgrades mechanically and never reads a source: the code is deterministic, and reading needs
+a model. Reading is upgrade-curation's, and this skill calls it rather than doing it again. For **each graph the dry
+run upgraded with a worklist**, ask the person, one graph at a time:
 
-When an upgrade report's worklist matters to the person (a context comparisons now need, a checklist item), run
-the upgrade-curation skill on that graph first (`scale graph upgrade <graph> --to <target> --write`, then its
-re-reading of the worklist only), and harmonize the upgraded graph. Harmonizing upgrades mechanically; it never
-re-reads a source.
+> "<graph> was upgraded from <from> to <to>. The new version asks for <what the worklist holds, by kind: e.g. 393
+> pressures that do not say gauge or absolute; 12 checklist items> in <N> records of <M> sources. Re-read those
+> passages before joining it? It takes model time and needs the sources' page texts (a passage index if the
+> curation kept one). Or join it upgraded mechanically, the gaps left as they are."
+
+- **Mechanical only** (no): nothing more to do for that graph; its gaps stay as the upgrade left them, stated.
+- **Re-read** (yes, all of the worklist, some sources, or some kinds of gap): run upgrade-curation on that graph,
+  from its step 2 (the upgrade with `--write`, on a copy if the graph is not the person's own) through its step 4
+  (its re-reading of the worklist only, with the passage index when there is one, and its checks). Then use the
+  re-read graph in place of the original in the next dry run.
+
+When the person changes anything here (a graph re-read, the order, a graph left out, rights given), run the dry run
+(step 2) again and report what changed. Then ask: **write**, **change something else**, or **stop**. Stop until they
+answer.
 
 ## 4. Write (on approval)
 
@@ -141,5 +158,6 @@ general reason, never a run's sizes or a dataset's name in the commit message (A
   rules do not make one.
 - Editing a refused source to make it fit (a synthetic record relabelled, a quote kept beyond the cap, a failing
   record dropped): it is fixed in its own graph, by its curator.
-- Re-reading sources during a harmonization: a re-reading is upgrade-curation's, on its own worklist.
+- Re-reading a source itself, or without the person's yes for that graph: a re-reading is upgrade-curation's, on its
+  own worklist, run from step 3 of this skill.
 - Approving or merging the pull request.

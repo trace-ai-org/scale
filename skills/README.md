@@ -41,7 +41,7 @@ answers:
 | "export / share the graph" | export-graph; a contribution to a graph in `graphs/` only when a person asks |
 | a concept the schema lacks | evolve-schema (a person decides) |
 | "upgrade / migrate this graph to the new schema", "what does the new version mean for our curations" | upgrade-curation |
-| "harmonize / merge / unify these graphs", a batch of curations into catal-commons in one pull request | harmonize-graphs (it reads the upgrade-curation reports) |
+| "harmonize / merge / unify these graphs", several curations into catal-commons in one pull request | harmonize-graphs (one graph only to a newer version: upgrade-curation; harmonize-graphs calls upgrade-curation for a re-reading the person asks for) |
 
 What catalysis brings to the literature skills (the topic vocabulary index-sources uses, the catalysis index's
 tools) is kept with the commons, in [graphs/catal-commons/literature/](../graphs/catal-commons/literature/README.md).
