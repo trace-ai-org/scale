@@ -19,7 +19,9 @@ allowed-tools:
   - Bash(scale graph stats:*)
   - Bash(scale evidence report:*)
   - Bash(scale review values:*)
-  # not pre-approved, so a person sees each call: `scale graph harmonize --write`, `scale graph upgrade --write`,
+  - Bash(scale graph unify:*)
+  # not pre-approved, so a person sees each call: `scale graph harmonize --write`, `scale graph unify --write`,
+  # `scale graph upgrade --write`,
   # git commits, pushes and pull requests
 outputs:
   - harmonize-report.md - what a reviewer reads in the pull request (the graphs, what each upgrade meant, the sources added, held already or refused, the values that differ, the other names, the rights to confirm, the validation)
@@ -127,6 +129,22 @@ scale evidence report <folder>/parts/sources/<slug>.json --rights <folder>/right
 folder's changed files with the report as the pull request's body (harmonize-report.md: it says what the pull
 request adds, what it left out and why, and what the reviewer decides). The pull request says what changed and the
 general reason, never a run's sizes or a dataset's name in the commit message (AGENTS.md).
+
+## 5. Make each source's copies one (optional, on approval)
+
+Harmonizing merges the shared records the graphs share, but a source curated on its own may keep its own copy of a
+species every source names (`<ns>/<slug>/species/co`): such a copy is that source's, so the sources do not meet
+through it. After writing, look for them and offer to make them one:
+
+```bash
+scale graph unify <folder> --report-dir <dir>          # unify-report.md: what would be made one, what kept apart
+scale graph unify <folder> --report-dir <dir> --write  # only on the person's go-ahead: it changes record ids
+scale graph validate <folder>                           # 0 errors
+```
+
+Tell the person how many records become how many, the largest groups, and what is kept apart and why (an isotope
+label, an adsorbed form, a source's own reagent purity, a curation calling one species an atom and another a
+molecule). The kept-apart list is for the curators, not something to force.
 
 ## How records are joined
 
