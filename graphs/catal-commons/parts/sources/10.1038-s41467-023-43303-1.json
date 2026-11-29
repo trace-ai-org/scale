@@ -10093,12 +10093,6 @@
             "locator": "p. 3",
             "quote": "the L-CuxO-HC also exhi-\nbits good durability and works steadily under a high current density of\n600 mA cm–2 for 12 h with an average C2H4 selectivity of 55%",
             "source": "scale:commons/source/10.1038-s41467-023-43303-1"
-          },
-          {
-            "kind": "text",
-            "locator": "p. 3",
-            "quote": "works steadily under a high current density of\n600 mA cm–2 for 12 h",
-            "source": "scale:commons/source/10.1038-s41467-023-43303-1"
           }
         ],
         "origin": "curated",
@@ -10228,6 +10222,25 @@
       },
       "source": "scale:commons/10.1038-s41467-023-43303-1/test/co2rr-stability",
       "target": "scale:commons/10.1038-s41467-023-43303-1/ref/agagcl"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-023-43303-1/link/134",
+      "type": "USES_CATALYST",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "works steadily under a high current density of\n600 mA cm–2 for 12 h",
+            "source": "scale:commons/source/10.1038-s41467-023-43303-1"
+          }
+        ],
+        "note": "post-test morphology by SEM/TEM in Supplementary Figs. 23-29 (not appended)",
+        "origin": "curated",
+        "state": "aged"
+      },
+      "source": "scale:commons/10.1038-s41467-023-43303-1/test/co2rr-stability",
+      "target": "scale:commons/10.1038-s41467-023-43303-1/sample/l-cuxo-hc"
     },
     {
       "id": "scale:commons/10.1038-s41467-023-43303-1/link/135",

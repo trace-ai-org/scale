@@ -6357,7 +6357,16 @@
       "type": "FUNDED_BY",
       "props": {
         "award_id": "LM2023051",
-        "evidence": [],
+        "origin": "curated"
+      },
+      "source": "scale:commons/source/10.1021-acsnano.5c09659",
+      "target": "scale:commons/10.1021-acsnano.5c09659/inst/meys"
+    },
+    {
+      "id": "scale:commons/10.1021-acsnano.5c09659/link/010",
+      "type": "FUNDED_BY",
+      "props": {
+        "award_id": "CZ.02.01.01/00/22_008/0004587",
         "origin": "curated"
       },
       "source": "scale:commons/source/10.1021-acsnano.5c09659",

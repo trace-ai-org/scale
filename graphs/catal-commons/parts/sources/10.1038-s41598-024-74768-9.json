@@ -8110,6 +8110,89 @@
       "target": "scale:commons/10.1038-s41598-024-74768-9/sample/cu-nps"
     },
     {
+      "id": "scale:commons/10.1038-s41598-024-74768-9/link/060",
+      "type": "CHARACTERIZES",
+      "props": {
+        "evidence": [
+          {
+            "id": "ev1",
+            "kind": "text",
+            "locator": "p. 5",
+            "quote": "Then a Cu 2p3/2 stack (925–948 eV, 40 points) was measured at",
+            "source": "scale:commons/source/10.1038-s41598-024-74768-9"
+          },
+          {
+            "id": "ev2",
+            "kind": "text",
+            "locator": "p. 5",
+            "quote": "open circuit potential (OCP).",
+            "source": "scale:commons/source/10.1038-s41598-024-74768-9"
+          },
+          {
+            "id": "ev3",
+            "kind": "text",
+            "locator": "p. 5",
+            "quote": "A 4-energy Cu 2p3/2 stack (926.5, 930.3, 933.3 and 937.3 eV, at the points shown",
+            "source": "scale:commons/source/10.1038-s41598-024-74768-9"
+          },
+          {
+            "id": "ev4",
+            "kind": "text",
+            "locator": "p. 5",
+            "quote": "in Fig. 4c) was measured at each of 7 potentials.",
+            "source": "scale:commons/source/10.1038-s41598-024-74768-9"
+          },
+          {
+            "id": "ev5",
+            "kind": "text",
+            "locator": "p. 13 Methods",
+            "quote": "The experimental details for in situ STXM measurements of CO2R reactions using this device have been reported",
+            "source": "scale:commons/source/10.1038-s41598-024-74768-9"
+          },
+          {
+            "id": "ev6",
+            "kind": "text",
+            "locator": "p. 13 Methods",
+            "quote": "full Cu 2p stacks (40 energies from",
+            "source": "scale:commons/source/10.1038-s41598-024-74768-9"
+          },
+          {
+            "id": "ev7",
+            "kind": "text",
+            "locator": "p. 13 Methods",
+            "quote": "925 to 948 eV) or 4-energy quick stacks were measured as the potential was step-wise changed from − 0.2 VAu",
+            "source": "scale:commons/source/10.1038-s41598-024-74768-9"
+          },
+          {
+            "id": "ev8",
+            "kind": "text",
+            "locator": "p. 13 Methods",
+            "quote": "to − 1.0 VAu.",
+            "source": "scale:commons/source/10.1038-s41598-024-74768-9"
+          },
+          {
+            "id": "ev9",
+            "kind": "text",
+            "locator": "p. 5",
+            "quote": "the applied potential was reduced to lower potentials in a step-wise manner while recording the",
+            "source": "scale:commons/source/10.1038-s41598-024-74768-9"
+          },
+          {
+            "id": "ev10",
+            "kind": "text",
+            "locator": "p. 5",
+            "quote": "current (chronoamperometry).",
+            "source": "scale:commons/source/10.1038-s41598-024-74768-9"
+          }
+        ],
+        "note": "the OCP stack was measured on the as-prepared deposit before the potential series",
+        "origin": "reported",
+        "state": "as_prepared"
+      },
+      "source": "scale:commons/10.1038-s41598-024-74768-9/char/cu2p-stxm",
+      "target": "scale:commons/10.1038-s41598-024-74768-9/sample/cu-nps"
+    },
+    {
       "id": "scale:commons/10.1038-s41598-024-74768-9/link/061",
       "type": "EXAMINES",
       "props": {

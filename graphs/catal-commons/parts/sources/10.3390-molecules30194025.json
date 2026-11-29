@@ -9415,7 +9415,20 @@
             "locator": "p. 8, Eqs. R1-R3c",
             "quote": "∗+ CO2 →∗CO2",
             "source": "scale:commons/source/10.3390-molecules30194025"
-          },
+          }
+        ],
+        "origin": "curated",
+        "phase": "adsorbed",
+        "role": "reactant"
+      },
+      "source": "scale:commons/10.3390-molecules30194025/reaction/r2",
+      "target": "scale:commons/10.3390-molecules30194025/species/star-co2"
+    },
+    {
+      "id": "scale:commons/10.3390-molecules30194025/link/l0206",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "evidence": [
           {
             "id": "ex:pub/10.3390-molecules30194025/ev/l0206-e1",
             "kind": "text",
@@ -9426,7 +9439,7 @@
         ],
         "origin": "curated",
         "phase": "adsorbed",
-        "role": "reactant"
+        "role": "product"
       },
       "source": "scale:commons/10.3390-molecules30194025/reaction/r2",
       "target": "scale:commons/10.3390-molecules30194025/species/star-co2"
@@ -9438,13 +9451,6 @@
         "evidence": [
           {
             "id": "ex:pub/10.3390-molecules30194025/ev/l0207-e1",
-            "kind": "text",
-            "locator": "p. 8, Eqs. R1-R3c",
-            "quote": "∗+ CO2 →∗CO2",
-            "source": "scale:commons/source/10.3390-molecules30194025"
-          },
-          {
-            "id": "ex:pub/10.3390-molecules30194025/ev/l0210-e1",
             "kind": "text",
             "locator": "p. 8, Eqs. R1-R3c",
             "quote": "∗+ CO2 →∗CO2",
@@ -9497,6 +9503,26 @@
       },
       "source": "scale:commons/10.3390-molecules30194025/reaction/r3a",
       "target": "scale:commons/10.3390-molecules30194025/species/star-o"
+    },
+    {
+      "id": "scale:commons/10.3390-molecules30194025/link/l0210",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "evidence": [
+          {
+            "id": "ex:pub/10.3390-molecules30194025/ev/l0210-e1",
+            "kind": "text",
+            "locator": "p. 8, Eqs. R1-R3c",
+            "quote": "∗+ CO2 →∗CO2",
+            "source": "scale:commons/source/10.3390-molecules30194025"
+          }
+        ],
+        "origin": "curated",
+        "phase": "adsorbed",
+        "role": "product"
+      },
+      "source": "scale:commons/10.3390-molecules30194025/reaction/r3a",
+      "target": "scale:commons/10.3390-molecules30194025/species/star-co2"
     },
     {
       "id": "scale:commons/10.3390-molecules30194025/link/l0211",

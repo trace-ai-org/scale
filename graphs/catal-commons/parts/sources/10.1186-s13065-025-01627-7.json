@@ -19789,7 +19789,19 @@
             "locator": "p. 14",
             "quote": "National Natural Science Foundation of China (Grants No. 22368001 and No. 22268023)",
             "source": "scale:commons/source/10.1186-s13065-025-01627-7"
-          },
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/source/10.1186-s13065-025-01627-7",
+      "target": "scale:org/nsfc"
+    },
+    {
+      "id": "scale:commons/source/10.1186-s13065-025-01627-7/funded_by/nsfc-2",
+      "type": "FUNDED_BY",
+      "props": {
+        "award_id": "22268023",
+        "evidence": [
           {
             "id": "ev-013",
             "kind": "text",

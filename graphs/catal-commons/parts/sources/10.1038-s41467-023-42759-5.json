@@ -8748,6 +8748,46 @@
       "target": "scale:commons/10.1038-s41467-023-42759-5/species/mo"
     },
     {
+      "id": "scale:commons/10.1038-s41467-023-42759-5/link/016",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "origin": "curated",
+        "role": "support"
+      },
+      "source": "scale:commons/10.1038-s41467-023-42759-5/catalyst/nc0.02",
+      "target": "scale:commons/10.1038-s41467-023-42759-5/material/nc"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-023-42759-5/link/017",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "origin": "curated",
+        "role": "support"
+      },
+      "source": "scale:commons/10.1038-s41467-023-42759-5/catalyst/nc0.07",
+      "target": "scale:commons/10.1038-s41467-023-42759-5/material/nc"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-023-42759-5/link/018",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "origin": "curated",
+        "role": "support"
+      },
+      "source": "scale:commons/10.1038-s41467-023-42759-5/catalyst/nc0.13",
+      "target": "scale:commons/10.1038-s41467-023-42759-5/material/nc"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-023-42759-5/link/019",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "origin": "curated",
+        "role": "support"
+      },
+      "source": "scale:commons/10.1038-s41467-023-42759-5/catalyst/nc0.004",
+      "target": "scale:commons/10.1038-s41467-023-42759-5/material/nc"
+    },
+    {
       "id": "scale:commons/10.1038-s41467-023-42759-5/link/020",
       "type": "HAS_COMPONENT",
       "props": {

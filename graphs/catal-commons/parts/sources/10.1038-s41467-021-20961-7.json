@@ -6516,9 +6516,18 @@
       "id": "scale:commons/10.1038-s41467-021-20961-7/analysis/exafs-fit/supports/undercoordinated-sites",
       "type": "SUPPORTS",
       "props": {
-        "evidence": [],
         "origin": "reported",
         "warrant": "the Cu-Cu coordination number of 10, below bulk fcc Cu0, evidences lattice defects with undercoordinated Cu atoms"
+      },
+      "source": "scale:commons/10.1038-s41467-021-20961-7/analysis/exafs-fit",
+      "target": "scale:commons/10.1038-s41467-021-20961-7/claim/undercoordinated-sites"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-021-20961-7/analysis/exafs-fit/supports/undercoordinated-sites#2",
+      "type": "SUPPORTS",
+      "props": {
+        "origin": "reported",
+        "warrant": "the Cu-Cu coordination number of 10, below bulk fcc Cu0, evidences lattice defects with undercoordinated Cu atoms; in agreement with the nano-sized Cu sheet fragments seen by in situ TEM"
       },
       "source": "scale:commons/10.1038-s41467-021-20961-7/analysis/exafs-fit",
       "target": "scale:commons/10.1038-s41467-021-20961-7/claim/undercoordinated-sites"

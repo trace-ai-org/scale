@@ -6,7 +6,7 @@
   migration).** One hundred openly licensed papers (97 CC BY 4.0, 3 CC BY 3.0, each licence as printed on the copy read)
   from the CO2RR collection of the catalysis index, each curated with the curate-corpus skill under scale-catal 0.8.1,
   passed by its check and an independent second reading (not yet by a person), and added with `scale graph contribute
-  --by diazr04`: 12,441 records, 36,623 links, 74,748 evidence-backed triples, 235 new shared records, every quote kept
+  --by diazr04`: 12,441 records, 36,641 links, 74,768 evidence-backed triples, 235 new shared records, every quote kept
   in full (open sources). Papers under NC, ND or SA terms, without a licence, or with no data of their own (reviews) are
   left out. A first batch, so that the commons' growth by batches can be checked before more follow. The commons tests'
   folder fixture now also leaves out the shared records the sources brought, keeping the steward and the project the

@@ -5165,7 +5165,19 @@
             "locator": "p. 13, Acknowledgements",
             "quote": "Financial support of the DFG under projects number RO 2454/25-1 and DA 402/9-1 is gratefully acknowledged",
             "source": "scale:commons/source/10.1038-s42004-024-01151-0"
-          },
+          }
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/source/10.1038-s42004-024-01151-0",
+      "target": "scale:commons/10.1038-s42004-024-01151-0/fund/dfg"
+    },
+    {
+      "id": "scale:commons/10.1038-s42004-024-01151-0/link/019",
+      "type": "FUNDED_BY",
+      "props": {
+        "award_id": "DA 402/9-1",
+        "evidence": [
           {
             "id": "ev003",
             "kind": "text",

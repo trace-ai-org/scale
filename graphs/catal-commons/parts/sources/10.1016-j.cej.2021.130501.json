@@ -1639,13 +1639,37 @@
             "locator": "p. 12, Acknowledgements",
             "quote": "Deutsche Forschungsgemeinschaft from the priority program (SPP 2080: KR3850/8-1)",
             "source": "scale:commons/source/10.1016-j.cej.2021.130501"
-          },
+          }
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/source/10.1016-j.cej.2021.130501",
+      "target": "scale:commons/10.1016-j.cej.2021.130501/institution/dfg"
+    },
+    {
+      "id": "scale:commons/10.1016-j.cej.2021.130501/link/l16",
+      "type": "FUNDED_BY",
+      "props": {
+        "award_id": "FOR 2397",
+        "evidence": [
           {
             "kind": "text",
             "locator": "p. 12, Acknowledgements",
             "quote": "Deutsche Forschungsgemeinschaft from the research unit FOR 2397",
             "source": "scale:commons/source/10.1016-j.cej.2021.130501"
-          },
+          }
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/source/10.1016-j.cej.2021.130501",
+      "target": "scale:commons/10.1016-j.cej.2021.130501/institution/dfg"
+    },
+    {
+      "id": "scale:commons/10.1016-j.cej.2021.130501/link/l17",
+      "type": "FUNDED_BY",
+      "props": {
+        "award_id": "Gottfried Wilhelm Leibniz program",
+        "evidence": [
           {
             "kind": "text",
             "locator": "p. 12, Acknowledgements",
@@ -1663,6 +1687,24 @@
       "type": "FUNDED_BY",
       "props": {
         "award_id": "03ET1379A",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 12, Acknowledgements",
+            "quote": "BMWi (Bundesministerium für Wirtschaft und Energie – Federal Min­ istry for Economic Affairs and Energy) for financial support 03ET1379A and 03ET1642D",
+            "source": "scale:commons/source/10.1016-j.cej.2021.130501"
+          }
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/source/10.1016-j.cej.2021.130501",
+      "target": "scale:commons/10.1016-j.cej.2021.130501/institution/bmwi"
+    },
+    {
+      "id": "scale:commons/10.1016-j.cej.2021.130501/link/l19",
+      "type": "FUNDED_BY",
+      "props": {
+        "award_id": "03ET1642D",
         "evidence": [
           {
             "kind": "text",

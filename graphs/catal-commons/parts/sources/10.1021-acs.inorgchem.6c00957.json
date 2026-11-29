@@ -14791,9 +14791,18 @@
       "id": "scale:commons/10.1021-acs.inorgchem.6c00957/link/513",
       "type": "SUPPORTS",
       "props": {
-        "evidence": [],
         "origin": "curated",
         "warrant": "powder XRD after 96 h (water, pH 5) shows no oxidation, decomposition, or etching"
+      },
+      "source": "scale:commons/10.1021-acs.inorgchem.6c00957/char/xrd-stability",
+      "target": "scale:commons/10.1021-acs.inorgchem.6c00957/claim/aqueous-stability"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.inorgchem.6c00957/link/514",
+      "type": "SUPPORTS",
+      "props": {
+        "origin": "curated",
+        "warrant": "powder XRD after 96 h (0.1 M HCl, pH 1) shows no oxidation, decomposition, or etching"
       },
       "source": "scale:commons/10.1021-acs.inorgchem.6c00957/char/xrd-stability",
       "target": "scale:commons/10.1021-acs.inorgchem.6c00957/claim/aqueous-stability"
