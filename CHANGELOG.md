@@ -25,6 +25,34 @@
   said every id starts with the source's slug; they now name what other sources name too (a species, a reaction, a
   variable, a person) as a shared record without it.
 
+- **Add a source in the graph explorer (explorer, tools; no schema change, no migration).** One dialog, **Add a
+  source**, replaces *Upload, curate, and explore*: a file (dropped or chosen) or a DOI, whose kind the Python router
+  says (`scale.addsource.detect`, run in the page by the new `tools/pagelab.py`), so the page and `scale add-source`
+  agree. A table (CSV, .xlsx, read in Pyodide by `scale.datainput`) is matched to the built-in mappings and shown for
+  the reader to confirm: the template and its score, each role's column (a dropdown that re-binds it, pinning the sheet)
+  and unit, the wide columns melted, the sheet and header row, the questions (a date-time input for when the data were
+  recorded, each assumption ticked, a unit the header does not write, a publication table's rights) and what is not
+  read; it is added by `scale add-source` into a private graph made by `scale data new` (access project unless the
+  reader chooses) only after a dry run says Ready, then validated and verified cell by cell, with the records, results,
+  cells verified and checklist gaps and Explore, Analyze and Download. A publication goes to the in-browser curation
+  (its attestation kept) and can then be merged into a private graph, so that a table links to it (`--from-source`); a
+  DOI is answered with the command that fetches it; a graph file opens or merges. A private graph shows **Unsaved**
+  until downloaded, the tab asks before it closes, every addition prompts for Download, and a working copy in
+  IndexedDB comes back on reload (the page says the browser can clear it); the download is one zip (the graph, its
+  rights, sources and mappings, and a manifest of the tool and schema versions, the spec digest, each source's sha256
+  and how it was read, and the commands that rebuild the graph byte for byte). Optional model help for columns not
+  read goes through the egress gate with the reader's key. Nothing is uploaded and a private graph is never
+  contributed. `scale add-source`'s result for a table now carries each role's column and unit, the wide columns, the
+  header and sheets read and the other templates that fit; without processes (Pyodide) the framework repository is
+  found by its `.git` (docs/data.md, "In the graph explorer"). **Add a source takes a batch**: up to 10 sources of any
+  mix into one private graph (graphs merge first, each table confirmed or skipped in turn, each paper curated with the
+  reader's key, one file's failure that file's, one summary, a reload mid-batch naming what was not added); the Curate
+  dialog hands several files, or a data or graph file, to it; `scale add-source` takes up to 10 sources into one
+  document (`addsource.add_many`). **Analyze** moves to the toolbar, the twin of Add a source, and says why when there
+  is nothing to plot. **One level per graph** in the explorer, from one table (Catal-Commons, Example, Personal, Team,
+  Private), each with its colour and definition wherever it shows; a graph made or opened here takes its level from
+  the strictest access its document states, as the egress gate reads it; "curated" is no badge; Unsaved stays a state
+  beside the level; a new private graph is Private (access institution) unless the reader widens it.
 - **Two fixes to adding a source to a graph kept as parts (tools; no schema change, no migration).**
   `scale graph contribute` no longer takes the same title and year for the same source when both sources state an
   identifier of one kind that differs (sibling patents share a title and a year), so such a source is added instead
