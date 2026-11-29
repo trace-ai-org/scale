@@ -285,6 +285,10 @@ def cmd_graph_harmonize(args):
         summary["written"] = harmonize.write(res, args.into)
     else:
         summary["would_write"] = sorted(res["files"])
+    print(to_json(summary))
+    return 0
+
+
 def cmd_graph_unify(args):
     """Copies of one thing kept by several sources made one shared record, in a parts folder (tools/unify.py)."""
     from . import unify
