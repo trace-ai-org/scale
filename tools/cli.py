@@ -285,6 +285,26 @@ def cmd_graph_harmonize(args):
         summary["written"] = harmonize.write(res, args.into)
     else:
         summary["would_write"] = sorted(res["files"])
+def cmd_graph_unify(args):
+    """Copies of one thing kept by several sources made one shared record, in a parts folder (tools/unify.py)."""
+    from . import unify
+    from .util import write_json
+    res = unify.plan(args.folder, _repo(args), tuple(args.label or unify.LABELS))
+    out = Path(args.report_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    md = out / "unify-report.md"
+    md.write_text(unify.render(res["report"]), encoding="utf-8")
+    write_json(out / "unify-report.json", res["report"])
+    r = res["report"]
+    summary = {"folder": args.folder, "before": r["records_before"], "after": r["records_after"], "groups": len(r["groups"]),
+               "ids_changed": r["ids_changed"], "kept_apart": len(r["kept_apart"]),
+               "validation_errors": r["validation"]["errors"], "report": str(md)}
+    if args.write:
+        if r["validation"]["errors"]:
+            raise ScaleError(f"not written: the graph would not validate; see {md}")
+        summary["written"] = unify.write(res, args.folder)
+    else:
+        summary["would_write"] = len(res["files"])
     print(to_json(summary))
     return 0
 
@@ -1627,6 +1647,15 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--report-dir", default=".", help="where to write harmonize-report.md and .json, and each "
                     "upgraded graph's upgrade report (default: the current directory)")
     sp.add_argument("--write", action="store_true", help="write the files into the folder (default: report only)")
+    sp = add("unify", cmd_graph_unify, "in a graph kept as parts, make the copies of one thing that several sources "
+             "keep under their own ids (each paper's carbon monoxide) one shared record: the same identifier, or the "
+             "same formula with names that agree; never across a charge, species kind, isotope label, an adsorbed form "
+             "or a source's own reagent properties; every reference and every source's evidence kept; a report of "
+             "what was made one and what was kept apart", gr)
+    sp.add_argument("folder", help="the parts folder (such as graphs/catal-commons)")
+    sp.add_argument("--label", action="append", help="the labels to unify (repeatable; default ChemicalSpecies)")
+    sp.add_argument("--report-dir", default=".", help="where to write unify-report.md and .json (default: here)")
+    sp.add_argument("--write", action="store_true", help="write the parts (default: report only); it changes ids")
     sp = add("build", cmd_graph_build, "build a graph kept as parts (FOLDER/parts/) into one document, sorted by id", gr)
     sp.add_argument("folder"); sp.add_argument("--out", help="the built graph (default: the folder's one *.graph.json, else <folder>.graph.json)")
     sp.add_argument("--check", action="store_true", help="write nothing; exit 1 unless the parts build and a built copy, "

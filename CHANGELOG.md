@@ -13,6 +13,18 @@
   only with `--write`, when the result validates with every quote within the cap. The harmonize-graphs skill says
   what to read and decide at each step.
 
+- **One record for one thing across sources (a tool and curation guidance; no schema change, no migration).**
+  `scale graph unify FOLDER` makes the copies of one chemical species that several sources keep under their own ids
+  (each paper's own carbon monoxide) one shared record, so the sources meet through it: a question about carbon
+  monoxide reaches every source that names it. Two records are one only when nothing tells them apart: the same
+  identifier, or the same formula (or the same elements written two ways) with names that agree; never across a
+  differing charge, species kind, elemental composition or isotope label, an adsorbed form and a free one, or a record
+  stating its own reagent properties. Every reference follows and every source's evidence is kept; the report lists
+  what was made one and what was kept apart and why, and `--write` writes the parts only when the graph validates.
+  The cause is fixed at curation: the brief `scale source start` writes, the model's curation tool and curate-corpus
+  said every id starts with the source's slug; they now name what other sources name too (a species, a reaction, a
+  variable, a person) as a shared record without it.
+
 - **Two fixes to adding a source to a graph kept as parts (tools; no schema change, no migration).**
   `scale graph contribute` no longer takes the same title and year for the same source when both sources state an
   identifier of one kind that differs (sibling patents share a title and a year), so such a source is added instead

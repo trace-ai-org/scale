@@ -120,8 +120,11 @@ class CurationTools:
             _tool("get_records", "Records of the working graph by id, in full.",
                   {"ids": {"type": "array", "items": {"type": "string"}}}, ["ids"]),
             _tool("upsert", "Add records to the working graph, or replace those with the same id. Nodes are "
-                  "{id, label, props}; links are {id, type, source, target, props}. Ids start with the source's "
-                  f"prefix ({prefix}/…) unless they are shared records.",
+                  "{id, label, props}; links are {id, type, source, target, props}. Ids of the source's own records "
+                  f"(tests, samples, preparations, claims) start with its prefix ({prefix}/…); what other sources name "
+                  "too (a chemical species, a reaction, a variable, a person, an institution) is a shared record without "
+                  "the source's part of the prefix (e.g. <ns>/species/carbon-monoxide), so every source naming it "
+                  "refers to one record.",
                   {"nodes": {"type": "array", "items": {"type": "object"}},
                    "links": {"type": "array", "items": {"type": "object"}}}),
             _tool("remove", "Remove records (and the links touching them) by id. The Source, steward and project stay.",

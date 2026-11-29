@@ -115,7 +115,12 @@ are in `references/recipes.md` beside this file (through the agent tools:
    (`follows_domains: ["catalysis"]`) and, for research data, gives the stewardship (`contributed_by`,
    `project`, `access`).
 5. **Records.** Nodes `{id, label, props}`, links `{id, source, target, type, props}`; ids are
-   CURIE-like (`prefix:path`) and unique across nodes and links. Roles are on links
+   CURIE-like (`prefix:path`) and unique across nodes and links. A source's own records (its tests, samples,
+   preparations, claims) take its prefix (`<ns>/<slug>/…`); what other sources name too (a chemical species, a
+   reaction, a variable, a person, an institution) is a **shared record** without the slug
+   (`<ns>/species/carbon-monoxide`), and in a graph kept as parts the id `parts/shared.json` already holds for the
+   same thing is reused, never a second copy. A copy kept under a source's own id does not meet the other sources
+   through it; `scale graph unify` makes such copies one later, as a reviewed change. Roles are on links
    (`HAS_COMPONENT {role: support}`), not labels. A run is a CatalyticTest with its conditions and
    results as value objects in the printed unit, linked to the catalyst sample, feed, reactor and
    reaction. A feed's gas ratio (H2/CO) is always written on the `HAS_COMPONENT` edge of the numerator gas (`ratio`,

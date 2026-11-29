@@ -186,8 +186,12 @@ skill says (skills/curate-corpus/SKILL.md). In short:
    REPORTED_IN links the evidence implies, one per record and cited source).
 5. When it passes: `scale source finish <this folder>` (add `--public` for a copy to share, `--bundle` for a kg-bundle).
 
-Ids start `ex:pub/{slug}/`; the source is `{src}`. Give the graph a short `title` (at most 40 characters; a platform
-shows it as the graph's name), e.g. the subject and the year; the full reference is in `description`.
+Ids of this source's own records (its tests, samples, preparations, claims, values) start `ex:pub/{slug}/`; the
+source is `{src}`. What other sources name too (a chemical species such as CO or H2, a reaction, a variable, a person,
+an institution) is a shared record, without the slug: `ex:pub/species/carbon-monoxide`, `ex:pub/reaction/<name>`, so
+that every source naming carbon monoxide refers to one record when the graph joins a commons. Give the graph a short
+`title` (at most 40 characters; a platform shows it as the graph's name), e.g. the subject and the year; the full
+reference is in `description`.
 """
 
 
