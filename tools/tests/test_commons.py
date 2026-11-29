@@ -238,3 +238,37 @@ def test_repeats_of_what_the_commons_holds_are_discarded_on_merge_and_never_coun
     ends = {x for lk in part["links"] + shared["links"] for x in (lk["source"], lk["target"])}
     assert not any("cu-metal" in x for x in ends | {n["id"] for n in part["nodes"] + shared["nodes"]})
     assert res["records"]["triples"] == first["records"]["triples"] - 2 + 1   # not the species again; the link once
+
+
+def test_sibling_patents_of_one_title_and_year_are_different_sources():
+    """commons.find: the same title and year is no match when both state a patent number, or a DOI, that differs."""
+    def src(sid, pat=None, doi=None):
+        props = {"title": "Catalyst for synthetic-methanol production", "year": 1927}
+        if pat:
+            props["identifiers"] = {"patent": pat}
+        if doi:
+            props["doi"] = doi
+        return {"nodes": [{"id": sid, "label": "Source", "props": props}], "links": []}
+    held = {"sources": {"us1625924a": src("ex:c/source/us1625924a", pat="US1625924A")}}
+    assert commons.find(src("ex:n/source/us1625925a", pat="US1625925A"), held) == []
+    assert commons.find(src("ex:n/source/x", pat="US1625924A"), held)[0]["by"] == ["identifier:patent", "title_year"]
+    assert commons.find(src("ex:n/source/y"), held)[0]["by"] == ["title_year"]            # no identifier to tell
+    assert commons.find(src("ex:n/source/z", doi="10.1/a"), held)[0]["by"] == ["title_year"]   # another kind
+
+
+
+def test_two_links_of_the_same_ends_and_type_that_state_different_things_are_both_kept(tmp_path, folder):
+    """A link stated twice is one link (its evidence merged); two links of the same ends and type that state different
+    things (different notes) are two statements, and neither is dropped as a repeat."""
+    w, g, sid = one_source(tmp_path, "a", doi="10.9999/a.1")
+    doc = load_doc(g)
+    claim = next(n["id"] for n in doc["nodes"] if n["label"] == "Claim")
+    ev = [{"source": sid, "locator": "p. 2", "kind": "text", "quote": "copper is the active phase"}]
+    doc["links"] += [{"id": f"{claim}/about/{i}", "type": "ABOUT", "source": claim, "target": "ex:pub/species/copper",
+                      "props": {"note": note, "evidence": ev}}
+                     for i, note in ((1, "the copper is metallic"), (2, "the copper is oxidised at the surface"))]
+    res = commons.contribute(doc, folder, rights.load_rights(w / "rights.yaml")[sid], REPO)
+    assert res["repeats"]["links"] == 0
+    part = json.loads(res["files"][f"parts/sources/{res['slug']}.json"])
+    notes = sorted(lk["props"]["note"] for lk in part["links"] if lk["type"] == "ABOUT")
+    assert notes == ["the copper is metallic", "the copper is oxidised at the surface"]

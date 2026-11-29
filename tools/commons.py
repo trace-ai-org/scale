@@ -17,8 +17,9 @@ is contributed to a parts folder (docs/graph-parts.md) in four steps, all determ
    or ROR, else the same name with no conflicting formula), is not added again: the contribution's references point
    to the folder's record, which gains the source's evidence items and the properties it did not state; a value
    equal to the one it holds is a repeat, and a different one is left out and reported (``conflicts``) for the
-   reviewer. A link the folder holds already (the same ends and type), or one the contribution states twice, is a
-   repeat too: dropped, its evidence added to the link kept. Repeats are never merged and never counted
+   reviewer. A link the folder holds already (the same ends, type and statement besides its evidence), or one the
+   contribution states twice, is a repeat too: dropped, its evidence added to the link kept; two links of the same
+   ends and type that state different things are both kept. Repeats are never merged and never counted
    (``repeats``). The parts must build and the graph must validate, with every quote within the cap, or nothing is
    returned.
 5. **Credit.** With a contributor (a GitHub login), the contribution is added to the folder's ``contributors.yaml``:
@@ -73,7 +74,8 @@ def sources_of(doc: dict) -> list[dict]:
 
 
 def find(doc: dict, parts: dict) -> list[dict]:
-    """The folder's Sources that are the document's Source: ``[{source, file, by}]`` (empty: not there)."""
+    """The folder's Sources that are the document's Source: ``[{source, file, by}]`` (empty: not there). The same
+    title and year alone is no match when both state an identifier of one kind that differs (sibling patents)."""
     mine = sources_of(doc)
     if len(mine) != 1:
         raise ScaleError(f"a contribution holds one Source record; this document has {len(mine)}")
@@ -83,7 +85,10 @@ def find(doc: dict, parts: dict) -> list[dict]:
         for n in sources_of(part):
             have = _keys(n)
             by = sorted(k for k in want if k in have and have[k] == want[k])
-            if by:
+            # the same title and year is not the same source when both state an identifier of one kind that differs
+            # (sibling patents share a title and a year; two papers of one title do too)
+            differ = any(k in have and have[k] != want[k] for k in want if k != "title_year")
+            if by and not (by == ["title_year"] and differ):
                 hits.append({"source": n["id"], "file": f"parts/sources/{slug}.json", "by": by})
     return hits
 
@@ -119,7 +124,11 @@ def _same(a: dict, b: dict) -> bool:
 
 
 def _link_key(lk: dict) -> tuple:
-    return (lk.get("source"), lk.get("type"), lk.get("target"))
+    """A link's statement: its ends, its type and what it states besides its evidence. Two links of the same ends and
+    type that state different things (two comparisons with different notes, a participant with and without its phase)
+    are two statements, both kept."""
+    said = {k: v for k, v in (lk.get("props") or {}).items() if k != "evidence"}
+    return (lk.get("source"), lk.get("type"), lk.get("target"), dump_canonical(said))
 
 
 def _namespace(parts: dict) -> str:
