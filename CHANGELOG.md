@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **A contribution waiting in incoming/ passes the repository's checks (tools; no schema change).** Every pull request
+  that Contribute opens adds `graphs/catal-commons/incoming/<name>.json`, whose sources have no entry in the
+  commons' `rights.yaml` until the intake folds them in, so the copyright check and the data guard refused it and the
+  test jobs failed on every contribution. A contribution waiting in incoming/ (`rights.is_incoming`) now has its
+  sources taken as the intake takes them: in copyright, licence not verified, no quoted text allowed
+  (`rights.INCOMING_RIGHTS`); a quote kept is still refused, and a document anywhere else still needs its entries.
 - **The contributors card is a table (site; no schema change).** Each contributor is a row with the user, the nodes,
   rels and props they added in columns of their own, and the score last; a row opens their sources. The card's button
   is **Add a source**, the same dialog as the toolbar's, and the dialog that sends a paper to the service reads **Add a

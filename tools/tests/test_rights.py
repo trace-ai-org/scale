@@ -187,11 +187,34 @@ def test_the_cli_caps_reports_and_rehydrates(tmp_path, capsys):
         [match_text(TEXT[0:40]), match_text(TEXT[100:160])]
 
 
+def test_a_contribution_waiting_in_incoming_is_taken_as_in_copyright_with_no_quote():
+    """A contribution waiting in a graph folder's incoming/ has no rights entry until the intake folds it in: its
+    sources are taken as the intake takes them (in copyright, licence not verified), so a quote withheld passes and a
+    quote kept is refused; a document anywhere else still needs its entries."""
+    rights_entries = {}
+    sid = "ex:pub/source/10.9999-x.1"
+    def doc(quote):
+        ev = {"source": sid, "locator": "p. 1", "kind": "text"}
+        ev.update({"quote": quote} if quote else {"note": "quote withheld (sha256 0000, 20 characters)"})
+        return {"graph": {"schema": "scale-catal", "data_status": "research_data", "stewardship": {"access": "public"}},
+                "nodes": [{"id": sid, "label": "Source", "props": {"name": "x"}},
+                          {"id": "ex:pub/10.9999-x.1/claim/1", "label": "Claim", "props": {"name": "c", "evidence": [ev]}}],
+                "links": []}
+    waiting = "graphs/catal-commons/incoming/10.9999-x.1.json"
+    assert rights.is_incoming(waiting) and not rights.is_incoming("graphs/catal-commons/sources/10.9999-x.1.json")
+    assert rights.doc_copyright_problems(doc(None), waiting, rights_entries, "graphs/catal-commons/rights.yaml")[1] == []
+    kept = rights.doc_copyright_problems(doc("copper is the active phase"), waiting, rights_entries, "r.yaml")[1]
+    assert kept and "quoted" in kept[0]
+    elsewhere = rights.doc_copyright_problems(doc(None), "graphs/other/x.json", rights_entries, "r.yaml")[1]
+    assert elsewhere == [f"graphs/other/x.json: source {sid} has no entry in r.yaml"]
+
+
 def test_committed_documents_are_public_and_respect_the_cap(tmp_path):
     assert rights.access_problems(REPO) == [] and len(rights.committed_documents(REPO)) > 30
     res = rights.copyright_check(REPO)
     assert res["ok"], res["problems"]
-    assert [d["document"] for d in res["documents"]] == ["domain/tests/fixtures/invalid/research-data-without-stewardship.json",
+    assert [d["document"] for d in res["documents"] if not rights.is_incoming(d["document"])] == [   # contributions come and go
+        "domain/tests/fixtures/invalid/research-data-without-stewardship.json",
                                                      "graphs/catal-commons", "graphs/methanol-synthesis-pre1966",   # graphs kept as parts
                                                      "tools/tests/fixtures/upgrade/methanol-public-0.2.0"]   # an old curation
     # a project's document, or a research document without rights, is found

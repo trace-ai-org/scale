@@ -448,16 +448,36 @@ def copyright_check(repo: str | Path) -> dict:
     return {"documents": rows, "problems": problems, "ok": not problems}
 
 
+# A contribution waiting in a graph folder's incoming/ (graphs/catal-commons/incoming/<name>.json): its sources have no
+# entry in the folder's rights file until the intake folds it in (service/scaleweb/intake.py), and the intake takes each
+# as in copyright, its licence not verified. The checks take them so too, with no quoted text allowed at all.
+INCOMING_DIR = "incoming"
+INCOMING_RIGHTS = {"class": "in_copyright", "licence": "not verified",
+                   "basis": "a contribution waiting in incoming/ for the intake: taken as in copyright, no quote kept",
+                   "quote_chars": 0, "source_chars": 0}
+
+
+def is_incoming(rel: str) -> bool:
+    """Whether ``rel`` (a path relative to the repository) is a contribution waiting in a graph folder's incoming/."""
+    parts = Path(rel).parts
+    return len(parts) >= 3 and parts[-2] == INCOMING_DIR and parts[-1].endswith(".json")
+
+
 def doc_copyright_problems(doc: dict, rel: str, rights: dict[str, dict] | None,
                            rights_rel: str | None) -> tuple[dict | None, list[str]]:
     """:func:`copyright_check` for one document (``rel``) under the entries of the rights file that covers it
     (``rights``, None when none does; ``rights_rel`` names the file): its row of the report (None for a synthetic
-    example, or when no rights file covers it) and its problems."""
+    example, or when no rights file covers it) and its problems. A contribution waiting in incoming/
+    (:func:`is_incoming`) needs no entry for its sources: each is taken as the intake takes it (in copyright, no
+    quoted text allowed, :data:`INCOMING_RIGHTS`)."""
     if (doc.get("graph") or {}).get("data_status") == "synthetic_example":
         return None, []
     if rights is None:
         return None, [f"{rel}: research data without a {RIGHTS_FILE} in its folder or above"]
     rep = report(doc, rights)
+    if rep["unlisted"] and is_incoming(rel):
+        rights = {**{s: dict(INCOMING_RIGHTS) for s in rep["unlisted"]}, **rights}
+        rep = report(doc, rights)
     problems = [f"{rel}: {v}" for v in rep["violations"]]
     problems += [f"{rel}: source {s} has no entry in {rights_rel}" for s in rep["unlisted"]]
     return {"document": rel, "rights": rights_rel, "sources": len(rep["sources"]),
