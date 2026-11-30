@@ -27,8 +27,11 @@ def test_the_site_lists_the_curated_graphs(built):
     entries = json.loads((out / "data/graphs.json").read_text())["graphs"]
     ids = [e["id"] for e in entries]
     assert ids == res["graphs"] and len(set(ids)) == len(ids)
-    # the curated graphs, built from their parts; a parts folder with no source yet is left out, examples are not offered
-    assert set(ids) == {g.name for g in (REPO / "graphs").iterdir() if gp.is_parts_folder(g) and any((gp.parts_root(g) / "sources").glob("*.json"))}
+    # the curated graphs, built from their parts; a parts folder with no source yet is left out (catal-commons is offered
+    # from its start, so that its first source can be contributed), examples are not offered
+    assert set(ids) == {g.name for g in (REPO / "graphs").iterdir() if gp.is_parts_folder(g)
+                        and (g.name == "catal-commons" or any((gp.parts_root(g) / "sources").glob("*.json")))}
+    assert "catal-commons" in ids
     assert "methanol-synthesis-pre1966" in ids
     # example questions (graphs/<id>/questions.yaml) go with their graph, for the explorer to offer
     meth = next(e for e in entries if e["id"] == "methanol-synthesis-pre1966")

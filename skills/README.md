@@ -41,8 +41,7 @@ answers:
 | a concept the schema lacks | evolve-schema (a person decides) |
 | "upgrade / migrate this graph to the new schema", "what does the new version mean for our curations" | upgrade-curation |
 
-What catalysis brings to the literature skills (the topic vocabulary index-sources uses, the catalysis index's
-tools) is kept with the commons, in [graphs/catal-commons/literature/](../graphs/catal-commons/literature/README.md).
+What catalysis brings to the literature skills (the topic vocabulary index-sources uses) is kept with the commons, in [graphs/catal-commons/literature/](../graphs/catal-commons/literature/README.md).
 The curation rules follow SCALE's schema, whose one domain is catalysis (`domain/`).
 
 `curate-source` and `curate-dataset` were merged into curate-corpus; `scale call skills` still finds it by those names.
