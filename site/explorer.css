@@ -347,32 +347,25 @@ button.gx-add-graph { width: 100%; font: inherit; color: inherit; cursor: pointe
 .gx-board-tab.is-on { background: var(--active); color: var(--fg); font-weight: 500; }
 .gx-board-formula { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px;
   margin: 12px 0 4px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.gx-board-key { display: inline-flex; align-items: center; gap: 4px; color: var(--subtle); font-size: 11.5px; }
-.gx-board-key i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-left: 6px; }
-.gx-board-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.gx-board-row { border-bottom: 1px solid var(--line); }
-.gx-board-row.is-me { box-shadow: inset 3px 0 0 var(--blue); }
-.gx-board-main { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; grid-template-areas: "rank who score" ". bar bar";
-  align-items: center; gap: 4px 10px; padding: 10px 8px; cursor: pointer; border-radius: 6px; }
-.gx-board-main:hover, .gx-board-main[aria-expanded="true"] { background: var(--bg-soft); }
-.gx-board-main:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
-.gx-board-rank { grid-area: rank; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; text-align: center; }
-.gx-board-who { grid-area: who; min-width: 0; }
+.gx-board-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.gx-board-table > thead th { padding: 6px 8px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 11.5px;
+  font-weight: 600; text-align: right; white-space: nowrap; }
+.gx-board-table > tbody > tr > td { padding: 8px; border-bottom: 1px solid var(--line); text-align: right; }
+.gx-board-table th.gx-board-who, .gx-board-table td.gx-board-who { text-align: left; width: 100%; min-width: 0; }
+.gx-board-table .gx-board-rank { width: 28px; color: var(--muted); text-align: center; }
+.gx-board-row { cursor: pointer; }
+.gx-board-row:hover, .gx-board-row[aria-expanded="true"] { background: var(--bg-soft); }
+.gx-board-row:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.gx-board-row.is-me > td:first-child { box-shadow: inset 3px 0 0 var(--blue); }
 .gx-board-who a { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; color: var(--fg); font-weight: 500;
-  text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
+  text-decoration: none; overflow-wrap: anywhere; }
 .gx-board-who a:hover { text-decoration: underline; }
 .gx-board-who img { width: 22px; height: 22px; border-radius: 50%; flex: none; }
 .gx-board-you { padding: 0 6px; border-radius: 999px; background: color-mix(in oklab, var(--blue) 14%, transparent); color: var(--blue);
-  font-size: 10.5px; vertical-align: middle; }
-.gx-board-counts { display: block; margin: 2px 0 0 30px; color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
-.gx-board-score { grid-area: score; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
-.gx-board-bar { grid-area: bar; display: flex; height: 4px; margin-left: 30px; border-radius: 2px; overflow: hidden; background: var(--hover); }
-.gx-board-bar i { display: block; height: 100%; }
-.gx-board-nodes { background: var(--blue); }
-.gx-board-rels { background: var(--violet); }
-.gx-board-props { background: var(--green); }
-.gx-board-more { padding: 0 8px 10px 46px; }
-.gx-board-gap { padding: 4px; text-align: center; color: var(--subtle); border-bottom: 1px solid var(--line); }
+  font-size: 11px; }
+.gx-board-score { font-weight: 600; }
+.gx-board-more > td { padding: 0 8px 10px 36px; background: var(--bg-soft); }
+.gx-board-gap > td { padding: 4px; text-align: center !important; color: var(--subtle); }
 .gx-board-sources { width: 100%; border-collapse: collapse; font-size: 11.5px; }
 .gx-board-sources th, .gx-board-sources td { padding: 3px 6px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
 .gx-board-sources th { color: var(--muted); font-weight: 600; }
@@ -384,7 +377,8 @@ button.gx-add-graph { width: 100%; font: inherit; color: inherit; cursor: pointe
 .gx-board-how dt { font-weight: 500; text-transform: capitalize; }
 .gx-board-how dd { margin: 0; color: var(--muted); }
 @media (max-width: 600px) {
-  .gx-board-more { padding-left: 8px; }
+  .gx-board-more > td { padding-left: 8px; }
+  .gx-board-table > tbody > tr > td, .gx-board-table > thead th { padding-left: 4px; padding-right: 4px; }
   .gx-board-sources th:nth-child(2), .gx-board-sources td:nth-child(2) { display: none; }
 }
 .gx-contrib { margin-top: 10px; }

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **The contributors card is a table (site; no schema change).** Each contributor is a row with the user, the nodes,
+  rels and props they added in columns of their own, and the score last; a row opens their sources. The card's button
+  is **Add a source**, the same dialog as the toolbar's.
 - **One methanol graph: the public-domain example leaves the repository (examples, graphs, tools, service, docs,
   governance; no schema change).** `examples/methanol-synthesis-public/`, the public-domain part of the methanol graph
   with its PDFs and page texts, is removed, so the repository and the graph explorer hold one methanol graph,

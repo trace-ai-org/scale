@@ -296,8 +296,10 @@ def test_the_site_publishes_the_leaderboard_with_how_it_scores(built):
                for r in board["contributors"])                   # no level, no count of sources
     # the card shows each contributor's nodes, rels and props and the weights of the score, and no level
     js, css = (REPO / "site/explorer.js").read_text(), (REPO / "site/explorer.css").read_text()
-    card = js[js.index("const counts = (r)"):js.index("$(\"board-curate\").onclick")]
-    assert "nodes · " in card and "rels · " in card and "props" in card and "boardData.weights" in card
+    card = js[js.index("let boardData = null"):js.index("$(\"board-curate\").onclick")]
+    # one table: rank, user, nodes, rels and props in columns of their own, and the score last
+    assert "<th>Nodes</th><th>Rels</th><th>Props</th><th>Score</th></tr></thead>" in card and "boardData.weights" in card
+    assert 'id="board-curate">Add a source</button>' in (REPO / "site/index.html").read_text()
     assert "level" not in card and "sources.length" not in card and ".gx-level" not in css
 
 

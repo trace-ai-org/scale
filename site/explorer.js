@@ -284,7 +284,6 @@ async function openCurate() {
 let boardData = null, boardTab = "contributors";
 const BOARD_TOP = 20;
 const num = (x) => Number(x || 0).toLocaleString();
-const counts = (r) => `${num(r.nodes)} nodes · ${num(r.rels)} rels · ${num(r.props)} props`;
 const BOARD_KEYS = ["nodes", "rels", "props"];
 const frac = (w) => (Math.abs(w - 1 / 3) < 1e-9 ? "⅓" : Number(w).toFixed(2));
 const score2 = (s) => Number(s || 0).toFixed(2);   // a score is 0 to 1
@@ -292,26 +291,17 @@ function boardWeights() {                         // "⅓ × nodes / most nodes 
   const w = boardData.weights || {};
   return BOARD_KEYS.map((k) => `${frac(Number(w[k] || 0))} × ${k} / most ${k}`).join(" + ");
 }
-function boardBar(r, most) {                      // the score's three parts, on its 0 to 1 scale (a full bar is 1)
-  const w = boardData.weights || {};
-  return BOARD_KEYS.map((k) => {
-    const part = most[k] ? Number(w[k] || 0) * Number(r[k] || 0) / most[k] : 0;
-    return `<i class="gx-board-${k}" style="width:${(100 * part).toFixed(2)}%" title="${score2(part)} from ${k}"></i>`;
-  }).join("");
-}
-function boardRow(r, most) {
+// one contributor: a row of the table (rank, user, nodes, rels, props, score), which opens their sources below it
+function boardRow(r) {
   const mine = login && r.github.toLowerCase() === login.toLowerCase();
   const sources = (r.contributions || []).map((c) => `<tr><td>${esc(c.source)}</td><td>${esc(c.added)}</td>
     <td>${num(c.nodes)}</td><td>${num(c.rels)}</td><td>${num(c.props)}</td><td>${score2(c.score)}</td></tr>`).join("");
-  return `<li class="gx-board-row${mine ? " is-me" : ""}">
-    <div class="gx-board-main" tabindex="0" role="button" aria-expanded="false">
-      <span class="gx-board-rank">${esc(r.rank)}</span>
-      <span class="gx-board-who"><a href="https://github.com/${esc(r.github)}" target="_blank" rel="noopener"><img src="https://github.com/${esc(r.github)}.png?size=40" alt="" loading="lazy">${esc(r.github)}</a>${mine ? ` <span class="gx-board-you">you</span>` : ""}
-        <span class="gx-board-counts">${counts(r)}</span></span>
-      <span class="gx-board-score" title="${esc(boardWeights())}">${score2(r.score)}</span>
-      <span class="gx-board-bar" aria-hidden="true">${boardBar(r, most)}</span>
-    </div>
-    <div class="gx-board-more" hidden><table class="gx-board-sources"><tr><th>Source</th><th>Merged</th><th>Nodes</th><th>Rels</th><th>Props</th><th>Score</th></tr>${sources}</table></div></li>`;
+  return `<tr class="gx-board-row${mine ? " is-me" : ""}" tabindex="0" aria-expanded="false" title="Show their sources">
+      <td class="gx-board-rank">${esc(r.rank)}</td>
+      <td class="gx-board-who"><a href="https://github.com/${esc(r.github)}" target="_blank" rel="noopener"><img src="https://github.com/${esc(r.github)}.png?size=40" alt="" loading="lazy">${esc(r.github)}</a>${mine ? ` <span class="gx-board-you">you</span>` : ""}</td>
+      <td>${num(r.nodes)}</td><td>${num(r.rels)}</td><td>${num(r.props)}</td>
+      <td class="gx-board-score" title="${esc(boardWeights())}">${score2(r.score)}</td></tr>
+    <tr class="gx-board-more" hidden><td colspan="6"><table class="gx-board-sources"><tr><th>Source</th><th>Merged</th><th>Nodes</th><th>Rels</th><th>Props</th><th>Score</th></tr>${sources}</table></td></tr>`;
 }
 function drawBoard() {
   const rows = boardData[boardTab] || [];
@@ -319,13 +309,13 @@ function drawBoard() {
     $("board").innerHTML = `<p class="gx-muted">${boardTab === "recent" ? "Nothing merged in the last 90 days yet." : "No contributions are merged yet: the first source you contribute puts you at the top."}</p>`;
     return;
   }
-  const top = rows.slice(0, BOARD_TOP), most = Object.fromEntries(BOARD_KEYS.map((k) => [k, Math.max(0, ...rows.map((r) => Number(r[k]) || 0))]));
+  const top = rows.slice(0, BOARD_TOP);
   const me = login && rows.find((r, i) => i >= BOARD_TOP && r.github.toLowerCase() === login.toLowerCase());
-  $("board").innerHTML = `<p class="gx-board-formula">Score (0 to 1) = ${esc(boardWeights())}
-      <span class="gx-board-key"><i class="gx-board-nodes"></i>nodes <i class="gx-board-rels"></i>rels <i class="gx-board-props"></i>props</span></p>
-    <ol class="gx-board-list">${top.map((r) => boardRow(r, most)).join("")}${me ? `<li class="gx-board-gap">…</li>${boardRow(me, most)}` : ""}</ol>`
+  $("board").innerHTML = `<p class="gx-board-formula">Score (0 to 1) = ${esc(boardWeights())}</p>
+    <table class="gx-board-table"><thead><tr><th class="gx-board-rank">#</th><th class="gx-board-who">User</th><th>Nodes</th><th>Rels</th><th>Props</th><th>Score</th></tr></thead>
+    <tbody>${top.map(boardRow).join("")}${me ? `<tr class="gx-board-gap"><td colspan="6">…</td></tr>${boardRow(me)}` : ""}</tbody></table>`
     + (rows.length > BOARD_TOP && !me ? `<p class="gx-subtle">${rows.length - BOARD_TOP} more contributors.</p>` : "");
-  $("board").querySelectorAll(".gx-board-main").forEach((row) => {
+  $("board").querySelectorAll("tr.gx-board-row").forEach((row) => {
     const toggle = (e) => {
       if (e.target.closest("a")) return;
       const more = row.nextElementSibling, open = more.hidden;
