@@ -6,6 +6,10 @@
   moved from 0.8.2 to 0.8.4 by `scale graph upgrade --write`: only its version changes, since neither step concerns its
   records; every record and link is unchanged and it validates with 0 errors. Both graphs in `graphs/` now pin the
   current version.
+- **The contributors card is a table (site; no schema change).** Each contributor is a row with the user, the nodes,
+  rels and props they added in columns of their own, and the score last; a row opens their sources. The card's button
+  is **Add a source**, the same dialog as the toolbar's, and the dialog that sends a paper to the service reads **Add a
+  source** with an **Add** button, as does the service's publication page.
 - **Every graph in graphs/ has one layout (graphs, docs; no schema change).** Each folder holds its parts directly
   (`header.json`, `shared.json`, `sources/`), `README.md`, `rights.yaml`, `stewardship.yaml`, `contributors.yaml`,
   `questions.yaml` and `literature/`, with `queries/` and `use-cases/` where it has them; only catal-commons takes
