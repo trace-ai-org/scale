@@ -240,3 +240,31 @@ def test_a_file_that_did_not_go_in_leaves_the_private_graph(tmp_path):
     assert not pagelab.unstage(base, "g1", st["file"])["removed"]          # one a step names stays
     with pytest.raises(ScaleError, match="not a file under"):
         pagelab.unstage(base, "g1", "graph.json")
+
+
+def test_a_bundles_document_of_an_older_schema_merges_moved_up_and_a_newer_one_is_refused(tmp_path, monkeypatch):
+    """Add a source merges the scale-catal document a kg-bundle ships (pagelab.bundle): one pinning an older schema
+    version is moved up to the private graph's (as scale graph migrate moves it), kept byte for byte under sources/
+    with its rights, and the download rebuilds it on the command line; one pinning a newer version is refused, nothing
+    of it kept."""
+    from scale import graphparts
+    base = tmp_path / "lab"
+    made = pagelab.new(base, "g1", PROJECT, LAB, "public", "Seed", repo=REPO)
+    pub = REPO / "graphs" / "methanol-synthesis-pre1966"
+    old = graphparts.build(graphparts.subset(graphparts.read_parts(pub), ["10.1246-bcsj.29.587"]))
+    assert old["graph"]["schema_version"] != made["schema_version"]                # the methanol graph pins an older one
+    text, rights_text = json.dumps(old), (pub / "rights.yaml").read_text()
+    res = pagelab.bundle(base, "g1", "seed_v1.0.0.zip", text, rights_text, about={"bundle_id": "seed"}, repo=REPO)
+    assert res["status"] == "merged" and res["migrated_from"] == old["graph"]["schema_version"]
+    assert load_doc(base / "g1/graph.json")["graph"]["schema_version"] == made["schema_version"]
+    step = json.loads((base / "g1/manifest.json").read_text())["steps"][-1]
+    assert step["bundle"]["bundle_id"] == "seed" and (base / "g1" / step["file"]).read_text() == text
+    assert "ex:msyn/source/10.1246-bcsj.29.587" in (base / "g1/rights.yaml").read_text()
+    assert _rebuild(tmp_path, base, "g1", monkeypatch) == (base / "g1/graph.json").read_bytes()
+    newer = {**old, "graph": {**old["graph"], "schema_version": "99.0.0"}}
+    before = sorted(p.name for p in (base / "g1/sources").iterdir())
+    with pytest.raises(ScaleError, match="newer than this schema's head"):
+        pagelab.bundle(base, "g1", "newer.zip", json.dumps(newer), rights_text, repo=REPO)
+    assert sorted(p.name for p in (base / "g1/sources").iterdir()) == before
+    with pytest.raises(ScaleError, match="not a scale-catal document"):
+        pagelab.bundle(base, "g1", "x.zip", json.dumps({"nodes": []}), "", repo=REPO)

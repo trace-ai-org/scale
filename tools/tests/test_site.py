@@ -1,6 +1,7 @@
 """The static site (scale site build): the repository's graphs and their plans as data, and the scale package the
 explorer runs in the browser, which works from its bundled data alone (no checkout), as a wheel does."""
 
+import hashlib
 import json
 import re
 import shutil
@@ -11,6 +12,7 @@ import zipfile
 import pytest
 
 from conftest import REPO
+from scale import commons
 from scale import graphparts as gp
 from scale import site
 from scale.cli import main
@@ -119,7 +121,7 @@ def test_the_explorer_opens_a_knowledge_graph_bundle_zip(tmp_path):
     js = (REPO / "site/explorer.js").read_text()
     # the file button takes a bundle's zip as well as a graph file, and reads it with the page's bundle reader
     assert 'accept=".json,application/json,.zip,application/zip"' in page and "Open a graph or bundle" in page
-    assert 'import { readBundle } from "./bundle.js";' in js and "bundle.js" in site.PAGES
+    assert 'import { readBundle, readBundleDocument } from "./bundle.js";' in js and "bundle.js" in site.PAGES
     node = shutil.which("node")
     if not node:
         pytest.skip("node is not installed")
@@ -153,6 +155,28 @@ def test_the_explorer_opens_a_knowledge_graph_bundle_zip(tmp_path):
     run = subprocess.run([node, "--input-type=module", "-e", script.replace(str(z), str(tmp_path / "other.zip"))],
                          capture_output=True, text=True, timeout=60)
     assert run.returncode != 0 and "no bundle.json" in run.stderr
+    # Add a source merges only the scale-catal document a bundle ships (--with-document), its digest checked; a bundle
+    # with none is not merged (its graph is a display form), and Add a source says so
+    doc_script = script.replace("readBundle }", "readBundleDocument }").replace("await readBundle(file)", "await readBundleDocument(file)")
+    run = subprocess.run([node, "--input-type=module", "-e", doc_script], capture_output=True, text=True, timeout=60)
+    assert run.returncode == 0 and run.stdout.strip() == "null", run.stderr
+    text = json.dumps({"graph": {"schema": "scale-catal"}, "nodes": [], "links": []})
+    for digest, ok in ((hashlib.sha256(text.encode()).hexdigest(), True), ("0" * 64, False)):
+        with zipfile.ZipFile(z, "w") as f:
+            f.writestr("tiny_v1.0.0/bundle.json", json.dumps({"bundle_id": "tiny", "scale_document": {
+                "file": "scale/graph.json", "rights_file": "scale/rights.yaml", "sha256": digest}}))
+            f.writestr("tiny_v1.0.0/scale/graph.json", text)
+            f.writestr("tiny_v1.0.0/scale/rights.yaml", "sources: {}\n")
+        run = subprocess.run([node, "--input-type=module", "-e", doc_script], capture_output=True, text=True, timeout=60)
+        assert (run.returncode == 0) == ok, run.stderr
+        if ok:
+            got = json.loads(run.stdout)
+            assert got["text"] == text and got["rights"] == "sources: {}\n" and got["name"] == "scale/graph.json"
+        else:
+            assert "sha256 differs" in run.stderr
+    add = (REPO / "site/addsource.js").read_text()
+    assert 'env.readBundleDocument(it.file)' in add and 'lab("bundle"' in add and "--with-document" in add
+    assert '"bundle"' in (REPO / "site/worker.js").read_text()
 
 
 def parts_bundle(path):
@@ -358,7 +382,7 @@ def test_a_readers_own_key_curates_a_pdf_in_the_browser_with_the_services_tools(
     # catal-commons/incoming/, where the reader proposes it under their own login; the repository's intake folds it in
     gh = js[js.index("async function contributeOnGitHub("):js.index("async function contribute(")]
     assert "/upload/main/graphs/catal-commons/incoming" in gh and 'op: "contribution"' in gh and "download(file" in gh
-    assert '"quote_chars": 0' in worker
+    assert "commons.contribution(" in worker and commons.BROWSER_RIGHTS["quote_chars"] == 0
     # a source is curated under the schema catal-commons pins, written by the build, so that it folds in after a bump
     assert "version: commonsVersion" in js and 'version=a.get("version") or None' in worker
     # with the GitHub sign-in (service/github-login), one click: a sign-in window, then the page opens the pull request
@@ -366,7 +390,8 @@ def test_a_readers_own_key_curates_a_pdf_in_the_browser_with_the_services_tools(
     # the token lives in memory for that one contribution, never in the browser's storage; without the sign-in, the
     # graph downloads and GitHub's upload page opens
     tok = js[js.index("async function contributeWithToken("):js.index("async function contribute(")]
-    assert all(x in tok for x in ("/forks", "/merge-upstream", "/git/refs", "/contents/graphs/catal-commons/incoming/", "/pulls"))
+    assert all(x in tok for x in ("/forks", "/merge-upstream", "/git/trees", "/git/commits", "/git/refs",
+                                  "graphs/catal-commons/incoming/", "/pulls"))
     assert 'const GH_API = "https://api.github.com"' in js and js.count("fetch(GH_API") == 1
     assert "if (!SERVICE) return GH_LOGIN ? contributeSignedIn() : contributeOnGitHub();" in js
     assert "scale-github-token" not in js and 'id="gh-dialog"' not in page
@@ -722,8 +747,22 @@ def test_a_public_private_graph_is_contributed_signed_in_one_file_per_source():
     contribute = js[js.index("async function contribute()"):js.index("async function contribute()") + 1600]
     assert "labOf(B.entry)" in contribute and "contributeSignedIn()" in contribute and "!GH_LOGIN" in contribute
     assert contribute.index("graphLevels()") < contribute.index("labOf(B.entry)")       # public only, checked first
-    assert 'canContribute(e) && GH_LOGIN' in js and "for (const [i, f] of files.entries())" in js
-    assert "commons.contribution_files(" in worker and '"files": files' in worker
+    assert 'canContribute(e) && GH_LOGIN' in js
+    # every source's file in one commit (trees of a few megabytes built one on another, then the commit and the
+    # branch), never one request per file, which a contribution of many sources would pass GitHub's write limit with;
+    # the pull request's description, carried in a URL, names the first few files
+    tok = js[js.index("async function contributeWithToken("):js.index("async function contribute(")]
+    assert "treeBatches(" in tok and "base_tree: tree" in tok and "/contents/" not in tok and "files.slice(0, LISTED)" in tok
+    node = shutil.which("node")
+    if node:
+        fn = js[js.index("const TREE_BYTES"):js.index("async function contributeWithToken(")]
+        script = fn + ("\nconst f = (n, k) => Array.from({ length: n }, (_, i) => ({ path: `p${i}`, content: 'x'.repeat(k) }));"
+                       "\nconsole.log(JSON.stringify([treeBatches(f(105, 220000)).map((b) => b.length),"
+                       " treeBatches(f(2, 5000000)).map((b) => b.length), treeBatches([]).length]));")
+        run = subprocess.run([node, "--input-type=module", "-e", script], capture_output=True, text=True, timeout=60)
+        batches, big, none = json.loads(run.stdout)
+        assert sum(batches) == 105 and max(batches) * 220000 <= 4 << 20 and big == [1, 1] and none == 0
+    assert "commons.contribution(" in worker
     assert 'prUrl: l.prUrl || ""' in add and "async function contributed(id, url)" in add
 
 

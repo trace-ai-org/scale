@@ -366,10 +366,14 @@ class FakeGitHub:
             return {"tree": [{"path": p, "type": "blob"} for p in self.files]}
         if path == "/git/commits/main-sha":
             return {"tree": {"sha": "main-tree"}}
-        if path == "/git/trees" and method == "POST":
-            self.trees["new-tree"] = {**self.files, **{t["path"]: t["content"] for t in body["tree"]}}
-            self.tree_body = body
-            return {"sha": "new-tree"}
+        if path == "/git/trees" and method == "POST":           # a tree on its base: the commons' on main, or the last
+            base = self.files if body["base_tree"] == "main-tree" else self.trees[body["base_tree"]]
+            sha = "new-tree" if body["base_tree"] == "main-tree" else f"{body['base_tree']}+"
+            self.trees[sha] = {**base, **{t["path"]: t["content"] for t in body["tree"]}}
+            # what the commit adds: every tree entry since main's (a few trees for a large one)
+            self.tree_body = {"tree": (self.tree_body["tree"] if body["base_tree"] != "main-tree" else []) + body["tree"]}
+            self.tree_posts = getattr(self, "tree_posts", 0) + 1
+            return {"sha": sha}
         if path == "/git/commits" and method == "POST":
             self.trees["new-commit"] = self.trees[body["tree"]]
             self.commit = body
@@ -383,10 +387,11 @@ class FakeGitHub:
                                "body": body["body"], "head": {"ref": body["head"], "sha": "new-commit"}})
             return {"number": n, "html_url": f"https://github.com/trace-ai-org/scale/pull/{n}"}
         if path.startswith("/pulls?state=open"):
-            return self.pulls
-        if path.startswith("/pulls/") and path.endswith("/files?per_page=100"):
-            changed = self.tree_body["tree"]
-            return [{"filename": t["path"], "status": "added"} for t in changed]
+            return self.pulls if path.endswith("&page=1") else []
+        if path.startswith("/pulls/") and "/files?per_page=100&page=" in path:
+            changed = [{"filename": t["path"], "status": "added"} for t in self.tree_body["tree"]]
+            page = int(path.rsplit("=", 1)[1])
+            return changed[100 * (page - 1):100 * page]
         if path.endswith("/requested_reviewers"):
             self.reviewers = body["reviewers"]
             return {}
@@ -957,13 +962,16 @@ class IntakeGitHub(FakeGitHub):
         self.text, self.path, self.comments, self.closed = text, path, [], False
 
     def __call__(self, method, url, token, body=None, raw=False):
-        if url.startswith("https://raw.githubusercontent.com/reader/scale/head-sha/"):
-            return self.text
+        if url.startswith("https://raw.githubusercontent.com/reader/scale/head-sha/"):     # one text, or one a path
+            return self.text[urllib.parse.unquote(url.split("/head-sha/", 1)[1])] if isinstance(self.text, dict) else self.text
         path = url.split("/repos/trace-ai-org/scale", 1)[-1]
         if method == "GET" and path == "/pulls/7":
             return {"number": 7, "user": {"login": "reader"}, "head": {"sha": "head-sha", "repo": {"full_name": "reader/scale"}}}
-        if method == "GET" and path == "/pulls/7/files?per_page=100":
-            return [{"filename": p, "status": "added"} for p in (self.path if isinstance(self.path, list) else [self.path])]
+        if method == "GET" and path.startswith("/pulls/7/files?per_page=100&page="):     # GitHub's pages of 100
+            page = int(path.rsplit("=", 1)[1])
+            self.pages = getattr(self, "pages", 0) + 1
+            files = [{"filename": p, "status": "added"} for p in (self.path if isinstance(self.path, list) else [self.path])]
+            return files[100 * (page - 1):100 * page]
         if method == "POST" and path == "/issues/7/comments":
             self.comments.append((token, body["body"]))
             return {}
@@ -1022,3 +1030,130 @@ def test_the_intake_takes_any_number_of_sources_each_file_up_to_githubs_limit(tm
     gh = IntakeGitHub(contributed_graph(tmp_path), [f"graphs/catal-commons/incoming/p{i}.json" for i in range(6)])
     graphs, problems = intake._graphs(intake.Repo("trace-ai-org/scale", "t", intake.COMMONS, gh), gh("GET", "https://api.github.com/repos/trace-ai-org/scale/pulls/7", "t"), gh)
     assert len(graphs) == 6 and not problems
+
+
+# A slice of the methanol graph whose sources share species (KOH, water, ZnO), one of them in the public domain.
+SEED = ["10.1002-ange.19270400603", "10.1246-bcsj.29.587", "10.1246-nikkashi1898.54.367", "10.1246-nikkashi1921.64.423",
+        "10.1246-nikkashi1921.65.478"]
+
+
+def empty_commons(dest: Path) -> Path:
+    """catal-commons as it starts afresh: its header, its steward and project, no source, no rights entry, no
+    contribution."""
+    import re
+    import shutil
+    shutil.copytree(REPO / "graphs" / "catal-commons", dest)
+    for p in (dest / "sources").glob("*.json"):
+        p.unlink()
+    r = dest / "rights.yaml"
+    r.write_text(re.sub(r"(?ms)^sources:.*", "sources: {}\n", r.read_text(encoding="utf-8")), encoding="utf-8")
+    c = dest / "contributors.yaml"
+    c.write_text(c.read_text(encoding="utf-8").split("contributions:", 1)[0] + "contributions: []\n", encoding="utf-8")
+    return dest
+
+
+def test_a_bundle_added_in_the_explorer_and_contributed_folds_into_an_empty_commons_in_one_pull_request(tmp_path, monkeypatch):
+    """The commons seeded through the interface any reader has: a kg-bundle that ships its scale-catal document (scale
+    graph export --to kg-bundle --with-document) is added to a public private graph (Add a source, pagelab.bundle:
+    migrated up from the schema version it pins), contributed as one file per source (the worker's commons.contribution)
+    in a pull request of more than 100 files (read page after page), and the intake folds every source into ONE fold
+    pull request whose files make a commons that builds and validates, one part per source, each shared record once,
+    the reader credited for each."""
+    import shutil
+    import zipfile
+    from scale import graphparts, pagelab, pgraph, rights
+    from scale.cli import main
+    from scale.util import load_yaml
+    from scaleweb import intake
+    monkeypatch.chdir(tmp_path)
+    # the bundle, the documented way, for the public
+    sub = graphparts.build(graphparts.subset(graphparts.read_parts(PUBLIC), SEED))
+    (tmp_path / "g").mkdir()
+    write_canonical(tmp_path / "g" / "seed.json", sub)
+    shutil.copy(PUBLIC / "rights.yaml", tmp_path / "g" / "rights.yaml")
+    b = tmp_path / "seed_v1.0.0"
+    assert main(["graph", "export", str(tmp_path / "g" / "seed.json"), "--to", "kg-bundle", "--public", "--with-document",
+                 "--out", str(b), "--bundle-id", "seed"]) == 0
+    man = json.loads((b / "bundle.json").read_text())
+    d = man["scale_document"]
+    text = (b / d["file"]).read_text(encoding="utf-8")
+    assert hashlib.sha256(text.encode()).hexdigest() == d["sha256"] and d["schema_version"] == sub["graph"]["schema_version"]
+    assert "scale/graph.json" in (b / "SHA256SUMS").read_text()
+    with zipfile.ZipFile(tmp_path / "seed_v1.0.0.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(b.rglob("*")):
+            z.write(f, f.relative_to(tmp_path).as_posix())
+    import shutil as _sh
+    node = _sh.which("node")
+    if node:                                         # the page's reader finds it, its digest checked
+        script = (f"import {{ readBundleDocument }} from {json.dumps((REPO / 'site/bundle.js').as_uri())};\n"
+                  "import { readFileSync } from 'node:fs';\n"
+                  f"const d = await readBundleDocument(new Blob([readFileSync({json.dumps(str(tmp_path / 'seed_v1.0.0.zip'))})]));\n"
+                  "console.log(JSON.stringify({ n: JSON.parse(d.text).nodes.length, rights: d.rights.length }));")
+        run = subprocess.run([node, "--input-type=module", "-e", script], capture_output=True, text=True, timeout=120)
+        assert run.returncode == 0, run.stderr
+        assert json.loads(run.stdout)["n"] == len(sub["nodes"])
+    # Add a source: a new private graph, access public, the bundle dropped
+    base = tmp_path / "lab"
+    made = pagelab.new(base, "seed", "lab:project/seed", "lab:org/seed", "public", "Methanol seed", repo=REPO)
+    res = pagelab.bundle(base, "seed", "seed_v1.0.0.zip", text, (b / d["rights_file"]).read_text(encoding="utf-8"),
+                         about={"bundle_id": "seed", "version": "1.0.0"}, repo=REPO)
+    assert res["status"] == "merged" and res["added"] == len(sub["nodes"]) + len(sub["links"])
+    assert res.get("migrated_from") in (None, sub["graph"]["schema_version"])
+    assert (res.get("migrated_from") is not None) == (sub["graph"]["schema_version"] != made["schema_version"])
+    private = load_doc(base / "seed" / "graph.json")
+    assert private["graph"]["schema_version"] == made["schema_version"]
+    # Contribute: one file per source, every quote withheld; 100 more files repeat them, so the pull request has pages
+    sent = commons.contribution(private)
+    assert sorted(f["slug"] for f in sent["files"]) == sorted(SEED)
+    for f in sent["files"]:                         # a shared record carries the evidence of the file's source only
+        held = {n["id"] for n in f["doc"]["nodes"]}
+        assert all(ev["source"] in held for _, _, _, ev in rights.items(f["doc"]) if ev.get("source"))
+    texts = {f"graphs/catal-commons/incoming/{f['slug']}.json": json.dumps(f["doc"], indent=1) for f in sent["files"]}
+    real = sorted(texts)
+    for i in range(100):
+        texts[f"graphs/catal-commons/incoming/again-{i:03d}.json"] = texts[real[i % len(real)]]
+    gh = IntakeGitHub(texts, list(texts))
+    fresh = empty_commons(tmp_path / "empty")
+    if made["schema_version"] != load_doc(fresh / "header.json")["graph"]["schema_version"]:
+        # after a schema bump the commons stays behind the head until a person moves it up (scale graph migrate), and a
+        # private graph pins the head: the empty commons, its steward and project, is moved up here
+        for name in ("header.json", "shared.json"):
+            d = load_doc(fresh / name)
+            (d["graph"] if name == "header.json" else d)["schema_version"] = made["schema_version"]
+            write_canonical(fresh / name, d)
+    gh.files = {f"graphs/catal-commons/{p.relative_to(fresh).as_posix()}": p.read_text(encoding="utf-8")
+                for p in fresh.rglob("*") if p.is_file()}
+    out = intake.intake(7, "trace-ai-org/scale", "read-token", "bot-token", repo_root=REPO, request=gh, today="2026-11-30")
+    assert gh.pages == 2 and out["state"] == "folded", out["lines"][:6]
+    assert out["state"] == "folded" and len(gh.pulls) == 1 and gh.closed
+    outcomes = [x["outcome"] for x in out["sources"]]
+    assert outcomes.count("added") == len(SEED), [x.get("reason") for x in out["sources"] if x.get("reason")]
+    assert outcomes.count("already") == 100
+    assert sum("of this pull request" in line for line in out["lines"]) == 100
+    pr = gh.pulls[0]
+    assert pr["head"]["ref"] == "contrib/pr-7" and f"add {len(SEED)} sources" in pr["title"] and "Closes #7" in pr["body"]
+    assert "scale evidence rehydrate" in pr["body"] and len(pr["body"]) <= intake.BODY_CHARS
+    # the fold pull request's files, written into the empty commons: it builds and validates
+    for t in gh.tree_body["tree"]:
+        p = tmp_path / "empty" / t["path"].removeprefix("graphs/catal-commons/")
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(t["content"], encoding="utf-8")
+    built = graphparts.build_folder(fresh)
+    spec = pgraph.load_spec(pgraph.spec_for(REPO, built["graph"]["schema_version"], None, built))
+    assert not pgraph.validate(built, spec).errors
+    assert sorted(p.stem for p in (fresh / "sources").glob("*.json")) == sorted(SEED)
+    # each shared record once: no two share an identity (the same label and identifier or name)
+    shared = graphparts.read_parts(fresh)["shared"]["nodes"]
+    keys = [k for n in shared for k in set(commons._identity(n))]
+    assert len(keys) == len(set(keys)) and len({n["id"] for n in shared}) == len(shared)
+    koh = next(n for n in shared if n["id"].endswith("/species/koh"))
+    assert len({e["source"] for e in koh["props"]["evidence"]}) >= 2            # both sources' evidence, on one record
+    # records keep no project or institution of the private graph they passed through: the commons' header is theirs
+    assert not any("project" in ((r.get("props") or {}).get("stewardship") or {}) for r in built["nodes"] + built["links"])
+    every = rights.load_rights(fresh / "rights.yaml")
+    assert len(every) == len(SEED) and {e["class"] for e in every.values()} == {"in_copyright"}
+    assert rights.report(built, every)["ok"]
+    assert not any(isinstance(ev.get(f), str) and ev[f] for _, _, _, ev in rights.items(built) for f in rights.TEXT_FIELDS)
+    rows = load_yaml(fresh / "contributors.yaml")["contributions"]
+    assert sorted(r["source"] for r in rows) == sorted(SEED) and {r["github"] for r in rows} == {"reader"}
+    assert "folded into #100" in gh.comments[-1][1]

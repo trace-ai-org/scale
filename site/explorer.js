@@ -5,7 +5,7 @@
 // its own budget. A reader may instead give their own API key (Anthropic, OpenAI or OpenRouter): the page then calls that
 // provider's API itself (the key goes nowhere else) and runs the model's query plans here, by the same skill. Curating needs the service.
 // Search, query plans and descriptions run SCALE's own code in a worker (worker.js).
-import { readBundle } from "./bundle.js";
+import { readBundle, readBundleDocument } from "./bundle.js";
 import { closedLevels, gate as egressGate, approve as egressApprove } from "./egress.js";
 import { addSource, labs, unsaved } from "./addsource.js";
 import { draw as drawChart, specFrom, choices, csvHeader, sha256Hex, digestCheck, splitFacets, targetOf, shown as shownValue } from "./analyze.js";
@@ -859,6 +859,19 @@ const base64 = (text) => {
   for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
   return btoa(s);
 };
+// The files of a contribution in batches of at most TREE_BYTES of text (one batch for a file larger than that), each
+// one tree request: GitHub takes a request body of a bounded size, and a contribution of many sources is large.
+const TREE_BYTES = 4 << 20, LISTED = 12;          // LISTED: the files the pull request's description names, in its URL
+function treeBatches(files, limit = TREE_BYTES) {
+  const out = [];
+  let cur = [], size = 0;
+  for (const f of files) {
+    if (cur.length && size + f.content.length > limit) { out.push(cur); cur = []; size = 0; }
+    cur.push(f); size += f.content.length;
+  }
+  if (cur.length) out.push(cur);
+  return out;
+}
 async function contributeWithToken(win = null) {   // win: the sign-in window, which then shows GitHub's pull request page
   const B = G.base || G;
   // the graph open now (another may have been opened during the sign-in) is checked again: only a public one goes
@@ -885,12 +898,19 @@ async function contributeWithToken(win = null) {   // win: the sign-in window, w
     try { await gh("POST", `/repos/${fork.full_name}/merge-upstream`, { branch: "main" }); } catch { /* up to date, or it cannot: the branch still works */ }
     const head = await gh("GET", `/repos/${fork.full_name}/git/ref/heads/main`);
     const branch = `scale-contribute-${c.slug}-${Date.now().toString(36)}`.slice(0, 90);
-    await gh("POST", `/repos/${fork.full_name}/git/refs`, { ref: `refs/heads/${branch}`, sha: head.object.sha });
-    for (const [i, f] of files.entries()) {        // one file per source: the intake takes one source a file
-      step(files.length > 1 ? `adding source ${i + 1} of ${files.length}` : "adding your graph");
-      await gh("PUT", `/repos/${fork.full_name}/contents/graphs/catal-commons/incoming/${encodeURIComponent(f.slug)}.json`,
-        { message: `catal-commons: contribute ${f.slug}`, content: base64(JSON.stringify(f.doc, null, 1)), branch });
+    // one file per source (the intake takes one source a file), all in one commit through the git data API: trees of
+    // a few megabytes each, built one on another, then the commit and the branch; a few requests whatever the number
+    // of sources, where one file at a time would pass GitHub's limit on requests that write
+    let tree = (await gh("GET", `/repos/${fork.full_name}/git/commits/${head.object.sha}`)).tree.sha;
+    for (const [i, batch] of treeBatches(files.map((f) => ({ path: `graphs/catal-commons/incoming/${f.slug}.json`,
+      content: JSON.stringify(f.doc, null, 1) }))).entries()) {
+      step(files.length > 1 ? `adding ${files.length} sources (part ${i + 1})` : "adding your graph");
+      tree = (await gh("POST", `/repos/${fork.full_name}/git/trees`, { base_tree: tree,
+        tree: batch.map((x) => ({ path: x.path, mode: "100644", type: "blob", content: x.content })) })).sha;
     }
+    const commit = await gh("POST", `/repos/${fork.full_name}/git/commits`, { message: files.length > 1
+      ? `catal-commons: contribute ${files.length} sources` : `catal-commons: contribute ${c.slug}`, tree, parents: [head.object.sha] });
+    await gh("POST", `/repos/${fork.full_name}/git/refs`, { ref: `refs/heads/${branch}`, sha: commit.sha });
     // GitHub's "Open a pull request" page, the graph attached as its diff and the title and description filled in: the
     // reader reviews it and clicks Create pull request; the page watches for that pull request and marks the graph
     const all = files.flatMap((f) => [...f.doc.nodes, ...f.doc.links]);
@@ -900,7 +920,8 @@ async function contributeWithToken(win = null) {   // win: the sign-in window, w
     const prTitle = `catal-commons: contribute ${title}`;
     const prBody = [
       `Contributes **${title}** to catal-commons: ${files.length === 1 ? "one source" : `${files.length} sources, one file each`}, ${all.length} records and links, ${evidenced} with evidence.`,
-      "", ...files.map((f) => `- \`graphs/catal-commons/incoming/${f.slug}.json\`: ${f.doc.nodes.length} records, ${f.doc.links.length} links`),
+      "", ...files.slice(0, LISTED).map((f) => `- \`graphs/catal-commons/incoming/${f.slug}.json\`: ${f.doc.nodes.length} records, ${f.doc.links.length} links`),
+      ...(files.length > LISTED ? [`- and ${files.length - LISTED} more, one file each (the commit lists them)`] : []),
       ...(leftOut ? ["", `Left out, belonging to no source: ${leftOut} (the project and lab records, and a data file added on its own).`] : []),
       "", (lab ? "Made in the SCALE graph explorer with Add a source (the code of `scale add-source`). " : "Curated in the SCALE graph explorer by the curate-corpus skill, `scale source check` run in the browser against the source's text. ")
         + `Every quote is withheld (${withheld}, kept as sha256 and length): the repository keeps no text of a source in copyright.`,
@@ -3243,11 +3264,7 @@ const addUI = addSource({ $, esc, rpc, status, download,
     $("curate-job").innerHTML = "";
     return curateCore(file, el, bound);
   },
-  readBundleDoc: async (f) => {
-    const b = await readBundle(f, status);
-    if (b.view) throw new Error("a bundle this large is drawn a window at a time: open it on its own");
-    return b.doc;
-  },
+  readBundleDocument: (f) => readBundleDocument(f),
   openGraphFile: (f) => openGraphFile(f),
   modelHelp: (cols, roles, doc) => modelHelp(cols, roles, doc),
   key: () => (ownKey ? `${providerName()} (${modelLabel()})` : ""),

@@ -153,6 +153,33 @@ class Texts {
   get(k) { const a = this.at, b = a[5 * k]; return this.dec.decode(this.blocks[b].subarray(a[5 * k + 1], a[5 * k + 1] + a[5 * k + 2])); }
 }
 
+// The scale-catal document a bundle ships beside its graph (`scale graph export --to kg-bundle --with-document`:
+// bundle.json's scale_document names scale/graph.json and the rights of the sources it quotes), the lossless original
+// that Add a source merges into a private graph: { text, rights, manifest, name } with its sha256 checked, or null when
+// the bundle ships none (its own graph is a display form, values converted to the format's units, and is not merged).
+export async function readBundleDocument(file) {
+  const files = await unzip(file);
+  const names = [...files.keys()].filter((n) => !n.startsWith("__MACOSX/"));
+  const manifestName = names.filter((n) => /^([^/]+\/)?bundle\.json$/.test(n)).sort((a, b) => a.length - b.length)[0];
+  if (!manifestName) throw new Error("no bundle.json: this zip is not a knowledge-graph bundle");
+  const dir = manifestName.slice(0, -"bundle.json".length);
+  const manifest = JSON.parse(await files.get(manifestName).text());
+  const d = manifest.scale_document;
+  if (!d || typeof d.file !== "string") return null;
+  const inside = (p) => typeof p === "string" && !p.startsWith("/") && !p.split("/").includes("..");
+  if (!inside(d.file) || (d.rights_file && !inside(d.rights_file))) throw new Error("bundle.json names its document outside the bundle");
+  const entry = files.get(dir + d.file);
+  if (!entry) throw new Error(`the bundle names ${d.file} but does not hold it`);
+  const text = await entry.text();
+  if (d.sha256) {
+    const sum = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    const hex = [...new Uint8Array(sum)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    if (hex !== d.sha256) throw new Error(`${d.file} is not the document bundle.json names (its sha256 differs)`);
+  }
+  const r = d.rights_file ? files.get(dir + d.rights_file) : null;
+  return { text, rights: r ? await r.text() : "", manifest, name: d.file };
+}
+
 // The bundle in a zip file, for the explorer: { title, version, doc } (doc: nodes and links, a scale-catal document's
 // shape), or, for a graph of more than WHOLE_RECORDS records, the whole graph to draw around one source at a time:
 // { title, version, records, sources (each { title, year, records }), years, start, view(centre, from, width),

@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+- **catal-commons can be seeded from a kg-bundle through the graph explorer (tools, site, service, docs; no schema
+  change).** A bundle can ship the scale-catal document it was made of (`scale graph export --to kg-bundle
+  --with-document`: `scale/graph.json`, filtered for the bundle's audience, with `scale/rights.yaml`, within the caps,
+  named and digested in `bundle.json`'s `scale_document`), because the format's own graph is a display form that loses
+  values and ids and could never be merged. *Add a source* merges that document into a private graph
+  (`pagelab.bundle`, its sha256 checked) and says plainly that a bundle without one is not merged. `scale add-source
+  --merge` (and so every merge into a private graph) moves a graph of an older schema version up to the destination's
+  first instead of refusing it, and still refuses a newer one (`pgraph_migrate.up_to`, shared with `scale graph
+  contribute`). *Contribute* commits one file per source in one commit of the reader's fork (git trees of a few
+  megabytes each) instead of one request per file, which a graph of many sources would take past GitHub's limit on
+  writing requests, and names only the first files in the pull request's description. The commons intake reads a
+  contribution's files page after page and folds every source of it into ONE fold pull request, one source after
+  another in one working copy of the commons, so that shared records found in an earlier source are matched by the
+  later ones (the one-pull-request-per-source fold made every pull request after the first conflict on `shared.json`,
+  `rights.yaml` and `contributors.yaml`); it reports each source as added, held already (on main or earlier in the
+  same pull request) or not folded and why, and never merges. Contribution files carry, on a shared record, only the
+  evidence of their own source and also the shared records their values name (a yield's target); a source whose slug is
+  no file name (a DOI's parentheses) gets one; and the project and institutions a record's own stewardship names on the
+  way through a private graph are left out of the commons, whose header is theirs. Contributed sources stay taken as in
+  copyright, so no quote is kept; a person who records a public-domain source's rights restores its quotes with `scale
+  evidence rehydrate`.
 - **One methanol graph: the public-domain example leaves the repository (examples, graphs, tools, service, docs,
   governance; no schema change).** `examples/methanol-synthesis-public/`, the public-domain part of the methanol graph
   with its PDFs and page texts, is removed, so the repository and the graph explorer hold one methanol graph,

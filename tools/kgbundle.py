@@ -684,7 +684,7 @@ def export(doc: dict, spec: dict, out: Path, bundle_id: str, version: str = "1.0
            created: str | None = None, scope: str | None = None, corpus: dict | None = None, changelog: str | None = None,
            previous: Path | None = None, replaced: dict[str, str] | None = None, ids_from: Path | None = None,
            access: dict | None = None, keep_less_open: bool = False, unshipped: list[str] | None = None,
-           title: str | None = None) -> dict:
+           title: str | None = None, document: dict | None = None) -> dict:
     """Write the bundle folder; ``title`` names the bundle (its ``topic``, which a host shows as the graph's name;
     default: the graph's title when short, else its leading words, :func:`concise_title`); with ``previous`` (an earlier release folder) record it and the id changes.
     ``ids_from`` (an earlier build, e.g. one made before the first public release) keeps its ids,
@@ -702,7 +702,13 @@ def export(doc: dict, spec: dict, out: Path, bundle_id: str, version: str = "1.0
     no manifest names stops the export, which then writes nothing.
 
     With ``previous`` the version must come after the previous release's, and without ``changelog`` the bundle's
-    CHANGELOG.md gets an entry for this version above the previous release's changelog."""
+    CHANGELOG.md gets an entry for this version above the previous release's changelog.
+
+    ``document`` (a rights file's content, ``{limits, sources}``) ships the scale-catal document the bundle is made of,
+    as the bundle's audience sees it, under ``scale/`` with the rights of the sources it quotes (:data:`DOCUMENT`): the
+    lossless original, which SCALE reads where the format's graph would lose what it cannot carry (the graph explorer's
+    Add a source merges it into a private graph). Its quotes must be within those rights' caps, or nothing is written.
+    Without it, an earlier export's ``scale/`` is removed."""
     bundle_title = " ".join((title or "").split())        # the parameter; ``title`` is reused below
     pinned = (doc.get("graph") or {}).get("schema_version") if isinstance(doc, dict) else None
     if pinned != spec.get("version"):
@@ -724,6 +730,7 @@ def export(doc: dict, spec: dict, out: Path, bundle_id: str, version: str = "1.0
     withheld = {"nodes": 0, "links": 0}
     if not keep_less_open:                 # only what everyone the bundle's stewardship admits may see
         doc, withheld = pgraph.restrict_to(doc, declared, today)
+    native = _document(doc, document) if document is not None else None    # checked before anything is written
     bundle_key = pgraph.access_key(declared, today)
     out = Path(out)
     for name, prior_dir in (("previous", previous), ("ids_from", ids_from)):
@@ -1308,6 +1315,7 @@ def export(doc: dict, spec: dict, out: Path, bundle_id: str, version: str = "1.0
     lineage = _previous(previous, graph)
     _check_destinations(out, [x for x in (previous, ids_from) if x], texts)
     _clear_texts(out)                      # an earlier export's texts are not this bundle's (nor sealed with it)
+    _clear_document(out)                   # nor is an earlier export's document
     (out / "kg").mkdir(parents=True, exist_ok=True)
     (out / "kg" / "graph.json").write_bytes(gbytes)
     (out / "kg" / "schema.json").write_text(json.dumps(schema, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
@@ -1360,6 +1368,11 @@ def export(doc: dict, spec: dict, out: Path, bundle_id: str, version: str = "1.0
                 "pipeline_version": f"scale-catal {doc['graph'].get('schema_version')} export",
                 "producer": producer,
                 "export_report": report}
+    if native is not None:
+        (out / "scale").mkdir()
+        (out / DOCUMENT["file"]).write_bytes(native["bytes"])
+        (out / DOCUMENT["rights_file"]).write_text(native["rights"], encoding="utf-8")
+        manifest["scale_document"] = native["entry"]
     (out / "bundle.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     (out / "CHANGELOG.md").write_text(changelog or _changelog(doc, version, previous, lineage))
     return manifest
@@ -1387,7 +1400,56 @@ def _header_stewardship(declared: dict, level: str) -> dict:
 
 
 BUNDLE_FILES = ("kg", "kg/graph.json", "kg/schema.json", "text", "text/_manifest.json", "bundle.json", "CHANGELOG.md",
-                "SHA256SUMS", "validation.json")
+                "SHA256SUMS", "validation.json", "scale", "scale/graph.json", "scale/rights.yaml")
+# The scale-catal document a bundle may ship beside the format's graph (export(document=...); scale graph export
+# --with-document), named in bundle.json's ``scale_document``.
+DOCUMENT = {"file": "scale/graph.json", "rights_file": "scale/rights.yaml"}
+
+
+def _document(doc: dict, data: dict) -> dict:
+    """The scale-catal document as the bundle ships it (canonical JSON) and the rights of the sources it quotes,
+    checked: every quote within its source's cap, a source with no rights entry counting as in copyright."""
+    from .util import dump_canonical, dump_yaml
+    cited = {n["id"] for n in doc.get("nodes") or [] if n.get("label") == "Source"}
+    cited |= {str(ev.get("source")) for _, _, _, ev in rights.items(doc) if ev.get("source")}
+    data = data if isinstance(data, dict) else {}
+    kept = {"limits": data.get("limits") or {},
+            "sources": {k: v for k, v in sorted((data.get("sources") or {}).items()) if k in cited}}
+    if not kept["limits"]:
+        del kept["limits"]
+    held = rights.report(doc, rights.parse_rights(kept, "rights.yaml"))
+    if not held["ok"]:
+        first = "; ".join(str(v) for v in held["violations"][:3])
+        raise ScaleError(f"the document's quotes are not within the caps of its sources' rights ({first}), so it is "
+                         "not shipped: cap them first (scale evidence cap)")
+    body = dump_canonical(doc).encode("utf-8")
+    text = ("# The rights of the sources scale/graph.json quotes (scale.rights; scale evidence report), as the graph "
+            "it was exported from holds them.\n" + dump_yaml(kept))
+    g = doc.get("graph") or {}
+    entry = {**DOCUMENT, "sha256": hashlib.sha256(body).hexdigest(), "sha256_is_of": "the uncompressed scale/graph.json bytes",
+             "schema": g.get("schema"), "schema_version": g.get("schema_version"),
+             "nodes": len(doc.get("nodes") or []), "links": len(doc.get("links") or []),
+             "note": "the scale-catal document this bundle was exported from, as the bundle's audience sees it: "
+                     "lossless, for SCALE (the graph explorer's Add a source merges it into a private graph); "
+                     "kg/graph.json is the format's graph"}
+    return {"bytes": body, "rights": text, "entry": entry}
+
+
+def _clear_document(out: Path) -> None:
+    """Remove the scale-catal document an earlier export wrote into ``out/scale`` (only the files it writes there);
+    any other file there stops the export before anything is removed."""
+    d = out / "scale"
+    if d.is_symlink():
+        raise ScaleError(f"{d} is a link, not a bundle's document folder: export into an empty folder")
+    if not d.is_dir():
+        return
+    mine = {Path(DOCUMENT["file"]).name, Path(DOCUMENT["rights_file"]).name}
+    other = sorted(p.name for p in d.iterdir() if p.name not in mine or p.is_symlink() or not p.is_file())
+    if other:
+        raise ScaleError(f"{d} holds files no export wrote ({', '.join(other[:5])}): export into an empty folder")
+    for name in sorted(mine):
+        (d / name).unlink(missing_ok=True)
+    d.rmdir()
 
 
 def _check_destinations(out: Path, priors: list, texts: dict | None) -> None:
