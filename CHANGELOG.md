@@ -23,6 +23,11 @@
   way through a private graph are left out of the commons, whose header is theirs. Contributed sources stay taken as in
   copyright, so no quote is kept; a person who records a public-domain source's rights restores its quotes with `scale
   evidence rehydrate`.
+- **catal-commons starts again from its steward and project (graphs, site; no schema change).** Its one source, that
+  source's rights entry and its contribution are removed, so that contributions are tested from an empty commons, one
+  source at a time. Its literature folder keeps the topic vocabulary only: the saved CO2 reduction filter and the
+  catalysis index's query tool and guide are removed. The explorer offers catal-commons from its start, without a
+  source, so that its first source can be contributed.
 - **One methanol graph: the public-domain example leaves the repository (examples, graphs, tools, service, docs,
   governance; no schema change).** `examples/methanol-synthesis-public/`, the public-domain part of the methanol graph
   with its PDFs and page texts, is removed, so the repository and the graph explorer hold one methanol graph,
