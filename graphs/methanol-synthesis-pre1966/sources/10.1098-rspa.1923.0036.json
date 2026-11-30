@@ -276,6 +276,6 @@
       "target": "ex:msyn/person/t-p-hilditch"
     }
   ],
-  "schema_version": "0.8.2",
+  "schema_version": "0.8.4",
   "source": "ex:msyn/source/10.1098-rspa.1923.0036"
 }

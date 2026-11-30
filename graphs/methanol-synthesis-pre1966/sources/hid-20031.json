@@ -3184,6 +3184,6 @@
       "target": "ex:msyn/person/w-van-klaveren"
     }
   ],
-  "schema_version": "0.8.2",
+  "schema_version": "0.8.4",
   "source": "ex:msyn/source/hid-20031"
 }

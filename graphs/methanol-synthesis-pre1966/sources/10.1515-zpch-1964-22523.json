@@ -3826,6 +3826,6 @@
       "target": "ex:msyn/person/d-gelbin"
     }
   ],
-  "schema_version": "0.8.2",
+  "schema_version": "0.8.4",
   "source": "ex:msyn/source/10.1515-zpch-1964-22523"
 }

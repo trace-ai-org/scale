@@ -8303,6 +8303,6 @@
       "target": "ex:msyn/person/h-h-storch"
     }
   ],
-  "schema_version": "0.8.2",
+  "schema_version": "0.8.4",
   "source": "ex:msyn/source/10.1021-j150293a009"
 }
