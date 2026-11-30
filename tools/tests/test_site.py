@@ -267,7 +267,7 @@ def test_the_explorer_runs_scales_own_tools_and_sends_a_readers_key_only_to_thei
     assert 'id="add-open"' in page and ">Add a source<" in page and 'id="curate-open"' not in page
     assert "viz-btn" not in page and "plotly" not in page.lower() and "Plotly" not in js
     # the Curate dialog is about a source (a paper, patent or report) and says what happens in four short points
-    assert "<h2>Curate a source</h2>" in page and "Curate a publication" not in page and "<summary>More details</summary>" in page
+    assert "<h2>Add a source</h2>" in page and "Curate a source" not in page and "Curate a publication" not in page and "<summary>More details</summary>" in page
     # the one-source page says "source" too
     one = (REPO / "site/publication.html").read_text()
     assert "<title>SCALE One Source</title>" in one and "publication" not in one.replace("publication.html", "").lower()

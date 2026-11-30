@@ -555,7 +555,7 @@ function curateDone({ doc, check, r, pages, secs, title, log, into = null }) {
       <button type="button" class="gx-btn gx-btn-primary" id="done-explore">Explore the graph</button>
       <button type="button" class="gx-btn" id="done-contrib">Contribute to catal-commons</button>
       <button type="button" class="gx-btn" id="done-private" title="Its graph into a private graph of this page, so that the tables you add link to it">Add to a private graph</button>
-      <button type="button" class="gx-btn" id="done-again">Curate another</button>
+      <button type="button" class="gx-btn" id="done-again">Add another</button>
     </div>`;
   $("done-explore").onclick = () => {
     $("curate-dialog").close();

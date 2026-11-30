@@ -4,7 +4,8 @@
 
 - **The contributors card is a table (site; no schema change).** Each contributor is a row with the user, the nodes,
   rels and props they added in columns of their own, and the score last; a row opens their sources. The card's button
-  is **Add a source**, the same dialog as the toolbar's.
+  is **Add a source**, the same dialog as the toolbar's, and the dialog that sends a paper to the service reads **Add a
+  source** with an **Add** button, as does the service's publication page.
 - **catal-commons starts again from its steward and project (graphs, site; no schema change).** Its one source, that
   source's rights entry and its contribution are removed, so that contributions are tested from an empty commons, one
   source at a time. Its literature folder keeps the topic vocabulary only: the saved CO2 reduction filter and the
