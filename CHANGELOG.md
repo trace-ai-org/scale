@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **A contribution leaves out the project and contributors its records name that the commons does not hold (tools;
+  no schema change).** A graph merged into another one in the graph explorer (Add a source) writes its steward and
+  project on each record whose header differs, and Contribute leaves those Project and Institution records out, so
+  every file failed the intake ("stewardship.project: reference … does not resolve"). `scale graph contribute` now
+  drops those copies from each record's own stewardship, as it already drops the header's; the record keeps its
+  access and embargo, and the result counts the records changed (`record_stewardship_dropped`).
 - **Every graph in graphs/ has one layout (graphs, docs; no schema change).** Each folder holds its parts directly
   (`header.json`, `shared.json`, `sources/`), `README.md`, `rights.yaml`, `stewardship.yaml`, `contributors.yaml`,
   `questions.yaml` and `literature/`, with `queries/` and `use-cases/` where it has them; only catal-commons takes

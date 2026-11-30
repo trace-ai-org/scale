@@ -8,8 +8,10 @@ is contributed to a parts folder (docs/graph-parts.md) in four steps, all determ
    (letters and digits only, any case) and year. A match is the answer, and nothing is written.
 2. **Ids.** The source's records move into the folder's namespace (``<ns>/source/<slug>``, ``<ns>/<slug>/…``), and
    every other record of its namespace too (shared records: species, reactions). The steward and project the one-source
-   graph names are left out: the folder has its own. Every string equal to a moved id is rewritten, so references in
-   properties and evidence follow.
+   graph names are left out: the folder has its own. So are the copies a record's own stewardship keeps of a project
+   or a contributor the folder does not hold (a graph merged into another one in the explorer writes its steward and
+   project on each record); the record keeps its access. Every string equal to a moved id is rewritten, so
+   references in properties and evidence follow.
 3. **Rights.** The source's rights entry joins the folder's ``rights.yaml``, and its quotes are capped again under the
    folder's limits (``limits: 0`` in graphs/: no quoted text of a source in copyright, kept as sha256 and length).
 4. **Parts, with repeats discarded.** The source becomes ``sources/<slug>.json`` (``parts/sources/<slug>.json`` in a
@@ -131,6 +133,33 @@ def _rename(obj, ids: dict[str, str]):
     if isinstance(obj, dict):
         return {k: _rename(v, ids) for k, v in obj.items()}
     return obj
+
+
+def _drop_foreign_stewardship(doc: dict, held: set[str]) -> int:
+    """The project and contributors a record's own stewardship names that the folder will not hold, left out (the
+    folder's stewardship covers its records); the record's access and embargo stay. Returns how many records changed."""
+    changed = 0
+    for r in [*doc["nodes"], *doc["links"]]:
+        props = r.get("props") if isinstance(r.get("props"), dict) else {}
+        st = props.get("stewardship")
+        if not isinstance(st, dict):
+            continue
+        own = dict(st)
+        if own.get("project") is not None and own["project"] not in held:
+            own.pop("project")
+        if isinstance(own.get("contributed_by"), list):
+            keep = [c for c in own["contributed_by"] if c in held]
+            if keep:
+                own["contributed_by"] = keep
+            else:
+                own.pop("contributed_by")
+        if own != st:
+            changed += 1
+            if own:
+                props["stewardship"] = own
+            else:
+                props.pop("stewardship")
+    return changed
 
 
 _IDENTIFYING = ("inchi", "smiles", "orcid", "ror")
@@ -379,6 +408,8 @@ def contribute(doc: dict, folder: str | Path, entry: dict, repo: str | Path | No
     moved = _rename({"nodes": [n for n in doc["nodes"] if n["id"] not in drop],
                      "links": [lk for lk in doc["links"] if lk["source"] not in drop and lk["target"] not in drop]}, ids)
     sid = ids[src["id"]]
+    held = {n["id"] for n in parts["shared"]["nodes"]} | {n["id"] for n in moved["nodes"]}
+    foreign_stewardship = _drop_foreign_stewardship(moved, held)
     entry = {k: v for k, v in entry.items() if k in ("class", "licence", "basis", "text_chars")}
     rpath = folder / "rights.yaml"
     rights_text = _rights_text(rpath, sid, entry)
@@ -476,7 +507,7 @@ def contribute(doc: dict, folder: str | Path, entry: dict, repo: str | Path | No
             "shared_added": added, "shared_with_new_evidence": gained, "repeats": repeats, "conflicts": conflicts,
             "quotes": {"kept": sum(1 for ev in mine if any(isinstance(ev.get(f), str) and ev[f] for f in rights.TEXT_FIELDS)),
                        "withheld": sum(1 for ev in mine if rights.withheld(ev))},
-            "warnings": len(rep.warnings)}
+            "warnings": len(rep.warnings), "record_stewardship_dropped": foreign_stewardship}
 
 
 def write(result: dict, folder: str | Path) -> list[str]:

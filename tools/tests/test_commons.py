@@ -82,6 +82,27 @@ def test_a_source_joins_the_commons_in_its_namespace_with_no_quote_of_a_source_i
     assert rights.report(built, rights.load_rights(folder / "rights.yaml"))["ok"]
 
 
+def test_a_project_or_contributor_a_record_names_that_the_commons_does_not_hold_is_left_out(tmp_path, folder):
+    """A graph merged into another one in the explorer (Add a source) keeps its steward and project on each of its
+    records; the Contribute files leave those records out, so the commons drops the copies the records keep, as it
+    drops the header's: the record keeps its access, and the commons builds and validates."""
+    w, g, sid = one_source(tmp_path, "s", doi="10.9999/s.1")
+    doc = load_doc(g)
+    for n in doc["nodes"]:
+        if n["label"] in ("Claim", "ChemicalSpecies"):
+            n["props"]["stewardship"] = {"access": "public", "project": "lab:project/elsewhere",
+                                         "contributed_by": ["lab:org/elsewhere"]}
+    res = commons.contribute(doc, folder, rights.load_rights(w / "rights.yaml")[sid], REPO)
+    assert res["record_stewardship_dropped"] == 2
+    commons.write(res, folder)
+    built = graphparts.build_folder(folder)
+    assert "elsewhere" not in json.dumps(built)
+    claim = next(n for n in built["nodes"] if n["label"] == "Claim")
+    assert claim["props"]["stewardship"] == {"access": "public"}
+    spec = pgraph.load_spec(pgraph.spec_for(REPO, built["graph"]["schema_version"], None, built))
+    assert not pgraph.validate(built, spec).errors
+
+
 def test_the_files_are_named_in_the_folders_layout(tmp_path, folder):
     """The commons keeps its parts in its folder; a folder of the older layout keeps them in parts/."""
     w, g, sid = one_source(tmp_path, "a", doi="10.9999/a.1")
