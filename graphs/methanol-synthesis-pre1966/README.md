@@ -10,13 +10,13 @@ works published before 1931) keep every quote; the 50 sources in copyright keep 
 (`limits: {quote_chars: 0, source_chars: 0}`): each evidence item keeps its source and locator, and its note keeps
 the quote's sha256 and length, so anyone holding the source restores it (`scale evidence rehydrate`). No PDF or
 page text of any source is in the repository, the public-domain ones included: the graph keeps their quotes and
-locators, and `sources.json` identifies each source and its PDF's sha256.
+locators, and `literature/sources.json` identifies each source and its PDF's sha256.
 
 | file | content |
 |---|---|
-| `parts/` | the graph: `header.json`, `shared.json` (261 shared records) and `sources/<slug>.json` (105 sources) |
-| `sources.json` | the frozen corpus: all 178 candidate sources with their status under the cutoff and the scope (105 `in_scope`, 10 held-out targets, 58 not retrieved, 4 off scope, 1 after the cutoff), and for each in-scope source its PDF's sha256. `scale corpus check sources.json` checks it. |
-| `rights.yaml`, `stewardship.yaml` | each source's rights, and who curated the graph for which project |
+| `header.json`, `shared.json`, `sources/<slug>.json` | the graph: its header, the 261 records the sources share, and one file per source (105) |
+| `rights.yaml`, `stewardship.yaml`, `contributors.yaml` | each source's rights, who curated the graph for which project, and the contributions credited (none: it was curated before the ledger) |
+| `literature/sources.json` | the frozen corpus: all 178 candidate sources with their status under the cutoff and the scope (105 `in_scope`, 10 held-out targets, 58 not retrieved, 4 off scope, 1 after the cutoff), and for each in-scope source its PDF's sha256. `scale corpus check literature/sources.json` checks it. |
 | `queries/*.yaml` | the graph's questions as query plans: q1 236 rows, q2 71, q2b 88, q3 70, q4 135, q5 104, q6 5 |
 | `use-cases/*.yaml` | SCALE's three use cases as query plans (catalyst search accounting for conditions, "has this been done?", negative results), their answers pinned by `tools/tests/test_use_cases.py` |
 | `questions.yaml` | the questions the graph explorer suggests |
@@ -39,7 +39,7 @@ date printed on it, not its priority date). ICI launched low-pressure methanol s
 the cutoff holds out that commercialization and what followed (10 held-out targets) and admits everything before it,
 ICI's own 1960 patent included. Every record carries its source year, so a plan with `published_before:
 1959-01-01` answers for an earlier cutoff. The cutoff does not remove every Cu–Zn–Al composition (Larson's US
-2,061,470 of 1936 among them); a rediscovery evaluation must hold them out itself (`sources.json`, `cutoff.caution`).
+2,061,470 of 1936 among them); a rediscovery evaluation must hold them out itself (`literature/sources.json`, `cutoff.caution`).
 
 ## Provenance
 
@@ -82,5 +82,5 @@ was filled from convention:
 **Not re-read:** the 50 sources in copyright, whose text is not committed: 1,020 values (256 pressures, 243 compositions, 188
 flow references, 187 space-velocity bases, 146 species) still lack a context, with no note. Re-reading them needs their PDFs (`scale evidence
 rehydrate`, then the upgrade-curation skill on the worklist). The full report, step by step and with the re-reading
-worklist by source, is [UPGRADE-0.2.0-to-0.8.2.md](UPGRADE-0.2.0-to-0.8.2.md); it describes the graph before this
+worklist by source, is [docs/upgrades/methanol-synthesis-pre1966-0.2.0-to-0.8.2.md](../../docs/upgrades/methanol-synthesis-pre1966-0.2.0-to-0.8.2.md); it describes the graph before this
 re-reading.
