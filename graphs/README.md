@@ -10,26 +10,30 @@ The knowledge graphs SCALE curates and shares; the methanol-synthesis graph is t
 
 ## A graph here
 
-Every graph is a folder kept as parts ([docs/graph-parts.md](../docs/graph-parts.md)), so that adding a source adds
-one file and never collides with another contribution:
+Every graph is a folder of the same layout, kept as parts ([docs/graph-parts.md](../docs/graph-parts.md)), so that
+adding a source adds one file and never collides with another contribution (`tools/tests/test_graphs.py` checks it):
 
 | file | content |
 |---|---|
 | `header.json` | the graph's own object: title, description, schema version, default stewardship |
 | `shared.json` | the records several sources refer to: species, reactions, people, institutions |
 | `sources/<slug>.json` | one source: its Source record, every record it alone states, and their links |
+| `README.md` | what the graph is, how it was made, how to read it |
 | `rights.yaml` | each source's rights: its class (public domain, open, in copyright), licence and basis |
-| `sources.json` | the corpus: every candidate source with its status (when the graph has one) |
 | `stewardship.yaml` | who curates the graph, for which project |
+| `contributors.yaml` | who contributed each source (the leaderboard's credit); empty when none is recorded |
+| `questions.yaml` | the questions the graph explorer suggests for it |
+| `literature/` | what the graph was curated from or with: a corpus (`sources.json`), a topic vocabulary |
+| `queries/`, `use-cases/` | optional: the graph's questions and use cases as query plans, with pinned answers |
+| `incoming/` | catal-commons only: contributions waiting to be folded in |
 
-catal-commons keeps its parts in the folder itself; methanol-synthesis-pre1966 keeps them in the older layout, one
-level down in `parts/` (`parts/header.json`, `parts/shared.json`, `parts/sources/`). Tools read both layouts. Tools
-read the folder as one graph: `scale graph validate graphs/<name>`, `scale graph query graphs/<name> PLAN`.
+Tools still read the older layout, the parts one level down in `parts/`, in a data repository. Tools read the folder
+as one graph: `scale graph validate graphs/<name>`, `scale graph query graphs/<name> PLAN`.
 
 ## Each source's rights are respected
 
 - **No source texts.** No PDF or page text of a source is committed, the public-domain ones included; each source
-  is identified in `sources.json` by its identifiers and its PDF's sha256.
+  is identified in its `literature/sources.json` by its identifiers and its PDF's sha256.
 - **No quoted text of a source in copyright.** Every `rights.yaml` here sets `limits: {quote_chars: 0,
   source_chars: 0}`: a quote from a source in copyright (or one whose rights are unknown) is withheld, kept only as
   its sha256 and length with its locator, and anyone who holds the source restores it (`scale evidence

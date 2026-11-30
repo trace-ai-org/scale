@@ -17,6 +17,23 @@ def test_the_graphs_are_the_commons_and_the_methanol_graph():
     assert [f.name for f in FOLDERS] == ["catal-commons", "methanol-synthesis-pre1966"]
 
 
+REQUIRED = {"README.md", "header.json", "shared.json", "rights.yaml", "stewardship.yaml", "contributors.yaml",
+            "questions.yaml", "literature"}
+OPTIONAL = {"sources", "queries", "use-cases"}      # sources/ holds no file until a source is added
+
+
+@pytest.mark.parametrize("folder", FOLDERS, ids=lambda f: f.name)
+def test_every_graph_has_one_layout(folder):
+    """Every graph folder has the same files, its parts in the folder itself (never in parts/); only catal-commons
+    takes contributions (incoming/)."""
+    have = {p.name for p in folder.iterdir() if not p.name.startswith(".") and not p.name.endswith(".graph.json")}
+    allowed = REQUIRED | OPTIONAL | ({"incoming"} if folder.name == "catal-commons" else set())
+    assert REQUIRED <= have, sorted(REQUIRED - have)
+    assert have <= allowed, sorted(have - allowed)
+    assert gp.parts_root(folder) == folder and (folder / "literature").is_dir()
+    assert isinstance(load_yaml(folder / "contributors.yaml").get("contributions"), list)
+
+
 @pytest.mark.parametrize("folder", FOLDERS, ids=lambda f: f.name)
 def test_every_graph_builds_validates_and_respects_each_sources_rights(folder):
     for f in ("rights.yaml", "stewardship.yaml", "README.md"):
@@ -45,7 +62,7 @@ def test_the_methanol_graph_keeps_public_domain_quotes_and_withholds_the_rest():
         row[0] += 1; row[1] += r["quoted_items"]; row[2] += r["withheld_items"]
     assert by_class["public_domain"][0] == 55 and by_class["public_domain"][1] > 10000
     assert by_class["in_copyright"][0] == 50 and by_class["in_copyright"][1] == 0 and by_class["in_copyright"][2] > 10000
-    corpus = load_doc(METHANOL / "sources.json")
+    corpus = load_doc(METHANOL / "literature" / "sources.json")
     assert corpus["counts"]["in_scope"] == 105 and \
            {f"ex:msyn/source/{s['slug']}" for s in corpus["sources"] if s["status"] == "in_scope"} == \
            {p["source"] for p in parts["sources"].values()}

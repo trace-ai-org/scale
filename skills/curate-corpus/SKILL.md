@@ -85,7 +85,7 @@ are in `references/recipes.md` beside this file (through the agent tools:
 
 1. **Freeze the source set** before curating: which sources, by what rule (e.g. published before a
    cutoff date; a patent by its grant date, not its priority date), with the texts used. Record it
-   (`sources.json` in the methanol example) so the corpus can be audited: every candidate source gets
+   (`literature/sources.json` in the methanol graph) so the corpus can be audited: every candidate source gets
    a `status` (included, or the reason it is left out: not retrieved, off scope, after the cutoff;
    a bare `excluded` needs a `status_reason`), and the `counts` add up to the candidates. Check it
    with `scale corpus check <manifest>`. A declared corpus is not a database search: there are no
