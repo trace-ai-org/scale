@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Five questions to try on every graph (site; no schema change).** The list under the empty question box offered
+  only a graph's own `questions.yaml`, so catal-commons and private graphs offered none. It now shows five at most: the
+  graph's own first, then questions made from its records (`site/questions.js`: its most tested reaction, the species
+  it names as poisons, its catalysts' commonest components, its preparations, comparisons, hypotheses and
+  characterizations), each only when the graph holds what answers it, with no model call.
 - **Every graph's details have the same lines (site; no schema change).** A graph made with Add a source no longer
   shows a Saved row or a contribution link on its Visibility line: its row keeps the Unsaved dot until it is
   downloaded and the Catal-Commons link to its pull request once contributed.
