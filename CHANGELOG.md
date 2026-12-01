@@ -2,6 +2,41 @@
 
 ## Unreleased
 
+- **The answer lies over the graphs panel (site; no schema change).** The answer card no longer covers the graph: it is
+  laid over the left panel at the panel's width, its right edge drags it wider (remembered in the browser), a
+  double-click on that edge gives back the panel's width, and Maximize widens it over part of the graph.
+- **`scale ask`: a short answer loop on SCALE's own executor (tools, docs, skills; no schema change).** Answering through
+  the query-graph skill's tool loop takes many model turns, each reading a tool's output. `scale ask GRAPH "QUESTION"`
+  (`scale_ask`, `scale call ask`, the MCP tool) answers in a fixed loop instead: code builds the context (evidence hits
+  for the question, a digest of what the graph uses of its schema, the closest worked plans), the model writes one
+  plan, the executor runs it, a plan that fails or finds nothing is revised with `scale graph explain`'s diagnostics
+  (at most `--max-revisions`), and the answer is written from the rows as typed claims, rendered and checked by code,
+  with one repair; an empty result is an absence written by code with what was searched. A question costs at most
+  2 + max-revisions + 1 model calls; a graph that is not public reaches the model only with the egress policy's
+  approval. The query-graph skill points to it as a fast path and keeps its full procedure for discovery, exhaustive
+  lists, absences across routes and proposals. A query whose plan searches the text now says which search ran
+  (`search: hybrid` or `keyword-only`), since the keyword index used without numpy ranks quotes differently. The loop
+  is also a set of model-free steps on a JSON state (`scale.ask.prepare`, `run_plan`, `finish`, `step`; the agent tool
+  `scale_ask_step`), which `ask` itself runs, and the graph explorer now answers a question with a reader's own key by
+  them: the steps run in its worker, the reader's provider gets plain requests (a plan, then an answer; no tools)
+  between them, the egress gate runs before each, and the card shows each plan's attempt, the cited answer with what
+  was searched and the number of calls. How much the loop tries is one setting, its depth (`scale.ask.DEPTHS`, kept
+  in the step state; `scale ask --depth`, `depth` on `scale_ask` and `scale_ask_step`): `fast` (the default: 8
+  evidence passages, 3 worked plans, 2 revisions; at most 5 calls) or `thorough` (16, 5, 4, and before an absence a
+  second retrieval route in code, a keyword search over the whole graph for the question's distinctive words, given
+  to the reviser and reported in what was searched; at most 7 calls). The explorer sets it with an answer-depth slider
+  beside the question box, Fast by default and remembered on the device: Fast, Thorough, and Deep, the skill's tool
+  loop for discovery, exhaustive lists and proposals, which also offers the toolkit's graph computation tool once the
+  toolkit holds one. The card says which depth answered, and an absence or a failed check offers the next depth in
+  one click. Every answer of the loop is written in one cited form, by one renderer (`render_answer(...,
+  style="cited")`): a prose lead and one bullet per claim, each ending with citation numbers that code gives (one per
+  distinct source and locator, in order of first use), a Limits line whose counts (status, rows returned, candidates
+  excluded, fields missing) code reads from the result, followed by the writer's limits and the reminder that an
+  absence is an absence in this graph, not in the literature, the numbered sources (title, year, locator, a link to the
+  source's url or DOI), and the rows and how it was answered folded; the result carries the same form as data
+  (`cited`), which the explorer's card draws (numbers that light and scroll to their source, a source that selects its
+  record). `scale graph render-answer` keeps its table form by default and takes `--style cited`. Neither the toolkit
+  nor the explorer needs a model package; only the command line's default client does, imported when called.
 - **Graph computations with GRAPH (tools, docs, skills; no schema change).** SCALE depends on `graph-runtime-sci` pinned to exactly 0.2.0 (a regular dependency; a new version is a deliberate change of its own, and the tools refuse another installed version), and runs its operations on a document's links: `scale graph compute G --op OP --params JSON` and the agent tool `scale_graph_compute` (`scale call graph_compute`, MCP). Records are typed by their labels and their schema ancestors and links by their link types, with the schema's `is_a` and `specializes` as GRAPH's hierarchies; the result is GRAPH's, checked by its `verify_result`, with every record the answer names mapped back to its label, name and evidence. With `--public` or `--as` it computes only on the view `scale graph filter` makes, so no witness names a record the reader may not see. It answers questions about the graph's shape a plan cannot state (cheapest and k cheapest routes, dominators, components, flows, rankings) without changing the query plans (docs/querying.md, Graph computations).
 - **catal-commons can be seeded from a kg-bundle through the graph explorer (tools, site, service, docs; no schema
   change).** A bundle can ship the scale-catal document it was made of (`scale graph export --to kg-bundle

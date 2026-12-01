@@ -241,10 +241,16 @@ TOOLS: list[dict] = [
                        "cites a claim's own record evidence (no locator copied by hand). It checks the answer too, as "
                        "scale_check_answer would: returns markdown and check (summary, the failing claims' reasons, and "
                        "the numbers, records and absences in your lead and limits that no claim backs); fix what check "
-                       "lists and render again. This is the way to write the final answer.",
+                       "lists and render again. This is the way to write the final answer. style cited writes the "
+                       "same claims as scale ask's answers are written instead: a prose lead, one bullet per claim's "
+                       "says, a Limits line and numbered sources (one number per source and locator, by first use); "
+                       "it also returns that structure as cited.",
         "input_schema": {"type": "object", "required": ["claims", "lead"], "properties": {**_DOC,
             "claims": {"type": "array", "items": {"type": "object"}}, "lead": {"type": "string"},
-            "limits": {"type": "string"}, "domain": {"type": "string"}}},
+            "limits": {"type": "string"}, "domain": {"type": "string"},
+            "style": {"type": "string", "enum": ["table", "cited"], "default": "table"},
+            "lead_claims": {"type": "array", "items": {"type": "integer"},
+                            "description": "style cited: the claims the lead rests on (their citations follow it)."}}},
     },
     {
         "name": "scale_pattern",
@@ -406,6 +412,51 @@ TOOLS: list[dict] = [
             "mode": {"type": "string", "enum": ["hybrid", "vector", "keyword", "rrf"], "default": "hybrid"},
             "published_before": {"type": "string", "description": "Only evidence from sources published before this year."},
             **_VIEW}},
+    },
+    {
+        "name": "scale_ask",
+        "description": "Answer a question about one graph in a fixed loop of a few model calls (scale ask): code finds "
+                       "the evidence passages closest to the question, a digest of what the graph uses of its schema "
+                       "and the closest worked plans; the model writes one query plan, SCALE's executor runs it (a plan "
+                       "that fails or returns nothing goes back with scale_explain's diagnostics, at most max_revisions "
+                       "times), and the model writes the answer from the returned rows as typed claims, rendered and "
+                       "checked by code (scale_render_answer), written in the cited form (a prose lead and bullets with "
+                       "citation numbers, a Limits line with the result's counts, numbered sources, the rows and how it "
+                       "was answered). An empty result is answered by code as an absence, with what was searched. "
+                       "Returns the plan, every attempt, the answer (Markdown) and the same form as data (cited), its "
+                       "claims and check, "
+                       "the search route (hybrid or keyword-only), the model calls and timings. Calls a model itself "
+                       "(the key from the environment); a graph whose records are not public is refused unless the "
+                       "egress policy approves the endpoint. depth: fast (default; k 8 passages, 3 worked plans, 2 "
+                       "revisions) or thorough (k 16, 5 worked plans, 4 revisions, and a second retrieval route, a "
+                       "keyword search over the whole graph, before an absence). For discovery, exhaustive lists and "
+                       "proposals use the query-graph skill (the explorer's Deep).",
+        "input_schema": {"type": "object", "required": ["question"], "properties": {**_DOC,
+            "question": {"type": "string"},
+            "model": {"type": "string", "description": "The model id (default: claude-opus-5-5)."},
+            "depth": {"type": "string", "enum": ["fast", "thorough"], "default": "fast",
+                      "description": "How much context and room the loop takes (scale.ask.DEPTHS)."},
+            "max_revisions": {"type": "integer", "minimum": 0, "maximum": 5,
+                              "description": "Overrides the depth's revisions (fast 2, thorough 4)."},
+            "format": {"type": "string", "enum": ["json", "markdown"], "description": "markdown: only the answer."}}},
+    },
+    {
+        "name": "scale_ask_step",
+        "description": "One step of scale_ask's fixed loop, for a caller that calls its own model (a web page with "
+                       "the reader's key, an agent): code only, no model is called here. Without state: the question's "
+                       "context and the plan prompt ({state, messages}). With state and reply (the model's answer to "
+                       "the last messages): the plan is run, revised with scale_explain's feedback, or the answer's "
+                       "claims are rendered and checked; returns the next {state, messages}, or {done: true, result} "
+                       "with what scale_ask returns. Send messages ([{role, content}], the first the system's) to the "
+                       "model and pass the state back unchanged with its reply; give the same graph at every step.",
+        "input_schema": {"type": "object", "properties": {**_DOC,
+            "question": {"type": "string", "description": "The question (the first step)."},
+            "depth": {"type": "string", "enum": ["fast", "thorough"], "default": "fast",
+                      "description": "The first step: how much context and room the loop takes (scale.ask.DEPTHS); kept in the state."},
+            "max_revisions": {"type": "integer", "minimum": 0, "maximum": 5,
+                              "description": "The first step: overrides the depth's revisions (fast 2, thorough 4)."},
+            "state": {"type": "object", "description": "The state the last step returned."},
+            "reply": {"type": "string", "description": "The model's reply to the last step's messages."}}},
     },
     {
         "name": "scale_graph_compute",
@@ -1180,7 +1231,8 @@ class ScaleToolkit:
                                       evidence_index=self._index(path, doc) if path else None, answer=answer)
 
     def _scale_render_answer(self, claims: list, lead: str, document: dict | None = None, path: str | None = None,
-                             limits: str | None = None, domain: str | None = None) -> dict:
+                             limits: str | None = None, domain: str | None = None, style: str = "table",
+                             lead_claims: list | None = None) -> dict:
         from . import answering
         if document is not None and path:
             raise ScaleError("give a document or a path, not both")
@@ -1188,7 +1240,8 @@ class ScaleToolkit:
         search = (lambda q, k, mode, before: self._scale_search(q, path, k=k, mode=mode, published_before=before)) \
             if path else None
         return answering.render_answer(doc, claims, lead, limits, spec=self._doc_spec(doc, domain), search=search,
-                                       evidence_index=self._index(path, doc) if path else None)
+                                       evidence_index=self._index(path, doc) if path else None, style=style,
+                                       lead_claims=lead_claims)
 
     def _scale_pattern(self, name: str | None = None, params: dict | None = None) -> dict:
         from . import answering
@@ -1381,6 +1434,30 @@ class ScaleToolkit:
             from .modelview import pack_search
             return pack_search(res, doc)
         return res
+
+    def _scale_ask(self, question: str, document: dict | None = None, path: str | None = None, model: str | None = None,
+                   depth: str = "fast", max_revisions: int | None = None, format: str = "json") -> dict:
+        from . import ask
+        if (document is None) == (not path):
+            raise ScaleError("give a document or a path, one of them")
+        if format not in ("json", "markdown"):
+            raise ScaleError(f"format is json or markdown, not {format!r}")
+        out = ask.ask(document if document is not None else path, question, model, depth=depth,
+                      max_revisions=max_revisions, toolkit=self)
+        return {"question": question, "markdown": out["answer"]} if format == "markdown" else out
+
+    def _scale_ask_step(self, document: dict | None = None, path: str | None = None, question: str | None = None,
+                        depth: str = "fast", max_revisions: int | None = None, state: dict | None = None,
+                        reply: str | None = None) -> dict:
+        from . import ask
+        if (document is None) == (not path):
+            raise ScaleError("give a document or a path, one of them")
+        graph = document if document is not None else path
+        if state is None:
+            return ask.prepare(graph, question or "", depth=depth, max_revisions=max_revisions, toolkit=self)
+        if not isinstance(reply, str):
+            raise ScaleError("give the model's reply to the last step's messages")
+        return ask.step(graph, state, reply, toolkit=self)
 
     def _scale_graph_compute(self, op: str, params: dict | None = None, document: dict | None = None,
                              path: str | None = None, domain: str | None = None, viewer: list | None = None,

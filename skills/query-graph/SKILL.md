@@ -55,6 +55,18 @@ human-review:
 
 A generated explanation is a presentation of the retrieved evidence, not a replacement for it.
 
+## Fast path: scale ask
+
+For a lookup, a list one plan returns or a comparison one plan makes, `scale ask <graph> "<question>"` (`scale call ask`)
+answers in a few model calls: code builds the context (evidence hits, the graph's schema digest, worked plans), the model
+writes one plan, SCALE's executor runs it (revised with `scale graph explain`'s diagnostics when it fails or finds
+nothing), and the answer is written from the rows as typed claims, checked by code; an empty result is an absence with
+what was searched. `--depth thorough` gives it more context and revisions and a second retrieval route before an
+absence. Its answer is in the cited form (a lead, bullets with numbered citations, a Limits line with the result's
+counts, numbered sources); read its check and **How it was answered** before giving the answer. For discovery, an exhaustive
+list or an absence across routes, ambiguous names and proposals, follow the procedure below (docs/answering.md,
+"scale ask").
+
 ## Procedure
 
 Start from the one-page reference, `docs/plan-cheatsheet.md` (a plan, the reasoning constructs, the answering
