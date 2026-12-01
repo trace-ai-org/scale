@@ -444,15 +444,18 @@ export function addSource(env) {
     show(`<p class="gx-subtle">Merging ${esc(it.name)}…</p>`);
     let staged = "";
     try {
-      let b64 = it.b64, name = it.name;
-      if (it.kind === "bundle") {                    // a knowledge-graph bundle, read here, merged as a graph
-        const doc = await env.readBundleDoc(it.file);
-        b64 = bytesToB64(new TextEncoder().encode(JSON.stringify(doc)));
-        name = `${stemOf(it.name)}.json`;
+      let res;
+      if (it.kind === "bundle") {                    // a knowledge-graph bundle: the scale-catal document it ships, merged
+        const d = await env.readBundleDocument(it.file);
+        if (!d) throw new Error("this bundle ships no scale-catal document (scale graph export --to kg-bundle --with-document makes one that does): its own graph is a display form, its values converted to the format's units, so it is not merged; Open a graph or bundle shows it");
+        show(`<p class="gx-subtle">Merging ${esc(it.name)}: its scale-catal document (${esc(d.manifest.scale_document.nodes ?? "?")} records, ${esc(d.manifest.scale_document.links ?? "?")} links)…</p>`);
+        res = await lab("bundle", { gid: l.id, name: it.name, text: d.text, rights_yaml: d.rights,
+          about: { bundle_id: d.manifest.bundle_id || null, version: d.manifest.version || null, file: d.name } });
+      } else {
+        const s = await lab("stage", { gid: l.id, name: it.name, data_b64: it.b64 });
+        staged = s.file;
+        res = await lab("graph", { gid: l.id, file: s.file, write: true });
       }
-      const s = await lab("stage", { gid: l.id, name, data_b64: b64 });
-      staged = s.file;
-      const res = await lab("graph", { gid: l.id, file: s.file, write: true });
       if (!["merged", "unchanged"].includes(res.status)) throw new Error(res.status === "invalid" ? `it does not validate (${(res.validation?.first_errors || []).map((e) => e.message).slice(0, 2).join("; ")})` : `not merged (${res.status})`);
       await refresh(l);
       settle(it, res.status === "merged" ? "added" : "unchanged", { res, what: `${res.added || 0} records and links added`, why: "" });

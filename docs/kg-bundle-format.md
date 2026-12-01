@@ -13,9 +13,12 @@ lossless original; a bundle is an export of it.
 ├── CHANGELOG.md       one "## <version>" entry per release
 ├── SHA256SUMS         digest of every file except itself and validation.json
 ├── validation.json    the format validator's report for this exact bundle (written when it seals the bundle)
-└── kg/
-    ├── schema.json    the bundle schema: node and edge types, typed properties, `extends` naming scale-catal
-    └── graph.json     the graph, node-link JSON
+├── kg/
+│   ├── schema.json    the bundle schema: node and edge types, typed properties, `extends` naming scale-catal
+│   └── graph.json     the graph, node-link JSON
+└── scale/             with --with-document only: the scale-catal document, lossless, for SCALE
+    ├── graph.json     the document the bundle is made of, as the bundle's audience sees it (canonical JSON)
+    └── rights.yaml    the rights of the sources it quotes
 ```
 
 A source text ships under `text/` only when its licence allows redistribution (`--text ID=FILE:LICENCE`). The zip is
@@ -84,8 +87,35 @@ The mapping from scale-catal to the bundle (ids, units, evidence, statements, ac
 docstring of `tools/kgbundle.py`, and the export skill (`skills/export-graph/SKILL.md`) says when to choose
 a bundle over the native document.
 
+## A bundle that carries its scale-catal document
+
+The format's graph is a display form: values are converted to one unit per property, intervals, notes and passages are
+left out, and ids are the bundle's own. A SCALE reader that must keep everything (a private graph, catal-commons)
+needs the document itself, so `--with-document` ships it beside the format's graph:
+
+```bash
+scale graph export G --to kg-bundle --public --with-document --out DIR --bundle-id ID --version 1.0.0
+```
+
+`scale/graph.json` is the scale-catal document the bundle was made of, filtered for the bundle's audience (as the
+format's graph is), and `scale/rights.yaml` holds the rights of the sources it quotes, from the graph's own rights file.
+Every quote must be within its source's cap, or nothing is written (`scale evidence cap` first). `bundle.json` names
+both files in `scale_document`, with the document's schema version, counts and sha256, and SHA256SUMS seals them.
+A platform that reads the format ignores the folder; an export without the flag leaves no earlier `scale/` behind.
+
+**Into the graph explorer, and on to catal-commons.** *Add a source* reads a dropped bundle's `scale/graph.json` (its
+sha256 checked) and merges it, with its rights, into a private graph (`pagelab.bundle`, the code of `scale add-source
+--merge`); a document of an older schema version is moved up to the private graph's first, one of a newer version is
+refused. A bundle without the document is not merged (its graph is a display form); *Open a graph or bundle* shows
+it. Made with access Public, the private graph can be contributed: *Contribute* commits one file per source under
+`graphs/catal-commons/incoming/` in one commit of the reader's fork and opens the pull request, every quote withheld,
+and the commons intake folds all of them into one fold pull request (`graphs/catal-commons/incoming/README.md`). The
+intake takes every contributed source as in copyright, so no quote reaches the commons: a source in the public domain
+or under an open licence has its quotes restored by a person who records its rights there (`scale evidence
+rehydrate`).
+
 ## Bundles in this repository
 
 | bundle | version | graph | edges | notes |
 |---|---|---|---:|---|
-| — | — | — | — | None is kept in the repository. The full methanol graph is `graphs/methanol-synthesis-pre1966/`, with no quoted text of a source in copyright. `scale graph export graphs/methanol-synthesis-pre1966 --to kg-bundle` makes one of it. |
+| — | — | — | — | None is kept in the repository. The full methanol graph is `graphs/methanol-synthesis-pre1966/`, with no quoted text of a source in copyright. `scale graph export graphs/methanol-synthesis-pre1966 --to kg-bundle --public --with-document --bundle-id methanol-synthesis-pre1966 --out methanol-synthesis-pre1966_v1.0.0` makes one of it that seeds catal-commons through the graph explorer (above), zipped with the folder at its top. |

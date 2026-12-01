@@ -3415,6 +3415,6 @@
       "target": "ex:msyn/person/robert-roberts"
     }
   ],
-  "schema_version": "0.8.2",
+  "schema_version": "0.8.4",
   "source": "ex:msyn/source/10.1038-1841061a0"
 }

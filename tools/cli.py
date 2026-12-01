@@ -387,9 +387,14 @@ def cmd_graph_export(args):
         bid = args.bundle_id or (doc["graph"].get("graph_id") or "scale-catal").split(":")[-1].replace("/", "-")
         lineage = _bundle_lineage(args)
         unshipped: list[str] = []
+        document = None
+        if args.with_document:           # the scale-catal document too, with the rights of the sources it quotes
+            from . import rights
+            rf = rights.rights_file(args.file)
+            document = (load_yaml(rf) or {}) if rf else {"sources": {}}
         m = kgbundle.export(doc, spec, Path(args.out), bid, lineage.pop("version"), texts or None, created=args.created,
                           access=access, keep_less_open=args.keep_less_open, unshipped=unshipped, title=args.title,
-                          **lineage)
+                          document=document, **lineage)
         kgbundle.seal(Path(args.out))
         if m["export_report"].get("access_warning"):
             print(f"scale: warning: {m['export_report']['access_warning']}", file=sys.stderr)
@@ -1791,6 +1796,9 @@ def build_parser() -> argparse.ArgumentParser:
                     "does, it fills bundle.json's corpus block")
     sp.add_argument("--title", help="kg-bundle: the bundle's title, which a host shows as the graph's name (default: the "
                     "graph's title when it has at most 40 characters, else its leading words)")
+    sp.add_argument("--with-document", action="store_true", help="kg-bundle: ship the scale-catal document too (scale/graph.json, "
+                    "as the bundle's audience sees it, with scale/rights.yaml), lossless, which SCALE's graph explorer merges "
+                    "into a private graph (Add a source); its quotes must be within their sources' caps")
     sp = add("describe", cmd_graph_describe, "labels and edge types with their properties (what a curator may use)", gr)
     sp.add_argument("names", nargs="*", help="labels or edge types (default: all)"); sp.add_argument("--domain", dest="profile", help="whose checklist to show (catalysis): its items and `when` cases next to each label")
     sp.add_argument("--spec"); out_opts(sp)

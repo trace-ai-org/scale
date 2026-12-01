@@ -8,7 +8,9 @@ is contributed to a parts folder (docs/graph-parts.md) in four steps, all determ
    (letters and digits only, any case) and year. A match is the answer, and nothing is written.
 2. **Ids.** The source's records move into the folder's namespace (``<ns>/source/<slug>``, ``<ns>/<slug>/…``), and
    every other record of its namespace too (shared records: species, reactions). The steward and project the one-source
-   graph names are left out: the folder has its own. Every string equal to a moved id is rewritten, so references in
+   graph names are left out: the folder has its own; so are the project and institutions a record's own stewardship
+   names (a graph merged into a reader's private graph on the way keeps them there), the record staying public. Every
+   string equal to a moved id is rewritten, so references in
    properties and evidence follow.
 3. **Rights.** The source's rights entry joins the folder's ``rights.yaml``, and its quotes are capped again under the
    folder's limits (``limits: 0`` in graphs/: no quoted text of a source in copyright, kept as sha256 and length).
@@ -78,8 +80,9 @@ def sources_of(doc: dict) -> list[dict]:
 
 def contribution_files(doc: dict) -> dict:
     """A graph of up to several sources as the intake takes it, one graph per source (``scale graph split``): each
-    source's own records and links, with the shared records of its own namespace its links reach (species, reactions,
-    people). Records of another namespace (a data file read on its own, the graph's project and lab) belong to no
+    source's own records and links, with the shared records of its own namespace its links reach or its values name
+    (species, reactions, people) and those links between shared records reach from them, each with the evidence that source gives only (another source's evidence on it comes in that source's
+    file). Records of another namespace (a data file read on its own, the graph's project and lab) belong to no
     source and are left out, counted. Returns {files: [{slug, doc}], left_out: {count, labels}}."""
     from collections import Counter
     from . import graphparts
@@ -91,14 +94,49 @@ def contribution_files(doc: dict) -> dict:
         ns = part["source"].split("/source/", 1)[0] + "/"
         own = {n["id"] for n in part["nodes"]}
         reach = {e[k] for e in part["links"] for k in ("source", "target")} - own
+        reach |= graphparts._strings([{k: v for k, v in (r.get("props") or {}).items() if k != "evidence"}
+                                      for r in part["nodes"] + part["links"]])        # a value's target, a species named
         keep = {i for i in reach if i in shared and i.startswith(ns)}
+        while True:                                  # and what links between shared records reach from those
+            more = {e["target"] for e in parts["shared"]["links"] if e["source"] in keep
+                    and e["target"] in shared and e["target"].startswith(ns)} - keep
+            if not more:
+                break
+            keep |= more
         nodes = part["nodes"] + [shared[i] for i in sorted(keep)]
         ids = own | keep
-        links = [e for e in part["links"] + parts["shared"]["links"] if e["source"] in ids and e["target"] in ids]
+
+        def mine(r: dict) -> dict:                   # a shared record keeps the evidence of this source's records only
+            ev = (r.get("props") or {}).get("evidence")
+            if not ev or r["id"] in own:
+                return r
+            props = {k: v for k, v in r["props"].items() if k != "evidence"}
+            kept = [e for e in ev if isinstance(e, dict) and e.get("source") in own]
+            return {**r, "props": {**props, "evidence": kept} if kept else props}
+        nodes = [mine(n) for n in nodes]
+        links = [mine(e) for e in part["links"] + parts["shared"]["links"] if e["source"] in ids and e["target"] in ids]
         used |= ids
         files.append({"slug": slug, "doc": {**header, "nodes": nodes, "links": links}})
     out = [n for n in doc.get("nodes") or [] if n["id"] not in used]
     return {"files": files, "left_out": {"count": len(out), "labels": dict(Counter(n["label"] for n in out))}}
+
+
+# How a graph leaves a reader's browser for catal-commons (site/worker.js): every quote withheld, whatever the source's
+# licence, since nobody verified it; the intake takes it as in copyright too.
+BROWSER_RIGHTS = {"class": "in_copyright", "licence": "not verified", "quote_chars": 0, "source_chars": 0,
+                  "basis": "contributed from a reader's browser"}
+
+
+def contribution(doc: dict) -> dict:
+    """The graph as the graph explorer's Contribute sends it (site/worker.js): :func:`contribution_files`, each file
+    with every quote withheld (kept as sha256 and length). Returns {files: [{slug, doc, withheld}], left_out}."""
+    split = contribution_files(doc)
+    files = []
+    for f in split["files"]:
+        sid = sources_of(f["doc"])[0]["id"]
+        capped, rep = rights.cap(f["doc"], {sid: dict(BROWSER_RIGHTS)})
+        files.append({"doc": capped, "withheld": rep["withheld"], "slug": f["slug"]})
+    return {"files": files, "left_out": split["left_out"]}
 
 
 def find(doc: dict, parts: dict, folder: str | Path | None = None) -> list[dict]:
@@ -186,18 +224,8 @@ def _rights_text(path: Path, sid: str, entry: dict) -> str:
 def _at_version(doc: dict, want: str | None, repo) -> dict:
     """The document at the folder's schema version: migrated up when it pins an older one; refused when it pins a
     newer one (moving the folder to it is a person's decision: scale graph migrate)."""
-    from .pgraph_migrate import raise_version, route
-    from .versions import parse_version
-    have = (doc.get("graph") or {}).get("schema_version")
-    if have == want or not want:
-        return doc
-    if have and parse_version(have) > parse_version(want):
-        raise ScaleError(f"the graph pins scale-catal {have}, the folder {want}: the folder moves to {have} first "
-                         f"(scale graph migrate), or curate the source under {want} (scale source start --version {want})")
-    if route(have, want) is None:
-        raise ScaleError(f"the graph pins scale-catal {have}; there is no migration path to the folder's {want}")
-    spec = pgraph.load_spec(pgraph.spec_for(repo, want, None, None))
-    return raise_version(doc, want, spec)[0]
+    from .pgraph_migrate import up_to
+    return up_to(doc, want, repo, "the graph", "the folder")[0]
 
 
 LEDGER = "contributors.yaml"
@@ -337,6 +365,19 @@ def _ledger_text(folder: Path, contributor: str, slug: str, on: str, records: di
     return head + dump_yaml({"contributions": rows})
 
 
+def _unstewarded(r: dict) -> dict:
+    """A public record as the commons holds it: without the project and institutions its own stewardship named (who
+    kept it before, a graph it was merged into on the way, whose records the commons does not hold); the commons'
+    header names its own, and the record stays public. A stewardship left with nothing but public access goes."""
+    props = r.get("props")
+    st = props.get("stewardship") if isinstance(props, dict) else None
+    if not isinstance(st, dict) or not ({"project", "contributed_by"} & set(st)):
+        return r
+    rest = {k: v for k, v in st.items() if k not in ("project", "contributed_by")}
+    props = {k: v for k, v in props.items() if k != "stewardship"}
+    return {**r, "props": {**props, "stewardship": rest} if rest and rest != {"access": "public"} else props}
+
+
 def contribute(doc: dict, folder: str | Path, entry: dict, repo: str | Path | None = None,
                contributor: str | None = None, on: str | None = None) -> dict:
     """The files that add a one-source graph to a parts folder (module docstring), or the matches that show it is
@@ -357,27 +398,35 @@ def contribute(doc: dict, folder: str | Path, entry: dict, repo: str | Path | No
     ns = _namespace(parts)
     doc = _at_version(doc, (parts["header"].get("graph") or {}).get("schema_version"), repo)
     src = sources_of(doc)[0]
-    old_ns, slug = src["id"].split("/source/", 1)
+    old_ns, given = src["id"].split("/source/", 1)
+    # the part's file name: the slug as it is, or made one (a DOI's parentheses, capitals: lower-case letters, digits,
+    # . _ -), its records' ids following it
+    slug = re.sub(r"[^a-z0-9._-]+", "-", given.lower()).lstrip("._-").rstrip("-")
     if not re.fullmatch(r"[a-z0-9][a-z0-9._-]*", slug):
-        raise ScaleError(f"the source's slug {slug!r} is not a file name (lower-case letters, digits, . _ -)")
+        raise ScaleError(f"the source's slug {given!r} makes no file name (lower-case letters, digits, . _ -)")
     if slug in parts["sources"]:
         raise ScaleError(f"{graphparts.part_path(folder, f'sources/{slug}.json')} exists but holds another source; "
                          "rename the contribution's slug")
     head = (doc.get("graph") or {}).get("stewardship") or {}
     drop = {head.get("project"), *(head.get("contributed_by") or [])} - {None}
     ids = {}
+
+    def moved_id(rid: str) -> str:                  # into the folder's namespace, under the part's slug
+        rest = rid[len(old_ns):]
+        return ns + (f"/{slug}/{rest[len(given) + 2:]}" if rest.startswith(f"/{given}/") else rest)
     for n in doc["nodes"]:
         if n["id"] in drop:
             continue
         if n["id"] == src["id"]:
             ids[n["id"]] = f"{ns}/source/{slug}"
         elif n["id"].startswith(old_ns + "/"):
-            ids[n["id"]] = ns + n["id"][len(old_ns):]
+            ids[n["id"]] = moved_id(n["id"])
     for lk in doc["links"]:
         if lk["id"].startswith(old_ns + "/"):
-            ids[lk["id"]] = ns + lk["id"][len(old_ns):]
-    moved = _rename({"nodes": [n for n in doc["nodes"] if n["id"] not in drop],
-                     "links": [lk for lk in doc["links"] if lk["source"] not in drop and lk["target"] not in drop]}, ids)
+            ids[lk["id"]] = moved_id(lk["id"])
+    moved = _rename({"nodes": [_unstewarded(n) for n in doc["nodes"] if n["id"] not in drop],
+                     "links": [_unstewarded(lk) for lk in doc["links"] if lk["source"] not in drop and lk["target"] not in drop]},
+                    ids)
     sid = ids[src["id"]]
     entry = {k: v for k, v in entry.items() if k in ("class", "licence", "basis", "text_chars")}
     rpath = folder / "rights.yaml"

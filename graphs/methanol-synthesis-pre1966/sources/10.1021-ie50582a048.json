@@ -7412,6 +7412,6 @@
       "target": "ex:msyn/person/s-portalski"
     }
   ],
-  "schema_version": "0.8.2",
+  "schema_version": "0.8.4",
   "source": "ex:msyn/source/10.1021-ie50582a048"
 }
