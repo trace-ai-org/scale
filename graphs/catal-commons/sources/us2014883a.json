@@ -1,0 +1,3486 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/source/us2014883a",
+      "label": "Source",
+      "props": {
+        "name": "Methanol manufacture and catalyst therefor",
+        "kind": "patent",
+        "date_basis": "granted",
+        "description": "Published 1935-09-17 (grant date printed on the patent (agrees with the USPTO issue-year table)); in scope: before the 1966-01-01 cutoff. Text: 2 pages ocr (tesseract 5.5.3 (eng, 300 dpi, 2 columns)). Text not redistributed.",
+        "identifiers": {
+          "patent": "US2014883A"
+        },
+        "licence": "US patent; not subject to copyright",
+        "origin": "curated",
+        "published_on": "1935-09-17",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "Methanol manufacture and catalyst therefor",
+        "url": "https://patents.google.com/patent/US2014883A",
+        "year": 1935
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/catalyst/claimed-zn-cr-oxides-free-cu",
+      "label": "Catalyst",
+      "props": {
+        "name": "zinc and chromium oxides with finely divided free copper, Zn:Cu 2 to 4½ atoms : 1",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:0fa4800c7be147fdc3078d06033500aaf1037a8232fa78ce66046d27725160f7 chars:103",
+            "passage": "us2014883a/p2/5",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "'44%' is the OCR of 4½ (claims 2-4 print '4144', '4%4'); quote withheld: sha256:160df22f73796e7fb646effe1a526206b9e9776e16fec42ac3ead4ca51e8218d chars:84",
+            "passage": "us2014883a/p2/5",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "agreement": "no_ocr",
+            "locator": "p. 2, claim 1",
+            "note": "transcription withheld: sha256:710e330880431ff7c0cbfea5c766791f5d41df2461c424d1ca598ea6b83363f2 chars:37; second_reading withheld: sha256:43d6aabe6fa4333db3d900f6d9faf28d3bfef4a6a9c463c298a1a83c7fe84715 chars:125",
+            "reading": "vision_ocr",
+            "region": [
+              0.57,
+              0.345,
+              0.95,
+              0.365
+            ],
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "generality": "kind",
+        "properties": {
+          "zn_cu_atom_ratio": {
+            "status": "present",
+            "as_reported": "of the order of 2 to 4½ atoms of zinc to one atom of copper",
+            "lower": 2,
+            "note": "upper limit printed 4½ in claims 1-4, read on the page image (re-curation 2026-09-29); OCR renders it '44%', '4144', '4%4'",
+            "qualifier": "approximate",
+            "unit": "1",
+            "upper": 4.5
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/catalyst/cu-zn-patent-1908696",
+      "label": "Catalyst",
+      "props": {
+        "name": "copper-zinc catalyst of Patent No. 1,908,696 (no chromium)",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:fc66566b44d0d19a8f57386160e683c43ef791e1033adcb774ad7a230e027821 chars:110",
+            "passage": "us2014883a/p1/2",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6a6ee6d81e32b237f099ed70d132ce480159be8ecac1dec65deb9391d2b6aa98 chars:81",
+            "passage": "us2014883a/p1/2",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "generality": "kind",
+        "note": "the patentee's own earlier Patent No. 1,908,696 ('1,908,696, issued May 16, 1983' in the OCR); only what this patent says of it is recorded"
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/catalyst/zn-cu-cr-high-cr",
+      "label": "Catalyst",
+      "props": {
+        "name": "Zn45Cu10Cr45 catalyst",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:08c1eb0d230b4d7c002c0979a7e3770abb95164e264910cc82de736a16f2d340 chars:128",
+            "passage": "us2014883a/p1/5",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 1, right column, lines 9-11",
+            "note": "subscripts 45, 10, 45 read on the page image (OCR 'ZnaCuiCras'/'Zn4sCuioCras'); the trailing '10' is a line number; second_reading withheld: sha256:b056d9ced02fcc921da385fe68ebd8f207ae2d786937cdfff586cf85f8365fd3 chars:167; transcription withheld: sha256:829a4cd295b6139908ea51f58bdf2eb6fa97f7b275ec334c169782929c5bdbcf chars:167",
+            "reading": "vision_ocr",
+            "region": [
+              0.44,
+              0.4,
+              0.95,
+              0.44
+            ],
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "generality": "kind",
+        "nominal_formula": "Zn45Cu10Cr45",
+        "note": "formula read on the page image (re-curation 2026-09-29) as Zn45Cu10Cr45; OCR renders it 'ZnaCuiCras'. The formula gives the metals only (atomic proportions)"
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/catalyst/zn-cu-cr-improved",
+      "label": "Catalyst",
+      "props": {
+        "name": "improved zinc-copper-chromium catalyst (chromium added to a copper-zinc catalyst)",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:85ef664f73e0f20e5c93dfaf549b87c7237c7d19447fbc7a7838cb2b66c54c4d chars:144",
+            "passage": "us2014883a/p1/3",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a6bcf27cfd4c7e6ba1177507d21d3c2d3acb16e1fb00e830cf816c17ff2bb48f chars:43",
+            "passage": "us2014883a/p2/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "generality": "kind",
+        "note": "'copper-zine' reads 'copper-zinc'"
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/catalyst/zn-cu-without-chromium",
+      "label": "Catalyst",
+      "props": {
+        "name": "similar zinc-copper catalyst without the chromium",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:fce7bfafe07d09389341f3a59550d7840bb53a5c78f1f1f6e5571bee49077a8a chars:69",
+            "passage": "us2014883a/p1/5",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/catalyst/zn5-cu1-weight",
+      "label": "Catalyst",
+      "props": {
+        "name": "zinc-copper catalyst, 5 parts Zn : 1 part Cu by weight",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'29.' is a line number; quote withheld: sha256:3114237b55c56317f0aadc255cd3ffc6016675f30d0302b0164a7d10e1c98f4d chars:152",
+            "passage": "us2014883a/p1/6",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/catalyst/zn60cu30cr10",
+      "label": "Catalyst",
+      "props": {
+        "name": "Zn60Cu30Cr10 catalyst",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR 'ZnsoCuz0Crio' reads Zn60Cu30Cr10 (sixty, thirty, ten atoms as spelled out); '2 catalyst' reads 'a catalyst'; '45' is a line number; quote withheld: sha256:efebcb02ed89b0a66a6e3dabecc04f6d1edc805228cb7f0438e9c2d1015014cb chars:153",
+            "passage": "us2014883a/p1/3",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "agreement": "disagree",
+            "locator": "p. 1, left column, line 45",
+            "note": "leading '5' is the cut-off line number 45 (the patent's margin line number is not part of the text); transcription withheld: sha256:522307b9dbfa34b0362f175ec00a8e31ffc072c452a6a1c637dbca3c5a5f936e chars:42; second_reading withheld: sha256:ae687e1a9669ede28ee9f87bf8fc900670e3a4e30bcae1b4212415e3cde72c8c chars:117",
+            "reading": "vision_ocr",
+            "region": [
+              0.05,
+              0.808,
+              0.45,
+              0.826
+            ],
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "generality": "kind",
+        "nominal_formula": "Zn60Cu30Cr10",
+        "note": "the formula gives the metals only; the non-metallic constituents vary with treatment"
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/avoid-sulfur-halides",
+      "label": "Claim",
+      "props": {
+        "name": "avoid sulfur and halides; the catalysts are halide-free",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ef3b2a7faaacb70229c614d7c150c4c051ea1be70ba9be0a928ccae76334e80d chars:109",
+            "passage": "us2014883a/p2/3",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:04c48a0b2f9c813ed3bf59cce69793e209b10f96a20615eded92ef005dba6f4a chars:121",
+            "passage": "us2014883a/p2/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Impurities that may have a deleterious effect are to be avoided, such as sulphur (free or combined) and the halides; the improved catalysts are halide-free."
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/chromium-addition-routes",
+      "label": "Claim",
+      "props": {
+        "name": "chromium by coprecipitation or by precipitation on a Zn-Cu catalyst",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:d4a5dc0facf6da3b81ef30edd13616088c2391b87886b6208237a015232361ff chars:166",
+            "passage": "us2014883a/p1/6",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:78d54cb7cb4da5de6f27e50f41013291c09affe2f7f0916084af957b99a0a2a6 chars:130",
+            "passage": "us2014883a/p1/6",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Chromium may be coprecipitated with zinc and copper from a solution of all three metals by alkalies or alkali carbonates, or precipitated as carbonate, hydroxide or other compound on a previously made zinc-copper catalyst."
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/chromium-less-active",
+      "label": "Claim",
+      "props": {
+        "name": "chromium makes the catalyst more heat-stable but somewhat less active",
+        "claim_kind": "causal",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:4a2ad2a19a837bfef7d900abb5b4a40818faf8a8280ace5b67086d19a104627b chars:154",
+            "passage": "us2014883a/p1/5",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Adding chromium to a zinc-copper catalyst renders it more stable under heat but in general tends to make it somewhat less active."
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/chromium-stabilizes",
+      "label": "Claim",
+      "props": {
+        "name": "chromium retards loss of activity and stabilizes against heat",
+        "claim_kind": "causal",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:2d4c3b253de818a4c15c183325c91852d89fc45fa29cd83a0c60f9de098d7873 chars:144",
+            "passage": "us2014883a/p1/3",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c4cd64c2f86c5445fa55137ddab83475135a4d4bdf9aa846fa16d5189194b049 chars:60",
+            "passage": "us2014883a/p1/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Adding a chromium compound to a copper-zinc catalyst considerably retards its loss of activity and stabilizes it to the action of heat; chromium may be added in various ways and in widely varying amounts."
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/copper-air-stable",
+      "label": "Claim",
+      "props": {
+        "name": "copper so produced does not deteriorate in air",
+        "claim_kind": "finding",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:35fceb9ab48d2250f9a9898a83c32b94059fe7d060c62e658d683835bf875edc chars:67",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Copper produced by the method described does not deteriorate if exposed to air."
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/cu-zn-decline",
+      "label": "Claim",
+      "props": {
+        "name": "copper-zinc catalyst declines gradually in yield, more when overheated",
+        "claim_kind": "finding",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6a6ee6d81e32b237f099ed70d132ce480159be8ecac1dec65deb9391d2b6aa98 chars:81",
+            "passage": "us2014883a/p1/2",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:9322ed5acdf0d093967b0b6a6f7039053d7a9ce40c970ed583c0ef7f3e776f33 chars:65",
+            "passage": "us2014883a/p1/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The copper-zinc catalyst of Patent 1,908,696 shows a gradual decline in yield even at normal operating temperature; the decline is more pronounced if the catalyst is overheated."
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/formula-convention",
+      "label": "Claim",
+      "props": {
+        "name": "composition formulas give atomic proportions of the metals only",
+        "claim_kind": "other",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a33c931604fc9fb73f4a7e3c70911bb9fa8849b1d6b0cbeaa611626fcc787899 chars:83",
+            "passage": "us2014883a/p1/3",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:f447d5510f1fa41b605dca2bfcd0b2596c282686bf904366f683d5bb5a2b2681 chars:156",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Catalyst compositions are expressed in atomic proportions of the metals; the formula does not indicate the non-metallic constituents, which vary with the treatment."
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/high-cr-activation",
+      "label": "Claim",
+      "props": {
+        "name": "Zn45Cu10Cr45 less active, very heat resistant, activity rises on long heating",
+        "claim_kind": "finding",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:148418848db54912b9f966e09793d02b0622655d6b01011a00e32fdc7e4e13fb chars:144",
+            "passage": "us2014883a/p1/5",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'7' is a line number; 'overating' reads 'operating'; quote withheld: sha256:d011a4820a295ba0df3b7442bfe5b8337775adef6f0fae1029aea0b5fe4134c8 chars:114",
+            "passage": "us2014883a/p1/5",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 1, right column, lines 9-11",
+            "note": "subscripts 45, 10, 45 read on the page image (OCR 'ZnaCuiCras'/'Zn4sCuioCras'); the trailing '10' is a line number; second_reading withheld: sha256:b056d9ced02fcc921da385fe68ebd8f207ae2d786937cdfff586cf85f8365fd3 chars:167; transcription withheld: sha256:829a4cd295b6139908ea51f58bdf2eb6fa97f7b275ec334c169782929c5bdbcf chars:167",
+            "reading": "vision_ocr",
+            "region": [
+              0.44,
+              0.4,
+              0.95,
+              0.44
+            ],
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A catalyst of the composition Zn45Cu10Cr45 is considerably less active but very resistant to elevated temperatures; its activity increases and reaches a maximum only after heating for a long period at 100 to 200 C above its optimum operating temperature."
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/large-chromium-coprecipitation",
+      "label": "Claim",
+      "props": {
+        "name": "over 20 atomic % chromium: simultaneous precipitation",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:e17a0d812fda78f1fbf836783f505af75870e2c6d152977e1ed214e11778527c chars:183",
+            "passage": "us2014883a/p2/2",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:65e2a531ff8c6f194375d43974ba4d56fec6853c67490405d0d084cc8d1422a0 chars:73",
+            "passage": "us2014883a/p2/2",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "For more than twenty atomic percent chromium the preferred method is to precipitate zinc, copper and trivalent chromium simultaneously as hydroxides, carbonates or other salts that decompose easily on heating to the oxides; the method may also be used for small chromium contents."
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/low-temperature-activity",
+      "label": "Claim",
+      "props": {
+        "name": "catalyst produces methanol at as low as 200 C",
+        "claim_kind": "finding",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:9c0de8a557ec55a6ea9263f9dc91aea963c95397f22255750ace802e234e65b7 chars:152",
+            "passage": "us2014883a/p2/4",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A catalyst produced as described is so active that it produces methanol in appreciable quantities at temperatures as low as 200 C with 2600 pounds per sq. in. and an approximately 2:1 hydrogen:carbon monoxide gas."
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/nitrates-preferred",
+      "label": "Claim",
+      "props": {
+        "name": "precipitation preferably from mixed nitrates",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:49996a135acf4e67884435bbca1a826458fd1da5c8a88ad0bfd8b64b8b09cb20 chars:142",
+            "passage": "us2014883a/p2/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Precipitation is preferably effected from a solution of the mixed nitrates, though other soluble salts of the metals may be used."
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/object-stable-catalyst",
+      "label": "Claim",
+      "props": {
+        "name": "object: rapid methanol production with a highly stabilized catalyst",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:3ee2eb1b4eb0b3d3c679e5003b6d1e5b189e8872e4acf9728ffe168e19412888 chars:119",
+            "passage": "us2014883a/p1/1",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The object of the invention is the production of methanol at a rapid rate by means of a highly stabilized catalyst."
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/patent-claim-1",
+      "label": "Claim",
+      "props": {
+        "name": "claim 1: methanol process over Zn/Cr oxides + free Cu, Zn:Cu 2-4½",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:8fcbe75f1ef56c81afeffa17c5082dbe29399d3e35bc8f85ced392b6bd21c693 chars:174",
+            "passage": "us2014883a/p2/4",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:0fa4800c7be147fdc3078d06033500aaf1037a8232fa78ce66046d27725160f7 chars:103",
+            "passage": "us2014883a/p2/5",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "agreement": "no_ocr",
+            "locator": "p. 2, claim 1",
+            "note": "transcription withheld: sha256:710e330880431ff7c0cbfea5c766791f5d41df2461c424d1ca598ea6b83363f2 chars:37; second_reading withheld: sha256:43d6aabe6fa4333db3d900f6d9faf28d3bfef4a6a9c463c298a1a83c7fe84715 chars:125",
+            "reading": "vision_ocr",
+            "region": [
+              0.57,
+              0.345,
+              0.95,
+              0.365
+            ],
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The method of producing methanol by passing hydrogen and a carbon oxide, at a pressure substantially above atmospheric and a temperature substantially above 200 C, over a catalyst essentially an intimate mixture of zinc and chromium oxides and finely divided free copper, with 2 to 4½ atoms of zinc per atom of copper."
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/patent-claim-2",
+      "label": "Claim",
+      "props": {
+        "name": "claim 2: catalyst of free Cu with Zn and Cr oxygen compounds",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:47db7695c388aa562d517fdf489ca6417ed9502188b9a72374fcdfb4122c6465 chars:155",
+            "passage": "us2014883a/p2/5",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "agreement": "no_ocr",
+            "locator": "p. 2, claim 2",
+            "note": "transcription withheld: sha256:ff4460963af3247e75aa33dde4d21568f54348a14c8328136e71ece20590d507 chars:36; second_reading withheld: sha256:f28fe3b69ac4de5ddda1a10d46ee52a7e3698c01f3d9e350c436e43c536d1439 chars:117",
+            "reading": "vision_ocr",
+            "region": [
+              0.57,
+              0.413,
+              0.95,
+              0.432
+            ],
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A methanol catalyst comprising essentially intimately mixed finely divided free copper and oxygen compounds of zinc and chromium, with 2 to 4½ atoms of zinc per atom of copper."
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/patent-claim-3",
+      "label": "Claim",
+      "props": {
+        "name": "claim 3: as claim 2, copper so finely divided as to be purplish",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:aea51bb9ed4554e2b7f9207b8f2ad32124ab03bc003f02a59766852842937a86 chars:148",
+            "passage": "us2014883a/p2/5",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "agreement": "no_ocr",
+            "locator": "p. 2, claim 3",
+            "note": "transcription withheld: sha256:cc0253bd66a4140e0fc9ce12d9e5984f2fb40d0977e044a42475a077855787b0 chars:65; second_reading withheld: sha256:b8668fa3ad8aeb92f96d75052a9ba263425e0bec72ab11bd53c5bff1c829d508 chars:102",
+            "reading": "vision_ocr",
+            "region": [
+              0.57,
+              0.5,
+              0.95,
+              0.515
+            ],
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A methanol catalyst of intimately mixed finely divided free copper, divided so as to produce a purplish color, and oxygen compounds of zinc and chromium, with 2 to 4½ atoms of zinc per atom of copper."
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/patent-claim-4",
+      "label": "Claim",
+      "props": {
+        "name": "claim 4: stabilizing a Zn oxide/free Cu catalyst by mixing in a chromium oxygen compound",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 4",
+            "note": "'&.' is the OCR of '4.'; quote withheld: sha256:de8a5f6c15e932caad1533f5aaf007d2ff8d3d901facd2f8b3c549543b46672d chars:112",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 4",
+            "note": "quote withheld: sha256:879a1ed84bb9c01a089a3b32aa5606f7fcd090571dac402dbe3f440c4a8dcac9 chars:63",
+            "passage": "us2014883a/p2/6",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "agreement": "no_ocr",
+            "locator": "p. 2, claim 4",
+            "note": "transcription withheld: sha256:75df731009e598437154f667995ecd5a1d4ee0992e408cd075f1bde51d7aa345 chars:39; second_reading withheld: sha256:248ffcebb223371048ea029ab9a6f98e34e0a6f98b558e5a73e979d22b4bba92 chars:191",
+            "reading": "vision_ocr",
+            "region": [
+              0.57,
+              0.545,
+              0.95,
+              0.565
+            ],
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The method of stabilizing a heat-unstable methanol catalyst of zinc oxide and finely divided free copper (2 to 4½ atoms of zinc per atom of copper) by intimately mixing therewith a chromium oxygen compound."
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/small-chromium-chromic-acid",
+      "label": "Claim",
+      "props": {
+        "name": "small chromium: chromic acid treatment of a chromium-free precipitate",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:0752772d1c88415645b2e27d510c59b3d433e1ab8bf6f9c2905f3c5276621f67 chars:118",
+            "passage": "us2014883a/p1/8",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:4a86f06bd3e626649d0f34c42e51c279ac740bab99663d75af39da5a11696d53 chars:135",
+            "passage": "us2014883a/p2/1",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "For a relatively small chromium content, a chromium-free precipitate is treated with an appropriate amount of chromic acid, converting some zinc and copper oxygen compounds into chromates, and then treated with a reducing gas at elevated temperature."
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/zn60cu30cr10-comparison",
+      "label": "Claim",
+      "props": {
+        "name": "Zn60Cu30Cr10 slightly less active but much more heat-resistant",
+        "claim_kind": "comparison",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:4d7576cf7b5881edfc2eb875080eb8296988d7c8b8c5daed81563d5402b36205 chars:172",
+            "passage": "us2014883a/p1/5",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "agreement": "disagree",
+            "locator": "p. 1, right column, line 5",
+            "note": "trailing '5' is a line number (the patent's margin line number is not part of the text); transcription withheld: sha256:508cc2b901be016b4c2d9ba7a21101003845c936095600b3c41fb01ea99e9f04 chars:40; second_reading withheld: sha256:f4c09c8bed46d067c089e2156bdc4ae135f4084a04355da004fdebbb79cbcfe4 chars:109",
+            "reading": "vision_ocr",
+            "region": [
+              0.44,
+              0.362,
+              0.95,
+              0.38
+            ],
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A catalyst Zn60Cu30Cr10 is only slightly less active than a similar catalyst without chromium but considerably more resistant to continued heating or overheating."
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/zno-structure",
+      "label": "Claim",
+      "props": {
+        "name": "zinc oxide acquires a well-adapted physical structure",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:5c4211936b0700773bffdf15f65c8076a954c6266bafdd96c12de28f51a6e8ed chars:107",
+            "passage": "us2014883a/p2/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "stated with reference to the co-pending application 421,263 (Patent 1,908,696)",
+        "statement": "As a result of the treatment, the zinc oxide possesses a physical structure well adapted to the purpose of the catalyst."
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/feed/h2-co-2-1",
+      "label": "Feed",
+      "props": {
+        "name": "hydrogen : carbon monoxide approximately 2 : 1 by volume",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'5' is a line number; 'oi' reads 'of'; quote withheld: sha256:db7f8be4eeefe2fc2dab45c6cdd2c38a1f3ebb0ebe4014d96a3fa97d0a95007a chars:92",
+            "passage": "us2014883a/p2/4",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "ratios": {
+          "h2_co_ratio": {
+            "status": "present",
+            "as_reported": "approximately two parts oi hydrogen to one part of carbon monoxide by volume",
+            "basis": "volume",
+            "qualifier": "approximate",
+            "unit": "1",
+            "value": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/hypothesis/chromate-reduction",
+      "label": "Hypothesis",
+      "props": {
+        "name": "chromates decomposed, hexavalent Cr reduced to trivalent during reducing treatment",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:019519c03144b12b1359b09e42311ee8af6ae5b750638c63735c050a5e751c47 chars:106",
+            "passage": "us2014883a/p2/1",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "hypothesis_kind": "mechanistic",
+        "hypothesis_status": "proposed",
+        "statement": "During the reducing-gas treatment the chromates are presumably decomposed and hexavalent chromium reduced to trivalent chromium."
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/hypothesis/decline-physical-structure",
+      "label": "Hypothesis",
+      "props": {
+        "name": "decline due to change of physical structure, not poisoning",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'80' is a line number; quote withheld: sha256:a2038d28d7dd142c5d8415cfbb2725d3392f37528919560a73f465720c6b2a42 chars:160",
+            "passage": "us2014883a/p1/2",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "hypothesis_kind": "explanatory",
+        "hypothesis_status": "proposed",
+        "statement": "The gradual decline in yield of the copper-zinc catalyst is apparently due to a change in its physical structure, not to poisoning by foreign bodies in the gases or produced by reaction."
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/hypothesis/purple-copper-active",
+      "label": "Hypothesis",
+      "props": {
+        "name": "deep purple copper color characteristic of a very active condition",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:3f2ba9df29f9e5ad381c31b32cc784c3e0086d95ec0595851506a04aaf4c2c40 chars:160",
+            "passage": "us2014883a/p2/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "hypothesis_kind": "descriptive",
+        "hypothesis_status": "proposed",
+        "statement": "The deep purple or dark reddish purple color of the copper particles after the treatment is apparently characteristic of a very active condition of the copper for catalysis."
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/preparation/chromic-acid-route",
+      "label": "Preparation",
+      "props": {
+        "name": "chromium added to a chromium-free Zn-Cu precipitate slurry as chromic acid, evaporated to dryness",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:0752772d1c88415645b2e27d510c59b3d433e1ab8bf6f9c2905f3c5276621f67 chars:118",
+            "passage": "us2014883a/p1/8",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:89517bf7301d7ead4d6fab5d890cff4af071414b8058b26b8cdfa5e2c8874a73 chars:162",
+            "passage": "us2014883a/p2/1",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a86a154b2268eb3cd99348d3a6212e106816f7c87473ba7c4360021d55856f24 chars:72",
+            "passage": "us2014883a/p2/1",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "method": "chromium-free zinc-copper carbonate/hydroxide precipitate slurry treated with chromic acid solution and evaporated to dryness with agitation; then treated with a reducing gas at elevated temperature",
+        "procedure_status": "proposed"
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/preparation/coprecipitation-route",
+      "label": "Preparation",
+      "props": {
+        "name": "simultaneous precipitation of zinc, copper and trivalent chromium",
+        "conditions": {
+          "chromium_content": {
+            "status": "present",
+            "as_reported": "more than twenty atomic percent",
+            "bound": "lower",
+            "note": "preferred route above this chromium content; may also be used for small percentages",
+            "unit": "atomic percent",
+            "value": 20
+          }
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:e17a0d812fda78f1fbf836783f505af75870e2c6d152977e1ed214e11778527c chars:183",
+            "passage": "us2014883a/p2/2",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:49ff191f16d1d30b0263a8d1ccd6ea49a8d7b5423714b0cb5df3df438398cc89 chars:126",
+            "passage": "us2014883a/p2/2",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "method": "precipitation of zinc, copper and trivalent chromium together as hydroxides, carbonates or other salts from a solution of their ions (preferably nitrates), by alkalies or alkali carbonates",
+        "procedure_status": "proposed"
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/preparation/zn5-cu1",
+      "label": "Preparation",
+      "props": {
+        "name": "coprecipitation of zinc and copper carbonates with sodium carbonate from nitrate solution",
+        "conditions": {
+          "metal_concentration": {
+            "status": "present",
+            "as_reported": "approximately 15 grams of the total metal per ter",
+            "note": "'per ter' read as 'per liter'",
+            "qualifier": "approximate",
+            "unit": "g/L",
+            "value": 15
+          }
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'20' is a line number; 'per ter' reads 'per liter'; quote withheld: sha256:5583f28cb6b0566599db61b6215af404a0ebb7f44035492a2849a140c138faa2 chars:135",
+            "passage": "us2014883a/p1/6",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dc2b6f49cb6a0a5873be5144774345ab7e46d5cb8c9be597a50d3145a51d5435 chars:175",
+            "passage": "us2014883a/p1/7",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:9eb796fa9c3149cb8604ce2f076fd08d166caff028328bcf2225d1e9c19cdf42 chars:104",
+            "passage": "us2014883a/p1/7",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "method": "coprecipitation of zinc and copper carbonates from the mixed nitrate solution with saturated sodium carbonate solution; washing, filtering, pressing, drying, granulating",
+        "procedure_status": "proposed",
+        "steps": [
+          "five parts by weight of zinc and one part by weight of copper (or chemical equivalents) are converted into nitrates and dissolved in water to about 15 grams total metal per liter",
+          "the solution is treated at room temperature or higher with a saturated sodium carbonate solution to precipitate the zinc and copper carbonates together",
+          "the precipitate is washed free of nitrates, filtered, pressed in a hydraulic press, dried and broken into granules"
+        ],
+        "temperature": {
+          "status": "present",
+          "as_reported": "at room temperature or higher",
+          "note": "no number printed",
+          "text_value": "room temperature or higher"
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/sample/catalyst-produced-as-described",
+      "label": "CatalystSample",
+      "props": {
+        "name": "a catalyst produced as described above",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:44dd508347245fba5b283b11d2d5dad7d3890dceac4b8b78edbd27fe222a34f5 chars:91",
+            "passage": "us2014883a/p2/4",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/sample/chromic-acid-route",
+      "label": "CatalystSample",
+      "props": {
+        "name": "zinc-copper-chromium catalyst made by the chromic acid route (general)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:2cd25f74024935c008a64b346bcc62a2b80ec6993dfbce434e477502f77b4c66 chars:76",
+            "passage": "us2014883a/p2/1",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "preparation_status": "proposed",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/sample/coprecipitation-route",
+      "label": "CatalystSample",
+      "props": {
+        "name": "zinc-copper-chromium catalyst made by simultaneous precipitation (general)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:aa308627b46951b6286b0dffdd457b75fdeb2969711d7e6b9331fafbecff15f9 chars:79",
+            "passage": "us2014883a/p2/2",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "preparation_status": "proposed",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/sample/zn5-cu1",
+      "label": "CatalystSample",
+      "props": {
+        "name": "zinc-copper catalyst granules (general preparation)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'8°' is a line number; quote withheld: sha256:1e42943018e606054a6213b58858fd4cd9eb21d03741a02840bf9b572dddac77 chars:120",
+            "passage": "us2014883a/p1/7",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "preparation_status": "proposed",
+        "sample_kind": "granules"
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/species/chromates",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "chromates of zinc and copper",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:5786c7a00eaaa832bfa76e9cfb879cd4178cb6d188d8cc8005feee48377292eb chars:59",
+            "passage": "us2014883a/p2/1",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/species/chromic-acid",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "chromic acid",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dc4c92bd6279b59a7dc99d6b19c749682ba305a014f4babf7d78829b63025505 chars:66",
+            "passage": "us2014883a/p1/8",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "note": "formula not stated"
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/species/chromium-compound",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "chromium compound / chromium oxygen compound (unspecified)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dcc980044da4b066cb0c7f92942513aeba58f03c95aed58d2818ddab50fbdeb3 chars:55",
+            "passage": "us2014883a/p1/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "note": "the compound is not specified; claims name 'oxygen compounds of zinc and chromium' and 'a chromium oxygen compound'"
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/species/chromium-oxides",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "chromium oxides",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:80b1c75105ceac2f8ed6cc1434f6a51fb3f8ab9cbfb3a330eac446ebbdcab26e chars:67",
+            "passage": "us2014883a/p2/5",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "note": "formula not stated"
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/species/halides",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "halides (class)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed07c1a8a778c21ecd6c497534029ae43c22f28605f90304f302d6a79e2dad69 chars:50",
+            "passage": "us2014883a/p2/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/species/zinc-oxygen-compounds",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "oxygen compounds of zinc",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "'oxysen' reads 'oxygen'; quote withheld: sha256:97d42b02f15bf1f7d0f7dcd723be801b27ad34cf2a5ac405117541bafb18a08e chars:33",
+            "passage": "us2014883a/p2/5",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/test/low-temperature-activity",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "methanol production at temperatures as low as 200 C and 2600 lb/sq in",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'appre- clable' reads 'appreciable'; quote withheld: sha256:9c0de8a557ec55a6ea9263f9dc91aea963c95397f22255750ace802e234e65b7 chars:152",
+            "passage": "us2014883a/p2/4",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "experiment_kind": "physical",
+        "pressure": {
+          "status": "present",
+          "as_reported": "2600 pounds per sq. in.",
+          "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "lb/in2",
+          "value": 2600
+        },
+        "results": {
+          "methanol_production": {
+            "status": "present",
+            "as_reported": "will produce methanol in appre- clable quantities",
+            "text_value": "appreciable quantities of methanol"
+          }
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "as low as 200° C.",
+          "bound": "lower",
+          "note": "lowest temperature at which appreciable methanol is produced",
+          "unit": "°C",
+          "value": 200
+        },
+        "temperature_measured_at": "not_reported",
+        "test_kind": "activity"
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/treatment/chromic-acid-route-reduction",
+      "label": "Treatment",
+      "props": {
+        "name": "reducing-gas treatment of the chromated precipitate",
+        "atmosphere": "a reducing gas",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:2cd25f74024935c008a64b346bcc62a2b80ec6993dfbce434e477502f77b4c66 chars:76",
+            "passage": "us2014883a/p2/1",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "procedure_status": "proposed",
+        "temperature": {
+          "status": "present",
+          "as_reported": "at an elevated temperature",
+          "text_value": "elevated temperature"
+        },
+        "treatment_kind": "reduction"
+      }
+    },
+    {
+      "id": "scale:commons/us2014883a/treatment/zn5-cu1-reduction",
+      "label": "Treatment",
+      "props": {
+        "name": "treatment of the granules with hydrogen and/or carbon monoxide",
+        "atmosphere": "hydrogen, carbon monoxide, or mixtures of them",
+        "conditions": {
+          "preferred_final_temperature": {
+            "status": "present",
+            "as_reported": "raising the temperature to 300° C.",
+            "unit": "°C",
+            "value": 300
+          },
+          "preferred_initial_temperature": {
+            "status": "present",
+            "as_reported": "heating at 150°",
+            "note": "unit printed as '°' only",
+            "unit": "°",
+            "value": 150
+          }
+        },
+        "duration": {
+          "status": "present",
+          "as_reported": "a pericd of 8 to 12 hours",
+          "lower": 8,
+          "note": "found very satisfactory; 'several hours' in general",
+          "unit": "h",
+          "upper": 12
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'40' and '©' are OCR artifacts; the image prints 'ranging from 100° C.' (OCR '190°'); quote withheld: sha256:95f58e23dffe17e5ed072b70cc367ac4c0c88a437b76509b266c6871c02145ee chars:171",
+            "passage": "us2014883a/p1/7",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:ef293c33e9510de1321d036cddef4fbfdfa278e3baeda1b3b2081f3bffdd9287 chars:102",
+            "passage": "us2014883a/p1/7",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'45' is a line number; quote withheld: sha256:6865031eb6bf21eebfeff5053713336d22267f1509dc7b258bb8eeb5ef412f44 chars:106",
+            "passage": "us2014883a/p1/7",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, right column, line 42",
+            "note": "transcription withheld: sha256:52f240bf03aaeb5f630872ddfd3fba241dbc82b257b8bad48983ad22c642de43 chars:25",
+            "reading": "vision_ocr",
+            "region": [
+              0.45,
+              0.776,
+              0.7,
+              0.79
+            ],
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "pressure": {
+          "status": "present",
+          "as_reported": "at atmospheric pressure",
+          "note": "printed as atmospheric pressure; recorded as 1 atm; the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "unit": "atm",
+          "value": 1
+        },
+        "procedure_status": "proposed",
+        "temperature": {
+          "status": "present",
+          "as_reported": "from 100° C. to 450° C.",
+          "lower": 100,
+          "note": "corrected 2026-09-29 from 190 to 100: the page image prints '100° C.' (OCR of the text layer read '190°')",
+          "unit": "°C",
+          "upper": 450
+        },
+        "treatment_kind": "reduction"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/reaction/co-hydrogenation-to-methanol/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/source/us2014883a/assignee",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "role": "assignee"
+      },
+      "source": "scale:commons/source/us2014883a",
+      "target": "scale:commons/institution/karpen-bros-s"
+    },
+    {
+      "id": "scale:commons/species/chromium/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/species/chromium",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/species/na2co3/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/species/na2co3",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/catalyst/claimed-zn-cr-oxides-free-cu/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/claimed-zn-cr-oxides-free-cu",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/catalyst/cu-zn-patent-1908696/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/cu-zn-patent-1908696",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/catalyst/zn-cu-cr-high-cr/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 1, right column, lines 9-11"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn-cu-cr-high-cr",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/catalyst/zn-cu-cr-improved/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn-cu-cr-improved",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/catalyst/zn-cu-without-chromium/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn-cu-without-chromium",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/catalyst/zn5-cu1-weight/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn5-cu1-weight",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/catalyst/zn60cu30cr10/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 1, left column, line 45"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn60cu30cr10",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/avoid-sulfur-halides/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/claim/avoid-sulfur-halides",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/chromium-addition-routes/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/claim/chromium-addition-routes",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/chromium-less-active/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/claim/chromium-less-active",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/chromium-stabilizes/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/claim/chromium-stabilizes",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/copper-air-stable/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/claim/copper-air-stable",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/cu-zn-decline/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/claim/cu-zn-decline",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/formula-convention/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/claim/formula-convention",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/high-cr-activation/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 1, right column, lines 9-11"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/claim/high-cr-activation",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/large-chromium-coprecipitation/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/claim/large-chromium-coprecipitation",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/low-temperature-activity/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/claim/low-temperature-activity",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/nitrates-preferred/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/claim/nitrates-preferred",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/object-stable-catalyst/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/claim/object-stable-catalyst",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/patent-claim-1/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/claim/patent-claim-1",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/patent-claim-2/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/claim/patent-claim-2",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/patent-claim-3/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/claim/patent-claim-3",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/patent-claim-4/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/claim/patent-claim-4",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/small-chromium-chromic-acid/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/claim/small-chromium-chromic-acid",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/zn60cu30cr10-comparison/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 1, right column, line 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/claim/zn60cu30cr10-comparison",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/claim/zno-structure/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/claim/zno-structure",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/feed/h2-co-2-1/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/feed/h2-co-2-1",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/hypothesis/chromate-reduction/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/hypothesis/chromate-reduction",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/hypothesis/decline-physical-structure/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/hypothesis/decline-physical-structure",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/hypothesis/purple-copper-active/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/hypothesis/purple-copper-active",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/1",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a33c931604fc9fb73f4a7e3c70911bb9fa8849b1d6b0cbeaa611626fcc787899 chars:83",
+            "passage": "us2014883a/p1/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn-cu-cr-improved",
+      "target": "scale:commons/species/zinc"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/10",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:4cb5abda3bd70f957aab56089164f246d02e38e19dd85c3e49487d0edba79f16 chars:75",
+            "passage": "us2014883a/p1/5",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn-cu-without-chromium",
+      "target": "scale:commons/species/copper"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/11",
+      "type": "COMPARED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'cemposition' reads 'composition'; '5-' is a line number; quote withheld: sha256:4d7576cf7b5881edfc2eb875080eb8296988d7c8b8c5daed81563d5402b36205 chars:172",
+            "passage": "us2014883a/p1/5",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "agreement": "disagree",
+            "locator": "p. 1, right column, line 5",
+            "note": "trailing '5' is a line number (the patent's margin line number is not part of the text); transcription withheld: sha256:508cc2b901be016b4c2d9ba7a21101003845c936095600b3c41fb01ea99e9f04 chars:40; second_reading withheld: sha256:f4c09c8bed46d067c089e2156bdc4ae135f4084a04355da004fdebbb79cbcfe4 chars:109",
+            "reading": "vision_ocr",
+            "region": [
+              0.44,
+              0.362,
+              0.95,
+              0.38
+            ],
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn60cu30cr10",
+      "target": "scale:commons/us2014883a/catalyst/zn-cu-without-chromium"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/12",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:866437cf1572b801c20d4f9354072402680321ee599c00c4c3f498575ce66a05 chars:56",
+            "passage": "us2014883a/p1/5",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 1, right column, lines 9-11",
+            "note": "subscripts 45, 10, 45 read on the page image (OCR 'ZnaCuiCras'/'Zn4sCuioCras'); the trailing '10' is a line number; second_reading withheld: sha256:b056d9ced02fcc921da385fe68ebd8f207ae2d786937cdfff586cf85f8365fd3 chars:167; transcription withheld: sha256:829a4cd295b6139908ea51f58bdf2eb6fa97f7b275ec334c169782929c5bdbcf chars:167",
+            "reading": "vision_ocr",
+            "region": [
+              0.44,
+              0.4,
+              0.95,
+              0.44
+            ],
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "Zn45Cu10Cr45",
+          "note": "atomic proportion from the subscript of the printed formula, read on the page image (re-curation 2026-09-29)",
+          "unit": "1",
+          "value": 45
+        },
+        "fraction_basis": "atom",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn-cu-cr-high-cr",
+      "target": "scale:commons/species/zinc"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/13",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:866437cf1572b801c20d4f9354072402680321ee599c00c4c3f498575ce66a05 chars:56",
+            "passage": "us2014883a/p1/5",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 1, right column, lines 9-11",
+            "note": "subscripts 45, 10, 45 read on the page image (OCR 'ZnaCuiCras'/'Zn4sCuioCras'); the trailing '10' is a line number; second_reading withheld: sha256:b056d9ced02fcc921da385fe68ebd8f207ae2d786937cdfff586cf85f8365fd3 chars:167; transcription withheld: sha256:829a4cd295b6139908ea51f58bdf2eb6fa97f7b275ec334c169782929c5bdbcf chars:167",
+            "reading": "vision_ocr",
+            "region": [
+              0.44,
+              0.4,
+              0.95,
+              0.44
+            ],
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "Zn45Cu10Cr45",
+          "note": "atomic proportion from the subscript of the printed formula, read on the page image (re-curation 2026-09-29)",
+          "unit": "1",
+          "value": 10
+        },
+        "fraction_basis": "atom",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn-cu-cr-high-cr",
+      "target": "scale:commons/species/copper"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/14",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:866437cf1572b801c20d4f9354072402680321ee599c00c4c3f498575ce66a05 chars:56",
+            "passage": "us2014883a/p1/5",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 1, right column, lines 9-11",
+            "note": "subscripts 45, 10, 45 read on the page image (OCR 'ZnaCuiCras'/'Zn4sCuioCras'); the trailing '10' is a line number; second_reading withheld: sha256:b056d9ced02fcc921da385fe68ebd8f207ae2d786937cdfff586cf85f8365fd3 chars:167; transcription withheld: sha256:829a4cd295b6139908ea51f58bdf2eb6fa97f7b275ec334c169782929c5bdbcf chars:167",
+            "reading": "vision_ocr",
+            "region": [
+              0.44,
+              0.4,
+              0.95,
+              0.44
+            ],
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "Zn45Cu10Cr45",
+          "note": "atomic proportion from the subscript of the printed formula, read on the page image (re-curation 2026-09-29)",
+          "unit": "1",
+          "value": 45
+        },
+        "fraction_basis": "atom",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn-cu-cr-high-cr",
+      "target": "scale:commons/species/chromium"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/15",
+      "type": "COMPARED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "compared with the zinc-copper catalyst without chromium discussed in the same passage; '10' is a line number; quote withheld: sha256:5f13a73d44d595318eb59615a29108a9514387c95a855b1a176c427d22df61f2 chars:113",
+            "passage": "us2014883a/p1/5",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 1, right column, lines 9-11",
+            "note": "subscripts 45, 10, 45 read on the page image (OCR 'ZnaCuiCras'/'Zn4sCuioCras'); the trailing '10' is a line number; second_reading withheld: sha256:b056d9ced02fcc921da385fe68ebd8f207ae2d786937cdfff586cf85f8365fd3 chars:167; transcription withheld: sha256:829a4cd295b6139908ea51f58bdf2eb6fa97f7b275ec334c169782929c5bdbcf chars:167",
+            "reading": "vision_ocr",
+            "region": [
+              0.44,
+              0.4,
+              0.95,
+              0.44
+            ],
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn-cu-cr-high-cr",
+      "target": "scale:commons/us2014883a/catalyst/zn-cu-without-chromium"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/16",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:318cca7ac01358585bb902247d512800f031d5a797f9acb9a32eeb30ce5d4f88 chars:78",
+            "passage": "us2014883a/p1/6",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "Five parts by weight of zinc",
+          "unit": "1",
+          "value": 5
+        },
+        "fraction_basis": "mass",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn5-cu1-weight",
+      "target": "scale:commons/species/zinc"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/17",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:318cca7ac01358585bb902247d512800f031d5a797f9acb9a32eeb30ce5d4f88 chars:78",
+            "passage": "us2014883a/p1/6",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "one part . by weight of copper",
+          "unit": "1",
+          "value": 1
+        },
+        "fraction_basis": "mass",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn5-cu1-weight",
+      "target": "scale:commons/species/copper"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/18",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:3b66afd72a55caf5fef50f4a2329c2bbd11e1b3f2447573703c7b9fe95b68e1c chars:50",
+            "passage": "us2014883a/p1/6",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/sample/zn5-cu1",
+      "target": "scale:commons/us2014883a/catalyst/zn5-cu1-weight"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/19",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:3b66afd72a55caf5fef50f4a2329c2bbd11e1b3f2447573703c7b9fe95b68e1c chars:50",
+            "passage": "us2014883a/p1/6",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/sample/zn5-cu1",
+      "target": "scale:commons/us2014883a/preparation/zn5-cu1"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/2",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a33c931604fc9fb73f4a7e3c70911bb9fa8849b1d6b0cbeaa611626fcc787899 chars:83",
+            "passage": "us2014883a/p1/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn-cu-cr-improved",
+      "target": "scale:commons/species/copper"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/20",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b6458bf8e78d3607f4ab1a76897f3e576fb3e1c124ebdbf053909a5a2f505d5b chars:102",
+            "passage": "us2014883a/p1/6",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "note": "zinc nitrate",
+        "role": "precursor"
+      },
+      "source": "scale:commons/us2014883a/sample/zn5-cu1",
+      "target": "scale:commons/species/znno32"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/21",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b6458bf8e78d3607f4ab1a76897f3e576fb3e1c124ebdbf053909a5a2f505d5b chars:102",
+            "passage": "us2014883a/p1/6",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "note": "copper nitrate; valence not printed",
+        "role": "precursor"
+      },
+      "source": "scale:commons/us2014883a/sample/zn5-cu1",
+      "target": "scale:commons/species/cuno32"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/22",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:ceeb93bf107ba96fa4144246e38f0074c10da76ec6ca33009a01e39984aabe28 chars:75",
+            "passage": "us2014883a/p1/7",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "role": "precipitant"
+      },
+      "source": "scale:commons/us2014883a/sample/zn5-cu1",
+      "target": "scale:commons/species/na2co3"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/23",
+      "type": "TREATED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:e6afbb78d46f7f682fc3f8291ef57ef10863c67e40b90bdb1f8fea001eb4d5ca chars:104",
+            "passage": "us2014883a/p1/7",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "order": 1
+      },
+      "source": "scale:commons/us2014883a/sample/zn5-cu1",
+      "target": "scale:commons/us2014883a/treatment/zn5-cu1-reduction"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/24",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:e41631bd5acb5f59bfb254f18f721c9339f0860d76c185e5a4f832865d87cefe chars:64",
+            "passage": "us2014883a/p1/8",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/sample/chromic-acid-route",
+      "target": "scale:commons/us2014883a/catalyst/zn-cu-cr-improved"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/25",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:410e05f4dc15fc2f0c5d0d09f136c6fda2a1a186ca9e0f545c4ad5fc93953295 chars:95",
+            "passage": "us2014883a/p2/2",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/sample/coprecipitation-route",
+      "target": "scale:commons/us2014883a/catalyst/zn-cu-cr-improved"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/26",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:89517bf7301d7ead4d6fab5d890cff4af071414b8058b26b8cdfa5e2c8874a73 chars:162",
+            "passage": "us2014883a/p2/1",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/sample/chromic-acid-route",
+      "target": "scale:commons/us2014883a/preparation/chromic-acid-route"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/27",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:bf552a1af755834a1f35ecd9b4748764e811c6c9a5ad322a21be1f714b1094e1 chars:88",
+            "passage": "us2014883a/p2/2",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/sample/coprecipitation-route",
+      "target": "scale:commons/us2014883a/preparation/coprecipitation-route"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/28",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "an ap- propriate amount",
+          "text_value": "an appropriate amount"
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dc4c92bd6279b59a7dc99d6b19c749682ba305a014f4babf7d78829b63025505 chars:66",
+            "passage": "us2014883a/p1/8",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "role": "chromium source"
+      },
+      "source": "scale:commons/us2014883a/sample/chromic-acid-route",
+      "target": "scale:commons/us2014883a/species/chromic-acid"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/29",
+      "type": "TREATED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:2cd25f74024935c008a64b346bcc62a2b80ec6993dfbce434e477502f77b4c66 chars:76",
+            "passage": "us2014883a/p2/1",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "order": 1
+      },
+      "source": "scale:commons/us2014883a/sample/chromic-acid-route",
+      "target": "scale:commons/us2014883a/treatment/chromic-acid-route-reduction"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/3",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:fb67007aab4c38164f4824d0f05fefdf55a5ce6a40e3a3123621e44e19456a33 chars:98",
+            "passage": "us2014883a/p1/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "stabilizer against heat (as stated)"
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn-cu-cr-improved",
+      "target": "scale:commons/us2014883a/species/chromium-compound"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/30",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:28e48927a4c1ffc207aa45579559041f521f5ac89eb88aee67e9db1635c070bf chars:93",
+            "passage": "us2014883a/p2/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us2014883a/sample/coprecipitation-route",
+      "target": "scale:commons/species/znno32"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/31",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:28e48927a4c1ffc207aa45579559041f521f5ac89eb88aee67e9db1635c070bf chars:93",
+            "passage": "us2014883a/p2/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us2014883a/sample/coprecipitation-route",
+      "target": "scale:commons/species/cuno32"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/32",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 4",
+            "note": "quote withheld: sha256:c27bb411082f54ce27b24f224093a4ed48702d5ca1da82354fe90b89cd2f4536 chars:75",
+            "passage": "us2014883a/p2/6",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/claimed-zn-cr-oxides-free-cu",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/33",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:80b1c75105ceac2f8ed6cc1434f6a51fb3f8ab9cbfb3a330eac446ebbdcab26e chars:67",
+            "passage": "us2014883a/p2/5",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/claimed-zn-cr-oxides-free-cu",
+      "target": "scale:commons/us2014883a/species/chromium-oxides"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/34",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:80b1c75105ceac2f8ed6cc1434f6a51fb3f8ab9cbfb3a330eac446ebbdcab26e chars:67",
+            "passage": "us2014883a/p2/5",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "finely divided free copper"
+      },
+      "source": "scale:commons/us2014883a/catalyst/claimed-zn-cr-oxides-free-cu",
+      "target": "scale:commons/species/copper"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/35",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:e5cf0e389d2bf58e416278499fad787571936713ea5beb0063fa871f9fa19753 chars:86",
+            "passage": "us2014883a/p2/4",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/catalyst/claimed-zn-cr-oxides-free-cu",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/36",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:26777ee1e9dd675b490d9140b6bf531fc68e79a1d28f5c39cb5121fa0ef21ee4 chars:66",
+            "passage": "us2014883a/p2/4",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "approximately two parts",
+          "qualifier": "approximate",
+          "unit": "1",
+          "value": 2
+        },
+        "fraction_basis": "volume",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us2014883a/feed/h2-co-2-1",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/37",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:26777ee1e9dd675b490d9140b6bf531fc68e79a1d28f5c39cb5121fa0ef21ee4 chars:66",
+            "passage": "us2014883a/p2/4",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "one part",
+          "qualifier": "approximate",
+          "unit": "1",
+          "value": 1
+        },
+        "fraction_basis": "volume",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us2014883a/feed/h2-co-2-1",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/38",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:00df78f314ef76e0028d2ea88777abf48a6e19ffa88e23aa40dcc08c9538f948 chars:43",
+            "passage": "us2014883a/p2/4",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "note": "which of the described catalysts is not stated"
+      },
+      "source": "scale:commons/us2014883a/sample/catalyst-produced-as-described",
+      "target": "scale:commons/us2014883a/catalyst/zn-cu-cr-improved"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/39",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:930f12b319abd1f487b5d07173a661ee0be554bbb3ebf8fde7f49ecfda4566d7 chars:68",
+            "passage": "us2014883a/p2/4",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "state": "not_reported"
+      },
+      "source": "scale:commons/us2014883a/test/low-temperature-activity",
+      "target": "scale:commons/us2014883a/sample/catalyst-produced-as-described"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/4",
+      "type": "COMPARED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'23' is a line number; quote withheld: sha256:87b7ca2db5641f904f76c869fdca2a7ab43dbb1d0c996e4d73308adc80ffd822 chars:156",
+            "passage": "us2014883a/p1/2",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn-cu-cr-improved",
+      "target": "scale:commons/us2014883a/catalyst/cu-zn-patent-1908696"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/40",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:db7f8be4eeefe2fc2dab45c6cdd2c38a1f3ebb0ebe4014d96a3fa97d0a95007a chars:92",
+            "passage": "us2014883a/p2/4",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/test/low-temperature-activity",
+      "target": "scale:commons/us2014883a/feed/h2-co-2-1"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/41",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:c2e0aee37ead7c451ff8590fd98f03ce12422e958e7ddac9517ba8930d6854e9 chars:71",
+            "passage": "us2014883a/p2/4",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/test/low-temperature-activity",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/42",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "context": [
+          "scale:commons/us2014883a/test/low-temperature-activity"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:44dd508347245fba5b283b11d2d5dad7d3890dceac4b8b78edbd27fe222a34f5 chars:91",
+            "passage": "us2014883a/p2/4",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn-cu-cr-improved",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/43",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:248e88b550935c400ab3f67eb8ad9dd462caa399028d45b1cf2524481891719b chars:83",
+            "passage": "us2014883a/p1/1",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/object-stable-catalyst",
+      "target": "scale:commons/us2014883a/catalyst/zn-cu-cr-improved"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/44",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6a6ee6d81e32b237f099ed70d132ce480159be8ecac1dec65deb9391d2b6aa98 chars:81",
+            "passage": "us2014883a/p1/2",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/cu-zn-decline",
+      "target": "scale:commons/us2014883a/catalyst/cu-zn-patent-1908696"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/45",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c59bcf9a1dd05471fc57e6248b230b209bc11fe0845e2ef54c898a64d2a2e1e0 chars:68",
+            "passage": "us2014883a/p1/2",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/hypothesis/decline-physical-structure",
+      "target": "scale:commons/us2014883a/catalyst/cu-zn-patent-1908696"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/46",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:fb67007aab4c38164f4824d0f05fefdf55a5ce6a40e3a3123621e44e19456a33 chars:98",
+            "passage": "us2014883a/p1/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/chromium-stabilizes",
+      "target": "scale:commons/us2014883a/catalyst/zn-cu-cr-improved"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/47",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:fb67007aab4c38164f4824d0f05fefdf55a5ce6a40e3a3123621e44e19456a33 chars:98",
+            "passage": "us2014883a/p1/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/chromium-stabilizes",
+      "target": "scale:commons/us2014883a/species/chromium-compound"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/48",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:4cb5abda3bd70f957aab56089164f246d02e38e19dd85c3e49487d0edba79f16 chars:75",
+            "passage": "us2014883a/p1/5",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/chromium-less-active",
+      "target": "scale:commons/us2014883a/catalyst/zn-cu-cr-improved"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/49",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1b123f9dd37f1959780c5468c28359d908fbd627440b2d2f7b75e0d1caa24205 chars:71",
+            "passage": "us2014883a/p1/5",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "agreement": "disagree",
+            "locator": "p. 1, right column, line 5",
+            "note": "trailing '5' is a line number (the patent's margin line number is not part of the text); transcription withheld: sha256:508cc2b901be016b4c2d9ba7a21101003845c936095600b3c41fb01ea99e9f04 chars:40; second_reading withheld: sha256:f4c09c8bed46d067c089e2156bdc4ae135f4084a04355da004fdebbb79cbcfe4 chars:109",
+            "reading": "vision_ocr",
+            "region": [
+              0.44,
+              0.362,
+              0.95,
+              0.38
+            ],
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/zn60cu30cr10-comparison",
+      "target": "scale:commons/us2014883a/catalyst/zn60cu30cr10"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/5",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:fdf6f3a505edd97976a5d1acd18981ae56596121a4a670a6bcc3672c81b94907 chars:57",
+            "passage": "us2014883a/p1/2",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn-cu-cr-improved",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/50",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:5f13a73d44d595318eb59615a29108a9514387c95a855b1a176c427d22df61f2 chars:113",
+            "passage": "us2014883a/p1/5",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 1, right column, lines 9-11",
+            "note": "subscripts 45, 10, 45 read on the page image (OCR 'ZnaCuiCras'/'Zn4sCuioCras'); the trailing '10' is a line number; second_reading withheld: sha256:b056d9ced02fcc921da385fe68ebd8f207ae2d786937cdfff586cf85f8365fd3 chars:167; transcription withheld: sha256:829a4cd295b6139908ea51f58bdf2eb6fa97f7b275ec334c169782929c5bdbcf chars:167",
+            "reading": "vision_ocr",
+            "region": [
+              0.44,
+              0.4,
+              0.95,
+              0.44
+            ],
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/high-cr-activation",
+      "target": "scale:commons/us2014883a/catalyst/zn-cu-cr-high-cr"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/51",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a33c931604fc9fb73f4a7e3c70911bb9fa8849b1d6b0cbeaa611626fcc787899 chars:83",
+            "passage": "us2014883a/p1/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/formula-convention",
+      "target": "scale:commons/us2014883a/catalyst/zn60cu30cr10"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/52",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:4b45b1bba90c1b3d5b5615b7101cb8dc2983148d91aff52c2652494bd09d9f06 chars:91",
+            "passage": "us2014883a/p1/6",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/chromium-addition-routes",
+      "target": "scale:commons/us2014883a/preparation/coprecipitation-route"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/53",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:2d411e0678417ac5fc739c9dab11e15ff9c4d25e3b8c6a43c9ad684efce3b895 chars:84",
+            "passage": "us2014883a/p1/6",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/chromium-addition-routes",
+      "target": "scale:commons/us2014883a/preparation/chromic-acid-route"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/54",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:e41631bd5acb5f59bfb254f18f721c9339f0860d76c185e5a4f832865d87cefe chars:64",
+            "passage": "us2014883a/p1/8",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/small-chromium-chromic-acid",
+      "target": "scale:commons/us2014883a/preparation/chromic-acid-route"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/55",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:5786c7a00eaaa832bfa76e9cfb879cd4178cb6d188d8cc8005feee48377292eb chars:59",
+            "passage": "us2014883a/p2/1",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/small-chromium-chromic-acid",
+      "target": "scale:commons/us2014883a/species/chromates"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/56",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:3cf8b4d4fb478d6f0bd3e3915885eec72cb813b6be568a1278dd789866bf01a1 chars:55",
+            "passage": "us2014883a/p2/1",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/hypothesis/chromate-reduction",
+      "target": "scale:commons/us2014883a/treatment/chromic-acid-route-reduction"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/57",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:bf552a1af755834a1f35ecd9b4748764e811c6c9a5ad322a21be1f714b1094e1 chars:88",
+            "passage": "us2014883a/p2/2",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/large-chromium-coprecipitation",
+      "target": "scale:commons/us2014883a/preparation/coprecipitation-route"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/58",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:28e48927a4c1ffc207aa45579559041f521f5ac89eb88aee67e9db1635c070bf chars:93",
+            "passage": "us2014883a/p2/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/nitrates-preferred",
+      "target": "scale:commons/us2014883a/preparation/coprecipitation-route"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/59",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:28e48927a4c1ffc207aa45579559041f521f5ac89eb88aee67e9db1635c070bf chars:93",
+            "passage": "us2014883a/p2/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/nitrates-preferred",
+      "target": "scale:commons/us2014883a/preparation/chromic-acid-route"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/6",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b41f2923a0d2b1fa695b1e62437cd4ee0422f2195b133e59e09da27e17770cdc chars:89",
+            "passage": "us2014883a/p1/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "sixty atoms of zinc",
+          "unit": "1",
+          "value": 60
+        },
+        "fraction_basis": "atom",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn60cu30cr10",
+      "target": "scale:commons/species/zinc"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/60",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:01a205573e78ed927a7c8ff4a703dc644b2220466b0d40f81593c647d3078529 chars:63",
+            "passage": "us2014883a/p2/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/avoid-sulfur-halides",
+      "target": "scale:commons/species/sulfur"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/61",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:87f7e98787878cdd1b888c71394b2c4ef6f585a6a4a4579b9e1e288205cb708c chars:84",
+            "passage": "us2014883a/p2/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/avoid-sulfur-halides",
+      "target": "scale:commons/us2014883a/species/halides"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/62",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a6bcf27cfd4c7e6ba1177507d21d3c2d3acb16e1fb00e830cf816c17ff2bb48f chars:43",
+            "passage": "us2014883a/p2/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/avoid-sulfur-halides",
+      "target": "scale:commons/us2014883a/catalyst/zn-cu-cr-improved"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/63",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'del- ecerious' reads 'deleterious'; quote withheld: sha256:3719145ea4c1348cc88e62e71c2153b9e8b9ee31a03d7acf463b0f80eb4a674f chars:94",
+            "passage": "us2014883a/p2/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "inhibition_kind": "not_stated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn-cu-cr-improved",
+      "target": "scale:commons/species/sulfur"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/64",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:e54122ee2e27ee3cdc02dcd36e86fd747bed7e004279564b0f7de7ea418ab0e4 chars:109",
+            "passage": "us2014883a/p2/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "inhibition_kind": "not_stated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn-cu-cr-improved",
+      "target": "scale:commons/us2014883a/species/halides"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/65",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:2f3ec176fa1011d2cad1bf4613fc742f390a98f5cedb309fe380170297065c3a chars:81",
+            "passage": "us2014883a/p2/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/zno-structure",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/66",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:36086aa4dffd7786a32e20f809764cf16c3539b53ffb2ff719dc2576a6dfef4a chars:89",
+            "passage": "us2014883a/p2/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/hypothesis/purple-copper-active",
+      "target": "scale:commons/species/copper"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/67",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:35fceb9ab48d2250f9a9898a83c32b94059fe7d060c62e658d683835bf875edc chars:67",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/copper-air-stable",
+      "target": "scale:commons/species/copper"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/68",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:00df78f314ef76e0028d2ea88777abf48a6e19ffa88e23aa40dcc08c9538f948 chars:43",
+            "passage": "us2014883a/p2/4",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/low-temperature-activity",
+      "target": "scale:commons/us2014883a/catalyst/zn-cu-cr-improved"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/69",
+      "type": "CONCLUDES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:44dd508347245fba5b283b11d2d5dad7d3890dceac4b8b78edbd27fe222a34f5 chars:91",
+            "passage": "us2014883a/p2/4",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/test/low-temperature-activity",
+      "target": "scale:commons/us2014883a/claim/low-temperature-activity"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/7",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b41f2923a0d2b1fa695b1e62437cd4ee0422f2195b133e59e09da27e17770cdc chars:89",
+            "passage": "us2014883a/p1/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "thirty -atoms of copper",
+          "unit": "1",
+          "value": 30
+        },
+        "fraction_basis": "atom",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn60cu30cr10",
+      "target": "scale:commons/species/copper"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/70",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:0fa4800c7be147fdc3078d06033500aaf1037a8232fa78ce66046d27725160f7 chars:103",
+            "passage": "us2014883a/p2/5",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/patent-claim-1",
+      "target": "scale:commons/us2014883a/catalyst/claimed-zn-cr-oxides-free-cu"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/71",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:e5cf0e389d2bf58e416278499fad787571936713ea5beb0063fa871f9fa19753 chars:86",
+            "passage": "us2014883a/p2/4",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/patent-claim-1",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/72",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:0f911c0838c6c439c9ad744d18cdcb7c3cb0f3c1e61dada8e573165467f11eb7 chars:114",
+            "passage": "us2014883a/p2/5",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/patent-claim-2",
+      "target": "scale:commons/us2014883a/catalyst/claimed-zn-cr-oxides-free-cu"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/73",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:ce3dc2a69739ba590e57fd760e25bc50a274f1c51f93e10a32cd00b4ac285760 chars:74",
+            "passage": "us2014883a/p2/5",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "note": "claim 2 wording",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/claimed-zn-cr-oxides-free-cu",
+      "target": "scale:commons/us2014883a/species/zinc-oxygen-compounds"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/74",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:c3d8af9012cc366f3187de179b934096c661fe2e143c8fa626c38a48fb8f848f chars:79",
+            "passage": "us2014883a/p2/5",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/patent-claim-3",
+      "target": "scale:commons/us2014883a/catalyst/claimed-zn-cr-oxides-free-cu"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/75",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 4",
+            "note": "quote withheld: sha256:879a1ed84bb9c01a089a3b32aa5606f7fcd090571dac402dbe3f440c4a8dcac9 chars:63",
+            "passage": "us2014883a/p2/6",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/patent-claim-4",
+      "target": "scale:commons/us2014883a/catalyst/claimed-zn-cr-oxides-free-cu"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/76",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 4",
+            "note": "quote withheld: sha256:3a87a73c4978be1b8271baf53f3da8b3a19e2323dfd8894e72a7428ae29f03ca chars:110",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2014883a/claim/patent-claim-4",
+      "target": "scale:commons/us2014883a/catalyst/zn-cu-without-chromium"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/8",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b41f2923a0d2b1fa695b1e62437cd4ee0422f2195b133e59e09da27e17770cdc chars:89",
+            "passage": "us2014883a/p1/3",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "ten atoms of chromium",
+          "unit": "1",
+          "value": 10
+        },
+        "fraction_basis": "atom",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn60cu30cr10",
+      "target": "scale:commons/species/chromium"
+    },
+    {
+      "id": "scale:commons/us2014883a/link/9",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:4cb5abda3bd70f957aab56089164f246d02e38e19dd85c3e49487d0edba79f16 chars:75",
+            "passage": "us2014883a/p1/5",
+            "source": "scale:commons/source/us2014883a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2014883a/catalyst/zn-cu-without-chromium",
+      "target": "scale:commons/species/zinc"
+    },
+    {
+      "id": "scale:commons/us2014883a/preparation/chromic-acid-route/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/preparation/chromic-acid-route",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/preparation/coprecipitation-route/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/preparation/coprecipitation-route",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/preparation/zn5-cu1/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/preparation/zn5-cu1",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/sample/catalyst-produced-as-described/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/sample/catalyst-produced-as-described",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/sample/chromic-acid-route/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/sample/chromic-acid-route",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/sample/coprecipitation-route/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/sample/coprecipitation-route",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/sample/zn5-cu1/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/sample/zn5-cu1",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/species/chromates/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/species/chromates",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/species/chromic-acid/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/species/chromic-acid",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/species/chromium-compound/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/species/chromium-compound",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/species/chromium-oxides/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/species/chromium-oxides",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/species/halides/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/species/halides",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/species/zinc-oxygen-compounds/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/species/zinc-oxygen-compounds",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/test/low-temperature-activity/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/test/low-temperature-activity",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/treatment/chromic-acid-route-reduction/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/treatment/chromic-acid-route-reduction",
+      "target": "scale:commons/source/us2014883a"
+    },
+    {
+      "id": "scale:commons/us2014883a/treatment/zn5-cu1-reduction/reported-in/us2014883a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 1, right column, line 42"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2014883a/treatment/zn5-cu1-reduction",
+      "target": "scale:commons/source/us2014883a"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/us2014883a"
+}

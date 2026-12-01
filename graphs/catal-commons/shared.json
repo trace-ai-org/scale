@@ -1,6 +1,3863 @@
 {
   "nodes": [
     {
+      "id": "scale:commons/institution/basf",
+      "label": "Institution",
+      "props": {
+        "name": "BASF",
+        "evidence": [],
+        "institution_kind": "company",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/institution/commercial-solvents-corp",
+      "label": "Institution",
+      "props": {
+        "name": "Commercial Solvents Corp",
+        "evidence": [],
+        "institution_kind": "company",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/institution/dreyfus-henry",
+      "label": "Institution",
+      "props": {
+        "name": "Dreyfus Henry",
+        "evidence": [],
+        "institution_kind": "company",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/institution/dreyfus-hnnry",
+      "label": "Institution",
+      "props": {
+        "name": "Dreyfus Hnnry",
+        "institution_kind": "company",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/institution/du-pont",
+      "label": "Institution",
+      "props": {
+        "name": "Du Pont",
+        "evidence": [],
+        "institution_kind": "company",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/institution/exxon-research-engineering-co",
+      "label": "Institution",
+      "props": {
+        "name": "Exxon Research Engineering Co",
+        "institution_kind": "company",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/institution/fiat-field-information-agency-technical",
+      "label": "Institution",
+      "props": {
+        "name": "FIAT (Field Information Agency, Technical)",
+        "institution_kind": "other",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/institution/ici-ltd",
+      "label": "Institution",
+      "props": {
+        "name": "Ici Ltd",
+        "evidence": [],
+        "institution_kind": "company",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/institution/karpen-bros-s",
+      "label": "Institution",
+      "props": {
+        "name": "Karpen & Bros S",
+        "evidence": [],
+        "institution_kind": "company",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/institution/natta-giulio",
+      "label": "Institution",
+      "props": {
+        "name": "Natta Giulio",
+        "institution_kind": "company",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/institution/nitrogen-engineering-corp",
+      "label": "Institution",
+      "props": {
+        "name": "Nitrogen Engineering Corp",
+        "institution_kind": "company",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/institution/patart-georges",
+      "label": "Institution",
+      "props": {
+        "name": "Patart Georges",
+        "institution_kind": "company",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/institution/roessler-hasslacher-chemical",
+      "label": "Institution",
+      "props": {
+        "name": "Roessler & Hasslacher Chemical",
+        "evidence": [],
+        "institution_kind": "company",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/institution/societe-anonyme-compagnie-de-bethune",
+      "label": "Institution",
+      "props": {
+        "name": "Société Anonyme Compagnie de Béthune",
+        "institution_kind": "company",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/institution/solvay-process-co",
+      "label": "Institution",
+      "props": {
+        "name": "Solvay Process Co",
+        "institution_kind": "company",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/material/zncr2o4-spinel",
+      "label": "Material",
+      "props": {
+        "name": "ZnCr2O4 spinel (zinc chromite)",
+        "crystallinity": "crystalline",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:a7735bce04e89a586e1e95d3b9f810a5709425e06bf1e3a2228cea9d49f68e3a chars:67",
+            "passage": "10.1246-bcsj.29.587/p5/1",
+            "source": "scale:commons/source/10.1246-bcsj.29.587"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "The spinel structure of the remainder is stated on the authority of T. Sato (cited), not measured here.; quote withheld: sha256:f7d4099b4b5036744d722df271e1f3ede7b39644bd7105df9a791e526f2342a3 chars:183",
+            "passage": "10.1246-bcsj.32.284/p2/2",
+            "source": "scale:commons/source/10.1246-bcsj.32.284"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 4, Table III",
+            "note": "quote withheld: sha256:5a0abe900134694edf5f393cd9a774dd08288f326a056b85d1bee2e2cb0c58b2 chars:112",
+            "passage": "10.1246-bcsj.38.1993/p4/1",
+            "source": "scale:commons/source/10.1246-bcsj.38.1993"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:caa1213e09ac4da865ab988d0fcf361ecf3f0df688f8227a22debe310eecb87a chars:354",
+            "passage": "10.1246-bcsj.38.1993/p5/5",
+            "source": "scale:commons/source/10.1246-bcsj.38.1993"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:e27d3088589d215af41bb54dc54e131a8b214f41330fdd561938a9e3dd265e6f chars:22",
+            "passage": "10.1246-nikkashi1898.60.162/p4/2",
+            "source": "scale:commons/source/10.1246-nikkashi1898.60.162"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 3, Table 2",
+            "note": "Table 2 column heading 'spinel ZnCr2O4' ('ZnCr204'); quote withheld: sha256:17962edd3067d6eba1653676262180a0952e66b03a7a66458c1492f41f46fe6f chars:11",
+            "passage": "10.1246-nikkashi1948.80.2_107/p3/1",
+            "source": "scale:commons/source/10.1246-nikkashi1948.80.2_107"
+          }
+        ],
+        "formula": "ZnCr2O4",
+        "material_family": "mixed_oxide",
+        "structure_type": "spinel"
+      }
+    },
+    {
+      "id": "scale:commons/person/a-c-fieldner",
+      "label": "Person",
+      "props": {
+        "name": "A. C. Fieldner",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/a-caress",
+      "label": "Person",
+      "props": {
+        "name": "A. Caress",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/a-e-galloway",
+      "label": "Person",
+      "props": {
+        "name": "A. E. Galloway",
+        "evidence": [],
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/a-rorsch",
+      "label": "Person",
+      "props": {
+        "name": "A. Rörsch",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/a-v-wilpert",
+      "label": "Person",
+      "props": {
+        "name": "A. v. Wilpert",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/akira-tomita",
+      "label": "Person",
+      "props": {
+        "name": "Akira Tomita",
+        "evidence": [],
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/alexander-lawson",
+      "label": "Person",
+      "props": {
+        "name": "Alexander Lawson",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/alexander-r-roy",
+      "label": "Person",
+      "props": {
+        "name": "Alexander R. Roy",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/alfred-t-larson",
+      "label": "Person",
+      "props": {
+        "name": "Alfred T. Larson",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/andre-raineau",
+      "label": "Person",
+      "props": {
+        "name": "Andrè Raineau",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/atsumu-ozaki",
+      "label": "Person",
+      "props": {
+        "name": "Atsumu Ozaki",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/barnett-f-dodge",
+      "label": "Person",
+      "props": {
+        "name": "Barnett F. Dodge",
+        "evidence": [],
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/briant-f-branting",
+      "label": "Person",
+      "props": {
+        "name": "Briant F. Branting",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/c-a-southwich",
+      "label": "Person",
+      "props": {
+        "name": "C. A. Southwich",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/d-gelbin",
+      "label": "Person",
+      "props": {
+        "name": "D. Gelbin",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/d-h-d-van-tongeren",
+      "label": "Person",
+      "props": {
+        "name": "D.H.D. van Tongeren",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/david-f-smith",
+      "label": "Person",
+      "props": {
+        "name": "David F. Smith",
+        "evidence": [],
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/edward-frankland-armstrong",
+      "label": "Person",
+      "props": {
+        "name": "Edward Frankland Armstrong",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/edward-maxwell-giblin",
+      "label": "Person",
+      "props": {
+        "name": "Edward Maxwell Giblin",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/eric-keightley-rideal",
+      "label": "Person",
+      "props": {
+        "name": "Eric Keightley Rideal",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/etienne-audibert",
+      "label": "Person",
+      "props": {
+        "name": "Etienne Audibert",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/g-b-kistiakowsky",
+      "label": "Person",
+      "props": {
+        "name": "G. B. Kistiakowsky",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/g-r-burns",
+      "label": "Person",
+      "props": {
+        "name": "G. R. BURNS",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/g-s-monroe",
+      "label": "Person",
+      "props": {
+        "name": "G. S. Monroe",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/h-h-storch",
+      "label": "Person",
+      "props": {
+        "name": "H. H. Storch",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/hart",
+      "label": "Person",
+      "props": {
+        "name": "Hart",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/hiroshi-uchida",
+      "label": "Person",
+      "props": {
+        "name": "Hiroshi Uchida",
+        "evidence": [],
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/hugh-s-taylor",
+      "label": "Person",
+      "props": {
+        "name": "Hugh S. Taylor",
+        "evidence": [],
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/i-g-farbenindustrie",
+      "label": "Person",
+      "props": {
+        "name": "I. G. Farbenindustrie",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/i-pasquon",
+      "label": "Person",
+      "props": {
+        "name": "I. Pasquon",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/j-w-keasberry",
+      "label": "Person",
+      "props": {
+        "name": "J.W. Keasberry",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/j-wermann",
+      "label": "Person",
+      "props": {
+        "name": "J. Wermann",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/john-robell",
+      "label": "Person",
+      "props": {
+        "name": "John Robell",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/k-lucas",
+      "label": "Person",
+      "props": {
+        "name": "K. Lucas",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/katsuhiko-tanioka",
+      "label": "Person",
+      "props": {
+        "name": "Katsuhiko Tanioka",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/katsuyoshi-tokunaga",
+      "label": "Person",
+      "props": {
+        "name": "Katsuyoshi Tokunaga",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/kin-ya-shimomura",
+      "label": "Person",
+      "props": {
+        "name": "Kin-ya SHIMOMURA",
+        "evidence": [],
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/kiyoshi-hayashi",
+      "label": "Person",
+      "props": {
+        "name": "Kiyoshi Hayashi",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/l-l-hirst",
+      "label": "Person",
+      "props": {
+        "name": "L.L. Hirst",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/m-c-molstad",
+      "label": "Person",
+      "props": {
+        "name": "M. C. Molstad",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/m-r-fenske",
+      "label": "Person",
+      "props": {
+        "name": "M. R. Fenske",
+        "evidence": [],
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/masaaki-oba",
+      "label": "Person",
+      "props": {
+        "name": "Masaaki Oba",
+        "evidence": [],
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/masao-kawamura",
+      "label": "Person",
+      "props": {
+        "name": "Masao Kawamura",
+        "evidence": [],
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/michio-araki",
+      "label": "Person",
+      "props": {
+        "name": "Michio Araki",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/ng-tet-soei",
+      "label": "Person",
+      "props": {
+        "name": "Ng. Tet. Soei",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/p-t-adams",
+      "label": "Person",
+      "props": {
+        "name": "P. T. Adams",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/paul-s-taylor",
+      "label": "Person",
+      "props": {
+        "name": "Paul S. Taylor",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/per-k-frolich",
+      "label": "Person",
+      "props": {
+        "name": "Per K. Frölich",
+        "evidence": [],
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/r-a-t-o-nijsing",
+      "label": "Person",
+      "props": {
+        "name": "R.A.T.O. Nijsing",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/r-donia",
+      "label": "Person",
+      "props": {
+        "name": "R. Donia",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/r-newton",
+      "label": "Person",
+      "props": {
+        "name": "R Newton",
+        "evidence": [],
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/ralph-l-brown",
+      "label": "Person",
+      "props": {
+        "name": "Ralph L. Brown",
+        "evidence": [],
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/robert-l-davidson",
+      "label": "Person",
+      "props": {
+        "name": "Robert L. Davidson",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/robert-roberts",
+      "label": "Person",
+      "props": {
+        "name": "Robert Roberts",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/s-portalski",
+      "label": "Person",
+      "props": {
+        "name": "S. Portalski",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/satoshi-abe",
+      "label": "Person",
+      "props": {
+        "name": "Satoshi Abe",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/susumu-tsuchiya",
+      "label": "Person",
+      "props": {
+        "name": "Susumu Tsuchiya",
+        "evidence": [],
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/t-i-barry",
+      "label": "Person",
+      "props": {
+        "name": "T. I. Barry",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/t-p-hilditch",
+      "label": "Person",
+      "props": {
+        "name": "T. P. Hilditch",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/tadao-shiba",
+      "label": "Person",
+      "props": {
+        "name": "Tadao Shiba",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/taizo-kume",
+      "label": "Person",
+      "props": {
+        "name": "Taizo Kume",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/tatsuo-shiraishi",
+      "label": "Person",
+      "props": {
+        "name": "Tatsuo Shiraishi",
+        "evidence": [],
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/toyoyasu-saida",
+      "label": "Person",
+      "props": {
+        "name": "Toyoyasu Saida",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/tsuneo-irie",
+      "label": "Person",
+      "props": {
+        "name": "Tsuneo Irie",
+        "evidence": [],
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/v-n-ipatieff",
+      "label": "Person",
+      "props": {
+        "name": "V. N. Ipatieff",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/w-j-thomas",
+      "label": "Person",
+      "props": {
+        "name": "W.J. Thomas",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/w-k-lewis",
+      "label": "Person",
+      "props": {
+        "name": "W. K. Lewis",
+        "evidence": [],
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/w-kotowski",
+      "label": "Person",
+      "props": {
+        "name": "W. Kotowski",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/w-van-klaveren",
+      "label": "Person",
+      "props": {
+        "name": "W. Van Klaveren",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/yoshisada-ogino",
+      "label": "Person",
+      "props": {
+        "name": "Yoshisada Ogino",
+        "evidence": [],
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/入江-恒夫",
+      "label": "Person",
+      "props": {
+        "name": "入江 恒夫",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/person/工藤-士郎",
+      "label": "Person",
+      "props": {
+        "name": "工藤 士郎",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/reaction/boudouard",
+      "label": "Reaction",
+      "props": {
+        "name": "Boudouard reaction",
+        "equation": "2 CO -> C + CO2",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 13, B",
+            "note": "quote withheld: sha256:1606ef61a38b0d6c5e140609eb70e7da04c7b14efa4c3889ed269e09b65ad4d9 chars:83",
+            "passage": "hid-20092/p13/1",
+            "source": "scale:commons/source/hid-20092"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 13, reaction (10)",
+            "note": "quote withheld: sha256:c2721e97e4d8ff285e3ef3373c5710cb031371f6fbfa1a3879585e6bf04684b9 chars:9",
+            "passage": "hid-20092/p13/1",
+            "source": "scale:commons/source/hid-20092"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 10, II, table of reactions (Natta)",
+            "note": "quote withheld: sha256:94da7c4d475e09e1ad3db04512fc791b955a20cb927cbcc41831ac8365bedfef chars:42",
+            "passage": "hid-20096/p10/1",
+            "source": "scale:commons/source/hid-20096"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "label": "Reaction",
+      "props": {
+        "name": "Methanol synthesis from carbon monoxide",
+        "equation": "CO + 2 H2 -> CH3OH",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b1cd2d492d9f58336c88549495125a133a29a9a4b2c5e53bc32971dfb343ec50 chars:59",
+            "passage": "10.1007-bf00520600/p1/3",
+            "source": "scale:commons/source/10.1007-bf00520600"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'Hz' = H2; quote withheld: sha256:60c42e5ba06c5a81cdcb3c9bf3b66f559397c0d6f7f57b37958aaf2d80a0d33f chars:57",
+            "passage": "10.1016-0021-9517(62)90123-9/p1/1",
+            "source": "scale:commons/source/10.1016-0021-9517-62-90123-9"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:11536d1e3c208c8dea2ffc7ce435bbf50433a11166e3e6bdb3334c68b66b12cf chars:55",
+            "passage": "10.1016-0021-9517(65)90002-3/p1/1",
+            "source": "scale:commons/source/10.1016-0021-9517-65-90002-3"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:fb34e147fc25371890f6004a032a4f1fddfaaf0d72daa279444a209f723b16fe chars:63",
+            "passage": "10.1021-ie50582a048/p1/1",
+            "source": "scale:commons/source/10.1021-ie50582a048"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "Equation 8, CO(g) + 2 H2(g) = CH3OH(g); the text layer garbles the formula; quote withheld: sha256:c3b30e5db6643fac231f1330264c9923d0b69d9e6d9ba34e315fd23c21b38a8f chars:74",
+            "passage": "10.1021-ie50582a048/p1/4",
+            "source": "scale:commons/source/10.1021-ie50582a048"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:2fce9ef7333984a08138591d11c97efe84c19b01b172c2957f371bb43e5c387e chars:46",
+            "passage": "10.1038-1841061a0/p1/5",
+            "source": "scale:commons/source/10.1038-1841061a0"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:df5dce44181dda70c076063865b8246789cd6e49781dfcfa4842d0a0b9034089 chars:90",
+            "passage": "10.1246-bcsj.31.45/p5/3",
+            "source": "scale:commons/source/10.1246-bcsj.31.45"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "The space velocity prints as 'about 1.10*' in the text layer; the Fig. 2 caption gives S. V. of 0.95-1.05·10^4.; quote withheld: sha256:2bbaff7a92375969c58191af1b8967c4c9fb87485775edeccec2fcda7e107438 chars:141",
+            "passage": "10.1246-bcsj.32.284/p2/2",
+            "source": "scale:commons/source/10.1246-bcsj.32.284"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1d96aa0cae974a824c101caa8e5f311bf34140531073d0faef83f7506c24c478 chars:73",
+            "passage": "10.1246-bcsj.32.284/p2/2",
+            "source": "scale:commons/source/10.1246-bcsj.32.284"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "Rendered page: pressure = 150 kg./cm2, space velocity = 1×10^4 ± 50 hr-1, temperature range 300-390 °C.; quote withheld: sha256:7dc09b6eccf60dfdaf00ec4ca4f73d32e420bc56995d87d4f3f93a325ec2974b chars:313",
+            "passage": "10.1246-bcsj.38.1993/p2/5",
+            "source": "scale:commons/source/10.1246-bcsj.38.1993"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:c5d20ecaa11c00673210723b4b98bd1b4d49fd41b416f310bb0daa3cedd5bc39 chars:156",
+            "passage": "10.1246-bcsj.38.1993/p3/2",
+            "source": "scale:commons/source/10.1246-bcsj.38.1993"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:69251c691cae60c9a3932521ef24eebc8b776a12592a3e1285615c0d70418356 chars:62",
+            "passage": "10.1515-zpch-1964-22523/p3/2",
+            "source": "scale:commons/source/10.1515-zpch-1964-22523"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 5, II A",
+            "note": "quote withheld: sha256:01e74f44d5e8ebd382e142f6e77e084d677764ebe5d2cf88172883fb3fd62d00 chars:22",
+            "passage": "hid-20092/p5/1",
+            "source": "scale:commons/source/hid-20092"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 7, Oppau",
+            "note": "OCR: '00' = CO, 'OH30H' = CH3OH; quote withheld: sha256:aa0da2a8336b20ff7e7f20dc1358b29f408ea8c87eb133f9f80a2f2af8a128c5 chars:13",
+            "passage": "hid-20093/p7/1",
+            "source": "scale:commons/source/hid-20093"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4, Proceskeuze",
+            "note": "quote withheld: sha256:c341e793ac64af215b5c3a820b717d2695c78d76bfb8d387552325a74e14e4d9 chars:11",
+            "passage": "hid-20094/p4/3",
+            "source": "scale:commons/source/hid-20094"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 6, Thermodynamische beschouwing",
+            "note": "quote withheld: sha256:58390e9690fa6604ac2795bb2530782101b4ed35b3450e6f1ee95eb520ad564e chars:117",
+            "passage": "hid-20094/p6/2",
+            "source": "scale:commons/source/hid-20094"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 9, Thermodynamische bepaling van het chemisch evenwicht",
+            "note": "quote withheld: sha256:c2c62aa89b6c23ad4ff4159f3036bb01e0154020d89254a499af7638985d9e9b chars:24",
+            "passage": "hid-20095/p9/1",
+            "source": "scale:commons/source/hid-20095"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 6, table of feed-gas compositions",
+            "note": "quote withheld: sha256:6c411095f929e326cf7b264f884f92f8f95b60f8101e4067d774edf16847bf00 chars:44",
+            "passage": "hid-20095/p6/2",
+            "source": "scale:commons/source/hid-20095"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 10, II, table of reactions (Natta)",
+            "note": "quote withheld: sha256:94da7c4d475e09e1ad3db04512fc791b955a20cb927cbcc41831ac8365bedfef chars:42",
+            "passage": "hid-20096/p10/1",
+            "source": "scale:commons/source/hid-20096"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 11, II Theoretische beschouwingen",
+            "note": "quote withheld: sha256:26f1b573ffd13fbdcdec83ff248de46dbfb2091c0bdf93de0cbf3dc8167e98a9 chars:126",
+            "passage": "hid-20096/p11/4",
+            "source": "scale:commons/source/hid-20096"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 5, Technische bereiding, 2.",
+            "note": "quote withheld: sha256:6e7eafeef9467cbec50de858f2a256746b54b6c3124789112a644a40656a7172 chars:48",
+            "passage": "hid-20097/p5/1",
+            "source": "scale:commons/source/hid-20097"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 8, Ligging van het evenwicht",
+            "note": "OCR: 'OH4 + R20' = CH4 + H2O; '200 + 2H2' = 2 CO + 2 H2; '(5)' as printed (the third reaction listed); quote withheld: sha256:6fee032ffc1e9ec295638b06836838393a4675aff611a7944ed7150d4f832540 chars:110",
+            "passage": "hid-20097/p8/1",
+            "source": "scale:commons/source/hid-20097"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:39c0fbf460cde260640e082d7e46bd79ecdfd2d8926eec8b445cc4f483f20646 chars:26",
+            "passage": "us1608643a/p1/1",
+            "source": "scale:commons/source/us1608643a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of 'CO + 2H2 → CH3OH'; quote withheld: sha256:33a7877710d08a8ac824c9f9c951973b780ca54308281ca3f6300284a23cffde chars:26",
+            "passage": "us1609593a/p1/1",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of the equation CO + 2H2 = CH3OH; quote withheld: sha256:33a7877710d08a8ac824c9f9c951973b780ca54308281ca3f6300284a23cffde chars:26",
+            "passage": "us1625924a/p1/1",
+            "source": "scale:commons/source/us1625924a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "text layer of CO + 2H2 = CH3OH; quote withheld: sha256:20e3944c0c36faab6c539c63c604f99b2d5eebe37a3fc4047be2fbc86829368a chars:24",
+            "passage": "us1625927a/p1/2",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of 'CO + 2H2 = CH3OH' and 'CO2 + 3H2 = CH3OH + H2O'; '15' is a line number; quote withheld: sha256:27e3436330f11995a5f4be766d21d166cd643a539c840a786b3e039b1f0e7ec8 chars:58",
+            "passage": "us1625928a/p1/1",
+            "source": "scale:commons/source/us1625928a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of 2H2 + CO = CH3OH; quote withheld: sha256:ff88cea53b99d7ec909cf5d1f43bba75a923e9a3e31657b0ec63ad3a31a5d91d chars:83",
+            "passage": "us1681753a/p1/1",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of CO + 2H2 = CH3OH; quote withheld: sha256:288943e0ff4527856b1827eb8a741767a6e44f78b45d8cca16199dbcab5f58f0 chars:28",
+            "passage": "us1695447a/p1/1",
+            "source": "scale:commons/source/us1695447a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of '2H2 + CO = CH3OH'; quote withheld: sha256:98408b50528e30edb142c33b149a90656ced9550ff6b076b21880db0b182d481 chars:88",
+            "passage": "us1707331a/p1/1",
+            "source": "scale:commons/source/us1707331a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "OCR of CO + 2H2 = CH3OH; quote withheld: sha256:67033e8f62729e99e61cdfbdd1af2430ddf2fd52bdd9fc19c87f3aa16adc2503 chars:13",
+            "passage": "us1754371a/p2/3",
+            "source": "scale:commons/source/us1754371a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "OCR of CO + 2H2 = CH3OH; quote withheld: sha256:0bc517a3afadb0ce015d48be509caf12c0e04f6bd3c839a1ab285bef43a8cc6d chars:104",
+            "passage": "us1797569a/p2/2",
+            "source": "scale:commons/source/us1797569a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'20' is a line number; quote withheld: sha256:71f14143339e24d081fbbc823a99c700814c0418c4628f1dafd6c84a3cf95125 chars:116",
+            "passage": "us1836085a/p1/2",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of CO + 2H2 = CH3OH; quote withheld: sha256:df381ce97eed48985173f6c8c83a1a5ee4b2f0eab128624cc121953045d182b7 chars:12",
+            "passage": "us1844129a/p1/1",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of CO + 2H2 = CH3OH; the patent cites French Patent No. 540,548 to Patart for this route; quote withheld: sha256:e95d7e50e0d2443398f1b7110592187cc0fc3efc0613ea20183ed70acf451207 chars:13",
+            "passage": "us1844857a/p1/2",
+            "source": "scale:commons/source/us1844857a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:7223bf9aa82246f968e68eb0e68448d9d109d3ba8690914f6f37a4a959c6ccb2 chars:146",
+            "passage": "us1868096a/p2/1",
+            "source": "scale:commons/source/us1868096a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "OCR of CO + 2H2 = CH3OH, given as one of two simple equations some persons assumed; quote withheld: sha256:1398b06480c80be4419d2972eab3274a3e982f7d898613eac5c72ab3328e18c1 chars:13",
+            "passage": "us1875714a/p2/2",
+            "source": "scale:commons/source/us1875714a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of CO + 2H2 = CH3OH; quote withheld: sha256:fcaf8778efaeb5b14c22219f1e7ca8be9d17fb7d5a041a14c45cf0fad1877b2f chars:13",
+            "passage": "us1875722a/p1/1",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:56dfdb9650509cb537bd7f9340f54466e06d93e00e5c84c1b6b93446413660a5 chars:87",
+            "passage": "us1878390a/p1/1",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b396221394217d77f3f551313dbc0ee046dda7340f5cd6605d95f48b87b7134c chars:49",
+            "passage": "us1908696a/p2/2",
+            "source": "scale:commons/source/us1908696a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'CH3:.0H' is OCR of CH3OH; quote withheld: sha256:c63ee2c8311f3ae6ca9ce5ada46c8293490ce7866659375b07c93f6e8cd441d5 chars:82",
+            "passage": "us1921776a/p2/2",
+            "source": "scale:commons/source/us1921776a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of CO + 2H2 = CH3OH; quote withheld: sha256:7dba93f9bc0f7ae3e6bfb4b51a925ad79b62ba9d57b35a941620aaa17eec5391 chars:12",
+            "passage": "us1939708a/p1/1",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'non oxide' is the text layer of 'monoxide'; quote withheld: sha256:3c4159780d207f8974bd421ba0a4e3888d1a313ff71cb9a83360fc26ca2f55f7 chars:217",
+            "passage": "us1996101a/p2/3",
+            "source": "scale:commons/source/us1996101a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:369e1c643c1da00c14c97bbbd8fd803a8139167512d79bd2dd478641cfb56adf chars:129",
+            "passage": "us2014883a/p1/1",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "text layer of CO + 2H2 = CH3OH; quote withheld: sha256:e3c8737ea5bfd19ea90e336287a16c4dc98164da77259e0425fb09f1004ad413 chars:10",
+            "passage": "us2061470a/p1/2",
+            "source": "scale:commons/source/us2061470a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:221534b639abe60b5bd7436e603a304eab7584a0c5cb4a95adf3eeb831da14b6 chars:150",
+            "passage": "us2281228a/p2/1",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:5a0402be658ff29a1ed067da06fbb3587f4649dee3247f1dd365124ae3deca7f chars:44",
+            "passage": "us2904575a/p2/1",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8a6c9b5a18ce0929688e5d075a89770f7ce3f04bcb2a89b3a043979b054d7029 chars:49",
+            "passage": "us2964551a/p2/2",
+            "source": "scale:commons/source/us2964551a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/reaction/co-methanation",
+      "label": "Reaction",
+      "props": {
+        "name": "Methanation of carbon monoxide",
+        "equation": "CO + 3 H2 -> CH4 + H2O",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 7",
+            "note": "'H,' = H2; quote withheld: sha256:8df812a62b5aefb588e12bf960fa9dd8513bdb203847557c582670c54461d7d7 chars:31",
+            "passage": "10.1016-0021-9517(62)90123-9/p7/4",
+            "source": "scale:commons/source/10.1016-0021-9517-62-90123-9"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, equation (5)",
+            "note": "quote withheld: sha256:82e4729fa943bf4d90ef6de3ea2fb5c20a17a70937c950cfde9e83b489661672 chars:17",
+            "passage": "10.1246-nikkashi1921.64.423/p3/2",
+            "source": "scale:commons/source/10.1246-nikkashi1921.64.423"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 12",
+            "note": "quote withheld: sha256:095396e1ba339a3fb9eb889cfc8e7d9f9639d52636e2ec63e479ea47638d5385 chars:71",
+            "passage": "10.1515-zpch-1964-22523/p12/4",
+            "source": "scale:commons/source/10.1515-zpch-1964-22523"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 13, B",
+            "note": "quote withheld: sha256:1606ef61a38b0d6c5e140609eb70e7da04c7b14efa4c3889ed269e09b65ad4d9 chars:83",
+            "passage": "hid-20092/p13/1",
+            "source": "scale:commons/source/hid-20092"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 13, reaction (8)",
+            "note": "quote withheld: sha256:eba91f3a0c9b236adbf9e5fadfc4b686a467f757244f03c875bc565dd09db2a8 chars:14",
+            "passage": "hid-20092/p13/1",
+            "source": "scale:commons/source/hid-20092"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 6, Thermodynamische beschouwing",
+            "note": "quote withheld: sha256:4c86757797918869b46860f7cabe778c2fe28efec42114a4e4aa96370fcf998b chars:98",
+            "passage": "hid-20094/p6/2",
+            "source": "scale:commons/source/hid-20094"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 10, II, table of reactions (Natta)",
+            "note": "quote withheld: sha256:94da7c4d475e09e1ad3db04512fc791b955a20cb927cbcc41831ac8365bedfef chars:42",
+            "passage": "hid-20096/p10/1",
+            "source": "scale:commons/source/hid-20096"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 8, Ligging van het evenwicht",
+            "note": "OCR: 'OH4 + R20' = CH4 + H2O; '200 + 2H2' = 2 CO + 2 H2; '(5)' as printed (the third reaction listed); quote withheld: sha256:6fee032ffc1e9ec295638b06836838393a4675aff611a7944ed7150d4f832540 chars:110",
+            "passage": "hid-20097/p8/1",
+            "source": "scale:commons/source/hid-20097"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 9, Ligging van het evenwicht",
+            "note": "'40öf' is an illegible temperature; not recorded as a value; quote withheld: sha256:9d0841421f76d5447ff02a1fbb2880df6e6c0787477942cbbca4816f9666bd74 chars:143",
+            "passage": "hid-20097/p9/1",
+            "source": "scale:commons/source/hid-20097"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of CO + 3H2 = CH4 + H2O; quote withheld: sha256:0245cb55e6c28aedb331724d521466e3748060773e880eb3d276bed8a1b51c90 chars:15",
+            "passage": "us1608643a/p1/2",
+            "source": "scale:commons/source/us1608643a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of 'CO + 3H2 → CH4 + H2O'; '85' is a line number; quote withheld: sha256:b1aa6b956161f5d99a3fc52a85fc8355ee0e896ad8a56e90d61a8d63261eea06 chars:100",
+            "passage": "us1609593a/p1/2",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of the methanation equation; read CO + 3H2 = CH4 + H2O; quote withheld: sha256:fda2de16ba86ba79ac7ba3961985981efcaa1f7c69c2383b0a317829bffedc99 chars:15",
+            "passage": "us1625924a/p1/2",
+            "source": "scale:commons/source/us1625924a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "text layer of CO + 3H2 = CH4 + H2O; quote withheld: sha256:200bf69c8b66d9609fc5a2def6587c2cb855e3f9a2c67cda17e8804b5ba651aa chars:11",
+            "passage": "us1625927a/p1/3",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of 'CO + 3H2 → CH4 + H2O'; quote withheld: sha256:74291be951cc649fb32f1bbccf65e1691a832ee0f9c7170e5d8558541795e290 chars:98",
+            "passage": "us1625928a/p1/3",
+            "source": "scale:commons/source/us1625928a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "Equation V: CO + 3H2 = CH4 + H2O; quote withheld: sha256:74d42977545da925299d2bceadd440a6c2ac90a50bf70afa180fc0accdfbf261 chars:17",
+            "passage": "us1695447a/p1/3",
+            "source": "scale:commons/source/us1695447a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a935d551063395476eb28c9e3eb30f4fe400120f616d621eef6fa4105a85fdc5 chars:56",
+            "passage": "us1939708a/p1/6",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "methanation named without an equation; quote withheld: sha256:a935d551063395476eb28c9e3eb30f4fe400120f616d621eef6fa4105a85fdc5 chars:56",
+            "passage": "us2061470a/p1/6",
+            "source": "scale:commons/source/us2061470a"
+          }
+        ],
+        "note": "the patent names only \"methanation\" as an undesirable side reaction; no equation is printed"
+      }
+    },
+    {
+      "id": "scale:commons/reaction/co2-hydrogenation-to-methanol",
+      "label": "Reaction",
+      "props": {
+        "name": "Methanol synthesis from carbon dioxide",
+        "equation": "CO2 + 3 H2 -> CH3OH + H2O",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "Title: 'High-pressure reaction of carbon dioxide and hydrogen - synthesis of methanol'.; quote withheld: sha256:86a51278481dc1a3567962d33a037afd9e2588d06089e4bcec8945880f1a443a chars:20",
+            "passage": "10.1246-nikkashi1898.62.7_939/p1/1",
+            "source": "scale:commons/source/10.1246-nikkashi1898.62.7_939"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'The reaction product was fractionated at 64-74 °C; the main components were methanol and water. Methanol was identified by boiling point, specific gravity and infrared spectrum.'; quote withheld: sha256:9d108b1c5fbc7304a080d0de172de347e2fe91cabc45d87ca4eb7585a2f6db6b chars:72",
+            "passage": "10.1246-nikkashi1898.62.7_939/p2/2",
+            "source": "scale:commons/source/10.1246-nikkashi1898.62.7_939"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 5, II B",
+            "note": "heat of reaction printed as '1Jl.,9 kcal' in the text layer (also 'llL,9 kcal/mol' in the table on p. 5); the digits are not legible; quote withheld: sha256:7ed5a610022ffdcbe15ba7187e1b45cf1fa81cf0280bea693964ba4e762cd257 chars:29",
+            "passage": "hid-20092/p5/1",
+            "source": "scale:commons/source/hid-20092"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 9, Methanol uit CO2 en H2",
+            "note": "OCR: '002' = CO2; quote withheld: sha256:cb4df4d0ca2450899b7053d589cd3b5095373d5def9e9314428127f36963ac47 chars:18",
+            "passage": "hid-20093/p9/1",
+            "source": "scale:commons/source/hid-20093"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 12, Materiaalbalans",
+            "note": "quote withheld: sha256:42a8527fee441c24abf1a1cfceb958b7ba227e5190822c17cc9bd021c267d693 chars:20",
+            "passage": "hid-20093/p12/2",
+            "source": "scale:commons/source/hid-20093"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 9, Thermodynamische bepaling van het chemisch evenwicht",
+            "note": "quote withheld: sha256:e7c553fbfab75f868901c6bc8fcf71695741d09c65a50e26e5358e33151bfe05 chars:80",
+            "passage": "hid-20095/p9/1",
+            "source": "scale:commons/source/hid-20095"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 6, table of feed-gas compositions",
+            "note": "quote withheld: sha256:6c411095f929e326cf7b264f884f92f8f95b60f8101e4067d774edf16847bf00 chars:44",
+            "passage": "hid-20095/p6/2",
+            "source": "scale:commons/source/hid-20095"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 7, C. processen, 3)",
+            "note": "quote withheld: sha256:7b2a38889cca5cb7a7b90768163201ae58b2560d1fbc17f7a488ad14e1d01ea6 chars:161",
+            "passage": "hid-20096/p7/2",
+            "source": "scale:commons/source/hid-20096"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 10, II, table of reactions (Natta)",
+            "note": "quote withheld: sha256:4f18856d3d37af74892e1e93aaf08e34d69bd6dc63f1b7728eaae37467f71fe9 chars:22",
+            "passage": "hid-20096/p10/1",
+            "source": "scale:commons/source/hid-20096"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 6, Keuze proces",
+            "note": "quote withheld: sha256:ee443ba42c6686a76389b0ba8c19053fa3d95473b0d9547f6f9d09d2b56ef713 chars:171",
+            "passage": "hid-20097/p6/1",
+            "source": "scale:commons/source/hid-20097"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of CO2 + 3H2 = CH3OH + H2O; quote withheld: sha256:074e538d594fac56cb2a27cf3053412c6601c35b2f7de521270fe5291786639a chars:28",
+            "passage": "us1608643a/p1/1",
+            "source": "scale:commons/source/us1608643a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'Tt' is OCR for 'It'; '20' is a line number; quote withheld: sha256:001867fbc90bf0e019df33e0e054cf633f877460f3be6bd4ebcbc6e59948e874 chars:115",
+            "passage": "us1609593a/p1/1",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of the equation CO2 + 3H2 = CH3OH + H2O; quote withheld: sha256:ad4fedcec74fe90b534b7dc3287bff37e0ff5c1982b82064bb5b9a2aa2eca9e2 chars:28",
+            "passage": "us1625924a/p1/1",
+            "source": "scale:commons/source/us1625924a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "text layer of CO2 + 3H2 = CH3OH + H2O; quote withheld: sha256:44c9193aa759bb1269dc6a42607771a43948a85bedac706b5705a77a6aedb514 chars:26",
+            "passage": "us1625927a/p1/2",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of 'CO + 2H2 = CH3OH' and 'CO2 + 3H2 = CH3OH + H2O'; '15' is a line number; quote withheld: sha256:27e3436330f11995a5f4be766d21d166cd643a539c840a786b3e039b1f0e7ec8 chars:58",
+            "passage": "us1625928a/p1/1",
+            "source": "scale:commons/source/us1625928a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of CO2 + 3H2 = CH3OH + H2O; quote withheld: sha256:db6ae7721bacdbd8c6d96d696b691a21ec15ebacac16f407ae8349c4555ce660 chars:25",
+            "passage": "us1695447a/p1/1",
+            "source": "scale:commons/source/us1695447a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:7d5e5e99e7cd6c63de9465f2373b3792974a02b385636ba2b66f4f2bb09f8559 chars:9",
+            "passage": "us1695447a/p1/1",
+            "source": "scale:commons/source/us1695447a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:22a22362549a3ca536d03cb3fa440df742572b4bd245bf3e69fb5139d99496ae chars:70",
+            "passage": "us1754371a/p2/3",
+            "source": "scale:commons/source/us1754371a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ad19baaea3fcd2c9229249905935b34cbdb0576a0ee281b575ffb706c506c810 chars:104",
+            "passage": "us1797569a/p2/4",
+            "source": "scale:commons/source/us1797569a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "OCR of 3H2 + CO2 = CH3OH + H2O; quote withheld: sha256:f2b5757ceb495a8616993c32bf0ccff2af43d0c1567ca79930f8dc18cdf4d1b5 chars:17",
+            "passage": "us1875714a/p2/2",
+            "source": "scale:commons/source/us1875714a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of CO2 + 3H2 = CH3OH + H2O; quote withheld: sha256:b1bced20cfadfb45f205943da7d5a863758bbeee57b2bfd52d6e11245497e6c9 chars:17",
+            "passage": "us1875722a/p1/1",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "prior view as reported by the patent; quote withheld: sha256:07f619d33313c44c573427739967c0925e16545d14a5d0e49e15b614adacad7a chars:94",
+            "passage": "us2281228a/p2/3",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/reaction/dimethyl-ether-formation",
+      "label": "Reaction",
+      "props": {
+        "name": "Dimethyl ether formation from methanol",
+        "equation": "2 CH3OH -> CH3OCH3 + H2O",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, equation (4)",
+            "note": "quote withheld: sha256:46ebd760e71028cab7faf45bf273438e4730358d068f5eaeb7d83bdcfe498b98 chars:21",
+            "passage": "10.1246-nikkashi1921.64.423/p3/2",
+            "source": "scale:commons/source/10.1246-nikkashi1921.64.423"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 13, III Beschrijving van de procesgang",
+            "note": "quote withheld: sha256:f1bd6bb5e809dbf067a421a4123e2126ff2d4f169731f2273d807d99c453453c chars:21",
+            "passage": "hid-20096/p13/3",
+            "source": "scale:commons/source/hid-20096"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/reaction/methanol-decomposition",
+      "label": "Reaction",
+      "props": {
+        "name": "Methanol decomposition",
+        "equation": "CH3OH -> CO + 2 H2",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dfbe374915986f4bbf9c9be25ffaf41b390349849376d7b98e438c3ba49b735c chars:60",
+            "passage": "10.1007-bf00520600/p1/2",
+            "source": "scale:commons/source/10.1007-bf00520600"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:26aacb79b201f1551e524459d28b320bbf95f48333701b70e19246a3dd13dcb2 chars:33",
+            "passage": "10.1016-0021-9517(65)90002-3/p5/3",
+            "source": "scale:commons/source/10.1016-0021-9517-65-90002-3"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:17b7d5e4ba5bc88b5b2be4be93ff7542d2f0cab65989806d4592cdc508e2afa1 chars:216",
+            "passage": "10.1246-bcsj.32.284/p2/3",
+            "source": "scale:commons/source/10.1246-bcsj.32.284"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, equation (1)",
+            "note": "quote withheld: sha256:df7628fad9f5b270a84b19ac64daf9a555af99f7fe420614dfbc8e5bda6042bf chars:15",
+            "passage": "10.1246-nikkashi1921.64.423/p3/2",
+            "source": "scale:commons/source/10.1246-nikkashi1921.64.423"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "'An activity test by methanol decomposition was made at 385 °C (H); after 5 h (I) the furnace was again air-cooled to room temperature, and the catalyst removed for X-ray diffraction.'; quote withheld: sha256:e5a6eecf7735b4cb03cde14d1f0053a2f3fd0ed718e07c42b3e4ee6582b5343e chars:69",
+            "passage": "10.1246-nikkashi1948.80.2_107/p3/1",
+            "source": "scale:commons/source/10.1246-nikkashi1948.80.2_107"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/reaction/methanol-dehydrogenation-to-formaldehyde",
+      "label": "Reaction",
+      "props": {
+        "name": "Methanol dehydrogenation to formaldehyde",
+        "equation": "CH3OH -> HCHO + H2",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, equation (3)",
+            "note": "quote withheld: sha256:468e166ff3e0b0ceba9d2d631cc04f91fb8f45e015fbafd5f07d3c88b81c9614 chars:16",
+            "passage": "10.1246-nikkashi1921.64.423/p3/2",
+            "source": "scale:commons/source/10.1246-nikkashi1921.64.423"
+          }
+        ],
+        "note": "printed as 'CH3OK→H2+HCHO' (equation (3)); see gaps"
+      }
+    },
+    {
+      "id": "scale:commons/reaction/reverse-water-gas-shift",
+      "label": "Reaction",
+      "props": {
+        "name": "Reverse water-gas shift",
+        "equation": "CO2 + H2 -> CO + H2O",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 87, Summary",
+            "note": "quote withheld: sha256:4f4f18cc158a27d8ac3a0c06890184ae5bfff50ca417da20fa51d25de5499660 chars:187",
+            "passage": "hid-20099/p87/1",
+            "source": "scale:commons/source/hid-20099"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "OCR of CO2 + H2 = CO + H2O; quote withheld: sha256:0157c631aee43d20d01c3271d0f5135e229bea176fe3b0426fc4d2ae45087027 chars:14",
+            "passage": "us1754371a/p2/3",
+            "source": "scale:commons/source/us1754371a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "OCR of CO2 + H2 = CO + H2O and CO + 2H2 = CH3OH; quote withheld: sha256:b2a74c531de11aec2526f519cba6d009f4c273e7eaa94b63ecb643432059c195 chars:144",
+            "passage": "us1797569a/p2/2",
+            "source": "scale:commons/source/us1797569a"
+          }
+        ],
+        "note": "the source writes the reaction with ZnO over the arrow; it is the reaction whose catalysis by the adsorbents (Wiggill's work) motivates the thesis; this source makes no catalytic measurement of it"
+      }
+    },
+    {
+      "id": "scale:commons/reaction/water-gas-shift",
+      "label": "Reaction",
+      "props": {
+        "name": "Water-gas shift",
+        "equation": "CO + H2O -> CO2 + H2",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, equation (6)",
+            "note": "quote withheld: sha256:7bde6dbb504be4b72b442effa618f75f26040599f0df3f40d67e54d3ffa4f1fc chars:16",
+            "passage": "10.1246-nikkashi1921.64.423/p3/2",
+            "source": "scale:commons/source/10.1246-nikkashi1921.64.423"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 30, Bijlage 1 A",
+            "note": "the second reactant is illegible in the text layer ('H~~''); read as H2O; quote withheld: sha256:8e9929cf5b7e588808d714dbc59999b804e0ba3fb3ae9a20bc593fcf508b03d5 chars:53",
+            "passage": "hid-20092/p30/1",
+            "source": "scale:commons/source/hid-20092"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 8, E. grondstoffen, 1) Watergas",
+            "note": "'~zeroxyde' = ijzeroxyde (iron oxide); 'e02' = CO2; quote withheld: sha256:a87196010f56ab190f68147398dc36d817704b5d722bf63f9c711e7cf54842fb chars:131",
+            "passage": "hid-20096/p8/2",
+            "source": "scale:commons/source/hid-20096"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:724e3ed9bf6a5295c6b3d0e0a2910ee98bca6d3a2ef7614078249001284182fa chars:47",
+            "passage": "us2964551a/p2/9",
+            "source": "scale:commons/source/us2964551a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/species/al2o3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "aluminium oxide",
+        "evidence": [],
+        "formula": "Al2O3"
+      }
+    },
+    {
+      "id": "scale:commons/species/alno33",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "aluminium nitrate",
+        "formula": "Al(NO3)3"
+      }
+    },
+    {
+      "id": "scale:commons/species/aluminium",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "aluminium",
+        "evidence": [],
+        "formula": "Al"
+      }
+    },
+    {
+      "id": "scale:commons/species/argon",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "argon",
+        "formula": "Ar"
+      }
+    },
+    {
+      "id": "scale:commons/species/arsenic",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "arsenic",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:57c46517beb9e669e26c0b6ee17918f91d8083da16ec7999a37e67d8eccddebe chars:124",
+            "passage": "us1681753a/p2/1",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:94331870168a4c29d3a714c157730a79511783acfae5f746f75cc1f9fad16344 chars:176",
+            "passage": "us1707331a/p2/3",
+            "source": "scale:commons/source/us1707331a"
+          }
+        ],
+        "formula": "As"
+      }
+    },
+    {
+      "id": "scale:commons/species/baco3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "barium carbonate",
+        "evidence": [],
+        "formula": "BaCO3",
+        "note": "printed 'BaCO,' in the OCR text"
+      }
+    },
+    {
+      "id": "scale:commons/species/baf2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "barium fluoride",
+        "formula": "BaF2",
+        "note": "printed 'BaF,' / 'BaF:' in the OCR text"
+      }
+    },
+    {
+      "id": "scale:commons/species/bao",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "barium oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "text layer reads M02O5, W205, T1O2; printed Mo2O5, W2O5, TiO2; quote withheld: sha256:b64ebf70d54edc6e17dd20f322b0170b2eb176a4c913f5bb443c2322fe3b9ae6 chars:230",
+            "passage": "10.1021-ie50226a034/p2/5",
+            "source": "scale:commons/source/10.1021-ie50226a034"
+          }
+        ],
+        "formula": "BaO"
+      }
+    },
+    {
+      "id": "scale:commons/species/baoh2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "barium hydroxide",
+        "evidence": [],
+        "formula": "Ba(OH)2"
+      }
+    },
+    {
+      "id": "scale:commons/species/beo",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "beryllium oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "text layer reads Ce20s and ZrCb; printed Ce2O3 and ZrO2; quote withheld: sha256:59f63e5fb8359bfc8f7e1be2eac6555d64700f8c8f9c9da1dc9aa2a35dff11f5 chars:88",
+            "passage": "10.1021-ie50226a034/p2/6",
+            "source": "scale:commons/source/10.1021-ie50226a034"
+          }
+        ],
+        "formula": "BeO"
+      }
+    },
+    {
+      "id": "scale:commons/species/c2h2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "acetylene",
+        "formula": "C2H2"
+      }
+    },
+    {
+      "id": "scale:commons/species/c2h4",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "ethylene",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:71c91aab7f415d4a574c701489099f76591c04802c5077801a00a1bd8ca51a38 chars:166",
+            "passage": "10.1021-ja01629a058/p2/6",
+            "source": "scale:commons/source/10.1021-ja01629a058"
+          }
+        ],
+        "formula": "C2H4"
+      }
+    },
+    {
+      "id": "scale:commons/species/c2h5oh",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "ethanol",
+        "evidence": [],
+        "formula": "C2H5OH",
+        "note": "'ethyl alcohol' in the source"
+      }
+    },
+    {
+      "id": "scale:commons/species/c2h6",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "ethane",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:99d0f4d37ef11ac988e98be6f1e3b298e7ed5ab2dcd5c3ca63540050a561a677 chars:48",
+            "passage": "10.1021-ie50225a025/p4/2",
+            "source": "scale:commons/source/10.1021-ie50225a025"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:94e1c07131e591c029ef53bcf5f71499acef09b3e831abcbf633b8225d31bb81 chars:176",
+            "passage": "10.1021-ie50242a022/p2/4",
+            "source": "scale:commons/source/10.1021-ie50242a022"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b399d82ffe4913ecbc6eaba9324b635e66439a3860bf006264958562fe78b92f chars:97",
+            "passage": "10.1021-ie50242a022/p2/4",
+            "source": "scale:commons/source/10.1021-ie50242a022"
+          }
+        ],
+        "formula": "C2H6"
+      }
+    },
+    {
+      "id": "scale:commons/species/c3h7oh",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "n-propanol",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:30f934d1615ddc784f7ddadb065ffe3ed92207d014c7d2fd2d4caf10d75836ad chars:83",
+            "passage": "10.1021-ja01629a058/p2/3",
+            "source": "scale:commons/source/10.1021-ja01629a058"
+          }
+        ],
+        "formula": "C3H7OH",
+        "note": "'normal propanol' in the source"
+      }
+    },
+    {
+      "id": "scale:commons/species/c3h8",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "propane",
+        "evidence": [],
+        "formula": "C3H8"
+      }
+    },
+    {
+      "id": "scale:commons/species/c4h10",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "butane",
+        "formula": "C4H10"
+      }
+    },
+    {
+      "id": "scale:commons/species/c5h12",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "pentane",
+        "formula": "C5H12"
+      }
+    },
+    {
+      "id": "scale:commons/species/c6h6o3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "pyrogallol",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'Carbon dioxide was commercial cylinder gas used as is; hydrogen was washed with pyrogallol and treated at high pressure before use.'; quote withheld: sha256:ee03d16721b1a248f1817a782ce5021abd9f4a24db5254c3238cf6dc32446e1a chars:44",
+            "passage": "10.1246-nikkashi1898.62.7_939/p1/2",
+            "source": "scale:commons/source/10.1246-nikkashi1898.62.7_939"
+          }
+        ],
+        "formula": "C6H6O3",
+        "note": "printed ピロガロール (pyrogallol); shared id by the compound name"
+      }
+    },
+    {
+      "id": "scale:commons/species/caf2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "calcium fluoride",
+        "formula": "CaF2",
+        "note": "printed 'CaF,' in the OCR text"
+      }
+    },
+    {
+      "id": "scale:commons/species/cano324h2o",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "calcium nitrate tetrahydrate",
+        "formula": "Ca(NO3)2·4H2O",
+        "note": "printed 'Ca(NO,)2.4H,0' in the OCR text"
+      }
+    },
+    {
+      "id": "scale:commons/species/cao",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "lime",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "text layer reads M02O5, W205, T1O2; printed Mo2O5, W2O5, TiO2; quote withheld: sha256:b64ebf70d54edc6e17dd20f322b0170b2eb176a4c913f5bb443c2322fe3b9ae6 chars:230",
+            "passage": "10.1021-ie50226a034/p2/5",
+            "source": "scale:commons/source/10.1021-ie50226a034"
+          }
+        ],
+        "formula": "CaO"
+      }
+    },
+    {
+      "id": "scale:commons/species/carbon",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "carbon",
+        "evidence": [],
+        "formula": "C"
+      }
+    },
+    {
+      "id": "scale:commons/species/ce2o3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "cerous oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "text layer reads Ce20s and ZrCb; printed Ce2O3 and ZrO2; quote withheld: sha256:59f63e5fb8359bfc8f7e1be2eac6555d64700f8c8f9c9da1dc9aa2a35dff11f5 chars:88",
+            "passage": "10.1021-ie50226a034/p2/6",
+            "source": "scale:commons/source/10.1021-ie50226a034"
+          }
+        ],
+        "formula": "Ce2O3"
+      }
+    },
+    {
+      "id": "scale:commons/species/cef3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "cerium fluoride",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example I",
+            "note": "'75.' is a line number; CeF, = CeF3; quote withheld: sha256:d5a684cdff8c4737ee4f02873737c9586604c557236e2df1da63947a7277e865 chars:90",
+            "passage": "us1707331a/p1/5",
+            "source": "scale:commons/source/us1707331a"
+          }
+        ],
+        "formula": "CeF3"
+      }
+    },
+    {
+      "id": "scale:commons/species/ceno336h2o",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "cerium nitrate hexahydrate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example I",
+            "note": "'Cut+CeF,' = Cu + CeF3; cerium nitrate formula OCR of Ce(NO3)3·6H2O; heading OCR 'xample f,'; quote withheld: sha256:f1596627a9622c141b36e9db0a6c94e9c59c878b2931ac40b84b5a4962ac5233 chars:68",
+            "passage": "us1707331a/p1/4",
+            "source": "scale:commons/source/us1707331a"
+          }
+        ],
+        "formula": "Ce(NO3)3·6H2O"
+      }
+    },
+    {
+      "id": "scale:commons/species/cerium",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "cerium",
+        "formula": "Ce"
+      }
+    },
+    {
+      "id": "scale:commons/species/ch32chch2oh",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "isobutanol",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:2c4ffdbe95850c432d5e10485c30b46785bad0b225472a0db2bcafc1d7e2b2c2 chars:29",
+            "passage": "10.3775-jie.40.603/p3/1",
+            "source": "scale:commons/source/10.3775-jie.40.603"
+          }
+        ],
+        "formula": "(CH3)2CHCH2OH"
+      }
+    },
+    {
+      "id": "scale:commons/species/ch3cho",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "acetaldehyde",
+        "formula": "CH3CHO"
+      }
+    },
+    {
+      "id": "scale:commons/species/ch3coch3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "acetone",
+        "formula": "CH3COCH3"
+      }
+    },
+    {
+      "id": "scale:commons/species/ch3cooh",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "acetic acid",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:f6ca3aeb5591a786017e787977311e09baedf7179591a149ef3231d43c9cd511 chars:83",
+            "passage": "10.1021-ja01629a058/p2/6",
+            "source": "scale:commons/source/10.1021-ja01629a058"
+          }
+        ],
+        "formula": "CH3COOH"
+      }
+    },
+    {
+      "id": "scale:commons/species/ch3cook",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "potassium acetate",
+        "formula": "CH3COOK"
+      }
+    },
+    {
+      "id": "scale:commons/species/ch3coonh4",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "ammonium acetate",
+        "formula": "CH3COONH4"
+      }
+    },
+    {
+      "id": "scale:commons/species/ch3och3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "dimethyl ether",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:15b8f18fd9e0fccef0ac5f8df3a75fe88face19ddb9e9a6c5e5223fe66a4b140 chars:106",
+            "passage": "us2281228a/p2/2",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "formula": "CH3OCH3"
+      }
+    },
+    {
+      "id": "scale:commons/species/ch3oh",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "methanol",
+        "evidence": [],
+        "formula": "CH3OH"
+      }
+    },
+    {
+      "id": "scale:commons/species/ch4",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "methane",
+        "evidence": [],
+        "formula": "CH4"
+      }
+    },
+    {
+      "id": "scale:commons/species/chromium",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "chromium",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 12, Sterlington",
+            "note": "OCR of the text layer; read as 'bestaat uit de gereduceerde oxyden van Zink en Chroom, of Zink en Koper'; quote withheld: sha256:8e42964966082ca12e5b888a9306be02ffcfc2ac87f77179a060a7ceaa67fa87 chars:103",
+            "passage": "hid-20093/p12/1",
+            "source": "scale:commons/source/hid-20093"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'40' is a line number; 'pe' reads 'be'; 'gamounts' reads 'amounts'; quote withheld: sha256:c4cd64c2f86c5445fa55137ddab83475135a4d4bdf9aa846fa16d5189194b049 chars:60",
+            "passage": "us2014883a/p1/3",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 8",
+            "note": "quote withheld: sha256:31519c95f99ffdeed29d074658081c4dccfd04140d9c282000d467c0349eabec chars:53",
+            "passage": "us2061470a/p3/2",
+            "source": "scale:commons/source/us2061470a"
+          }
+        ],
+        "formula": "Cr"
+      }
+    },
+    {
+      "id": "scale:commons/species/co",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "carbon monoxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 11, Part B, I",
+            "note": "quote withheld: sha256:d7859bf765c6c84e3272a5c2c70f1899fe12a394cd8ebdbd4fa8f4ccef6257f0 chars:217",
+            "passage": "hid-20099/p11/1",
+            "source": "scale:commons/source/hid-20099"
+          }
+        ],
+        "formula": "CO"
+      }
+    },
+    {
+      "id": "scale:commons/species/co2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "carbon dioxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 11, Part B, I",
+            "note": "quote withheld: sha256:d7859bf765c6c84e3272a5c2c70f1899fe12a394cd8ebdbd4fa8f4ccef6257f0 chars:217",
+            "passage": "hid-20099/p11/1",
+            "source": "scale:commons/source/hid-20099"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:0d07a9603d5cfbf1e4dfa79aeb05213cde26a86e19210032b47fae56a43b6097 chars:106",
+            "passage": "us2281228a/p3/1",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "formula": "CO2"
+      }
+    },
+    {
+      "id": "scale:commons/species/cobalt",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "cobalt",
+        "evidence": [],
+        "formula": "Co"
+      }
+    },
+    {
+      "id": "scale:commons/species/cono32",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "cobalt nitrate",
+        "formula": "Co(NO3)2"
+      }
+    },
+    {
+      "id": "scale:commons/species/cono326h2o",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "cobalt nitrate hexahydrate",
+        "formula": "Co(NO3)2·6H2O",
+        "note": "printed '(Co(NO)- 6HO)' in the text layer"
+      }
+    },
+    {
+      "id": "scale:commons/species/copper",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "copper",
+        "evidence": [],
+        "formula": "Cu"
+      }
+    },
+    {
+      "id": "scale:commons/species/cos",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "carbonyl sulfide",
+        "evidence": [],
+        "formula": "COS"
+      }
+    },
+    {
+      "id": "scale:commons/species/cr2o3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "chromium(III) oxide",
+        "description": "printed \"pure chromic oxide\"",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:f87fea697465e3d3efd0a8e95897e792473743ba96a6fca1a7db98bbbb0c014e chars:28",
+            "passage": "10.1021-ie50250a009/p2/4",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "quote withheld: sha256:6b54b473a8fbb1214fadd1a323063c37f2e83cf466797e95d7346b71bbca877e chars:28",
+            "passage": "us2061470a/p2/1",
+            "source": "scale:commons/source/us2061470a"
+          }
+        ],
+        "formula": "Cr2O3",
+        "note": "named only in the section heading 'Zn0-Cr203 Catalyst'; the text elsewhere says 'chromium oxide'"
+      }
+    },
+    {
+      "id": "scale:commons/species/crcl3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "chromic chloride",
+        "evidence": [],
+        "formula": "CrCl3"
+      }
+    },
+    {
+      "id": "scale:commons/species/crno33",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "chromium(III) nitrate",
+        "evidence": [],
+        "formula": "Cr(NO3)3",
+        "note": "'chromic nitrate' in the source"
+      }
+    },
+    {
+      "id": "scale:commons/species/crno339h2o",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "chromic nitrate (nonahydrate)",
+        "evidence": [],
+        "formula": "Cr(NO3)3·9H2O"
+      }
+    },
+    {
+      "id": "scale:commons/species/cro3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "chromium trioxide",
+        "evidence": [],
+        "formula": "CrO3"
+      }
+    },
+    {
+      "id": "scale:commons/species/croh3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "chromium(III) hydroxide",
+        "formula": "Cr(OH)3"
+      }
+    },
+    {
+      "id": "scale:commons/species/cu2o",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "copper(I) oxide",
+        "evidence": [],
+        "formula": "Cu2O"
+      }
+    },
+    {
+      "id": "scale:commons/species/cuc2o4",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "copper oxalate",
+        "formula": "CuC2O4"
+      }
+    },
+    {
+      "id": "scale:commons/species/cucl",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "cuprous chloride",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Specific example",
+            "note": "quote withheld: sha256:525ce6b2fa94aa1054f8294cdbc78c99c09fae08abb69a90b0a0e5ef90b062a4 chars:107",
+            "passage": "us1625928a/p2/6",
+            "source": "scale:commons/source/us1625928a"
+          }
+        ],
+        "formula": "CuCl"
+      }
+    },
+    {
+      "id": "scale:commons/species/cucro4",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "copper chromate",
+        "formula": "CuCrO4"
+      }
+    },
+    {
+      "id": "scale:commons/species/cuno32",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "copper(II) nitrate",
+        "evidence": [],
+        "formula": "Cu(NO3)2"
+      }
+    },
+    {
+      "id": "scale:commons/species/cuno323h2o",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "cupric nitrate trihydrate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example I",
+            "note": "formula OCR of Cu(NO3)2·3H2O; quote withheld: sha256:3a53d7fc57f00d239359fe78ea786f80e79690cdea259c6ceb3cf9951d40ddb6 chars:62",
+            "passage": "us1707331a/p1/4",
+            "source": "scale:commons/source/us1707331a"
+          }
+        ],
+        "formula": "Cu(NO3)2·3H2O",
+        "note": "printed Cu(NO3)2.3H2O (p. 1; OCR 'Cu(NO,),.38H,O')"
+      }
+    },
+    {
+      "id": "scale:commons/species/cuo",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "copper(II) oxide",
+        "description": "printed \"pure cupric oxide\"",
+        "evidence": [],
+        "formula": "CuO"
+      }
+    },
+    {
+      "id": "scale:commons/species/cuoh2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "copper(II) hydroxide",
+        "formula": "Cu(OH)2"
+      }
+    },
+    {
+      "id": "scale:commons/species/d2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "deuterium",
+        "evidence": [],
+        "formula": "D2",
+        "isotopic_label": "deuterium (from heavy water of 99.7% D)"
+      }
+    },
+    {
+      "id": "scale:commons/species/d2o",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "heavy water",
+        "formula": "D2O",
+        "isotopic_label": "99.7% D"
+      }
+    },
+    {
+      "id": "scale:commons/species/fecl3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "ferric chloride",
+        "formula": "FeCl3"
+      }
+    },
+    {
+      "id": "scale:commons/species/feco3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "iron(II) carbonate",
+        "formula": "FeCO3",
+        "note": "printed 'ferrous carbonate'"
+      }
+    },
+    {
+      "id": "scale:commons/species/feco5",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "iron pentacarbonyl",
+        "evidence": [],
+        "formula": "Fe(CO)5"
+      }
+    },
+    {
+      "id": "scale:commons/species/feno33",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "ferric nitrate",
+        "evidence": [],
+        "formula": "Fe(NO3)3"
+      }
+    },
+    {
+      "id": "scale:commons/species/feno339h2o",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "ferric nitrate nonahydrate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "heading OCR 'Example f,'; formula OCR of Fe(NO3)3·9H2O; quote withheld: sha256:c14ae646ffc612e8b8161fe45b4bfc463764bfb7d664a1502fffa233d5c054ea chars:37",
+            "passage": "us1609593a/p2/1",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "formula": "Fe(NO3)3·9H2O",
+        "note": "printed (OCR) as 'Fe(NO,),.9H,O'"
+      }
+    },
+    {
+      "id": "scale:commons/species/feo",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "iron(II) oxide",
+        "formula": "FeO"
+      }
+    },
+    {
+      "id": "scale:commons/species/feoh3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "ferric hydroxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dcaaa1eee825f2d8591ca7ba69c84ef087e091d5407664c0b4104434292a3862 chars:83",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "formula": "Fe(OH)3"
+      }
+    },
+    {
+      "id": "scale:commons/species/ga2o3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "gallium oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 27, Part B, III (26)(ii)",
+            "note": "quote withheld: sha256:ce2bb2e614b3496f852273f8b1089d5593b2363761bd329b126b2db6a9a30115 chars:33",
+            "passage": "hid-20099/p27/2",
+            "source": "scale:commons/source/hid-20099"
+          }
+        ],
+        "formula": "Ga2O3"
+      }
+    },
+    {
+      "id": "scale:commons/species/gallium",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "gallium (spectroscopically pure)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 27, Part B, III (26)(ii)",
+            "note": "quote withheld: sha256:8d37f82ecb9bf22f86830959d599ee0025014a2296d9e208981bc0d410e197a0 chars:54",
+            "passage": "hid-20099/p27/2",
+            "source": "scale:commons/source/hid-20099"
+          }
+        ],
+        "formula": "Ga"
+      }
+    },
+    {
+      "id": "scale:commons/species/gano33",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "gallium nitrate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 27, Part B, III (26)(ii)",
+            "note": "quote withheld: sha256:037bcae9f552e90cea1190da18eb07c07825e273fe587da3e3b006fa7c76c824 chars:116",
+            "passage": "hid-20099/p27/2",
+            "source": "scale:commons/source/hid-20099"
+          }
+        ],
+        "formula": "Ga(NO3)3"
+      }
+    },
+    {
+      "id": "scale:commons/species/h2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "hydrogen",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 11, Part B, I",
+            "note": "quote withheld: sha256:d7859bf765c6c84e3272a5c2c70f1899fe12a394cd8ebdbd4fa8f4ccef6257f0 chars:217",
+            "passage": "hid-20099/p11/1",
+            "source": "scale:commons/source/hid-20099"
+          }
+        ],
+        "formula": "H2"
+      }
+    },
+    {
+      "id": "scale:commons/species/h2cro4",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "chromic acid",
+        "evidence": [],
+        "formula": "H2CrO4"
+      }
+    },
+    {
+      "id": "scale:commons/species/h2o",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "water",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 78, Part D, II, 3",
+            "note": "quote withheld: sha256:851054f3a6df100610af2391656809fbc45aef00c1902cf59d7a113cad8c777b chars:15",
+            "passage": "hid-20099/p78/3",
+            "source": "scale:commons/source/hid-20099"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 79, Part D, II, 3",
+            "note": "quote withheld: sha256:a69da017457b6271510dab985b9f52db35b84611d6d6b0e3b40f39dc7481eac5 chars:45",
+            "passage": "hid-20099/p79/1",
+            "source": "scale:commons/source/hid-20099"
+          }
+        ],
+        "formula": "H2O"
+      }
+    },
+    {
+      "id": "scale:commons/species/h2s",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "hydrogen sulfide",
+        "evidence": [],
+        "formula": "H2S"
+      }
+    },
+    {
+      "id": "scale:commons/species/h2so4",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "sulfuric acid",
+        "evidence": [],
+        "formula": "H2SO4"
+      }
+    },
+    {
+      "id": "scale:commons/species/hcho",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "formaldehyde",
+        "evidence": [],
+        "formula": "HCHO",
+        "note": "written HCOH in the source"
+      }
+    },
+    {
+      "id": "scale:commons/species/hcooch3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "methyl formate",
+        "evidence": [],
+        "formula": "HCOOCH3"
+      }
+    },
+    {
+      "id": "scale:commons/species/hcooh",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "formic acid",
+        "evidence": [],
+        "formula": "HCOOH"
+      }
+    },
+    {
+      "id": "scale:commons/species/hcoona",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "sodium formate",
+        "evidence": [],
+        "formula": "HCOONa"
+      }
+    },
+    {
+      "id": "scale:commons/species/hf",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "hydrofluoric acid",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "quote withheld: sha256:4d6b5e492d64894f7340239d2714e8a6e3391a01584dd84dd9a9424ec65a666d chars:160",
+            "passage": "us1707331a/p2/1",
+            "source": "scale:commons/source/us1707331a"
+          }
+        ],
+        "formula": "HF"
+      }
+    },
+    {
+      "id": "scale:commons/species/hno3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "nitric acid",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:53f08934cd63a90f8b9a5366c376701bda457e47f17c63611d3bd567398e38ba chars:100",
+            "passage": "10.1021-ie50226a034/p3/1",
+            "source": "scale:commons/source/10.1021-ie50226a034"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 57",
+            "note": "quote withheld: sha256:319d61609315abe863ef327ed9609300a713237cb9ac8e172cf2e428de98746b chars:96",
+            "passage": "hid-20090/p57/1",
+            "source": "scale:commons/source/hid-20090"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 27, Part B, III (26)(ii)",
+            "note": "quote withheld: sha256:8d37f82ecb9bf22f86830959d599ee0025014a2296d9e208981bc0d410e197a0 chars:54",
+            "passage": "hid-20099/p27/2",
+            "source": "scale:commons/source/hid-20099"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 27, Part B, III (26)(ii)",
+            "note": "quote withheld: sha256:6de82459607a03eed09fe3c215cca98cdf205854bd1f6202ce529bb716c636cb chars:35",
+            "passage": "hid-20099/p27/2",
+            "source": "scale:commons/source/hid-20099"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example III",
+            "note": "quote withheld: sha256:b88db9cd9c2c8cae509ca9394d67790be2dfdaae6cda62677afc19874f80cb34 chars:59",
+            "passage": "us1707331a/p2/2",
+            "source": "scale:commons/source/us1707331a"
+          }
+        ],
+        "formula": "HNO3"
+      }
+    },
+    {
+      "id": "scale:commons/species/hoch2ch2nh2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "monoethanolamine (MEA)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:2b11d25cd84faa3317bac99088a918ca21d1006426994bfdaff96d2131cec3bd chars:24",
+            "passage": "10.3775-jie.40.603/p2/3",
+            "source": "scale:commons/source/10.3775-jie.40.603"
+          }
+        ],
+        "formula": "HOCH2CH2NH2"
+      }
+    },
+    {
+      "id": "scale:commons/species/iron",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "iron",
+        "evidence": [],
+        "formula": "Fe"
+      }
+    },
+    {
+      "id": "scale:commons/species/k2co3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "potassium carbonate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:8b1ca869bb6e47982f847eb1b449e3054767e983f1616ebcc870bfdbf3b701ce chars:65",
+            "passage": "10.1246-nikkashi1921.64.431/p3/1",
+            "source": "scale:commons/source/10.1246-nikkashi1921.64.431"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d62b5e21eaaad9f2893f8058f474496e5578dd897391f2e0a0c499b11edd166e chars:14",
+            "passage": "10.1246-nikkashi1921.65.478/p2/1",
+            "source": "scale:commons/source/10.1246-nikkashi1921.65.478"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dda5f89554a176cade5f3cd35e5bc8bdee51f51dd5595ba85e907340c4808193 chars:180",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "formula": "K2CO3"
+      }
+    },
+    {
+      "id": "scale:commons/species/k2cr2o7",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "potassium dichromate",
+        "formula": "K2Cr2O7"
+      }
+    },
+    {
+      "id": "scale:commons/species/k2o",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "potassium oxide",
+        "formula": "K2O"
+      }
+    },
+    {
+      "id": "scale:commons/species/kf",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "potassium fluoride",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example I",
+            "note": "quote withheld: sha256:1047e997221d2bdb6d9737ec5631c0592d6631441244da91f909e852be6775bf chars:120",
+            "passage": "us1707331a/p1/4",
+            "source": "scale:commons/source/us1707331a"
+          }
+        ],
+        "formula": "KF"
+      }
+    },
+    {
+      "id": "scale:commons/species/kmno4",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "potassium permanganate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'KM難04' is the text layer's rendering of KMnO4; quote withheld: sha256:ee131dfe36d8658393977b497ca38e2b43168292c9de75cc4e9d430672c6e2ad chars:52",
+            "passage": "10.1246-nikkashi1898.60.166/p2/3",
+            "source": "scale:commons/source/10.1246-nikkashi1898.60.166"
+          }
+        ],
+        "formula": "KMnO4"
+      }
+    },
+    {
+      "id": "scale:commons/species/koh",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "potassium hydroxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 7",
+            "note": "quote withheld: sha256:82565920a0274b13aee5fda21da5a7c7f57f11e0e98d39ca6437d9f4ba44ca66 chars:186",
+            "passage": "10.1149-1.3498287/p7/2",
+            "source": "scale:commons/source/10.1149-1.3498287"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, 觸媒製法",
+            "note": "quote withheld: sha256:a1db45264693b472ae8eadde2462e2dfedee7dba8c392f8f5e4fe1addff4b218 chars:65",
+            "passage": "10.1246-nikkashi1921.64.423/p3/1",
+            "source": "scale:commons/source/10.1246-nikkashi1921.64.423"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:8b1ca869bb6e47982f847eb1b449e3054767e983f1616ebcc870bfdbf3b701ce chars:65",
+            "passage": "10.1246-nikkashi1921.64.431/p3/1",
+            "source": "scale:commons/source/10.1246-nikkashi1921.64.431"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:2376e0709347e041a474ca2b03bbc54da11000920c555a3d8824b62eb9e9882f chars:23",
+            "passage": "10.1246-nikkashi1921.65.478/p2/1",
+            "source": "scale:commons/source/10.1246-nikkashi1921.65.478"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, Example I",
+            "note": "quote withheld: sha256:1047e997221d2bdb6d9737ec5631c0592d6631441244da91f909e852be6775bf chars:120",
+            "passage": "us1707331a/p1/4",
+            "source": "scale:commons/source/us1707331a"
+          }
+        ],
+        "formula": "KOH"
+      }
+    },
+    {
+      "id": "scale:commons/species/li2c2o4",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "lithium oxalate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 28, Part B, III (26)(iii)",
+            "note": "quote withheld: sha256:66d85134bbd6f5356c7f5bbcc22acea99e54871a40f78898b3e50417ac661c7c chars:80",
+            "passage": "hid-20099/p28/1",
+            "source": "scale:commons/source/hid-20099"
+          }
+        ],
+        "formula": "Li2C2O4"
+      }
+    },
+    {
+      "id": "scale:commons/species/li2o",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "lithium oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 27, Part B, III (26)(iii)",
+            "note": "quote withheld: sha256:7b3e41ade412b068400e780fc193c9a50ab24adfa7948c47902b474e81ff9df5 chars:34",
+            "passage": "hid-20099/p27/2",
+            "source": "scale:commons/source/hid-20099"
+          }
+        ],
+        "formula": "Li2O"
+      }
+    },
+    {
+      "id": "scale:commons/species/magnesium",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "magnesium",
+        "evidence": [],
+        "formula": "Mg"
+      }
+    },
+    {
+      "id": "scale:commons/species/manganese",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "manganese",
+        "evidence": [],
+        "formula": "Mn"
+      }
+    },
+    {
+      "id": "scale:commons/species/mgbr2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "magnesium bromide",
+        "evidence": [],
+        "formula": "MgBr2"
+      }
+    },
+    {
+      "id": "scale:commons/species/mgcl2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "magnesium chloride",
+        "evidence": [],
+        "formula": "MgCl2"
+      }
+    },
+    {
+      "id": "scale:commons/species/mgf2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "magnesium fluoride",
+        "evidence": [],
+        "formula": "MgF2",
+        "note": "printed 'MgF,' / 'MeF,' in the OCR text"
+      }
+    },
+    {
+      "id": "scale:commons/species/mgno32",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "magnesium nitrate",
+        "formula": "Mg(NO3)2"
+      }
+    },
+    {
+      "id": "scale:commons/species/mgno326h2o",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "magnesium nitrate hexahydrate",
+        "formula": "Mg(NO3)2·6H2O"
+      }
+    },
+    {
+      "id": "scale:commons/species/mgo",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "magnesium oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "formula": "MgO"
+      }
+    },
+    {
+      "id": "scale:commons/species/mnno32",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "manganese nitrate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:6bb1adf8ff5ef60de055e3bdd24a4d3ee38322898e167e4db2c226875449fa88 chars:182",
+            "passage": "10.1021-ie50226a034/p2/6",
+            "source": "scale:commons/source/10.1021-ie50226a034"
+          }
+        ],
+        "formula": "Mn(NO3)2",
+        "note": "'the corresponding nitrates'; the manganese nitrate is not named further"
+      }
+    },
+    {
+      "id": "scale:commons/species/mno",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "manganese(II) oxide",
+        "evidence": [],
+        "formula": "MnO"
+      }
+    },
+    {
+      "id": "scale:commons/species/mno2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "manganese dioxide",
+        "description": "printed \"pure manganese dioxide\"",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "quote withheld: sha256:7bb3cdc502db05ddbc7e1b37fa15eabd10c5833fde16a6360c403ad6bf8c007e chars:33",
+            "passage": "us2061470a/p1/6",
+            "source": "scale:commons/source/us2061470a"
+          }
+        ],
+        "formula": "MnO2"
+      }
+    },
+    {
+      "id": "scale:commons/species/mo2o5",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "molybdenum oxide (Mo2O5)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "text layer reads M02O5, W205, T1O2; printed Mo2O5, W2O5, TiO2; quote withheld: sha256:b64ebf70d54edc6e17dd20f322b0170b2eb176a4c913f5bb443c2322fe3b9ae6 chars:230",
+            "passage": "10.1021-ie50226a034/p2/5",
+            "source": "scale:commons/source/10.1021-ie50226a034"
+          }
+        ],
+        "formula": "Mo2O5"
+      }
+    },
+    {
+      "id": "scale:commons/species/n2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "nitrogen",
+        "evidence": [],
+        "formula": "N2"
+      }
+    },
+    {
+      "id": "scale:commons/species/na2co3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "sodium carbonate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:c05771a12efe27b45b64a69319ba37aa2b246afc995f8650da3e9b51b2787c02 chars:81",
+            "passage": "10.1021-ie50225a025/p2/2",
+            "source": "scale:commons/source/10.1021-ie50225a025"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 5, Activity of Pure Oxides",
+            "note": "quote withheld: sha256:de77b240494ca43d13d19039fbfbb637ed3c2fd907c66dca4abd50af8a984615 chars:114",
+            "passage": "10.1021-ie50302a005/p5/8",
+            "source": "scale:commons/source/10.1021-ie50302a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:8b1ca869bb6e47982f847eb1b449e3054767e983f1616ebcc870bfdbf3b701ce chars:65",
+            "passage": "10.1246-nikkashi1921.64.431/p3/1",
+            "source": "scale:commons/source/10.1246-nikkashi1921.64.431"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'tanecus' reads 'taneous'; quote withheld: sha256:ceeb93bf107ba96fa4144246e38f0074c10da76ec6ca33009a01e39984aabe28 chars:75",
+            "passage": "us2014883a/p1/7",
+            "source": "scale:commons/source/us2014883a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:6e537d456d6c0cf5123b70dcace68cfb781cb7bb5bb475e78237f7f0d8ff8ec7 chars:56",
+            "passage": "us2281228a/p4/7",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "formula": "Na2CO3"
+      }
+    },
+    {
+      "id": "scale:commons/species/na2cr2o7",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "sodium dichromate",
+        "evidence": [],
+        "formula": "Na2Cr2O7",
+        "note": "printed 'sodium bichromate'"
+      }
+    },
+    {
+      "id": "scale:commons/species/na2cro4",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "sodium chromate",
+        "formula": "Na2CrO4"
+      }
+    },
+    {
+      "id": "scale:commons/species/na2cro410h2o",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "sodium chromate decahydrate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "text layer reads 'Na2CrO4.lOH.2O'; the printed formula is Na2CrO4.10H2O; quote withheld: sha256:8fc42bf3004e3da75d1e97b92744a5d76b31695a6e3f7684ba31d739609e845d chars:55",
+            "passage": "10.1021-ie50225a025/p2/3",
+            "source": "scale:commons/source/10.1021-ie50225a025"
+          }
+        ],
+        "formula": "Na2CrO4·10H2O"
+      }
+    },
+    {
+      "id": "scale:commons/species/naalo2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "sodium aluminate",
+        "formula": "NaAlO2"
+      }
+    },
+    {
+      "id": "scale:commons/species/naoh",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "sodium hydroxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:eb951ca873dae5b93fba817c21fed5f07461f77f99e379a472b30eb02731a47a chars:89",
+            "passage": "10.1021-ie50226a034/p2/6",
+            "source": "scale:commons/source/10.1021-ie50226a034"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:5885571c53c1a7c40d230d00d20f53a0eb9ba2ea7dc759d0e7641bdcbae8bd87 chars:207",
+            "passage": "10.1021-ie50242a022/p1/4",
+            "source": "scale:commons/source/10.1021-ie50242a022"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:8b1ca869bb6e47982f847eb1b449e3054767e983f1616ebcc870bfdbf3b701ce chars:65",
+            "passage": "10.1246-nikkashi1921.64.431/p3/1",
+            "source": "scale:commons/source/10.1246-nikkashi1921.64.431"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 10",
+            "note": "quote withheld: sha256:2e3beb9603e684cb795547e427d3cfe5134aaeec1d183bbc0d361c8a2eb01e4c chars:143",
+            "passage": "hid-20037/p10/1",
+            "source": "scale:commons/source/hid-20037"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, Example II",
+            "note": "quote withheld: sha256:090c1dabf061902da97d0fda568d20dc963a72dfadd870e835d262f33f225833 chars:112",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "quote withheld: sha256:2f0dc292bec641acae900f1e26c6318251b49636bb48579e20198861cedc66af chars:94",
+            "passage": "us1707331a/p2/1",
+            "source": "scale:commons/source/us1707331a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:6e537d456d6c0cf5123b70dcace68cfb781cb7bb5bb475e78237f7f0d8ff8ec7 chars:56",
+            "passage": "us2281228a/p4/7",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "formula": "NaOH"
+      }
+    },
+    {
+      "id": "scale:commons/species/ndf3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "neodymium fluoride",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example III",
+            "note": "'NdI*,' = NdF3; '45' is a line number; quote withheld: sha256:ca51f644985b28e067088e565a0f1fffb7a4c48ec9577d41c5929f0af39c3d2a chars:83",
+            "passage": "us1707331a/p2/3",
+            "source": "scale:commons/source/us1707331a"
+          }
+        ],
+        "formula": "NdF3"
+      }
+    },
+    {
+      "id": "scale:commons/species/nh3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "ammonia",
+        "evidence": [],
+        "formula": "NH3"
+      }
+    },
+    {
+      "id": "scale:commons/species/nh42c2o4",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "ammonium oxalate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 27, Part B, III (26)(i)",
+            "note": "quote withheld: sha256:cf86fb98ecbc9f675aad9c987af56c2d564fa621689e9d61af1d9ea8a47ca2a0 chars:109",
+            "passage": "hid-20099/p27/1",
+            "source": "scale:commons/source/hid-20099"
+          }
+        ],
+        "formula": "(NH4)2C2O4"
+      }
+    },
+    {
+      "id": "scale:commons/species/nh42co3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "ammonium carbonate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:9f81bf9d62f9a1fe53546d79e41339b72b178bf9b7c5c22011a9e2466162853b chars:235",
+            "passage": "10.1021-ja01228a032/p1/5",
+            "source": "scale:commons/source/10.1021-ja01228a032"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:8b1ca869bb6e47982f847eb1b449e3054767e983f1616ebcc870bfdbf3b701ce chars:65",
+            "passage": "10.1246-nikkashi1921.64.431/p3/1",
+            "source": "scale:commons/source/10.1246-nikkashi1921.64.431"
+          }
+        ],
+        "formula": "(NH4)2CO3"
+      }
+    },
+    {
+      "id": "scale:commons/species/nh42cr2o7",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "ammonium dichromate",
+        "formula": "(NH4)2Cr2O7"
+      }
+    },
+    {
+      "id": "scale:commons/species/nh42cro4",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "ammonium chromate",
+        "formula": "(NH4)2CrO4"
+      }
+    },
+    {
+      "id": "scale:commons/species/nh4oh",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "ammonium hydroxide",
+        "evidence": [],
+        "formula": "NH4OH"
+      }
+    },
+    {
+      "id": "scale:commons/species/nickel",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "nickel",
+        "evidence": [],
+        "formula": "Ni"
+      }
+    },
+    {
+      "id": "scale:commons/species/nico4",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "nickel tetracarbonyl",
+        "formula": "Ni(CO)4"
+      }
+    },
+    {
+      "id": "scale:commons/species/nino32",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "nickel(II) nitrate",
+        "formula": "Ni(NO3)2"
+      }
+    },
+    {
+      "id": "scale:commons/species/nino326h2o",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "nickel nitrate (hexahydrate)",
+        "evidence": [],
+        "formula": "Ni(NO3)2·6H2O",
+        "note": "OCR 'Ni(NO,),.6H,O'"
+      }
+    },
+    {
+      "id": "scale:commons/species/nio",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "nickel oxide",
+        "formula": "NiO"
+      }
+    },
+    {
+      "id": "scale:commons/species/no3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "nitrate",
+        "charge": -1,
+        "formula": "NO3",
+        "species_kind": "ion"
+      }
+    },
+    {
+      "id": "scale:commons/species/o2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "oxygen",
+        "evidence": [],
+        "formula": "O2"
+      }
+    },
+    {
+      "id": "scale:commons/species/osmium",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "osmium",
+        "formula": "Os"
+      }
+    },
+    {
+      "id": "scale:commons/species/palladium",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "palladium",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:ec6b03787ae14e53c6d2eeb3b346f7896b1fb4cd051c1afb0fbe5ef74a87a963 chars:50",
+            "passage": "10.1021-ie50226a034/p4/1",
+            "source": "scale:commons/source/10.1021-ie50226a034"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:db49734d6ecbd3ea15837fa3dd1cc35794ece140de0e0ec8f94deabc011ce0ba chars:33",
+            "passage": "us1681753a/p1/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "formula": "Pd"
+      }
+    },
+    {
+      "id": "scale:commons/species/pdno32",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "palladium nitrate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example I",
+            "note": "quote withheld: sha256:3f955b4bce757ba62630fa4c60bd808fea8c9797ab77d60aa64b4749b6aa76d4 chars:125",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "formula": "Pd(NO3)2"
+      }
+    },
+    {
+      "id": "scale:commons/species/ph3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "phosphine",
+        "formula": "PH3"
+      }
+    },
+    {
+      "id": "scale:commons/species/phosphorus",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "phosphorus",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:57c46517beb9e669e26c0b6ee17918f91d8083da16ec7999a37e67d8eccddebe chars:124",
+            "passage": "us1681753a/p2/1",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:94331870168a4c29d3a714c157730a79511783acfae5f746f75cc1f9fad16344 chars:176",
+            "passage": "us1707331a/p2/3",
+            "source": "scale:commons/source/us1707331a"
+          }
+        ],
+        "formula": "P",
+        "note": "printed 'phosphorous'"
+      }
+    },
+    {
+      "id": "scale:commons/species/platinum",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "platinum",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:ec6b03787ae14e53c6d2eeb3b346f7896b1fb4cd051c1afb0fbe5ef74a87a963 chars:50",
+            "passage": "10.1021-ie50226a034/p4/1",
+            "source": "scale:commons/source/10.1021-ie50226a034"
+          }
+        ],
+        "formula": "Pt"
+      }
+    },
+    {
+      "id": "scale:commons/species/silicon",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "silicon",
+        "formula": "Si"
+      }
+    },
+    {
+      "id": "scale:commons/species/sio2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "silica",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "text layer reads M02O5, W205, T1O2; printed Mo2O5, W2O5, TiO2; quote withheld: sha256:b64ebf70d54edc6e17dd20f322b0170b2eb176a4c913f5bb443c2322fe3b9ae6 chars:230",
+            "passage": "10.1021-ie50226a034/p2/5",
+            "source": "scale:commons/source/10.1021-ie50226a034"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 8",
+            "note": "quote withheld: sha256:d450cafe0bc2688b57f0ae252cd89c7641e44179381abadd24efae3857ffbb32 chars:26",
+            "passage": "us2061470a/p2/2",
+            "source": "scale:commons/source/us2061470a"
+          }
+        ],
+        "formula": "SiO2",
+        "note": "printed 'silica' (OCR 'silea')"
+      }
+    },
+    {
+      "id": "scale:commons/species/sro",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "strontium oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "text layer reads M02O5, W205, T1O2; printed Mo2O5, W2O5, TiO2; quote withheld: sha256:b64ebf70d54edc6e17dd20f322b0170b2eb176a4c913f5bb443c2322fe3b9ae6 chars:230",
+            "passage": "10.1021-ie50226a034/p2/5",
+            "source": "scale:commons/source/10.1021-ie50226a034"
+          }
+        ],
+        "formula": "SrO"
+      }
+    },
+    {
+      "id": "scale:commons/species/sulfur",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "sulfur",
+        "evidence": [],
+        "formula": "S"
+      }
+    },
+    {
+      "id": "scale:commons/species/thf4",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "thorium fluoride",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "ThF, = ThF4; quote withheld: sha256:5a27311c4bec4e50c0e553e533b18b76293aea6e9947b9d548b0c6d0171bd101 chars:99",
+            "passage": "us1707331a/p2/2",
+            "source": "scale:commons/source/us1707331a"
+          }
+        ],
+        "formula": "ThF4"
+      }
+    },
+    {
+      "id": "scale:commons/species/thno3412h2o",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "thorium nitrate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "thorium nitrate formula OCR of Th(NO3)4·12H2O; the copper nitrate hydrate is garbled; quote withheld: sha256:4636b3534da65c90452ec51621558b6bc9b42ca0342634376273b92115b3b059 chars:73",
+            "passage": "us1707331a/p2/1",
+            "source": "scale:commons/source/us1707331a"
+          }
+        ],
+        "formula": "Th(NO3)4·12H2O"
+      }
+    },
+    {
+      "id": "scale:commons/species/tho2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "thorium dioxide",
+        "description": "printed \"pure thorium oxide\"",
+        "evidence": [],
+        "formula": "ThO2"
+      }
+    },
+    {
+      "id": "scale:commons/species/thorium",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "thorium",
+        "formula": "Th"
+      }
+    },
+    {
+      "id": "scale:commons/species/tin",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "tin",
+        "evidence": [],
+        "formula": "Sn"
+      }
+    },
+    {
+      "id": "scale:commons/species/tio2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "titanium oxide (TiO2)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "text layer reads M02O5, W205, T1O2; printed Mo2O5, W2O5, TiO2; quote withheld: sha256:b64ebf70d54edc6e17dd20f322b0170b2eb176a4c913f5bb443c2322fe3b9ae6 chars:230",
+            "passage": "10.1021-ie50226a034/p2/5",
+            "source": "scale:commons/source/10.1021-ie50226a034"
+          }
+        ],
+        "formula": "TiO2"
+      }
+    },
+    {
+      "id": "scale:commons/species/titanium",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "titanium",
+        "formula": "Ti"
+      }
+    },
+    {
+      "id": "scale:commons/species/uo2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "uranium dioxide (black)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "text layer reads Ce20s and ZrCb; printed Ce2O3 and ZrO2; quote withheld: sha256:59f63e5fb8359bfc8f7e1be2eac6555d64700f8c8f9c9da1dc9aa2a35dff11f5 chars:88",
+            "passage": "10.1021-ie50226a034/p2/6",
+            "source": "scale:commons/source/10.1021-ie50226a034"
+          }
+        ],
+        "formula": "UO2"
+      }
+    },
+    {
+      "id": "scale:commons/species/v2o3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "vanadium oxide (V2O3)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "text layer reads M02O5, W205, T1O2; printed Mo2O5, W2O5, TiO2; quote withheld: sha256:b64ebf70d54edc6e17dd20f322b0170b2eb176a4c913f5bb443c2322fe3b9ae6 chars:230",
+            "passage": "10.1021-ie50226a034/p2/5",
+            "source": "scale:commons/source/10.1021-ie50226a034"
+          }
+        ],
+        "formula": "V2O3"
+      }
+    },
+    {
+      "id": "scale:commons/species/vanadium",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "vanadium",
+        "formula": "V"
+      }
+    },
+    {
+      "id": "scale:commons/species/w2o5",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "blue tungsten oxide (W2O5)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "text layer reads M02O5, W205, T1O2; printed Mo2O5, W2O5, TiO2; quote withheld: sha256:b64ebf70d54edc6e17dd20f322b0170b2eb176a4c913f5bb443c2322fe3b9ae6 chars:230",
+            "passage": "10.1021-ie50226a034/p2/5",
+            "source": "scale:commons/source/10.1021-ie50226a034"
+          }
+        ],
+        "formula": "W2O5"
+      }
+    },
+    {
+      "id": "scale:commons/species/wo3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "tungsten trioxide",
+        "formula": "WO3"
+      }
+    },
+    {
+      "id": "scale:commons/species/zinc",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "zinc",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 59, Part C, II, 1",
+            "note": "quote withheld: sha256:5fa131b28f530e2061673faeadf904a85455551a257e3ec19ddfc5fb917e33fa chars:84",
+            "passage": "hid-20099/p59/1",
+            "source": "scale:commons/source/hid-20099"
+          }
+        ],
+        "formula": "Zn"
+      }
+    },
+    {
+      "id": "scale:commons/species/zirconium",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "zirconium",
+        "formula": "Zr"
+      }
+    },
+    {
+      "id": "scale:commons/species/znbr2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "zinc bromide",
+        "evidence": [],
+        "formula": "ZnBr2"
+      }
+    },
+    {
+      "id": "scale:commons/species/znc2o4",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "zinc oxalate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 27, Part B, III (26)(i)",
+            "note": "quote withheld: sha256:90bab645b78a053d940a604aca0f16dac645a9d2879f31a825591e69be8bebdc chars:68",
+            "passage": "hid-20099/p27/1",
+            "source": "scale:commons/source/hid-20099"
+          }
+        ],
+        "formula": "ZnC2O4"
+      }
+    },
+    {
+      "id": "scale:commons/species/zncl2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "zinc chloride",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:000028cf0df4353a6ea75b777b9d673d869b351d47c7e453e806dc343c13fedf chars:44",
+            "passage": "10.1246-nikkashi1921.64.431/p2/2",
+            "source": "scale:commons/source/10.1246-nikkashi1921.64.431"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 27, Part B, III (26)(i)",
+            "note": "quote withheld: sha256:cf86fb98ecbc9f675aad9c987af56c2d564fa621689e9d61af1d9ea8a47ca2a0 chars:109",
+            "passage": "hid-20099/p27/1",
+            "source": "scale:commons/source/hid-20099"
+          }
+        ],
+        "formula": "ZnCl2"
+      }
+    },
+    {
+      "id": "scale:commons/species/znco3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "zinc carbonate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:6336f91885db30c7e9ef07a38690a6698bf2766c5e9e78fca803bc9194e1542c chars:40",
+            "passage": "10.1246-nikkashi1921.64.431/p5/1",
+            "source": "scale:commons/source/10.1246-nikkashi1921.64.431"
+          }
+        ],
+        "formula": "ZnCO3",
+        "note": "named only as 'carbonate' of zinc"
+      }
+    },
+    {
+      "id": "scale:commons/species/zncro4",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "zinc chromate (normal)",
+        "evidence": [],
+        "formula": "ZnCrO4"
+      }
+    },
+    {
+      "id": "scale:commons/species/znhcoo2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "zinc formate",
+        "evidence": [],
+        "formula": "Zn(HCOO)2"
+      }
+    },
+    {
+      "id": "scale:commons/species/znno32",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "zinc nitrate",
+        "evidence": [],
+        "formula": "Zn(NO3)2"
+      }
+    },
+    {
+      "id": "scale:commons/species/znno326h2o",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "zinc nitrate hexahydrate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example II",
+            "note": "formulae garbled in the text layer: Zn(NO3)2·6H2O, Pd(NO3)2; '70' is a margin number; quote withheld: sha256:57b5e3bc6de4649cdc5d8303c0681b23643eaa91758a462e00bdb0addb914a4e chars:131",
+            "passage": "us1681753a/p1/4",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "formula": "Zn(NO3)2·6H2O"
+      }
+    },
+    {
+      "id": "scale:commons/species/zno",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "zinc oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 11, Part B, I",
+            "note": "quote withheld: sha256:d7859bf765c6c84e3272a5c2c70f1899fe12a394cd8ebdbd4fa8f4ccef6257f0 chars:217",
+            "passage": "hid-20099/p11/1",
+            "source": "scale:commons/source/hid-20099"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:bb451e18c3fd128321cd2bceabcc6510d1db6ae6e2fddc2a819f8b7285ab4639 chars:86",
+            "passage": "us2281228a/p4/3",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "formula": "ZnO"
+      }
+    },
+    {
+      "id": "scale:commons/species/znoh2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "zinc hydroxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 觸媒製法",
+            "note": "quote withheld: sha256:1804dd93931211a06d951425254401347e0d682d9a9bb7b557e67ad3b9aeb062 chars:59",
+            "passage": "10.1246-nikkashi1921.64.423/p2/1",
+            "source": "scale:commons/source/10.1246-nikkashi1921.64.423"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:5ac49ac2293b5efe3c3eaf6f0f56c7b3a1a895d22eef5346b6d84ce41f158a0b chars:40",
+            "passage": "10.1246-nikkashi1921.64.431/p5/1",
+            "source": "scale:commons/source/10.1246-nikkashi1921.64.431"
+          }
+        ],
+        "formula": "Zn(OH)2"
+      }
+    },
+    {
+      "id": "scale:commons/species/zns",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "zinc sulfide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 10, Sterlington",
+            "note": "quote withheld: sha256:0cf4eae3e982b695a1ddedc44a42bd79ea9e4e95a5c22c319af8b0b9b744590a chars:17",
+            "passage": "hid-20093/p10/1",
+            "source": "scale:commons/source/hid-20093"
+          }
+        ],
+        "formula": "ZnS"
+      }
+    },
+    {
+      "id": "scale:commons/species/znso4",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "zinc sulfate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 7",
+            "note": "quote withheld: sha256:721b33e46ff6326632a6c46d41e6fcab85a9481d4a8dd889c826be353b0f4309 chars:97",
+            "passage": "10.1149-1.3498287/p7/4",
+            "source": "scale:commons/source/10.1149-1.3498287"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:000028cf0df4353a6ea75b777b9d673d869b351d47c7e453e806dc343c13fedf chars:44",
+            "passage": "10.1246-nikkashi1921.64.431/p2/2",
+            "source": "scale:commons/source/10.1246-nikkashi1921.64.431"
+          }
+        ],
+        "formula": "ZnSO4"
+      }
+    },
+    {
+      "id": "scale:commons/species/znso47h2o",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "zinc sulfate heptahydrate",
+        "formula": "ZnSO4·7H2O",
+        "note": "printed 'ZnSO., 7H.0O' in the OCR text"
+      }
+    },
+    {
+      "id": "scale:commons/species/zro2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "zirconium oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "text layer reads Ce20s and ZrCb; printed Ce2O3 and ZrO2; quote withheld: sha256:59f63e5fb8359bfc8f7e1be2eac6555d64700f8c8f9c9da1dc9aa2a35dff11f5 chars:88",
+            "passage": "10.1021-ie50226a034/p2/6",
+            "source": "scale:commons/source/10.1021-ie50226a034"
+          }
+        ],
+        "formula": "ZrO2"
+      }
+    },
+    {
       "id": "scale:org/scale-researchers",
       "label": "Institution",
       "props": {
@@ -21,6 +3878,917 @@
     }
   ],
   "links": [
+    {
+      "id": "scale:commons/10.1021-ie50242a022/link/1",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "coefficient": 2,
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:d75882fccf55ab647e6568b5e2e4bb71851846594fb658d8b435c6705d4da5dd chars:18",
+            "passage": "10.1021-ie50242a022/p1/1",
+            "source": "scale:commons/source/10.1021-ie50242a022"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/reaction/dimethyl-ether-formation",
+      "target": "scale:commons/species/ch3oh"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50242a022/link/2",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "coefficient": 1,
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:d75882fccf55ab647e6568b5e2e4bb71851846594fb658d8b435c6705d4da5dd chars:18",
+            "passage": "10.1021-ie50242a022/p1/1",
+            "source": "scale:commons/source/10.1021-ie50242a022"
+          }
+        ],
+        "role": "product"
+      },
+      "source": "scale:commons/reaction/dimethyl-ether-formation",
+      "target": "scale:commons/species/ch3och3"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50242a022/link/3",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "coefficient": 1,
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:d75882fccf55ab647e6568b5e2e4bb71851846594fb658d8b435c6705d4da5dd chars:18",
+            "passage": "10.1021-ie50242a022/p1/1",
+            "source": "scale:commons/source/10.1021-ie50242a022"
+          }
+        ],
+        "role": "product"
+      },
+      "source": "scale:commons/reaction/dimethyl-ether-formation",
+      "target": "scale:commons/species/h2o"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50582a048/link/1",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "coefficient": 1,
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "Equation 8, CO(g) + 2 H2(g) = CH3OH(g); quote withheld: sha256:c3b30e5db6643fac231f1330264c9923d0b69d9e6d9ba34e315fd23c21b38a8f chars:74",
+            "passage": "10.1021-ie50582a048/p1/4",
+            "source": "scale:commons/source/10.1021-ie50582a048"
+          }
+        ],
+        "phase": "gas",
+        "role": "reactant"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50582a048/link/2",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "coefficient": 2,
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "Equation 8, CO(g) + 2 H2(g) = CH3OH(g); quote withheld: sha256:c3b30e5db6643fac231f1330264c9923d0b69d9e6d9ba34e315fd23c21b38a8f chars:74",
+            "passage": "10.1021-ie50582a048/p1/4",
+            "source": "scale:commons/source/10.1021-ie50582a048"
+          }
+        ],
+        "phase": "gas",
+        "role": "reactant"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50582a048/link/3",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "coefficient": 1,
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "Equation 8, CO(g) + 2 H2(g) = CH3OH(g); quote withheld: sha256:c3b30e5db6643fac231f1330264c9923d0b69d9e6d9ba34e315fd23c21b38a8f chars:74",
+            "passage": "10.1021-ie50582a048/p1/4",
+            "source": "scale:commons/source/10.1021-ie50582a048"
+          }
+        ],
+        "phase": "gas",
+        "role": "product"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/ch3oh"
+    },
+    {
+      "id": "scale:commons/10.1021-ja01228a032/link/246",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:65e2ffc807ff16497c596cc53334bd8e2f080ecd8663ac3d3f39d85280ef30c3 chars:156",
+            "passage": "10.1021-ja01228a032/p3/3",
+            "source": "scale:commons/source/10.1021-ja01228a032"
+          }
+        ],
+        "inhibition_kind": "not_stated"
+      },
+      "source": "scale:commons/reaction/dimethyl-ether-formation",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/10.1098-rspa.1923.0036/link/128",
+      "type": "PROCEEDS_VIA",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:36200f9a4feeb75aeabe155b9e75bf3fa58c87bde71c2ce42da32f96db730395 chars:25",
+            "source": "scale:commons/source/10.1098-rspa.1923.0036"
+          }
+        ],
+        "note": "formic acid as transient intermediate over nickel, by analogy with the authors' earlier work on copper"
+      },
+      "source": "scale:commons/reaction/water-gas-shift",
+      "target": "scale:commons/species/hcooh"
+    },
+    {
+      "id": "scale:commons/10.1246-bcsj.31.45/link/1",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "coefficient": 2,
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "the system 2H2 + CO = CH3OH; quote withheld: sha256:df5dce44181dda70c076063865b8246789cd6e49781dfcfa4842d0a0b9034089 chars:90",
+            "passage": "10.1246-bcsj.31.45/p5/3",
+            "source": "scale:commons/source/10.1246-bcsj.31.45"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/10.1246-bcsj.31.45/link/2",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "coefficient": 1,
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "the system 2H2 + CO = CH3OH; quote withheld: sha256:df5dce44181dda70c076063865b8246789cd6e49781dfcfa4842d0a0b9034089 chars:90",
+            "passage": "10.1246-bcsj.31.45/p5/3",
+            "source": "scale:commons/source/10.1246-bcsj.31.45"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/10.1246-bcsj.31.45/link/3",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "coefficient": 1,
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "the system 2H2 + CO = CH3OH; quote withheld: sha256:df5dce44181dda70c076063865b8246789cd6e49781dfcfa4842d0a0b9034089 chars:90",
+            "passage": "10.1246-bcsj.31.45/p5/3",
+            "source": "scale:commons/source/10.1246-bcsj.31.45"
+          }
+        ],
+        "role": "product"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/ch3oh"
+    },
+    {
+      "id": "scale:commons/10.1246-bcsj.37.1817/link/141",
+      "type": "PROCEEDS_VIA",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:4e82ecd46dfae6d8c20a2086a8712f22bd7106bbe3bd8c6e7fde8e28a2e0f093 chars:30",
+            "passage": "10.1246-bcsj.37.1817/p4/2",
+            "source": "scale:commons/source/10.1246-bcsj.37.1817"
+          }
+        ]
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/hcho"
+    },
+    {
+      "id": "scale:commons/10.1246-bcsj.37.1817/link/153",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:21641dd0028dbb53296f031743281a653534ad9971edbb9f1ca1991839f0b2c8 chars:119",
+            "passage": "10.1246-bcsj.37.1817/p4/5",
+            "source": "scale:commons/source/10.1246-bcsj.37.1817"
+          }
+        ],
+        "inhibition_kind": "not_stated"
+      },
+      "source": "scale:commons/reaction/boudouard",
+      "target": "scale:commons/species/d2"
+    },
+    {
+      "id": "scale:commons/10.1246-nikkashi1898.54.367/link/82",
+      "type": "PROCEEDS_VIA",
+      "props": {
+        "status": "asserted",
+        "evidence": []
+      },
+      "source": "scale:commons/reaction/methanol-decomposition",
+      "target": "scale:commons/species/hcho"
+    },
+    {
+      "id": "scale:commons/10.1246-nikkashi1898.55.287/link/334",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:864a15d388498ea45ee0e5c2d6b94851fa51525f4a342b69f391765d57488f05 chars:100",
+            "passage": "10.1246-nikkashi1898.55.287/p3/1",
+            "source": "scale:commons/source/10.1246-nikkashi1898.55.287"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:c86f5c6f0d76eb4109a8ecc69c45af6cd938f070bfaa570b83978c2e8ad3d87c chars:74",
+            "passage": "10.1246-nikkashi1898.55.287/p3/2",
+            "source": "scale:commons/source/10.1246-nikkashi1898.55.287"
+          }
+        ],
+        "inhibition_kind": "not_stated"
+      },
+      "source": "scale:commons/reaction/co2-hydrogenation-to-methanol",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/hid-20091/link/406",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [],
+        "inhibition_kind": "poison",
+        "note": "proposed for the reduced copper powder catalyst"
+      },
+      "source": "scale:commons/reaction/methanol-decomposition",
+      "target": "scale:commons/species/h2o"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/29",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "the stray '2' is a truncated line number (25) of the patent's margin; quote withheld: sha256:9f859fe73389ab0f78cbf9f2fa30d472d0543d7650d8b8b62b7535a6ffe8223b chars:66",
+            "passage": "us1569775a/p1/2",
+            "source": "scale:commons/source/us1569775a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:4e0910f539c280a3999f43f1b64426e0af231c570f7a2fb2819cca3bcc421999 chars:161",
+            "passage": "us1569775a/p1/3",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "note": "the patent requires complete exclusion of iron from the contact space, the contact mass and the gas; it does not name the effect of iron on the catalyst"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/iron"
+    },
+    {
+      "id": "scale:commons/us1608643a/link/34",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:55c8e97fddd66ed33bd769ba3a0976f350a52961b1fee0a1f03c06d3fd64bd1d chars:58",
+            "passage": "us1608643a/p1/5",
+            "source": "scale:commons/source/us1608643a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:d3f932649aa3fa99a0d153e3ef850786e0bd5ac8ce90a8488e4f60fbb6119e25 chars:85",
+            "passage": "us1608643a/p1/5",
+            "source": "scale:commons/source/us1608643a"
+          }
+        ],
+        "inhibition_kind": "poison",
+        "note": "stated with the prior literature; iron in some forms forms a volatile carbonyl compound"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/iron"
+    },
+    {
+      "id": "scale:commons/us1608643a/link/41",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6e45591446eaec2312ec00a36b5689b48924bec15c20655ee082960b419f4370 chars:69",
+            "passage": "us1608643a/p1/6",
+            "source": "scale:commons/source/us1608643a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "note": "ferric hydroxide by itself (per se)"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/feoh3"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/30",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:58de190834f84b7006077765357aed314ab60258c75328fd318889854778e05c chars:54",
+            "passage": "us1609593a/p1/5",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'2' is OCR for 'a'; quote withheld: sha256:d0897122cc263f6d6b1ea9c6185a95c4be5093339bef6f850c73fe17ec698a72 chars:92",
+            "passage": "us1609593a/p1/5",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:02f29f869443a7b25637445f1fa8e6d82e8248179bee84665e80a5df01b8cf77 chars:121",
+            "passage": "us1609593a/p1/5",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "inhibition_kind": "poison",
+        "note": "the patent's own statement of the normal effect of iron in a methanol catalyst; its catalyst is said to avoid this"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/iron"
+    },
+    {
+      "id": "scale:commons/us1625924a/link/14",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b0bb893fc56fa7c1725f001f91cc6f565adf3ad9266ec1dadf23512b19e274da chars:172",
+            "passage": "us1625924a/p1/5",
+            "source": "scale:commons/source/us1625924a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/iron"
+    },
+    {
+      "id": "scale:commons/us1625924a/link/15",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b0bb893fc56fa7c1725f001f91cc6f565adf3ad9266ec1dadf23512b19e274da chars:172",
+            "passage": "us1625924a/p1/5",
+            "source": "scale:commons/source/us1625924a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/nickel"
+    },
+    {
+      "id": "scale:commons/us1625924a/link/16",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b0bb893fc56fa7c1725f001f91cc6f565adf3ad9266ec1dadf23512b19e274da chars:172",
+            "passage": "us1625924a/p1/5",
+            "source": "scale:commons/source/us1625924a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/cobalt"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/43",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:67218b4d975ab6a67969f680470da6cb9961de6c44118be6487643c75dbd5a15 chars:145",
+            "passage": "us1625927a/p1/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/iron"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/44",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:67218b4d975ab6a67969f680470da6cb9961de6c44118be6487643c75dbd5a15 chars:145",
+            "passage": "us1625927a/p1/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/nickel"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/45",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:67218b4d975ab6a67969f680470da6cb9961de6c44118be6487643c75dbd5a15 chars:145",
+            "passage": "us1625927a/p1/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/cobalt"
+    },
+    {
+      "id": "scale:commons/us1625928a/link/23",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:62667414e55dde1155233dfcb08bbf91dea2843cad6d0ea86e1ac66546745100 chars:122",
+            "passage": "us1625928a/p1/6",
+            "source": "scale:commons/source/us1625928a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/iron"
+    },
+    {
+      "id": "scale:commons/us1625928a/link/24",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:62667414e55dde1155233dfcb08bbf91dea2843cad6d0ea86e1ac66546745100 chars:122",
+            "passage": "us1625928a/p1/6",
+            "source": "scale:commons/source/us1625928a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/nickel"
+    },
+    {
+      "id": "scale:commons/us1625928a/link/25",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:62667414e55dde1155233dfcb08bbf91dea2843cad6d0ea86e1ac66546745100 chars:122",
+            "passage": "us1625928a/p1/6",
+            "source": "scale:commons/source/us1625928a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/cobalt"
+    },
+    {
+      "id": "scale:commons/us1695447a/link/84",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "disputed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c4c9a9b63d6cf6e61b3c369b7145b42094883750a25ac184ad3711d6b69a5fc5 chars:35",
+            "passage": "us1695447a/p1/6",
+            "source": "scale:commons/source/us1695447a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:660681f153c63f7d3d162d3633e5e7d39209280052a131435ae3b9c3c0ace9db chars:41",
+            "passage": "us1695447a/p1/6",
+            "source": "scale:commons/source/us1695447a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:3a2d7b509b5cf8d2e6df55c9461e8347f0e7a6786466c8afd3ad8baed57d83f1 chars:37",
+            "passage": "us1695447a/p1/6",
+            "source": "scale:commons/source/us1695447a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:49a6c5c5ee0806c303feb7952b9241db590bba47408d94acaae761e7cefc7862 chars:39",
+            "passage": "us1695447a/p1/6",
+            "source": "scale:commons/source/us1695447a"
+          }
+        ],
+        "inhibition_kind": "poison",
+        "note": "the literature's statement; the patent shows suitably reduced nickel to be a methanol catalyst"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/nickel"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/41",
+      "type": "PROCEEDS_VIA",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:23eaf8bd23c78dc74feb352b9e7da76d0fb91cf6d140362f4b492f9234191167 chars:96",
+            "passage": "us1738989a/p1/6",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "note": "proposed ('probably') in this patent"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/hcho"
+    },
+    {
+      "id": "scale:commons/us1754371a/link/2",
+      "type": "PROCEEDS_VIA",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:22a22362549a3ca536d03cb3fa440df742572b4bd245bf3e69fb5139d99496ae chars:70",
+            "passage": "us1754371a/p2/3",
+            "source": "scale:commons/source/us1754371a"
+          }
+        ]
+      },
+      "source": "scale:commons/reaction/co2-hydrogenation-to-methanol",
+      "target": "scale:commons/reaction/reverse-water-gas-shift"
+    },
+    {
+      "id": "scale:commons/us1754371a/link/3",
+      "type": "PROCEEDS_VIA",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:22a22362549a3ca536d03cb3fa440df742572b4bd245bf3e69fb5139d99496ae chars:70",
+            "passage": "us1754371a/p2/3",
+            "source": "scale:commons/source/us1754371a"
+          }
+        ]
+      },
+      "source": "scale:commons/reaction/co2-hydrogenation-to-methanol",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1754371a/link/4",
+      "type": "PROCEEDS_VIA",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:22a22362549a3ca536d03cb3fa440df742572b4bd245bf3e69fb5139d99496ae chars:70",
+            "passage": "us1754371a/p2/3",
+            "source": "scale:commons/source/us1754371a"
+          }
+        ]
+      },
+      "source": "scale:commons/reaction/co2-hydrogenation-to-methanol",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/13",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "continues 'be taken for avoiding the presence of metals of the iron group (iron, nickel and cobalt) in the catalyst and in the gases that are to react'; quote withheld: sha256:1e043d10bb3e900ed9b8a39341bea24852e3857303e41b97869096a5e480e03c chars:39",
+            "passage": "us1844129a/p2/7",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "part of 'avoiding the presence of metals of the iron group (iron, nickel and cobalt) in the catalyst and in the gases that are to react'; quote withheld: sha256:7f245abd517d60fc1bb6359a8059c8e41b3b3704e0f88d04529bb0d17ba61388 chars:36",
+            "passage": "us1844129a/p2/7",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:2b37b31a2863f012a17fdc40e92d4c791b8b8bd4e8731f70ec91a603a8ede287 chars:41",
+            "passage": "us1844129a/p2/7",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/iron"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/14",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "continues 'be taken for avoiding the presence of metals of the iron group (iron, nickel and cobalt) in the catalyst and in the gases that are to react'; quote withheld: sha256:1e043d10bb3e900ed9b8a39341bea24852e3857303e41b97869096a5e480e03c chars:39",
+            "passage": "us1844129a/p2/7",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "part of 'avoiding the presence of metals of the iron group (iron, nickel and cobalt) in the catalyst and in the gases that are to react'; quote withheld: sha256:7f245abd517d60fc1bb6359a8059c8e41b3b3704e0f88d04529bb0d17ba61388 chars:36",
+            "passage": "us1844129a/p2/7",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:2b37b31a2863f012a17fdc40e92d4c791b8b8bd4e8731f70ec91a603a8ede287 chars:41",
+            "passage": "us1844129a/p2/7",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/nickel"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/15",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "continues 'be taken for avoiding the presence of metals of the iron group (iron, nickel and cobalt) in the catalyst and in the gases that are to react'; quote withheld: sha256:1e043d10bb3e900ed9b8a39341bea24852e3857303e41b97869096a5e480e03c chars:39",
+            "passage": "us1844129a/p2/7",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "part of 'avoiding the presence of metals of the iron group (iron, nickel and cobalt) in the catalyst and in the gases that are to react'; quote withheld: sha256:7f245abd517d60fc1bb6359a8059c8e41b3b3704e0f88d04529bb0d17ba61388 chars:36",
+            "passage": "us1844129a/p2/7",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:2b37b31a2863f012a17fdc40e92d4c791b8b8bd4e8731f70ec91a603a8ede287 chars:41",
+            "passage": "us1844129a/p2/7",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/cobalt"
+    },
+    {
+      "id": "scale:commons/us1844857a/link/16",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:68cee28c7022b6b79c97604731410828d7b1262798220ceb1876a91d121304c7 chars:85",
+            "passage": "us1844857a/p3/1",
+            "source": "scale:commons/source/us1844857a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "continues '(line 10) by French Patents Nos. 355,820 and 356,471) to bring about the complete reduction of carbon monoxide to methane'; quote withheld: sha256:20f0a45051b2622b0d62b32c33e9fb08c8fed6bd5555d08be0601db14efadf84 chars:54",
+            "passage": "us1844857a/p3/1",
+            "source": "scale:commons/source/us1844857a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:870b9de08eb0717192f213e3be3183f6b054622172c4449926864a50f678ed25 chars:58",
+            "passage": "us1844857a/p3/1",
+            "source": "scale:commons/source/us1844857a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/iron"
+    },
+    {
+      "id": "scale:commons/us1844857a/link/17",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:68cee28c7022b6b79c97604731410828d7b1262798220ceb1876a91d121304c7 chars:85",
+            "passage": "us1844857a/p3/1",
+            "source": "scale:commons/source/us1844857a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "continues '(line 10) by French Patents Nos. 355,820 and 356,471) to bring about the complete reduction of carbon monoxide to methane'; quote withheld: sha256:20f0a45051b2622b0d62b32c33e9fb08c8fed6bd5555d08be0601db14efadf84 chars:54",
+            "passage": "us1844857a/p3/1",
+            "source": "scale:commons/source/us1844857a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:870b9de08eb0717192f213e3be3183f6b054622172c4449926864a50f678ed25 chars:58",
+            "passage": "us1844857a/p3/1",
+            "source": "scale:commons/source/us1844857a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/cobalt"
+    },
+    {
+      "id": "scale:commons/us1844857a/link/18",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:68cee28c7022b6b79c97604731410828d7b1262798220ceb1876a91d121304c7 chars:85",
+            "passage": "us1844857a/p3/1",
+            "source": "scale:commons/source/us1844857a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "continues '(line 10) by French Patents Nos. 355,820 and 356,471) to bring about the complete reduction of carbon monoxide to methane'; quote withheld: sha256:20f0a45051b2622b0d62b32c33e9fb08c8fed6bd5555d08be0601db14efadf84 chars:54",
+            "passage": "us1844857a/p3/1",
+            "source": "scale:commons/source/us1844857a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:870b9de08eb0717192f213e3be3183f6b054622172c4449926864a50f678ed25 chars:58",
+            "passage": "us1844857a/p3/1",
+            "source": "scale:commons/source/us1844857a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/species/nickel"
+    },
     {
       "id": "scale:project/catal-commons/participant/scale-researchers",
       "type": "PARTICIPATES_IN",

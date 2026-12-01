@@ -1,0 +1,2122 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/source/us1875722a",
+      "label": "Source",
+      "props": {
+        "name": "Catalyst for synthetic methanol production",
+        "kind": "patent",
+        "date_basis": "granted",
+        "description": "Published 1932-09-06 (grant date printed on the patent (agrees with the USPTO issue-year table)); in scope: before the 1966-01-01 cutoff. Text: 2 pages ocr (tesseract 5.5.3 (eng, 300 dpi, 2 columns)). Text not redistributed.",
+        "identifiers": {
+          "patent": "US1875722A"
+        },
+        "licence": "US patent; not subject to copyright",
+        "origin": "curated",
+        "published_on": "1932-09-06",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "Catalyst for synthetic methanol production",
+        "url": "https://patents.google.com/patent/US1875722A",
+        "year": 1932
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/catalyst/brass",
+      "label": "Catalyst",
+      "props": {
+        "name": "Brass (zinc 1 part, copper 2-5 parts)",
+        "catalyst_family": "alloy",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:f6a8bf07d59bd45defcbb3c3e95c98b7e0844d2b55b88ca7298399b217de50ad chars:79",
+            "passage": "us1875722a/p1/3",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:0825b1e23d02baee3ec231e3bbbbd4179eedeedebdc5178e0357624847b7ba74 chars:30",
+            "passage": "us1875722a/p1/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/catalyst/bronze",
+      "label": "Catalyst",
+      "props": {
+        "name": "Bronze (zinc 1-2, copper 7-9, tin 1-2 parts)",
+        "catalyst_family": "alloy",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:f6a8bf07d59bd45defcbb3c3e95c98b7e0844d2b55b88ca7298399b217de50ad chars:79",
+            "passage": "us1875722a/p1/3",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'6' is a line number; quote withheld: sha256:2d2530dd632e68d4a926c12bd2214655e2bd046a83944ef795b68182ded99219 chars:49",
+            "passage": "us1875722a/p1/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/catalyst/cu-zn-alloy",
+      "label": "Catalyst",
+      "props": {
+        "name": "copper-zinc alloy, copper predominating (activated)",
+        "catalyst_family": "alloy",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'Asa' = 'As a', 'zine' = 'zinc', '1s' = 'is'; quote withheld: sha256:63b857779abddcfba0d80818af8927d26d1b7b8ba76c4a65a706d1e5133e6122 chars:103",
+            "passage": "us1875722a/p1/3",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:cf314cadb6e22957a4e278bf77fc43cfb86075dd972435eb2c4644063ae04a01 chars:85",
+            "passage": "us1875722a/p1/3",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:89468dad104118ddedbe56daa3a754a33ca28905500a7f9526759d87aff92276 chars:182",
+            "passage": "us1875722a/p1/4",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "generality": "kind",
+        "note": "in use, the partially reduced oxidized surface: a complex mixture of copper alloy and derived oxides"
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/catalyst/manganese-bronze",
+      "label": "Catalyst",
+      "props": {
+        "name": "Manganese bronze (ordinary bronze with about .3% manganese)",
+        "catalyst_family": "alloy",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "disagree",
+            "locator": "p. 1, manganese bronze",
+            "note": "the brief's OCR text reads '.38%'; the page image shows '.3%'; transcription withheld: sha256:30740ac61ec9b5bf855487440f00904269eeeffc54278f12cebda9cf0faf6783 chars:67; second_reading withheld: sha256:30740ac61ec9b5bf855487440f00904269eeeffc54278f12cebda9cf0faf6783 chars:67",
+            "reading": "vision_ocr",
+            "region": [
+              0.4,
+              0.293,
+              0.78,
+              0.322
+            ],
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/claim/anodic-oxidation-better",
+      "label": "Claim",
+      "props": {
+        "name": "anodic oxidation gives a particularly active catalyst",
+        "claim_kind": "comparison",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:fd876a6b6e096dd7b0d95a2cb2fd6b92249808f9a6f6c8fac0742aecebe0d6a9 chars:185",
+            "passage": "us1875722a/p1/5",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'alodic' = 'anodic'; quote withheld: sha256:075b87001d10c7563b0bb3d430f3512d2f57b8bd13425f4613d5950a6c102e13 chars:48",
+            "passage": "us1875722a/p2/1",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Activating the copper-alloy catalyst by anodic oxidation gives a particularly active and efficient catalyst; it produces a better product than oxidation in oxygen at elevated temperature."
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/claim/feed-ratios",
+      "label": "Claim",
+      "props": {
+        "name": "H2 excess: 5 per CO; about 20 per CO2",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a9a24734badf5efec5b4dc0594169db0d094c80b1ad487567cd8a014076a6d5c chars:134",
+            "passage": "us1875722a/p2/2",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ce1df9c4c3b0f588148736863e0ccfad2585b1d1cfed1b9ef90056f923bc39d7 chars:181",
+            "passage": "us1875722a/p2/2",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:f28be554a6b0a209b14d2920903e08bcd66484e915adf719a431af5090c2f619 chars:103",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2, equation after 'according to the reaction'",
+            "note": "the equation is missing from the brief's OCR text; read from the page image (subscripts printed small); transcription withheld: sha256:b05b97463355c0b8fc82797cff919389b4d53582ac7cc843c63a619950ce0e44 chars:17; second_reading withheld: sha256:9dbc24ffb01bbdf1f3c7759a97151c03a5efd8af833122f304e9159003e7d684 chars:47",
+            "reading": "vision_ocr",
+            "region": [
+              0.19,
+              0.545,
+              0.58,
+              0.565
+            ],
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "With pure carbon monoxide an excess of hydrogen of five molecules per molecule of carbon monoxide is preferred; with carbon dioxide more hydrogen is needed since some forms water, e.g. twenty molecules of hydrogen per molecule of carbon dioxide."
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/claim/methane-nitrogen-tolerated",
+      "label": "Claim",
+      "props": {
+        "name": "small methane and nitrogen without bad results",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:0bb81cc6873f4fccb0150237034488229a1052b35c8b726876e6c55173a3f634 chars:89",
+            "passage": "us1875722a/p2/4",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:6ed69d6a80bf4b05fa4cc87595baf200112162de85af859deb27a823a75092b0 chars:37",
+            "passage": "us1875722a/p2/4",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Small percentages of gaseous hydrocarbons such as methane and inert gases such as nitrogen may be present in the gas without bad results."
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/claim/operating-conditions",
+      "label": "Claim",
+      "props": {
+        "name": "above 100 atm and 200 °C, catalyst below 600 °C; preferred 100-200 atm, 250-300 °C",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:12d68fc39de50907d6bb8b13e6aaa1791cf16cafd903c3934fe6a2a3a17ffdce chars:83",
+            "passage": "us1875722a/p2/1",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a9ed992dc1efbac37a3b881fe9d66933c29d731459d73348d1d8c88eddc204ea chars:65",
+            "passage": "us1875722a/p2/1",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8fdb6bac5fd2280ee245a7365aab5442a075c4e7a06ef8e8dabc823578644096 chars:81",
+            "passage": "us1875722a/p2/2",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d43d37d2e354af4e6b173d86967e0c4205606923746db01173cb8ed80637ac32 chars:117",
+            "passage": "us1875722a/p2/2",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "methanol synthesis over the copper-alloy catalysts",
+        "statement": "Pressures above 100 atmospheres and temperatures above 200° C. should be employed, the catalyst temperature not exceeding 600° C.; no definite upper pressure limit; preferred 100-200 atmospheres and 250-300° C. Within this range methanol is produced in every case with the copper alloy catalysts."
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/claim/oxidation-porous-surface",
+      "label": "Claim",
+      "props": {
+        "name": "oxidation makes the surface irregular and porous",
+        "claim_kind": "structure_property",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:97fed36bf46fc2402e93d6b922973847f9a17c246a6690be46b74e7b51f47c8d chars:52",
+            "passage": "us1875722a/p1/4",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:89468dad104118ddedbe56daa3a754a33ca28905500a7f9526759d87aff92276 chars:182",
+            "passage": "us1875722a/p1/4",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "During the oxidation the surface of the catalyst is rendered irregular and porous; on reduction the oxidized surface is partially reduced to metal and the mixture of copper alloy and derived oxides is the active catalyst."
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/claim/patent-claim-1",
+      "label": "Claim",
+      "props": {
+        "name": "claim 1: Cu-predominant Cu-Zn alloy with partially reduced surface oxides",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "'zine' = 'zinc'; quote withheld: sha256:d25db4452daf63125a71dcf6c91ae16acab03aa89282d02f0c9f05df50ffdb26 chars:142",
+            "passage": "us1875722a/p2/4",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A methanol catalyst comprising a copper-zinc alloy in which copper predominates, the surface of which comprises the partially reduced oxides of the alloy surface."
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/claim/patent-claim-2",
+      "label": "Claim",
+      "props": {
+        "name": "claim 2: as claim 1, as filings",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "'zine' = 'zinc'; quote withheld: sha256:b9ce85ea01f6fd1f3237ec5197e5201eb3bbd8e75c92c7c49122fb0867945218 chars:158",
+            "passage": "us1875722a/p2/4",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A methanol catalyst comprising filings of a copper-zinc alloy in which copper predominates, the surface of which comprises the partially reduced oxides of the alloy surface."
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/claim/patent-claim-3",
+      "label": "Claim",
+      "props": {
+        "name": "claim 3: as claim 1, anodically oxidized surface",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:fd29fcaf56e5ec07f0e580cb50e17f576739459142e3e5cabb900381190bb461 chars:167",
+            "passage": "us1875722a/p2/5",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A methanol catalyst comprising a copper-zinc alloy in which copper predominates, the surface of which comprises the partially reduced oxides of the anodically oxidized alloy surface."
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/claim/patent-claim-4",
+      "label": "Claim",
+      "props": {
+        "name": "claim 4: filings, anodically oxidized surface",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 4",
+            "note": "'zine' = 'zinc'; quote withheld: sha256:291df0c50d238a3bb22b6be9e56b19e0262b16b8e305a104c803abf704db5637 chars:174",
+            "passage": "us1875722a/p2/5",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A methanol catalyst comprising filings of a copper-zinc alloy in which copper predominates, the surface of which comprises the partially reduced oxides of the anodically oxidized alloy surface."
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/claim/substantially-pure-methanol",
+      "label": "Claim",
+      "props": {
+        "name": "copper-alloy catalysts give substantially pure methanol",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d06ae6c46afb8008ddc1fa99b886abc41f358d5c5287dcec5cb8c16966d129ca chars:185",
+            "passage": "us1875722a/p2/1",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Carbon monoxide with a molecular excess of hydrogen passed over the copper-alloy catalysts at elevated temperature and pressure produces methyl alcohol in substantially pure form."
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/claim/yield-varies",
+      "label": "Claim",
+      "props": {
+        "name": "yield varies with pressure, temperature and flow",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:cffd439c538a7b512365a904a6c0f1c3f07e713e2d3853e2d537b03769df2447 chars:61",
+            "passage": "us1875722a/p2/2",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The yield varies with the pressure, temperature and rate of gas flow over the catalyst."
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/feed/co-h2-1-5",
+      "label": "Feed",
+      "props": {
+        "name": "CO + H2, 1 volume to 5",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a2bf2c2ec847e508f7c12f5ed0fe407f7b3cd66b1218679f4f9ff6937c14936a chars:183",
+            "passage": "us1875722a/p2/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "generality": "particular",
+        "ratios": {
+          "h2_co_ratio": {
+            "status": "present",
+            "as_reported": "one volume of the former to five of the latter",
+            "basis": "volume",
+            "unit": "1",
+            "value": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/material/brass-filings",
+      "label": "Material",
+      "props": {
+        "name": "brass filings",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:e38c49c1738b5a9230eded47f449a16b70e8c47b578071969bca067b4ba5ce0e chars:160",
+            "passage": "us1875722a/p1/5",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "material_family": "alloy"
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/preparation/anodic-oxidation-example",
+      "label": "Preparation",
+      "props": {
+        "name": "anodic oxidation of brass filings in sodium carbonate",
+        "conditions": {
+          "anode_cathode_distance": {
+            "status": "present",
+            "as_reported": "2—4 inches",
+            "lower": 2,
+            "unit": "in",
+            "upper": 4
+          },
+          "column_diameter": {
+            "status": "present",
+            "as_reported": "4-5 inches in diameter",
+            "lower": 4,
+            "unit": "in",
+            "upper": 5
+          },
+          "column_height": {
+            "status": "present",
+            "as_reported": "30 inches high",
+            "unit": "in",
+            "value": 30
+          },
+          "current": {
+            "status": "present",
+            "as_reported": "30-50 aniperes",
+            "lower": 30,
+            "note": "'aniperes' = amperes",
+            "unit": "A",
+            "upper": 50
+          },
+          "electrolyte_concentration": {
+            "status": "present",
+            "as_reported": "a 2% solution of sodium carbonate",
+            "unit": "%",
+            "value": 2
+          },
+          "voltage": {
+            "status": "present",
+            "as_reported": "10 volts",
+            "unit": "V",
+            "value": 10
+          }
+        },
+        "duration": {
+          "status": "present",
+          "as_reported": "about 30 hours",
+          "qualifier": "approximate",
+          "unit": "h",
+          "value": 30
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:fd876a6b6e096dd7b0d95a2cb2fd6b92249808f9a6f6c8fac0742aecebe0d6a9 chars:185",
+            "passage": "us1875722a/p1/5",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:58a6a4458ce8b6aa2b1d4ff656e177ef64d06d3817778312e01bdfd3f363dcbf chars:163",
+            "passage": "us1875722a/p1/5",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "the OCR text reads '80 pounds'; the page image shows '30 pounds' (see the vision_ocr evidence); quote withheld: sha256:e38c49c1738b5a9230eded47f449a16b70e8c47b578071969bca067b4ba5ce0e chars:160",
+            "passage": "us1875722a/p1/5",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'aniperes' = 'amperes'; quote withheld: sha256:5f74aa86f4240c58b984aa69c1150b2a11a06f3349a875e8dda0a98f51eac014 chars:152",
+            "passage": "us1875722a/p1/5",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:82d1e58fe3c7646d9f227d4a342f9274d0599ed6c0f465d0cc5c7eb36bf30498 chars:94",
+            "passage": "us1875722a/p1/6",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 1, anodic oxidation example",
+            "note": "the brief's OCR text reads '80 pounds'; the page image shows '30 pounds'; transcription withheld: sha256:5253c81368c5fb801a774a6c838111a98ac4c5f5612f6afc34082dd529ef3a9b chars:111; second_reading withheld: sha256:2ad9b4d112fc87533ff25b06f2955a1961b0723d03a380cf1b82a9cbfb8c24fb chars:213",
+            "reading": "vision_ocr",
+            "region": [
+              0.4,
+              0.602,
+              0.78,
+              0.643
+            ],
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "method": "anodic oxidation: brass filings as anode of an electrolytic cell, nickel or carbon cathode, 2% sodium carbonate electrolyte",
+        "procedure_status": "completed",
+        "steps": [
+          "brass filings (30 pounds) in a cylindrical column 30 inches high and 4-5 inches in diameter serve as the anode, 2-4 inches from a cathode (nickel or carbon) of about equal size",
+          "a 2% solution of sodium carbonate is the electrolyte",
+          "a current of 10 volts and 30-50 amperes is applied for about 30 hours, oxidizing the entire surface to a sufficient depth"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/reactor/recirculation",
+      "label": "Reactor",
+      "props": {
+        "name": "recirculating system",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:9939f723ca3309ec9a2162ed7d0cfccbdbc093319b64d4e349b38e2eaf94a94f chars:63",
+            "passage": "us1875722a/p2/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "reactor_kind": "circulating"
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/sample/anodic-brass-example",
+      "label": "CatalystSample",
+      "props": {
+        "name": "30 lb of anodically oxidized brass filings (example cell)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "the OCR text reads '80 pounds'; the page image shows '30 pounds' (see the vision_ocr evidence); quote withheld: sha256:e38c49c1738b5a9230eded47f449a16b70e8c47b578071969bca067b4ba5ce0e chars:160",
+            "passage": "us1875722a/p1/5",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'aniperes' = 'amperes'; quote withheld: sha256:5f74aa86f4240c58b984aa69c1150b2a11a06f3349a875e8dda0a98f51eac014 chars:152",
+            "passage": "us1875722a/p1/5",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 1, anodic oxidation example",
+            "note": "the brief's OCR text reads '80 pounds'; the page image shows '30 pounds'; transcription withheld: sha256:5253c81368c5fb801a774a6c838111a98ac4c5f5612f6afc34082dd529ef3a9b chars:111; second_reading withheld: sha256:2ad9b4d112fc87533ff25b06f2955a1961b0723d03a380cf1b82a9cbfb8c24fb chars:213",
+            "reading": "vision_ocr",
+            "region": [
+              0.4,
+              0.602,
+              0.78,
+              0.643
+            ],
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "preparation_status": "prepared",
+        "sample_kind": "batch"
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/sample/operating-example",
+      "label": "CatalystSample",
+      "props": {
+        "name": "copper-alloy catalyst of the operating example (alloy not identified)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a2bf2c2ec847e508f7c12f5ed0fe407f7b3cd66b1218679f4f9ff6937c14936a chars:183",
+            "passage": "us1875722a/p2/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "preparation_status": "not_reported",
+        "sample_kind": "reactor_charge"
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/test/operating-example",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "CO/H2 1:5 over copper-alloy catalyst at 200 atm, 280 °C",
+        "conversion": {
+          "status": "present",
+          "as_reported": "about 15% of the car- bon monoxide present is converted to methyl alcohol",
+          "basis": "carbon monoxide to methyl alcohol, per passage",
+          "note": "target co: the species this conversion counts, as its basis names it (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "target": "scale:commons/species/co",
+          "unit": "%",
+          "value": 15
+        },
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a2bf2c2ec847e508f7c12f5ed0fe407f7b3cd66b1218679f4f9ff6937c14936a chars:183",
+            "passage": "us1875722a/p2/3",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'60' is a line number; quote withheld: sha256:7e2d0335deb842abe2c13d73c0400b8d78640daad1120718ec1163d8b9704d09 chars:116",
+            "passage": "us1875722a/p2/3",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:9939f723ca3309ec9a2162ed7d0cfccbdbc093319b64d4e349b38e2eaf94a94f chars:63",
+            "passage": "us1875722a/p2/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "pressure": {
+          "status": "present",
+          "as_reported": "200 atmospheres",
+          "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "atm",
+          "value": 200
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "about 10 cubic meters of gas per 60 kilogram of catalyst",
+          "note": "printed as a 'speed'; no time unit printed; '60' is a line number; the source does not define its space velocity (no volumes of gas per volume, or per mass, of catalyst stated) (re-read for scale-catal 0.8.2, 2026-11-20); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "unit": "m3 gas/kg catalyst",
+          "value": 10
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "280° C.",
+          "unit": "°C",
+          "value": 280
+        },
+        "temperature_measured_at": "not_reported",
+        "test_kind": "activity"
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/treatment/h2-reduction-200c",
+      "label": "Treatment",
+      "props": {
+        "name": "partial reduction in hydrogen at about 200 °C",
+        "atmosphere": "hydrogen",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1ed35d6b1b16acc467213370ac02d2bf3973e51f590a5f3447d0e61c3a2da524 chars:132",
+            "passage": "us1875722a/p1/6",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:f5a5a28c7a853ba42f9fcd767415e17c9d88999be9075094453394e28f0a7687 chars:109",
+            "passage": "us1875722a/p1/6",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "method": "partial reduction to metallic state by passing hydrogen over the oxidized mass, preferably immediately prior to methanol production",
+        "temperature": {
+          "status": "present",
+          "as_reported": "about 200° C.",
+          "qualifier": "approximate",
+          "unit": "°C",
+          "value": 200
+        },
+        "treatment_kind": "reduction"
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/treatment/oxidation-general",
+      "label": "Treatment",
+      "props": {
+        "name": "oxidation of alloy filings or turnings (anodic, or in oxygen at elevated temperature)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1ef7b6829219a5ef6f2ab3f6e72d1c2b0c5a9901ee10adea0be36979d556b446 chars:60",
+            "passage": "us1875722a/p1/4",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:3421fc37ae05ac9d17a14a52d9911e36470a15a5e60b0fc17d21def525de9719 chars:157",
+            "passage": "us1875722a/p1/4",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "continues 'these catalysts may be oxidized by other' on p. 1; quote withheld: sha256:d866f0e7135a8fe377f531b27ebce69ba49d9f6438a3994faed427867701a0d6 chars:67",
+            "passage": "us1875722a/p2/1",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "method": "finely divided alloy (filings or turnings) subjected to an oxidizing action: anodic oxidation (preferred) or exposure to oxygen at an elevated temperature",
+        "treatment_kind": "oxidation"
+      }
+    },
+    {
+      "id": "scale:commons/us1875722a/treatment/reduction-general",
+      "label": "Treatment",
+      "props": {
+        "name": "partial reduction of the oxidized alloy in a reducing atmosphere",
+        "atmosphere": "a reducing atmosphere, such as hydrogen gas",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:89468dad104118ddedbe56daa3a754a33ca28905500a7f9526759d87aff92276 chars:182",
+            "passage": "us1875722a/p1/4",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "treatment_kind": "reduction"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/reaction/co-hydrogenation-to-methanol/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/reaction/co2-hydrogenation-to-methanol/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/reaction/co2-hydrogenation-to-methanol",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/source/us1875722a/assignee",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "role": "assignee"
+      },
+      "source": "scale:commons/source/us1875722a",
+      "target": "scale:commons/institution/commercial-solvents-corp"
+    },
+    {
+      "id": "scale:commons/us1875722a/catalyst/brass/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/catalyst/brass",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/catalyst/bronze/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/catalyst/bronze",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/catalyst/cu-zn-alloy/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/catalyst/cu-zn-alloy",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/catalyst/manganese-bronze/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, manganese bronze"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/catalyst/manganese-bronze",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/claim/anodic-oxidation-better/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/claim/anodic-oxidation-better",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/claim/feed-ratios/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 2, equation after 'according to the reaction'"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/claim/feed-ratios",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/claim/methane-nitrogen-tolerated/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/claim/methane-nitrogen-tolerated",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/claim/operating-conditions/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/claim/operating-conditions",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/claim/oxidation-porous-surface/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/claim/oxidation-porous-surface",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/claim/patent-claim-1/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/claim/patent-claim-1",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/claim/patent-claim-2/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/claim/patent-claim-2",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/claim/patent-claim-3/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/claim/patent-claim-3",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/claim/patent-claim-4/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/claim/patent-claim-4",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/claim/substantially-pure-methanol/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/claim/substantially-pure-methanol",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/claim/yield-varies/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/claim/yield-varies",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/feed/co-h2-1-5/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/feed/co-h2-1-5",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/1",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'Asa' = 'As a', 'zine' = 'zinc', '1s' = 'is'; quote withheld: sha256:63b857779abddcfba0d80818af8927d26d1b7b8ba76c4a65a706d1e5133e6122 chars:103",
+            "passage": "us1875722a/p1/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "copper present in larger proportion than zinc"
+      },
+      "source": "scale:commons/us1875722a/catalyst/cu-zn-alloy",
+      "target": "scale:commons/species/copper"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/10",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "disagree",
+            "locator": "p. 1, manganese bronze",
+            "note": "the brief's OCR text reads '.38%'; the page image shows '.3%'; transcription withheld: sha256:30740ac61ec9b5bf855487440f00904269eeeffc54278f12cebda9cf0faf6783 chars:67; second_reading withheld: sha256:30740ac61ec9b5bf855487440f00904269eeeffc54278f12cebda9cf0faf6783 chars:67",
+            "reading": "vision_ocr",
+            "region": [
+              0.4,
+              0.293,
+              0.78,
+              0.322
+            ],
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "about .3% of manganese",
+          "note": "corrected on re-curation 2026-09-29 from 0.38 (OCR '.38%') to 0.3: the page image shows '.3%'; the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "unit": "%",
+          "value": 0.3
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1875722a/catalyst/manganese-bronze",
+      "target": "scale:commons/species/manganese"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/11",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:e38c49c1738b5a9230eded47f449a16b70e8c47b578071969bca067b4ba5ce0e chars:160",
+            "passage": "us1875722a/p1/5",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/sample/anodic-brass-example",
+      "target": "scale:commons/us1875722a/catalyst/brass"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/12",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "30 pounds of brass fil- ings",
+          "note": "corrected on re-curation 2026-09-29 from 80 (OCR '80 pounds') to 30: the page image shows '30 pounds'",
+          "unit": "lb",
+          "value": 30
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 1, anodic oxidation example",
+            "note": "the brief's OCR text reads '80 pounds'; the page image shows '30 pounds'; transcription withheld: sha256:5253c81368c5fb801a774a6c838111a98ac4c5f5612f6afc34082dd529ef3a9b chars:111; second_reading withheld: sha256:2ad9b4d112fc87533ff25b06f2955a1961b0723d03a380cf1b82a9cbfb8c24fb chars:213",
+            "reading": "vision_ocr",
+            "region": [
+              0.4,
+              0.602,
+              0.78,
+              0.643
+            ],
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1875722a/sample/anodic-brass-example",
+      "target": "scale:commons/us1875722a/material/brass-filings"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/13",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:58a6a4458ce8b6aa2b1d4ff656e177ef64d06d3817778312e01bdfd3f363dcbf chars:163",
+            "passage": "us1875722a/p1/5",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "role": "electrolyte (2% solution)"
+      },
+      "source": "scale:commons/us1875722a/sample/anodic-brass-example",
+      "target": "scale:commons/species/na2co3"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/14",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:e38c49c1738b5a9230eded47f449a16b70e8c47b578071969bca067b4ba5ce0e chars:160",
+            "passage": "us1875722a/p1/5",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'aniperes' = 'amperes'; quote withheld: sha256:5f74aa86f4240c58b984aa69c1150b2a11a06f3349a875e8dda0a98f51eac014 chars:152",
+            "passage": "us1875722a/p1/5",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/sample/anodic-brass-example",
+      "target": "scale:commons/us1875722a/preparation/anodic-oxidation-example"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/15",
+      "type": "TREATED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1ed35d6b1b16acc467213370ac02d2bf3973e51f590a5f3447d0e61c3a2da524 chars:132",
+            "passage": "us1875722a/p1/6",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:f5a5a28c7a853ba42f9fcd767415e17c9d88999be9075094453394e28f0a7687 chars:109",
+            "passage": "us1875722a/p1/6",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "order": 1
+      },
+      "source": "scale:commons/us1875722a/sample/anodic-brass-example",
+      "target": "scale:commons/us1875722a/treatment/h2-reduction-200c"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/16",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a2bf2c2ec847e508f7c12f5ed0fe407f7b3cd66b1218679f4f9ff6937c14936a chars:183",
+            "passage": "us1875722a/p2/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/sample/operating-example",
+      "target": "scale:commons/us1875722a/catalyst/cu-zn-alloy"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/17",
+      "type": "TREATED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1ef7b6829219a5ef6f2ab3f6e72d1c2b0c5a9901ee10adea0be36979d556b446 chars:60",
+            "passage": "us1875722a/p1/4",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "note": "the patent says the alloys must be activated before use; the activation of this charge is not described",
+        "order": 1
+      },
+      "source": "scale:commons/us1875722a/sample/operating-example",
+      "target": "scale:commons/us1875722a/treatment/oxidation-general"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/18",
+      "type": "TREATED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:89468dad104118ddedbe56daa3a754a33ca28905500a7f9526759d87aff92276 chars:182",
+            "passage": "us1875722a/p1/4",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "note": "general activation; not described for this charge",
+        "order": 2
+      },
+      "source": "scale:commons/us1875722a/sample/operating-example",
+      "target": "scale:commons/us1875722a/treatment/reduction-general"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/19",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a2bf2c2ec847e508f7c12f5ed0fe407f7b3cd66b1218679f4f9ff6937c14936a chars:183",
+            "passage": "us1875722a/p2/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1875722a/feed/co-h2-1-5",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/2",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'Asa' = 'As a', 'zine' = 'zinc', '1s' = 'is'; quote withheld: sha256:63b857779abddcfba0d80818af8927d26d1b7b8ba76c4a65a706d1e5133e6122 chars:103",
+            "passage": "us1875722a/p1/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1875722a/catalyst/cu-zn-alloy",
+      "target": "scale:commons/species/zinc"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/20",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a2bf2c2ec847e508f7c12f5ed0fe407f7b3cd66b1218679f4f9ff6937c14936a chars:183",
+            "passage": "us1875722a/p2/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1875722a/feed/co-h2-1-5",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/21",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a2bf2c2ec847e508f7c12f5ed0fe407f7b3cd66b1218679f4f9ff6937c14936a chars:183",
+            "passage": "us1875722a/p2/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "state": "not_reported"
+      },
+      "source": "scale:commons/us1875722a/test/operating-example",
+      "target": "scale:commons/us1875722a/sample/operating-example"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/22",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a2bf2c2ec847e508f7c12f5ed0fe407f7b3cd66b1218679f4f9ff6937c14936a chars:183",
+            "passage": "us1875722a/p2/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/test/operating-example",
+      "target": "scale:commons/us1875722a/feed/co-h2-1-5"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/23",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'60' is a line number; quote withheld: sha256:7e2d0335deb842abe2c13d73c0400b8d78640daad1120718ec1163d8b9704d09 chars:116",
+            "passage": "us1875722a/p2/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/test/operating-example",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/24",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:9939f723ca3309ec9a2162ed7d0cfccbdbc093319b64d4e349b38e2eaf94a94f chars:63",
+            "passage": "us1875722a/p2/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/test/operating-example",
+      "target": "scale:commons/us1875722a/reactor/recirculation"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/25",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "context": [
+          "scale:commons/us1875722a/test/operating-example"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'60' is a line number; quote withheld: sha256:7e2d0335deb842abe2c13d73c0400b8d78640daad1120718ec1163d8b9704d09 chars:116",
+            "passage": "us1875722a/p2/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/catalyst/cu-zn-alloy",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/26",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:fd876a6b6e096dd7b0d95a2cb2fd6b92249808f9a6f6c8fac0742aecebe0d6a9 chars:185",
+            "passage": "us1875722a/p1/5",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/claim/anodic-oxidation-better",
+      "target": "scale:commons/us1875722a/preparation/anodic-oxidation-example"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/27",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "continues 'these catalysts may be oxidized by other' on p. 1; quote withheld: sha256:d866f0e7135a8fe377f531b27ebce69ba49d9f6438a3994faed427867701a0d6 chars:67",
+            "passage": "us1875722a/p2/1",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/claim/anodic-oxidation-better",
+      "target": "scale:commons/us1875722a/treatment/oxidation-general"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/28",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:89468dad104118ddedbe56daa3a754a33ca28905500a7f9526759d87aff92276 chars:182",
+            "passage": "us1875722a/p1/4",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/claim/oxidation-porous-surface",
+      "target": "scale:commons/us1875722a/catalyst/cu-zn-alloy"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/29",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d06ae6c46afb8008ddc1fa99b886abc41f358d5c5287dcec5cb8c16966d129ca chars:185",
+            "passage": "us1875722a/p2/1",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/claim/substantially-pure-methanol",
+      "target": "scale:commons/us1875722a/catalyst/cu-zn-alloy"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/3",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:cf314cadb6e22957a4e278bf77fc43cfb86075dd972435eb2c4644063ae04a01 chars:85",
+            "passage": "us1875722a/p1/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "optional; a small percentage of another metal"
+      },
+      "source": "scale:commons/us1875722a/catalyst/cu-zn-alloy",
+      "target": "scale:commons/species/tin"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/30",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d06ae6c46afb8008ddc1fa99b886abc41f358d5c5287dcec5cb8c16966d129ca chars:185",
+            "passage": "us1875722a/p2/1",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/catalyst/cu-zn-alloy",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/31",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d43d37d2e354af4e6b173d86967e0c4205606923746db01173cb8ed80637ac32 chars:117",
+            "passage": "us1875722a/p2/2",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/claim/operating-conditions",
+      "target": "scale:commons/us1875722a/catalyst/cu-zn-alloy"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/32",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:12d68fc39de50907d6bb8b13e6aaa1791cf16cafd903c3934fe6a2a3a17ffdce chars:83",
+            "passage": "us1875722a/p2/1",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/claim/operating-conditions",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/33",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:cffd439c538a7b512365a904a6c0f1c3f07e713e2d3853e2d537b03769df2447 chars:61",
+            "passage": "us1875722a/p2/2",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/claim/yield-varies",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/34",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a9a24734badf5efec5b4dc0594169db0d094c80b1ad487567cd8a014076a6d5c chars:134",
+            "passage": "us1875722a/p2/2",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/claim/feed-ratios",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/35",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:f28be554a6b0a209b14d2920903e08bcd66484e915adf719a431af5090c2f619 chars:103",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2, equation after 'according to the reaction'",
+            "note": "the equation is missing from the brief's OCR text; read from the page image (subscripts printed small); transcription withheld: sha256:b05b97463355c0b8fc82797cff919389b4d53582ac7cc843c63a619950ce0e44 chars:17; second_reading withheld: sha256:9dbc24ffb01bbdf1f3c7759a97151c03a5efd8af833122f304e9159003e7d684 chars:47",
+            "reading": "vision_ocr",
+            "region": [
+              0.19,
+              0.545,
+              0.58,
+              0.565
+            ],
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/claim/feed-ratios",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/36",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:f28be554a6b0a209b14d2920903e08bcd66484e915adf719a431af5090c2f619 chars:103",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/claim/feed-ratios",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/37",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:0bb81cc6873f4fccb0150237034488229a1052b35c8b726876e6c55173a3f634 chars:89",
+            "passage": "us1875722a/p2/4",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/claim/methane-nitrogen-tolerated",
+      "target": "scale:commons/species/ch4"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/38",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:0bb81cc6873f4fccb0150237034488229a1052b35c8b726876e6c55173a3f634 chars:89",
+            "passage": "us1875722a/p2/4",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/claim/methane-nitrogen-tolerated",
+      "target": "scale:commons/species/n2"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/39",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:0bb81cc6873f4fccb0150237034488229a1052b35c8b726876e6c55173a3f634 chars:89",
+            "passage": "us1875722a/p2/4",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:6ed69d6a80bf4b05fa4cc87595baf200112162de85af859deb27a823a75092b0 chars:37",
+            "passage": "us1875722a/p2/4",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "negated": true
+      },
+      "source": "scale:commons/us1875722a/catalyst/cu-zn-alloy",
+      "target": "scale:commons/species/ch4"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/4",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:cf314cadb6e22957a4e278bf77fc43cfb86075dd972435eb2c4644063ae04a01 chars:85",
+            "passage": "us1875722a/p1/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "optional; a small percentage of another metal"
+      },
+      "source": "scale:commons/us1875722a/catalyst/cu-zn-alloy",
+      "target": "scale:commons/species/manganese"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/40",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:0bb81cc6873f4fccb0150237034488229a1052b35c8b726876e6c55173a3f634 chars:89",
+            "passage": "us1875722a/p2/4",
+            "source": "scale:commons/source/us1875722a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:6ed69d6a80bf4b05fa4cc87595baf200112162de85af859deb27a823a75092b0 chars:37",
+            "passage": "us1875722a/p2/4",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "negated": true
+      },
+      "source": "scale:commons/us1875722a/catalyst/cu-zn-alloy",
+      "target": "scale:commons/species/n2"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/41",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "'zine' = 'zinc'; quote withheld: sha256:d25db4452daf63125a71dcf6c91ae16acab03aa89282d02f0c9f05df50ffdb26 chars:142",
+            "passage": "us1875722a/p2/4",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/claim/patent-claim-1",
+      "target": "scale:commons/us1875722a/catalyst/cu-zn-alloy"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/42",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "'zine' = 'zinc'; quote withheld: sha256:b9ce85ea01f6fd1f3237ec5197e5201eb3bbd8e75c92c7c49122fb0867945218 chars:158",
+            "passage": "us1875722a/p2/4",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/claim/patent-claim-2",
+      "target": "scale:commons/us1875722a/catalyst/cu-zn-alloy"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/43",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:fd29fcaf56e5ec07f0e580cb50e17f576739459142e3e5cabb900381190bb461 chars:167",
+            "passage": "us1875722a/p2/5",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/claim/patent-claim-3",
+      "target": "scale:commons/us1875722a/catalyst/cu-zn-alloy"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/44",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:fd29fcaf56e5ec07f0e580cb50e17f576739459142e3e5cabb900381190bb461 chars:167",
+            "passage": "us1875722a/p2/5",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/claim/patent-claim-3",
+      "target": "scale:commons/us1875722a/preparation/anodic-oxidation-example"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/45",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 4",
+            "note": "'zine' = 'zinc'; quote withheld: sha256:291df0c50d238a3bb22b6be9e56b19e0262b16b8e305a104c803abf704db5637 chars:174",
+            "passage": "us1875722a/p2/5",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/claim/patent-claim-4",
+      "target": "scale:commons/us1875722a/catalyst/cu-zn-alloy"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/46",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 4",
+            "note": "'zine' = 'zinc'; quote withheld: sha256:291df0c50d238a3bb22b6be9e56b19e0262b16b8e305a104c803abf704db5637 chars:174",
+            "passage": "us1875722a/p2/5",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1875722a/claim/patent-claim-4",
+      "target": "scale:commons/us1875722a/preparation/anodic-oxidation-example"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/5",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:0825b1e23d02baee3ec231e3bbbbd4179eedeedebdc5178e0357624847b7ba74 chars:30",
+            "passage": "us1875722a/p1/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "zinc, 1 part",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "parts",
+          "value": 1
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1875722a/catalyst/brass",
+      "target": "scale:commons/species/zinc"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/6",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:0825b1e23d02baee3ec231e3bbbbd4179eedeedebdc5178e0357624847b7ba74 chars:30",
+            "passage": "us1875722a/p1/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "copper, 2-5 parts",
+          "lower": 2,
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "parts",
+          "upper": 5
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1875722a/catalyst/brass",
+      "target": "scale:commons/species/copper"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/7",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'6' is a line number; quote withheld: sha256:2d2530dd632e68d4a926c12bd2214655e2bd046a83944ef795b68182ded99219 chars:49",
+            "passage": "us1875722a/p1/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "zinc, 1-2 parts",
+          "lower": 1,
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "parts",
+          "upper": 2
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1875722a/catalyst/bronze",
+      "target": "scale:commons/species/zinc"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/8",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'6' is a line number; quote withheld: sha256:2d2530dd632e68d4a926c12bd2214655e2bd046a83944ef795b68182ded99219 chars:49",
+            "passage": "us1875722a/p1/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "copper, 7-9 parts",
+          "lower": 7,
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "parts",
+          "upper": 9
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1875722a/catalyst/bronze",
+      "target": "scale:commons/species/copper"
+    },
+    {
+      "id": "scale:commons/us1875722a/link/9",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'6' is a line number; quote withheld: sha256:2d2530dd632e68d4a926c12bd2214655e2bd046a83944ef795b68182ded99219 chars:49",
+            "passage": "us1875722a/p1/3",
+            "source": "scale:commons/source/us1875722a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "tin, 1-2 parts",
+          "lower": 1,
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "parts",
+          "upper": 2
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1875722a/catalyst/bronze",
+      "target": "scale:commons/species/tin"
+    },
+    {
+      "id": "scale:commons/us1875722a/material/brass-filings/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/material/brass-filings",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/preparation/anodic-oxidation-example/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 1, anodic oxidation example"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/preparation/anodic-oxidation-example",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/reactor/recirculation/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/reactor/recirculation",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/sample/anodic-brass-example/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 1, anodic oxidation example"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/sample/anodic-brass-example",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/sample/operating-example/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/sample/operating-example",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/test/operating-example/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/test/operating-example",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/treatment/h2-reduction-200c/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/treatment/h2-reduction-200c",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/treatment/oxidation-general/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/treatment/oxidation-general",
+      "target": "scale:commons/source/us1875722a"
+    },
+    {
+      "id": "scale:commons/us1875722a/treatment/reduction-general/reported-in/us1875722a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1875722a/treatment/reduction-general",
+      "target": "scale:commons/source/us1875722a"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/us1875722a"
+}

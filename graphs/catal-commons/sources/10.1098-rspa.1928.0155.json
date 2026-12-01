@@ -1,0 +1,100 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/10.1098-rspa.1928.0155/characterization/co-h2-products",
+      "label": "Characterization",
+      "props": {
+        "name": "chemical tests on products of CO + H2 reactions (testing trap)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 10",
+            "note": "quote withheld: sha256:2c901b5a096039dacdd4828bb86bbf99385677bbc2bbe70e3feaaadd2e70ee76 chars:89",
+            "passage": "10.1098-rspa.1928.0155/p10/1",
+            "source": "scale:commons/source/10.1098-rspa.1928.0155"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 10",
+            "note": "quote withheld: sha256:1f9060b35cee97ec008761be2b8ad5357da2872c84d43aa5825658e29a89a816 chars:131",
+            "passage": "10.1098-rspa.1928.0155/p10/1",
+            "source": "scale:commons/source/10.1098-rspa.1928.0155"
+          }
+        ],
+        "results": {
+          "formaldehyde": {
+            "status": "present",
+            "as_reported": "formaldehyde was detected in the testing trap",
+            "text_value": "detected in all cases"
+          },
+          "methane_water_carbon_methanol": {
+            "status": "present",
+            "as_reported": "Neither methane, water, carbon nor methyl alcohol (as methyl salicylate) could be detected",
+            "text_value": "none detected, even after collecting the product of several experiments"
+          }
+        },
+        "technique": "chemical tests in the cooled trap (resorcinol, gallic acid; methyl salicylate test for methanol)"
+      }
+    },
+    {
+      "id": "scale:commons/source/10.1098-rspa.1928.0155",
+      "label": "Source",
+      "props": {
+        "name": "The chemical reaction of carbon monoxide and hydrogen after collision with electrons",
+        "kind": "article",
+        "date_basis": "published",
+        "description": "Published 1928 (publication year (bibliography)); in scope: before the 1966-01-01 cutoff. Text: 16 pages text_layer. Text not redistributed.",
+        "doi": "10.1098/rspa.1928.0155",
+        "licence": "no verified publisher licence; short excerpts quoted as evidence under fair use",
+        "origin": "curated",
+        "published_on": "1928",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "The chemical reaction of carbon monoxide and hydrogen after collision with electrons",
+        "url": "https://doi.org/10.1098/rspa.1928.0155",
+        "venue": "Proceedings of the Royal Society of London Series A Containing Papers of a Mathematical and Physical Character",
+        "year": 1928
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/10.1098-rspa.1928.0155/characterization/co-h2-products/reported-in/10.1098-rspa.1928.0155",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 10"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1098-rspa.1928.0155/characterization/co-h2-products",
+      "target": "scale:commons/source/10.1098-rspa.1928.0155"
+    },
+    {
+      "id": "scale:commons/source/10.1098-rspa.1928.0155/authored-by/1",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "position": 1,
+        "role": "author"
+      },
+      "source": "scale:commons/source/10.1098-rspa.1928.0155",
+      "target": "scale:commons/person/a-caress"
+    },
+    {
+      "id": "scale:commons/source/10.1098-rspa.1928.0155/authored-by/2",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "position": 2,
+        "role": "author"
+      },
+      "source": "scale:commons/source/10.1098-rspa.1928.0155",
+      "target": "scale:commons/person/eric-keightley-rideal"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/10.1098-rspa.1928.0155"
+}

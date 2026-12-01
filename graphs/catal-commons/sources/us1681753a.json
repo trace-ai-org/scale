@@ -1,0 +1,3558 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/source/us1681753a",
+      "label": "Source",
+      "props": {
+        "name": "Synthesis of methanol",
+        "kind": "patent",
+        "date_basis": "granted",
+        "description": "Published 1928-08-21 (grant date printed on the patent (agrees with the USPTO issue-year table)); in scope: before the 1966-01-01 cutoff. Text: 3 pages text_layer. Text not redistributed.",
+        "identifiers": {
+          "patent": "US1681753A"
+        },
+        "licence": "US patent; not subject to copyright",
+        "origin": "curated",
+        "published_on": "1928-08-21",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "Synthesis of methanol",
+        "url": "https://patents.google.com/patent/US1681753A",
+        "year": 1928
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/catalyst/pd-cerium-oxide",
+      "label": "Catalyst",
+      "props": {
+        "name": "palladium-cerium oxide",
+        "catalyst_family": "other",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1",
+            "note": "read from the page image; the text layer reads 'Pd--CrO' and 'PdCeOs'; transcription withheld: sha256:11562f87c32c03480b4bb1c4bc9face3d048693cf20a29d56ae834da4a91aa3e chars:125",
+            "reading": "vision_ocr",
+            "region": [
+              0.07,
+              0.655,
+              0.44,
+              0.72
+            ],
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:472c982865107d04a17217c3b953e220cdbc09e31827f7c83fd44a09c8ac9cbb chars:98",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "generality": "particular"
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/catalyst/pd-chromic-oxide",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example I: palladium-chromic oxide on 7 mesh pumice",
+        "catalyst_family": "other",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1",
+            "note": "read from the page image; the text layer reads 'Pd--CrO' and 'PdCeOs'; transcription withheld: sha256:11562f87c32c03480b4bb1c4bc9face3d048693cf20a29d56ae834da4a91aa3e chars:125",
+            "reading": "vision_ocr",
+            "region": [
+              0.07,
+              0.655,
+              0.44,
+              0.72
+            ],
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, Example I",
+            "note": "quote withheld: sha256:3f955b4bce757ba62630fa4c60bd808fea8c9797ab77d60aa64b4749b6aa76d4 chars:125",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, Example I",
+            "note": "the amount '5' of chromic acid crystals is printed at the end of the previous line; quote withheld: sha256:b187609868f171f0f862ef290bde36eac49db96f93056023fc19c81381e93c35 chars:154",
+            "passage": "us1681753a/p1/3",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "generality": "particular",
+        "nominal_formula": "Pd--CrO (as printed)",
+        "note": "the printed formula 'Pd--CrO' is the text layer's reading of the palladium-chromic oxide formula"
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide",
+      "label": "Catalyst",
+      "props": {
+        "name": "palladium combined with a non-reducible metal oxide",
+        "catalyst_family": "other",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:aa4fe604a641785c5b20ddf663a1e1c4ba00888784ba68ced6a73449d504f632 chars:77",
+            "passage": "us1681753a/p1/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/catalyst/pd-zinc-oxide",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example II: palladium-zinc oxide",
+        "catalyst_family": "other",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:8b6475b623854cfd248562d0733a6fb5d22cec1663854144ea72bcee45202d31 chars:26",
+            "passage": "us1681753a/p1/2",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, Example II",
+            "note": "formulae garbled in the text layer: Zn(NO3)2·6H2O, Pd(NO3)2; '70' is a margin number; quote withheld: sha256:57b5e3bc6de4649cdc5d8303c0681b23643eaa91758a462e00bdb0addb914a4e chars:131",
+            "passage": "us1681753a/p1/4",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "generality": "particular",
+        "nominal_formula": "Pd-ZnO"
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/claim-1",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 1",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:1e59c773f2ff719b93d857b1373f38f1b597eb1e4dbc4923aa9fe27b45ef8e3f chars:75",
+            "passage": "us1681753a/p2/6",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A catalyst for the production of methanol comprising palladium and chromic oxide."
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/claim-2",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 2",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:2f0cd23bc8869b15c090de6fefa172c9a7a6d726835171fe404565ca699c61a2 chars:54",
+            "passage": "us1681753a/p2/6",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Process for methanol passing hydrogen and carbon monoxide containing an excess of hydrogen, under a pressure above atmospheric, over a heated catalyst comprising palladium and a non-reducible metal oxide."
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/claim-3",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 3",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:ffa7a3efde9a8ecdf9759f2f27173cd5acc95e8eb7fd400a16086a6667179ff5 chars:30",
+            "passage": "us1681753a/p2/7",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Process for methanol passing hydrogen and carbon monoxide containing an excess of hydrogen, under a pressure above atmospheric, over a heated catalyst comprising palladium and chromic oxide."
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/claim-4",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 4",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 4",
+            "note": "quote withheld: sha256:f7a9afc4fb8a7e440cdd73b0ef8bee11008aa069805a0384b4d80a23588e60a3 chars:156",
+            "passage": "us1681753a/p3/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Process for methanol passing hydrogen and carbon monoxide with an excess of hydrogen at 5 to 300 atmospheres over a catalyst comprising palladium and a non-reducible metal oxide heated to 150-450 °C."
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/claim-5",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 5",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 5",
+            "note": "quote withheld: sha256:53080787595ae7fda86e02c071cc1bb038ae280af1fd087f13e24157118f2f42 chars:91",
+            "passage": "us1681753a/p3/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Process for methanol passing hydrogen and carbon monoxide with an excess of hydrogen at 5 to 300 atmospheres over a heated catalyst comprising palladium and chromic oxide."
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/claim-6",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 6",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 6",
+            "note": "quote withheld: sha256:66f9763d32bf937e7dff9123a27df78eaeab6415731dc0b5869241f1a850adef chars:121",
+            "passage": "us1681753a/p3/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Process for methanol passing hydrogen and carbon monoxide with an excess of hydrogen at about 200 atmospheres over a catalyst consisting of palladium and a non-reducible metal oxide maintained at 300-400 °C."
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/claim-7",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 7",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:85863b608245017a4bb7bb46ba2fae10648dd11f2a4d7a97bd18c677f84cbb0f chars:108",
+            "passage": "us1681753a/p3/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Process for methanol passing hydrogen and carbon monoxide with an excess of hydrogen at about 200 atmospheres over a catalyst comprising palladium and chromic oxide maintained at 300-400 °C."
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/compression",
+      "label": "Claim",
+      "props": {
+        "name": "powder can be compressed and keeps its form",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:3c0caf5d7d71348e0d6a26d20fa94045743fe72f4c6ea0a1518c02bbe2eb5e2c chars:76",
+            "passage": "us1681753a/p1/2",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:18cbb3d75b91e1c937b62f7471aa29a0caa178d181f693f8f656ee28317e2b7f chars:96",
+            "passage": "us1681753a/p1/5",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:40e73557b7c9ceea13c867c710f24aa42e30793d8c17e36c967a31d6335bcbdc chars:114",
+            "passage": "us1681753a/p1/6",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "agreement": "no_ocr",
+            "locator": "p. 1",
+            "note": "read from the page image; the text layer reads 'A inch' and '4s inch'; transcription withheld: sha256:2a8590acf84c422b46fbac270c3ef3a9adf7698ea378363d9b3498872e73c878 chars:106; second_reading withheld: sha256:36d91a4cb423bf8992eb681cb368c9ba8ff68ae306697d534edbccbc118f07bf chars:247",
+            "reading": "vision_ocr",
+            "region": [
+              0.43,
+              0.78,
+              0.83,
+              0.83
+            ],
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Powdered catalyst adapts itself to compression and retains its form satisfactorily through reduction to the active stage and during use; reduced catalysts are usually hard, firm and brittle; where mechanical strength is insufficient, the dry filter cake is pulverized before reduction and compressed into pills (about ¼ inch in diameter and about ⅛ inch thick), which gave excellent results and in general somewhat increased yields over powdered or granular catalysts."
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/h2-co-ratio",
+      "label": "Claim",
+      "props": {
+        "name": "effect of hydrogen to carbon monoxide ratio",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:7c0d50f4a2f5cb768afe97d8f394f43aa5a9412726f1c8b6bd5826293aa8cc38 chars:110",
+            "passage": "us1681753a/p2/4",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:39cc710ab16c1dd4042509942633596b22a9c05c923dc328a3bf84a167849f50 chars:162",
+            "passage": "us1681753a/p2/4",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The catalysts form methanol from any hydrogen to carbon monoxide ratio, but below one to one by volume the S.T.Y. is considerably lower; not less hydrogen than required by 2H2 + CO = CH3OH is preferred; about four volumes of hydrogen per volume of carbon monoxide gives the best results, and with about 6 volumes the S.T.Y. is somewhat lower; not more than 6 volumes is preferred for economic reasons."
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/low-temperature-pressure",
+      "label": "Claim",
+      "props": {
+        "name": "active at relatively low temperature and pressure",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c0e573beb35efecf9488ff1270233beba6d4abbff89202e078d537e033fb1d3f chars:95",
+            "passage": "us1681753a/p1/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The catalyst is active under combinations of relatively low temperatures and pressures."
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/non-reducible-definition",
+      "label": "Claim",
+      "props": {
+        "name": "meaning of non-reducible oxide",
+        "claim_kind": "other",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:325deb61ab62982d6ae371018b630c2b9957eafd3f91c1d218d34f007d8649dd chars:125",
+            "passage": "us1681753a/p1/2",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:38dfae3852a4d2e56ebaa15f0bf08b9a5e5efc4afac3ff664cb09039e3a1d12a chars:43",
+            "passage": "us1681753a/p1/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Non-reducible oxides are oxides non-reducible or difficultly reducible under the conditions of methanol formation: in general, oxides not reduced, or only very slightly, when hydrogen saturated with methanol is passed over them at 150-300 °C."
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/palladium-catalyzes",
+      "label": "Claim",
+      "props": {
+        "name": "palladium in several combinations catalyzes methanol synthesis",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:db49734d6ecbd3ea15837fa3dd1cc35794ece140de0e0ec8f94deabc011ce0ba chars:33",
+            "passage": "us1681753a/p1/1",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a286ef857594c52d3acaea48d509900405dbdcced0ee3caa04b05a30e92948d0 chars:36",
+            "passage": "us1681753a/p1/3",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:aa4fe604a641785c5b20ddf663a1e1c4ba00888784ba68ced6a73449d504f632 chars:77",
+            "passage": "us1681753a/p1/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Palladium in several combinations will catalyze the synthesis of methanol from hydrogen and carbon monoxide; palladium combined with a non-reducible metal oxide is especially useful."
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/poison-free-gas",
+      "label": "Claim",
+      "props": {
+        "name": "use gases free of catalyst poisons",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'substantiall ... E.' reads 'substantially ... which'; quote withheld: sha256:c2488c40be5c03959d94afd354e22bdc4bc384f38977ab44bb51388bc0cb7873 chars:103",
+            "passage": "us1681753a/p1/6",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:57c46517beb9e669e26c0b6ee17918f91d8083da16ec7999a37e67d8eccddebe chars:124",
+            "passage": "us1681753a/p2/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "In methanol synthesis with these catalysts the gases should be substantially free from the common catalyst poisons of the raw materials, such as arsenic, sulphur, phosphorus, volatile iron compounds or other deleterious constituents gathered during gas production."
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/pressure-range",
+      "label": "Claim",
+      "props": {
+        "name": "pressure range",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:9f79be5b1d6c16432aaba7b27d3a9bdbf34a12b6f646829e6f9fd666e0fe3f65 chars:122",
+            "passage": "us1681753a/p2/5",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:20d77cfc0133fb3c9544e67c5ab302dacf597f72cdc638a1057d41d348cc114c chars:58",
+            "passage": "us1681753a/p2/5",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:860ff9b4c72ada1cd8f460db379032efba257045a426b3e17eb7f1beb36116e7 chars:51",
+            "passage": "us1681753a/p2/6",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Within these temperatures methanol is formed in substantial amounts at pressures of 5 atmospheres and upwards, and substantial yields may even be obtained at one atmosphere, though then the S.T.Y. is so much lower that the process would not be economical; the best results are between 200 and 300 atmospheres."
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/reduction-practice",
+      "label": "Claim",
+      "props": {
+        "name": "preferred reduction",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:98e7206fd530065719bbed6d1e4576c90d98e33faf02be863a27d79017f8d71e chars:33",
+            "passage": "us1681753a/p1/3",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:8914d7ae51e2412b07e32244c1525b55bb09de75b50e4c249ff743a15ec7c100 chars:66",
+            "passage": "us1681753a/p1/4",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:41744e8831e040cefd281ac8f7bffce11cb360e44eb494919a7f5430acc7fc9f chars:37",
+            "passage": "us1681753a/p1/4",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'60' is a margin line number; quote withheld: sha256:8930ba01945bfd9ed7fe8106e13d0d7ca4f3f13d5704cd1e596566e39462ec42 chars:99",
+            "passage": "us1681753a/p1/4",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b588f8dc51ecaf9060a88ea4dcf5f4ba79dfb7cb7da471e7ec7dc1885130400a chars:50",
+            "passage": "us1681753a/p1/4",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Reducing gases used were hydrogen or its mixtures with carbon monoxide or methanol or both, with or without nitrogen; reduction with hydrogen saturated at room temperature with methanol is preferred, diluted with nitrogen or other inert gas to prevent uncontrollable temperature rises (for example 3 volumes hydrogen, 2 volumes methanol vapor and 95 volumes nitrogen), passed at atmospheric pressure over the dried precipitate, preferably in a copper-lined vessel, at not over 350 °C and preferably about 150-200 °C."
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/space-velocity",
+      "label": "Claim",
+      "props": {
+        "name": "preferred space velocities",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:0483e950f3d52cb4d52dc2cf095da3ae4aac7e1c21d18fea18c5a04726019724 chars:55",
+            "passage": "us1681753a/p2/6",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The catalysts form methanol at any space velocity; for economic reasons space velocities of 2,000 to 20,000, calculated at N.T.P., are preferred."
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/temperature-range",
+      "label": "Claim",
+      "props": {
+        "name": "temperature range",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:47a7efcecfe46162aff8371138df127ffe9efbd460efa11458b196f72f3f09af chars:150",
+            "passage": "us1681753a/p2/5",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The catalysts are suited to temperatures between 150 °C and 450 °C, the best results being secured between 300 °C and 400 °C."
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/wide-conditions",
+      "label": "Claim",
+      "props": {
+        "name": "wide range of conditions permissible",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:addbefe301aca74a9d5e6f2eda0ce375bcb8f43ddd9ffa84554225de73ffb102 chars:122",
+            "passage": "us1681753a/p2/3",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:2b883fa385960cd1022153486f07632d13d33784e1b78d8dba3bd6cf77fb95ea chars:85",
+            "passage": "us1681753a/p2/4",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The catalysts are of high activity and operate over a large range of conditions; wide limits of pressure and temperature are permissible, and temperature, space velocity and pressure may be varied to obtain the desired S.T.Y. or conversion; off-gases may be recirculated after separation of methanol, with or without replenishment."
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/feed/h2-co-4-1",
+      "label": "Feed",
+      "props": {
+        "name": "about 4 volumes hydrogen to 1 volume carbon monoxide, essentially free of catalyst poisons",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, Example A",
+            "note": "read from the page image; the text layer drops the '1' before 'volume carbon monoxide' and reads 'S. W. H.'; transcription withheld: sha256:0193a739318ccabed4069280a1b5758b4ba0cd3a293132458bde44dff39a018b chars:567",
+            "reading": "vision_ocr",
+            "region": [
+              0.13,
+              0.28,
+              0.57,
+              0.52
+            ],
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "ratios": {
+          "h2_co_ratio": {
+            "status": "present",
+            "as_reported": "4 volumes hydrogen and 1 volume carbon monoxide",
+            "note": "'essentially'; the '1' was read from the page image (missing in the text layer)",
+            "qualifier": "approximate",
+            "unit": "1",
+            "value": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/feed/pd-ceo-gas",
+      "label": "Feed",
+      "props": {
+        "name": "hydrogen and carbon monoxide (composition not stated)",
+        "description": "The gas for the Pd-cerium oxide test is not described; the patent concerns synthesis from hydrogen and carbon monoxide.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:472c982865107d04a17217c3b953e220cdbc09e31827f7c83fd44a09c8ac9cbb chars:98",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/material/non-reducible-metal-oxide",
+      "label": "Material",
+      "props": {
+        "name": "non-reducible metal oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:aa4fe604a641785c5b20ddf663a1e1c4ba00888784ba68ced6a73449d504f632 chars:77",
+            "passage": "us1681753a/p1/1",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:9426f818df85c29b8bbb60a7e496a5fff16f9c9197eac197ea4849a5cf876b8e chars:47",
+            "passage": "us1681753a/p1/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "generality": "kind",
+        "material_family": "oxide"
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/material/pumice-7-mesh",
+      "label": "Material",
+      "props": {
+        "name": "7 mesh pumice",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example I",
+            "note": "quote withheld: sha256:3f955b4bce757ba62630fa4c60bd808fea8c9797ab77d60aa64b4749b6aa76d4 chars:125",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "properties": {
+          "mesh": {
+            "status": "present",
+            "as_reported": "7 mesh",
+            "unit": "mesh",
+            "value": 7
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/preparation/example-1",
+      "label": "Preparation",
+      "props": {
+        "name": "Example I preparation (Pd-chromic oxide on pumice)",
+        "conditions": {
+          "pd_nitrate_concentration": {
+            "status": "present",
+            "as_reported": "0.199 parts Pd(NO3)2 per cubic centimeter",
+            "note": "added 2026-09-29 from the page image (text layer '0.19)')",
+            "unit": "parts Pd(NO3)2 per cubic centimeter",
+            "value": 0.199
+          }
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, Example I",
+            "note": "read from the page image; the text layer reads '0.19)' and 'Pd(NO)'; transcription withheld: sha256:cf33e97d2969ba2cf1f01079ec23dd6ed4fe6f260808171304371141bc43c6f3 chars:285",
+            "reading": "vision_ocr",
+            "region": [
+              0.05,
+              0.72,
+              0.44,
+              0.83
+            ],
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, Example I",
+            "note": "the amount '5' of chromic acid crystals is printed at the end of the previous line; quote withheld: sha256:b187609868f171f0f862ef290bde36eac49db96f93056023fc19c81381e93c35 chars:154",
+            "passage": "us1681753a/p1/3",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "method": "impregnation of pumice with palladium nitrate solution and chromic acid, evaporation and heating",
+        "procedure_status": "completed",
+        "steps": [
+          "50 parts by weight of 7 mesh pumice mixed with 25 parts palladium nitrate solution containing 0.199 parts Pd(NO3)2 per cubic centimeter",
+          "5 parts chromic acid crystals added",
+          "mixture evaporated to dryness",
+          "further heated at 200 °C until the water and all traces of nitrogen oxides had been driven off"
+        ],
+        "temperature": {
+          "status": "present",
+          "as_reported": "200° C.",
+          "unit": "°C",
+          "value": 200
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/preparation/example-2",
+      "label": "Preparation",
+      "props": {
+        "name": "Example II preparation (Pd-ZnO)",
+        "conditions": {
+          "drying_temperature": {
+            "status": "present",
+            "as_reported": "about 150° C.",
+            "qualifier": "approximate",
+            "unit": "°C",
+            "value": 150
+          },
+          "pd_nitrate_concentration": {
+            "status": "present",
+            "as_reported": "0.199 parts [Pd(NO3)2] to one part of water",
+            "unit": "parts Pd(NO3)2 per part water",
+            "value": 0.199
+          },
+          "water": {
+            "status": "present",
+            "as_reported": "1000 parts of water",
+            "unit": "parts",
+            "value": 1000
+          }
+        },
+        "duration": {
+          "status": "present",
+          "as_reported": "about 15 minutes",
+          "note": "boiling time",
+          "qualifier": "approximate",
+          "unit": "min",
+          "value": 15
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example II",
+            "note": "formulae garbled in the text layer: Zn(NO3)2·6H2O, Pd(NO3)2; '70' is a margin number; quote withheld: sha256:57b5e3bc6de4649cdc5d8303c0681b23643eaa91758a462e00bdb0addb914a4e chars:131",
+            "passage": "us1681753a/p1/4",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 1, Example II",
+            "note": "read from the page image; the text layer reads 'Pd (N88:' and 'pregn-hydrogen gaS' and places 'mixture at 150° C.-200°' out of order; second_reading withheld: sha256:e5a7c48f16ffde57166bbad4f6a0a7a8f9cb43f5548096a86d6ff2aede5b9c77 chars:506; transcription withheld: sha256:e5a7c48f16ffde57166bbad4f6a0a7a8f9cb43f5548096a86d6ff2aede5b9c77 chars:506",
+            "reading": "vision_ocr",
+            "region": [
+              0.43,
+              0.46,
+              0.82,
+              0.65
+            ],
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, Example II",
+            "note": "quote withheld: sha256:090c1dabf061902da97d0fda568d20dc963a72dfadd870e835d262f33f225833 chars:112",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, Example II",
+            "note": "quote withheld: sha256:0f44a607a3611af905545ed01b16101b5dac84cb9b7921d07e303ef1d5cf38b9 chars:123",
+            "passage": "us1681753a/p1/5",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "method": "co-precipitation with sodium hydroxide from zinc nitrate and palladium nitrate solution, boiling, washing, drying",
+        "procedure_status": "completed",
+        "steps": [
+          "365 parts by weight of zinc nitrate dissolved in 1000 parts of water",
+          "25 parts of palladium nitrate solution containing 0.199 parts Pd(NO3)2 to one part of water added",
+          "sufficient sodium hydroxide solution added to make the mixture slightly alkaline; boiled about 15 minutes",
+          "precipitate filtered, washed until the wash water gave no test for nitrates",
+          "cake dried at about 150 °C"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/preparation/pd-cerium-oxide",
+      "label": "Preparation",
+      "props": {
+        "name": "Pd-cerium oxide preparation by analogous methods",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:472c982865107d04a17217c3b953e220cdbc09e31827f7c83fd44a09c8ac9cbb chars:98",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "method": "prepared by analogous methods (not described)",
+        "procedure_status": "completed"
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/reactor/copper-lined-steel-bomb",
+      "label": "Reactor",
+      "props": {
+        "name": "copper lined high pressure steel bomb",
+        "description": "Copper-lined high-pressure steel bomb packed with granular catalyst; gas passed through; methanol recovered from the off-gases by cooling under pressure.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example A",
+            "note": "quote withheld: sha256:aa727336f0c1b157b493acb3d1b2e37576268974225ab75933acf3a3f9a0f343 chars:102",
+            "passage": "us1681753a/p2/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "reactor_kind": "flow"
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/sample/example-1",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Example I granular Pd-chromic oxide mass",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example I",
+            "note": "quote withheld: sha256:83b55b39841cf05c23a9efaa4e07a8235f7079cea3b17a34caba11bf64ed5872 chars:31",
+            "passage": "us1681753a/p1/3",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "preparation_status": "prepared",
+        "sample_kind": "granules"
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/sample/example-2",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Example II Pd-ZnO precipitate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example II",
+            "note": "quote withheld: sha256:0f44a607a3611af905545ed01b16101b5dac84cb9b7921d07e303ef1d5cf38b9 chars:123",
+            "passage": "us1681753a/p1/5",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "preparation_status": "prepared",
+        "sample_kind": "batch"
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/sample/pd-cerium-oxide",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Pd-cerium oxide catalyst",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:472c982865107d04a17217c3b953e220cdbc09e31827f7c83fd44a09c8ac9cbb chars:98",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "preparation_status": "prepared",
+        "sample_kind": "batch"
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/species/cerium-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "cerium oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1",
+            "note": "read from the page image; the text layer reads 'Pd--CrO' and 'PdCeOs'; transcription withheld: sha256:11562f87c32c03480b4bb1c4bc9face3d048693cf20a29d56ae834da4a91aa3e chars:125",
+            "reading": "vision_ocr",
+            "region": [
+              0.07,
+              0.655,
+              0.44,
+              0.72
+            ],
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "formula": "Ce2O3",
+        "note": "formula printed 'Ce2O3' (read from the page image 2026-09-29; the text layer reads 'CeOs')"
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/species/chromic-acid-crystals",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "chromic acid crystals (as named)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example I",
+            "note": "the amount '5' of chromic acid crystals is printed at the end of the previous line; quote withheld: sha256:b187609868f171f0f862ef290bde36eac49db96f93056023fc19c81381e93c35 chars:154",
+            "passage": "us1681753a/p1/3",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/species/volatile-iron-compounds",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "volatile iron compounds",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:57c46517beb9e669e26c0b6ee17918f91d8083da16ec7999a37e67d8eccddebe chars:124",
+            "passage": "us1681753a/p2/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/test/example-a",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "Example A: Pd-chromic oxide, about 200 atm, catalyst about 350 °C",
+        "conditions": {
+          "initial_heating_temperature": {
+            "status": "present",
+            "as_reported": "about 300° C.",
+            "qualifier": "approximate",
+            "unit": "°C",
+            "value": 300
+          }
+        },
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example A",
+            "note": "quote withheld: sha256:aa727336f0c1b157b493acb3d1b2e37576268974225ab75933acf3a3f9a0f343 chars:102",
+            "passage": "us1681753a/p2/1",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example A",
+            "note": "'as ... ydrogen' reads 'gas ... hydrogen'; quote withheld: sha256:b8f7b5c8174f510d25aaad043e2bb13802765c8f13905b3ed29c1e02aa6766d7 chars:48",
+            "passage": "us1681753a/p2/1",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example A",
+            "note": "the number before 'volume carbon monoxide' is missing in the text layer (read '1 volume'; the later text prefers about four volumes of hydrogen to each volume of carbon monoxide); quote withheld: sha256:5385223f257a414e9e65214ca0b5f5374a7a3fc9ed3d3c9bc5984ed96f24e240 chars:124",
+            "passage": "us1681753a/p2/1",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example A",
+            "note": "quote withheld: sha256:de8cb52f111376f21f9348e083032bd3e54ee61b80ad1b596cf528e6661a629c chars:133",
+            "passage": "us1681753a/p2/1",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example A",
+            "note": "quote withheld: sha256:b22db10f77516d667ef7460b922a137f56dba168ff6aef35bf18059f1fc8fab1 chars:63",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example A",
+            "note": "'ounds' reads 'pounds'; quote withheld: sha256:71e12377b5aa3e3ef9ae12b3d55a1dea852609dc3a28f50858bce94bc7672b19 chars:128",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example A",
+            "note": "quote withheld: sha256:c0ef50bc1b1cfc920006769c9488f9ddf0edda6b2a40f67fd2c295d438223ed5 chars:46",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, Example A",
+            "note": "read from the page image; the text layer drops the '1' before 'volume carbon monoxide' and reads 'S. W. H.'; transcription withheld: sha256:0193a739318ccabed4069280a1b5758b4ba0cd3a293132458bde44dff39a018b chars:567",
+            "reading": "vision_ocr",
+            "region": [
+              0.13,
+              0.28,
+              0.57,
+              0.52
+            ],
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "experiment_kind": "physical",
+        "pressure": {
+          "status": "present",
+          "as_reported": "about 200 atmospheres",
+          "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "unit": "atm",
+          "value": 200
+        },
+        "results": {
+          "product_methanol_content": {
+            "status": "present",
+            "as_reported": "about 90% methanol",
+            "qualifier": "approximate",
+            "unit": "%",
+            "value": 90
+          },
+          "product_water_content": {
+            "status": "present",
+            "as_reported": "about 10% water",
+            "qualifier": "approximate",
+            "unit": "%",
+            "value": 10
+          }
+        },
+        "space_time_yield": {
+          "status": "present",
+          "as_reported": "about 440 ounds of methanol per cubic foot of cata yst per 24 hours",
+          "qualifier": "approximate",
+          "unit": "lb methanol/(ft3 catalyst 24 h)",
+          "value": 440
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "about 4700 cubic feet of gas per cubic foot of catalyst per hour",
+          "qualifier": "approximate",
+          "unit": "ft3 gas/(ft3 catalyst h) at N.T.P.",
+          "value": 4700
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "about 350° C.",
+          "note": "temperature of the catalyst mass during reaction; the bomb was first heated to about 300 °C",
+          "qualifier": "approximate",
+          "unit": "°C",
+          "value": 350
+        },
+        "temperature_measured_at": "catalyst_bed",
+        "test_kind": "activity",
+        "test_label": "A"
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/test/example-b",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "Example B: Pd-ZnO under the Example A conditions",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example B",
+            "note": "quote withheld: sha256:f08bce18032214bf26be48e605de7d99ebd0e98a584e8fbfda9d936b3488d769 chars:141",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "experiment_kind": "physical",
+        "pressure": {
+          "status": "present",
+          "as_reported": "under conditions as described above",
+          "note": "conditions of Example A (about 200 atmospheres); the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "unit": "atm",
+          "value": 200
+        },
+        "space_time_yield": {
+          "status": "present",
+          "as_reported": "S. T. Y. of about 375",
+          "note": "unit not repeated; as in Example A",
+          "qualifier": "approximate",
+          "unit": "lb methanol/(ft3 catalyst 24 h)",
+          "value": 375
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "S. W. H. of about 4600",
+          "note": "unit as in Example A",
+          "qualifier": "approximate",
+          "unit": "ft3 gas/(ft3 catalyst h) at N.T.P.",
+          "value": 4600
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "under conditions as described above",
+          "note": "conditions of Example A (catalyst mass about 350 °C)",
+          "qualifier": "approximate",
+          "unit": "°C",
+          "value": 350
+        },
+        "test_kind": "activity",
+        "test_label": "B"
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/test/pd-cerium-oxide",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "Pd-cerium oxide: substantial yields of methanol",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:472c982865107d04a17217c3b953e220cdbc09e31827f7c83fd44a09c8ac9cbb chars:98",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "experiment_kind": "physical",
+        "pressure": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "results": {
+          "methanol_yield": {
+            "status": "present",
+            "as_reported": "substantial yields of methanol",
+            "text_value": "substantial yields of methanol"
+          }
+        },
+        "temperature": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "test_kind": "activity"
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/treatment/example-1-reduction",
+      "label": "Treatment",
+      "props": {
+        "name": "Example I reduction at 150-200 °C, atmospheric pressure",
+        "atmosphere": "a reducing gas mixture (composition not given in the example)",
+        "conditions": {
+          "vessel": {
+            "status": "present",
+            "as_reported": "copper lined vessel",
+            "text_value": "copper lined vessel"
+          }
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example I",
+            "note": "quote withheld: sha256:83b55b39841cf05c23a9efaa4e07a8235f7079cea3b17a34caba11bf64ed5872 chars:31",
+            "passage": "us1681753a/p1/3",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, Example I",
+            "note": "quote withheld: sha256:26ae93e82363ed7f6a3bc84469b9cbc13e0698162d22cf826c68fbe3b07fdee5 chars:97",
+            "passage": "us1681753a/p1/3",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "pressure": {
+          "status": "present",
+          "as_reported": "atmospheric pres suré",
+          "note": "printed as atmospheric pressure; recorded as 1 atm; the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "unit": "atm",
+          "value": 1
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "150 C-200° C.",
+          "lower": 150,
+          "unit": "°C",
+          "upper": 200
+        },
+        "treatment_kind": "reduction"
+      }
+    },
+    {
+      "id": "scale:commons/us1681753a/treatment/example-2-reduction",
+      "label": "Treatment",
+      "props": {
+        "name": "Example II reduction",
+        "atmosphere": "nitrogen-hydrogen gas mixture",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 1, Example II",
+            "note": "read from the page image; the text layer reads 'Pd (N88:' and 'pregn-hydrogen gaS' and places 'mixture at 150° C.-200°' out of order; second_reading withheld: sha256:e5a7c48f16ffde57166bbad4f6a0a7a8f9cb43f5548096a86d6ff2aede5b9c77 chars:506; transcription withheld: sha256:e5a7c48f16ffde57166bbad4f6a0a7a8f9cb43f5548096a86d6ff2aede5b9c77 chars:506",
+            "reading": "vision_ocr",
+            "region": [
+              0.43,
+              0.46,
+              0.82,
+              0.65
+            ],
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "temperature": {
+          "status": "present",
+          "as_reported": "150° C.-200° C.",
+          "lower": 150,
+          "note": "read from the page image, where it continues the Example II sentence (2026-09-29)",
+          "unit": "°C",
+          "upper": 200
+        },
+        "treatment_kind": "reduction"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/reaction/co-hydrogenation-to-methanol/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/source/us1681753a/assignee",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "role": "assignee"
+      },
+      "source": "scale:commons/source/us1681753a",
+      "target": "scale:commons/institution/roessler-hasslacher-chemical"
+    },
+    {
+      "id": "scale:commons/species/arsenic/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/species/arsenic",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/species/naoh/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/species/naoh",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/species/palladium/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/species/palladium",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/species/pdno32/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, Example I"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/species/pdno32",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/species/phosphorus/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/species/phosphorus",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/species/znno326h2o/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/species/znno326h2o",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/catalyst/pd-cerium-oxide/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/catalyst/pd-cerium-oxide",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/catalyst/pd-chromic-oxide/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 1, Example I"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/catalyst/pd-chromic-oxide",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/catalyst/pd-zinc-oxide/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 1, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/catalyst/pd-zinc-oxide",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/claim-1/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/claim/claim-1",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/claim-2/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/claim/claim-2",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/claim-3/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/claim/claim-3",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/claim-4/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/claim/claim-4",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/claim-5/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/claim/claim-5",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/claim-6/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/claim/claim-6",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/claim-7/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 7"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/claim/claim-7",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/compression/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/claim/compression",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/h2-co-ratio/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/claim/h2-co-ratio",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/low-temperature-pressure/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/claim/low-temperature-pressure",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/non-reducible-definition/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/claim/non-reducible-definition",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/palladium-catalyzes/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/claim/palladium-catalyzes",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/poison-free-gas/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/claim/poison-free-gas",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/pressure-range/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/claim/pressure-range",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/reduction-practice/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/claim/reduction-practice",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/space-velocity/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/claim/space-velocity",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/temperature-range/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/claim/temperature-range",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/claim/wide-conditions/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/claim/wide-conditions",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/feed/h2-co-4-1/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example A"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/feed/h2-co-4-1",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/feed/pd-ceo-gas/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/feed/pd-ceo-gas",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/1",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:aa4fe604a641785c5b20ddf663a1e1c4ba00888784ba68ced6a73449d504f632 chars:77",
+            "passage": "us1681753a/p1/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide",
+      "target": "scale:commons/species/palladium"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/10",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'substantiall ... E.' reads 'substantially ... which'; quote withheld: sha256:c2488c40be5c03959d94afd354e22bdc4bc384f38977ab44bb51388bc0cb7873 chars:103",
+            "passage": "us1681753a/p1/6",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:57c46517beb9e669e26c0b6ee17918f91d8083da16ec7999a37e67d8eccddebe chars:124",
+            "passage": "us1681753a/p2/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "inhibition_kind": "poison",
+        "note": "named among the common catalyst poisons from which the gases should be substantially free"
+      },
+      "source": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide",
+      "target": "scale:commons/species/sulfur"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/11",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'substantiall ... E.' reads 'substantially ... which'; quote withheld: sha256:c2488c40be5c03959d94afd354e22bdc4bc384f38977ab44bb51388bc0cb7873 chars:103",
+            "passage": "us1681753a/p1/6",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:57c46517beb9e669e26c0b6ee17918f91d8083da16ec7999a37e67d8eccddebe chars:124",
+            "passage": "us1681753a/p2/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "inhibition_kind": "poison",
+        "note": "named among the common catalyst poisons from which the gases should be substantially free"
+      },
+      "source": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide",
+      "target": "scale:commons/species/phosphorus"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/12",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'substantiall ... E.' reads 'substantially ... which'; quote withheld: sha256:c2488c40be5c03959d94afd354e22bdc4bc384f38977ab44bb51388bc0cb7873 chars:103",
+            "passage": "us1681753a/p1/6",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:57c46517beb9e669e26c0b6ee17918f91d8083da16ec7999a37e67d8eccddebe chars:124",
+            "passage": "us1681753a/p2/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "inhibition_kind": "poison",
+        "note": "named among the common catalyst poisons from which the gases should be substantially free"
+      },
+      "source": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide",
+      "target": "scale:commons/us1681753a/species/volatile-iron-compounds"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/13",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'substantiall ... E.' reads 'substantially ... which'; quote withheld: sha256:c2488c40be5c03959d94afd354e22bdc4bc384f38977ab44bb51388bc0cb7873 chars:103",
+            "passage": "us1681753a/p1/6",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/poison-free-gas",
+      "target": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/14",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'substantiall ... E.' reads 'substantially ... which'; quote withheld: sha256:c2488c40be5c03959d94afd354e22bdc4bc384f38977ab44bb51388bc0cb7873 chars:103",
+            "passage": "us1681753a/p1/6",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/poison-free-gas",
+      "target": "scale:commons/species/arsenic"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/15",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'substantiall ... E.' reads 'substantially ... which'; quote withheld: sha256:c2488c40be5c03959d94afd354e22bdc4bc384f38977ab44bb51388bc0cb7873 chars:103",
+            "passage": "us1681753a/p1/6",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/poison-free-gas",
+      "target": "scale:commons/species/sulfur"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/16",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'substantiall ... E.' reads 'substantially ... which'; quote withheld: sha256:c2488c40be5c03959d94afd354e22bdc4bc384f38977ab44bb51388bc0cb7873 chars:103",
+            "passage": "us1681753a/p1/6",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/poison-free-gas",
+      "target": "scale:commons/species/phosphorus"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/17",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'substantiall ... E.' reads 'substantially ... which'; quote withheld: sha256:c2488c40be5c03959d94afd354e22bdc4bc384f38977ab44bb51388bc0cb7873 chars:103",
+            "passage": "us1681753a/p1/6",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/poison-free-gas",
+      "target": "scale:commons/us1681753a/species/volatile-iron-compounds"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/18",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1",
+            "note": "read from the page image; the text layer reads 'Pd--CrO' and 'PdCeOs'; transcription withheld: sha256:11562f87c32c03480b4bb1c4bc9face3d048693cf20a29d56ae834da4a91aa3e chars:125",
+            "reading": "vision_ocr",
+            "region": [
+              0.07,
+              0.655,
+              0.44,
+              0.72
+            ],
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1681753a/catalyst/pd-chromic-oxide",
+      "target": "scale:commons/species/palladium"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/19",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1",
+            "note": "read from the page image; the text layer reads 'Pd--CrO' and 'PdCeOs'; transcription withheld: sha256:11562f87c32c03480b4bb1c4bc9face3d048693cf20a29d56ae834da4a91aa3e chars:125",
+            "reading": "vision_ocr",
+            "region": [
+              0.07,
+              0.655,
+              0.44,
+              0.72
+            ],
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "note": "'chromic oxide', printed 'Pd+Cr2O3' (page image)",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1681753a/catalyst/pd-chromic-oxide",
+      "target": "scale:commons/species/cr2o3"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/2",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:aa4fe604a641785c5b20ddf663a1e1c4ba00888784ba68ced6a73449d504f632 chars:77",
+            "passage": "us1681753a/p1/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide",
+      "target": "scale:commons/us1681753a/material/non-reducible-metal-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/20",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, Example I",
+            "note": "read from the page image; the text layer reads '0.19)' and 'Pd(NO)'; transcription withheld: sha256:cf33e97d2969ba2cf1f01079ec23dd6ed4fe6f260808171304371141bc43c6f3 chars:285",
+            "reading": "vision_ocr",
+            "region": [
+              0.05,
+              0.72,
+              0.44,
+              0.83
+            ],
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "50 parts by weight",
+          "note": "parts of the preparation mixture",
+          "unit": "parts by weight",
+          "value": 50
+        },
+        "fraction_basis": "mass",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1681753a/catalyst/pd-chromic-oxide",
+      "target": "scale:commons/us1681753a/material/pumice-7-mesh"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/21",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example I",
+            "note": "quote withheld: sha256:3f955b4bce757ba62630fa4c60bd808fea8c9797ab77d60aa64b4749b6aa76d4 chars:125",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/sample/example-1",
+      "target": "scale:commons/us1681753a/catalyst/pd-chromic-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/22",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example I",
+            "note": "the amount '5' of chromic acid crystals is printed at the end of the previous line; quote withheld: sha256:b187609868f171f0f862ef290bde36eac49db96f93056023fc19c81381e93c35 chars:154",
+            "passage": "us1681753a/p1/3",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/sample/example-1",
+      "target": "scale:commons/us1681753a/preparation/example-1"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/23",
+      "type": "TREATED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example I",
+            "note": "quote withheld: sha256:26ae93e82363ed7f6a3bc84469b9cbc13e0698162d22cf826c68fbe3b07fdee5 chars:97",
+            "passage": "us1681753a/p1/3",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "order": 1
+      },
+      "source": "scale:commons/us1681753a/sample/example-1",
+      "target": "scale:commons/us1681753a/treatment/example-1-reduction"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/24",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "50 parts by weight",
+          "unit": "parts by weight",
+          "value": 50
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, Example I",
+            "note": "read from the page image; the text layer reads '0.19)' and 'Pd(NO)'; transcription withheld: sha256:cf33e97d2969ba2cf1f01079ec23dd6ed4fe6f260808171304371141bc43c6f3 chars:285",
+            "reading": "vision_ocr",
+            "region": [
+              0.05,
+              0.72,
+              0.44,
+              0.83
+            ],
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1681753a/sample/example-1",
+      "target": "scale:commons/us1681753a/material/pumice-7-mesh"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/25",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "25 parts pal ladium nitrate solution",
+          "note": "parts of palladium nitrate solution",
+          "unit": "parts",
+          "value": 25
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, Example I",
+            "note": "read from the page image; the text layer reads '0.19)' and 'Pd(NO)'; transcription withheld: sha256:cf33e97d2969ba2cf1f01079ec23dd6ed4fe6f260808171304371141bc43c6f3 chars:285",
+            "reading": "vision_ocr",
+            "region": [
+              0.05,
+              0.72,
+              0.44,
+              0.83
+            ],
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1681753a/sample/example-1",
+      "target": "scale:commons/species/pdno32"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/26",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "5 parts chromic acid crystals",
+          "unit": "parts",
+          "value": 5
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example I",
+            "note": "the amount '5' of chromic acid crystals is printed at the end of the previous line; quote withheld: sha256:b187609868f171f0f862ef290bde36eac49db96f93056023fc19c81381e93c35 chars:154",
+            "passage": "us1681753a/p1/3",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "states amount ('5 parts chromic acid crystals'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:6b8567a6f5d0397fd9ac9e58f6dac442c33feb686b38ade4dfb219b77e4f70b3 chars:214",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1681753a/sample/example-1",
+      "target": "scale:commons/us1681753a/species/chromic-acid-crystals"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/27",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:98e7206fd530065719bbed6d1e4576c90d98e33faf02be863a27d79017f8d71e chars:33",
+            "passage": "us1681753a/p1/3",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/reduction-practice",
+      "target": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/28",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:8b6475b623854cfd248562d0733a6fb5d22cec1663854144ea72bcee45202d31 chars:26",
+            "passage": "us1681753a/p1/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1681753a/catalyst/pd-zinc-oxide",
+      "target": "scale:commons/species/palladium"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/29",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:8b6475b623854cfd248562d0733a6fb5d22cec1663854144ea72bcee45202d31 chars:26",
+            "passage": "us1681753a/p1/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1681753a/catalyst/pd-zinc-oxide",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/3",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:db49734d6ecbd3ea15837fa3dd1cc35794ece140de0e0ec8f94deabc011ce0ba chars:33",
+            "passage": "us1681753a/p1/1",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continuation of 'palladium in sev-eral combinations will catalyze this reaction'; the text layer places this line later; quote withheld: sha256:a286ef857594c52d3acaea48d509900405dbdcced0ee3caa04b05a30e92948d0 chars:36",
+            "passage": "us1681753a/p1/3",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/30",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example II",
+            "note": "formulae garbled in the text layer: Zn(NO3)2·6H2O, Pd(NO3)2; '70' is a margin number; quote withheld: sha256:57b5e3bc6de4649cdc5d8303c0681b23643eaa91758a462e00bdb0addb914a4e chars:131",
+            "passage": "us1681753a/p1/4",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/sample/example-2",
+      "target": "scale:commons/us1681753a/catalyst/pd-zinc-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/31",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example II",
+            "note": "quote withheld: sha256:0f44a607a3611af905545ed01b16101b5dac84cb9b7921d07e303ef1d5cf38b9 chars:123",
+            "passage": "us1681753a/p1/5",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/sample/example-2",
+      "target": "scale:commons/us1681753a/preparation/example-2"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/32",
+      "type": "TREATED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example II",
+            "note": "'pregn-hydrogen gaS' is garbled; possibly 'nitrogen-hydrogen gas'; quote withheld: sha256:0ac4f837bd85c7c19927f58267cf41c389930b307868ac88b2afaa9c5db6c253 chars:56",
+            "passage": "us1681753a/p1/5",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "order": 1
+      },
+      "source": "scale:commons/us1681753a/sample/example-2",
+      "target": "scale:commons/us1681753a/treatment/example-2-reduction"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/33",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "365 parts by weight",
+          "unit": "parts by weight",
+          "value": 365
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example II",
+            "note": "formulae garbled in the text layer: Zn(NO3)2·6H2O, Pd(NO3)2; '70' is a margin number; quote withheld: sha256:57b5e3bc6de4649cdc5d8303c0681b23643eaa91758a462e00bdb0addb914a4e chars:131",
+            "passage": "us1681753a/p1/4",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1681753a/sample/example-2",
+      "target": "scale:commons/species/znno326h2o"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/34",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "25 parts of a palladium nitrate",
+          "note": "parts of palladium nitrate solution",
+          "unit": "parts",
+          "value": 25
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example II",
+            "note": "formulae garbled in the text layer: Zn(NO3)2·6H2O, Pd(NO3)2; '70' is a margin number; quote withheld: sha256:57b5e3bc6de4649cdc5d8303c0681b23643eaa91758a462e00bdb0addb914a4e chars:131",
+            "passage": "us1681753a/p1/4",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1681753a/sample/example-2",
+      "target": "scale:commons/species/pdno32"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/35",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "sufficient to make the mixture slightly alkaline",
+          "text_value": "sufficient to make the mixture slightly alkaline"
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example II",
+            "note": "quote withheld: sha256:090c1dabf061902da97d0fda568d20dc963a72dfadd870e835d262f33f225833 chars:112",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "role": "precipitant"
+      },
+      "source": "scale:commons/us1681753a/sample/example-2",
+      "target": "scale:commons/species/naoh"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/36",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1",
+            "note": "read from the page image; the text layer reads 'Pd--CrO' and 'PdCeOs'; transcription withheld: sha256:11562f87c32c03480b4bb1c4bc9face3d048693cf20a29d56ae834da4a91aa3e chars:125",
+            "reading": "vision_ocr",
+            "region": [
+              0.07,
+              0.655,
+              0.44,
+              0.72
+            ],
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1681753a/catalyst/pd-cerium-oxide",
+      "target": "scale:commons/species/palladium"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/37",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1",
+            "note": "read from the page image; the text layer reads 'Pd--CrO' and 'PdCeOs'; transcription withheld: sha256:11562f87c32c03480b4bb1c4bc9face3d048693cf20a29d56ae834da4a91aa3e chars:125",
+            "reading": "vision_ocr",
+            "region": [
+              0.07,
+              0.655,
+              0.44,
+              0.72
+            ],
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1681753a/catalyst/pd-cerium-oxide",
+      "target": "scale:commons/us1681753a/species/cerium-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/38",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:472c982865107d04a17217c3b953e220cdbc09e31827f7c83fd44a09c8ac9cbb chars:98",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/sample/pd-cerium-oxide",
+      "target": "scale:commons/us1681753a/catalyst/pd-cerium-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/39",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:472c982865107d04a17217c3b953e220cdbc09e31827f7c83fd44a09c8ac9cbb chars:98",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/sample/pd-cerium-oxide",
+      "target": "scale:commons/us1681753a/preparation/pd-cerium-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/4",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:db49734d6ecbd3ea15837fa3dd1cc35794ece140de0e0ec8f94deabc011ce0ba chars:33",
+            "passage": "us1681753a/p1/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/palladium-catalyzes",
+      "target": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/40",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, Example A",
+            "note": "read from the page image; the text layer drops the '1' before 'volume carbon monoxide' and reads 'S. W. H.'; transcription withheld: sha256:0193a739318ccabed4069280a1b5758b4ba0cd3a293132458bde44dff39a018b chars:567",
+            "reading": "vision_ocr",
+            "region": [
+              0.13,
+              0.28,
+              0.57,
+              0.52
+            ],
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "4 volumes hydrogen",
+          "note": "'essentially 4 volumes'",
+          "qualifier": "approximate",
+          "unit": "volumes",
+          "value": 4
+        },
+        "fraction_basis": "volume",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1681753a/feed/h2-co-4-1",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/41",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, Example A",
+            "note": "read from the page image; the text layer drops the '1' before 'volume carbon monoxide' and reads 'S. W. H.'; transcription withheld: sha256:0193a739318ccabed4069280a1b5758b4ba0cd3a293132458bde44dff39a018b chars:567",
+            "reading": "vision_ocr",
+            "region": [
+              0.13,
+              0.28,
+              0.57,
+              0.52
+            ],
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "1 volume carbon monoxide",
+          "note": "added 2026-09-29 from the page image; missing in the text layer",
+          "qualifier": "approximate",
+          "unit": "volumes",
+          "value": 1
+        },
+        "fraction_basis": "volume",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1681753a/feed/h2-co-4-1",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/42",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example A",
+            "note": "quote withheld: sha256:aa727336f0c1b157b493acb3d1b2e37576268974225ab75933acf3a3f9a0f343 chars:102",
+            "passage": "us1681753a/p2/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "state": "reduced"
+      },
+      "source": "scale:commons/us1681753a/test/example-a",
+      "target": "scale:commons/us1681753a/sample/example-1"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/43",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example A",
+            "note": "the number before 'volume carbon monoxide' is missing in the text layer (read '1 volume'; the later text prefers about four volumes of hydrogen to each volume of carbon monoxide); quote withheld: sha256:5385223f257a414e9e65214ca0b5f5374a7a3fc9ed3d3c9bc5984ed96f24e240 chars:124",
+            "passage": "us1681753a/p2/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/test/example-a",
+      "target": "scale:commons/us1681753a/feed/h2-co-4-1"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/44",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example A",
+            "note": "quote withheld: sha256:aa727336f0c1b157b493acb3d1b2e37576268974225ab75933acf3a3f9a0f343 chars:102",
+            "passage": "us1681753a/p2/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/test/example-a",
+      "target": "scale:commons/us1681753a/reactor/copper-lined-steel-bomb"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/45",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example A",
+            "note": "'ounds' reads 'pounds'; quote withheld: sha256:71e12377b5aa3e3ef9ae12b3d55a1dea852609dc3a28f50858bce94bc7672b19 chars:128",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/test/example-a",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/46",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example B",
+            "note": "quote withheld: sha256:f08bce18032214bf26be48e605de7d99ebd0e98a584e8fbfda9d936b3488d769 chars:141",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "state": "reduced"
+      },
+      "source": "scale:commons/us1681753a/test/example-b",
+      "target": "scale:commons/us1681753a/sample/example-2"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/47",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example B",
+            "note": "quote withheld: sha256:f08bce18032214bf26be48e605de7d99ebd0e98a584e8fbfda9d936b3488d769 chars:141",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/test/example-b",
+      "target": "scale:commons/us1681753a/feed/h2-co-4-1"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/48",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example B",
+            "note": "quote withheld: sha256:f08bce18032214bf26be48e605de7d99ebd0e98a584e8fbfda9d936b3488d769 chars:141",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/test/example-b",
+      "target": "scale:commons/us1681753a/reactor/copper-lined-steel-bomb"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/49",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example B",
+            "note": "quote withheld: sha256:f08bce18032214bf26be48e605de7d99ebd0e98a584e8fbfda9d936b3488d769 chars:141",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/test/example-b",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/5",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:db49734d6ecbd3ea15837fa3dd1cc35794ece140de0e0ec8f94deabc011ce0ba chars:33",
+            "passage": "us1681753a/p1/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/palladium-catalyzes",
+      "target": "scale:commons/species/palladium"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/50",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:aeb09f271dde32f8a0ffd8666b7564f586dcf2e2e2f9660e5f153f0d0977a192 chars:69",
+            "passage": "us1681753a/p2/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1681753a/feed/pd-ceo-gas",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/51",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:27fde556ca8e029cea6c923e81112eaae0d24eeb46c2b6439c9235a979c38aa2 chars:21",
+            "passage": "us1681753a/p2/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1681753a/feed/pd-ceo-gas",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/52",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:472c982865107d04a17217c3b953e220cdbc09e31827f7c83fd44a09c8ac9cbb chars:98",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "state": "not_reported"
+      },
+      "source": "scale:commons/us1681753a/test/pd-cerium-oxide",
+      "target": "scale:commons/us1681753a/sample/pd-cerium-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/53",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:472c982865107d04a17217c3b953e220cdbc09e31827f7c83fd44a09c8ac9cbb chars:98",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/test/pd-cerium-oxide",
+      "target": "scale:commons/us1681753a/feed/pd-ceo-gas"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/54",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:472c982865107d04a17217c3b953e220cdbc09e31827f7c83fd44a09c8ac9cbb chars:98",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/test/pd-cerium-oxide",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/55",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "context": [
+          "scale:commons/us1681753a/test/example-a"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example A",
+            "note": "'ounds' reads 'pounds'; quote withheld: sha256:71e12377b5aa3e3ef9ae12b3d55a1dea852609dc3a28f50858bce94bc7672b19 chars:128",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/catalyst/pd-chromic-oxide",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/56",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "context": [
+          "scale:commons/us1681753a/test/example-b"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example B",
+            "note": "quote withheld: sha256:f08bce18032214bf26be48e605de7d99ebd0e98a584e8fbfda9d936b3488d769 chars:141",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/catalyst/pd-zinc-oxide",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/57",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "context": [
+          "scale:commons/us1681753a/test/pd-cerium-oxide"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:472c982865107d04a17217c3b953e220cdbc09e31827f7c83fd44a09c8ac9cbb chars:98",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/catalyst/pd-cerium-oxide",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/58",
+      "type": "COMPARED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example B",
+            "note": "quote withheld: sha256:f08bce18032214bf26be48e605de7d99ebd0e98a584e8fbfda9d936b3488d769 chars:141",
+            "passage": "us1681753a/p2/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "note": "S.T.Y. about 375 at S.W.H. about 4600 versus about 440 at about 4700"
+      },
+      "source": "scale:commons/us1681753a/catalyst/pd-zinc-oxide",
+      "target": "scale:commons/us1681753a/catalyst/pd-chromic-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/59",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:addbefe301aca74a9d5e6f2eda0ce375bcb8f43ddd9ffa84554225de73ffb102 chars:122",
+            "passage": "us1681753a/p2/3",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/wide-conditions",
+      "target": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/6",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:325deb61ab62982d6ae371018b630c2b9957eafd3f91c1d218d34f007d8649dd chars:125",
+            "passage": "us1681753a/p1/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/non-reducible-definition",
+      "target": "scale:commons/us1681753a/material/non-reducible-metal-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/60",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:addbefe301aca74a9d5e6f2eda0ce375bcb8f43ddd9ffa84554225de73ffb102 chars:122",
+            "passage": "us1681753a/p2/3",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/wide-conditions",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/61",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:7c0d50f4a2f5cb768afe97d8f394f43aa5a9412726f1c8b6bd5826293aa8cc38 chars:110",
+            "passage": "us1681753a/p2/4",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/h2-co-ratio",
+      "target": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/62",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:7c0d50f4a2f5cb768afe97d8f394f43aa5a9412726f1c8b6bd5826293aa8cc38 chars:110",
+            "passage": "us1681753a/p2/4",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/h2-co-ratio",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/63",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:47a7efcecfe46162aff8371138df127ffe9efbd460efa11458b196f72f3f09af chars:150",
+            "passage": "us1681753a/p2/5",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/temperature-range",
+      "target": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/64",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:47a7efcecfe46162aff8371138df127ffe9efbd460efa11458b196f72f3f09af chars:150",
+            "passage": "us1681753a/p2/5",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/temperature-range",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/65",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:9f79be5b1d6c16432aaba7b27d3a9bdbf34a12b6f646829e6f9fd666e0fe3f65 chars:122",
+            "passage": "us1681753a/p2/5",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/pressure-range",
+      "target": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/66",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:9f79be5b1d6c16432aaba7b27d3a9bdbf34a12b6f646829e6f9fd666e0fe3f65 chars:122",
+            "passage": "us1681753a/p2/5",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/pressure-range",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/67",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:0483e950f3d52cb4d52dc2cf095da3ae4aac7e1c21d18fea18c5a04726019724 chars:55",
+            "passage": "us1681753a/p2/6",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/space-velocity",
+      "target": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/68",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:0483e950f3d52cb4d52dc2cf095da3ae4aac7e1c21d18fea18c5a04726019724 chars:55",
+            "passage": "us1681753a/p2/6",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/space-velocity",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/69",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:1e59c773f2ff719b93d857b1373f38f1b597eb1e4dbc4923aa9fe27b45ef8e3f chars:75",
+            "passage": "us1681753a/p2/6",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/claim-1",
+      "target": "scale:commons/us1681753a/catalyst/pd-chromic-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/7",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c0e573beb35efecf9488ff1270233beba6d4abbff89202e078d537e033fb1d3f chars:95",
+            "passage": "us1681753a/p1/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/low-temperature-pressure",
+      "target": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/70",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:2f0cd23bc8869b15c090de6fefa172c9a7a6d726835171fe404565ca699c61a2 chars:54",
+            "passage": "us1681753a/p2/6",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/claim-2",
+      "target": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/71",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:2f0cd23bc8869b15c090de6fefa172c9a7a6d726835171fe404565ca699c61a2 chars:54",
+            "passage": "us1681753a/p2/6",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/claim-2",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/72",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:ffa7a3efde9a8ecdf9759f2f27173cd5acc95e8eb7fd400a16086a6667179ff5 chars:30",
+            "passage": "us1681753a/p2/7",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/claim-3",
+      "target": "scale:commons/us1681753a/catalyst/pd-chromic-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/73",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:ffa7a3efde9a8ecdf9759f2f27173cd5acc95e8eb7fd400a16086a6667179ff5 chars:30",
+            "passage": "us1681753a/p2/7",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/claim-3",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/74",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 4",
+            "note": "quote withheld: sha256:f7a9afc4fb8a7e440cdd73b0ef8bee11008aa069805a0384b4d80a23588e60a3 chars:156",
+            "passage": "us1681753a/p3/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/claim-4",
+      "target": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/75",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 4",
+            "note": "quote withheld: sha256:f7a9afc4fb8a7e440cdd73b0ef8bee11008aa069805a0384b4d80a23588e60a3 chars:156",
+            "passage": "us1681753a/p3/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/claim-4",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/76",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 5",
+            "note": "quote withheld: sha256:53080787595ae7fda86e02c071cc1bb038ae280af1fd087f13e24157118f2f42 chars:91",
+            "passage": "us1681753a/p3/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/claim-5",
+      "target": "scale:commons/us1681753a/catalyst/pd-chromic-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/77",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 5",
+            "note": "quote withheld: sha256:53080787595ae7fda86e02c071cc1bb038ae280af1fd087f13e24157118f2f42 chars:91",
+            "passage": "us1681753a/p3/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/claim-5",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/78",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 6",
+            "note": "quote withheld: sha256:66f9763d32bf937e7dff9123a27df78eaeab6415731dc0b5869241f1a850adef chars:121",
+            "passage": "us1681753a/p3/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/claim-6",
+      "target": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/79",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 6",
+            "note": "quote withheld: sha256:66f9763d32bf937e7dff9123a27df78eaeab6415731dc0b5869241f1a850adef chars:121",
+            "passage": "us1681753a/p3/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/claim-6",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/8",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:3c0caf5d7d71348e0d6a26d20fa94045743fe72f4c6ea0a1518c02bbe2eb5e2c chars:76",
+            "passage": "us1681753a/p1/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/compression",
+      "target": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/80",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:85863b608245017a4bb7bb46ba2fae10648dd11f2a4d7a97bd18c677f84cbb0f chars:108",
+            "passage": "us1681753a/p3/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/claim-7",
+      "target": "scale:commons/us1681753a/catalyst/pd-chromic-oxide"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/81",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:85863b608245017a4bb7bb46ba2fae10648dd11f2a4d7a97bd18c677f84cbb0f chars:108",
+            "passage": "us1681753a/p3/2",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1681753a/claim/claim-7",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1681753a/link/9",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'substantiall ... E.' reads 'substantially ... which'; quote withheld: sha256:c2488c40be5c03959d94afd354e22bdc4bc384f38977ab44bb51388bc0cb7873 chars:103",
+            "passage": "us1681753a/p1/6",
+            "source": "scale:commons/source/us1681753a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:57c46517beb9e669e26c0b6ee17918f91d8083da16ec7999a37e67d8eccddebe chars:124",
+            "passage": "us1681753a/p2/1",
+            "source": "scale:commons/source/us1681753a"
+          }
+        ],
+        "inhibition_kind": "poison",
+        "note": "named among the common catalyst poisons from which the gases should be substantially free"
+      },
+      "source": "scale:commons/us1681753a/catalyst/pd-non-reducible-oxide",
+      "target": "scale:commons/species/arsenic"
+    },
+    {
+      "id": "scale:commons/us1681753a/material/non-reducible-metal-oxide/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/material/non-reducible-metal-oxide",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/material/pumice-7-mesh/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, Example I"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/material/pumice-7-mesh",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/preparation/example-1/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, Example I"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/preparation/example-1",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/preparation/example-2/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/preparation/example-2",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/preparation/pd-cerium-oxide/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/preparation/pd-cerium-oxide",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/reactor/copper-lined-steel-bomb/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example A"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/reactor/copper-lined-steel-bomb",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/sample/example-1/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, Example I"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/sample/example-1",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/sample/example-2/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/sample/example-2",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/sample/pd-cerium-oxide/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/sample/pd-cerium-oxide",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/species/cerium-oxide/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/species/cerium-oxide",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/species/chromic-acid-crystals/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, Example I"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/species/chromic-acid-crystals",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/species/volatile-iron-compounds/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/species/volatile-iron-compounds",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/test/example-a/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example A"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/test/example-a",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/test/example-b/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example B"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/test/example-b",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/test/pd-cerium-oxide/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/test/pd-cerium-oxide",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/treatment/example-1-reduction/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, Example I"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/treatment/example-1-reduction",
+      "target": "scale:commons/source/us1681753a"
+    },
+    {
+      "id": "scale:commons/us1681753a/treatment/example-2-reduction/reported-in/us1681753a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1681753a/treatment/example-2-reduction",
+      "target": "scale:commons/source/us1681753a"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/us1681753a"
+}

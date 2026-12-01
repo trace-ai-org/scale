@@ -1,0 +1,1066 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/source/us1996101a",
+      "label": "Source",
+      "props": {
+        "name": "Manufacture of oxygenated organic compounds",
+        "kind": "patent",
+        "date_basis": "granted",
+        "description": "Published 1935-04-02 (grant date printed on the patent (agrees with the USPTO issue-year table)); in scope: before the 1966-01-01 cutoff. Text: 3 pages text_layer. Text not redistributed.",
+        "identifiers": {
+          "patent": "US1996101A"
+        },
+        "licence": "US patent; not subject to copyright",
+        "origin": "curated",
+        "published_on": "1935-04-02",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "Manufacture of oxygenated organic compounds",
+        "url": "https://patents.google.com/patent/US1996101A",
+        "year": 1935
+      }
+    },
+    {
+      "id": "scale:commons/us1996101a/catalyst/basic-zinc-chromate",
+      "label": "Catalyst",
+      "props": {
+        "name": "basic zinc chromate (methanol catalyst of the preliminary operation)",
+        "catalyst_family": "not_reported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'non oxide' is the text layer of 'monoxide'; quote withheld: sha256:3c4159780d207f8974bd421ba0a4e3888d1a313ff71cb9a83360fc26ca2f55f7 chars:217",
+            "passage": "us1996101a/p2/3",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1996101a/catalyst/iron-cobalt-metallates",
+      "label": "Catalyst",
+      "props": {
+        "name": "iron and cobalt in the acid radicle: ferrites, ferrates, cobaltites, cobaltates",
+        "catalyst_family": "other",
+        "description": "catalysts containing iron or cobalt in the acid radicle of a salt, particularly salts of sodium, potassium, barium, calcium, magnesium and aluminium (\"metallate catalysts\")",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:ca97789a322d6e846607f10232e4f487a0cd713631ad3c972f9e5ab4ba4154e8 chars:231",
+            "passage": "us1996101a/p1/2",
+            "source": "scale:commons/source/us1996101a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:2058870f426fcbaa4f39a411acaf125334941b544ce592cf46e14905e5460bfe chars:148",
+            "passage": "us1996101a/p1/3",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1996101a/catalyst/zinc-oxide",
+      "label": "Catalyst",
+      "props": {
+        "name": "zinc oxide (methanol catalyst of the preliminary operation)",
+        "catalyst_family": "oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'non oxide' is the text layer of 'monoxide'; quote withheld: sha256:3c4159780d207f8974bd421ba0a4e3888d1a313ff71cb9a83360fc26ca2f55f7 chars:217",
+            "passage": "us1996101a/p2/3",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1996101a/claim/copper-favourable",
+      "label": "Claim",
+      "props": {
+        "name": "copper, even in small proportions, favourable",
+        "claim_kind": "causal",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:f667e6bb309076f94b483d1310f88c4893466bd7fa9d172685254af3fed0f1c0 chars:159",
+            "passage": "us1996101a/p1/5",
+            "source": "scale:commons/source/us1996101a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:df59cec658e526be460939e28354de92d086d0c22f8d51c548cd264cfc948d77 chars:64",
+            "passage": "us1996101a/p1/6",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The catalysts or catalyst mixtures may be used in conjunction with copper, whose presence even in small proportions exercises a favourable influence on the reaction; alternatively or in addition the reaction may be carried out in copper or copper-lined vessels."
+      }
+    },
+    {
+      "id": "scale:commons/us1996101a/claim/metallate-mixtures",
+      "label": "Claim",
+      "props": {
+        "name": "metallates may be combined with Zn, Mg, Ca, Al, Cr, Mo, V, Mn, W or U",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:be97ff524010a8fba34066d028bfd538285c82a35059e7f7f46a42f093fd3bac chars:158",
+            "passage": "us1996101a/p1/5",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The metallate catalysts may be employed in admixture or association with zinc, magnesium, calcium, aluminium, chromium, molybdenum, vanadium, manganese, tungsten or uranium, or with two or more of them (e.g. zinc and vanadium, zinc and molybdenum, chromium and manganese), the other metals being present as metals, oxides or other compounds."
+      }
+    },
+    {
+      "id": "scale:commons/us1996101a/claim/prior-view-fe-co",
+      "label": "Claim",
+      "props": {
+        "name": "iron and cobalt held deleterious to oxygenates (prior view)",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b3811a450be34c05a854b06de563f96b716c06fce79171fe3d17792200796424 chars:208",
+            "passage": "us1996101a/p1/1",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "the view held in the art, which the patent argues against",
+        "statement": "Iron and cobalt are well known hydrogenating catalysts, but in the hydrogenation of oxides of carbon their presence, or that of their compounds, has been considered productive of hydrocarbons such as methane and deleterious to the production of oxygenated organic compounds."
+      }
+    },
+    {
+      "id": "scale:commons/us1996101a/claim/reaction-chambers",
+      "label": "Claim",
+      "props": {
+        "name": "copper chambers advantageous; alloy steels usable",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:119f5ec14814589bb2ff55a367dfa522c3f899ac90d8ab3e666685cc119a5d85 chars:175",
+            "passage": "us1996101a/p2/4",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The reactions may be carried out in any suitable chamber; copper or copper-lined chambers present advantages, but steel chambers, particularly steel containing molybdenum, tungsten, manganese, cobalt, nickel or the like, may also be used."
+      }
+    },
+    {
+      "id": "scale:commons/us1996101a/claim/two-stage",
+      "label": "Claim",
+      "props": {
+        "name": "methanol made in a preliminary stage over ZnO or basic zinc chromate, passed directly over the metallates",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:e7fee92cbf1b33b5cb79bfcf6e147635851345e071e20c2a3a71ad58047d78e1 chars:170",
+            "passage": "us1996101a/p2/2",
+            "source": "scale:commons/source/us1996101a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'non oxide' is the text layer of 'monoxide'; quote withheld: sha256:3c4159780d207f8974bd421ba0a4e3888d1a313ff71cb9a83360fc26ca2f55f7 chars:217",
+            "passage": "us1996101a/p2/3",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The methyl alcohol may be prepared in a preliminary operation continuously with its use: carbon monoxide or dioxide and hydrogen are passed over zinc oxide, basic zinc chromate or other methanol catalysts, and the resulting gases or vapours passed directly over the catalysts of the invention."
+      }
+    },
+    {
+      "id": "scale:commons/us1996101a/reaction/carbon-oxide-hydrogenation-to-oxygenates",
+      "label": "Reaction",
+      "props": {
+        "name": "catalytic hydrogenation of oxides of carbon to oxygenated organic compounds",
+        "balance_status": "not_reported",
+        "description": "product slate of higher oxygenated compounds (e.g. acetaldehyde, ethyl and propyl alcohol, acetone, aliphatic acids); no equation is given",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:5085cf5b98b86f4592027ef712650dc5f631f85a0fd124569f978e7657d6cf62 chars:163",
+            "passage": "us1996101a/p1/2",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1996101a/reaction/methanol-to-higher-oxygenates",
+      "label": "Reaction",
+      "props": {
+        "name": "conversion of methanol into higher oxygenated compounds",
+        "balance_status": "not_reported",
+        "description": "methanol, with or without CO, CO2 and/or H2, converted into ethyl alcohol, acetaldehyde, acetic acid etc.; no equation is given",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:af54b9da1da70157b2b60823854956b6646834d522b75273e6b4da1151e23037 chars:153",
+            "passage": "us1996101a/p2/1",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1996101a/reactor/copper-or-steel-chamber",
+      "label": "Reactor",
+      "props": {
+        "name": "copper, copper-lined or alloy-steel reaction chamber",
+        "description": "any suitable reaction chamber; copper or copper-lined chambers are advantageous; steel chambers, particularly steel containing Mo, W, Mn, Co, Ni, may be used",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:119f5ec14814589bb2ff55a367dfa522c3f899ac90d8ab3e666685cc119a5d85 chars:175",
+            "passage": "us1996101a/p2/4",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ],
+        "reactor_kind": "not_reported"
+      }
+    },
+    {
+      "id": "scale:commons/us1996101a/species/basic-zinc-chromate",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "basic zinc chromate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:bc48df77a7a212b7e6df9c86ea301a5d9851d7377ea2c7485aa0038a792c1339 chars:120",
+            "passage": "us1996101a/p2/3",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1996101a/species/cobaltates",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "cobaltates",
+        "description": "class of salts with cobalt in the acid radicle, as named in the patent",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:2058870f426fcbaa4f39a411acaf125334941b544ce592cf46e14905e5460bfe chars:148",
+            "passage": "us1996101a/p1/3",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1996101a/species/cobaltites",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "cobaltites",
+        "description": "class of salts with cobalt in the acid radicle, as named in the patent",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:2058870f426fcbaa4f39a411acaf125334941b544ce592cf46e14905e5460bfe chars:148",
+            "passage": "us1996101a/p1/3",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1996101a/species/ferrates",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "ferrates",
+        "description": "class of salts with iron in the acid radicle, as named in the patent",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:2058870f426fcbaa4f39a411acaf125334941b544ce592cf46e14905e5460bfe chars:148",
+            "passage": "us1996101a/p1/3",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1996101a/species/ferrites",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "ferrites",
+        "description": "class of salts with iron in the acid radicle, as named in the patent",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:2058870f426fcbaa4f39a411acaf125334941b544ce592cf46e14905e5460bfe chars:148",
+            "passage": "us1996101a/p1/3",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ]
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/reaction/co-hydrogenation-to-methanol/reported-in/us1996101a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/source/us1996101a"
+    },
+    {
+      "id": "scale:commons/source/us1996101a/assignee",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "role": "assignee"
+      },
+      "source": "scale:commons/source/us1996101a",
+      "target": "scale:commons/institution/dreyfus-henry"
+    },
+    {
+      "id": "scale:commons/us1996101a/catalyst/basic-zinc-chromate/reported-in/us1996101a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1996101a/catalyst/basic-zinc-chromate",
+      "target": "scale:commons/source/us1996101a"
+    },
+    {
+      "id": "scale:commons/us1996101a/catalyst/iron-cobalt-metallates/reported-in/us1996101a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1996101a/catalyst/iron-cobalt-metallates",
+      "target": "scale:commons/source/us1996101a"
+    },
+    {
+      "id": "scale:commons/us1996101a/catalyst/zinc-oxide/reported-in/us1996101a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1996101a/catalyst/zinc-oxide",
+      "target": "scale:commons/source/us1996101a"
+    },
+    {
+      "id": "scale:commons/us1996101a/claim/copper-favourable/reported-in/us1996101a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1996101a/claim/copper-favourable",
+      "target": "scale:commons/source/us1996101a"
+    },
+    {
+      "id": "scale:commons/us1996101a/claim/metallate-mixtures/reported-in/us1996101a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1996101a/claim/metallate-mixtures",
+      "target": "scale:commons/source/us1996101a"
+    },
+    {
+      "id": "scale:commons/us1996101a/claim/prior-view-fe-co/reported-in/us1996101a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1996101a/claim/prior-view-fe-co",
+      "target": "scale:commons/source/us1996101a"
+    },
+    {
+      "id": "scale:commons/us1996101a/claim/reaction-chambers/reported-in/us1996101a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1996101a/claim/reaction-chambers",
+      "target": "scale:commons/source/us1996101a"
+    },
+    {
+      "id": "scale:commons/us1996101a/claim/two-stage/reported-in/us1996101a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1996101a/claim/two-stage",
+      "target": "scale:commons/source/us1996101a"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/1",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:ca97789a322d6e846607f10232e4f487a0cd713631ad3c972f9e5ab4ba4154e8 chars:231",
+            "passage": "us1996101a/p1/2",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "present in the acid radicle of a salt"
+      },
+      "source": "scale:commons/us1996101a/catalyst/iron-cobalt-metallates",
+      "target": "scale:commons/species/iron"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/16",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'non oxide' is the text layer of 'monoxide'; quote withheld: sha256:3c4159780d207f8974bd421ba0a4e3888d1a313ff71cb9a83360fc26ca2f55f7 chars:217",
+            "passage": "us1996101a/p2/3",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1996101a/catalyst/zinc-oxide",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/17",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'non oxide' is the text layer of 'monoxide'; quote withheld: sha256:3c4159780d207f8974bd421ba0a4e3888d1a313ff71cb9a83360fc26ca2f55f7 chars:217",
+            "passage": "us1996101a/p2/3",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1996101a/catalyst/zinc-oxide",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/18",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'non oxide' is the text layer of 'monoxide'; quote withheld: sha256:3c4159780d207f8974bd421ba0a4e3888d1a313ff71cb9a83360fc26ca2f55f7 chars:217",
+            "passage": "us1996101a/p2/3",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1996101a/catalyst/basic-zinc-chromate",
+      "target": "scale:commons/us1996101a/species/basic-zinc-chromate"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/19",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'non oxide' is the text layer of 'monoxide'; quote withheld: sha256:3c4159780d207f8974bd421ba0a4e3888d1a313ff71cb9a83360fc26ca2f55f7 chars:217",
+            "passage": "us1996101a/p2/3",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1996101a/catalyst/basic-zinc-chromate",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/2",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:ca97789a322d6e846607f10232e4f487a0cd713631ad3c972f9e5ab4ba4154e8 chars:231",
+            "passage": "us1996101a/p1/2",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "present in the acid radicle of a salt"
+      },
+      "source": "scale:commons/us1996101a/catalyst/iron-cobalt-metallates",
+      "target": "scale:commons/species/cobalt"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/3",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:2058870f426fcbaa4f39a411acaf125334941b544ce592cf46e14905e5460bfe chars:148",
+            "passage": "us1996101a/p1/3",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "one of the forms in which iron or cobalt may be present"
+      },
+      "source": "scale:commons/us1996101a/catalyst/iron-cobalt-metallates",
+      "target": "scale:commons/us1996101a/species/ferrites"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/4",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:2058870f426fcbaa4f39a411acaf125334941b544ce592cf46e14905e5460bfe chars:148",
+            "passage": "us1996101a/p1/3",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "one of the forms in which iron or cobalt may be present"
+      },
+      "source": "scale:commons/us1996101a/catalyst/iron-cobalt-metallates",
+      "target": "scale:commons/us1996101a/species/ferrates"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/48",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b3811a450be34c05a854b06de563f96b716c06fce79171fe3d17792200796424 chars:208",
+            "passage": "us1996101a/p1/1",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1996101a/claim/prior-view-fe-co",
+      "target": "scale:commons/species/iron"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/49",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b3811a450be34c05a854b06de563f96b716c06fce79171fe3d17792200796424 chars:208",
+            "passage": "us1996101a/p1/1",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1996101a/claim/prior-view-fe-co",
+      "target": "scale:commons/species/cobalt"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/5",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:2058870f426fcbaa4f39a411acaf125334941b544ce592cf46e14905e5460bfe chars:148",
+            "passage": "us1996101a/p1/3",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "one of the forms in which iron or cobalt may be present"
+      },
+      "source": "scale:commons/us1996101a/catalyst/iron-cobalt-metallates",
+      "target": "scale:commons/us1996101a/species/cobaltites"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/50",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b3811a450be34c05a854b06de563f96b716c06fce79171fe3d17792200796424 chars:208",
+            "passage": "us1996101a/p1/1",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1996101a/claim/prior-view-fe-co",
+      "target": "scale:commons/species/ch4"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/51",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b3811a450be34c05a854b06de563f96b716c06fce79171fe3d17792200796424 chars:208",
+            "passage": "us1996101a/p1/1",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "note": "as considered in the prior art; the patent finds iron and cobalt in the acid radicle favourable to oxygenates"
+      },
+      "source": "scale:commons/us1996101a/reaction/carbon-oxide-hydrogenation-to-oxygenates",
+      "target": "scale:commons/species/iron"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/52",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b3811a450be34c05a854b06de563f96b716c06fce79171fe3d17792200796424 chars:208",
+            "passage": "us1996101a/p1/1",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "note": "as considered in the prior art; the patent finds iron and cobalt in the acid radicle favourable to oxygenates"
+      },
+      "source": "scale:commons/us1996101a/reaction/carbon-oxide-hydrogenation-to-oxygenates",
+      "target": "scale:commons/species/cobalt"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/6",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:2058870f426fcbaa4f39a411acaf125334941b544ce592cf46e14905e5460bfe chars:148",
+            "passage": "us1996101a/p1/3",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "one of the forms in which iron or cobalt may be present"
+      },
+      "source": "scale:commons/us1996101a/catalyst/iron-cobalt-metallates",
+      "target": "scale:commons/us1996101a/species/cobaltates"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/61",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:be97ff524010a8fba34066d028bfd538285c82a35059e7f7f46a42f093fd3bac chars:158",
+            "passage": "us1996101a/p1/5",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1996101a/claim/metallate-mixtures",
+      "target": "scale:commons/us1996101a/catalyst/iron-cobalt-metallates"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/62",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:f667e6bb309076f94b483d1310f88c4893466bd7fa9d172685254af3fed0f1c0 chars:159",
+            "passage": "us1996101a/p1/5",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1996101a/claim/copper-favourable",
+      "target": "scale:commons/species/copper"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/63",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:f667e6bb309076f94b483d1310f88c4893466bd7fa9d172685254af3fed0f1c0 chars:159",
+            "passage": "us1996101a/p1/5",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1996101a/claim/copper-favourable",
+      "target": "scale:commons/us1996101a/catalyst/iron-cobalt-metallates"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/64",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:f667e6bb309076f94b483d1310f88c4893466bd7fa9d172685254af3fed0f1c0 chars:159",
+            "passage": "us1996101a/p1/5",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1996101a/claim/copper-favourable",
+      "target": "scale:commons/us1996101a/reactor/copper-or-steel-chamber"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/7",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:5085cf5b98b86f4592027ef712650dc5f631f85a0fd124569f978e7657d6cf62 chars:163",
+            "passage": "us1996101a/p1/2",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1996101a/catalyst/iron-cobalt-metallates",
+      "target": "scale:commons/us1996101a/reaction/carbon-oxide-hydrogenation-to-oxygenates"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/74",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:e7fee92cbf1b33b5cb79bfcf6e147635851345e071e20c2a3a71ad58047d78e1 chars:170",
+            "passage": "us1996101a/p2/2",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1996101a/claim/two-stage",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/75",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:e7fee92cbf1b33b5cb79bfcf6e147635851345e071e20c2a3a71ad58047d78e1 chars:170",
+            "passage": "us1996101a/p2/2",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1996101a/claim/two-stage",
+      "target": "scale:commons/us1996101a/reaction/methanol-to-higher-oxygenates"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/76",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:e7fee92cbf1b33b5cb79bfcf6e147635851345e071e20c2a3a71ad58047d78e1 chars:170",
+            "passage": "us1996101a/p2/2",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1996101a/claim/two-stage",
+      "target": "scale:commons/us1996101a/catalyst/zinc-oxide"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/77",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:e7fee92cbf1b33b5cb79bfcf6e147635851345e071e20c2a3a71ad58047d78e1 chars:170",
+            "passage": "us1996101a/p2/2",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1996101a/claim/two-stage",
+      "target": "scale:commons/us1996101a/catalyst/basic-zinc-chromate"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/78",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:e7fee92cbf1b33b5cb79bfcf6e147635851345e071e20c2a3a71ad58047d78e1 chars:170",
+            "passage": "us1996101a/p2/2",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1996101a/claim/two-stage",
+      "target": "scale:commons/us1996101a/catalyst/iron-cobalt-metallates"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/8",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:e46fbd8591da1dff0bb0fd6cbd7728231a1f5c3f6c24197eb3caf783a1ec29cd chars:169",
+            "passage": "us1996101a/p2/1",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1996101a/catalyst/iron-cobalt-metallates",
+      "target": "scale:commons/us1996101a/reaction/methanol-to-higher-oxygenates"
+    },
+    {
+      "id": "scale:commons/us1996101a/link/85",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:119f5ec14814589bb2ff55a367dfa522c3f899ac90d8ab3e666685cc119a5d85 chars:175",
+            "passage": "us1996101a/p2/4",
+            "source": "scale:commons/source/us1996101a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1996101a/claim/reaction-chambers",
+      "target": "scale:commons/us1996101a/reactor/copper-or-steel-chamber"
+    },
+    {
+      "id": "scale:commons/us1996101a/reaction/carbon-oxide-hydrogenation-to-oxygenates/reported-in/us1996101a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1996101a/reaction/carbon-oxide-hydrogenation-to-oxygenates",
+      "target": "scale:commons/source/us1996101a"
+    },
+    {
+      "id": "scale:commons/us1996101a/reaction/methanol-to-higher-oxygenates/reported-in/us1996101a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1996101a/reaction/methanol-to-higher-oxygenates",
+      "target": "scale:commons/source/us1996101a"
+    },
+    {
+      "id": "scale:commons/us1996101a/reactor/copper-or-steel-chamber/reported-in/us1996101a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1996101a/reactor/copper-or-steel-chamber",
+      "target": "scale:commons/source/us1996101a"
+    },
+    {
+      "id": "scale:commons/us1996101a/species/basic-zinc-chromate/reported-in/us1996101a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1996101a/species/basic-zinc-chromate",
+      "target": "scale:commons/source/us1996101a"
+    },
+    {
+      "id": "scale:commons/us1996101a/species/cobaltates/reported-in/us1996101a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1996101a/species/cobaltates",
+      "target": "scale:commons/source/us1996101a"
+    },
+    {
+      "id": "scale:commons/us1996101a/species/cobaltites/reported-in/us1996101a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1996101a/species/cobaltites",
+      "target": "scale:commons/source/us1996101a"
+    },
+    {
+      "id": "scale:commons/us1996101a/species/ferrates/reported-in/us1996101a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1996101a/species/ferrates",
+      "target": "scale:commons/source/us1996101a"
+    },
+    {
+      "id": "scale:commons/us1996101a/species/ferrites/reported-in/us1996101a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1996101a/species/ferrites",
+      "target": "scale:commons/source/us1996101a"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/us1996101a"
+}

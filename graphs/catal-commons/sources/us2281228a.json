@@ -1,0 +1,2911 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/source/us2281228a",
+      "label": "Source",
+      "props": {
+        "name": "Process for synthesizing methanol",
+        "kind": "patent",
+        "date_basis": "granted",
+        "description": "Published 1942-04-28 (grant date printed on the patent (agrees with the USPTO issue-year table)); in scope: before the 1966-01-01 cutoff. Text: 6 pages text_layer. Text not redistributed.",
+        "identifiers": {
+          "patent": "US2281228A"
+        },
+        "licence": "US patent; not subject to copyright",
+        "origin": "curated",
+        "published_on": "1942-04-28",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "Process for synthesizing methanol",
+        "url": "https://patents.google.com/patent/US2281228A",
+        "year": 1942
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/catalyst/alkali-free-methanol-catalyst",
+      "label": "Catalyst",
+      "props": {
+        "name": "methanol synthesis catalyst free from alkali and alkaline earth oxides and salts",
+        "catalyst_family": "not_reported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:d34cf9d9d19fd51f5150f2739fb08b136f184a8d0aecea6d7f73d3a479c96db1 chars:179",
+            "passage": "us2281228a/p4/1",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/catalyst/catalysts-in-the-art",
+      "label": "Catalyst",
+      "props": {
+        "name": "methanol/methyl ether synthesis catalysts (prior art, general)",
+        "catalyst_family": "not_reported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:34778497e08bf6d50dc6ace91162e73132bbae61316e77b2312a5d5e86f0d896 chars:113",
+            "passage": "us2281228a/p2/2",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "generality": "kind",
+        "note": "as stated in the art"
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/catalyst/zno-promoted-cr-oxide",
+      "label": "Catalyst",
+      "props": {
+        "name": "zinc oxide promoted with one or more other oxides, such as an oxide of chromium",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:4166513673fc2011748af42d695dec9d3bb9e54877c9dfa88815627348a401ae chars:110",
+            "passage": "us2281228a/p4/3",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 4",
+            "note": "quote withheld: sha256:4390b9299ce873624f5479a2f5e242de7ddfd4b2dbbddc085a35fdc9346309dc chars:76",
+            "passage": "us2281228a/p5/6",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/art-carbonyls",
+      "label": "Claim",
+      "props": {
+        "name": "the art: metal carbonyls must be excluded to prevent catalyst poisoning",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:34778497e08bf6d50dc6ace91162e73132bbae61316e77b2312a5d5e86f0d896 chars:113",
+            "passage": "us2281228a/p2/2",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "cited from the art",
+        "statement": "It has been repeatedly stated in the art that metal carbonyls should be excluded from the gases to prevent poisoning the catalysts."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/art-co2-equivalent",
+      "label": "Claim",
+      "props": {
+        "name": "prior view: CO2 equivalent to CO as raw material",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:6a6b0da21780eca20bc9506f4cd9c98d05f5219fa8e1fd40a51d448c6a91e62f chars:123",
+            "passage": "us2281228a/p2/3",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:f918be6ba0c81216f10252a2fcbe5ae4807e769940deb45e0c218cd1c67ba8a7 chars:55",
+            "passage": "us2281228a/p2/3",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "prior view reported by the patent, which disputes it",
+        "statement": "It has generally been considered that carbon dioxide is substantially equivalent to carbon monoxide as a raw material for methanol (except for more hydrogen reacting), so gases containing both oxides have customarily been proposed."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/art-co2-higher-alcohols",
+      "label": "Claim",
+      "props": {
+        "name": "prior: CO2 kept at 2-3% for higher alcohol synthesis",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a75b488ac1b82455dfb0d3e083a1b3a6c723748ca93266259ceebb3551a6de8c chars:203",
+            "passage": "us2281228a/p2/4",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "stated as recognized in the art",
+        "statement": "In processes aimed at higher oxygenated compounds than methanol, CO2 is recognized to decrease their amount, and it has been proposed to keep CO2 in the gases at not above 2% to 3%."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/art-high-pressure-products",
+      "label": "Claim",
+      "props": {
+        "name": "above 50 atm, products principally methanol and methyl ether (known)",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:857db9cbd7fceab8cc518eaca306aad482241e9c2875358abbf49ca895960eed chars:217",
+            "passage": "us2281228a/p2/2",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "stated as known in the art",
+        "statement": "It is known that at high pressures, particularly above 50 atmospheres, with certain catalysts, temperatures and gas compositions the oxygenated organic compounds produced consist principally of methanol and its equivalent methyl ether, which hydrolyses readily to methyl alcohol."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/co2-builds-up",
+      "label": "Claim",
+      "props": {
+        "name": "CO2 forms and builds up to an equilibrium level, up to 15% or more",
+        "claim_kind": "finding",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:887c533cbc3caf2bb14f1800acb395b5c29309c66e9b973f0f753a5054ec95a2 chars:159",
+            "passage": "us2281228a/p2/6",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:147876a3c6a08b8b99bf6823915f15d5b275dfdf473ea0484b57d7abbc5826a3 chars:119",
+            "passage": "us2281228a/p2/7",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Even when the gas initially contains only CO and H2, CO2 is formed over the catalyst and builds up in the circulating gas to a substantially constant 'equilibrium' proportion depending on temperature, bleed rate, make-up supply and CO2 dissolved in the product, which may amount to 15% CO2 or more."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/co2-deleterious",
+      "label": "Claim",
+      "props": {
+        "name": "CO2 markedly reduces catalyst activity; more methanol without CO2",
+        "claim_kind": "finding",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:c1ba0d16d4b3c4b932092e79f9c939ca063d9b761706aa73dd866c40545c88d3 chars:63",
+            "passage": "us2281228a/p2/8",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:f109041e108a42734782e3bd1c467d7c09d30a30e643ba43da92e898f1dac330 chars:177",
+            "passage": "us2281228a/p3/1",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "In synthesizing methanol, carbon dioxide exercises a marked deleterious influence on the activity of the catalyst to synthesize methanol from CO and H2; more methanol is obtained from a CO gas free from CO2 than when CO2 is present."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/cyclic-system",
+      "label": "Claim",
+      "props": {
+        "name": "cyclic synthesis with product condensation, bleed gas and make-up gas",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:99ed2f2d326259dce5759177a00c8d5b5f35b823eec59be6045a4dfb7f9f615b chars:159",
+            "passage": "us2281228a/p2/5",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ce36bcd65e9ce49ad10a3e49e7436d10e1a2251d390ce2dfcb07e6f90b529b9d chars:148",
+            "passage": "us2281228a/p2/5",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Synthesis is usually carried out in a cyclic system: gases circulate over the catalyst, product is condensed out by cooling, unreacted gas is recirculated, a bleed gas is withdrawn to limit inerts, and fresh make-up gas is added."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/invention-exclude-co2",
+      "label": "Claim",
+      "props": {
+        "name": "keep CO2 in gas to the catalyst below equilibrium, preferably not more than about 1%",
+        "claim_kind": "causal",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:15ce4c18e3aa5156c621f2c85bf0ebfd0a8a1f6c101066b16d445d5de895279d chars:195",
+            "passage": "us2281228a/p3/4",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:4b0dce73a079ddff1b33efb955ae7c71a17cfd81519e59f475862554666f5bf7 chars:159",
+            "passage": "us2281228a/p3/4",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The invention removes CO2 from the circulating gas (and from make-up gas containing it) before contact with the catalyst, keeping the CO2 content of the gas entering the catalyst below the equilibrium concentration, preferably at not more than about 1%, which increases catalyst activity compared with prior processes."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/methanol-scrubbing",
+      "label": "Claim",
+      "props": {
+        "name": "CO2 scrubbed with product methanol, stripped with air and recycled",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:0dded0a9f5c303731ee7ac709e48e18e9ca5f42e88777d5c008655df6dff28f2 chars:186",
+            "passage": "us2281228a/p3/8",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:a0bd45dbb3af2e76a76b296a25c8ec2d5a4f62cdb8a815630aac343c57c09ad8 chars:127",
+            "passage": "us2281228a/p4/2",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "CO2 is removed in a scrubber 6 by the liquefied product methanol, which is stripped of CO2 in a desorber 7 with air (preferably at about atmospheric pressure) and pumped back to the scrubber; the gas returned to the converter then holds CO2 much below the equilibrium value, preventing loss of catalyst activity."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/modifications",
+      "label": "Claim",
+      "props": {
+        "name": "variants: skip scrubbing CO2-free make-up gas; remove CO2 in the liquefier with refrigerated condensate to below 1%",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:6c841f349f31cc0fa4577c34f3be9d402c6e2401c0e0cd5821b1d9f610ed4de5 chars:147",
+            "passage": "us2281228a/p4/5",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:5343382a7a2d70983816515daeac89ed8e71a09d1fc277467751573bae31c239 chars:103",
+            "passage": "us2281228a/p4/6",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "If the make-up gas is CO2-free it need not pass the scrubber; CO2 may be removed in the liquefier with cooled methanol, or by the condensate itself in countercurrent flow refrigerated so that residual CO2 is e.g. below 1%; make-up gas usually containing CO2 should then be scrubbed before entering the system."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/operating-conditions",
+      "label": "Claim",
+      "props": {
+        "name": "catalyst active for methanol, free of alkali; 50 atm or higher; liquefier ~25 C",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:a8f6b2716e9cdf9ecd55b1f00faf02283bcf13694f8c531dbf11bb76d6e52007 chars:242",
+            "passage": "us2281228a/p4/1",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:9277f22f5ddc42c0bf81235b3ef2be9fc5af620867fca43c90800fa22cd6fc66 chars:78",
+            "passage": "us2281228a/p4/1",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "pressures of, for example, 50 atmospheres or higher",
+        "statement": "Any catalyst active for methanol synthesis from CO and H2 may be used, especially one free from alkali and alkaline earth oxides and salts; the gas is circulated at space velocities and temperatures at which the catalyst is active and pressures of, for example, 50 atmospheres or higher; the liquefier cools the gas to about 25 C."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/other-absorbents",
+      "label": "Claim",
+      "props": {
+        "name": "other CO2 absorbents by product use",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:fd1cd585ee3491c08756dff99dd00b44b150a71aa98c007a52bec30added0723 chars:96",
+            "passage": "us2281228a/p4/7",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:d32a4bcc47a6f5bbd63f76b6b6f69a66a1f978b233e0884e110a8d3d0adf5253 chars:111",
+            "passage": "us2281228a/p4/7",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:46bee2da8b12c5ad78e95dc2fc559e64ac83861c309b3b5ab58a6e713b4a758c chars:70",
+            "passage": "us2281228a/p4/8",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:f7585f36d541a735d1a32e6ae627c2ed0d63bf7bd63f22369b76b1d941d40741 chars:104",
+            "passage": "us2281228a/p4/8",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Other absorbents may be used: for pure methanol, sodium hydroxide or sodium carbonate solution; methyl ether at low temperature; for anti-freeze methanol, isopropyl alcohol, isopropyl ether or mixed alkyl or aryl ethers; high-boiling hydrocarbons and polyoxygenated compounds such as petroleum oil fractions or ethylene glycol where small impurities are acceptable."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/other-solvent-preferred",
+      "label": "Claim",
+      "props": {
+        "name": "a non-methanol solvent preferred when an outside solvent is used",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:959702d17510ae497e33ec2ead834e3335e9a990b79e6c74dc77f850601171c6 chars:104",
+            "passage": "us2281228a/p3/10",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "When a solvent other than the product methanol is used, a solvent other than methanol is preferred because of the relatively low solubility of CO2 in methanol."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/patent-claim-1",
+      "label": "Claim",
+      "props": {
+        "name": "claim 1: cyclic process, alkali-free catalyst, 300-340 C, SV 10,000-20,000, CO2 removed below equilibrium",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, claim 1",
+            "note": "quote withheld: sha256:91bb05b024afd9e51fafe1df99d0a5cff3a4fc5f644f15ad64b31b8dbbb2afb8 chars:119",
+            "passage": "us2281228a/p4/9",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 1",
+            "note": "quote withheld: sha256:c276202340eb8fa866de31ea48e9af3e55c1c9f3cc6d7867fb753fe5ed85d296 chars:87",
+            "passage": "us2281228a/p5/1",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "300 C to 340 C; space velocity 10,000 to 20,000",
+        "statement": "In a cyclic methanol process at high pressure with CO2 at equilibrium in the gas to the catalyst: contact with a methanol catalyst free from alkali and alkaline earth oxides and salts at 300 C to 340 C and space velocity 10,000 to 20,000, removing CO2 so the gas holds materially less than the equilibrium concentration, preventing the substantial decrease in catalytic activity."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/patent-claim-10",
+      "label": "Claim",
+      "props": {
+        "name": "claim 10: scrub residual gas with liquid methanol below equilibrium CO2",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 10",
+            "note": "'Juid' reads 'liquid'; quote withheld: sha256:220f508ea4987029c50c5c957ea99479470be87d39b1c06102aa178775ea6674 chars:141",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "In a cyclic process with equilibrium CO2, the residual gas is scrubbed with liquid methanol under conditions at which it absorbs CO2, reducing the CO2 content below the equilibrium concentration."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/patent-claim-2",
+      "label": "Claim",
+      "props": {
+        "name": "claim 2: as claim 1, scrubbing the residual gas with a liquid absorbing CO2",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 2",
+            "note": "quote withheld: sha256:dcc8b61a6bbc3e662bb1b90f25ce9a877203076096db5ff10554457247bb003f chars:129",
+            "passage": "us2281228a/p5/3",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "300 C to 340 C; space velocity 10,000 to 20,000",
+        "statement": "As in claim 1, but prior to recirculation the residual gas is scrubbed with a liquid absorbing CO2, substantially completely removing it, so the gas to the catalyst holds materially less than the equilibrium CO2 concentration."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/patent-claim-3",
+      "label": "Claim",
+      "props": {
+        "name": "claim 3: alkali-free catalyst, 300-340 C, SV 10,000-20,000, CO2 not above substantially 1%",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 3",
+            "note": "quote withheld: sha256:193782a7e9f7d1a4a09fd79b8d436a1074d9fa324f73b306ea39edb7cdbb67e5 chars:156",
+            "passage": "us2281228a/p4/9",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 3",
+            "note": "quote withheld: sha256:f1db0333321c29a1f9f945417c4ce273daa4755e7dd09e6e5bcd526f7c09d04c chars:61",
+            "passage": "us2281228a/p5/5",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "300 C to 340 C; space velocity 10,000 to 20,000",
+        "statement": "In a methanol process whose circulated gas contains substantially more than 1% CO2: contact with an alkali- and alkaline-earth-free catalyst at 300 C to 340 C and space velocity 10,000 to 20,000, removing CO2 so the gas to the catalyst contains not above substantially 1% CO2."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/patent-claim-4",
+      "label": "Claim",
+      "props": {
+        "name": "claim 4: ZnO + chromium oxide catalyst, 300-340 C, SV 10,000-20,000, CO2 not above ~1%",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 4",
+            "note": "quote withheld: sha256:bc05667bbe4b40b44aeb608f12901d2805ea3d6eb9ae65153e4add7172376b81 chars:140",
+            "passage": "us2281228a/p5/6",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "300 C to 340 C; space velocity 10,000 to 20,000",
+        "statement": "As claim 3 but with a methanol synthesis catalyst comprising zinc oxide and an oxide of chromium, at 300 C to 340 C and space velocity 10,000 to 20,000, with the gas to the catalyst containing not above substantially 1% CO2."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/patent-claim-5",
+      "label": "Claim",
+      "props": {
+        "name": "claim 5: remove CO2 to not above substantially 1% (methanol + methyl ether > 50%)",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 5",
+            "note": "quote withheld: sha256:3d706bf27be8bc79a46c929318efb2adf64f8a70176572651c47d247b10fa4be chars:164",
+            "passage": "us2281228a/p5/5",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "In a methanol process where over 50% of the oxygenated products are methanol and methyl ether and the circulated gas contains substantially more than 1% CO2, CO2 is removed so the gas to the catalyst contains not above substantially 1% CO2."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/patent-claim-6",
+      "label": "Claim",
+      "props": {
+        "name": "claim 6: remove CO2 from the cyclic gas below equilibrium",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 6",
+            "note": "quote withheld: sha256:e1d43f183c35beab3cb6586e8593943ff1b2dfcb49fa848356f443b9e1271a00 chars:114",
+            "passage": "us2281228a/p5/11",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "In a cyclic methanol process (methanol and methyl ether over 50% of products) with equilibrium CO2 in the gas to the catalyst, CO2 is removed so the gas holds materially less than the equilibrium concentration."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/patent-claim-7",
+      "label": "Claim",
+      "props": {
+        "name": "claim 7: scrub residual and make-up gas with a liquid to not above ~1% CO2",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 7",
+            "note": "quote withheld: sha256:d50dbb48a11c3eeb8fb2875f14b90e5c1e65f802edc20705f44e8aaf3f2ff5f2 chars:103",
+            "passage": "us2281228a/p6/2",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The residual gas and the make-up gas are scrubbed with a liquid absorbing CO2 until they contain not above substantially 1% CO2, preventing the decrease in catalytic activity."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/patent-claim-8",
+      "label": "Claim",
+      "props": {
+        "name": "claim 8: CO2 stripped from condensed methanol, which scrubs residual gas to not above ~1% CO2",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 8",
+            "note": "quote withheld: sha256:8526aeededa73114f8c662295f4ec161da9c3f82b0523afe6ac9c32fd261781f chars:118",
+            "passage": "us2281228a/p6/4",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The condensed methanol is separated, freed of dissolved CO2 and returned to the residual gas in amounts sufficient to reduce its CO2 to not above substantially 1%; residual gas and make-up gas with not above substantially 1% CO2 are returned to the catalyst."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/patent-claim-9",
+      "label": "Claim",
+      "props": {
+        "name": "claim 9: stripped methanol scrubs residual gas below equilibrium CO2",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 9",
+            "note": "quote withheld: sha256:ce9fec3a76922b0d4727158fd0dc314d155a5f447234c71676e47c9661a87755 chars:160",
+            "passage": "us2281228a/p6/5",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "In a cyclic process with equilibrium CO2, dissolved CO2 is removed from the product methanol, which then scrubs the residual gas to materially less than the equilibrium CO2 concentration before return with make-up gas to the catalyst."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/preferred-conditions",
+      "label": "Claim",
+      "props": {
+        "name": "preferred: about 300-340 C, 100-200 atm, SV about 10,000-20,000",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "'8.' reads 'a'; quote withheld: sha256:02167679b54ceeee4c80d2c6e2f8c1119c54765d13575ad1f48b09445422d048 chars:192",
+            "passage": "us2281228a/p4/3",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:d98b61deeda9b72182cfec156f4126a129c2030d6c0a2537c47a951f308475e9 chars:116",
+            "passage": "us2281228a/p4/4",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:817e8100c58862fc7e1b382464baefa0dcf3e91f913bd2d763c4cf78a7d49147 chars:127",
+            "passage": "us2281228a/p4/4",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "about 300 to 340 C; about 100 to 200 atmospheres; space velocity about 10,000 to 20,000",
+        "statement": "It is preferred to operate this and other catalysts at about 300 to 340 C, about 100 to 200 atmospheres and a space velocity of about 10,000 to 20,000 (volume at standard temperature and pressure of non-condensable gas leaving the catalyst per hour per volume of catalyst); under these conditions more CO2 particularly reduces activity, so CO2 exclusion is especially advantageous."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/zno-cr-subject-to-co2",
+      "label": "Claim",
+      "props": {
+        "name": "ZnO catalysts promoted with e.g. chromium oxide particularly subject to CO2 poisoning",
+        "claim_kind": "finding",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:2c85c6293268ed7a943f99de0307f0679f5a1f899fa29a711bc6d7698af39573 chars:207",
+            "passage": "us2281228a/p4/3",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Methanol synthesis catalysts composed of zinc oxide promoted with one or more other oxides, such as an oxide of chromium, are particularly subject to poisoning by carbon dioxide; the process is particularly applicable to them."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/feed/circulating-gas",
+      "label": "Feed",
+      "props": {
+        "name": "gas introduced to the catalyst in the circulatory system",
+        "description": "without CO2 removal the circulating gas may hold 15% CO2 or more; the invention keeps the CO2 of the gas entering the catalyst preferably at not more than about 1%",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:147876a3c6a08b8b99bf6823915f15d5b275dfdf473ea0484b57d7abbc5826a3 chars:119",
+            "passage": "us2281228a/p2/7",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:e0f1d2dd9d802e78b6d66052f26b457297cef4cac8f79aa7b6afad2cbf60cc56 chars:167",
+            "passage": "us2281228a/p3/4",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/feed/make-up-gas",
+      "label": "Feed",
+      "props": {
+        "name": "fresh make-up gas containing hydrogen and carbon monoxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:326557e855446d02458e2e905d46b2002cf39c3fa2e9d470e8a2331f6051fcde chars:108",
+            "passage": "us2281228a/p3/4",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/hypothesis/co2-diluent-side-reactions-poison",
+      "label": "Hypothesis",
+      "props": {
+        "name": "CO2 acts as diluent, causes side reactions and poisons the catalyst",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:5c36d6e8883a46d540665b091cc9d24fee958f75c9b3b9302b9eb1fc2c877c02 chars:131",
+            "passage": "us2281228a/p3/1",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:28ac934341ef9e45ac032f188d21fdcb535b6d5e94bda60856a68e2b84aecda4 chars:142",
+            "passage": "us2281228a/p3/1",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "hypothesis_kind": "explanatory",
+        "hypothesis_status": "proposed",
+        "statement": "Carbon dioxide appears not only to dilute the CO and H2 and introduce side reactions absent in CO2-free gas, but also to exert an actual poisoning effect on the catalyst, decreasing its activity for methanol synthesis."
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/reactor/gas-circulatory-system",
+      "label": "Reactor",
+      "props": {
+        "name": "preheater and converter 1 in a gas circulatory methanol synthesis system",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:6c4684b1a9491abb3f17f30144bdf20a4697b80db019bbb14a5bddd0e06fbc7b chars:172",
+            "passage": "us2281228a/p3/6",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:48a376d50b093c60f62e3b0b66dd8bf2fbc074e3f49644dd71eafc762516fcbc chars:132",
+            "passage": "us2281228a/p3/6",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "states specifications.liquefier_gas_temperature ('about 25 C.'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:a3ecaba92c2030eb9f5152f694cbb7bdbd4400d7103d8c3ee824c575719c2ec2 chars:219",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "note": "drawn and described generically; no dimensions given",
+        "reactor_kind": "circulating",
+        "specifications": {
+          "co2_scrubber": {
+            "status": "present",
+            "as_reported": "a carbon dioxide scrubber 6",
+            "text_value": "gas-liquid contact tower between circulator 3 and the make-up gas inlet"
+          },
+          "liquefier_gas_temperature": {
+            "status": "present",
+            "as_reported": "about 25 C.",
+            "note": "gas cooled in liquefier 2 by water at ordinary temperatures",
+            "qualifier": "approximate",
+            "unit": "C",
+            "value": 25
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/species/alkali-alkaline-earth-oxides-salts",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "oxides and salts of the alkali and alkaline earth metals (class)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:255266f6d41b16350dc2d8c84ced3af07859f8a6cc2ca160bc19686ed48f53b6 chars:69",
+            "passage": "us2281228a/p4/1",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/species/chromium-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "an oxide of chromium",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:d01de5e642f7525fbaf30d547d6a105e73b013384c445c2444eb365be1a29d61 chars:57",
+            "passage": "us2281228a/p4/3",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "note": "formula not stated"
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/species/ethylene-glycol",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "ethylene glycol",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:dd954cd9a2a098e8702bc9cd027f3e5f49d694de67fb3e9e70fc228a3ffcdac9 chars:55",
+            "passage": "us2281228a/p4/8",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/species/isopropyl-alcohol",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "isopropyl alcohol",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:46bee2da8b12c5ad78e95dc2fc559e64ac83861c309b3b5ab58a6e713b4a758c chars:70",
+            "passage": "us2281228a/p4/8",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/species/isopropyl-ether",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "isopropyl ether",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:46bee2da8b12c5ad78e95dc2fc559e64ac83861c309b3b5ab58a6e713b4a758c chars:70",
+            "passage": "us2281228a/p4/8",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/species/metal-carbonyls",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "metal carbonyls (class)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:34778497e08bf6d50dc6ace91162e73132bbae61316e77b2312a5d5e86f0d896 chars:113",
+            "passage": "us2281228a/p2/2",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us2281228a/species/petroleum-oil-fractions",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "petroleum oil fractions",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:3ce17fca895187b9612d4f2cbc7663a699a1e5976edc423fe6be6d8e125fdb2c chars:92",
+            "passage": "us2281228a/p4/8",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/reaction/co-hydrogenation-to-methanol/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/reaction/co2-hydrogenation-to-methanol/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/reaction/co2-hydrogenation-to-methanol",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/source/us2281228a/assignee",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "role": "assignee"
+      },
+      "source": "scale:commons/source/us2281228a",
+      "target": "scale:commons/institution/solvay-process-co"
+    },
+    {
+      "id": "scale:commons/species/ch3och3/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/species/ch3och3",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/species/co2/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/species/co2",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/species/na2co3/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/species/na2co3",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/species/naoh/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/species/naoh",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/species/zno/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/species/zno",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/catalyst/alkali-free-methanol-catalyst/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/catalyst/alkali-free-methanol-catalyst",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/catalyst/catalysts-in-the-art/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/catalyst/catalysts-in-the-art",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/catalyst/zno-promoted-cr-oxide/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4",
+          "p. 5, claim 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/catalyst/zno-promoted-cr-oxide",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/art-carbonyls/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/art-carbonyls",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/art-co2-equivalent/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/art-co2-equivalent",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/art-co2-higher-alcohols/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/art-co2-higher-alcohols",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/art-high-pressure-products/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/art-high-pressure-products",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/co2-builds-up/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/co2-builds-up",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/co2-deleterious/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/co2-deleterious",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/cyclic-system/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/cyclic-system",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/invention-exclude-co2/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/invention-exclude-co2",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/methanol-scrubbing/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3",
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/methanol-scrubbing",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/modifications/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/modifications",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/operating-conditions/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/operating-conditions",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/other-absorbents/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/other-absorbents",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/other-solvent-preferred/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/other-solvent-preferred",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/patent-claim-1/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4, claim 1",
+          "p. 5, claim 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-1",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/patent-claim-10/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6, claim 10"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-10",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/patent-claim-2/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 5, claim 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-2",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/patent-claim-3/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 5, claim 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-3",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/patent-claim-4/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 5, claim 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-4",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/patent-claim-5/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 5, claim 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-5",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/patent-claim-6/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 5, claim 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-6",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/patent-claim-7/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6, claim 7"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-7",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/patent-claim-8/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6, claim 8"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-8",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/patent-claim-9/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6, claim 9"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-9",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/preferred-conditions/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/preferred-conditions",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/claim/zno-cr-subject-to-co2/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/claim/zno-cr-subject-to-co2",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/feed/circulating-gas/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/feed/circulating-gas",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/feed/make-up-gas/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/feed/make-up-gas",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/hypothesis/co2-diluent-side-reactions-poison/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/hypothesis/co2-diluent-side-reactions-poison",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/1",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:255266f6d41b16350dc2d8c84ced3af07859f8a6cc2ca160bc19686ed48f53b6 chars:69",
+            "passage": "us2281228a/p4/1",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "free from",
+          "note": "stated absent; the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 0
+        },
+        "note": "the catalyst is to be free of these",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2281228a/catalyst/alkali-free-methanol-catalyst",
+      "target": "scale:commons/us2281228a/species/alkali-alkaline-earth-oxides-salts"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/10",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:c5cc2f9906b84bd42d9b48c696517fb57276bbd69a186d971b678d998ba4c3f2 chars:49",
+            "passage": "us2281228a/p3/4",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "fraction": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "role": "reactant"
+      },
+      "source": "scale:commons/us2281228a/feed/make-up-gas",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/11",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:c5cc2f9906b84bd42d9b48c696517fb57276bbd69a186d971b678d998ba4c3f2 chars:49",
+            "passage": "us2281228a/p3/4",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "fraction": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "role": "reactant"
+      },
+      "source": "scale:commons/us2281228a/feed/make-up-gas",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/12",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:517f5257fbd07af7a847673d0df55a1b09bf117388318cf98d8fc10816163f8b chars:71",
+            "passage": "us2281228a/p3/3",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "fraction": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "role": "reactant"
+      },
+      "source": "scale:commons/us2281228a/feed/circulating-gas",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/13",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:517f5257fbd07af7a847673d0df55a1b09bf117388318cf98d8fc10816163f8b chars:71",
+            "passage": "us2281228a/p3/3",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "fraction": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "role": "reactant"
+      },
+      "source": "scale:commons/us2281228a/feed/circulating-gas",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/14",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:7a816fb3c1a328802fa38c94c43683978761770ad3f15a761a360c5e4a04e217 chars:107",
+            "passage": "us2281228a/p3/4",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "not more than about 1%",
+          "bound": "upper",
+          "note": "preferred, with CO2 removal; basis not printed; the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "unit": "%",
+          "value": 1
+        },
+        "fraction_basis": "not_reported",
+        "note": "without removal up to 'as much as 15% CO2 or more'",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2281228a/feed/circulating-gas",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/15",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:70e2c8b12312d3474790ec7ecd9ae82e35a186edbc735e3b163285f2a6350948 chars:57",
+            "passage": "us2281228a/p2/2",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/art-high-pressure-products",
+      "target": "scale:commons/species/ch3och3"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/16",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:40ea3c9efa5b92c02312756766ef9175ee9fe3b701428610515bb790120283d4 chars:42",
+            "passage": "us2281228a/p2/2",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/art-carbonyls",
+      "target": "scale:commons/us2281228a/species/metal-carbonyls"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/17",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:07f619d33313c44c573427739967c0925e16545d14a5d0e49e15b614adacad7a chars:94",
+            "passage": "us2281228a/p2/3",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/art-co2-equivalent",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/18",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:f0e128f6f466c65f7c2ab1d00b07f5a9681bb793ca7fc8f06ae6d8e71f8abde5 chars:87",
+            "passage": "us2281228a/p2/4",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/art-co2-higher-alcohols",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/19",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:da45393860f5fea35588e98a5e4f50ff9fa383163d90bcebc446f8388419c45b chars:86",
+            "passage": "us2281228a/p2/5",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/cyclic-system",
+      "target": "scale:commons/us2281228a/reactor/gas-circulatory-system"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/2",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:f73f8671baae6cb4770db682ae3d208aa9f7c4348d962ea1405da5de7ab709a3 chars:86",
+            "passage": "us2281228a/p4/1",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/catalyst/alkali-free-methanol-catalyst",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/20",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:6739359785812f6d2d73ea22dbdec170cbd57b85ad6f6fbbd33d8ba98e59b0e9 chars:50",
+            "passage": "us2281228a/p2/6",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/co2-builds-up",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/21",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:c7cff5d802b94f435662e04c7ed2d4bcf7ba9c92c9b98fb31b772dcad6feb441 chars:82",
+            "passage": "us2281228a/p2/7",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/co2-builds-up",
+      "target": "scale:commons/us2281228a/feed/circulating-gas"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/22",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:0d07a9603d5cfbf1e4dfa79aeb05213cde26a86e19210032b47fae56a43b6097 chars:106",
+            "passage": "us2281228a/p3/1",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/co2-deleterious",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/23",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:38ff6c47c38809a5e8df75573e9a86a1fc59352c065ecb4c8f809f72c2e23c18 chars:71",
+            "passage": "us2281228a/p3/1",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/co2-deleterious",
+      "target": "scale:commons/us2281228a/catalyst/alkali-free-methanol-catalyst"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/24",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:4a36401bc9a2f305127f6b5b8f9702f438547b72538e5c3b61c2f0d8174be941 chars:68",
+            "passage": "us2281228a/p3/1",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/hypothesis/co2-diluent-side-reactions-poison",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/25",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:a4464964daf113e94b671e2009b5a0361a4d1b3312720d65245587cdc113c8b6 chars:122",
+            "passage": "us2281228a/p3/1",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/co2-deleterious",
+      "target": "scale:commons/us2281228a/hypothesis/co2-diluent-side-reactions-poison"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/26",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:8d37edec4669b38c836213f071704f4a557e251b04ded613b9a2367504cdc506 chars:105",
+            "passage": "us2281228a/p3/4",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/invention-exclude-co2",
+      "target": "scale:commons/us2281228a/feed/circulating-gas"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/27",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:fe9f7bbd0d139fa39499fec2edeb3493650974480a3b6063b70f93d52cacb779 chars:59",
+            "passage": "us2281228a/p3/4",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/invention-exclude-co2",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/28",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:96f9dc211e37ba0fbba72544e3e7462304311b639e4052cbc406dd57737e87fb chars:66",
+            "passage": "us2281228a/p3/4",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/invention-exclude-co2",
+      "target": "scale:commons/us2281228a/catalyst/alkali-free-methanol-catalyst"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/29",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:c09acf752ce7762ea1eebb16d56331bce22e1e2942720b4deead001c900193b8 chars:80",
+            "passage": "us2281228a/p3/7",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/methanol-scrubbing",
+      "target": "scale:commons/us2281228a/reactor/gas-circulatory-system"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/3",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:c1ba0d16d4b3c4b932092e79f9c939ca063d9b761706aa73dd866c40545c88d3 chars:63",
+            "passage": "us2281228a/p2/8",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:edbd42073e9194fd93d752c1bb95a7bcabef517abeec10504fdcf66efff13582 chars:43",
+            "passage": "us2281228a/p2/8",
+            "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:38ff6c47c38809a5e8df75573e9a86a1fc59352c065ecb4c8f809f72c2e23c18 chars:71",
+            "passage": "us2281228a/p3/1",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inhibition_kind": "poison",
+        "note": "'carbon dioxide appears to exercise an actual poisoning effect'"
+      },
+      "source": "scale:commons/us2281228a/catalyst/alkali-free-methanol-catalyst",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/30",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:affbd385b53d93c84e699cf8dbc39f2335742776caae63e4f34e6d02bb392e02 chars:47",
+            "passage": "us2281228a/p3/8",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/methanol-scrubbing",
+      "target": "scale:commons/species/ch3oh"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/31",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:5fa47b8ccee0dd414cce4a0a362e36f6d274de0e38ab53f23a47babbdefef696 chars:61",
+            "passage": "us2281228a/p3/10",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/other-solvent-preferred",
+      "target": "scale:commons/species/ch3oh"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/32",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:255266f6d41b16350dc2d8c84ced3af07859f8a6cc2ca160bc19686ed48f53b6 chars:69",
+            "passage": "us2281228a/p4/1",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/operating-conditions",
+      "target": "scale:commons/us2281228a/catalyst/alkali-free-methanol-catalyst"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/33",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:255266f6d41b16350dc2d8c84ced3af07859f8a6cc2ca160bc19686ed48f53b6 chars:69",
+            "passage": "us2281228a/p4/1",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/operating-conditions",
+      "target": "scale:commons/us2281228a/species/alkali-alkaline-earth-oxides-salts"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/34",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:bb451e18c3fd128321cd2bceabcc6510d1db6ae6e2fddc2a819f8b7285ab4639 chars:86",
+            "passage": "us2281228a/p4/3",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/zno-cr-subject-to-co2",
+      "target": "scale:commons/us2281228a/catalyst/zno-promoted-cr-oxide"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/35",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:216f5798ecb8d37a9a84c4f3564c903568f6020dfe8cafa1e166b55d4e107855 chars:48",
+            "passage": "us2281228a/p4/3",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/zno-cr-subject-to-co2",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/36",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:423444d7f420303c74f483395b410cfef5ce9b47155661895ca3bf3e2fd3cc2d chars:75",
+            "passage": "us2281228a/p4/3",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/preferred-conditions",
+      "target": "scale:commons/us2281228a/catalyst/zno-promoted-cr-oxide"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/37",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:230ec6bcca3f419e46de9b2965f88478542774bf07e57c101e80562d0a1a913c chars:98",
+            "passage": "us2281228a/p4/4",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/preferred-conditions",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/38",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:5ff7b74355e511ac263a8b351edca452f29c269fd218f0997656be5e2d51ae63 chars:82",
+            "passage": "us2281228a/p4/5",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/modifications",
+      "target": "scale:commons/us2281228a/feed/make-up-gas"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/39",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:6e537d456d6c0cf5123b70dcace68cfb781cb7bb5bb475e78237f7f0d8ff8ec7 chars:56",
+            "passage": "us2281228a/p4/7",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "role": "carbon dioxide absorbent"
+      },
+      "source": "scale:commons/us2281228a/claim/other-absorbents",
+      "target": "scale:commons/species/naoh"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/4",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:f24c5a9d81f43d3035eab7c95e436c3ee9b819de5608aa33d4250a5dbd1bd056 chars:69",
+            "passage": "us2281228a/p4/3",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2281228a/catalyst/zno-promoted-cr-oxide",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/40",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:6e537d456d6c0cf5123b70dcace68cfb781cb7bb5bb475e78237f7f0d8ff8ec7 chars:56",
+            "passage": "us2281228a/p4/7",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "role": "carbon dioxide absorbent"
+      },
+      "source": "scale:commons/us2281228a/claim/other-absorbents",
+      "target": "scale:commons/species/na2co3"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/41",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:d32a4bcc47a6f5bbd63f76b6b6f69a66a1f978b233e0884e110a8d3d0adf5253 chars:111",
+            "passage": "us2281228a/p4/7",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "role": "carbon dioxide absorbent"
+      },
+      "source": "scale:commons/us2281228a/claim/other-absorbents",
+      "target": "scale:commons/species/ch3och3"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/42",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:82c915e7f69aa5ee102c471b581d5720e7dd9fd836c917a2bf45dda710be1f21 chars:45",
+            "passage": "us2281228a/p4/8",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "role": "carbon dioxide absorbent"
+      },
+      "source": "scale:commons/us2281228a/claim/other-absorbents",
+      "target": "scale:commons/us2281228a/species/isopropyl-alcohol"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/43",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:82c915e7f69aa5ee102c471b581d5720e7dd9fd836c917a2bf45dda710be1f21 chars:45",
+            "passage": "us2281228a/p4/8",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "role": "carbon dioxide absorbent"
+      },
+      "source": "scale:commons/us2281228a/claim/other-absorbents",
+      "target": "scale:commons/us2281228a/species/isopropyl-ether"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/44",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:ce313c730e4749848b803265f82a2a0e5e42149071a6aa7a1403a25cab24975a chars:43",
+            "passage": "us2281228a/p4/8",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "role": "carbon dioxide absorbent"
+      },
+      "source": "scale:commons/us2281228a/claim/other-absorbents",
+      "target": "scale:commons/us2281228a/species/petroleum-oil-fractions"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/45",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:ce313c730e4749848b803265f82a2a0e5e42149071a6aa7a1403a25cab24975a chars:43",
+            "passage": "us2281228a/p4/8",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "role": "carbon dioxide absorbent"
+      },
+      "source": "scale:commons/us2281228a/claim/other-absorbents",
+      "target": "scale:commons/us2281228a/species/ethylene-glycol"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/46",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, claim 1",
+            "note": "quote withheld: sha256:91bb05b024afd9e51fafe1df99d0a5cff3a4fc5f644f15ad64b31b8dbbb2afb8 chars:119",
+            "passage": "us2281228a/p4/9",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-1",
+      "target": "scale:commons/us2281228a/catalyst/alkali-free-methanol-catalyst"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/47",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 1",
+            "note": "quote withheld: sha256:c276202340eb8fa866de31ea48e9af3e55c1c9f3cc6d7867fb753fe5ed85d296 chars:87",
+            "passage": "us2281228a/p5/1",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-1",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/48",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4-5, claim 1",
+            "note": "'i.' is the text layer of '1.'; quote withheld: sha256:8b8a3214a5f6784c5bead6c1e5f227c7f7bd0549d4d265b8e023e06a4f13861a chars:37",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-1",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/49",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 2",
+            "note": "quote withheld: sha256:dcc8b61a6bbc3e662bb1b90f25ce9a877203076096db5ff10554457247bb003f chars:129",
+            "passage": "us2281228a/p5/3",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-2",
+      "target": "scale:commons/us2281228a/catalyst/alkali-free-methanol-catalyst"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/5",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:d01de5e642f7525fbaf30d547d6a105e73b013384c445c2444eb365be1a29d61 chars:57",
+            "passage": "us2281228a/p4/3",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "role": "promoter"
+      },
+      "source": "scale:commons/us2281228a/catalyst/zno-promoted-cr-oxide",
+      "target": "scale:commons/us2281228a/species/chromium-oxide"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/50",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 2",
+            "note": "quote withheld: sha256:dcc8b61a6bbc3e662bb1b90f25ce9a877203076096db5ff10554457247bb003f chars:129",
+            "passage": "us2281228a/p5/3",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-2",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/51",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 2",
+            "note": "quote withheld: sha256:34373616e8ae90fc9f2d92c8c3399caf4aa3890d9b73f51378ee6a3e0dc2d867 chars:37",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-2",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/52",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 3",
+            "note": "quote withheld: sha256:193782a7e9f7d1a4a09fd79b8d436a1074d9fa324f73b306ea39edb7cdbb67e5 chars:156",
+            "passage": "us2281228a/p4/9",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-3",
+      "target": "scale:commons/us2281228a/catalyst/alkali-free-methanol-catalyst"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/53",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 3",
+            "note": "quote withheld: sha256:f1db0333321c29a1f9f945417c4ce273daa4755e7dd09e6e5bcd526f7c09d04c chars:61",
+            "passage": "us2281228a/p5/5",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-3",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/54",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 3",
+            "note": "quote withheld: sha256:0d1d92dd956e7a41e34ede21eed6202bec3d7ddefeea502357886fe9998c6f76 chars:37",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-3",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/55",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 4",
+            "note": "quote withheld: sha256:bc05667bbe4b40b44aeb608f12901d2805ea3d6eb9ae65153e4add7172376b81 chars:140",
+            "passage": "us2281228a/p5/6",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-4",
+      "target": "scale:commons/us2281228a/catalyst/zno-promoted-cr-oxide"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/56",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 4",
+            "note": "quote withheld: sha256:bc05667bbe4b40b44aeb608f12901d2805ea3d6eb9ae65153e4add7172376b81 chars:140",
+            "passage": "us2281228a/p5/6",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-4",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/57",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 4",
+            "note": "quote withheld: sha256:d1c53e5c1dcd3cf5e3412d4a81f24a97c86182b0fd858ea3be6f10bc0dbb601c chars:37",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-4",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/58",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 5",
+            "note": "quote withheld: sha256:3d706bf27be8bc79a46c929318efb2adf64f8a70176572651c47d247b10fa4be chars:164",
+            "passage": "us2281228a/p5/5",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-5",
+      "target": "scale:commons/us2281228a/catalyst/alkali-free-methanol-catalyst"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/59",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 5",
+            "note": "quote withheld: sha256:3d706bf27be8bc79a46c929318efb2adf64f8a70176572651c47d247b10fa4be chars:164",
+            "passage": "us2281228a/p5/5",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-5",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/6",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:5dc754e71066d36473ae3f0ca46c8f2fa3fd8cc48d765cf283a7df8628bf0b0e chars:83",
+            "passage": "us2281228a/p4/3",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inhibition_kind": "poison"
+      },
+      "source": "scale:commons/us2281228a/catalyst/zno-promoted-cr-oxide",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/60",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 5",
+            "note": "quote withheld: sha256:1f3b9789b9b416f2a8dbff990cae40ba39dfa3c5df3ad3296470e53de159a71a chars:37",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-5",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/61",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 6",
+            "note": "quote withheld: sha256:e1d43f183c35beab3cb6586e8593943ff1b2dfcb49fa848356f443b9e1271a00 chars:114",
+            "passage": "us2281228a/p5/11",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-6",
+      "target": "scale:commons/us2281228a/catalyst/alkali-free-methanol-catalyst"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/62",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 6",
+            "note": "quote withheld: sha256:e1d43f183c35beab3cb6586e8593943ff1b2dfcb49fa848356f443b9e1271a00 chars:114",
+            "passage": "us2281228a/p5/11",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-6",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/63",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5-6, claim 6",
+            "note": "quote withheld: sha256:5769807ef4baeff2e3d18d30b64313c9cadca8160a38949836599886a892a2f8 chars:37",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-6",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/64",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 7",
+            "note": "quote withheld: sha256:d50dbb48a11c3eeb8fb2875f14b90e5c1e65f802edc20705f44e8aaf3f2ff5f2 chars:103",
+            "passage": "us2281228a/p6/2",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-7",
+      "target": "scale:commons/us2281228a/catalyst/alkali-free-methanol-catalyst"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/65",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 7",
+            "note": "quote withheld: sha256:d50dbb48a11c3eeb8fb2875f14b90e5c1e65f802edc20705f44e8aaf3f2ff5f2 chars:103",
+            "passage": "us2281228a/p6/2",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-7",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/66",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 7",
+            "note": "quote withheld: sha256:1e01598cadf5a4e7a2ad49afe9d56ea67879699929bf846bcdf4ee6da0159895 chars:37",
+            "passage": "us2281228a/p6/1",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-7",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/67",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 8",
+            "note": "quote withheld: sha256:8526aeededa73114f8c662295f4ec161da9c3f82b0523afe6ac9c32fd261781f chars:118",
+            "passage": "us2281228a/p6/4",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-8",
+      "target": "scale:commons/us2281228a/catalyst/alkali-free-methanol-catalyst"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/68",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 8",
+            "note": "quote withheld: sha256:8526aeededa73114f8c662295f4ec161da9c3f82b0523afe6ac9c32fd261781f chars:118",
+            "passage": "us2281228a/p6/4",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-8",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/69",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 8",
+            "note": "'methano' reads 'methanol'; quote withheld: sha256:6c25854b342f74ee85dfeb6f580f229548cc22fbb9a9ec5938c1916718c5cb9b chars:36",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-8",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/7",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:c7d1dffa6709a1ff157719fec4573600574426cc9a609ff11162cc86fcc0c85f chars:61",
+            "passage": "us2281228a/p4/3",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/catalyst/zno-promoted-cr-oxide",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/70",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 9",
+            "note": "quote withheld: sha256:ce9fec3a76922b0d4727158fd0dc314d155a5f447234c71676e47c9661a87755 chars:160",
+            "passage": "us2281228a/p6/5",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-9",
+      "target": "scale:commons/us2281228a/catalyst/alkali-free-methanol-catalyst"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/71",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 9",
+            "note": "quote withheld: sha256:ce9fec3a76922b0d4727158fd0dc314d155a5f447234c71676e47c9661a87755 chars:160",
+            "passage": "us2281228a/p6/5",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-9",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/72",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 9",
+            "note": "quote withheld: sha256:21e6367d59296ab5898836c1f3bfadc7b11bf60e54c4276d8234493cfc2d2c55 chars:37",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-9",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/73",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 10",
+            "note": "'Juid' reads 'liquid'; quote withheld: sha256:220f508ea4987029c50c5c957ea99479470be87d39b1c06102aa178775ea6674 chars:141",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-10",
+      "target": "scale:commons/us2281228a/catalyst/alkali-free-methanol-catalyst"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/74",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 10",
+            "note": "'Juid' reads 'liquid'; quote withheld: sha256:220f508ea4987029c50c5c957ea99479470be87d39b1c06102aa178775ea6674 chars:141",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-10",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/75",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 10",
+            "note": "quote withheld: sha256:c2a47f2bc8878c3bd61c00f1e3e83972face171a28ea7df218082a5e2b02900b chars:38",
+            "passage": "us2281228a/p6/6",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2281228a/claim/patent-claim-10",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/8",
+      "type": "COMPARED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:36d1d901d58abfc08eec62d2a76f1caa50304b367934d2ff97ad88aceefe057d chars:172",
+            "passage": "us2281228a/p4/3",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "note": "more subject to CO2 poisoning than methanol catalysts in general"
+      },
+      "source": "scale:commons/us2281228a/catalyst/zno-promoted-cr-oxide",
+      "target": "scale:commons/us2281228a/catalyst/alkali-free-methanol-catalyst"
+    },
+    {
+      "id": "scale:commons/us2281228a/link/9",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:34778497e08bf6d50dc6ace91162e73132bbae61316e77b2312a5d5e86f0d896 chars:113",
+            "passage": "us2281228a/p2/2",
+            "source": "scale:commons/source/us2281228a"
+          }
+        ],
+        "inhibition_kind": "poison",
+        "note": "cited from the art, not this patent's finding"
+      },
+      "source": "scale:commons/us2281228a/catalyst/catalysts-in-the-art",
+      "target": "scale:commons/us2281228a/species/metal-carbonyls"
+    },
+    {
+      "id": "scale:commons/us2281228a/reactor/gas-circulatory-system/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/reactor/gas-circulatory-system",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/species/alkali-alkaline-earth-oxides-salts/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/species/alkali-alkaline-earth-oxides-salts",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/species/chromium-oxide/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/species/chromium-oxide",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/species/ethylene-glycol/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/species/ethylene-glycol",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/species/isopropyl-alcohol/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/species/isopropyl-alcohol",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/species/isopropyl-ether/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/species/isopropyl-ether",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/species/metal-carbonyls/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/species/metal-carbonyls",
+      "target": "scale:commons/source/us2281228a"
+    },
+    {
+      "id": "scale:commons/us2281228a/species/petroleum-oil-fractions/reported-in/us2281228a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2281228a/species/petroleum-oil-fractions",
+      "target": "scale:commons/source/us2281228a"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/us2281228a"
+}

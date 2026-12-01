@@ -1,0 +1,3348 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/source/us1844129a",
+      "label": "Source",
+      "props": {
+        "name": "Production of methanol and other carbon compounds and catalytic agents for use &hellip;",
+        "kind": "patent",
+        "date_basis": "granted",
+        "description": "Published 1932-02-09 (grant date printed on the patent (agrees with the USPTO issue-year table)); in scope: before the 1966-01-01 cutoff. Text: 3 pages ocr (tesseract 5.5.3 (eng, 300 dpi, 2 columns)). Text not redistributed.",
+        "identifiers": {
+          "patent": "US1844129A"
+        },
+        "licence": "US patent; not subject to copyright",
+        "origin": "curated",
+        "published_on": "1932-02-09",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "Production of methanol and other carbon compounds and catalytic agents for use &hellip;",
+        "url": "https://patents.google.com/patent/US1844129A",
+        "year": 1932
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/catalyst/coprecipitated-or-triturated-oxides",
+      "label": "Catalyst",
+      "props": {
+        "name": "mixtures of the oxides prepared by co-precipitation or trituration",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:085fc05abb0701ef7bbda85736dda542c3c486551ba5a03121855208f7cf66f7 chars:189",
+            "passage": "us1844129a/p1/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/catalyst/example-1",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example 1: fused CuO + MnO2 (10-11 : 1.5-3 parts), reduced",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:3dc73f46e1cfeb50578c30d205182108d091f06abab239e693e41b301bfc4628 chars:119",
+            "passage": "us1844129a/p2/3",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "continues 'allowed to cool and crushed to suitable size'; quote withheld: sha256:7c77ee35c810d0632e3c1fd76b8c79fb2834eec2da371b68765b42d62f5a2f25 chars:18",
+            "passage": "us1844129a/p2/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "generality": "particular"
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/catalyst/example-2",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example 2: fused CuO + ZnO (90 : 10 parts), reduced",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "preceded by 'Haample 2.—An intimate mixture' (Example 2); continues 'ten parts of pure zinc oxide is fused'; quote withheld: sha256:65338fca62f98c926a556b5d309aab514eb8d419f62457b43bebf1ab4984ee4e chars:38",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "line number '95' removed; quote withheld: sha256:95dafae2f63f8b89612ceb2877bf5f875d9170ca56e225de7b50d1f3ca50b5d1 chars:38",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "generality": "particular"
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/catalyst/fused-cu-mn-oxide",
+      "label": "Catalyst",
+      "props": {
+        "name": "reduced fused mixture of copper oxide and manganese oxide (claims 2, 4, 6, 8)",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 2",
+            "note": "quote withheld: sha256:534860362140771bfee209389424674ccc03eff0b7a30f9c40e88d73e41000b5 chars:36",
+            "passage": "us1844129a/p3/3",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 2",
+            "note": "quote withheld: sha256:754dc4ba14a20fc3d7069bf4847a9e63150522b9acb1bbb4902d121f57ef3bf8 chars:35",
+            "passage": "us1844129a/p3/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed",
+      "label": "Catalyst",
+      "props": {
+        "name": "reduced fused mixture of copper oxide and oxides of Mn, W, Zn, Cd or Mo (generic)",
+        "catalyst_family": "mixed_oxide",
+        "description": "prepared by fusing and subsequently reducing a mixture of copper oxide and one or more oxides of manganese, tungsten, zinc, cadmium and molybdenum",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues '(line 50) ing and subsequently reducing a mixture of copper oxide and one or more of the oxides'; quote withheld: sha256:9924906f3fa8a5d8d525655f70fc7e0b377c983c1fe07ea9cfb4915746f8e965 chars:37",
+            "passage": "us1844129a/p1/3",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:4846816f92ff1b7174c69fe0f3e2dbbcd5243b42d2e2d7c26dd1bb120a9340fe chars:34",
+            "passage": "us1844129a/p1/3",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues 'sten, zinc, cadmium and molybdenum'; quote withheld: sha256:4b29486d56a432585c2bf53f7cf91fd0eaebc854b91ece8f2f3afc5d637dda95 chars:34",
+            "passage": "us1844129a/p1/4",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b6ced3a9402054597c7ccee120e7a81b085a2bb475318e0e79ba7a08e797c27f chars:31",
+            "passage": "us1844129a/p1/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/catalyst/fused-oxides-without-cuo",
+      "label": "Catalyst",
+      "props": {
+        "name": "fused oxides without copper oxide",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues 'without the inclusion of copper oxide'; quote withheld: sha256:17105f15e43f83b83face57ad24fadb14536a588696b6f79d86a513e79417e4e chars:38",
+            "passage": "us1844129a/p1/4",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:641bd2ee605ac273003e87c7b510a3dbf2ce9ef4a2b3d17b7c7a238d07850a2f chars:33",
+            "passage": "us1844129a/p1/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/catalyst/named-elements-alone",
+      "label": "Catalyst",
+      "props": {
+        "name": "any of manganese, tungsten, zinc, cadmium, molybdenum alone",
+        "catalyst_family": "not_reported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:085fc05abb0701ef7bbda85736dda542c3c486551ba5a03121855208f7cf66f7 chars:189",
+            "passage": "us1844129a/p1/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/catalyst/pure-copper",
+      "label": "Catalyst",
+      "props": {
+        "name": "pure copper",
+        "catalyst_family": "metal",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:53b18aae7ab741e3978737102d64fc04edec5a7cccf02b66056986726788febb chars:119",
+            "passage": "us1844129a/p1/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/activity-per-volume",
+      "label": "Claim",
+      "props": {
+        "name": "high activity per unit volume is important under high pressure",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues 'the highest possible activity per unit volume'; quote withheld: sha256:7d0c2b16da410584fef2092c9b52d2e7759c37e09c2066dc18774b1b626cc79b chars:77",
+            "passage": "us1844129a/p1/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Because vessel wall strength is harder to maintain as the catalyst container diameter increases, and high-pressure equipment is costly, a catalyst with the highest possible activity per unit volume should be selected."
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/avoid-iron-group",
+      "label": "Claim",
+      "props": {
+        "name": "avoid iron, nickel and cobalt in catalyst and gases",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "continues 'be taken for avoiding the presence of metals of the iron group (iron, nickel and cobalt) in the catalyst and in the gases that are to react'; quote withheld: sha256:1e043d10bb3e900ed9b8a39341bea24852e3857303e41b97869096a5e480e03c chars:39",
+            "passage": "us1844129a/p2/7",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "part of 'avoiding the presence of metals of the iron group (iron, nickel and cobalt) in the catalyst and in the gases that are to react'; quote withheld: sha256:7f245abd517d60fc1bb6359a8059c8e41b3b3704e0f88d04529bb0d17ba61388 chars:36",
+            "passage": "us1844129a/p2/7",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:2b37b31a2863f012a17fdc40e92d4c791b8b8bd4e8731f70ec91a603a8ede287 chars:41",
+            "passage": "us1844129a/p2/7",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "In synthesizing methanol it is recommended that precautions be taken to avoid the presence of metals of the iron group (iron, nickel and cobalt) in the catalyst and in the reacting gases."
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/cost-reproducibility",
+      "label": "Claim",
+      "props": {
+        "name": "cheaper and more reproducible than precipitated catalysts",
+        "claim_kind": "comparison",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a6903a8969a40191eccf9885a3f5a642fbc759b3dc9928946cf738a674912455 chars:72",
+            "passage": "us1844129a/p1/6",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:3e2508bb5eb95441ba7971a6b43b06059cb4ef8272fedaba2133e7907bb8e102 chars:53",
+            "passage": "us1844129a/p1/6",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:3d967ab068caeaf89c2c47e820a0826a0a20a6e66a1c5b354ff445bd7b3530d0 chars:62",
+            "passage": "us1844129a/p1/6",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The catalysts can be made much more cheaply than by precipitation methods, and any one catalyst can be duplicated readily in composition and activity, whereas with precipitated catalysts composition, particle size and form, and hence activity, are practically impossible of exact control."
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/example-2-use",
+      "label": "Claim",
+      "props": {
+        "name": "Example 2 catalyst usable for methanol at 400 atm, 300-400 °C",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "quote withheld: sha256:f07cded9e18cc6e478a822fe6d026f48adf3f21bed84ae27f8fc61ee8525499a chars:139",
+            "passage": "us1844129a/p2/5",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "quote withheld: sha256:5b1d4332a1aef9d32773a19cd2c2b4969c7192045c4eb4a6c8d42fbd0046abef chars:58",
+            "passage": "us1844129a/p2/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "no result is reported for Example 2, so it is not recorded as a test",
+        "statement": "The Example 2 catalyst can be used for methanol production by passing hydrogen and carbon monoxide over it at 400 atmospheres, a space velocity of 100,000 to 150,000 and 300° to 400° C."
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/fused-reduced-catalyst",
+      "label": "Claim",
+      "props": {
+        "name": "catalysts by fusing and reducing copper oxide with oxides of Mn, W, Zn, Cd, Mo",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues '(line 50) ing and subsequently reducing a mixture of copper oxide and one or more of the oxides'; quote withheld: sha256:9924906f3fa8a5d8d525655f70fc7e0b377c983c1fe07ea9cfb4915746f8e965 chars:37",
+            "passage": "us1844129a/p1/3",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:4846816f92ff1b7174c69fe0f3e2dbbcd5243b42d2e2d7c26dd1bb120a9340fe chars:34",
+            "passage": "us1844129a/p1/3",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b6ced3a9402054597c7ccee120e7a81b085a2bb475318e0e79ba7a08e797c27f chars:31",
+            "passage": "us1844129a/p1/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Improved catalysts for gas-phase reactions are prepared by fusing and subsequently reducing a mixture of copper oxide and one or more of the oxides of manganese, tungsten, zinc, cadmium and molybdenum."
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/high-co-heat",
+      "label": "Claim",
+      "props": {
+        "name": "more CO: more vigorous reaction, heat must be dissipated to avoid damage and methanation",
+        "claim_kind": "causal",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d72ac9db2574027804e3055c35a8929af9ea4a650fb2796fc6ea9c4b8c1c2804 chars:137",
+            "passage": "us1844129a/p2/2",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:aac86ea4cf16fcd27b35b4ce1451e91d1beb0cee29d6b9cac7b25c231506bd75 chars:95",
+            "passage": "us1844129a/p2/2",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "With relatively higher proportions of carbon monoxide the reaction proceeds more vigorously and more heat is evolved, so provision must be made for heat dissipation so that the catalyst is not damaged by overheating and undesirable side reactions such as methanation are avoided."
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/low-co-gas",
+      "label": "Claim",
+      "props": {
+        "name": "gas with only 3-15% CO can be used",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "continues 'latter is relatively low, for example, between 3and 15%'; quote withheld: sha256:726fb60184378083615343e5cfdf05680c7ac431d93e279d4b5f58935bc18f60 chars:36",
+            "passage": "us1844129a/p2/2",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:87798a078b1ade558a37b1593b2487bdd8f9c95960398b553ab1b2aefc32dbee chars:48",
+            "passage": "us1844129a/p2/2",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The catalysts are not limited to gas of a particular composition; methanol can be synthesized from mixtures of hydrogen and carbon monoxide in which the carbon monoxide is relatively low, for example between 3 and 15%."
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/methanol-condensation",
+      "label": "Claim",
+      "props": {
+        "name": "above 200 atm methanol condenses nearly completely by water cooling",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "continues 'completely condense methanol from the gases by cooling with water at ordinary temperature'; quote withheld: sha256:9713ad510e7928d158ef9b2a6ef6cb3b670c39ccced33e8e6a3a8c4caea24e42 chars:37",
+            "passage": "us1844129a/p3/2",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:f7fc625c41ac55d9590025b429f1fdca445026ae885f5b1c836fbc8b327ded4c chars:78",
+            "passage": "us1844129a/p3/2",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "At pressures above 200 atmospheres methanol can be practically completely condensed from the gases by cooling with water at ordinary temperature."
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/other-combinations",
+      "label": "Claim",
+      "props": {
+        "name": "two or more promoter elements with copper can be combined similarly",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1207aa928b236049f68506884d8aa4276fa103e02be8d97d18651a71c32654dc chars:115",
+            "passage": "us1844129a/p2/6",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Catalysts containing two or more of the mentioned elements in combination with copper can be prepared similarly by combining their oxides and have the same desirable characteristics for gas-phase reactions including methanol synthesis."
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/patent-claim-1",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 1",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 1",
+            "note": "'i. he' = 1. The; quote withheld: sha256:12ae00ca1f19ce7b750bfaa7be9abd129513a5d945438cadb718d5946b5e624c chars:32",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 1: passing CO and H2 over a heated catalyst consisting of the reduction product of a fused mixture of copper oxide and an oxide of one of manganese, tungsten, zinc, cadmium and molybdenum, to manufacture oxygenated hydrocarbons."
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/patent-claim-3",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 3",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 3",
+            "note": "quote withheld: sha256:6e9142abd1718bbb8b86f78d7c886613ced35c5e1875e0a3a16304f87982c92d chars:109",
+            "passage": "us1844129a/p3/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 3: manufacturing methanol over the claim-1 catalyst at a catalyst temperature of 250° to 500° C."
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/patent-claim-4",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 4",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 4",
+            "note": "quote withheld: sha256:67bdbf4c136335f31b972d6da3311b91f5a709c014e7d7e59661614b59bc5205 chars:35",
+            "passage": "us1844129a/p3/4",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 3, left column, claim 4",
+            "note": "the page image prints '250° to 500° C.' (OCR text '250° to 800° Ch'); statement corrected 2026-09-29; transcription withheld: sha256:c8fa397f24c4e9c302e50543d665a66d4ea2ab81f0dbcdabba8f39691992c5fa chars:84",
+            "reading": "vision_ocr",
+            "region": [
+              0,
+              0.875,
+              0.42,
+              0.918
+            ],
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 4: manufacturing methanol by passing a gaseous mixture containing carbon monoxide and hydrogen over a heated catalyst consisting of the reduction product of a fused mixture of copper oxide and manganese oxide, the temperature of said catalyst being within the range of 250° to 500° C."
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/patent-claim-5",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 5",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 5",
+            "note": "quote withheld: sha256:84cdf152fe30b141423f9cbe8bb007c1efa3b8fed938698c5af56060a981a837 chars:70",
+            "passage": "us1844129a/p3/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 5: oxygenated hydrocarbons over the claim-1 catalyst at 400 to 1000 atmospheres."
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/patent-claim-7",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 7",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "claim 7 (printed '- 1.'); quote withheld: sha256:eddda64c14fff8894d1283ee7623bf925e9890ee2e9e046bac0d488059d87ff4 chars:74",
+            "passage": "us1844129a/p3/6",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 7: methanol at 400 to 1000 atmospheres and 250° to 500° C over the claim-1 catalyst."
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/patent-claim-8",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 8",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 8",
+            "note": "quote withheld: sha256:b11cce24d60691df9857ee680d6679651dbb642932d0642e6c284bc65d33cc09 chars:35",
+            "passage": "us1844129a/p3/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 8: methanol at 400 to 1000 atmospheres and 250° to 500° C over reduced fused copper oxide and manganese oxide."
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/physical-form",
+      "label": "Claim",
+      "props": {
+        "name": "harder, more coherent, less disintegration",
+        "claim_kind": "comparison",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:90605df7263605ab0101ce755065143e4b44c4e82245370cf9397495b08a5b3a chars:102",
+            "passage": "us1844129a/p1/6",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The improved catalysts are harder and more coherent than known catalysts, so there is less disintegration in handling and use than with friable catalysts that may be carried away and stop the gas conduits."
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/preferred-conditions",
+      "label": "Claim",
+      "props": {
+        "name": "preferred methanol synthesis: 400-1000 atm, 250-500 °C",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:4a6a1b93ea6a700cc3866776e58720b4376fd3aec2ce24567f1d8812b9d67407 chars:103",
+            "passage": "us1844129a/p2/1",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Methanol synthesis with the described catalysts is preferably carried out at 400 to 1000 atmospheres and 250° to 500° C."
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/pure-copper-insignificant",
+      "label": "Claim",
+      "props": {
+        "name": "pure copper gives insignificant oxygenated hydrocarbons",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:53b18aae7ab741e3978737102d64fc04edec5a7cccf02b66056986726788febb chars:119",
+            "passage": "us1844129a/p1/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "In the synthesis of oxygenated hydrocarbons from carbon monoxide and hydrogen pure copper gives, under even the most favorable conditions, but insignificant quantities of oxygenated hydrocarbons."
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/remove-sulphur",
+      "label": "Claim",
+      "props": {
+        "name": "gases should be freed from sulphur compounds",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:dc81608bf925ac5ba10c045fcef01794c9ac2c8504f3eca29293cce23f8ea0a0 chars:129",
+            "passage": "us1844129a/p2/7",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The gases should be freed from impurities likely to deleteriously affect the catalyst, of which sulphur compounds are the most commonly encountered; they may be removed preliminarily by well understood treatment."
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/superior-activity",
+      "label": "Claim",
+      "props": {
+        "name": "activity superior to the single elements, co-precipitated or triturated mixtures and copper-free fused oxides",
+        "claim_kind": "comparison",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:085fc05abb0701ef7bbda85736dda542c3c486551ba5a03121855208f7cf66f7 chars:189",
+            "passage": "us1844129a/p1/4",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues 'without the inclusion of copper oxide'; quote withheld: sha256:17105f15e43f83b83face57ad24fadb14536a588696b6f79d86a513e79417e4e chars:38",
+            "passage": "us1844129a/p1/4",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:7ce7c9495e5afeff6a334ce2acf9621d4e8cef56dff6318e4616b014b9d65344 chars:71",
+            "passage": "us1844129a/p1/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The catalysts have an activity distinctly superior to any of the named elements alone, to mixtures of them prepared by co-precipitation or trituration of the oxides, or to catalysts prepared by fusing the oxides without copper oxide; superior activity meaning a higher hourly yield at a given gas flow."
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/feed/example-1",
+      "label": "Feed",
+      "props": {
+        "name": "H2 + CO, volume ratio 20:1",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:92dda1ccc8f947e1009d43ce18d70044c505d67596919c72e255b82e081aee05 chars:147",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "generality": "particular",
+        "ratios": {
+          "h2_co_ratio": {
+            "status": "present",
+            "as_reported": "volume ratio of twenty to one",
+            "basis": "volume",
+            "unit": "1",
+            "value": 20
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/feed/example-2",
+      "label": "Feed",
+      "props": {
+        "name": "H2 + CO (Example 2; proportions not stated)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "'70' is a line number; quote withheld: sha256:312e12e1daf9689bfda16b49f90455e9384500435ce5df56fd409b481cddad03 chars:188",
+            "passage": "us1844129a/p2/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "generality": "particular"
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/hypothesis/lower-active-oxide",
+      "label": "Hypothesis",
+      "props": {
+        "name": "reduction may yield a lower, especially active oxide working with activated copper",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "continues 'conjunction with the activated copper with which it is associated forms a mass peculiarly adapted for the catalytic production of oxygenated hydrocarbons'; quote withheld: sha256:40331b92e63963a0b2df727afe9293d8b4edd22aee237784998dccc124b36095 chars:77",
+            "passage": "us1844129a/p2/8",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:cbd266b57eaaa1318cc6cf84a328f6eae8426d54f0fe5e2aef38c6b3e7deee54 chars:65",
+            "passage": "us1844129a/p2/8",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "hypothesis_kind": "mechanistic",
+        "hypothesis_status": "proposed",
+        "statement": "It may be that in some cases the reduction yields a lower and especially active oxide which, in conjunction with the activated copper, forms a mass peculiarly adapted for producing oxygenated hydrocarbons; the patentee offers no theory."
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/preparation/example-1",
+      "label": "Preparation",
+      "props": {
+        "name": "fusion of cupric oxide and manganese dioxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:3dc73f46e1cfeb50578c30d205182108d091f06abab239e693e41b301bfc4628 chars:119",
+            "passage": "us1844129a/p2/3",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "continues 'allowed to cool and crushed to suitable size'; quote withheld: sha256:7c77ee35c810d0632e3c1fd76b8c79fb2834eec2da371b68765b42d62f5a2f25 chars:18",
+            "passage": "us1844129a/p2/3",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:808ea89cd969a7018a1c690fff649d2f82552593c26816a56077874c00e5895c chars:38",
+            "passage": "us1844129a/p2/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "method": "fusion",
+        "steps": [
+          "prepare an intimate mixture of ten to eleven parts of pure cupric oxide and one and one-half to three parts of pure manganese dioxide",
+          "the mixture is fused, allowed to cool and crushed to suitable size"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/preparation/example-2",
+      "label": "Preparation",
+      "props": {
+        "name": "fusion of cupric oxide and zinc oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "preceded by 'Haample 2.—An intimate mixture' (Example 2); continues 'ten parts of pure zinc oxide is fused'; quote withheld: sha256:65338fca62f98c926a556b5d309aab514eb8d419f62457b43bebf1ab4984ee4e chars:38",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "line number '95' removed; quote withheld: sha256:95dafae2f63f8b89612ceb2877bf5f875d9170ca56e225de7b50d1f3ca50b5d1 chars:38",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "quote withheld: sha256:aa8da7a92bff7bd82312da04e01b021cce368dea286e15f4c83be947c73175d7 chars:42",
+            "passage": "us1844129a/p2/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "method": "fusion",
+        "steps": [
+          "an intimate mixture of ninety parts of pure cupric oxide and ten parts of pure zinc oxide is fused",
+          "allowed to cool and crushed and screened to suitable size"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/reaction/methanation-side-reaction",
+      "label": "Reaction",
+      "props": {
+        "name": "methanation (undesirable side reaction)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:aac86ea4cf16fcd27b35b4ce1451e91d1beb0cee29d6b9cac7b25c231506bd75 chars:95",
+            "passage": "us1844129a/p2/2",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "generality": "kind",
+        "note": "no equation given"
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/reaction/oxygenated-hydrocarbon-synthesis",
+      "label": "Reaction",
+      "props": {
+        "name": "synthesis of oxygenated hydrocarbons (methanol and homologues) from CO and H2",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:f2361fdbe927959174e3066bd2871f25403e986f648c4c29d9f5e2f7e461475e chars:112",
+            "passage": "us1844129a/p1/1",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/sample/example-1",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Example 1 crushed fused catalyst",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "continues 'allowed to cool and crushed to suitable size'; quote withheld: sha256:7c77ee35c810d0632e3c1fd76b8c79fb2834eec2da371b68765b42d62f5a2f25 chars:18",
+            "passage": "us1844129a/p2/3",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:808ea89cd969a7018a1c690fff649d2f82552593c26816a56077874c00e5895c chars:38",
+            "passage": "us1844129a/p2/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "preparation_status": "prepared",
+        "sample_kind": "granules"
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/sample/example-2",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Example 2 crushed and screened fused catalyst",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "quote withheld: sha256:aa8da7a92bff7bd82312da04e01b021cce368dea286e15f4c83be947c73175d7 chars:42",
+            "passage": "us1844129a/p2/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "preparation_status": "prepared",
+        "sample_kind": "granules"
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/species/copper-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "copper oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:4846816f92ff1b7174c69fe0f3e2dbbcd5243b42d2e2d7c26dd1bb120a9340fe chars:34",
+            "passage": "us1844129a/p1/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "note": "oxidation state not stated in the general teaching and claims"
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/species/higher-homologues-of-methanol",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "higher homologues of methanol",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:f4bea733adae3fa2a0bd071b112fee972ecbaed2c8b29a969b778e293ab64970 chars:70",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "generality": "kind",
+        "species_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/species/manganese-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "manganese oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 2",
+            "note": "quote withheld: sha256:754dc4ba14a20fc3d7069bf4847a9e63150522b9acb1bbb4902d121f57ef3bf8 chars:35",
+            "passage": "us1844129a/p3/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "note": "oxidation state not stated"
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/species/oxide-of-mn-w-zn-cd-mo",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "oxide of one or more of manganese, tungsten, zinc, cadmium and molybdenum",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:4846816f92ff1b7174c69fe0f3e2dbbcd5243b42d2e2d7c26dd1bb120a9340fe chars:34",
+            "passage": "us1844129a/p1/3",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b6ced3a9402054597c7ccee120e7a81b085a2bb475318e0e79ba7a08e797c27f chars:31",
+            "passage": "us1844129a/p1/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "generality": "kind",
+        "species_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/species/sulphur-compounds",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "compounds of sulphur",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:dc81608bf925ac5ba10c045fcef01794c9ac2c8504f3eca29293cce23f8ea0a0 chars:129",
+            "passage": "us1844129a/p2/7",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "generality": "kind",
+        "species_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/test/example-1",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "Example 1: methanol from H2/CO 20:1 at 900 atm, 250-400 °C",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:710bf97d4647c063f4484911e57b52358a2c36fe75cfefd05f9ceabfa96bf6bc chars:86",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:92dda1ccc8f947e1009d43ce18d70044c505d67596919c72e255b82e081aee05 chars:147",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:62e7e463e9fc52ec62fe34947afaa17311afaa89edd4dcb5eb872f154ed8f973 chars:36",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:f4bea733adae3fa2a0bd071b112fee972ecbaed2c8b29a969b778e293ab64970 chars:70",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "note": "worded as how the catalyst 'may be employed'; the result given is only the product identity",
+        "pressure": {
+          "status": "present",
+          "as_reported": "900 atmospheres",
+          "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "atm",
+          "value": 900
+        },
+        "results": {
+          "principal_product": {
+            "status": "present",
+            "as_reported": "The principal product is methanol, which is associated with some of its higher homo-",
+            "text_value": "methanol, associated with some of its higher homologues"
+          }
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "100,000 to 150,000",
+          "lower": 100000,
+          "note": "no unit printed; the source does not define its space velocity (no volumes of gas per volume, or per mass, of catalyst stated) (re-read for scale-catal 0.8.2, 2026-11-20); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "not stated",
+          "upper": 150000
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "250° to 400° C.",
+          "lower": 250,
+          "unit": "°C",
+          "upper": 400
+        },
+        "temperature_measured_at": "not_reported",
+        "test_kind": "activity",
+        "test_label": "Example 1"
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/test/example-2",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "Example 2: methanol from H2 + CO over fused CuO-ZnO at 400 atm, 300-400 °C",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "'70' is a line number; quote withheld: sha256:312e12e1daf9689bfda16b49f90455e9384500435ce5df56fd409b481cddad03 chars:188",
+            "passage": "us1844129a/p2/5",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "quote withheld: sha256:5b1d4332a1aef9d32773a19cd2c2b4969c7192045c4eb4a6c8d42fbd0046abef chars:58",
+            "passage": "us1844129a/p2/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "note": "added 2026-09-29 as the patent's Example 2 (conditions as printed, worded as how the catalyst 'can be used likewise'); no result is printed",
+        "pressure": {
+          "status": "present",
+          "as_reported": "400 atmospheres",
+          "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "atm",
+          "value": 400
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "100,000 to 150,000",
+          "lower": 100000,
+          "note": "no unit printed; the source does not define its space velocity (no volumes of gas per volume, or per mass, of catalyst stated) (re-read for scale-catal 0.8.2, 2026-11-20); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "not stated",
+          "upper": 150000
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "between 300° and 400° C.",
+          "lower": 300,
+          "unit": "°C",
+          "upper": 400
+        },
+        "temperature_measured_at": "not_reported",
+        "test_kind": "activity",
+        "test_label": "Example 2"
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/treatment/example-1",
+      "label": "Treatment",
+      "props": {
+        "name": "slow reduction in pure hydrogen, 150-350 °C, atmospheric pressure (Example 1)",
+        "atmosphere": "a current of pure hydrogen",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:7b46c140de4b89f2b84ac960a9043230baaa540f1d5eb61a352f1f2f7f423536 chars:101",
+            "passage": "us1844129a/p2/3",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:18c570059ee34364a2984b8644a256bf5f83b031f39314cb2a4dcad3ac6c8f3f chars:45",
+            "passage": "us1844129a/p2/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "method": "reduced slowly and with care because the reduction is exothermic",
+        "pressure": {
+          "status": "present",
+          "as_reported": "atmospheric pres- sure",
+          "note": "printed as atmospheric pressure; recorded as 1 atm; the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "unit": "atm",
+          "value": 1
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "150° to 350° C.",
+          "lower": 150,
+          "unit": "°C",
+          "upper": 350
+        },
+        "treatment_kind": "reduction"
+      }
+    },
+    {
+      "id": "scale:commons/us1844129a/treatment/example-2",
+      "label": "Treatment",
+      "props": {
+        "name": "slow reduction in pure hydrogen, 150-350 °C, atmospheric pressure (Example 2)",
+        "atmosphere": "pure hydrogen",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "quote withheld: sha256:5d5b8eecb5275db4f6a76525e56fd8a9bd982c4148613f02a858bfaa8b9bc1b2 chars:94",
+            "passage": "us1844129a/p2/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "pressure": {
+          "status": "present",
+          "as_reported": "atmos- pheric pressure",
+          "note": "printed as atmospheric pressure; recorded as 1 atm; the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "unit": "atm",
+          "value": 1
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "150° to 350° C.",
+          "lower": 150,
+          "unit": "°C",
+          "upper": 350
+        },
+        "treatment_kind": "reduction"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/reaction/co-hydrogenation-to-methanol/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/source/us1844129a/assignee",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "role": "assignee"
+      },
+      "source": "scale:commons/source/us1844129a",
+      "target": "scale:commons/institution/du-pont"
+    },
+    {
+      "id": "scale:commons/us1844129a/catalyst/coprecipitated-or-triturated-oxides/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/catalyst/coprecipitated-or-triturated-oxides",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/catalyst/example-1/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/catalyst/example-1",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/catalyst/example-2/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/catalyst/example-2",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/catalyst/fused-cu-mn-oxide/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/catalyst/fused-cu-mn-oxide",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/catalyst/fused-oxides-without-cuo/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/catalyst/fused-oxides-without-cuo",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/catalyst/named-elements-alone/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/catalyst/named-elements-alone",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/catalyst/pure-copper/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/catalyst/pure-copper",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/activity-per-volume/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/claim/activity-per-volume",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/avoid-iron-group/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/claim/avoid-iron-group",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/cost-reproducibility/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/claim/cost-reproducibility",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/example-2-use/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/claim/example-2-use",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/fused-reduced-catalyst/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/claim/fused-reduced-catalyst",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/high-co-heat/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/claim/high-co-heat",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/low-co-gas/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/claim/low-co-gas",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/methanol-condensation/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/claim/methanol-condensation",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/other-combinations/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/claim/other-combinations",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/patent-claim-1/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/claim/patent-claim-1",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/patent-claim-3/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/claim/patent-claim-3",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/patent-claim-4/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 4",
+          "p. 3, left column, claim 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/claim/patent-claim-4",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/patent-claim-5/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/claim/patent-claim-5",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/patent-claim-7/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 7"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/claim/patent-claim-7",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/patent-claim-8/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 8"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/claim/patent-claim-8",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/physical-form/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/claim/physical-form",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/preferred-conditions/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/claim/preferred-conditions",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/pure-copper-insignificant/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/claim/pure-copper-insignificant",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/remove-sulphur/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/claim/remove-sulphur",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/claim/superior-activity/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/claim/superior-activity",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/feed/example-1/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/feed/example-1",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/feed/example-2/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/feed/example-2",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/hypothesis/lower-active-oxide/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/hypothesis/lower-active-oxide",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/1",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:4846816f92ff1b7174c69fe0f3e2dbbcd5243b42d2e2d7c26dd1bb120a9340fe chars:34",
+            "passage": "us1844129a/p1/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed",
+      "target": "scale:commons/us1844129a/species/copper-oxide"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/10",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "continues 'for the synthesis of methanol from gaseous mixtures containing hydrogen and carbon monoxide'; quote withheld: sha256:104764264ad82281571be03fde7f6ab0ad05a1bef1da425469d70f59f5b83115 chars:38",
+            "passage": "us1844129a/p2/1",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/11",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 1",
+            "note": "'i. he' = 1. The; continues 'ated hydrocarbons, which comprises passing a gaseous mixture containing carbon monoxide and hydrogen over a heated catalyst'; quote withheld: sha256:12ae00ca1f19ce7b750bfaa7be9abd129513a5d945438cadb718d5946b5e624c chars:32",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed",
+      "target": "scale:commons/us1844129a/reaction/oxygenated-hydrocarbon-synthesis"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/12",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:dc81608bf925ac5ba10c045fcef01794c9ac2c8504f3eca29293cce23f8ea0a0 chars:129",
+            "passage": "us1844129a/p2/7",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "inhibition_kind": "not_stated"
+      },
+      "source": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed",
+      "target": "scale:commons/us1844129a/species/sulphur-compounds"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/16",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues '(line 50) ing and subsequently reducing a mixture of copper oxide and one or more of the oxides'; quote withheld: sha256:9924906f3fa8a5d8d525655f70fc7e0b377c983c1fe07ea9cfb4915746f8e965 chars:37",
+            "passage": "us1844129a/p1/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/fused-reduced-catalyst",
+      "target": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/17",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:085fc05abb0701ef7bbda85736dda542c3c486551ba5a03121855208f7cf66f7 chars:189",
+            "passage": "us1844129a/p1/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/superior-activity",
+      "target": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/18",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:085fc05abb0701ef7bbda85736dda542c3c486551ba5a03121855208f7cf66f7 chars:189",
+            "passage": "us1844129a/p1/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/superior-activity",
+      "target": "scale:commons/us1844129a/catalyst/named-elements-alone"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/19",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:085fc05abb0701ef7bbda85736dda542c3c486551ba5a03121855208f7cf66f7 chars:189",
+            "passage": "us1844129a/p1/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/superior-activity",
+      "target": "scale:commons/us1844129a/catalyst/coprecipitated-or-triturated-oxides"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/2",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b6ced3a9402054597c7ccee120e7a81b085a2bb475318e0e79ba7a08e797c27f chars:31",
+            "passage": "us1844129a/p1/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed",
+      "target": "scale:commons/us1844129a/species/oxide-of-mn-w-zn-cd-mo"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/20",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:085fc05abb0701ef7bbda85736dda542c3c486551ba5a03121855208f7cf66f7 chars:189",
+            "passage": "us1844129a/p1/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/superior-activity",
+      "target": "scale:commons/us1844129a/catalyst/fused-oxides-without-cuo"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/21",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:53b18aae7ab741e3978737102d64fc04edec5a7cccf02b66056986726788febb chars:119",
+            "passage": "us1844129a/p1/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/pure-copper-insignificant",
+      "target": "scale:commons/us1844129a/catalyst/pure-copper"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/22",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:53b18aae7ab741e3978737102d64fc04edec5a7cccf02b66056986726788febb chars:119",
+            "passage": "us1844129a/p1/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/pure-copper-insignificant",
+      "target": "scale:commons/us1844129a/reaction/oxygenated-hydrocarbon-synthesis"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/23",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:90605df7263605ab0101ce755065143e4b44c4e82245370cf9397495b08a5b3a chars:102",
+            "passage": "us1844129a/p1/6",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/physical-form",
+      "target": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/24",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a6903a8969a40191eccf9885a3f5a642fbc759b3dc9928946cf738a674912455 chars:72",
+            "passage": "us1844129a/p1/6",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/cost-reproducibility",
+      "target": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/25",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues 'the highest possible activity per unit volume'; quote withheld: sha256:7d0c2b16da410584fef2092c9b52d2e7759c37e09c2066dc18774b1b626cc79b chars:77",
+            "passage": "us1844129a/p1/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/activity-per-volume",
+      "target": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/26",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:4a6a1b93ea6a700cc3866776e58720b4376fd3aec2ce24567f1d8812b9d67407 chars:103",
+            "passage": "us1844129a/p2/1",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/preferred-conditions",
+      "target": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/27",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:4a6a1b93ea6a700cc3866776e58720b4376fd3aec2ce24567f1d8812b9d67407 chars:103",
+            "passage": "us1844129a/p2/1",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/preferred-conditions",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/28",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "continues 'latter is relatively low, for example, between 3and 15%'; quote withheld: sha256:726fb60184378083615343e5cfdf05680c7ac431d93e279d4b5f58935bc18f60 chars:36",
+            "passage": "us1844129a/p2/2",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/low-co-gas",
+      "target": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/29",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "continues 'latter is relatively low, for example, between 3and 15%'; quote withheld: sha256:726fb60184378083615343e5cfdf05680c7ac431d93e279d4b5f58935bc18f60 chars:36",
+            "passage": "us1844129a/p2/2",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/low-co-gas",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/3",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 2",
+            "note": "quote withheld: sha256:754dc4ba14a20fc3d7069bf4847a9e63150522b9acb1bbb4902d121f57ef3bf8 chars:35",
+            "passage": "us1844129a/p3/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1844129a/catalyst/fused-cu-mn-oxide",
+      "target": "scale:commons/us1844129a/species/copper-oxide"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/30",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d72ac9db2574027804e3055c35a8929af9ea4a650fb2796fc6ea9c4b8c1c2804 chars:137",
+            "passage": "us1844129a/p2/2",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/high-co-heat",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/31",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d72ac9db2574027804e3055c35a8929af9ea4a650fb2796fc6ea9c4b8c1c2804 chars:137",
+            "passage": "us1844129a/p2/2",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/high-co-heat",
+      "target": "scale:commons/us1844129a/reaction/methanation-side-reaction"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/32",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d72ac9db2574027804e3055c35a8929af9ea4a650fb2796fc6ea9c4b8c1c2804 chars:137",
+            "passage": "us1844129a/p2/2",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/high-co-heat",
+      "target": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/33",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:dc81608bf925ac5ba10c045fcef01794c9ac2c8504f3eca29293cce23f8ea0a0 chars:129",
+            "passage": "us1844129a/p2/7",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/remove-sulphur",
+      "target": "scale:commons/us1844129a/species/sulphur-compounds"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/34",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:dc81608bf925ac5ba10c045fcef01794c9ac2c8504f3eca29293cce23f8ea0a0 chars:129",
+            "passage": "us1844129a/p2/7",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/remove-sulphur",
+      "target": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/35",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "continues 'be taken for avoiding the presence of metals of the iron group (iron, nickel and cobalt) in the catalyst and in the gases that are to react'; quote withheld: sha256:1e043d10bb3e900ed9b8a39341bea24852e3857303e41b97869096a5e480e03c chars:39",
+            "passage": "us1844129a/p2/7",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/avoid-iron-group",
+      "target": "scale:commons/species/iron"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/36",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "continues 'be taken for avoiding the presence of metals of the iron group (iron, nickel and cobalt) in the catalyst and in the gases that are to react'; quote withheld: sha256:1e043d10bb3e900ed9b8a39341bea24852e3857303e41b97869096a5e480e03c chars:39",
+            "passage": "us1844129a/p2/7",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/avoid-iron-group",
+      "target": "scale:commons/species/nickel"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/37",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "continues 'be taken for avoiding the presence of metals of the iron group (iron, nickel and cobalt) in the catalyst and in the gases that are to react'; quote withheld: sha256:1e043d10bb3e900ed9b8a39341bea24852e3857303e41b97869096a5e480e03c chars:39",
+            "passage": "us1844129a/p2/7",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/avoid-iron-group",
+      "target": "scale:commons/species/cobalt"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/38",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "continues 'be taken for avoiding the presence of metals of the iron group (iron, nickel and cobalt) in the catalyst and in the gases that are to react'; quote withheld: sha256:1e043d10bb3e900ed9b8a39341bea24852e3857303e41b97869096a5e480e03c chars:39",
+            "passage": "us1844129a/p2/7",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/avoid-iron-group",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/39",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1207aa928b236049f68506884d8aa4276fa103e02be8d97d18651a71c32654dc chars:115",
+            "passage": "us1844129a/p2/6",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/other-combinations",
+      "target": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/4",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 2",
+            "note": "quote withheld: sha256:754dc4ba14a20fc3d7069bf4847a9e63150522b9acb1bbb4902d121f57ef3bf8 chars:35",
+            "passage": "us1844129a/p3/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1844129a/catalyst/fused-cu-mn-oxide",
+      "target": "scale:commons/us1844129a/species/manganese-oxide"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/40",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "continues 'completely condense methanol from the gases by cooling with water at ordinary temperature'; quote withheld: sha256:9713ad510e7928d158ef9b2a6ef6cb3b670c39ccced33e8e6a3a8c4caea24e42 chars:37",
+            "passage": "us1844129a/p3/2",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/methanol-condensation",
+      "target": "scale:commons/species/ch3oh"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/41",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "continues 'conjunction with the activated copper with which it is associated forms a mass peculiarly adapted for the catalytic production of oxygenated hydrocarbons'; quote withheld: sha256:40331b92e63963a0b2df727afe9293d8b4edd22aee237784998dccc124b36095 chars:77",
+            "passage": "us1844129a/p2/8",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/hypothesis/lower-active-oxide",
+      "target": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/42",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 1",
+            "note": "'i. he' = 1. The; quote withheld: sha256:12ae00ca1f19ce7b750bfaa7be9abd129513a5d945438cadb718d5946b5e624c chars:32",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/patent-claim-1",
+      "target": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/43",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 1",
+            "note": "'i. he' = 1. The; quote withheld: sha256:12ae00ca1f19ce7b750bfaa7be9abd129513a5d945438cadb718d5946b5e624c chars:32",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/patent-claim-1",
+      "target": "scale:commons/us1844129a/reaction/oxygenated-hydrocarbon-synthesis"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/46",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 3",
+            "note": "quote withheld: sha256:6e9142abd1718bbb8b86f78d7c886613ced35c5e1875e0a3a16304f87982c92d chars:109",
+            "passage": "us1844129a/p3/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/patent-claim-3",
+      "target": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/47",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 3",
+            "note": "quote withheld: sha256:6e9142abd1718bbb8b86f78d7c886613ced35c5e1875e0a3a16304f87982c92d chars:109",
+            "passage": "us1844129a/p3/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/patent-claim-3",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/48",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 4",
+            "note": "claim 4; the upper temperature is printed '800' by OCR; quote withheld: sha256:67bdbf4c136335f31b972d6da3311b91f5a709c014e7d7e59661614b59bc5205 chars:35",
+            "passage": "us1844129a/p3/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/patent-claim-4",
+      "target": "scale:commons/us1844129a/catalyst/fused-cu-mn-oxide"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/49",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 4",
+            "note": "claim 4; the upper temperature is printed '800' by OCR; quote withheld: sha256:67bdbf4c136335f31b972d6da3311b91f5a709c014e7d7e59661614b59bc5205 chars:35",
+            "passage": "us1844129a/p3/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/patent-claim-4",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/5",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:53b18aae7ab741e3978737102d64fc04edec5a7cccf02b66056986726788febb chars:119",
+            "passage": "us1844129a/p1/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "role": "active_component"
+      },
+      "source": "scale:commons/us1844129a/catalyst/pure-copper",
+      "target": "scale:commons/species/copper"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/50",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 5",
+            "note": "quote withheld: sha256:84cdf152fe30b141423f9cbe8bb007c1efa3b8fed938698c5af56060a981a837 chars:70",
+            "passage": "us1844129a/p3/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/patent-claim-5",
+      "target": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/51",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 5",
+            "note": "quote withheld: sha256:84cdf152fe30b141423f9cbe8bb007c1efa3b8fed938698c5af56060a981a837 chars:70",
+            "passage": "us1844129a/p3/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/patent-claim-5",
+      "target": "scale:commons/us1844129a/reaction/oxygenated-hydrocarbon-synthesis"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/54",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "claim 7 (printed '- 1.'); quote withheld: sha256:eddda64c14fff8894d1283ee7623bf925e9890ee2e9e046bac0d488059d87ff4 chars:74",
+            "passage": "us1844129a/p3/6",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/patent-claim-7",
+      "target": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/55",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "claim 7 (printed '- 1.'); quote withheld: sha256:eddda64c14fff8894d1283ee7623bf925e9890ee2e9e046bac0d488059d87ff4 chars:74",
+            "passage": "us1844129a/p3/6",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/patent-claim-7",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/56",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 8",
+            "note": "quote withheld: sha256:b11cce24d60691df9857ee680d6679651dbb642932d0642e6c284bc65d33cc09 chars:35",
+            "passage": "us1844129a/p3/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/patent-claim-8",
+      "target": "scale:commons/us1844129a/catalyst/fused-cu-mn-oxide"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/57",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 8",
+            "note": "quote withheld: sha256:b11cce24d60691df9857ee680d6679651dbb642932d0642e6c284bc65d33cc09 chars:35",
+            "passage": "us1844129a/p3/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/patent-claim-8",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/58",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:3dc73f46e1cfeb50578c30d205182108d091f06abab239e693e41b301bfc4628 chars:119",
+            "passage": "us1844129a/p2/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "ten to eleven parts",
+          "lower": 10,
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "upper": 11
+        },
+        "fraction_basis": "not_reported",
+        "note": "parts; basis not stated",
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1844129a/catalyst/example-1",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/59",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:3dc73f46e1cfeb50578c30d205182108d091f06abab239e693e41b301bfc4628 chars:119",
+            "passage": "us1844129a/p2/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "one and one-half to three parts",
+          "lower": 1.5,
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "upper": 3
+        },
+        "fraction_basis": "not_reported",
+        "note": "parts; basis not stated",
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1844129a/catalyst/example-1",
+      "target": "scale:commons/species/mno2"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/6",
+      "type": "COMPARED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:085fc05abb0701ef7bbda85736dda542c3c486551ba5a03121855208f7cf66f7 chars:189",
+            "passage": "us1844129a/p1/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed",
+      "target": "scale:commons/us1844129a/catalyst/named-elements-alone"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/60",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:3dc73f46e1cfeb50578c30d205182108d091f06abab239e693e41b301bfc4628 chars:119",
+            "passage": "us1844129a/p2/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/sample/example-1",
+      "target": "scale:commons/us1844129a/catalyst/example-1"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/61",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "continues 'allowed to cool and crushed to suitable size'; quote withheld: sha256:7c77ee35c810d0632e3c1fd76b8c79fb2834eec2da371b68765b42d62f5a2f25 chars:18",
+            "passage": "us1844129a/p2/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/sample/example-1",
+      "target": "scale:commons/us1844129a/preparation/example-1"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/62",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "ten to eleven parts",
+          "lower": 10,
+          "unit": "1",
+          "upper": 11
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:3dc73f46e1cfeb50578c30d205182108d091f06abab239e693e41b301bfc4628 chars:119",
+            "passage": "us1844129a/p2/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "grade": "pure",
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1844129a/sample/example-1",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/63",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "one and one-half to three parts",
+          "lower": 1.5,
+          "unit": "1",
+          "upper": 3
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:3dc73f46e1cfeb50578c30d205182108d091f06abab239e693e41b301bfc4628 chars:119",
+            "passage": "us1844129a/p2/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "grade": "pure",
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1844129a/sample/example-1",
+      "target": "scale:commons/species/mno2"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/64",
+      "type": "TREATED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:7b46c140de4b89f2b84ac960a9043230baaa540f1d5eb61a352f1f2f7f423536 chars:101",
+            "passage": "us1844129a/p2/3",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "order": 1
+      },
+      "source": "scale:commons/us1844129a/sample/example-1",
+      "target": "scale:commons/us1844129a/treatment/example-1"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/65",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:92dda1ccc8f947e1009d43ce18d70044c505d67596919c72e255b82e081aee05 chars:147",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "fraction_basis": "volume",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1844129a/feed/example-1",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/66",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:92dda1ccc8f947e1009d43ce18d70044c505d67596919c72e255b82e081aee05 chars:147",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "fraction_basis": "volume",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1844129a/feed/example-1",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/67",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:710bf97d4647c063f4484911e57b52358a2c36fe75cfefd05f9ceabfa96bf6bc chars:86",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "state": "reduced"
+      },
+      "source": "scale:commons/us1844129a/test/example-1",
+      "target": "scale:commons/us1844129a/sample/example-1"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/68",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:92dda1ccc8f947e1009d43ce18d70044c505d67596919c72e255b82e081aee05 chars:147",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/test/example-1",
+      "target": "scale:commons/us1844129a/feed/example-1"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/69",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:f4bea733adae3fa2a0bd071b112fee972ecbaed2c8b29a969b778e293ab64970 chars:70",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/test/example-1",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/7",
+      "type": "COMPARED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:085fc05abb0701ef7bbda85736dda542c3c486551ba5a03121855208f7cf66f7 chars:189",
+            "passage": "us1844129a/p1/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed",
+      "target": "scale:commons/us1844129a/catalyst/coprecipitated-or-triturated-oxides"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/70",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "context": [
+          "scale:commons/us1844129a/test/example-1"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:f4bea733adae3fa2a0bd071b112fee972ecbaed2c8b29a969b778e293ab64970 chars:70",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/catalyst/example-1",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/71",
+      "type": "PRODUCES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:f4bea733adae3fa2a0bd071b112fee972ecbaed2c8b29a969b778e293ab64970 chars:70",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/catalyst/example-1",
+      "target": "scale:commons/species/ch3oh"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/72",
+      "type": "PRODUCES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 1",
+            "note": "quote withheld: sha256:f4bea733adae3fa2a0bd071b112fee972ecbaed2c8b29a969b778e293ab64970 chars:70",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/catalyst/example-1",
+      "target": "scale:commons/us1844129a/species/higher-homologues-of-methanol"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/73",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "preceded by 'Haample 2.—An intimate mixture' (Example 2); continues 'ten parts of pure zinc oxide is fused'; quote withheld: sha256:65338fca62f98c926a556b5d309aab514eb8d419f62457b43bebf1ab4984ee4e chars:38",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "ninety parts",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 90
+        },
+        "fraction_basis": "not_reported",
+        "note": "parts; basis not stated",
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1844129a/catalyst/example-2",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/74",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "line number '95' removed; quote withheld: sha256:95dafae2f63f8b89612ceb2877bf5f875d9170ca56e225de7b50d1f3ca50b5d1 chars:38",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "ten parts",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 10
+        },
+        "fraction_basis": "not_reported",
+        "note": "parts; basis not stated",
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1844129a/catalyst/example-2",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/75",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "preceded by 'Haample 2.—An intimate mixture' (Example 2); continues 'ten parts of pure zinc oxide is fused'; quote withheld: sha256:65338fca62f98c926a556b5d309aab514eb8d419f62457b43bebf1ab4984ee4e chars:38",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/sample/example-2",
+      "target": "scale:commons/us1844129a/catalyst/example-2"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/76",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "line number '95' removed; quote withheld: sha256:95dafae2f63f8b89612ceb2877bf5f875d9170ca56e225de7b50d1f3ca50b5d1 chars:38",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/sample/example-2",
+      "target": "scale:commons/us1844129a/preparation/example-2"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/77",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "ninety parts",
+          "unit": "1",
+          "value": 90
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "preceded by 'Haample 2.—An intimate mixture' (Example 2); continues 'ten parts of pure zinc oxide is fused'; quote withheld: sha256:65338fca62f98c926a556b5d309aab514eb8d419f62457b43bebf1ab4984ee4e chars:38",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "grade": "pure",
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1844129a/sample/example-2",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/78",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "ten parts",
+          "unit": "1",
+          "value": 10
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "line number '95' removed; quote withheld: sha256:95dafae2f63f8b89612ceb2877bf5f875d9170ca56e225de7b50d1f3ca50b5d1 chars:38",
+            "passage": "us1844129a/p2/4",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "grade": "pure",
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1844129a/sample/example-2",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/79",
+      "type": "TREATED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "quote withheld: sha256:5d5b8eecb5275db4f6a76525e56fd8a9bd982c4148613f02a858bfaa8b9bc1b2 chars:94",
+            "passage": "us1844129a/p2/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "order": 1
+      },
+      "source": "scale:commons/us1844129a/sample/example-2",
+      "target": "scale:commons/us1844129a/treatment/example-2"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/8",
+      "type": "COMPARED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:085fc05abb0701ef7bbda85736dda542c3c486551ba5a03121855208f7cf66f7 chars:189",
+            "passage": "us1844129a/p1/4",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues 'without the inclusion of copper oxide'; quote withheld: sha256:17105f15e43f83b83face57ad24fadb14536a588696b6f79d86a513e79417e4e chars:38",
+            "passage": "us1844129a/p1/4",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:641bd2ee605ac273003e87c7b510a3dbf2ce9ef4a2b3d17b7c7a238d07850a2f chars:33",
+            "passage": "us1844129a/p1/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed",
+      "target": "scale:commons/us1844129a/catalyst/fused-oxides-without-cuo"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/80",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "quote withheld: sha256:f07cded9e18cc6e478a822fe6d026f48adf3f21bed84ae27f8fc61ee8525499a chars:139",
+            "passage": "us1844129a/p2/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/example-2-use",
+      "target": "scale:commons/us1844129a/catalyst/example-2"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/81",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "quote withheld: sha256:f07cded9e18cc6e478a822fe6d026f48adf3f21bed84ae27f8fc61ee8525499a chars:139",
+            "passage": "us1844129a/p2/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/claim/example-2-use",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/82",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "'70' is a line number; quote withheld: sha256:312e12e1daf9689bfda16b49f90455e9384500435ce5df56fd409b481cddad03 chars:188",
+            "passage": "us1844129a/p2/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "state": "reduced"
+      },
+      "source": "scale:commons/us1844129a/test/example-2",
+      "target": "scale:commons/us1844129a/sample/example-2"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/83",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "'70' is a line number; quote withheld: sha256:312e12e1daf9689bfda16b49f90455e9384500435ce5df56fd409b481cddad03 chars:188",
+            "passage": "us1844129a/p2/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/test/example-2",
+      "target": "scale:commons/us1844129a/feed/example-2"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/84",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "'70' is a line number; quote withheld: sha256:312e12e1daf9689bfda16b49f90455e9384500435ce5df56fd409b481cddad03 chars:188",
+            "passage": "us1844129a/p2/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/test/example-2",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/85",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "'70' is a line number; quote withheld: sha256:312e12e1daf9689bfda16b49f90455e9384500435ce5df56fd409b481cddad03 chars:188",
+            "passage": "us1844129a/p2/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1844129a/feed/example-2",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/86",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "'70' is a line number; quote withheld: sha256:312e12e1daf9689bfda16b49f90455e9384500435ce5df56fd409b481cddad03 chars:188",
+            "passage": "us1844129a/p2/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1844129a/feed/example-2",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us1844129a/link/9",
+      "type": "COMPARED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:5b26e733e5641b7b832cbd0ca1920d3ae449e7c1de0771a3e98ccfffe669b5d4 chars:70",
+            "passage": "us1844129a/p1/5",
+            "source": "scale:commons/source/us1844129a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:53b18aae7ab741e3978737102d64fc04edec5a7cccf02b66056986726788febb chars:119",
+            "passage": "us1844129a/p1/5",
+            "source": "scale:commons/source/us1844129a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1844129a/catalyst/fused-cu-oxide-mixed",
+      "target": "scale:commons/us1844129a/catalyst/pure-copper"
+    },
+    {
+      "id": "scale:commons/us1844129a/preparation/example-1/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/preparation/example-1",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/preparation/example-2/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/preparation/example-2",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/reaction/methanation-side-reaction/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/reaction/methanation-side-reaction",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/reaction/oxygenated-hydrocarbon-synthesis/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/reaction/oxygenated-hydrocarbon-synthesis",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/sample/example-1/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/sample/example-1",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/sample/example-2/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/sample/example-2",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/species/copper-oxide/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/species/copper-oxide",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/species/higher-homologues-of-methanol/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/species/higher-homologues-of-methanol",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/species/manganese-oxide/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/species/manganese-oxide",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/species/oxide-of-mn-w-zn-cd-mo/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/species/oxide-of-mn-w-zn-cd-mo",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/species/sulphur-compounds/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/species/sulphur-compounds",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/test/example-1/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/test/example-1",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/test/example-2/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/test/example-2",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/treatment/example-1/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/treatment/example-1",
+      "target": "scale:commons/source/us1844129a"
+    },
+    {
+      "id": "scale:commons/us1844129a/treatment/example-2/reported-in/us1844129a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1844129a/treatment/example-2",
+      "target": "scale:commons/source/us1844129a"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/us1844129a"
+}

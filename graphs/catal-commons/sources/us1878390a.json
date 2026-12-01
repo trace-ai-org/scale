@@ -1,0 +1,2156 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/source/us1878390a",
+      "label": "Source",
+      "props": {
+        "name": "Production of methanol and other oxygenated organic compounds and preparation &hellip;",
+        "kind": "patent",
+        "date_basis": "granted",
+        "description": "Published 1932-09-20 (grant date printed on the patent (agrees with the USPTO issue-year table)); in scope: before the 1966-01-01 cutoff. Text: 2 pages ocr (tesseract 5.5.3 (eng, 300 dpi, 2 columns)). Text not redistributed.",
+        "identifiers": {
+          "patent": "US1878390A"
+        },
+        "licence": "US patent; not subject to copyright",
+        "origin": "curated",
+        "published_on": "1932-09-20",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "Production of methanol and other oxygenated organic compounds and preparation &hellip;",
+        "url": "https://patents.google.com/patent/US1878390A",
+        "year": 1932
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/catalyst/example-1",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example 1: basic zinc and chromium carbonates, chromate reduced by zinc, precipitated with soda ash",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:afdee881f711747a93f1310291e489e13a926b24e02ac10661390791ca0ed48d chars:195",
+            "passage": "us1878390a/p1/5",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "generality": "particular"
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/catalyst/example-2",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example 2: basic zinc and chromium carbonates, bichromate reduced in a zinc-carbon cell, precipitated with soda ash",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:3cbc5eb897a52b9c57ec3dc3bd0c90034d9529145629e53f0f86b29d04fbe1fd chars:186",
+            "passage": "us1878390a/p1/7",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "generality": "particular"
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/catalyst/example-3",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example 3: basic zinc and chromium carbonates, basic chrome liquor with zinc sulphate, precipitated",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:c291b7fdb7a8b60597f0ffa1645b67a1f6ca13d735de0f222f960fafcae708f6 chars:94",
+            "passage": "us1878390a/p2/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "generality": "particular"
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/catalyst/zn-cr-oxide-from-carbonates",
+      "label": "Catalyst",
+      "props": {
+        "name": "zinc and chromium oxide catalyst from basic carbonates",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:d954721be3e341e13e9af1813e14f5c1df9f0c9309e24eb0567e312561c16e41 chars:86",
+            "passage": "us1878390a/p1/1",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'Lhe' = 'The'; quote withheld: sha256:e689497af60ba68f21780dc1f2c08c09081a7b25fadebe8ead5257973ab6fdd7 chars:111",
+            "passage": "us1878390a/p1/4",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'8.' = claim '3.'; 'zine' = 'zinc'; quote withheld: sha256:a2ad65ae1493c4708ffb0130fd383a02acb8e3f16a8d578d15e6546dabb64a73 chars:156",
+            "passage": "us1878390a/p2/2",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'380-20' reads as '30-20'; quote withheld: sha256:9dfb8f23d57f340c20390a35c35c66e644a70618b6efecd3fcd812eb615a81dd chars:107",
+            "passage": "us1878390a/p1/6",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "generality": "kind",
+        "properties": {
+          "cr_moles_in_precipitate": {
+            "status": "present",
+            "as_reported": "380-20 moles of chromium",
+            "lower": 20,
+            "note": "printed '380-20' in the OCR; read as 30-20 (the zinc and chromium are given in proportion, 70-80 to 30-20); preferred",
+            "unit": "mol",
+            "upper": 30
+          },
+          "zn_moles_in_precipitate": {
+            "status": "present",
+            "as_reported": "70-80 moles of zinc",
+            "lower": 70,
+            "note": "preferred",
+            "unit": "mol",
+            "upper": 80
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/catalyst/zn-cr-oxides-known",
+      "label": "Catalyst",
+      "props": {
+        "name": "zinc oxide or zinc-chromium oxide catalysts already known",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:44aff6f95a5f39e4be58ec8f48d79e0250dde838ebfadfb0a7d49d5ef14f7065 chars:87",
+            "passage": "us1878390a/p1/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "generality": "kind",
+        "note": "prior art as stated by the patent; includes mixtures of oxides prepared as such"
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/claim/alkali-higher-alcohol",
+      "label": "Claim",
+      "props": {
+        "name": "alkali salts make the catalysts suitable for higher alcohol",
+        "claim_kind": "causal",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ace1d8b410d681c25d8be39ec5b19bf94f7517f8b0ebdf54c32178e50c21817f chars:133",
+            "passage": "us1878390a/p2/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "If alkali salts remain in the catalysts or are added separately, the catalysts become suitable for the production of higher alcohol."
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/claim/basicity-depends-on-conditions",
+      "label": "Claim",
+      "props": {
+        "name": "basicity of the precipitate depends on preparation conditions",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:23104e569b75df3514f12b57791abe483e470bfa47e47ff6f544010b7baf0ee8 chars:181",
+            "passage": "us1878390a/p1/6",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The exact composition of the precipitate as regards the basicity of the carbonates depends on concentration of solutions, temperature and amount of soda ash added."
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/claim/carbonate-route-more-effective",
+      "label": "Claim",
+      "props": {
+        "name": "Zn / Zn-Cr oxide catalysts particularly effective when made from basic carbonates",
+        "claim_kind": "comparison",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:0c78d3c463591b592e92a4a044683a897dbb78d7e081d2a46b155a2e3e117c77 chars:153",
+            "passage": "us1878390a/p1/1",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:8661f80df73752526c1556db27397ecb411ca52229205a703483c3b9be8e605f chars:68",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Zinc oxide or zinc-chromium oxide catalysts are particularly effective when prepared by heating mixtures containing combined carbon dioxide, i.e. basic carbonates; mixtures of oxides prepared as such are outside the invention."
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/claim/example-2-energy",
+      "label": "Claim",
+      "props": {
+        "name": "Example 2 recovers the free energy as electrical energy",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b9c6c92eb96e4e5b7d88532c392644ffca77235bb0914684bcd73e99be92a22b chars:131",
+            "passage": "us1878390a/p1/7",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The electrolytic-cell preparation of Example 2 has the advantage that the free energy of the reactants appears as useful electrical energy instead of heat."
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/claim/high-purity-methanol",
+      "label": "Claim",
+      "props": {
+        "name": "yields methanol of high purity",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:6a6d923c691efb0d0368aa55c2b7ceef224448dd1ae0dc6d645810b26c4a1109 chars:97",
+            "passage": "us1878390a/p2/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Catalysts prepared according to the invention are capable of yielding direct methanol of a high degree of purity."
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/claim/patent-claim-1",
+      "label": "Claim",
+      "props": {
+        "name": "claim 1: heating Zn and Cr carbonates to decomposition",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ef53259b95d3ed8ca44e15b72a72a61b7663ccaa613ba11671e29de0d5290693 chars:191",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Method of preparing a catalyst containing zinc and chromium oxides for methanol and other oxygenated organic compounds, comprising heating to decomposition a mixture of zinc and chromium carbonates."
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/claim/patent-claim-2",
+      "label": "Claim",
+      "props": {
+        "name": "claim 2: heating co-precipitated Zn and Cr carbonates",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:990927050f1fc118a879364f7d17016af2ffc0a24b854ca640172f19e2f58051 chars:205",
+            "passage": "us1878390a/p2/2",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Method of making catalysts containing zinc and chromium oxides, including heating to decomposition a composition of zinc and chromium carbonates obtained by co-precipitating the mixed carbonates from solution."
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/claim/patent-claim-3",
+      "label": "Claim",
+      "props": {
+        "name": "claim 3: Zn-Cr oxide catalyst obtained from carbonates",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'8.' = claim '3.'; 'zine' = 'zinc'; quote withheld: sha256:a2ad65ae1493c4708ffb0130fd383a02acb8e3f16a8d578d15e6546dabb64a73 chars:156",
+            "passage": "us1878390a/p2/2",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Catalyst containing zinc and chromium oxides for the production of oxygenated organic compounds, obtained by heating to decomposition a mixture of zinc and chromium carbonates."
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/claim/preferred-preparation",
+      "label": "Claim",
+      "props": {
+        "name": "zinc and chromium substantially all as basic carbonates, mixed or coprecipitated",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:7f9a91a2a5bb3d6b60e8dbad952870e45fb57c2514f4afa29051acd5dc35d9d0 chars:72",
+            "passage": "us1878390a/p1/4",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1dd2f5af8cbe1d342efcd2edf976ca65f10acead324f9cd916c9ad3b3aacb2bb chars:49",
+            "passage": "us1878390a/p1/4",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:d6088a795e12d3dca336d9dee2794763d3b7d946904168c181766ee5fab32b09 chars:106",
+            "passage": "us1878390a/p1/4",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c2df345ba0f2a91ae3432c03a6d1c39713123d8ea70760c828fa47a60ea52b3f chars:149",
+            "passage": "us1878390a/p1/4",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Preferably the zinc and chromium are substantially all in the basic carbonate state; zinc carbonate may be mixed with chromium carbonate or the carbonates coprecipitated, usually by precipitation, washed, dried and preferably pelleted before use."
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/claim/regeneration",
+      "label": "Claim",
+      "props": {
+        "name": "poisoned catalysts may be regenerated",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ba66c1a493812619e3939ea29495ed112ef69bbd0ee3f022b47e0d1f8a53e855 chars:210",
+            "passage": "us1878390a/p2/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "When through poisoning the catalysts become less efficient, they may be regenerated by heating in a current of air or oxygen, or by dissolving in sulphuric acid and reprecipitating the complex carbonates with soda ash."
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/preparation/example-1",
+      "label": "Preparation",
+      "props": {
+        "name": "Example 1: chromate reduced by zinc, precipitated with soda ash",
+        "conditions": {
+          "soda_ash_excess": {
+            "status": "present",
+            "as_reported": "(5-10 per cent excess)",
+            "lower": 5,
+            "unit": "%",
+            "upper": 10
+          }
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:e5c0573c9717a9098bb2b2126e965250818f332ef8b476c940bbb292a4c44087 chars:174",
+            "passage": "us1878390a/p1/5",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:afdee881f711747a93f1310291e489e13a926b24e02ac10661390791ca0ed48d chars:195",
+            "passage": "us1878390a/p1/5",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:deed05740f7ca01b9bfe00261bb29ce980bf293ffa794413f2bffd1dcdca2f94 chars:63",
+            "passage": "us1878390a/p1/5",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'380-20' reads as '30-20'; quote withheld: sha256:9dfb8f23d57f340c20390a35c35c66e644a70618b6efecd3fcd812eb615a81dd chars:107",
+            "passage": "us1878390a/p1/6",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:2a24dbc74bae8ede6ba34501650512c93dddab2158b6190e2c1a3cf536ed618f chars:104",
+            "passage": "us1878390a/p1/6",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "method": "reduction of sodium bichromate or chromate in sulphuric acid with granulated zinc at 90 °C to chromium sulphate; precipitation of the basic zinc and chromium carbonates with soda ash; washing, drying, pelleting",
+        "procedure_status": "proposed",
+        "steps": [
+          "a strong solution of sodium bichromate or chromate is mixed with sulphuric acid and the hot mixture (90° C.) is heated with granulated zinc metal to reduce the bichromate to chromium sulphate",
+          "a solution of soda ash (5-10 per cent excess) is added; the precipitate is a mixture of basic zinc and chromium carbonates",
+          "the precipitate is separated, washed well with hot water and dried",
+          "it is made into pellets and introduced into the catalytic apparatus"
+        ],
+        "temperature": {
+          "status": "present",
+          "as_reported": "(90° C.)",
+          "note": "the hot mixture during reduction with zinc",
+          "unit": "°C",
+          "value": 90
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/preparation/example-2",
+      "label": "Preparation",
+      "props": {
+        "name": "Example 2: bichromate reduced in a zinc-carbon cell, precipitated with soda ash",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:293c0b456eee80a7031eeacb1b39867221fec4f5d58f908ad4418c3d57a8d7c2 chars:118",
+            "passage": "us1878390a/p1/7",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:3cbc5eb897a52b9c57ec3dc3bd0c90034d9529145629e53f0f86b29d04fbe1fd chars:186",
+            "passage": "us1878390a/p1/7",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:5f0c439891472c134d130eeac6521ec9c2fc6b79455a3b601fab66ae3b560d19 chars:70",
+            "passage": "us1878390a/p1/7",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "method": "bichromate in aqueous sulphuric acid as electrolyte of a cell with zinc negative pole and carbon positive pole; current taken from the cell reduces the bichromate; the spent electrolyte (zinc and chromium sulphate) is precipitated with soda ash as in Example 1",
+        "procedure_status": "proposed",
+        "steps": [
+          "a solution of bichromate in aqueous sulphuric acid is the electrolyte of a cell with a zinc negative pole and a carbon positive pole",
+          "current is taken from the cell until the spent electrolyte contains the requisite zinc and chromium sulphate",
+          "precipitation with soda ash follows as in Example 1",
+          "the zinc electrode may be amalgamated to prevent direct attack by the acid"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/preparation/example-3",
+      "label": "Preparation",
+      "props": {
+        "name": "Example 3: basic chrome liquor with zinc sulphate, precipitated",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1af0729cb982c7df3db5420fd6b280240327b3460c05777eb24959cc8f5f5a3e chars:72",
+            "passage": "us1878390a/p1/7",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'bySO,' = 'by SO2'; quote withheld: sha256:d3745bd1d42939563b70e54ebfdf31f114848e0bb50b1f6ffbc33e14f82ae82e chars:70",
+            "passage": "us1878390a/p2/1",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:c291b7fdb7a8b60597f0ffa1645b67a1f6ca13d735de0f222f960fafcae708f6 chars:94",
+            "passage": "us1878390a/p2/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "method": "basic chrome liquor of commerce (chromium sulphate solution made by reducing chromates with SO2 or molasses) with a suitable amount of zinc sulphate; mixed basic carbonates precipitated as before",
+        "procedure_status": "proposed",
+        "steps": [
+          "basic chrome liquor of commerce is the source of chromium",
+          "a suitable amount of zinc sulphate is added",
+          "the mixed basic carbonates are precipitated as before"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/reaction/co-hydrogenation-to-higher-alcohol",
+      "label": "Reaction",
+      "props": {
+        "name": "hydrogenation of carbon monoxide to higher alcohol",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ace1d8b410d681c25d8be39ec5b19bf94f7517f8b0ebdf54c32178e50c21817f chars:133",
+            "passage": "us1878390a/p2/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/sample/example-1",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Example 1 precipitate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:e5c0573c9717a9098bb2b2126e965250818f332ef8b476c940bbb292a4c44087 chars:174",
+            "passage": "us1878390a/p1/5",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:afdee881f711747a93f1310291e489e13a926b24e02ac10661390791ca0ed48d chars:195",
+            "passage": "us1878390a/p1/5",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:deed05740f7ca01b9bfe00261bb29ce980bf293ffa794413f2bffd1dcdca2f94 chars:63",
+            "passage": "us1878390a/p1/5",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'380-20' reads as '30-20'; quote withheld: sha256:9dfb8f23d57f340c20390a35c35c66e644a70618b6efecd3fcd812eb615a81dd chars:107",
+            "passage": "us1878390a/p1/6",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:2a24dbc74bae8ede6ba34501650512c93dddab2158b6190e2c1a3cf536ed618f chars:104",
+            "passage": "us1878390a/p1/6",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "preparation_status": "proposed",
+        "sample_kind": "pellet"
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/sample/example-2",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Example 2 precipitate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:293c0b456eee80a7031eeacb1b39867221fec4f5d58f908ad4418c3d57a8d7c2 chars:118",
+            "passage": "us1878390a/p1/7",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:3cbc5eb897a52b9c57ec3dc3bd0c90034d9529145629e53f0f86b29d04fbe1fd chars:186",
+            "passage": "us1878390a/p1/7",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:5f0c439891472c134d130eeac6521ec9c2fc6b79455a3b601fab66ae3b560d19 chars:70",
+            "passage": "us1878390a/p1/7",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "preparation_status": "proposed",
+        "sample_kind": "batch"
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/sample/example-3",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Example 3 precipitate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1af0729cb982c7df3db5420fd6b280240327b3460c05777eb24959cc8f5f5a3e chars:72",
+            "passage": "us1878390a/p1/7",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'bySO,' = 'by SO2'; quote withheld: sha256:d3745bd1d42939563b70e54ebfdf31f114848e0bb50b1f6ffbc33e14f82ae82e chars:70",
+            "passage": "us1878390a/p2/1",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:c291b7fdb7a8b60597f0ffa1645b67a1f6ca13d735de0f222f960fafcae708f6 chars:94",
+            "passage": "us1878390a/p2/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "preparation_status": "proposed",
+        "sample_kind": "batch"
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/species/basic-chrome-liquor",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "basic chrome liquor of commerce (chromium sulphate solution)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1af0729cb982c7df3db5420fd6b280240327b3460c05777eb24959cc8f5f5a3e chars:72",
+            "passage": "us1878390a/p1/7",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'bySO,' = 'by SO2'; quote withheld: sha256:d3745bd1d42939563b70e54ebfdf31f114848e0bb50b1f6ffbc33e14f82ae82e chars:70",
+            "passage": "us1878390a/p2/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/species/basic-chromium-carbonates",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "basic chromium carbonates (class)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of a list of basic chromium carbonate formulas; garbled; quote withheld: sha256:4daeb4f9be985d6e0fc4d27c3c84d8da7f92f02e9f192bbe23810e84204ab343 chars:129",
+            "passage": "us1878390a/p1/3",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:afdee881f711747a93f1310291e489e13a926b24e02ac10661390791ca0ed48d chars:195",
+            "passage": "us1878390a/p1/5",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/species/basic-zinc-carbonates",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "basic zinc carbonates (class)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of a list of basic zinc carbonate formulas (e.g. ZnCO3.ZnO.H2O); several are garbled; quote withheld: sha256:794e3474bc11c95124b815810545517ce0d9b8ec2781f99584485fcc646e8d5c chars:139",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:afdee881f711747a93f1310291e489e13a926b24e02ac10661390791ca0ed48d chars:195",
+            "passage": "us1878390a/p1/5",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/species/chromium-oxides",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "chromium oxides",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a1873769fd74bc1e75d058905be2e622f62e0758b18b05dc069cf5adca93c764 chars:84",
+            "passage": "us1878390a/p2/2",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "note": "formula not stated"
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/species/soda-ash",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "soda ash",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:afdee881f711747a93f1310291e489e13a926b24e02ac10661390791ca0ed48d chars:195",
+            "passage": "us1878390a/p1/5",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "note": "commercial product"
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/treatment/heating-to-decomposition",
+      "label": "Treatment",
+      "props": {
+        "name": "heating the carbonates to decomposition",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'Lhe' = 'The'; quote withheld: sha256:e689497af60ba68f21780dc1f2c08c09081a7b25fadebe8ead5257973ab6fdd7 chars:111",
+            "passage": "us1878390a/p1/4",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ef53259b95d3ed8ca44e15b72a72a61b7663ccaa613ba11671e29de0d5290693 chars:191",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "method": "heating the mixture of zinc and chromium carbonates to decomposition, converting it into the catalyst",
+        "treatment_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/us1878390a/treatment/regeneration",
+      "label": "Treatment",
+      "props": {
+        "name": "regeneration of poisoned catalyst",
+        "atmosphere": "a current of air or oxygen (first method)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ba66c1a493812619e3939ea29495ed112ef69bbd0ee3f022b47e0d1f8a53e855 chars:210",
+            "passage": "us1878390a/p2/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "method": "heating in a current of air or oxygen, or dissolving in sulphuric acid and reprecipitating the complex carbonates with soda ash",
+        "treatment_kind": "regeneration"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/reaction/co-hydrogenation-to-methanol/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/source/us1878390a/assignee",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "role": "assignee"
+      },
+      "source": "scale:commons/source/us1878390a",
+      "target": "scale:commons/institution/ici-ltd"
+    },
+    {
+      "id": "scale:commons/us1878390a/catalyst/example-1/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/catalyst/example-1",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/catalyst/example-2/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/catalyst/example-2",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/catalyst/example-3/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/catalyst/example-3",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/catalyst/zn-cr-oxide-from-carbonates/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/catalyst/zn-cr-oxide-from-carbonates",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/catalyst/zn-cr-oxides-known/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/catalyst/zn-cr-oxides-known",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/claim/alkali-higher-alcohol/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/claim/alkali-higher-alcohol",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/claim/basicity-depends-on-conditions/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/claim/basicity-depends-on-conditions",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/claim/carbonate-route-more-effective/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/claim/carbonate-route-more-effective",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/claim/example-2-energy/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/claim/example-2-energy",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/claim/high-purity-methanol/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/claim/high-purity-methanol",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/claim/patent-claim-1/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/claim/patent-claim-1",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/claim/patent-claim-2/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/claim/patent-claim-2",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/claim/patent-claim-3/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/claim/patent-claim-3",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/claim/preferred-preparation/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/claim/preferred-preparation",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/claim/regeneration/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/claim/regeneration",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/1",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'8.' = claim '3.'; 'zine' = 'zinc'; quote withheld: sha256:a2ad65ae1493c4708ffb0130fd383a02acb8e3f16a8d578d15e6546dabb64a73 chars:156",
+            "passage": "us1878390a/p2/2",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "note": "'zinc ... oxides'",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1878390a/catalyst/zn-cr-oxide-from-carbonates",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/10",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:afdee881f711747a93f1310291e489e13a926b24e02ac10661390791ca0ed48d chars:195",
+            "passage": "us1878390a/p1/5",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1878390a/catalyst/example-1",
+      "target": "scale:commons/us1878390a/species/basic-chromium-carbonates"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/11",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:e5c0573c9717a9098bb2b2126e965250818f332ef8b476c940bbb292a4c44087 chars:174",
+            "passage": "us1878390a/p1/5",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/sample/example-1",
+      "target": "scale:commons/us1878390a/catalyst/example-1"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/12",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:e5c0573c9717a9098bb2b2126e965250818f332ef8b476c940bbb292a4c44087 chars:174",
+            "passage": "us1878390a/p1/5",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/sample/example-1",
+      "target": "scale:commons/us1878390a/preparation/example-1"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/13",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:e5c0573c9717a9098bb2b2126e965250818f332ef8b476c940bbb292a4c44087 chars:174",
+            "passage": "us1878390a/p1/5",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1878390a/sample/example-1",
+      "target": "scale:commons/species/na2cr2o7"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/14",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:e5c0573c9717a9098bb2b2126e965250818f332ef8b476c940bbb292a4c44087 chars:174",
+            "passage": "us1878390a/p1/5",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "role": "precursor (alternative to bichromate)"
+      },
+      "source": "scale:commons/us1878390a/sample/example-1",
+      "target": "scale:commons/species/na2cro4"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/15",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:e5c0573c9717a9098bb2b2126e965250818f332ef8b476c940bbb292a4c44087 chars:174",
+            "passage": "us1878390a/p1/5",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "role": "reagent"
+      },
+      "source": "scale:commons/us1878390a/sample/example-1",
+      "target": "scale:commons/species/h2so4"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/16",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:e5c0573c9717a9098bb2b2126e965250818f332ef8b476c940bbb292a4c44087 chars:174",
+            "passage": "us1878390a/p1/5",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "role": "reducing agent (granulated zinc metal); zinc source"
+      },
+      "source": "scale:commons/us1878390a/sample/example-1",
+      "target": "scale:commons/species/zinc"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/17",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:afdee881f711747a93f1310291e489e13a926b24e02ac10661390791ca0ed48d chars:195",
+            "passage": "us1878390a/p1/5",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "role": "precipitant"
+      },
+      "source": "scale:commons/us1878390a/sample/example-1",
+      "target": "scale:commons/us1878390a/species/soda-ash"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/18",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "70-80 moles of zinc",
+          "lower": 70,
+          "note": "preferred proportion in the precipitate",
+          "unit": "mol",
+          "upper": 80
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'380-20' reads as '30-20'; quote withheld: sha256:9dfb8f23d57f340c20390a35c35c66e644a70618b6efecd3fcd812eb615a81dd chars:107",
+            "passage": "us1878390a/p1/6",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1878390a/catalyst/example-1",
+      "target": "scale:commons/species/zinc"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/19",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:3cbc5eb897a52b9c57ec3dc3bd0c90034d9529145629e53f0f86b29d04fbe1fd chars:186",
+            "passage": "us1878390a/p1/7",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1878390a/catalyst/example-2",
+      "target": "scale:commons/us1878390a/species/basic-zinc-carbonates"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/2",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'8.' = claim '3.'; 'zine' = 'zinc'; quote withheld: sha256:a2ad65ae1493c4708ffb0130fd383a02acb8e3f16a8d578d15e6546dabb64a73 chars:156",
+            "passage": "us1878390a/p2/2",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1878390a/catalyst/zn-cr-oxide-from-carbonates",
+      "target": "scale:commons/us1878390a/species/chromium-oxides"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/20",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:3cbc5eb897a52b9c57ec3dc3bd0c90034d9529145629e53f0f86b29d04fbe1fd chars:186",
+            "passage": "us1878390a/p1/7",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1878390a/catalyst/example-2",
+      "target": "scale:commons/us1878390a/species/basic-chromium-carbonates"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/21",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:293c0b456eee80a7031eeacb1b39867221fec4f5d58f908ad4418c3d57a8d7c2 chars:118",
+            "passage": "us1878390a/p1/7",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/sample/example-2",
+      "target": "scale:commons/us1878390a/catalyst/example-2"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/22",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:293c0b456eee80a7031eeacb1b39867221fec4f5d58f908ad4418c3d57a8d7c2 chars:118",
+            "passage": "us1878390a/p1/7",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/sample/example-2",
+      "target": "scale:commons/us1878390a/preparation/example-2"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/23",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:293c0b456eee80a7031eeacb1b39867221fec4f5d58f908ad4418c3d57a8d7c2 chars:118",
+            "passage": "us1878390a/p1/7",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "role": "electrolyte (with bichromate)"
+      },
+      "source": "scale:commons/us1878390a/sample/example-2",
+      "target": "scale:commons/species/h2so4"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/24",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:293c0b456eee80a7031eeacb1b39867221fec4f5d58f908ad4418c3d57a8d7c2 chars:118",
+            "passage": "us1878390a/p1/7",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "role": "zinc negative pole; zinc source"
+      },
+      "source": "scale:commons/us1878390a/sample/example-2",
+      "target": "scale:commons/species/zinc"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/25",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:3cbc5eb897a52b9c57ec3dc3bd0c90034d9529145629e53f0f86b29d04fbe1fd chars:186",
+            "passage": "us1878390a/p1/7",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "role": "precipitant"
+      },
+      "source": "scale:commons/us1878390a/sample/example-2",
+      "target": "scale:commons/us1878390a/species/soda-ash"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/26",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:c291b7fdb7a8b60597f0ffa1645b67a1f6ca13d735de0f222f960fafcae708f6 chars:94",
+            "passage": "us1878390a/p2/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1878390a/catalyst/example-3",
+      "target": "scale:commons/us1878390a/species/basic-zinc-carbonates"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/27",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:c291b7fdb7a8b60597f0ffa1645b67a1f6ca13d735de0f222f960fafcae708f6 chars:94",
+            "passage": "us1878390a/p2/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1878390a/catalyst/example-3",
+      "target": "scale:commons/us1878390a/species/basic-chromium-carbonates"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/28",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1af0729cb982c7df3db5420fd6b280240327b3460c05777eb24959cc8f5f5a3e chars:72",
+            "passage": "us1878390a/p1/7",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/sample/example-3",
+      "target": "scale:commons/us1878390a/catalyst/example-3"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/29",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1af0729cb982c7df3db5420fd6b280240327b3460c05777eb24959cc8f5f5a3e chars:72",
+            "passage": "us1878390a/p1/7",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/sample/example-3",
+      "target": "scale:commons/us1878390a/preparation/example-3"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/3",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of a list of basic zinc carbonate formulas (e.g. ZnCO3.ZnO.H2O); several are garbled; quote withheld: sha256:794e3474bc11c95124b815810545517ce0d9b8ec2781f99584485fcc646e8d5c chars:139",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:d954721be3e341e13e9af1813e14f5c1df9f0c9309e24eb0567e312561c16e41 chars:86",
+            "passage": "us1878390a/p1/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1878390a/catalyst/zn-cr-oxide-from-carbonates",
+      "target": "scale:commons/us1878390a/species/basic-zinc-carbonates"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/30",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1af0729cb982c7df3db5420fd6b280240327b3460c05777eb24959cc8f5f5a3e chars:72",
+            "passage": "us1878390a/p1/7",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'bySO,' = 'by SO2'; quote withheld: sha256:d3745bd1d42939563b70e54ebfdf31f114848e0bb50b1f6ffbc33e14f82ae82e chars:70",
+            "passage": "us1878390a/p2/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "role": "chromium source"
+      },
+      "source": "scale:commons/us1878390a/sample/example-3",
+      "target": "scale:commons/us1878390a/species/basic-chrome-liquor"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/31",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:c291b7fdb7a8b60597f0ffa1645b67a1f6ca13d735de0f222f960fafcae708f6 chars:94",
+            "passage": "us1878390a/p2/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "role": "zinc source"
+      },
+      "source": "scale:commons/us1878390a/sample/example-3",
+      "target": "scale:commons/species/znso4"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/32",
+      "type": "TREATED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'Lhe' = 'The'; quote withheld: sha256:e689497af60ba68f21780dc1f2c08c09081a7b25fadebe8ead5257973ab6fdd7 chars:111",
+            "passage": "us1878390a/p1/4",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "note": "general step of the invention; not described within the example",
+        "order": 1
+      },
+      "source": "scale:commons/us1878390a/sample/example-1",
+      "target": "scale:commons/us1878390a/treatment/heating-to-decomposition"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/33",
+      "type": "TREATED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'Lhe' = 'The'; quote withheld: sha256:e689497af60ba68f21780dc1f2c08c09081a7b25fadebe8ead5257973ab6fdd7 chars:111",
+            "passage": "us1878390a/p1/4",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "note": "general step of the invention; not described within the example",
+        "order": 1
+      },
+      "source": "scale:commons/us1878390a/sample/example-2",
+      "target": "scale:commons/us1878390a/treatment/heating-to-decomposition"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/34",
+      "type": "TREATED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'Lhe' = 'The'; quote withheld: sha256:e689497af60ba68f21780dc1f2c08c09081a7b25fadebe8ead5257973ab6fdd7 chars:111",
+            "passage": "us1878390a/p1/4",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "note": "general step of the invention; not described within the example",
+        "order": 1
+      },
+      "source": "scale:commons/us1878390a/sample/example-3",
+      "target": "scale:commons/us1878390a/treatment/heating-to-decomposition"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/35",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:0c78d3c463591b592e92a4a044683a897dbb78d7e081d2a46b155a2e3e117c77 chars:153",
+            "passage": "us1878390a/p1/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/claim/carbonate-route-more-effective",
+      "target": "scale:commons/us1878390a/catalyst/zn-cr-oxide-from-carbonates"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/36",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:8661f80df73752526c1556db27397ecb411ca52229205a703483c3b9be8e605f chars:68",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/claim/carbonate-route-more-effective",
+      "target": "scale:commons/us1878390a/catalyst/zn-cr-oxides-known"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/37",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:d6088a795e12d3dca336d9dee2794763d3b7d946904168c181766ee5fab32b09 chars:106",
+            "passage": "us1878390a/p1/4",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/claim/preferred-preparation",
+      "target": "scale:commons/us1878390a/catalyst/zn-cr-oxide-from-carbonates"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/38",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:23104e569b75df3514f12b57791abe483e470bfa47e47ff6f544010b7baf0ee8 chars:181",
+            "passage": "us1878390a/p1/6",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/claim/basicity-depends-on-conditions",
+      "target": "scale:commons/us1878390a/preparation/example-1"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/39",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:6a6d923c691efb0d0368aa55c2b7ceef224448dd1ae0dc6d645810b26c4a1109 chars:97",
+            "passage": "us1878390a/p2/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/claim/high-purity-methanol",
+      "target": "scale:commons/us1878390a/catalyst/zn-cr-oxide-from-carbonates"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/4",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "OCR of a list of basic chromium carbonate formulas; garbled; quote withheld: sha256:4daeb4f9be985d6e0fc4d27c3c84d8da7f92f02e9f192bbe23810e84204ab343 chars:129",
+            "passage": "us1878390a/p1/3",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:d954721be3e341e13e9af1813e14f5c1df9f0c9309e24eb0567e312561c16e41 chars:86",
+            "passage": "us1878390a/p1/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1878390a/catalyst/zn-cr-oxide-from-carbonates",
+      "target": "scale:commons/us1878390a/species/basic-chromium-carbonates"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/40",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:6a6d923c691efb0d0368aa55c2b7ceef224448dd1ae0dc6d645810b26c4a1109 chars:97",
+            "passage": "us1878390a/p2/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/claim/high-purity-methanol",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/41",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ace1d8b410d681c25d8be39ec5b19bf94f7517f8b0ebdf54c32178e50c21817f chars:133",
+            "passage": "us1878390a/p2/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/claim/alkali-higher-alcohol",
+      "target": "scale:commons/us1878390a/catalyst/zn-cr-oxide-from-carbonates"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/42",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ace1d8b410d681c25d8be39ec5b19bf94f7517f8b0ebdf54c32178e50c21817f chars:133",
+            "passage": "us1878390a/p2/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/claim/alkali-higher-alcohol",
+      "target": "scale:commons/us1878390a/reaction/co-hydrogenation-to-higher-alcohol"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/43",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ba66c1a493812619e3939ea29495ed112ef69bbd0ee3f022b47e0d1f8a53e855 chars:210",
+            "passage": "us1878390a/p2/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/claim/regeneration",
+      "target": "scale:commons/us1878390a/treatment/regeneration"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/44",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ba66c1a493812619e3939ea29495ed112ef69bbd0ee3f022b47e0d1f8a53e855 chars:210",
+            "passage": "us1878390a/p2/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/claim/regeneration",
+      "target": "scale:commons/us1878390a/catalyst/zn-cr-oxide-from-carbonates"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/45",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b9c6c92eb96e4e5b7d88532c392644ffca77235bb0914684bcd73e99be92a22b chars:131",
+            "passage": "us1878390a/p1/7",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/claim/example-2-energy",
+      "target": "scale:commons/us1878390a/preparation/example-2"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/46",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ef53259b95d3ed8ca44e15b72a72a61b7663ccaa613ba11671e29de0d5290693 chars:191",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/claim/patent-claim-1",
+      "target": "scale:commons/us1878390a/catalyst/zn-cr-oxide-from-carbonates"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/47",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ef53259b95d3ed8ca44e15b72a72a61b7663ccaa613ba11671e29de0d5290693 chars:191",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/claim/patent-claim-1",
+      "target": "scale:commons/us1878390a/treatment/heating-to-decomposition"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/48",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:990927050f1fc118a879364f7d17016af2ffc0a24b854ca640172f19e2f58051 chars:205",
+            "passage": "us1878390a/p2/2",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/claim/patent-claim-2",
+      "target": "scale:commons/us1878390a/catalyst/zn-cr-oxide-from-carbonates"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/49",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:990927050f1fc118a879364f7d17016af2ffc0a24b854ca640172f19e2f58051 chars:205",
+            "passage": "us1878390a/p2/2",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/claim/patent-claim-2",
+      "target": "scale:commons/us1878390a/treatment/heating-to-decomposition"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/5",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:6a6d923c691efb0d0368aa55c2b7ceef224448dd1ae0dc6d645810b26c4a1109 chars:97",
+            "passage": "us1878390a/p2/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/catalyst/zn-cr-oxide-from-carbonates",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/50",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'8.' = claim '3.'; 'zine' = 'zinc'; quote withheld: sha256:a2ad65ae1493c4708ffb0130fd383a02acb8e3f16a8d578d15e6546dabb64a73 chars:156",
+            "passage": "us1878390a/p2/2",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/claim/patent-claim-3",
+      "target": "scale:commons/us1878390a/catalyst/zn-cr-oxide-from-carbonates"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/51",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'8.' = claim '3.'; 'zine' = 'zinc'; quote withheld: sha256:a2ad65ae1493c4708ffb0130fd383a02acb8e3f16a8d578d15e6546dabb64a73 chars:156",
+            "passage": "us1878390a/p2/2",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/claim/patent-claim-3",
+      "target": "scale:commons/us1878390a/treatment/heating-to-decomposition"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/6",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:44aff6f95a5f39e4be58ec8f48d79e0250dde838ebfadfb0a7d49d5ef14f7065 chars:87",
+            "passage": "us1878390a/p1/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1878390a/catalyst/zn-cr-oxides-known",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/7",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:44aff6f95a5f39e4be58ec8f48d79e0250dde838ebfadfb0a7d49d5ef14f7065 chars:87",
+            "passage": "us1878390a/p1/1",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1878390a/catalyst/zn-cr-oxides-known",
+      "target": "scale:commons/us1878390a/species/chromium-oxides"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/8",
+      "type": "COMPARED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:0c78d3c463591b592e92a4a044683a897dbb78d7e081d2a46b155a2e3e117c77 chars:153",
+            "passage": "us1878390a/p1/1",
+            "source": "scale:commons/source/us1878390a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:8661f80df73752526c1556db27397ecb411ca52229205a703483c3b9be8e605f chars:68",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1878390a/catalyst/zn-cr-oxide-from-carbonates",
+      "target": "scale:commons/us1878390a/catalyst/zn-cr-oxides-known"
+    },
+    {
+      "id": "scale:commons/us1878390a/link/9",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:afdee881f711747a93f1310291e489e13a926b24e02ac10661390791ca0ed48d chars:195",
+            "passage": "us1878390a/p1/5",
+            "source": "scale:commons/source/us1878390a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1878390a/catalyst/example-1",
+      "target": "scale:commons/us1878390a/species/basic-zinc-carbonates"
+    },
+    {
+      "id": "scale:commons/us1878390a/preparation/example-1/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/preparation/example-1",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/preparation/example-2/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/preparation/example-2",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/preparation/example-3/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/preparation/example-3",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/reaction/co-hydrogenation-to-higher-alcohol/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/reaction/co-hydrogenation-to-higher-alcohol",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/sample/example-1/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/sample/example-1",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/sample/example-2/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/sample/example-2",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/sample/example-3/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/sample/example-3",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/species/basic-chrome-liquor/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/species/basic-chrome-liquor",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/species/basic-chromium-carbonates/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/species/basic-chromium-carbonates",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/species/basic-zinc-carbonates/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/species/basic-zinc-carbonates",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/species/chromium-oxides/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/species/chromium-oxides",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/species/soda-ash/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/species/soda-ash",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/treatment/heating-to-decomposition/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/treatment/heating-to-decomposition",
+      "target": "scale:commons/source/us1878390a"
+    },
+    {
+      "id": "scale:commons/us1878390a/treatment/regeneration/reported-in/us1878390a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1878390a/treatment/regeneration",
+      "target": "scale:commons/source/us1878390a"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/us1878390a"
+}

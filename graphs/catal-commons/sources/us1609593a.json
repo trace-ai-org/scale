@@ -1,0 +1,3220 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/source/us1609593a",
+      "label": "Source",
+      "props": {
+        "name": "Catalyst for synthetic methanol production",
+        "kind": "patent",
+        "date_basis": "granted",
+        "description": "Published 1926-12-07 (grant date printed on the patent (agrees with the USPTO issue-year table)); in scope: before the 1966-01-01 cutoff. Text: 3 pages ocr (tesseract 5.5.3 (eng, 300 dpi, 2 columns)). Text not redistributed.",
+        "identifiers": {
+          "patent": "US1609593A"
+        },
+        "licence": "US patent; not subject to copyright",
+        "origin": "curated",
+        "published_on": "1926-12-07",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "Catalyst for synthetic methanol production",
+        "url": "https://patents.google.com/patent/US1609593A",
+        "year": 1926
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/catalyst/example-1",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example I catalyst: 750 g magnesium oxide, 82 g ferric hydroxide",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "'orams' = grams; quote withheld: sha256:66a6f6fba23e4510982247911362e636e7b5440d74e5f0e7da9e65578082a8a5 chars:139",
+            "passage": "us1609593a/p2/2",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "generality": "particular",
+        "properties": {
+          "ferric_hydroxide_mass": {
+            "status": "present",
+            "as_reported": "82 orams of ferric hydroxide",
+            "qualifier": "approximate",
+            "unit": "g",
+            "value": 82
+          },
+          "magnesium_oxide_mass": {
+            "status": "present",
+            "as_reported": "approxi- mately 750 grams magnesium oxide",
+            "qualifier": "approximate",
+            "unit": "g",
+            "value": 750
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/catalyst/example-2",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example II catalyst: ferric hydroxide from 350 g ferric nitrate mixed with 900 g magnesium oxide",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "disagree",
+            "locator": "p. 2, Example II",
+            "note": "transcription withheld: sha256:8b5b06248fe5fcd7d28c6466ac4b608d797c257e88155d169c0c86b53d6000a8 chars:108; second_reading withheld: sha256:e9c48b126c2f9f4dd9ab1720ce3fe07010b56881ff78867220c6ed7abb4f43c3 chars:208",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.592,
+              0.56,
+              0.632
+            ],
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "quote withheld: sha256:fc7a01e6bf5c51d994ac4c28a43e928c74e6c559d95706e4610849395579890d chars:144",
+            "passage": "us1609593a/p2/3",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "generality": "particular"
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide",
+      "label": "Catalyst",
+      "props": {
+        "name": "magnesium oxide–ferric hydroxide methanol catalyst",
+        "catalyst_family": "mixed_oxide",
+        "description": "Ferric hydroxide precipitated from a ferric salt in aqueous solution, incorporated with magnesium oxide, dried and broken into granules.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dcaaa1eee825f2d8591ca7ba69c84ef087e091d5407664c0b4104434292a3862 chars:83",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2",
+            "note": "transcription withheld: sha256:467451e91c1194146ecefdccbe1a4fa7f37a985acc64cf2666646fc6e10aed39 chars:100; second_reading withheld: sha256:c4742e355ea7afd19ff60d74c0b057301732211ac4687d2ab866bf9b4bbbbf10 chars:267",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.195,
+              0.56,
+              0.25
+            ],
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "stray letters at the line starts are OCR of the column margin; '1s' = 'is'; quote withheld: sha256:06ce95ff3810e6cc9f341a7467f1ba99711900ed8a07e047a7b237ab93bf3ba7 chars:148",
+            "passage": "us1609593a/p1/7",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "generality": "kind",
+        "note": "catalyst_family 'mixed_oxide' is the curator's category; the patent names the ingredients magnesium oxide and ferric hydroxide",
+        "properties": {
+          "ferric_hydroxide_per_weight_of_mgo": {
+            "status": "present",
+            "as_reported": "from 3% to 25% of the weight of magne- sium oxide",
+            "basis": "per cent of the weight of magnesium oxide",
+            "lower": 3,
+            "note": "lower limit corrected 2026-09-29 from 8 to 3: the page image prints '3%' (OCR read '8%')",
+            "unit": "%",
+            "upper": 25
+          },
+          "ferric_hydroxide_preferred": {
+            "status": "present",
+            "as_reported": "about 10%",
+            "basis": "per cent of the weight of magnesium oxide",
+            "qualifier": "approximate",
+            "unit": "%",
+            "value": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/carbon-oxides-react",
+      "label": "Claim",
+      "props": {
+        "name": "Methanol is produced by combining carbon monoxide, carbon dioxide or their mixtures with h",
+        "claim_kind": "generalization",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:116aaafb1cfc4e246bab2fcba701e1a7d9d4c1bb339ffbc2cde5e9bdccf85b97 chars:110",
+            "passage": "us1609593a/p1/1",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'Tt' is OCR for 'It'; '20' is a line number; quote withheld: sha256:001867fbc90bf0e019df33e0e054cf633f877460f3be6bd4ebcbc6e59948e874 chars:115",
+            "passage": "us1609593a/p1/1",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Methanol is produced by combining carbon monoxide, carbon dioxide or their mixtures with hydrogen over a suitable catalyst at elevated temperature and pressure; with carbon dioxide one molecule of water forms per molecule of methanol."
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/ferric-hydroxide-8-25",
+      "label": "Claim",
+      "props": {
+        "name": "The amount of ferric hydroxide may vary from 3% to 25% of the weight of magnesium oxide, a",
+        "claim_kind": "generalization",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2",
+            "note": "transcription withheld: sha256:467451e91c1194146ecefdccbe1a4fa7f37a985acc64cf2666646fc6e10aed39 chars:100; second_reading withheld: sha256:c4742e355ea7afd19ff60d74c0b057301732211ac4687d2ab866bf9b4bbbbf10 chars:267",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.195,
+              0.56,
+              0.25
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "corrected 2026-09-29 from '8%' (OCR) to '3%' as printed on the page image; the record id keeps the old reading",
+        "statement": "The amount of ferric hydroxide may vary from 3% to 25% of the weight of magnesium oxide, about 10% being preferred."
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/literature-iron-poisons",
+      "label": "Claim",
+      "props": {
+        "name": "The literature states without exception that iron or any of its compounds in a catalyst de",
+        "claim_kind": "generalization",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "stated as what the literature says; quote withheld: sha256:18331a5534a27d4ddac0ec58065e52a19a60cca029c222f9021ebe009cd1c4f0 chars:106",
+            "passage": "us1609593a/p1/5",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "stated by the patent as the teaching of the prior literature",
+        "statement": "The literature states without exception that iron or any of its compounds in a catalyst destroys or poisons the catalyst and inhibits methanol formation."
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/mgo-iron-inhibits-methane",
+      "label": "Claim",
+      "props": {
+        "name": "In a catalyst of magnesium oxide and ferric hydroxide the hydrogenating effect of the iron",
+        "claim_kind": "generalization",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'fact' is OCR for 'fect' (effect); quote withheld: sha256:c772a0f31ce920a0afbdb995b94054afae2028aca2e10e13a3778cab71e8aee0 chars:107",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dcaaa1eee825f2d8591ca7ba69c84ef087e091d5407664c0b4104434292a3862 chars:83",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:98a150c59a3065990b6266263b14e4f9f85942a42e4e474802ded08537e7bf22 chars:64",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues 'positive inhibiting effect'; quote withheld: sha256:1930227bbf343930debbeb899212a5ad2f277402ab39bcf64aced071779fd0e6 chars:34",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:7999d8ec8338352c252e8bfed34492458274a911c52762e9c015b9ac4f691b25 chars:83",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "In a catalyst of magnesium oxide and ferric hydroxide the hydrogenating effect of the iron is obtained while the tendency to methane formation is inhibited; magnesium oxide alone has no catalytic effect and ferric hydroxide alone an inhibiting effect."
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/patent-claim-1",
+      "label": "Claim",
+      "props": {
+        "name": "A methanol catalyst comprising magnesium oxide and ferric hydroxide.",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:71cb1bd5f33c5ab580c1fdbc1f8f6c0023418a09436ea168947d0a93362256f6 chars:63",
+            "passage": "us1609593a/p2/4",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "claim 1 of the patent; statement transcribed with OCR errors corrected",
+        "statement": "A methanol catalyst comprising magnesium oxide and ferric hydroxide."
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/patent-claim-10",
+      "label": "Claim",
+      "props": {
+        "name": "A process for the production of synthetic methanol which comprises passing a mixture of hy (claim 10)",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, claim 10",
+            "note": "transcription withheld: sha256:8c49b676dbdf58c52a5bd6e36996f8c3fc2e1984541f3de78756fce8b680034f chars:140",
+            "reading": "vision_ocr",
+            "region": [
+              0.575,
+              0.852,
+              0.929,
+              0.9
+            ],
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 10",
+            "note": "quote withheld: sha256:a82e4802b2614c392d6c7c57711555ee388fdf0f332b8eb537b9288ad223ca47 chars:76",
+            "passage": "us1609593a/p3/1",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "claim 10 of the patent; statement transcribed with OCR errors corrected; the temperature 350-450° C. is confirmed on the page image (OCR had '3850-450° C.')",
+        "statement": "A process for the production of synthetic methanol which comprises passing a mixture of hydrogen and carbon oxides at a pressure in excess of 50 atmospheres and at a temperature of 350-450° C. over a catalyst initially containing magnesium oxide and ferric hydroxide, cooling the reacted gases, and recovering the resultant methanol."
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/patent-claim-11",
+      "label": "Claim",
+      "props": {
+        "name": "A process for the production of synthetic methanol which comprises passing a mixture of hy (claim 11)",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 11",
+            "note": "quote withheld: sha256:55fbae5aac33081640b4a0131eb58be9e262a132b8d6fde8fe13344a400694b4 chars:65",
+            "passage": "us1609593a/p3/1",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 11",
+            "note": "quote withheld: sha256:995b1a8a35fd8df28c3fc0b329a41007e519cc3faa1e453c1ce9289cc24a2750 chars:131",
+            "passage": "us1609593a/p3/1",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "claim 11 of the patent; statement transcribed with OCR errors corrected",
+        "statement": "A process for the production of synthetic methanol which comprises passing a mixture of hydrogen and carbon oxides at a pressure in excess of 50 atmospheres and at a temperature of 350-450° C. over a catalyst initially containing 97-75% magnesium oxide and 3-25% ferric hydroxide, cooling the resultant gases, and recovering the resultant methanol."
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/patent-claim-2",
+      "label": "Claim",
+      "props": {
+        "name": "A methanol catalyst comprising 97-75% magnesium oxide and 3-25% ferric hydroxide.",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2, claim 2",
+            "note": "transcription withheld: sha256:9b92f060408c98acf53833c1c39a827b1ff9d565a9e31ce743c6a0013ed28eb1 chars:71; second_reading withheld: sha256:9d1032a47018ea46daf80e3bc24b49c624fa9314dfec9865d4ced36f61449bb4 chars:201",
+            "reading": "vision_ocr",
+            "region": [
+              0.575,
+              0.306,
+              0.929,
+              0.345
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "claim 2 of the patent; statement transcribed with OCR errors corrected; statement corrected 2026-09-29 from the page image (OCR had '38-25%')",
+        "statement": "A methanol catalyst comprising 97-75% magnesium oxide and 3-25% ferric hydroxide."
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/patent-claim-3",
+      "label": "Claim",
+      "props": {
+        "name": "A methanol catalyst comprising magnesium oxide and ferric hydroxide, the ferric hydroxide ",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "the numeral '3.' is OCR'd as 'do.'; quote withheld: sha256:d2224430c3833494c04ffc4cf3882d3e24c4ea183987d0e8e99fb4726def2ecb chars:115",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "claim 3 of the patent; statement transcribed with OCR errors corrected",
+        "statement": "A methanol catalyst comprising magnesium oxide and ferric hydroxide, the ferric hydroxide being formed by precipitation in aqueous solution from a soluble ferric salt."
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/patent-claim-4",
+      "label": "Claim",
+      "props": {
+        "name": "A methanol catalyst comprising 97-75% magnesium oxide and 3%-25% ferric hydroxide, the fer",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, claim 4",
+            "note": "transcription withheld: sha256:8119588c1308e216d4b44a010f11ab3490f9a479872893f05563bff9d5c75410 chars:156",
+            "reading": "vision_ocr",
+            "region": [
+              0.575,
+              0.403,
+              0.929,
+              0.466
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "claim 4 of the patent; statement transcribed with OCR errors corrected; statement corrected 2026-09-29 from the page image (OCR had '8%-25%')",
+        "statement": "A methanol catalyst comprising 97-75% magnesium oxide and 3%-25% ferric hydroxide, the ferric hydroxide being formed by precipitation in aqueous solution from a soluble ferric salt."
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/patent-claim-5",
+      "label": "Claim",
+      "props": {
+        "name": "A methanol catalyst comprising 750 grams of magnesium oxide and 82 grams of ferric hydroxi",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 5",
+            "note": "'%' after 750 is a stray line number; quote withheld: sha256:b076a4ec66ca841b57cd43cdfcfcea67ee286156afe622189bf3709ea629e2e5 chars:166",
+            "passage": "us1609593a/p2/5",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "claim 5 of the patent; statement transcribed with OCR errors corrected",
+        "statement": "A methanol catalyst comprising 750 grams of magnesium oxide and 82 grams of ferric hydroxide, the ferric hydroxide being formed by precipitation in aqueous solution from a soluble ferric salt."
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/patent-claim-6",
+      "label": "Claim",
+      "props": {
+        "name": "A process for the preparation of a methanol catalyst which comprises precipitating ferric ",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 6",
+            "note": "quote withheld: sha256:56283eae200d7aedd5979afcd5456a3ace45748f20b494ee4473cbcf73d211ef chars:142",
+            "passage": "us1609593a/p2/5",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "claim 6 of the patent; statement transcribed with OCR errors corrected",
+        "statement": "A process for the preparation of a methanol catalyst which comprises precipitating ferric hydroxide from an aqueous solution of a ferric salt on magnesium oxide."
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/patent-claim-7",
+      "label": "Claim",
+      "props": {
+        "name": "A process for the preparation of a methanol catalyst which comprises precipitating 3-25% o",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, claim 7",
+            "note": "transcription withheld: sha256:7d2b0de597f4336dd5ab89bd23f7b66950253fb93d3a1e67874c9c59b45ee256 chars:157",
+            "reading": "vision_ocr",
+            "region": [
+              0.565,
+              0.585,
+              0.929,
+              0.647
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "claim 7 of the patent; statement transcribed with OCR errors corrected; statement corrected 2026-09-29 from the page image (OCR had '38-25%')",
+        "statement": "A process for the preparation of a methanol catalyst which comprises precipitating 3-25% of ferric hydroxide from an aqueous solution of a ferric salt on 97-75% of magnesium oxide."
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/patent-claim-8",
+      "label": "Claim",
+      "props": {
+        "name": "A process for the preparation of a methanol catalyst which comprises mixing magnesium oxid",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 8",
+            "note": "quote withheld: sha256:feb27f631ff249f6fb1f8f405a7ce0fd15e3863eeba6d1a34da2cbeb6cd0b41a chars:213",
+            "passage": "us1609593a/p2/6",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "claim 8 of the patent; statement transcribed with OCR errors corrected",
+        "statement": "A process for the preparation of a methanol catalyst which comprises mixing magnesium oxide with an aqueous solution of a ferric salt, precipitating ferric hydroxide by adding ammonium hydroxide, filtering, washing, and drying the resultant [mass]."
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/patent-claim-9",
+      "label": "Claim",
+      "props": {
+        "name": "A process for the preparation of a methanol catalyst which comprises dissolving 313 grams ",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, claim 9",
+            "note": "transcription withheld: sha256:586977c2c1a1d1dbcc9de6d4b9f35a3e3989c4d3f02c0fb0897893411a39a141 chars:172",
+            "reading": "vision_ocr",
+            "region": [
+              0.565,
+              0.752,
+              0.929,
+              0.822
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "claim 9 of the patent; statement transcribed with OCR errors corrected; statement corrected 2026-09-29 from the page image (OCR had '813 grams')",
+        "statement": "A process for the preparation of a methanol catalyst which comprises dissolving 313 grams of ferric nitrate in 25 liters of water, adding 750 grams of magnesium oxide, precipitating the iron as ferric hydroxide by adding ammonium hydroxide, and recovering the resultant mass in dry form."
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/pressure-sv-co-trends",
+      "label": "Claim",
+      "props": {
+        "name": "Increasing pressure and space velocity above the example's figures increases the condensat",
+        "claim_kind": "generalization",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b52ac404107ee836699c6d7f3bf539f3b305b90492436d915fd1c9f32f5ed19c chars:226",
+            "passage": "us1609593a/p2/4",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Increasing pressure and space velocity above the example's figures increases the condensate produced per hour; increasing the percentage of carbon monoxide increases the percentage of methanol in the condensate."
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/pure-co-20",
+      "label": "Claim",
+      "props": {
+        "name": "With pure carbon monoxide as the carbon oxide its percentage may advantageously be increas",
+        "claim_kind": "generalization",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:757ff541c1121def21f3884a7c3442dc19236b6148b9c904dbb6f91b1440fa59 chars:138",
+            "passage": "us1609593a/p2/4",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "With pure carbon monoxide as the carbon oxide its percentage may advantageously be increased to 20%, hydrogen being correspondingly diminished."
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/reduced-in-synthesis-gas",
+      "label": "Claim",
+      "props": {
+        "name": "In the synthesis gas the ferric hydroxide is reduced to iron oxide; the exact structure of",
+        "claim_kind": "generalization",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:812024cf9682be7515f155c27596d219eb718ea176f30b7d0a9232f147cc1f03 chars:72",
+            "passage": "us1609593a/p2/1",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8553d5030e61f492c6624d65639922c7af9cad92fd87a6f16104715b722a90f4 chars:73",
+            "passage": "us1609593a/p2/1",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:6bbf7bdcc178c85fcd75d20e6c7d3add95860e9a5222a3765adee315c07a408b chars:54",
+            "passage": "us1609593a/p2/1",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "In the synthesis gas the ferric hydroxide is reduced to iron oxide; the exact structure of the resulting catalyst is not known."
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/some-reaction-always",
+      "label": "Claim",
+      "props": {
+        "name": "Over a metallic-oxide catalyst above 100 atmospheres and above 250 °C, a carbon oxide–hydr",
+        "claim_kind": "generalization",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "column edge clipped; 'near!' continues as 'nearly always produced some reaction'; quote withheld: sha256:0ff09dc90a0bc673de37ccb524cb4085d76ca378b31ba498f7c7c36d66ef3e13 chars:140",
+            "passage": "us1609593a/p1/3",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:bc0ef75afc0430cd16913d93be77bd73e7c825121c76743c72a1bb72e12b643e chars:57",
+            "passage": "us1609593a/p1/4",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a0432928fd641c22808ed3a586d50b9e5ee095ec6f309a48a1b3f34f703a87ee chars:138",
+            "passage": "us1609593a/p1/4",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Over a metallic-oxide catalyst above 100 atmospheres and above 250 °C, a carbon oxide–hydrogen mixture nearly always reacts to some extent; the products depend almost entirely on the nature and activity of the catalyst."
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/feed/h2-90-cox-10",
+      "label": "Feed",
+      "props": {
+        "name": "90% hydrogen, 10% oxides of carbon",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2",
+            "note": "transcription withheld: sha256:07a9dc1af3eef92009ec3690d3168920600b80ddb3cdd7ae6e97edf13a4450c3 chars:158; second_reading withheld: sha256:0c64cc5fde26804b38fd1c32934316ec76173e06a81795ab20f4992f806737ec chars:285",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.775,
+              0.57,
+              0.839
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "ratios": {
+          "carbon_oxides_percent": {
+            "status": "present",
+            "as_reported": "10% oxides of carbon",
+            "unit": "%",
+            "value": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/hypothesis/partly-reduced-to-iron",
+      "label": "Hypothesis",
+      "props": {
+        "name": "ferric hydroxide possibly reduced in part to iron",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8553d5030e61f492c6624d65639922c7af9cad92fd87a6f16104715b722a90f4 chars:73",
+            "passage": "us1609593a/p2/1",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "hypothesis_kind": "descriptive",
+        "hypothesis_status": "proposed",
+        "statement": "The ferric hydroxide is possibly reduced in part to iron in the synthesis gas."
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/preparation/example-1",
+      "label": "Preparation",
+      "props": {
+        "name": "Example I: ferric hydroxide precipitated with ammonia onto magnesium oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "heading OCR 'Example f,'; formula OCR of Fe(NO3)3·9H2O; quote withheld: sha256:c14ae646ffc612e8b8161fe45b4bfc463764bfb7d664a1502fffa233d5c054ea chars:37",
+            "passage": "us1609593a/p2/1",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:917f45552c7370dd58d2946fabc59d057649ff35aa96d47507a00b3d5b4cba72 chars:99",
+            "passage": "us1609593a/p2/2",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "'ammonimuin' = ammonium; quote withheld: sha256:233eb7a4dbda0a173b90471aa771e3fb7bfa1ac1f52037aa735fbfea705c3c64 chars:109",
+            "passage": "us1609593a/p2/2",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:f5f80e8e130b0985e931be04a5851d02029bdeabe662114ea5608550ec762c2b chars:131",
+            "passage": "us1609593a/p2/2",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:55fd73646c3abd4c88dd391e598a46c77288c680fd28af11ca8062724b84452d chars:77",
+            "passage": "us1609593a/p2/2",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "method": "precipitation of ferric hydroxide from ferric nitrate solution with ammonium hydroxide in the presence of magnesium oxide",
+        "note": "steps paraphrase the OCR text with OCR errors corrected; claim 9 also prints '313 grams' (the page image shows 313; OCR read '813')",
+        "procedure_status": "completed",
+        "steps": [
+          "313 grams of ferric nitrate (Fe(NO3)3·9H2O) is dissolved in 25 liters of water which is then heated to 95° C.",
+          "To the hot solution is added 750 grams of magnesium oxide with stirring",
+          "190 cubic centimeters of 12.38 normal ammonium hydroxide is added to precipitate the iron to the hydroxide form",
+          "The mixture is allowed to stand, the supernatant liquid siphoned off, and the mass is filtered and washed until there is no test for nitrates in the filtrate",
+          "The mass is then completely dried and broken up into granules"
+        ],
+        "temperature": {
+          "status": "present",
+          "as_reported": "heated to 95° C.",
+          "note": "temperature of the ferric nitrate solution",
+          "unit": "°C",
+          "value": 95
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/preparation/example-2",
+      "label": "Preparation",
+      "props": {
+        "name": "Example II: ferric hydroxide precipitated, washed, then mixed with magnesium oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "disagree",
+            "locator": "p. 2, Example II",
+            "note": "transcription withheld: sha256:8b5b06248fe5fcd7d28c6466ac4b608d797c257e88155d169c0c86b53d6000a8 chars:108; second_reading withheld: sha256:e9c48b126c2f9f4dd9ab1720ce3fe07010b56881ff78867220c6ed7abb4f43c3 chars:208",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.592,
+              0.56,
+              0.632
+            ],
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "quote withheld: sha256:fc7a01e6bf5c51d994ac4c28a43e928c74e6c559d95706e4610849395579890d chars:144",
+            "passage": "us1609593a/p2/3",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "quote withheld: sha256:d93b90f3557a8755a4c44ba7070f3ce183e4d7edaabd247baf99ea1802153d01 chars:61",
+            "passage": "us1609593a/p2/3",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "method": "precipitation of ferric hydroxide from ferric nitrate with ammonium hydroxide, washing, then mixing with magnesium oxide",
+        "note": "ferric nitrate amount corrected 2026-09-29 from 300 g (OCR) to 350 g and the water volume (5 liters, illegible in OCR) read from the page image",
+        "procedure_status": "completed",
+        "steps": [
+          "350 grams of ferric nitrate is dissolved in 5 liters of water and sufficient ammonium hydroxide is added to precipitate all of the iron as ferric hydroxide",
+          "The resultant flocculent mass is thoroughly washed with water and the excess water decanted",
+          "900 grams of magnesium oxide is thoroughly mixed therewith",
+          "The mixture is then dried and broken up into granules"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/preparation/example-3",
+      "label": "Preparation",
+      "props": {
+        "name": "Example III: another soluble ferric salt in place of ferric nitrate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example III",
+            "note": "heading OCR 'Baeample II,'; quote withheld: sha256:6517292165e0c0dd13348ebf53ed1cd748c72aabee15e69caf446956e3d7b729 chars:110",
+            "passage": "us1609593a/p2/3",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "method": "as Examples I and II, with an equivalent quantity of another soluble ferric salt in place of ferric nitrate",
+        "procedure_status": "proposed"
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/sample/granules-thus-prepared",
+      "label": "CatalystSample",
+      "props": {
+        "name": "1000 cc of catalyst granules 'thus prepared'",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2",
+            "note": "transcription withheld: sha256:07a9dc1af3eef92009ec3690d3168920600b80ddb3cdd7ae6e97edf13a4450c3 chars:158; second_reading withheld: sha256:0c64cc5fde26804b38fd1c32934316ec76173e06a81795ab20f4992f806737ec chars:285",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.775,
+              0.57,
+              0.839
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "note": "The text says 'catalyst granules thus prepared' after Examples I–III and does not say which example was used.",
+        "preparation_status": "prepared",
+        "sample_kind": "granules"
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/species/ferric-nitrate",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "ferric nitrate",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "disagree",
+            "locator": "p. 2, Example II",
+            "note": "transcription withheld: sha256:8b5b06248fe5fcd7d28c6466ac4b608d797c257e88155d169c0c86b53d6000a8 chars:108; second_reading withheld: sha256:e9c48b126c2f9f4dd9ab1720ce3fe07010b56881ff78867220c6ed7abb4f43c3 chars:208",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.592,
+              0.56,
+              0.632
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "note": "Example II names ferric nitrate without a formula"
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/species/iron-carbonyl-compound",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "volatile carbonyl compound (of iron)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:58de190834f84b7006077765357aed314ab60258c75328fd318889854778e05c chars:54",
+            "passage": "us1609593a/p1/5",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'2' is OCR for 'a'; quote withheld: sha256:d0897122cc263f6d6b1ea9c6185a95c4be5093339bef6f850c73fe17ec698a72 chars:92",
+            "passage": "us1609593a/p1/5",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/species/soluble-ferric-salt",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "another soluble ferric salt",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example III",
+            "note": "heading OCR 'Baeample II,'; quote withheld: sha256:6517292165e0c0dd13348ebf53ed1cd748c72aabee15e69caf446956e3d7b729 chars:110",
+            "passage": "us1609593a/p2/3",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/test/example",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "methanol synthesis over 1000 cc of MgO–ferric hydroxide granules, 2000 pounds, 350–450 °C",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2",
+            "note": "transcription withheld: sha256:07a9dc1af3eef92009ec3690d3168920600b80ddb3cdd7ae6e97edf13a4450c3 chars:158; second_reading withheld: sha256:0c64cc5fde26804b38fd1c32934316ec76173e06a81795ab20f4992f806737ec chars:285",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.775,
+              0.57,
+              0.839
+            ],
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d869596761e7ae3fa0829653d93a946db9907e0dda9aa9f5a29e765cd2141630 chars:175",
+            "passage": "us1609593a/p2/3",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ce4d4c92f035e69d5748a5c5356c55d93cd70692fe30da504026cfa8650dcd75 chars:50",
+            "passage": "us1609593a/p2/4",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "pressure": {
+          "status": "present",
+          "as_reported": "2000 pounds",
+          "note": "printed as '2000 pounds' without area unit; the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "lb/in2",
+          "value": 2000
+        },
+        "production_rate": {
+          "status": "present",
+          "as_reported": "about 1.5 liters of condensate",
+          "basis": "condensate produced hourly",
+          "qualifier": "approximate",
+          "unit": "L/h",
+          "value": 1.5
+        },
+        "results": {
+          "methanol_in_condensate": {
+            "status": "present",
+            "as_reported": "about 55% of methanol",
+            "qualifier": "approximate",
+            "unit": "%",
+            "value": 55
+          },
+          "remainder_of_condensate": {
+            "status": "present",
+            "as_reported": "substan- tially pure water",
+            "text_value": "substantially pure water"
+          }
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "about 75,000",
+          "note": "no unit printed; the source does not define its space velocity (no volumes of gas per volume, or per mass, of catalyst stated) (re-read for scale-catal 0.8.2, 2026-11-20); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "unit": "not stated",
+          "value": 75000
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "about 350°-450° C.",
+          "lower": 350,
+          "qualifier": "approximate",
+          "unit": "°C",
+          "upper": 450
+        },
+        "temperature_measured_at": "not_reported",
+        "test_kind": "activity",
+        "test_label": "operating example after Example III"
+      }
+    },
+    {
+      "id": "scale:commons/us1609593a/treatment/in-situ-reduction",
+      "label": "Treatment",
+      "props": {
+        "name": "reduction of ferric hydroxide in the synthesis gas",
+        "atmosphere": "the hydrogen and carbon oxide gas mixtures used for synthesizing methanol",
+        "duration": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:812024cf9682be7515f155c27596d219eb718ea176f30b7d0a9232f147cc1f03 chars:72",
+            "passage": "us1609593a/p2/1",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8553d5030e61f492c6624d65639922c7af9cad92fd87a6f16104715b722a90f4 chars:73",
+            "passage": "us1609593a/p2/1",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "note": "in situ during synthesis; the patent is 'certain' of reduction to iron oxide and says 'possibly in part to iron'",
+        "procedure_status": "completed",
+        "temperature": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "treatment_kind": "reduction"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/reaction/co-hydrogenation-to-methanol/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/reaction/co-methanation/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/reaction/co-methanation",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/reaction/co2-hydrogenation-to-methanol/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/reaction/co2-hydrogenation-to-methanol",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/source/us1609593a/assignee",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "role": "assignee"
+      },
+      "source": "scale:commons/source/us1609593a",
+      "target": "scale:commons/institution/commercial-solvents-corp"
+    },
+    {
+      "id": "scale:commons/species/feno339h2o/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example I"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/species/feno339h2o",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/species/feoh3/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/species/feoh3",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/catalyst/example-1/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example I"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/catalyst/example-1",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/catalyst/example-2/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/catalyst/example-2",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/carbon-oxides-react/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/claim/carbon-oxides-react",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/ferric-hydroxide-8-25/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/claim/ferric-hydroxide-8-25",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/literature-iron-poisons/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/claim/literature-iron-poisons",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/mgo-iron-inhibits-methane/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/claim/mgo-iron-inhibits-methane",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/patent-claim-1/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-1",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/patent-claim-10/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 10",
+          "p. 3, claim 10"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-10",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/patent-claim-11/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 11"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-11",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/patent-claim-2/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-2",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/patent-claim-3/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-3",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/patent-claim-4/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-4",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/patent-claim-5/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-5",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/patent-claim-6/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-6",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/patent-claim-7/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 7"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-7",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/patent-claim-8/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 8"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-8",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/patent-claim-9/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 9"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-9",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/pressure-sv-co-trends/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/claim/pressure-sv-co-trends",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/pure-co-20/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/claim/pure-co-20",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/reduced-in-synthesis-gas/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/claim/reduced-in-synthesis-gas",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/claim/some-reaction-always/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/claim/some-reaction-always",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/feed/h2-90-cox-10/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/feed/h2-90-cox-10",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/hypothesis/partly-reduced-to-iron/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/hypothesis/partly-reduced-to-iron",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/1",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dcaaa1eee825f2d8591ca7ba69c84ef087e091d5407664c0b4104434292a3862 chars:83",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:98a150c59a3065990b6266263b14e4f9f85942a42e4e474802ded08537e7bf22 chars:64",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "magnesium oxide, per se without catalytic effect on the methanol reaction"
+      },
+      "source": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide",
+      "target": "scale:commons/species/mgo"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/10",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "25 liters",
+          "unit": "L",
+          "value": 25
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:917f45552c7370dd58d2946fabc59d057649ff35aa96d47507a00b3d5b4cba72 chars:99",
+            "passage": "us1609593a/p2/2",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "role": "reagent"
+      },
+      "source": "scale:commons/us1609593a/preparation/example-1",
+      "target": "scale:commons/species/h2o"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/11",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "750 grams",
+          "unit": "g",
+          "value": 750
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:917f45552c7370dd58d2946fabc59d057649ff35aa96d47507a00b3d5b4cba72 chars:99",
+            "passage": "us1609593a/p2/2",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1609593a/preparation/example-1",
+      "target": "scale:commons/species/mgo"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/12",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "190 cubic centimeters of 12.38 normal",
+          "note": "12.38 normal ammonium hydroxide",
+          "unit": "cm3",
+          "value": 190
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "'ammonimuin' = ammonium; quote withheld: sha256:233eb7a4dbda0a173b90471aa771e3fb7bfa1ac1f52037aa735fbfea705c3c64 chars:109",
+            "passage": "us1609593a/p2/2",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "role": "reagent"
+      },
+      "source": "scale:commons/us1609593a/preparation/example-1",
+      "target": "scale:commons/species/nh4oh"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/13",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:55fd73646c3abd4c88dd391e598a46c77288c680fd28af11ca8062724b84452d chars:77",
+            "passage": "us1609593a/p2/2",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "'orams' = grams; quote withheld: sha256:66a6f6fba23e4510982247911362e636e7b5440d74e5f0e7da9e65578082a8a5 chars:139",
+            "passage": "us1609593a/p2/2",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/preparation/example-1",
+      "target": "scale:commons/us1609593a/catalyst/example-1"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/14",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "350 grams",
+          "note": "corrected 2026-09-29 from 300 (OCR misreading) to 350 as printed on the page image",
+          "unit": "g",
+          "value": 350
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "disagree",
+            "locator": "p. 2, Example II",
+            "note": "transcription withheld: sha256:8b5b06248fe5fcd7d28c6466ac4b608d797c257e88155d169c0c86b53d6000a8 chars:108; second_reading withheld: sha256:e9c48b126c2f9f4dd9ab1720ce3fe07010b56881ff78867220c6ed7abb4f43c3 chars:208",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.592,
+              0.56,
+              0.632
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "role": "reagent"
+      },
+      "source": "scale:commons/us1609593a/preparation/example-2",
+      "target": "scale:commons/us1609593a/species/ferric-nitrate"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/15",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "sufficient ammonium hydroxide",
+          "text_value": "sufficient"
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "disagree",
+            "locator": "p. 2, Example II",
+            "note": "transcription withheld: sha256:8b5b06248fe5fcd7d28c6466ac4b608d797c257e88155d169c0c86b53d6000a8 chars:108; second_reading withheld: sha256:e9c48b126c2f9f4dd9ab1720ce3fe07010b56881ff78867220c6ed7abb4f43c3 chars:208",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.592,
+              0.56,
+              0.632
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "role": "reagent"
+      },
+      "source": "scale:commons/us1609593a/preparation/example-2",
+      "target": "scale:commons/species/nh4oh"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/16",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "900 grams",
+          "unit": "g",
+          "value": 900
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "quote withheld: sha256:fc7a01e6bf5c51d994ac4c28a43e928c74e6c559d95706e4610849395579890d chars:144",
+            "passage": "us1609593a/p2/3",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1609593a/preparation/example-2",
+      "target": "scale:commons/species/mgo"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/17",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "quote withheld: sha256:d93b90f3557a8755a4c44ba7070f3ce183e4d7edaabd247baf99ea1802153d01 chars:61",
+            "passage": "us1609593a/p2/3",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/preparation/example-2",
+      "target": "scale:commons/us1609593a/catalyst/example-2"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/18",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "an equivalent quanti- ty",
+          "text_value": "an equivalent quantity"
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example III",
+            "note": "heading OCR 'Baeample II,'; quote withheld: sha256:6517292165e0c0dd13348ebf53ed1cd748c72aabee15e69caf446956e3d7b729 chars:110",
+            "passage": "us1609593a/p2/3",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "role": "reagent"
+      },
+      "source": "scale:commons/us1609593a/preparation/example-3",
+      "target": "scale:commons/us1609593a/species/soluble-ferric-salt"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/19",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example III",
+            "note": "heading OCR 'Baeample II,'; quote withheld: sha256:6517292165e0c0dd13348ebf53ed1cd748c72aabee15e69caf446956e3d7b729 chars:110",
+            "passage": "us1609593a/p2/3",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/preparation/example-3",
+      "target": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/2",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dcaaa1eee825f2d8591ca7ba69c84ef087e091d5407664c0b4104434292a3862 chars:83",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2",
+            "note": "transcription withheld: sha256:467451e91c1194146ecefdccbe1a4fa7f37a985acc64cf2666646fc6e10aed39 chars:100; second_reading withheld: sha256:c4742e355ea7afd19ff60d74c0b057301732211ac4687d2ab866bf9b4bbbbf10 chars:267",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.195,
+              0.56,
+              0.25
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "from 3% to 25% of the weight of magne- sium oxide",
+          "lower": 3,
+          "note": "per cent of the weight of magnesium oxide, not of the catalyst; preferred about 10%. Lower limit corrected 2026-09-29 from 8 to 3: the page image prints '3%' (OCR read '8%')",
+          "unit": "%",
+          "upper": 25
+        },
+        "fraction_basis": "mass",
+        "role": "not_stated",
+        "role_detail": "ferric hydroxide; the patent states the hydrogenating effect of the iron is obtained"
+      },
+      "source": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide",
+      "target": "scale:commons/species/feoh3"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/20",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2",
+            "note": "transcription withheld: sha256:07a9dc1af3eef92009ec3690d3168920600b80ddb3cdd7ae6e97edf13a4450c3 chars:158; second_reading withheld: sha256:0c64cc5fde26804b38fd1c32934316ec76173e06a81795ab20f4992f806737ec chars:285",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.775,
+              0.57,
+              0.839
+            ],
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dcaaa1eee825f2d8591ca7ba69c84ef087e091d5407664c0b4104434292a3862 chars:83",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/sample/granules-thus-prepared",
+      "target": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/21",
+      "type": "TREATED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:812024cf9682be7515f155c27596d219eb718ea176f30b7d0a9232f147cc1f03 chars:72",
+            "passage": "us1609593a/p2/1",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8553d5030e61f492c6624d65639922c7af9cad92fd87a6f16104715b722a90f4 chars:73",
+            "passage": "us1609593a/p2/1",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "order": 1
+      },
+      "source": "scale:commons/us1609593a/sample/granules-thus-prepared",
+      "target": "scale:commons/us1609593a/treatment/in-situ-reduction"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/22",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2",
+            "note": "transcription withheld: sha256:07a9dc1af3eef92009ec3690d3168920600b80ddb3cdd7ae6e97edf13a4450c3 chars:158; second_reading withheld: sha256:0c64cc5fde26804b38fd1c32934316ec76173e06a81795ab20f4992f806737ec chars:285",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.775,
+              0.57,
+              0.839
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "90% hydrogen gas",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 90
+        },
+        "fraction_basis": "not_reported",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1609593a/feed/h2-90-cox-10",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/23",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2",
+            "note": "transcription withheld: sha256:07a9dc1af3eef92009ec3690d3168920600b80ddb3cdd7ae6e97edf13a4450c3 chars:158; second_reading withheld: sha256:0c64cc5fde26804b38fd1c32934316ec76173e06a81795ab20f4992f806737ec chars:285",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.775,
+              0.57,
+              0.839
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "about 7% carbon dioxide",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "unit": "%",
+          "value": 7
+        },
+        "fraction_basis": "not_reported",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1609593a/feed/h2-90-cox-10",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/24",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2",
+            "note": "transcription withheld: sha256:07a9dc1af3eef92009ec3690d3168920600b80ddb3cdd7ae6e97edf13a4450c3 chars:158; second_reading withheld: sha256:0c64cc5fde26804b38fd1c32934316ec76173e06a81795ab20f4992f806737ec chars:285",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.775,
+              0.57,
+              0.839
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "3% carbon monoxide",
+          "note": "corrected 2026-09-29 from 8 (OCR misreading) to 3 as printed on the page image; 7% + 3% = the 10% of carbon oxides stated; the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 3
+        },
+        "fraction_basis": "not_reported",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1609593a/feed/h2-90-cox-10",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/25",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "1000 cubic centi- meters",
+          "unit": "cm3",
+          "value": 1000
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2",
+            "note": "transcription withheld: sha256:07a9dc1af3eef92009ec3690d3168920600b80ddb3cdd7ae6e97edf13a4450c3 chars:158; second_reading withheld: sha256:0c64cc5fde26804b38fd1c32934316ec76173e06a81795ab20f4992f806737ec chars:285",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.775,
+              0.57,
+              0.839
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "state": "as_prepared"
+      },
+      "source": "scale:commons/us1609593a/test/example",
+      "target": "scale:commons/us1609593a/sample/granules-thus-prepared"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/26",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2",
+            "note": "transcription withheld: sha256:07a9dc1af3eef92009ec3690d3168920600b80ddb3cdd7ae6e97edf13a4450c3 chars:158; second_reading withheld: sha256:0c64cc5fde26804b38fd1c32934316ec76173e06a81795ab20f4992f806737ec chars:285",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.775,
+              0.57,
+              0.839
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/test/example",
+      "target": "scale:commons/us1609593a/feed/h2-90-cox-10"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/27",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2",
+            "note": "transcription withheld: sha256:07a9dc1af3eef92009ec3690d3168920600b80ddb3cdd7ae6e97edf13a4450c3 chars:158; second_reading withheld: sha256:0c64cc5fde26804b38fd1c32934316ec76173e06a81795ab20f4992f806737ec chars:285",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.775,
+              0.57,
+              0.839
+            ],
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d869596761e7ae3fa0829653d93a946db9907e0dda9aa9f5a29e765cd2141630 chars:175",
+            "passage": "us1609593a/p2/3",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/test/example",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/28",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2",
+            "note": "transcription withheld: sha256:07a9dc1af3eef92009ec3690d3168920600b80ddb3cdd7ae6e97edf13a4450c3 chars:158; second_reading withheld: sha256:0c64cc5fde26804b38fd1c32934316ec76173e06a81795ab20f4992f806737ec chars:285",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.775,
+              0.57,
+              0.839
+            ],
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d869596761e7ae3fa0829653d93a946db9907e0dda9aa9f5a29e765cd2141630 chars:175",
+            "passage": "us1609593a/p2/3",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/test/example",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/29",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "context": [
+          "scale:commons/us1609593a/test/example"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:ab7222ba866295912b354730d02f0ac77ba76164cd7541a04a7bc351dafdd871 chars:73",
+            "passage": "us1609593a/p1/7",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d869596761e7ae3fa0829653d93a946db9907e0dda9aa9f5a29e765cd2141630 chars:175",
+            "passage": "us1609593a/p2/3",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/3",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "approxi- mately 750 grams",
+          "note": "mass in the batch as printed",
+          "qualifier": "approximate",
+          "unit": "g",
+          "value": 750
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "'orams' = grams; quote withheld: sha256:66a6f6fba23e4510982247911362e636e7b5440d74e5f0e7da9e65578082a8a5 chars:139",
+            "passage": "us1609593a/p2/2",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1609593a/catalyst/example-1",
+      "target": "scale:commons/species/mgo"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/31",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'2' is OCR for 'a'; quote withheld: sha256:d0897122cc263f6d6b1ea9c6185a95c4be5093339bef6f850c73fe17ec698a72 chars:92",
+            "passage": "us1609593a/p1/5",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "inhibition_kind": "not_stated"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/us1609593a/species/iron-carbonyl-compound"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/32",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:116aaafb1cfc4e246bab2fcba701e1a7d9d4c1bb339ffbc2cde5e9bdccf85b97 chars:110",
+            "passage": "us1609593a/p1/1",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'Tt' is OCR for 'It'; '20' is a line number; quote withheld: sha256:001867fbc90bf0e019df33e0e054cf633f877460f3be6bd4ebcbc6e59948e874 chars:115",
+            "passage": "us1609593a/p1/1",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/carbon-oxides-react",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/33",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:116aaafb1cfc4e246bab2fcba701e1a7d9d4c1bb339ffbc2cde5e9bdccf85b97 chars:110",
+            "passage": "us1609593a/p1/1",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'Tt' is OCR for 'It'; '20' is a line number; quote withheld: sha256:001867fbc90bf0e019df33e0e054cf633f877460f3be6bd4ebcbc6e59948e874 chars:115",
+            "passage": "us1609593a/p1/1",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/carbon-oxides-react",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/36",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "column edge clipped; 'near!' continues as 'nearly always produced some reaction'; quote withheld: sha256:0ff09dc90a0bc673de37ccb524cb4085d76ca378b31ba498f7c7c36d66ef3e13 chars:140",
+            "passage": "us1609593a/p1/3",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:bc0ef75afc0430cd16913d93be77bd73e7c825121c76743c72a1bb72e12b643e chars:57",
+            "passage": "us1609593a/p1/4",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a0432928fd641c22808ed3a586d50b9e5ee095ec6f309a48a1b3f34f703a87ee chars:138",
+            "passage": "us1609593a/p1/4",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/some-reaction-always",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/37",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "stated as what the literature says; quote withheld: sha256:18331a5534a27d4ddac0ec58065e52a19a60cca029c222f9021ebe009cd1c4f0 chars:106",
+            "passage": "us1609593a/p1/5",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/literature-iron-poisons",
+      "target": "scale:commons/species/iron"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/38",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "stated as what the literature says; quote withheld: sha256:18331a5534a27d4ddac0ec58065e52a19a60cca029c222f9021ebe009cd1c4f0 chars:106",
+            "passage": "us1609593a/p1/5",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/literature-iron-poisons",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/4",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "82 orams",
+          "note": "mass in the batch as printed ('orams' = grams)",
+          "qualifier": "approximate",
+          "unit": "g",
+          "value": 82
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "'orams' = grams; quote withheld: sha256:66a6f6fba23e4510982247911362e636e7b5440d74e5f0e7da9e65578082a8a5 chars:139",
+            "passage": "us1609593a/p2/2",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1609593a/catalyst/example-1",
+      "target": "scale:commons/species/feoh3"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/42",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'fact' is OCR for 'fect' (effect); quote withheld: sha256:c772a0f31ce920a0afbdb995b94054afae2028aca2e10e13a3778cab71e8aee0 chars:107",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dcaaa1eee825f2d8591ca7ba69c84ef087e091d5407664c0b4104434292a3862 chars:83",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:98a150c59a3065990b6266263b14e4f9f85942a42e4e474802ded08537e7bf22 chars:64",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues 'positive inhibiting effect'; quote withheld: sha256:1930227bbf343930debbeb899212a5ad2f277402ab39bcf64aced071779fd0e6 chars:34",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:7999d8ec8338352c252e8bfed34492458274a911c52762e9c015b9ac4f691b25 chars:83",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/mgo-iron-inhibits-methane",
+      "target": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/43",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'fact' is OCR for 'fect' (effect); quote withheld: sha256:c772a0f31ce920a0afbdb995b94054afae2028aca2e10e13a3778cab71e8aee0 chars:107",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dcaaa1eee825f2d8591ca7ba69c84ef087e091d5407664c0b4104434292a3862 chars:83",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:98a150c59a3065990b6266263b14e4f9f85942a42e4e474802ded08537e7bf22 chars:64",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues 'positive inhibiting effect'; quote withheld: sha256:1930227bbf343930debbeb899212a5ad2f277402ab39bcf64aced071779fd0e6 chars:34",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:7999d8ec8338352c252e8bfed34492458274a911c52762e9c015b9ac4f691b25 chars:83",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/mgo-iron-inhibits-methane",
+      "target": "scale:commons/species/mgo"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/44",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'fact' is OCR for 'fect' (effect); quote withheld: sha256:c772a0f31ce920a0afbdb995b94054afae2028aca2e10e13a3778cab71e8aee0 chars:107",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dcaaa1eee825f2d8591ca7ba69c84ef087e091d5407664c0b4104434292a3862 chars:83",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:98a150c59a3065990b6266263b14e4f9f85942a42e4e474802ded08537e7bf22 chars:64",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues 'positive inhibiting effect'; quote withheld: sha256:1930227bbf343930debbeb899212a5ad2f277402ab39bcf64aced071779fd0e6 chars:34",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:7999d8ec8338352c252e8bfed34492458274a911c52762e9c015b9ac4f691b25 chars:83",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/mgo-iron-inhibits-methane",
+      "target": "scale:commons/species/feoh3"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/45",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2",
+            "note": "transcription withheld: sha256:467451e91c1194146ecefdccbe1a4fa7f37a985acc64cf2666646fc6e10aed39 chars:100; second_reading withheld: sha256:c4742e355ea7afd19ff60d74c0b057301732211ac4687d2ab866bf9b4bbbbf10 chars:267",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.195,
+              0.56,
+              0.25
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/ferric-hydroxide-8-25",
+      "target": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/46",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:812024cf9682be7515f155c27596d219eb718ea176f30b7d0a9232f147cc1f03 chars:72",
+            "passage": "us1609593a/p2/1",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8553d5030e61f492c6624d65639922c7af9cad92fd87a6f16104715b722a90f4 chars:73",
+            "passage": "us1609593a/p2/1",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:6bbf7bdcc178c85fcd75d20e6c7d3add95860e9a5222a3765adee315c07a408b chars:54",
+            "passage": "us1609593a/p2/1",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/reduced-in-synthesis-gas",
+      "target": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/47",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:812024cf9682be7515f155c27596d219eb718ea176f30b7d0a9232f147cc1f03 chars:72",
+            "passage": "us1609593a/p2/1",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8553d5030e61f492c6624d65639922c7af9cad92fd87a6f16104715b722a90f4 chars:73",
+            "passage": "us1609593a/p2/1",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:6bbf7bdcc178c85fcd75d20e6c7d3add95860e9a5222a3765adee315c07a408b chars:54",
+            "passage": "us1609593a/p2/1",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/reduced-in-synthesis-gas",
+      "target": "scale:commons/us1609593a/treatment/in-situ-reduction"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/48",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8553d5030e61f492c6624d65639922c7af9cad92fd87a6f16104715b722a90f4 chars:73",
+            "passage": "us1609593a/p2/1",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/hypothesis/partly-reduced-to-iron",
+      "target": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/49",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b52ac404107ee836699c6d7f3bf539f3b305b90492436d915fd1c9f32f5ed19c chars:226",
+            "passage": "us1609593a/p2/4",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/pressure-sv-co-trends",
+      "target": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/5",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "900 grams of magnesium oxide",
+          "note": "mass of magnesium oxide mixed in",
+          "unit": "g",
+          "value": 900
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "quote withheld: sha256:fc7a01e6bf5c51d994ac4c28a43e928c74e6c559d95706e4610849395579890d chars:144",
+            "passage": "us1609593a/p2/3",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1609593a/catalyst/example-2",
+      "target": "scale:commons/species/mgo"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/50",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b52ac404107ee836699c6d7f3bf539f3b305b90492436d915fd1c9f32f5ed19c chars:226",
+            "passage": "us1609593a/p2/4",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/pressure-sv-co-trends",
+      "target": "scale:commons/us1609593a/test/example"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/51",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:757ff541c1121def21f3884a7c3442dc19236b6148b9c904dbb6f91b1440fa59 chars:138",
+            "passage": "us1609593a/p2/4",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/pure-co-20",
+      "target": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/52",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:757ff541c1121def21f3884a7c3442dc19236b6148b9c904dbb6f91b1440fa59 chars:138",
+            "passage": "us1609593a/p2/4",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/pure-co-20",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/53",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2",
+            "note": "transcription withheld: sha256:07a9dc1af3eef92009ec3690d3168920600b80ddb3cdd7ae6e97edf13a4450c3 chars:158; second_reading withheld: sha256:0c64cc5fde26804b38fd1c32934316ec76173e06a81795ab20f4992f806737ec chars:285",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.775,
+              0.57,
+              0.839
+            ],
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d869596761e7ae3fa0829653d93a946db9907e0dda9aa9f5a29e765cd2141630 chars:175",
+            "passage": "us1609593a/p2/3",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/test/example",
+      "target": "scale:commons/us1609593a/claim/mgo-iron-inhibits-methane"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/54",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:71cb1bd5f33c5ab580c1fdbc1f8f6c0023418a09436ea168947d0a93362256f6 chars:63",
+            "passage": "us1609593a/p2/4",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-1",
+      "target": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/55",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2, claim 2",
+            "note": "transcription withheld: sha256:9b92f060408c98acf53833c1c39a827b1ff9d565a9e31ce743c6a0013ed28eb1 chars:71; second_reading withheld: sha256:9d1032a47018ea46daf80e3bc24b49c624fa9314dfec9865d4ced36f61449bb4 chars:201",
+            "reading": "vision_ocr",
+            "region": [
+              0.575,
+              0.306,
+              0.929,
+              0.345
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-2",
+      "target": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/56",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "the numeral '3.' is OCR'd as 'do.'; quote withheld: sha256:d2224430c3833494c04ffc4cf3882d3e24c4ea183987d0e8e99fb4726def2ecb chars:115",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-3",
+      "target": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/57",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, claim 4",
+            "note": "transcription withheld: sha256:8119588c1308e216d4b44a010f11ab3490f9a479872893f05563bff9d5c75410 chars:156",
+            "reading": "vision_ocr",
+            "region": [
+              0.575,
+              0.403,
+              0.929,
+              0.466
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-4",
+      "target": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/58",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 5",
+            "note": "'%' after 750 is a stray line number; quote withheld: sha256:b076a4ec66ca841b57cd43cdfcfcea67ee286156afe622189bf3709ea629e2e5 chars:166",
+            "passage": "us1609593a/p2/5",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-5",
+      "target": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/59",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 5",
+            "note": "'%' after 750 is a stray line number; quote withheld: sha256:b076a4ec66ca841b57cd43cdfcfcea67ee286156afe622189bf3709ea629e2e5 chars:166",
+            "passage": "us1609593a/p2/5",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-5",
+      "target": "scale:commons/us1609593a/catalyst/example-1"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/6",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "disagree",
+            "locator": "p. 2, Example II",
+            "note": "transcription withheld: sha256:8b5b06248fe5fcd7d28c6466ac4b608d797c257e88155d169c0c86b53d6000a8 chars:108; second_reading withheld: sha256:e9c48b126c2f9f4dd9ab1720ce3fe07010b56881ff78867220c6ed7abb4f43c3 chars:208",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.592,
+              0.56,
+              0.632
+            ],
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "quote withheld: sha256:fc7a01e6bf5c51d994ac4c28a43e928c74e6c559d95706e4610849395579890d chars:144",
+            "passage": "us1609593a/p2/3",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "fraction": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1609593a/catalyst/example-2",
+      "target": "scale:commons/species/feoh3"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/60",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 6",
+            "note": "quote withheld: sha256:56283eae200d7aedd5979afcd5456a3ace45748f20b494ee4473cbcf73d211ef chars:142",
+            "passage": "us1609593a/p2/5",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-6",
+      "target": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/61",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, claim 7",
+            "note": "transcription withheld: sha256:7d2b0de597f4336dd5ab89bd23f7b66950253fb93d3a1e67874c9c59b45ee256 chars:157",
+            "reading": "vision_ocr",
+            "region": [
+              0.565,
+              0.585,
+              0.929,
+              0.647
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-7",
+      "target": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/62",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 8",
+            "note": "quote withheld: sha256:feb27f631ff249f6fb1f8f405a7ce0fd15e3863eeba6d1a34da2cbeb6cd0b41a chars:213",
+            "passage": "us1609593a/p2/6",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-8",
+      "target": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/63",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 8",
+            "note": "quote withheld: sha256:feb27f631ff249f6fb1f8f405a7ce0fd15e3863eeba6d1a34da2cbeb6cd0b41a chars:213",
+            "passage": "us1609593a/p2/6",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-8",
+      "target": "scale:commons/us1609593a/preparation/example-1"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/64",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, claim 9",
+            "note": "transcription withheld: sha256:586977c2c1a1d1dbcc9de6d4b9f35a3e3989c4d3f02c0fb0897893411a39a141 chars:172",
+            "reading": "vision_ocr",
+            "region": [
+              0.565,
+              0.752,
+              0.929,
+              0.822
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-9",
+      "target": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/65",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, claim 9",
+            "note": "transcription withheld: sha256:586977c2c1a1d1dbcc9de6d4b9f35a3e3989c4d3f02c0fb0897893411a39a141 chars:172",
+            "reading": "vision_ocr",
+            "region": [
+              0.565,
+              0.752,
+              0.929,
+              0.822
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-9",
+      "target": "scale:commons/us1609593a/preparation/example-1"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/66",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, claim 10",
+            "note": "transcription withheld: sha256:8c49b676dbdf58c52a5bd6e36996f8c3fc2e1984541f3de78756fce8b680034f chars:140",
+            "reading": "vision_ocr",
+            "region": [
+              0.575,
+              0.852,
+              0.929,
+              0.9
+            ],
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 10",
+            "note": "quote withheld: sha256:a82e4802b2614c392d6c7c57711555ee388fdf0f332b8eb537b9288ad223ca47 chars:76",
+            "passage": "us1609593a/p3/1",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-10",
+      "target": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/67",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, claim 10",
+            "note": "transcription withheld: sha256:8c49b676dbdf58c52a5bd6e36996f8c3fc2e1984541f3de78756fce8b680034f chars:140",
+            "reading": "vision_ocr",
+            "region": [
+              0.575,
+              0.852,
+              0.929,
+              0.9
+            ],
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 10",
+            "note": "quote withheld: sha256:a82e4802b2614c392d6c7c57711555ee388fdf0f332b8eb537b9288ad223ca47 chars:76",
+            "passage": "us1609593a/p3/1",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-10",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/68",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 11",
+            "note": "quote withheld: sha256:55fbae5aac33081640b4a0131eb58be9e262a132b8d6fde8fe13344a400694b4 chars:65",
+            "passage": "us1609593a/p3/1",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 11",
+            "note": "quote withheld: sha256:995b1a8a35fd8df28c3fc0b329a41007e519cc3faa1e453c1ce9289cc24a2750 chars:131",
+            "passage": "us1609593a/p3/1",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-11",
+      "target": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/69",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 11",
+            "note": "quote withheld: sha256:55fbae5aac33081640b4a0131eb58be9e262a132b8d6fde8fe13344a400694b4 chars:65",
+            "passage": "us1609593a/p3/1",
+            "source": "scale:commons/source/us1609593a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 11",
+            "note": "quote withheld: sha256:995b1a8a35fd8df28c3fc0b329a41007e519cc3faa1e453c1ce9289cc24a2750 chars:131",
+            "passage": "us1609593a/p3/1",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1609593a/claim/patent-claim-11",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/7",
+      "type": "HAS_PART",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dcaaa1eee825f2d8591ca7ba69c84ef087e091d5407664c0b4104434292a3862 chars:83",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "role": "example of the claimed catalyst"
+      },
+      "source": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide",
+      "target": "scale:commons/us1609593a/catalyst/example-1"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/70",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "5 liters",
+          "note": "read 2026-09-29 from the page image (OCR '®')",
+          "unit": "L",
+          "value": 5
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "disagree",
+            "locator": "p. 2, Example II",
+            "note": "transcription withheld: sha256:8b5b06248fe5fcd7d28c6466ac4b608d797c257e88155d169c0c86b53d6000a8 chars:108; second_reading withheld: sha256:e9c48b126c2f9f4dd9ab1720ce3fe07010b56881ff78867220c6ed7abb4f43c3 chars:208",
+            "reading": "vision_ocr",
+            "region": [
+              0.187,
+              0.592,
+              0.56,
+              0.632
+            ],
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "role": "reagent"
+      },
+      "source": "scale:commons/us1609593a/preparation/example-2",
+      "target": "scale:commons/species/h2o"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/8",
+      "type": "HAS_PART",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dcaaa1eee825f2d8591ca7ba69c84ef087e091d5407664c0b4104434292a3862 chars:83",
+            "passage": "us1609593a/p1/6",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "role": "example of the claimed catalyst"
+      },
+      "source": "scale:commons/us1609593a/catalyst/mgo-ferric-hydroxide",
+      "target": "scale:commons/us1609593a/catalyst/example-2"
+    },
+    {
+      "id": "scale:commons/us1609593a/link/9",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "313 grams",
+          "note": "claim 9 also prints '313 grams' (page image; OCR read '813')",
+          "unit": "g",
+          "value": 313
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "heading OCR 'Example f,'; formula OCR of Fe(NO3)3·9H2O; quote withheld: sha256:c14ae646ffc612e8b8161fe45b4bfc463764bfb7d664a1502fffa233d5c054ea chars:37",
+            "passage": "us1609593a/p2/1",
+            "source": "scale:commons/source/us1609593a"
+          }
+        ],
+        "role": "reagent"
+      },
+      "source": "scale:commons/us1609593a/preparation/example-1",
+      "target": "scale:commons/species/feno339h2o"
+    },
+    {
+      "id": "scale:commons/us1609593a/preparation/example-1/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example I"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/preparation/example-1",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/preparation/example-2/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/preparation/example-2",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/preparation/example-3/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example III"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/preparation/example-3",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/sample/granules-thus-prepared/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/sample/granules-thus-prepared",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/species/ferric-nitrate/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/species/ferric-nitrate",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/species/iron-carbonyl-compound/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/species/iron-carbonyl-compound",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/species/soluble-ferric-salt/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example III"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/species/soluble-ferric-salt",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/test/example/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/test/example",
+      "target": "scale:commons/source/us1609593a"
+    },
+    {
+      "id": "scale:commons/us1609593a/treatment/in-situ-reduction/reported-in/us1609593a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1609593a/treatment/in-situ-reduction",
+      "target": "scale:commons/source/us1609593a"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/us1609593a"
+}

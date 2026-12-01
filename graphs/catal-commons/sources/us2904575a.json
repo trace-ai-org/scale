@@ -1,0 +1,3511 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/source/us2904575a",
+      "label": "Source",
+      "props": {
+        "name": "Production of methanol",
+        "kind": "patent",
+        "date_basis": "granted",
+        "description": "Published 1959-09-15 (grant date printed on the patent (agrees with the USPTO issue-year table)); in scope: before the 1966-01-01 cutoff. Text: 2 pages ocr, 4 pages text_layer (tesseract 5.5.3 (eng, 300 dpi, 2 columns)). Text not redistributed.",
+        "identifiers": {
+          "patent": "US2904575A"
+        },
+        "licence": "US patent; not subject to copyright",
+        "origin": "curated",
+        "published_on": "1959-09-15",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "Production of methanol",
+        "url": "https://patents.google.com/patent/US2904575A",
+        "year": 1959
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/catalyst/copper-ceria-zinc-oxide",
+      "label": "Catalyst",
+      "props": {
+        "name": "copper promoted with cerium oxide and containing zinc oxide",
+        "catalyst_family": "not_reported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed094a1508f2b500819266d96c2728b1af533ebae306cc88386bed045e0690f4 chars:44",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8727e583ea5647cfe87ac1b155f13a6118bcb8f76b706199527c8a2ac7219165 chars:46",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "generality": "kind",
+        "note": "named only as an alternative methanol catalyst; no proportions, preparation or test are given"
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/catalyst/nickel-synthesis-gas",
+      "label": "Catalyst",
+      "props": {
+        "name": "nickel catalyst for synthesis gas (reduced nickel oxide, nickel-thoria magnesia, nickel-alumina-magnesia, nickel-magnesia, nickel on carbon, nickel on alumina)",
+        "catalyst_family": "not_reported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:0044fa25dc69fe9df8d3988ad769f7042a7e314f75e05623eb0db2efa5b9b6c7 chars:48",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:85df21ee7edb7771bd49ca21d35ae3cb7f90be7b566dcb079253a548ce3648e6 chars:46",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:4b71b81ea8bcf3d54f25f6751c67acdb826d5903350e79408d3db22cc72087aa chars:48",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b8171d77aa9058a1d015021ebbad610d71aeb7d3ee6c3f46f50cd1c8eb2c16fb chars:48",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/catalyst/other-synthesis-gas-catalysts",
+      "label": "Catalyst",
+      "props": {
+        "name": "other synthesis-gas catalysts: cobalt molybdate on alumina, a group VIII metal or metal oxide on a support, nickel and iron on a support",
+        "catalyst_family": "not_reported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b8171d77aa9058a1d015021ebbad610d71aeb7d3ee6c3f46f50cd1c8eb2c16fb chars:48",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:fa6d23dcd0440167b2f8355e9383aac3bb8d5244ef9931a0e89860481b1e9af5 chars:44",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:7132db3106a18ed001482280c31fc1eaf5a259a5ad50805030a3b387e477301c chars:45",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2",
+            "note": "transcription withheld: sha256:b6430a7e6ceaf9de45f8e20536682a6c9eed1e6906b2ff96b97329da0ae769e3 chars:45; second_reading withheld: sha256:1a714327ded4ebeee1759af9a673d28317c4bf9dbb408994a576e19afb8b5cbe chars:84",
+            "reading": "vision_ocr",
+            "region": [
+              0.47,
+              0.1,
+              0.88,
+              0.13
+            ],
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "generality": "kind",
+        "note": "OCR read 'group VII'; the page image prints 'group VIII' (re-curation 2026-09-29)"
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/catalyst/zinc-oxide-chromia",
+      "label": "Catalyst",
+      "props": {
+        "name": "zinc oxide-chromia methanol catalyst",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed094a1508f2b500819266d96c2728b1af533ebae306cc88386bed045e0690f4 chars:44",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:422a3ed29fc1b768e3dd6b14a0cc54b2349df77ba23aec8a81a0f6d231e7425d chars:46",
+            "passage": "us2904575a/p4/3",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "generality": "kind",
+        "note": "proportions, preparation and form not stated"
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/comparison-internal-exchange",
+      "label": "Claim",
+      "props": {
+        "name": "internal heat exchange gives about 10-15% conversion with total/fresh feed up to 9:1; the invention about 25-30% per pass with 3-4:1",
+        "claim_kind": "comparison",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:0cd8734745e2bf314ac51f7b0072b4a50a61958c1ec07309f0b10574602f0323 chars:48",
+            "passage": "us2904575a/p3/9",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:b1924705d0ff004357e80520ffb957cb1504784cf539b7673089ef6975f4e1ca chars:47",
+            "passage": "us2904575a/p3/9",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:17e8cbee9fe285a3cf28ae5ea6f697bbe4ec1cb275257b8d9bb6dcaf5cb86cb0 chars:49",
+            "passage": "us2904575a/p3/9",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:26e485e908c6281ee282bb5d0be6965c4f5887374d8fd7cbbeda7f2a083500ff chars:44",
+            "passage": "us2904575a/p3/9",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:20eef1a743a3759beb4a04731a9f32ce08fe45d7d9c42d9293953e026713043b chars:49",
+            "passage": "us2904575a/p3/9",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "the internal-heat-exchange figures are given without a source or test",
+        "statement": "In a conversion operation with internal heat exchange from the catalyst bed to the incoming feed, conversions of about 10 to 15 percent are obtained with total feed to fresh feed ratios as high as 9:1; in the present invention a total conversion per pass of about 25 to 30 percent is obtained with about 5 to 6 percent per stage, and a total feed to fresh feed ratio of 3-4:1 is employed."
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/feedstocks",
+      "label": "Claim",
+      "props": {
+        "name": "methane preferred; ethane, propane, natural gas or C1-C4 hydrocarbons may be used",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:784d9900f5936e8a157bd509734a8a3173079bef5b6e3746973b0b80936f0506 chars:45",
+            "passage": "us2904575a/p2/3",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:a720723ec106a8485cdb55f1f5f969826f6cd1773e4d18f9f37838387600cbb6 chars:47",
+            "passage": "us2904575a/p4/4",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "While methane is a preferred feed, other gases such as ethane and propane may be used; natural gas (mostly methane with minor ethane, propane and butane) is preferred in practice, and mixtures of hydrocarbons with 1 to 4 carbon atoms or the substantially purified hydrocarbons may be the feed stock."
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/invention",
+      "label": "Claim",
+      "props": {
+        "name": "methanol from methane: reforming heated by burning part of the feed; methanol synthesis in several zones fed in parallel with serial product flow and external heat removal",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:20c34f4b7a84ab0d8f3dd7d4ed257dcbd1563b9ba7b462215d7397cd85ed6c4b chars:44",
+            "passage": "us2904575a/p2/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:129d85803fed13a8ec7c13cf75eefab880909cca980693d4db3205615534f5ed chars:52",
+            "passage": "us2904575a/p2/3",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:c4c4b47d3a913eac252643d8a0fdc087aaf0a54a151ef991ce26ad76ab0c2315 chars:43",
+            "passage": "us2904575a/p2/3",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:5e29d352ede96bcd7f321b015e7efe31d3ca77e887b62f22cfb9d9ef8457a390 chars:47",
+            "passage": "us2904575a/p2/3",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Methanol is produced from methane by dividing the feed: one portion is contacted with steam and carbon dioxide (from a later step) over a catalyst at elevated temperature to give synthesis gas, the other is burned to provide the heat; CO2 recovered from the cooled combustion gas and the steam generated are returned to the feed; the synthesis gas with recycle gas is passed in parallel, while recycle gas and product flow serially, through several reaction zones each containing a conversion catalyst, giving about 5 to 6 percent conversion per zone, with heat removed externally between zones, which substantially diminishes the recycle gas."
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/methanol-catalysts",
+      "label": "Claim",
+      "props": {
+        "name": "the methanol catalyst may be zinc oxide-chromia or copper promoted with cerium oxide and containing zinc oxide",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:4f86fe83ed27ddd9d07b03c510b835a1c046afe059c68020ac29c06edf7ac0c1 chars:44",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed094a1508f2b500819266d96c2728b1af533ebae306cc88386bed045e0690f4 chars:44",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8727e583ea5647cfe87ac1b155f13a6118bcb8f76b706199527c8a2ac7219165 chars:46",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The catalyst employed in the production of methanol may suitably be zinc oxide-chromia, but may be copper promoted with cerium oxide and containing zinc oxide."
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/methanol-conditions",
+      "label": "Claim",
+      "props": {
+        "name": "methanol synthesis at about 550-750 °F (about 650 °F) and about 2000-6000 psig; desirable results at 4500 psig outlet, 630 °F inlet and 715 °F outlet",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:005438a55b3df51a2748c493037aa06af15e5a8988a7696f36a3876649c089f3 chars:48",
+            "passage": "us2904575a/p2/4",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:3e0ba4201c2654cf5dfac13c461d8c132cc0ff423945271556fc533cd65b0b89 chars:43",
+            "passage": "us2904575a/p2/4",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:769cc0e11d673c2ae7465f5f26101a3a690a723532913308719c348425642f0f chars:44",
+            "passage": "us2904575a/p2/4",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8d92c662b1a214414381012e701427b8a11fd33f1f259d60b1af83a2a161fe01 chars:45",
+            "passage": "us2904575a/p2/4",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "about 550-750 °F; about 2000-6000 psig",
+        "statement": "Temperatures for methanol production may range from about 550 to about 750 °F, satisfactorily about 650 °F; pressures from about 2000 to about 6000 pounds per square inch gauge, with desirable results at a reactor outlet pressure of 4500 psig and reactor temperatures of 630 °F at the inlet and 715 °F at the outlet."
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/methanol-uses",
+      "label": "Claim",
+      "props": {
+        "name": "methanol is useful as a solvent and for blending into high-octane motor fuels",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:a89061d4ce5d98443775a5ad9076299f53130fb6f578b96ec7a36d149d19cf4b chars:45",
+            "passage": "us2904575a/p4/4",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Methanol is useful as a solvent and may be used in preparing high octane number motor fuels by blending with gasoline and other volatile components."
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-1",
+      "label": "Claim",
+      "props": {
+        "name": "Claim 1: synthesis gas with recycle passed in parallel through serially interconnected zones, 5-6% conversion per zone, external interzone heat removal, second portion to the last zone",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, claim 1",
+            "note": "quote withheld: sha256:54cebb71bfd2b7460b9568c694bfcfc9c8179dc790d1669b4a885c7306b4f6d4 chars:50",
+            "passage": "us2904575a/p4/5",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4, claim 1",
+            "note": "quote withheld: sha256:d1fcf34e5d40b5f1e9eff4c3649e578ae2ed2ac2b82c25db86035b8b819868b6 chars:42",
+            "passage": "us2904575a/p4/6",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "patent claim 1",
+        "statement": "A method of producing methanol by passing a first portion of an admixture of synthesis gas (CO and H2) with recycle gas in parallel through serially interconnected reaction zones each containing a bed of conversion catalyst, giving about 5 to 6 percent conversion in each zone, the total product of each zone passing in series to the next preceding zone, removing heat of reaction externally between zones, introducing a second portion of the admixture into the last zone and recovering the total products from the first zone, whereby recycle gas is substantially diminished and conversions increased."
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-10",
+      "label": "Claim",
+      "props": {
+        "name": "Claim 10: methane-containing feed reformed over a nickel catalyst; zinc oxide-chromia methanol catalyst",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 10",
+            "note": "quote withheld: sha256:012956138ee1575de948a02b7afee0ee48e37d9ecf754fd3f85b2247b9629a0e chars:45",
+            "passage": "us2904575a/p5/9",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 10",
+            "note": "quote withheld: sha256:b3dd6a889414635880f16b0de444fe20e9a4b02432952d59f69e03ff13ea4ed8 chars:47",
+            "passage": "us2904575a/p4/9",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "patent claim 10",
+        "statement": "An independent claim with the steps of claim 8 with a methane-containing feed, a nickel catalyst for the synthesis gas and a zinc oxide-chromia conversion catalyst in the methanol zones."
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-11",
+      "label": "Claim",
+      "props": {
+        "name": "Claim 11: synthesis gas about 2 H2 : 1 CO; 50-75% of the combustion gas cooled; 3 parts admixture per part recycle",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 11",
+            "note": "quote withheld: sha256:93de2d536480e0cf91fcb4f1a0a658b0c0774feb30a2973385bebd1f6a9762e5 chars:45",
+            "passage": "us2904575a/p2/6",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 11",
+            "note": "quote withheld: sha256:d96e0d547c69ce9c84344194a11439629bf7f806720b13fa1748a01138d691b4 chars:43",
+            "passage": "us2904575a/p6/1",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "patent claim 11",
+        "statement": "An independent claim with the steps of claim 8 producing synthesis gas of about two parts hydrogen to one part carbon monoxide, cooling about 50 to 75 percent of the combustion gas with water, and using 3 parts of admixture per part of recycle gas."
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-12",
+      "label": "Claim",
+      "props": {
+        "name": "Claim 12: C1-C4 hydrocarbon feed; burning in the conversion zone; zone temperatures kept constant and equal",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 12",
+            "note": "quote withheld: sha256:76c30154d63c6eb2a246b6385fb38682f6a4aa7760b48a5737b18b41f09a5cd5 chars:46",
+            "passage": "us2904575a/p6/4",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "patent claim 12",
+        "statement": "An independent claim with the steps of claim 8 with a hydrocarbon feed of 1 to 4 carbon atoms, the second portion burned in the conversion zone, and the temperature of each methanol reaction zone kept substantially constant and equal."
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-13",
+      "label": "Claim",
+      "props": {
+        "name": "Claim 13: claim 12 with five reaction zones and 25-30% total conversion per pass",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 13",
+            "note": "quote withheld: sha256:74bdb890bccdff2fd9bd89098be8d1d78684df009de0a5c249193b4f0396d016 chars:49",
+            "passage": "us2904575a/p6/6",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "patent claim 13",
+        "statement": "The method of claim 12 with five reaction zones and a total conversion per pass of about 25 to 30 percent."
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-2",
+      "label": "Claim",
+      "props": {
+        "name": "Claim 2: steps of claim 1 at about 630-715 °F and about 2,000-6,000 psig",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, claim 2",
+            "note": "quote withheld: sha256:199542327f6e13748d0696ca7909a751393abad28649e75e52712b9320a39276 chars:44",
+            "passage": "us2904575a/p4/7",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4, claim 2",
+            "note": "quote withheld: sha256:57573edfe71cd8dbafe52e064a12fdbc04f68db1089b647e7267a2b990d9a746 chars:44",
+            "passage": "us2904575a/p4/8",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "patent claim 2",
+        "statement": "An independent claim with the steps of claim 1 at a temperature from about 630 to about 715 °F and a pressure from about 2,000 to about 6,000 pounds per square inch gauge."
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-3",
+      "label": "Claim",
+      "props": {
+        "name": "Claim 3: steps of claim 1 with zinc oxide-chromia conversion catalyst",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, claim 3",
+            "note": "quote withheld: sha256:d447f774b240251a6e48fffb0526f3f8e86356380cef064526d10f9634b521c0 chars:48",
+            "passage": "us2904575a/p4/9",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4, claim 3",
+            "note": "quote withheld: sha256:370db480091fdf4dfff79c3a8e6f07f7043fb618580a6078a02d43904337c24f chars:48",
+            "passage": "us2904575a/p4/9",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "patent claim 3",
+        "statement": "An independent claim with the steps of claim 1 with each zone containing a bed of zinc oxide-chromia conversion catalyst."
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-4",
+      "label": "Claim",
+      "props": {
+        "name": "Claim 4: steps of claim 1 with 3 parts admixture per part of recycle gas",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, claim 4",
+            "note": "quote withheld: sha256:3f81607703d0114faecb1bd8c05960c11e704fc1a8345c85b1d3dc0e6484f00b chars:46",
+            "passage": "us2904575a/p4/10",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "patent claim 4",
+        "statement": "An independent claim with the steps of claim 1 with synthesis gas and recycle gas in a ratio of 3 parts of admixture per part of recycle gas."
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-5",
+      "label": "Claim",
+      "props": {
+        "name": "Claim 5: steps of claim 1 with the temperature in each zone kept substantially constant and equal",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 5",
+            "note": "quote withheld: sha256:b515b3891cb9a4c9aa19533b3c4e83bdc45ca527b30f39e078f538a0e07fcb9a chars:45",
+            "passage": "us2904575a/p2/7",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "patent claim 5",
+        "statement": "An independent claim with the steps of claim 1 with heat removed between zones to maintain the temperature in each reaction zone substantially constant and equal."
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-6",
+      "label": "Claim",
+      "props": {
+        "name": "Claim 6: claim 5 with five zones at about 630-715 °F and about 2000-6000 psig",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 6",
+            "note": "quote withheld: sha256:c62304f8a7fdac5357bae30535be9b744c1188c5f5d0dff33a4e52ae9b872ce5 chars:42",
+            "passage": "us2904575a/p5/2",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "patent claim 6",
+        "statement": "The method of claim 5 with five reaction zones, a temperature of about 630 to 715 °F and a pressure of about 2000 to 6000 pounds per square inch gauge in each zone."
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-7",
+      "label": "Claim",
+      "props": {
+        "name": "Claim 7: zinc oxide-chromia catalyst at about 630-715 °F and 2,000-6,000 psig",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 7",
+            "note": "quote withheld: sha256:d447f774b240251a6e48fffb0526f3f8e86356380cef064526d10f9634b521c0 chars:48",
+            "passage": "us2904575a/p4/9",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "patent claim 7",
+        "statement": "An independent claim with the steps of claim 1 with zinc oxide-chromia conversion catalyst at about 630 to 715 °F and about 2,000 to 6,000 pounds per square inch gauge."
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-8",
+      "label": "Claim",
+      "props": {
+        "name": "Claim 8: natural gas divided; reforming with steam and recovered CO2; the other portion burned; then the multizone methanol synthesis",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 8",
+            "note": "quote withheld: sha256:17cf25f93d3efe3482fe54fe9932515ade1e8df37b79163ddb40714fe7bad83c chars:44",
+            "passage": "us2904575a/p5/5",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "patent claim 8",
+        "statement": "A method dividing a natural gas feed into two portions, contacting the first with steam and carbon dioxide from a later step over a catalyst at elevated temperature to produce synthesis gas, burning the second portion for the heat, and passing the synthesis gas with recycle through the multizone methanol synthesis of claim 1."
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-9",
+      "label": "Claim",
+      "props": {
+        "name": "Claim 9: steps of claim 8 with reforming at about 1100-1850 °F and synthesis at about 630-715 °F and 2,000-6,000 psig",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 9",
+            "note": "quote withheld: sha256:e96fb5bc8120559aee222207fc5062dffa45987286c7ec10a9e59945b5047b5e chars:39",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "patent claim 9",
+        "statement": "An independent claim with the steps of claim 8 with synthesis gas produced at about 1100 to 1850 °F and methanol synthesis at about 630 to 715 °F and about 2,000 to 6,000 pounds per square inch gauge."
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/ratios",
+      "label": "Claim",
+      "props": {
+        "name": "synthesis gas about 2 H2 : 1 CO; about 2-3 parts recycle per part charge gas; 50-75% of the combustion gas cooled for steam",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:6ff45552b159158e3c9ca35fd1413d010bf06b59cb7343c4c1b371040de77838 chars:48",
+            "passage": "us2904575a/p2/6",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:079f1a264c2a5f0ed0706d6e38f878cfa1e70ae94659ba79579d9bbb682d4852 chars:45",
+            "passage": "us2904575a/p2/6",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b39775f31a5e7fdf8910ac89e50cde88e1680a15a6a32e2c6eca2ceed400c99f chars:43",
+            "passage": "us2904575a/p2/6",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The process is suitably conducted to produce synthesis gas of approximately two parts hydrogen to one part carbon monoxide, with about 50 to 75 percent of the combustion gas cooled with water to generate steam; the synthesis gas is charged to the methanol catalyst with about 2 to 3 parts of recycle gas per part of charge gas (about 4 parts in total)."
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/synthesis-gas-catalysts",
+      "label": "Claim",
+      "props": {
+        "name": "the synthesis-gas catalyst is suitably a nickel catalyst; other catalysts listed",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:0044fa25dc69fe9df8d3988ad769f7042a7e314f75e05623eb0db2efa5b9b6c7 chars:48",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:fa6d23dcd0440167b2f8355e9383aac3bb8d5244ef9931a0e89860481b1e9af5 chars:44",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2",
+            "note": "OCR 'group VII'; the page image prints 'group VIII'; transcription withheld: sha256:b6430a7e6ceaf9de45f8e20536682a6c9eed1e6906b2ff96b97329da0ae769e3 chars:45; second_reading withheld: sha256:1a714327ded4ebeee1759af9a673d28317c4bf9dbb408994a576e19afb8b5cbe chars:84",
+            "reading": "vision_ocr",
+            "region": [
+              0.47,
+              0.1,
+              0.88,
+              0.13
+            ],
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The synthesis-gas catalyst is suitably a nickel catalyst such as reduced nickel oxide, nickel-thoria magnesia, nickel-alumina-magnesia, nickel-magnesia, nickel on carbon or nickel on alumina; others may include cobalt molybdate on alumina, a group VIII metal or metal oxide on a support, and nickel and iron on a support."
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/zones-and-conversion",
+      "label": "Claim",
+      "props": {
+        "name": "at least 4 (preferably 5) reaction zones at about 630-715 °F; 5-6% conversion per zone gives 25-30% per pass and diminishes recycle",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a6dd378027c0c50b211192c9a0f81fb13bb6c2090bab6938908e3fcba4d91f60 chars:48",
+            "passage": "us2904575a/p2/7",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:82b512e6a330a1db0ab30120c0c07c33ccababdcae8d95160a6568fdcec456ed chars:49",
+            "passage": "us2904575a/p2/7",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:441bb067fd0afea40c0f12da60182f5acdb8152be12cf97b11c8704c173f57ff chars:48",
+            "passage": "us2904575a/p2/7",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "about 630-715 °F per zone",
+        "statement": "In methanol production it is desirable to provide at least 4 reaction zones, 5 being preferred, keeping each zone substantially within about 630 to 715 °F; with a conversion of about 5 to 6 percent per zone and a total conversion per pass of about 25 to 30 percent the amount of recycle gas is substantially diminished over that heretofore required."
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/feed/example-ii-blend",
+      "label": "Feed",
+      "props": {
+        "name": "Example II blend feed (125,000,000 ft3/day)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:4a63a7c310bf3bdc17c8fdb8fb2094e1aa8139f2f7762b71b7d8e2e3e1cd8a76 chars:46",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 4, Example II",
+            "note": "'Bydrogen' = Hydrogen; quote withheld: sha256:aa71ff9d2803e562680b980fe497b936f0cff4d550d438ff92ffe1f21797766f chars:20",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "agreement": "partial",
+            "locator": "p. 4, Example II, table",
+            "note": "transcription withheld: sha256:9ba37f37c1e368119366530dde6883725f47ea8a6b6f5e12cce8b6b55de27c74 chars:79; second_reading withheld: sha256:81a876fb99efb2a6a889d2a26756d361c53d630b0781d534c0518547ab88941a chars:126",
+            "reading": "vision_ocr",
+            "region": [
+              0.05,
+              0.44,
+              0.46,
+              0.48
+            ],
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "generality": "particular"
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/feed/example-ii-fresh-feed",
+      "label": "Feed",
+      "props": {
+        "name": "Example II fresh feed gas (33,000,000 ft3/day)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:4a63a7c310bf3bdc17c8fdb8fb2094e1aa8139f2f7762b71b7d8e2e3e1cd8a76 chars:46",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 4, Example II",
+            "note": "'Bydrogen' = Hydrogen; quote withheld: sha256:aa71ff9d2803e562680b980fe497b936f0cff4d550d438ff92ffe1f21797766f chars:20",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "agreement": "partial",
+            "locator": "p. 4, Example II, table",
+            "note": "transcription withheld: sha256:9ba37f37c1e368119366530dde6883725f47ea8a6b6f5e12cce8b6b55de27c74 chars:79; second_reading withheld: sha256:81a876fb99efb2a6a889d2a26756d361c53d630b0781d534c0518547ab88941a chars:126",
+            "reading": "vision_ocr",
+            "region": [
+              0.05,
+              0.44,
+              0.46,
+              0.48
+            ],
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "generality": "particular"
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/feed/example-ii-recycle",
+      "label": "Feed",
+      "props": {
+        "name": "Example II recycle gas (92,000,000 ft3/day)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:4a63a7c310bf3bdc17c8fdb8fb2094e1aa8139f2f7762b71b7d8e2e3e1cd8a76 chars:46",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 4, Example II",
+            "note": "'Bydrogen' = Hydrogen; quote withheld: sha256:aa71ff9d2803e562680b980fe497b936f0cff4d550d438ff92ffe1f21797766f chars:20",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "agreement": "partial",
+            "locator": "p. 4, Example II, table",
+            "note": "transcription withheld: sha256:9ba37f37c1e368119366530dde6883725f47ea8a6b6f5e12cce8b6b55de27c74 chars:79; second_reading withheld: sha256:81a876fb99efb2a6a889d2a26756d361c53d630b0781d534c0518547ab88941a chars:126",
+            "reading": "vision_ocr",
+            "region": [
+              0.05,
+              0.44,
+              0.46,
+              0.48
+            ],
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "generality": "particular"
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/feed/table-i-synthesis-gas",
+      "label": "Feed",
+      "props": {
+        "name": "synthesis gas of Table I (Fig. 1 operation)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Table I",
+            "note": "quote withheld: sha256:58501547b77021b6a7336284bee84f29e15b03989dae5cea34bb82685f7f37a5 chars:46",
+            "passage": "us2904575a/p2/9",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Table I",
+            "note": "'Cco' = CO; quote withheld: sha256:44a794905f86bd3067226de2fb4c6d68697095f7eaa4c1098dfb0ba6b6c64426 chars:8",
+            "passage": "us2904575a/p2/10",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 2, Table I",
+            "note": "transcription withheld: sha256:692a29047b9f74e1a1e103e0f9955b2913d110b705834528f9cbc20215de4be9 chars:42",
+            "reading": "vision_ocr",
+            "region": [
+              0.47,
+              0.735,
+              0.88,
+              0.81
+            ],
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "generality": "particular",
+        "note": "the synthesis gas that 'may be formed'; percentages without a stated basis"
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/reaction/methane-steam-co2-conversion",
+      "label": "Reaction",
+      "props": {
+        "name": "conversion of methane with steam and carbon dioxide to synthesis gas",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:e92d9e2ce6ed12ad9db54344a5e32c2f12dd0fd263977b4f19648f41218938c5 chars:45",
+            "passage": "us2904575a/p2/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:413effefca3055926c67d100b53d8e32cddda32696ead9438dfd06013e6054b5 chars:48",
+            "passage": "us2904575a/p2/2",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "generality": "kind",
+        "note": "the source gives no equation; the synthesis gas comprises carbon monoxide and hydrogen"
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/reactor/example-ii-five-reactors",
+      "label": "Reactor",
+      "props": {
+        "name": "five methanol reactors in series with cooling between reactors (Example II)",
+        "design_status": "not_reported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:b1e766c99bf40ace7b0565b529dac70d9cc0822c05659f518cb5ff68613000f0 chars:46",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:4c38529a791dc8862467d9c48439cb1d15801de7716853769a368e5ad0773d84 chars:43",
+            "passage": "us2904575a/p4/3",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "reactor_kind": "fixed_bed",
+        "specifications": {
+          "number_of_reactors": {
+            "status": "present",
+            "as_reported": "five reactors",
+            "unit": "1",
+            "value": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/sample/example-ii-charge",
+      "label": "CatalystSample",
+      "props": {
+        "name": "zinc oxide-chromia charge of the five reactors of Example II",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:422a3ed29fc1b768e3dd6b14a0cc54b2349df77ba23aec8a81a0f6d231e7425d chars:46",
+            "passage": "us2904575a/p4/3",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "preparation_status": "not_reported",
+        "sample_kind": "reactor_charge"
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/species/cerium-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "cerium oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8727e583ea5647cfe87ac1b155f13a6118bcb8f76b706199527c8a2ac7219165 chars:46",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "note": "oxidation state not stated"
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/species/natural-gas",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "natural gas",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:9261d9f7b900419322d86b4f012de624689a3c6af74bbcddac4152c53f9281e9 chars:46",
+            "passage": "us2904575a/p2/9",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "generality": "kind",
+        "species_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/test/example-ii-methanol",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "Example II: blend feed through five zinc oxide-chromia reactors in series, 4850 psig, 630 °F inlet, 15,250 v/v/hr",
+        "conversion": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source",
+          "note": "no conversion is given in Example II; the description states about 5 to 6 percent per stage and about 25 to 30 percent per pass"
+        },
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:eed201339ea7d4bfee5a23af49d294c4c9acc4e929e351e82e5a1c33ecb2d5fc chars:43",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:8c1c08cca374520ee0d2801b30b2bf2d23a4cd2a28702c20e649b40fed31dbbf chars:48",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:046f4c8e1764b6924700cda4abc631c8585167a538ccfaa5e02bba72f68d7934 chars:47",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:6730c684cb6def6b0f42c0922c423cc653070a622c7a07d414b09349b6b204a5 chars:45",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:264544a9723586d64d8688c76feed6007165cb86f9718a7821e766ffa47eddde chars:46",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:8f7659f3bd4be47c78d0fdc342fa60fd3adebd9636a36872a84d2b5e978fadb4 chars:29",
+            "passage": "us2904575a/p4/3",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:cc6735bdb0a6a44e3dd23a1bdfd8759a36d75a4640655e44530b1c42b32e06db chars:45",
+            "passage": "us2904575a/p4/3",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:a997906ed87bab35e28f03f1d9d5792af134832b13e4244059395a241bb0f46a chars:43",
+            "passage": "us2904575a/p4/3",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:1dd342c843e4a626c92753196bd319d00572ed577ea4ef4f78e2d4f70d1b3213 chars:97",
+            "passage": "us2904575a/p4/3",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:fba259fcd83919a21a10a3042ad02b7ef1425050a7b2d12d5a7f34c221ebfbc8 chars:119",
+            "passage": "us2904575a/p4/3",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:b5ee11f1c7755c04f47a12a04714b630cba9c75fc7021789025f5e3a7603b881 chars:86",
+            "passage": "us2904575a/p4/3",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "experiment_kind": "physical",
+        "flow_rate": {
+          "status": "present",
+          "as_reported": "125,000,000 cubic feet/day",
+          "basis": "total feed gas (33,000,000 fresh + 92,000,000 recycle)",
+          "note": "the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "ft3/day",
+          "value": 125000000
+        },
+        "note": "written in the present tense as an illustration; the blend is charged in series to five reactors, with cooling between them",
+        "pressure": {
+          "status": "present",
+          "as_reported": "4850 p.s.i.g.",
+          "note": "at the first reactor; 4550 p.s.i.g. leaving the last reactor",
+          "unit": "psig",
+          "value": 4850
+        },
+        "production_rate": {
+          "status": "present",
+          "as_reported": "2820 barrels/day of methanol containing 1.5% dimethylether",
+          "basis": "crude methanol bottoms product",
+          "unit": "barrels/day",
+          "value": 2820
+        },
+        "results": {
+          "bleed_gas": {
+            "status": "present",
+            "as_reported": "3,500,000 cubic feet/day of bleed gas",
+            "unit": "ft3/day",
+            "value": 3500000
+          },
+          "dimethyl_ether_in_methanol": {
+            "status": "present",
+            "as_reported": "1.5% dimethylether",
+            "basis": "in the crude methanol; basis not stated",
+            "unit": "%",
+            "value": 1.5
+          },
+          "distilled_methanol": {
+            "status": "present",
+            "as_reported": "2770 barrels/day of methyl alcohol of 99.85% purity",
+            "unit": "barrels/day",
+            "value": 2770
+          },
+          "distilled_methanol_purity": {
+            "status": "present",
+            "as_reported": "99.85% purity",
+            "unit": "%",
+            "value": 99.85
+          },
+          "first_reactor_outlet_temperature": {
+            "status": "present",
+            "as_reported": "an outlet temperature of 750 F.",
+            "note": "printed 750 F; 630 F plus the stated rise of 85 F would be 715 F (see gaps)",
+            "unit": "°F",
+            "value": 750
+          },
+          "first_reactor_temperature_rise": {
+            "status": "present",
+            "as_reported": "A temperature rise of 85 F.",
+            "unit": "°F",
+            "value": 85
+          },
+          "last_reactor_outlet_pressure": {
+            "status": "present",
+            "as_reported": "4550 p.si.g.",
+            "unit": "psig",
+            "value": 4550
+          },
+          "recycle_gas_removed": {
+            "status": "present",
+            "as_reported": "92,000,000 cubic feet/day of recycle gas",
+            "unit": "ft3/day",
+            "value": 92000000
+          },
+          "separator_temperature": {
+            "status": "present",
+            "as_reported": "cooled to 120° F.",
+            "unit": "°F",
+            "value": 120
+          },
+          "water_product": {
+            "status": "present",
+            "as_reported": "250 barrels/day of water",
+            "unit": "barrels/day",
+            "value": 250
+          }
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "15,250 gaseous v./v./hr.",
+          "basis": "gas hourly space velocity: gaseous volumes per volume of catalyst per hour, as printed (v./v./hr.)",
+          "note": "basis from the printed unit (re-read for scale-catal 0.8.2, 2026-11-20); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "v/v/h",
+          "value": 15250
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "630 F.",
+          "note": "inlet temperature of the first reactor; the product is cooled to 630 F before each subsequent reactor",
+          "unit": "°F",
+          "value": 630
+        },
+        "temperature_measured_at": "gas_inlet",
+        "temperature_profile": "not_reported",
+        "test_kind": "activity",
+        "test_label": "Example II"
+      }
+    },
+    {
+      "id": "scale:commons/us2904575a/treatment/active-carbon-carbonyl-removal",
+      "label": "Treatment",
+      "props": {
+        "name": "removal of carbonyls over active carbon (tower 35)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:e3de7c96e4b1f796c402eb97166073efff27fb2f3ce8a4b6d84c117171ff8a52 chars:46",
+            "passage": "us2904575a/p3/3",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:3b1c5101fb384cdabb55d280045e7079a1abed6382424e3d3bf48b65befd201a chars:45",
+            "passage": "us2904575a/p3/3",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "method": "bed of active carbon",
+        "procedure_status": "planned",
+        "treatment_kind": "purification"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/reaction/co-hydrogenation-to-methanol/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/source/us2904575a/assignee",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "role": "assignee"
+      },
+      "source": "scale:commons/source/us2904575a",
+      "target": "scale:commons/institution/exxon-research-engineering-co"
+    },
+    {
+      "id": "scale:commons/us2904575a/catalyst/copper-ceria-zinc-oxide/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/catalyst/copper-ceria-zinc-oxide",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/catalyst/nickel-synthesis-gas/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/catalyst/nickel-synthesis-gas",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/catalyst/other-synthesis-gas-catalysts/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/catalyst/other-synthesis-gas-catalysts",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/catalyst/zinc-oxide-chromia/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 4, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/catalyst/zinc-oxide-chromia",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/comparison-internal-exchange/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/claim/comparison-internal-exchange",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/feedstocks/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/claim/feedstocks",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/invention/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/claim/invention",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/methanol-catalysts/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/claim/methanol-catalysts",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/methanol-conditions/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/claim/methanol-conditions",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/methanol-uses/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/claim/methanol-uses",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-1/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4, claim 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-1",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-10/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 5, claim 10"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-10",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-11/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6, claim 11"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-11",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-12/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6, claim 12"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-12",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-13/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6, claim 13"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-13",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-2/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4, claim 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-2",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-3/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4, claim 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-3",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-4/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4, claim 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-4",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-5/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 5, claim 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-5",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-6/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 5, claim 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-6",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-7/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 5, claim 7"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-7",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-8/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 5, claim 8"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-8",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/patent-claim-9/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 5, claim 9"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-9",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/ratios/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/claim/ratios",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/synthesis-gas-catalysts/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/claim/synthesis-gas-catalysts",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/claim/zones-and-conversion/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/claim/zones-and-conversion",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/feed/example-ii-blend/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4, Example II",
+          "p. 4, Example II, table"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/feed/example-ii-blend",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/feed/example-ii-fresh-feed/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4, Example II",
+          "p. 4, Example II, table"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/feed/example-ii-fresh-feed",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/feed/example-ii-recycle/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4, Example II",
+          "p. 4, Example II, table"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/feed/example-ii-recycle",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/feed/table-i-synthesis-gas/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Table I"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/feed/table-i-synthesis-gas",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/1",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed094a1508f2b500819266d96c2728b1af533ebae306cc88386bed045e0690f4 chars:44",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2904575a/catalyst/zinc-oxide-chromia",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/10",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:0044fa25dc69fe9df8d3988ad769f7042a7e314f75e05623eb0db2efa5b9b6c7 chars:48",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2904575a/catalyst/nickel-synthesis-gas",
+      "target": "scale:commons/species/nickel"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/101",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:784d9900f5936e8a157bd509734a8a3173079bef5b6e3746973b0b80936f0506 chars:45",
+            "passage": "us2904575a/p2/3",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/feedstocks",
+      "target": "scale:commons/species/ch4"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/102",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:784d9900f5936e8a157bd509734a8a3173079bef5b6e3746973b0b80936f0506 chars:45",
+            "passage": "us2904575a/p2/3",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/feedstocks",
+      "target": "scale:commons/us2904575a/species/natural-gas"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/103",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:784d9900f5936e8a157bd509734a8a3173079bef5b6e3746973b0b80936f0506 chars:45",
+            "passage": "us2904575a/p2/3",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/feedstocks",
+      "target": "scale:commons/species/c2h6"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/104",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:784d9900f5936e8a157bd509734a8a3173079bef5b6e3746973b0b80936f0506 chars:45",
+            "passage": "us2904575a/p2/3",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/feedstocks",
+      "target": "scale:commons/species/c3h8"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/105",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:a89061d4ce5d98443775a5ad9076299f53130fb6f578b96ec7a36d149d19cf4b chars:45",
+            "passage": "us2904575a/p4/4",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/methanol-uses",
+      "target": "scale:commons/species/ch3oh"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/108",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:b1e766c99bf40ace7b0565b529dac70d9cc0822c05659f518cb5ff68613000f0 chars:46",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:4c38529a791dc8862467d9c48439cb1d15801de7716853769a368e5ad0773d84 chars:43",
+            "passage": "us2904575a/p4/3",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "warrant": "Example II operates five reactors in series with interstage cooling; it gives no conversion figure"
+      },
+      "source": "scale:commons/us2904575a/test/example-ii-methanol",
+      "target": "scale:commons/us2904575a/claim/zones-and-conversion"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/109",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, claim 1",
+            "note": "quote withheld: sha256:54cebb71bfd2b7460b9568c694bfcfc9c8179dc790d1669b4a885c7306b4f6d4 chars:50",
+            "passage": "us2904575a/p4/5",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-1",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/11",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:5b419b56cbdcdd6fd79eb2e1d183accf511957963c43ce3b1e9d32450c073c20 chars:42",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/catalyst/nickel-synthesis-gas",
+      "target": "scale:commons/us2904575a/reaction/methane-steam-co2-conversion"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/110",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, claim 2",
+            "note": "quote withheld: sha256:199542327f6e13748d0696ca7909a751393abad28649e75e52712b9320a39276 chars:44",
+            "passage": "us2904575a/p4/7",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-2",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/111",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, claim 3",
+            "note": "quote withheld: sha256:d447f774b240251a6e48fffb0526f3f8e86356380cef064526d10f9634b521c0 chars:48",
+            "passage": "us2904575a/p4/9",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-3",
+      "target": "scale:commons/us2904575a/catalyst/zinc-oxide-chromia"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/112",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, claim 3",
+            "note": "quote withheld: sha256:d447f774b240251a6e48fffb0526f3f8e86356380cef064526d10f9634b521c0 chars:48",
+            "passage": "us2904575a/p4/9",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-3",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/113",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, claim 4",
+            "note": "quote withheld: sha256:3f81607703d0114faecb1bd8c05960c11e704fc1a8345c85b1d3dc0e6484f00b chars:46",
+            "passage": "us2904575a/p4/10",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-4",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/114",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 5",
+            "note": "quote withheld: sha256:b515b3891cb9a4c9aa19533b3c4e83bdc45ca527b30f39e078f538a0e07fcb9a chars:45",
+            "passage": "us2904575a/p2/7",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-5",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/115",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 6",
+            "note": "quote withheld: sha256:c62304f8a7fdac5357bae30535be9b744c1188c5f5d0dff33a4e52ae9b872ce5 chars:42",
+            "passage": "us2904575a/p5/2",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-6",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/116",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 7",
+            "note": "quote withheld: sha256:d447f774b240251a6e48fffb0526f3f8e86356380cef064526d10f9634b521c0 chars:48",
+            "passage": "us2904575a/p4/9",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-7",
+      "target": "scale:commons/us2904575a/catalyst/zinc-oxide-chromia"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/117",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 7",
+            "note": "quote withheld: sha256:d447f774b240251a6e48fffb0526f3f8e86356380cef064526d10f9634b521c0 chars:48",
+            "passage": "us2904575a/p4/9",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-7",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/118",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 8",
+            "note": "quote withheld: sha256:17cf25f93d3efe3482fe54fe9932515ade1e8df37b79163ddb40714fe7bad83c chars:44",
+            "passage": "us2904575a/p5/5",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-8",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/119",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 9",
+            "note": "quote withheld: sha256:e96fb5bc8120559aee222207fc5062dffa45987286c7ec10a9e59945b5047b5e chars:39",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-9",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/12",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:fa6d23dcd0440167b2f8355e9383aac3bb8d5244ef9931a0e89860481b1e9af5 chars:44",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2",
+            "note": "OCR 'group VII'; the page image prints 'group VIII'; transcription withheld: sha256:b6430a7e6ceaf9de45f8e20536682a6c9eed1e6906b2ff96b97329da0ae769e3 chars:45; second_reading withheld: sha256:1a714327ded4ebeee1759af9a673d28317c4bf9dbb408994a576e19afb8b5cbe chars:84",
+            "reading": "vision_ocr",
+            "region": [
+              0.47,
+              0.1,
+              0.88,
+              0.13
+            ],
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "note": "stated as other suitable catalysts"
+      },
+      "source": "scale:commons/us2904575a/catalyst/other-synthesis-gas-catalysts",
+      "target": "scale:commons/us2904575a/reaction/methane-steam-co2-conversion"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/120",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 10",
+            "note": "quote withheld: sha256:012956138ee1575de948a02b7afee0ee48e37d9ecf754fd3f85b2247b9629a0e chars:45",
+            "passage": "us2904575a/p5/9",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-10",
+      "target": "scale:commons/us2904575a/catalyst/zinc-oxide-chromia"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/121",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 10",
+            "note": "quote withheld: sha256:012956138ee1575de948a02b7afee0ee48e37d9ecf754fd3f85b2247b9629a0e chars:45",
+            "passage": "us2904575a/p5/9",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-10",
+      "target": "scale:commons/us2904575a/catalyst/nickel-synthesis-gas"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/122",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5, claim 10",
+            "note": "quote withheld: sha256:012956138ee1575de948a02b7afee0ee48e37d9ecf754fd3f85b2247b9629a0e chars:45",
+            "passage": "us2904575a/p5/9",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-10",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/123",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 11",
+            "note": "quote withheld: sha256:93de2d536480e0cf91fcb4f1a0a658b0c0774feb30a2973385bebd1f6a9762e5 chars:45",
+            "passage": "us2904575a/p2/6",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-11",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/124",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 12",
+            "note": "quote withheld: sha256:76c30154d63c6eb2a246b6385fb38682f6a4aa7760b48a5737b18b41f09a5cd5 chars:46",
+            "passage": "us2904575a/p6/4",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-12",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/125",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, claim 13",
+            "note": "quote withheld: sha256:74bdb890bccdff2fd9bd89098be8d1d78684df009de0a5c249193b4f0396d016 chars:49",
+            "passage": "us2904575a/p6/6",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/patent-claim-13",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/15",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:422a3ed29fc1b768e3dd6b14a0cc54b2349df77ba23aec8a81a0f6d231e7425d chars:46",
+            "passage": "us2904575a/p4/3",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/sample/example-ii-charge",
+      "target": "scale:commons/us2904575a/catalyst/zinc-oxide-chromia"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/2",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed094a1508f2b500819266d96c2728b1af533ebae306cc88386bed045e0690f4 chars:44",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "note": "printed 'chromia'",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2904575a/catalyst/zinc-oxide-chromia",
+      "target": "scale:commons/species/cr2o3"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/3",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "context": [
+          "scale:commons/us2904575a/test/example-ii-methanol"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:4f86fe83ed27ddd9d07b03c510b835a1c046afe059c68020ac29c06edf7ac0c1 chars:44",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed094a1508f2b500819266d96c2728b1af533ebae306cc88386bed045e0690f4 chars:44",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/catalyst/zinc-oxide-chromia",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/4",
+      "type": "PRODUCES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:cc6735bdb0a6a44e3dd23a1bdfd8759a36d75a4640655e44530b1c42b32e06db chars:45",
+            "passage": "us2904575a/p4/3",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "note": "the methanol product of Example II contains 1.5% dimethylether"
+      },
+      "source": "scale:commons/us2904575a/catalyst/zinc-oxide-chromia",
+      "target": "scale:commons/species/ch3och3"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/5",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed094a1508f2b500819266d96c2728b1af533ebae306cc88386bed045e0690f4 chars:44",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2904575a/catalyst/copper-ceria-zinc-oxide",
+      "target": "scale:commons/species/copper"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/50",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "'Cco' = CO; quote withheld: sha256:44a794905f86bd3067226de2fb4c6d68697095f7eaa4c1098dfb0ba6b6c64426 chars:8",
+            "passage": "us2904575a/p2/10",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 2, Table I",
+            "note": "transcription withheld: sha256:692a29047b9f74e1a1e103e0f9955b2913d110b705834528f9cbc20215de4be9 chars:42",
+            "reading": "vision_ocr",
+            "region": [
+              0.47,
+              0.735,
+              0.88,
+              0.81
+            ],
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "25.3",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 25.3
+        },
+        "fraction_basis": "not_reported",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us2904575a/feed/table-i-synthesis-gas",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/51",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "'CO,' = CO2; quote withheld: sha256:5a4bfe5ab2563adc777083ead4023931195d365f148879a483f52084e9d25389 chars:6",
+            "passage": "us2904575a/p2/10",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 2, Table I",
+            "note": "transcription withheld: sha256:692a29047b9f74e1a1e103e0f9955b2913d110b705834528f9cbc20215de4be9 chars:42",
+            "reading": "vision_ocr",
+            "region": [
+              0.47,
+              0.735,
+              0.88,
+              0.81
+            ],
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "5.7",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 5.7
+        },
+        "fraction_basis": "not_reported",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us2904575a/feed/table-i-synthesis-gas",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/52",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "'Hg' = H2; quote withheld: sha256:2bdac0f1838f009959bd9b952b4123bab729eabe63435932878161d57364fcb1 chars:24",
+            "passage": "us2904575a/p2/10",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 2, Table I",
+            "note": "transcription withheld: sha256:692a29047b9f74e1a1e103e0f9955b2913d110b705834528f9cbc20215de4be9 chars:42",
+            "reading": "vision_ocr",
+            "region": [
+              0.47,
+              0.735,
+              0.88,
+              0.81
+            ],
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "67.5",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 67.5
+        },
+        "fraction_basis": "not_reported",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us2904575a/feed/table-i-synthesis-gas",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/53",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "'H,O' = H2O; quote withheld: sha256:f860c7737c23324cb0f1016103bc9e58c126797523f69a4d1b7fc339c746be9f chars:22",
+            "passage": "us2904575a/p2/10",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 2, Table I",
+            "note": "transcription withheld: sha256:692a29047b9f74e1a1e103e0f9955b2913d110b705834528f9cbc20215de4be9 chars:42",
+            "reading": "vision_ocr",
+            "region": [
+              0.47,
+              0.735,
+              0.88,
+              0.81
+            ],
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "1.3",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 1.3
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2904575a/feed/table-i-synthesis-gas",
+      "target": "scale:commons/species/h2o"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/54",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "'CH,' = CH4; quote withheld: sha256:6561c466af756b4841d9aa7ebe4bc7f6857c04145e427d7f20bb531835bea289 chars:19",
+            "passage": "us2904575a/p2/10",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 2, Table I",
+            "note": "transcription withheld: sha256:692a29047b9f74e1a1e103e0f9955b2913d110b705834528f9cbc20215de4be9 chars:42",
+            "reading": "vision_ocr",
+            "region": [
+              0.47,
+              0.735,
+              0.88,
+              0.81
+            ],
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "0.1",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 0.1
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2904575a/feed/table-i-synthesis-gas",
+      "target": "scale:commons/species/ch4"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/55",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "'No' = N2; quote withheld: sha256:0649e32370116f33dd5ee88dde67e9210e8fbf13a6f6ae82115aebde55faacd1 chars:21",
+            "passage": "us2904575a/p2/10",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 2, Table I",
+            "note": "transcription withheld: sha256:692a29047b9f74e1a1e103e0f9955b2913d110b705834528f9cbc20215de4be9 chars:42",
+            "reading": "vision_ocr",
+            "region": [
+              0.47,
+              0.735,
+              0.88,
+              0.81
+            ],
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "0.1",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 0.1
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us2904575a/feed/table-i-synthesis-gas",
+      "target": "scale:commons/species/n2"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/6",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8727e583ea5647cfe87ac1b155f13a6118bcb8f76b706199527c8a2ac7219165 chars:46",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "role": "promoter",
+        "role_detail": "'promoted with cerium oxide'"
+      },
+      "source": "scale:commons/us2904575a/catalyst/copper-ceria-zinc-oxide",
+      "target": "scale:commons/us2904575a/species/cerium-oxide"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/61",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 4, Example II table",
+            "note": "Fresh Feed column: 68.5; quote withheld: sha256:aa71ff9d2803e562680b980fe497b936f0cff4d550d438ff92ffe1f21797766f chars:20",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 4, Example II table",
+            "note": "columns: Fresh Feed, Recycle, Blend; quote withheld: sha256:9dcf97b7ee7efab9ef718a5402ce224a8b042111c043754e5f62ad880f2378b3 chars:81",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "agreement": "partial",
+            "locator": "p. 4, Example II, table",
+            "note": "transcription withheld: sha256:9ba37f37c1e368119366530dde6883725f47ea8a6b6f5e12cce8b6b55de27c74 chars:79; second_reading withheld: sha256:81a876fb99efb2a6a889d2a26756d361c53d630b0781d534c0518547ab88941a chars:126",
+            "reading": "vision_ocr",
+            "region": [
+              0.05,
+              0.44,
+              0.46,
+              0.48
+            ],
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "68.5",
+          "unit": "mol %",
+          "value": 68.5
+        },
+        "fraction_basis": "mole",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us2904575a/feed/example-ii-fresh-feed",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/62",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 4, Example II table",
+            "note": "Fresh Feed column: 25.5; quote withheld: sha256:047ea1864c078fa7b78cfe53a1f39e862d843eec6188cc7e3cc1ff905869efa8 chars:13",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 4, Example II table",
+            "note": "columns: Fresh Feed, Recycle, Blend; quote withheld: sha256:9dcf97b7ee7efab9ef718a5402ce224a8b042111c043754e5f62ad880f2378b3 chars:81",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "agreement": "partial",
+            "locator": "p. 4, Example II, table",
+            "note": "transcription withheld: sha256:9ba37f37c1e368119366530dde6883725f47ea8a6b6f5e12cce8b6b55de27c74 chars:79; second_reading withheld: sha256:81a876fb99efb2a6a889d2a26756d361c53d630b0781d534c0518547ab88941a chars:126",
+            "reading": "vision_ocr",
+            "region": [
+              0.05,
+              0.44,
+              0.46,
+              0.48
+            ],
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "25.5",
+          "unit": "mol %",
+          "value": 25.5
+        },
+        "fraction_basis": "mole",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us2904575a/feed/example-ii-fresh-feed",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/63",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 4, Example II table",
+            "note": "Fresh Feed column: 5.8; quote withheld: sha256:a308a462adeedc96e9094728a5e5c424f7590f3f489b94148c64045b95829532 chars:15",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 4, Example II table",
+            "note": "columns: Fresh Feed, Recycle, Blend; quote withheld: sha256:9dcf97b7ee7efab9ef718a5402ce224a8b042111c043754e5f62ad880f2378b3 chars:81",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "agreement": "partial",
+            "locator": "p. 4, Example II, table",
+            "note": "transcription withheld: sha256:9ba37f37c1e368119366530dde6883725f47ea8a6b6f5e12cce8b6b55de27c74 chars:79; second_reading withheld: sha256:81a876fb99efb2a6a889d2a26756d361c53d630b0781d534c0518547ab88941a chars:126",
+            "reading": "vision_ocr",
+            "region": [
+              0.05,
+              0.44,
+              0.46,
+              0.48
+            ],
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "5.8",
+          "unit": "mol %",
+          "value": 5.8
+        },
+        "fraction_basis": "mole",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us2904575a/feed/example-ii-fresh-feed",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/64",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 4, Example II table",
+            "note": "Recycle column: 65.3; quote withheld: sha256:aa71ff9d2803e562680b980fe497b936f0cff4d550d438ff92ffe1f21797766f chars:20",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 4, Example II table",
+            "note": "columns: Fresh Feed, Recycle, Blend; quote withheld: sha256:9dcf97b7ee7efab9ef718a5402ce224a8b042111c043754e5f62ad880f2378b3 chars:81",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "agreement": "partial",
+            "locator": "p. 4, Example II, table",
+            "note": "transcription withheld: sha256:9ba37f37c1e368119366530dde6883725f47ea8a6b6f5e12cce8b6b55de27c74 chars:79; second_reading withheld: sha256:81a876fb99efb2a6a889d2a26756d361c53d630b0781d534c0518547ab88941a chars:126",
+            "reading": "vision_ocr",
+            "region": [
+              0.05,
+              0.44,
+              0.46,
+              0.48
+            ],
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "65.3",
+          "unit": "mol %",
+          "value": 65.3
+        },
+        "fraction_basis": "mole",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us2904575a/feed/example-ii-recycle",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/65",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 4, Example II table",
+            "note": "Recycle column: 24.3; quote withheld: sha256:047ea1864c078fa7b78cfe53a1f39e862d843eec6188cc7e3cc1ff905869efa8 chars:13",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 4, Example II table",
+            "note": "columns: Fresh Feed, Recycle, Blend; quote withheld: sha256:9dcf97b7ee7efab9ef718a5402ce224a8b042111c043754e5f62ad880f2378b3 chars:81",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "agreement": "partial",
+            "locator": "p. 4, Example II, table",
+            "note": "transcription withheld: sha256:9ba37f37c1e368119366530dde6883725f47ea8a6b6f5e12cce8b6b55de27c74 chars:79; second_reading withheld: sha256:81a876fb99efb2a6a889d2a26756d361c53d630b0781d534c0518547ab88941a chars:126",
+            "reading": "vision_ocr",
+            "region": [
+              0.05,
+              0.44,
+              0.46,
+              0.48
+            ],
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "24.3",
+          "unit": "mol %",
+          "value": 24.3
+        },
+        "fraction_basis": "mole",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us2904575a/feed/example-ii-recycle",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/66",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 4, Example II table",
+            "note": "Recycle column: 5.5; quote withheld: sha256:a308a462adeedc96e9094728a5e5c424f7590f3f489b94148c64045b95829532 chars:15",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 4, Example II table",
+            "note": "columns: Fresh Feed, Recycle, Blend; quote withheld: sha256:9dcf97b7ee7efab9ef718a5402ce224a8b042111c043754e5f62ad880f2378b3 chars:81",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "agreement": "partial",
+            "locator": "p. 4, Example II, table",
+            "note": "transcription withheld: sha256:9ba37f37c1e368119366530dde6883725f47ea8a6b6f5e12cce8b6b55de27c74 chars:79; second_reading withheld: sha256:81a876fb99efb2a6a889d2a26756d361c53d630b0781d534c0518547ab88941a chars:126",
+            "reading": "vision_ocr",
+            "region": [
+              0.05,
+              0.44,
+              0.46,
+              0.48
+            ],
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "5.5",
+          "unit": "mol %",
+          "value": 5.5
+        },
+        "fraction_basis": "mole",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us2904575a/feed/example-ii-recycle",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/67",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 4, Example II table",
+            "note": "Blend Feed column: 66, 1; quote withheld: sha256:aa71ff9d2803e562680b980fe497b936f0cff4d550d438ff92ffe1f21797766f chars:20",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 4, Example II table",
+            "note": "columns: Fresh Feed, Recycle, Blend; quote withheld: sha256:9dcf97b7ee7efab9ef718a5402ce224a8b042111c043754e5f62ad880f2378b3 chars:81",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "agreement": "partial",
+            "locator": "p. 4, Example II, table",
+            "note": "transcription withheld: sha256:9ba37f37c1e368119366530dde6883725f47ea8a6b6f5e12cce8b6b55de27c74 chars:79; second_reading withheld: sha256:81a876fb99efb2a6a889d2a26756d361c53d630b0781d534c0518547ab88941a chars:126",
+            "reading": "vision_ocr",
+            "region": [
+              0.05,
+              0.44,
+              0.46,
+              0.48
+            ],
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "66.1",
+          "note": "text layer reads '66, 1'; the page image prints '66.1' (re-curation 2026-09-29)",
+          "unit": "mol %",
+          "value": 66.1
+        },
+        "fraction_basis": "mole",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us2904575a/feed/example-ii-blend",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/68",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 4, Example II table",
+            "note": "Blend Feed column: 24, 6; quote withheld: sha256:047ea1864c078fa7b78cfe53a1f39e862d843eec6188cc7e3cc1ff905869efa8 chars:13",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 4, Example II table",
+            "note": "columns: Fresh Feed, Recycle, Blend; quote withheld: sha256:9dcf97b7ee7efab9ef718a5402ce224a8b042111c043754e5f62ad880f2378b3 chars:81",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "agreement": "partial",
+            "locator": "p. 4, Example II, table",
+            "note": "transcription withheld: sha256:9ba37f37c1e368119366530dde6883725f47ea8a6b6f5e12cce8b6b55de27c74 chars:79; second_reading withheld: sha256:81a876fb99efb2a6a889d2a26756d361c53d630b0781d534c0518547ab88941a chars:126",
+            "reading": "vision_ocr",
+            "region": [
+              0.05,
+              0.44,
+              0.46,
+              0.48
+            ],
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "24.6",
+          "note": "text layer reads '24, 6'; the page image prints '24.6' (re-curation 2026-09-29)",
+          "unit": "mol %",
+          "value": 24.6
+        },
+        "fraction_basis": "mole",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us2904575a/feed/example-ii-blend",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/69",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 4, Example II table",
+            "note": "Blend Feed column: 5.6; quote withheld: sha256:a308a462adeedc96e9094728a5e5c424f7590f3f489b94148c64045b95829532 chars:15",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 4, Example II table",
+            "note": "columns: Fresh Feed, Recycle, Blend; quote withheld: sha256:9dcf97b7ee7efab9ef718a5402ce224a8b042111c043754e5f62ad880f2378b3 chars:81",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "table",
+            "agreement": "partial",
+            "locator": "p. 4, Example II, table",
+            "note": "transcription withheld: sha256:9ba37f37c1e368119366530dde6883725f47ea8a6b6f5e12cce8b6b55de27c74 chars:79; second_reading withheld: sha256:81a876fb99efb2a6a889d2a26756d361c53d630b0781d534c0518547ab88941a chars:126",
+            "reading": "vision_ocr",
+            "region": [
+              0.05,
+              0.44,
+              0.46,
+              0.48
+            ],
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "5.6",
+          "unit": "mol %",
+          "value": 5.6
+        },
+        "fraction_basis": "mole",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us2904575a/feed/example-ii-blend",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/7",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8727e583ea5647cfe87ac1b155f13a6118bcb8f76b706199527c8a2ac7219165 chars:46",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "'containing zinc oxide'"
+      },
+      "source": "scale:commons/us2904575a/catalyst/copper-ceria-zinc-oxide",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/70",
+      "type": "HAS_PART",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:98ce18ccf4237d55581863433cd854c212523b1c5beb3829fd8a167b6221676a chars:49",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/feed/example-ii-blend",
+      "target": "scale:commons/us2904575a/feed/example-ii-fresh-feed"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/71",
+      "type": "HAS_PART",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:abf91ee3df3cbc46f1e2f712b67e938f08a99f8782a8c81bdca65c6762a8bb9b chars:43",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/feed/example-ii-blend",
+      "target": "scale:commons/us2904575a/feed/example-ii-recycle"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/72",
+      "type": "TREATED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:3b1c5101fb384cdabb55d280045e7079a1abed6382424e3d3bf48b65befd201a chars:45",
+            "passage": "us2904575a/p3/3",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "order": 1
+      },
+      "source": "scale:commons/us2904575a/feed/table-i-synthesis-gas",
+      "target": "scale:commons/us2904575a/treatment/active-carbon-carbonyl-removal"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/79",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:422a3ed29fc1b768e3dd6b14a0cc54b2349df77ba23aec8a81a0f6d231e7425d chars:46",
+            "passage": "us2904575a/p4/3",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "state": "not_reported"
+      },
+      "source": "scale:commons/us2904575a/test/example-ii-methanol",
+      "target": "scale:commons/us2904575a/sample/example-ii-charge"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/8",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:4f86fe83ed27ddd9d07b03c510b835a1c046afe059c68020ac29c06edf7ac0c1 chars:44",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8727e583ea5647cfe87ac1b155f13a6118bcb8f76b706199527c8a2ac7219165 chars:46",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "note": "stated as a catalyst that may be employed; not tested in the patent"
+      },
+      "source": "scale:commons/us2904575a/catalyst/copper-ceria-zinc-oxide",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/80",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:8c1c08cca374520ee0d2801b30b2bf2d23a4cd2a28702c20e649b40fed31dbbf chars:48",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/test/example-ii-methanol",
+      "target": "scale:commons/us2904575a/feed/example-ii-blend"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/81",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:b1e766c99bf40ace7b0565b529dac70d9cc0822c05659f518cb5ff68613000f0 chars:46",
+            "passage": "us2904575a/p4/2",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/test/example-ii-methanol",
+      "target": "scale:commons/us2904575a/reactor/example-ii-five-reactors"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/82",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4, Example II",
+            "note": "quote withheld: sha256:cc6735bdb0a6a44e3dd23a1bdfd8759a36d75a4640655e44530b1c42b32e06db chars:45",
+            "passage": "us2904575a/p4/3",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/test/example-ii-methanol",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/84",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:20c34f4b7a84ab0d8f3dd7d4ed257dcbd1563b9ba7b462215d7397cd85ed6c4b chars:44",
+            "passage": "us2904575a/p2/2",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/invention",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/85",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:20c34f4b7a84ab0d8f3dd7d4ed257dcbd1563b9ba7b462215d7397cd85ed6c4b chars:44",
+            "passage": "us2904575a/p2/2",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/invention",
+      "target": "scale:commons/us2904575a/reaction/methane-steam-co2-conversion"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/88",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:005438a55b3df51a2748c493037aa06af15e5a8988a7696f36a3876649c089f3 chars:48",
+            "passage": "us2904575a/p2/4",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/methanol-conditions",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/89",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:005438a55b3df51a2748c493037aa06af15e5a8988a7696f36a3876649c089f3 chars:48",
+            "passage": "us2904575a/p2/4",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/methanol-conditions",
+      "target": "scale:commons/us2904575a/catalyst/zinc-oxide-chromia"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/9",
+      "type": "COMPARED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed094a1508f2b500819266d96c2728b1af533ebae306cc88386bed045e0690f4 chars:44",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ],
+        "note": "alternatives named side by side; no performance comparison is made"
+      },
+      "source": "scale:commons/us2904575a/catalyst/copper-ceria-zinc-oxide",
+      "target": "scale:commons/us2904575a/catalyst/zinc-oxide-chromia"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/90",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:4f86fe83ed27ddd9d07b03c510b835a1c046afe059c68020ac29c06edf7ac0c1 chars:44",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/methanol-catalysts",
+      "target": "scale:commons/us2904575a/catalyst/zinc-oxide-chromia"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/91",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:4f86fe83ed27ddd9d07b03c510b835a1c046afe059c68020ac29c06edf7ac0c1 chars:44",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/methanol-catalysts",
+      "target": "scale:commons/us2904575a/catalyst/copper-ceria-zinc-oxide"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/92",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:4f86fe83ed27ddd9d07b03c510b835a1c046afe059c68020ac29c06edf7ac0c1 chars:44",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/methanol-catalysts",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/93",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:0044fa25dc69fe9df8d3988ad769f7042a7e314f75e05623eb0db2efa5b9b6c7 chars:48",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/synthesis-gas-catalysts",
+      "target": "scale:commons/us2904575a/catalyst/nickel-synthesis-gas"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/94",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:0044fa25dc69fe9df8d3988ad769f7042a7e314f75e05623eb0db2efa5b9b6c7 chars:48",
+            "passage": "us2904575a/p2/5",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/synthesis-gas-catalysts",
+      "target": "scale:commons/us2904575a/catalyst/other-synthesis-gas-catalysts"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/95",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:6ff45552b159158e3c9ca35fd1413d010bf06b59cb7343c4c1b371040de77838 chars:48",
+            "passage": "us2904575a/p2/6",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/ratios",
+      "target": "scale:commons/us2904575a/feed/table-i-synthesis-gas"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/96",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:6ff45552b159158e3c9ca35fd1413d010bf06b59cb7343c4c1b371040de77838 chars:48",
+            "passage": "us2904575a/p2/6",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/ratios",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/97",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a6dd378027c0c50b211192c9a0f81fb13bb6c2090bab6938908e3fcba4d91f60 chars:48",
+            "passage": "us2904575a/p2/7",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/zones-and-conversion",
+      "target": "scale:commons/us2904575a/reactor/example-ii-five-reactors"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/98",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a6dd378027c0c50b211192c9a0f81fb13bb6c2090bab6938908e3fcba4d91f60 chars:48",
+            "passage": "us2904575a/p2/7",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/zones-and-conversion",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2904575a/link/99",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:0cd8734745e2bf314ac51f7b0072b4a50a61958c1ec07309f0b10574602f0323 chars:48",
+            "passage": "us2904575a/p3/9",
+            "source": "scale:commons/source/us2904575a"
+          }
+        ]
+      },
+      "source": "scale:commons/us2904575a/claim/comparison-internal-exchange",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us2904575a/reaction/methane-steam-co2-conversion/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/reaction/methane-steam-co2-conversion",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/reactor/example-ii-five-reactors/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/reactor/example-ii-five-reactors",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/sample/example-ii-charge/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/sample/example-ii-charge",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/species/cerium-oxide/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/species/cerium-oxide",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/species/natural-gas/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/species/natural-gas",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/test/example-ii-methanol/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/test/example-ii-methanol",
+      "target": "scale:commons/source/us2904575a"
+    },
+    {
+      "id": "scale:commons/us2904575a/treatment/active-carbon-carbonyl-removal/reported-in/us2904575a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us2904575a/treatment/active-carbon-carbonyl-removal",
+      "target": "scale:commons/source/us2904575a"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/us2904575a"
+}

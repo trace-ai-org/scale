@@ -1,0 +1,2955 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/source/us1738989a",
+      "label": "Source",
+      "props": {
+        "name": "Hanufacture of methyl alcohol",
+        "kind": "patent",
+        "date_basis": "granted",
+        "description": "Published 1929-12-10 (grant date printed on the patent (agrees with the USPTO issue-year table)); in scope: before the 1966-01-01 cutoff. Text: 3 pages ocr (tesseract 5.5.3 (eng, 300 dpi, 2 columns)). Text not redistributed.",
+        "identifiers": {
+          "patent": "US1738989A"
+        },
+        "licence": "US patent; not subject to copyright",
+        "origin": "curated",
+        "published_on": "1929-12-10",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "Hanufacture of methyl alcohol",
+        "url": "https://patents.google.com/patent/US1738989A",
+        "year": 1929
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/catalyst/basic-dual-capacity",
+      "label": "Catalyst",
+      "props": {
+        "name": "catalysts combining CO and H2 and of basic character (or mixtures/successions of such)",
+        "catalyst_family": "not_reported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b1a3153f68716311f8cd409f387cd8e382c3b3d8ed5d3317dfe78cf861cc277d chars:109",
+            "passage": "us1738989a/p2/2",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8969ad04586826f24c4f671b1522fc1b9a2c9cc3bd1ef15b296d969d6e7458d5 chars:39",
+            "passage": "us1738989a/p2/2",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:93d36ed14b47f8454bd71e760e6e2e46b26e69826dae0a37a100c4f7a5c97d83 chars:76",
+            "passage": "us1738989a/p2/2",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/catalyst/caustic-alkali-zno-cuo",
+      "label": "Catalyst",
+      "props": {
+        "name": "caustic alkali combined with zinc oxide or copper oxide",
+        "catalyst_family": "other",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ce56fff7d7314eed2691d58fc8bfb7c7f0586fd396ed25781305a05e00457440 chars:118",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/catalyst/copper-chromate",
+      "label": "Catalyst",
+      "props": {
+        "name": "copper chromate (listed example)",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'zine' = 'zinc'; quote withheld: sha256:2ad42245e660001ec66b739eb7aab6f8cd077a5c6cda37e34c14cb959b8691b8 chars:103",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/catalyst/copper-oxide",
+      "label": "Catalyst",
+      "props": {
+        "name": "copper oxide (listed example)",
+        "catalyst_family": "oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'zine' = 'zinc'; quote withheld: sha256:2ad42245e660001ec66b739eb7aab6f8cd077a5c6cda37e34c14cb959b8691b8 chars:103",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/catalyst/cu-zn-sn-alkali-carbonate",
+      "label": "Catalyst",
+      "props": {
+        "name": "copper, zinc or tin with potassium or sodium carbonate or their acetates",
+        "catalyst_family": "other",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ce56fff7d7314eed2691d58fc8bfb7c7f0586fd396ed25781305a05e00457440 chars:118",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/catalyst/potassium-zincate",
+      "label": "Catalyst",
+      "props": {
+        "name": "potassium zincate (listed example)",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/catalyst/zinc-aluminates",
+      "label": "Catalyst",
+      "props": {
+        "name": "zinc aluminates (listed example)",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/catalyst/zinc-chromate",
+      "label": "Catalyst",
+      "props": {
+        "name": "zinc chromate (listed example)",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/catalyst/zinc-oxide",
+      "label": "Catalyst",
+      "props": {
+        "name": "zinc oxide (listed example; the claimed catalyst 'consisting solely of zinc oxide')",
+        "catalyst_family": "oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'zine' = 'zinc'; quote withheld: sha256:2ad42245e660001ec66b739eb7aab6f8cd077a5c6cda37e34c14cb959b8691b8 chars:103",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:49603ca7b6348e700d0bfe4e44a5398d0ef88c96feb26d6483b3f615094f9089 chars:36",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/catalyst/zno-aluminium",
+      "label": "Catalyst",
+      "props": {
+        "name": "zinc oxide with aluminium",
+        "catalyst_family": "other",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/catalyst/zno-potassium-acetate-or-carbonate",
+      "label": "Catalyst",
+      "props": {
+        "name": "zinc oxide with potassium acetate or potassium carbonate",
+        "catalyst_family": "other",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/apparatus",
+      "label": "Claim",
+      "props": {
+        "name": "copper-lined or aluminium apparatus preferred",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:79d28b920abb90aa2cd39abcfdf611f8928a67b8fb02f17bb7d4921367bc4c15 chars:149",
+            "passage": "us1738989a/p2/6",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The reaction is preferably carried out in a copper system (copper-lined apparatus) or in apparatus of other suitable metals such as aluminium, or other materials, according to the temperature."
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/basic-salts",
+      "label": "Claim",
+      "props": {
+        "name": "metals, salts (chromates, vanadates) preferably with a strongly basic catalyst",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:dc27a26b0dff29ea1abcf59126fda7212de758fed1f482f16c0b414b20c4fda4 chars:127",
+            "passage": "us1738989a/p2/4",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Any known catalyst with a similar effect may be used, as metals, their salts (especially chromates, vanadates) or mixtures, preferably when a catalyst of basic, especially relatively strongly basic, nature is present."
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/catalyst-types",
+      "label": "Claim",
+      "props": {
+        "name": "catalysts: dual-capacity basic catalysts, mixtures, or successive beds",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b1a3153f68716311f8cd409f387cd8e382c3b3d8ed5d3317dfe78cf861cc277d chars:109",
+            "passage": "us1738989a/p2/2",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8969ad04586826f24c4f671b1522fc1b9a2c9cc3bd1ef15b296d969d6e7458d5 chars:39",
+            "passage": "us1738989a/p2/2",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:93d36ed14b47f8454bd71e760e6e2e46b26e69826dae0a37a100c4f7a5c97d83 chars:76",
+            "passage": "us1738989a/p2/2",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:35f4b8176343b29ac91052359bce103a4191d6de04073fa9b83a8db8b91a000b chars:110",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The catalysts may be known catalysts (not favouring methane) that both combine the gases and are sufficiently basic to form methanol directly; or mixtures in which some initiate the combination and others, strongly basic, transform the initial products into methanol; or the gases may pass successively over combining catalysts and basic catalysts."
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/continuous-quantitative",
+      "label": "Claim",
+      "props": {
+        "name": "continuous, practically quantitative methanol",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:e7844cf92fec13fcb31de25603423e5c2c206b97153aeba35fb75d263a8cec4b chars:76",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "By the method, methyl alcohol can be produced in a continuous process and practically quantitatively."
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/example-catalysts",
+      "label": "Claim",
+      "props": {
+        "name": "examples of catalysts (not limitative)",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'zine' = 'zinc'; quote withheld: sha256:2ad42245e660001ec66b739eb7aab6f8cd077a5c6cda37e34c14cb959b8691b8 chars:103",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ce56fff7d7314eed2691d58fc8bfb7c7f0586fd396ed25781305a05e00457440 chars:118",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'¢ar-' = 'car-'; quote withheld: sha256:37cd4a6eea94f2183fee163521827e04204d88d2486f64d8d47e66485b249321 chars:68",
+            "passage": "us1738989a/p2/4",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:70e477a0797c9cf2dce04e12c1906172407db0829e0b074d0e25c8d37e07f627 chars:103",
+            "passage": "us1738989a/p2/4",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Examples of catalysts are zinc oxide, copper oxide, copper chromate, zinc chromate, zinc aluminates, potassium zincate or mixtures; zinc oxide with potassium acetate or carbonate; zinc oxide with aluminium; copper, zinc or tin with potassium or sodium carbonate or acetates; caustic alkali with zinc oxide or copper oxide; potassium or sodium carbonate may be present in all cases."
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/gas-speed",
+      "label": "Claim",
+      "props": {
+        "name": "low gas speed gives hydrocarbons and higher alcohols",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d1a051bd914772c0bd80f0a3064617e2ca800ef1066cfbcdfad25599352857ee chars:102",
+            "passage": "us1738989a/p2/6",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:114d80478288e1df134c23d375d4a0f69eeca299eba23fe9dc617f94311baf80 chars:36",
+            "passage": "us1738989a/p2/6",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The speed of passage of the gases has an influence: at relatively low speed hydrocarbons and higher alcohols may be formed."
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/no-excess-hydrogen",
+      "label": "Claim",
+      "props": {
+        "name": "excess hydrogen not necessary; about 1:1 H2/CO suffices",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'mot' = 'not'; quote withheld: sha256:fdfe3c1c27069ac4e9f95a78dfb37dd698c8bdcff1ce0ad9b0d8cec8df574de8 chars:88",
+            "passage": "us1738989a/p1/5",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:46ae0c05797135ee741b9548b2ee8157c353a5d649d0baf7bfffbe31fecca2f2 chars:36",
+            "passage": "us1738989a/p1/5",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:88571768674f14a12d8cb0fd15cf54380fbf2d7ab25026d60403f0bae9393582 chars:143",
+            "passage": "us1738989a/p1/5",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:2dc86dd2d43899dff284e594a3561f838cd0b78d0c7ef5adebb6b2994a94ecd8 chars:75",
+            "passage": "us1738989a/p1/6",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:5c8d17d5ec8958c93c02d3a563c35dd6e4a39c111460a57bd1d8f60ae82e11e0 chars:106",
+            "passage": "us1738989a/p1/6",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "An excess of hydrogen is not necessary to obtain methanol as the exclusive or main product; subject to the choice of catalyst and temperature, a reduced amount of hydrogen suffices, about the proportion in water gas or about one molecule of carbon monoxide to one molecule of hydrogen."
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/no-methane",
+      "label": "Claim",
+      "props": {
+        "name": "catalysts do not promote methane formation",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:507ce5fbfc4c4a546a712e355629d78bfc9e063b9bc4773da79a2b967dfc885f chars:76",
+            "passage": "us1738989a/p1/7",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The catalysts employed are such as do not promote the formation of methane or more than traces of methane."
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/patent-claim-1",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 1",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:7fcaf3abafa681fc3cdff823c95ba31317ca4a5e6005944250e2d728b0580b4d chars:33",
+            "passage": "us1738989a/p2/6",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:bb6196421febc187e785207fc0e1c45c8eb6a56fc8d6fc53d27950be00947bf8 chars:36",
+            "passage": "us1738989a/p2/6",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:f4f4a06733ae0aa07e1a7d5807b1916a8b29fb1bd8eff4fdb4f42ccb163c182b chars:109",
+            "passage": "us1738989a/p2/6",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:d54750f4975e3e8f94fe84b68fec6aa2d72fdcaad8e7e0b9dd5b09f16c00e7df chars:42",
+            "passage": "us1738989a/p2/6",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A process for the manufacture of methyl alcohol comprising subjecting a gaseous mixture containing hydrogen and carbon monoxide in about equimolecular proportion to the action of heat and pressure in the presence of a catalyst consisting solely of zinc oxide."
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/patent-claim-2",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 2",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:beba84612bd216e3ec5d431744e38b554fb3c7ab99e689f50005c3f6f5a2c01d chars:140",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:5783b66b718b9849e82b83d07958c4f8b0bc7781cf00421f3d6470876c665f8f chars:35",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:65ab9554b9de930575cfed46e86afbccf16384c4c6b6ec7d6cfe24c6b902be80 chars:63",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A process for the manufacture of methyl alcohol comprising heating a gaseous mixture containing hydrogen and carbon monoxide in about equimolecular proportion under pressure at a temperature less than about 450 °C in the presence of a catalyst consisting solely of zinc oxide."
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/patent-claim-3",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 3",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:bf0289b2f96c64ef2e6ccd9c0379c03580eaf864c441d6c10bb895703b04cebc chars:105",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:2df897d7da3453a0e4aaf96c84f3c3df873ab5f133c5a46e7804d347c9426caa chars:67",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:49603ca7b6348e700d0bfe4e44a5398d0ef88c96feb26d6483b3f615094f9089 chars:36",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A process for the manufacture of methyl alcohol comprising heating a gaseous mixture containing hydrogen and carbon monoxide in about equimolecular proportion under pressure at a temperature between about 200 and 300 °C in the presence of a catalyst consisting solely of zinc oxide."
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/patent-claim-4",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 4",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 4",
+            "note": "quote withheld: sha256:6d3f3fdb084d246f7ea36c71f2a802b0f534f79101fc4ea4b5dcceece31aff40 chars:34",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 4",
+            "note": "quote withheld: sha256:315307ee192d20d5b967f59fb9fff81bfb8badd30d17c244e6a201e11db0f048 chars:41",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 4",
+            "note": "quote withheld: sha256:e364419d2681fc668bdaeb1fe4d349142a574213e1fbd005a7c5cd4b6f5a02ab chars:18",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A process for the manufacture of methyl alcohol comprising heating a gaseous mixture containing hydrogen and carbon monoxide in about equimolecular proportion under a pressure not exceeding 200 atmospheres in the presence of a catalyst consisting solely of zinc oxide."
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/patent-claim-5",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 5",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 5",
+            "note": "quote withheld: sha256:83e38d07a2e7b270d8d6abdaaeaf8db560182a20b781137e53bf35c8e3933d3f chars:37",
+            "passage": "us1738989a/p2/8",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 5",
+            "note": "quote withheld: sha256:3e476e338092e8a60c8e5bf87e7eda4523210ff982b75fd697837a183e6aedac chars:41",
+            "passage": "us1738989a/p2/8",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 5",
+            "note": "quote withheld: sha256:bde78de5f218648b8c7324315242de4aa11361c999401c47cbe5f86408c21ac0 chars:25",
+            "passage": "us1738989a/p2/8",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A process for the manufacture of methyl alcohol comprising heating a gaseous mixture containing hydrogen and carbon monoxide in about equimolecular proportion under a pressure between about 50 and 150 atmospheres in the presence of a catalyst consisting solely of zinc oxide."
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/patent-claim-6",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 6",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 6",
+            "note": "quote withheld: sha256:ef25086d421dbf13d6e8119278ba26fde8af144f2a2ff32fdfcd438f0ad98144 chars:34",
+            "passage": "us1738989a/p2/8",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 6",
+            "note": "quote withheld: sha256:2b3a69a2214611774d1e004659f32201404465995533b3210532092d4798e6d5 chars:35",
+            "passage": "us1738989a/p2/8",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 6",
+            "note": "quote withheld: sha256:b9789dabf01085e95de7c4a2dbaa4d47cd19b0cdbbed9bcca86a81e94825234e chars:36",
+            "passage": "us1738989a/p2/8",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 6",
+            "note": "quote withheld: sha256:c9280714abc14596178c357349b76b7109b7225c06503c4c11b1f00f9247b970 chars:59",
+            "passage": "us1738989a/p3/1",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A process for the manufacture of methyl alcohol comprising heating a gaseous mixture containing hydrogen and carbon monoxide in about equimolecular proportion at a temperature less than about 450 °C and under a pressure not exceeding 200 atmospheres in the presence of a catalyst consisting solely of zinc oxide."
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/patent-claim-7",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 7",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:45feadae98d52a04f4ad345f5d7909301e61e254a67c50e7e2c4b33bdd56bb02 chars:39",
+            "passage": "us1738989a/p3/1",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:e81f5cce31b6e7283c2f5407d45a868eafa9edb016b5f178b99c46920965dab0 chars:34",
+            "passage": "us1738989a/p3/1",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:180d264bdf24683d7230d7f5c4ca5a67a33b9e523d528e32de077aae81b0a835 chars:34",
+            "passage": "us1738989a/p3/1",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:8134edd4093bd670b1eed37cf7a6092ac9af4dac751e70097be8cb39ea75aeb2 chars:66",
+            "passage": "us1738989a/p3/1",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A process for the manufacture of methyl alcohol comprising heating a gaseous mixture containing hydrogen and carbon monoxide in about equimolecular proportion at a temperature between about 200 and 300 °C and under a pressure between about 50 and 150 atmospheres in the presence of a catalyst consisting solely of zinc oxide."
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/pressure",
+      "label": "Claim",
+      "props": {
+        "name": "pressure up to 200 atm and more; generally about 50-150 atm",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:22babdc8c7101c97893a6fa12a7d708d06872d2dac90e4e6d01045011ba6fbea chars:33",
+            "passage": "us1738989a/p2/5",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:32289150875fdc3d6008cc159003f48b16292b88557f121e3ebfdd10dc0da41a chars:70",
+            "passage": "us1738989a/p2/5",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The pressure varies with the catalyst and may be up to 200 atmospheres and more, but generally about 50 to 150 atmospheres is used."
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/prior-art-co-excess",
+      "label": "Claim",
+      "props": {
+        "name": "prior art: CO-rich gas gives hydrocarbons and many oxygenated products",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6b422de503f95169c44a23b7681ff0f416f9783d23f332e62a397031b346f05c chars:92",
+            "passage": "us1738989a/p1/2",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c559260b368c043fba4d2b744f7fc700b068087f3b4375966e3c52398932e760 chars:35",
+            "passage": "us1738989a/p1/2",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "cited from the prior art (British patent specification of Badische Anilin & Soda Fabrik No. 20488 of 1913)",
+        "statement": "Mixtures of carbon monoxide and hydrogen in which carbon monoxide largely preponderates give, at high temperature and pressure, hydrocarbons with a series of oxygenated aliphatic products; the process is of little commercial value because many products are formed in small amounts and are hard to separate."
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/prior-art-h2-excess",
+      "label": "Claim",
+      "props": {
+        "name": "prior art: methanol ascribed to a substantial excess of hydrogen",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:3124bb872b563c2f27721ff17e77d377cddd855c481eff2d2c797c4a146c4a23 chars:106",
+            "passage": "us1738989a/p1/3",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a5422708d0df09047055c1270e4aa216609e28de713ae48adadedb601b376ad2 chars:109",
+            "passage": "us1738989a/p1/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "cited from the prior art; the patent argues against it",
+        "statement": "Later researches (Patart and others) prescribed, as the main modification, a substantial excess of hydrogen, stated to give essentially methanol."
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/ratio-latitude",
+      "label": "Claim",
+      "props": {
+        "name": "H2/CO may be somewhat lower or higher; water gas usable",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:86547ecde5e53bc1f8f508c4d567ebbfdbc20f1a41c6abd898da6251c2315705 chars:36",
+            "passage": "us1738989a/p2/1",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8d4e0a5490072233455c250a8d9f917e354be9f1ac2b652dc3d1587a1c074266 chars:39",
+            "passage": "us1738989a/p2/1",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d03473965aa2ff9aaff71ea7a8a7fec79c3a23bbb02efe0dafe91e1b1660e84e chars:52",
+            "passage": "us1738989a/p2/1",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The hydrogen to carbon monoxide proportion may be somewhat lower or higher than about one to one; the gases may be produced separately, or water gas or other industrial gases containing (or adjusted to) the prescribed proportions may be used."
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/temperature",
+      "label": "Claim",
+      "props": {
+        "name": "temperature not above about 350-450 °C; preferably about 200-300 °C",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:9d8ba20eb3f8ba9bc88d1237f211c226fff54c696c462eaffd7d99c267f679a8 chars:36",
+            "passage": "us1738989a/p2/4",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'vinc oixde' = 'zinc oxide'; quote withheld: sha256:12b85afdaf19fa4625447bea3af560a79f14d87831be0a22c7ea8ba59a181823 chars:40",
+            "passage": "us1738989a/p2/4",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'xceed' = 'exceed'; 'cept' = 'kept'; quote withheld: sha256:966855b3a68c21a8c584c728f8212f91177490be86c8d68c0806f8ecbb41ea9c chars:102",
+            "passage": "us1738989a/p2/5",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The temperature, especially with zinc or zinc oxide or their derivatives alone or with other catalysts, should not exceed about 350-450 °C and is preferably kept between about 200 and 300 °C."
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/hypothesis/formaldehyde-route",
+      "label": "Hypothesis",
+      "props": {
+        "name": "combination probably via formaldehyde; basic catalyst forms methanol from it",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:11b52002635060597807b194ce68f07d875857866dc35eed6e9c7223a1ed7ad6 chars:187",
+            "passage": "us1738989a/p1/6",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "printed as 'splitting off carbon monoxide from formaldehyde'; quote withheld: sha256:b76e7a9f46cbdc4b8fce11bd30411f8d97afd7789fb7b30c8d79ece728311666 chars:71",
+            "passage": "us1738989a/p1/6",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "hypothesis_kind": "mechanistic",
+        "hypothesis_status": "proposed",
+        "statement": "The catalysts probably initiate the combination of hydrogen and carbon monoxide to formaldehyde and, owing to their basic character, form methyl alcohol from it, probably by 'splitting off carbon monoxide from formaldehyde' (as printed)."
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/species/alkali-acetates",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "potassium or sodium acetate (\"their corresponding acetates\")",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ce56fff7d7314eed2691d58fc8bfb7c7f0586fd396ed25781305a05e00457440 chars:118",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/species/caustic-alkali",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "caustic alkali",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ce56fff7d7314eed2691d58fc8bfb7c7f0586fd396ed25781305a05e00457440 chars:118",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/species/potassium-zincate",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "potassium zincate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1738989a/species/zinc-aluminates",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "zinc aluminates",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/source/us1738989a/assignee",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "role": "assignee"
+      },
+      "source": "scale:commons/source/us1738989a",
+      "target": "scale:commons/institution/dreyfus-hnnry"
+    },
+    {
+      "id": "scale:commons/us1738989a/catalyst/basic-dual-capacity/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/basic-dual-capacity",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/catalyst/caustic-alkali-zno-cuo/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/caustic-alkali-zno-cuo",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/catalyst/copper-chromate/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/copper-chromate",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/catalyst/copper-oxide/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/copper-oxide",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/catalyst/cu-zn-sn-alkali-carbonate/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/cu-zn-sn-alkali-carbonate",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/catalyst/potassium-zincate/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/potassium-zincate",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/catalyst/zinc-aluminates/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/zinc-aluminates",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/catalyst/zinc-chromate/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/zinc-chromate",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/catalyst/zinc-oxide/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 2, claim 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/zinc-oxide",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/catalyst/zno-aluminium/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/zno-aluminium",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/catalyst/zno-potassium-acetate-or-carbonate/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/zno-potassium-acetate-or-carbonate",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/apparatus/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/claim/apparatus",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/basic-salts/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/claim/basic-salts",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/catalyst-types/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/claim/catalyst-types",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/continuous-quantitative/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/claim/continuous-quantitative",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/example-catalysts/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/claim/example-catalysts",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/gas-speed/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/claim/gas-speed",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/no-excess-hydrogen/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/claim/no-excess-hydrogen",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/no-methane/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/claim/no-methane",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/patent-claim-1/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/claim/patent-claim-1",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/patent-claim-2/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/claim/patent-claim-2",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/patent-claim-3/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/claim/patent-claim-3",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/patent-claim-4/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/claim/patent-claim-4",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/patent-claim-5/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/claim/patent-claim-5",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/patent-claim-6/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 6",
+          "p. 3, claim 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/claim/patent-claim-6",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/patent-claim-7/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 7"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/claim/patent-claim-7",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/pressure/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/claim/pressure",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/prior-art-co-excess/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/claim/prior-art-co-excess",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/prior-art-h2-excess/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/claim/prior-art-h2-excess",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/ratio-latitude/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/claim/ratio-latitude",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/claim/temperature/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/claim/temperature",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/hypothesis/formaldehyde-route/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/hypothesis/formaldehyde-route",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/1",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:e7844cf92fec13fcb31de25603423e5c2c206b97153aeba35fb75d263a8cec4b chars:76",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b1a3153f68716311f8cd409f387cd8e382c3b3d8ed5d3317dfe78cf861cc277d chars:109",
+            "passage": "us1738989a/p2/2",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/catalyst/basic-dual-capacity",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/10",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/zno-potassium-acetate-or-carbonate",
+      "target": "scale:commons/species/k2co3"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/11",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/zno-aluminium",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/12",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/zno-aluminium",
+      "target": "scale:commons/species/aluminium"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/13",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ce56fff7d7314eed2691d58fc8bfb7c7f0586fd396ed25781305a05e00457440 chars:118",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/cu-zn-sn-alkali-carbonate",
+      "target": "scale:commons/species/copper"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/14",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ce56fff7d7314eed2691d58fc8bfb7c7f0586fd396ed25781305a05e00457440 chars:118",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/cu-zn-sn-alkali-carbonate",
+      "target": "scale:commons/species/zinc"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/15",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ce56fff7d7314eed2691d58fc8bfb7c7f0586fd396ed25781305a05e00457440 chars:118",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/cu-zn-sn-alkali-carbonate",
+      "target": "scale:commons/species/tin"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/16",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ce56fff7d7314eed2691d58fc8bfb7c7f0586fd396ed25781305a05e00457440 chars:118",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/cu-zn-sn-alkali-carbonate",
+      "target": "scale:commons/species/k2co3"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/17",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ce56fff7d7314eed2691d58fc8bfb7c7f0586fd396ed25781305a05e00457440 chars:118",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/cu-zn-sn-alkali-carbonate",
+      "target": "scale:commons/species/na2co3"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/18",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ce56fff7d7314eed2691d58fc8bfb7c7f0586fd396ed25781305a05e00457440 chars:118",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/cu-zn-sn-alkali-carbonate",
+      "target": "scale:commons/us1738989a/species/alkali-acetates"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/19",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ce56fff7d7314eed2691d58fc8bfb7c7f0586fd396ed25781305a05e00457440 chars:118",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/caustic-alkali-zno-cuo",
+      "target": "scale:commons/us1738989a/species/caustic-alkali"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/2",
+      "type": "IDENTIFIED_AS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'zine' = 'zinc'; quote withheld: sha256:2ad42245e660001ec66b739eb7aab6f8cd077a5c6cda37e34c14cb959b8691b8 chars:103",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:49603ca7b6348e700d0bfe4e44a5398d0ef88c96feb26d6483b3f615094f9089 chars:36",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/catalyst/zinc-oxide",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/20",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ce56fff7d7314eed2691d58fc8bfb7c7f0586fd396ed25781305a05e00457440 chars:118",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/caustic-alkali-zno-cuo",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/21",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ce56fff7d7314eed2691d58fc8bfb7c7f0586fd396ed25781305a05e00457440 chars:118",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/caustic-alkali-zno-cuo",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/22",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:bf0289b2f96c64ef2e6ccd9c0379c03580eaf864c441d6c10bb895703b04cebc chars:105",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:49603ca7b6348e700d0bfe4e44a5398d0ef88c96feb26d6483b3f615094f9089 chars:36",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/catalyst/zinc-oxide",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/23",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6b422de503f95169c44a23b7681ff0f416f9783d23f332e62a397031b346f05c chars:92",
+            "passage": "us1738989a/p1/2",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c559260b368c043fba4d2b744f7fc700b068087f3b4375966e3c52398932e760 chars:35",
+            "passage": "us1738989a/p1/2",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/prior-art-co-excess",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/24",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:3124bb872b563c2f27721ff17e77d377cddd855c481eff2d2c797c4a146c4a23 chars:106",
+            "passage": "us1738989a/p1/3",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a5422708d0df09047055c1270e4aa216609e28de713ae48adadedb601b376ad2 chars:109",
+            "passage": "us1738989a/p1/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/prior-art-h2-excess",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/25",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'mot' = 'not'; quote withheld: sha256:fdfe3c1c27069ac4e9f95a78dfb37dd698c8bdcff1ce0ad9b0d8cec8df574de8 chars:88",
+            "passage": "us1738989a/p1/5",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:46ae0c05797135ee741b9548b2ee8157c353a5d649d0baf7bfffbe31fecca2f2 chars:36",
+            "passage": "us1738989a/p1/5",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:88571768674f14a12d8cb0fd15cf54380fbf2d7ab25026d60403f0bae9393582 chars:143",
+            "passage": "us1738989a/p1/5",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:2dc86dd2d43899dff284e594a3561f838cd0b78d0c7ef5adebb6b2994a94ecd8 chars:75",
+            "passage": "us1738989a/p1/6",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:5c8d17d5ec8958c93c02d3a563c35dd6e4a39c111460a57bd1d8f60ae82e11e0 chars:106",
+            "passage": "us1738989a/p1/6",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/no-excess-hydrogen",
+      "target": "scale:commons/us1738989a/catalyst/basic-dual-capacity"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/26",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'mot' = 'not'; quote withheld: sha256:fdfe3c1c27069ac4e9f95a78dfb37dd698c8bdcff1ce0ad9b0d8cec8df574de8 chars:88",
+            "passage": "us1738989a/p1/5",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:46ae0c05797135ee741b9548b2ee8157c353a5d649d0baf7bfffbe31fecca2f2 chars:36",
+            "passage": "us1738989a/p1/5",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:88571768674f14a12d8cb0fd15cf54380fbf2d7ab25026d60403f0bae9393582 chars:143",
+            "passage": "us1738989a/p1/5",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:2dc86dd2d43899dff284e594a3561f838cd0b78d0c7ef5adebb6b2994a94ecd8 chars:75",
+            "passage": "us1738989a/p1/6",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:5c8d17d5ec8958c93c02d3a563c35dd6e4a39c111460a57bd1d8f60ae82e11e0 chars:106",
+            "passage": "us1738989a/p1/6",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/no-excess-hydrogen",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/27",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:86547ecde5e53bc1f8f508c4d567ebbfdbc20f1a41c6abd898da6251c2315705 chars:36",
+            "passage": "us1738989a/p2/1",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8d4e0a5490072233455c250a8d9f917e354be9f1ac2b652dc3d1587a1c074266 chars:39",
+            "passage": "us1738989a/p2/1",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d03473965aa2ff9aaff71ea7a8a7fec79c3a23bbb02efe0dafe91e1b1660e84e chars:52",
+            "passage": "us1738989a/p2/1",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/ratio-latitude",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/28",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b1a3153f68716311f8cd409f387cd8e382c3b3d8ed5d3317dfe78cf861cc277d chars:109",
+            "passage": "us1738989a/p2/2",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8969ad04586826f24c4f671b1522fc1b9a2c9cc3bd1ef15b296d969d6e7458d5 chars:39",
+            "passage": "us1738989a/p2/2",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:93d36ed14b47f8454bd71e760e6e2e46b26e69826dae0a37a100c4f7a5c97d83 chars:76",
+            "passage": "us1738989a/p2/2",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:35f4b8176343b29ac91052359bce103a4191d6de04073fa9b83a8db8b91a000b chars:110",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/catalyst-types",
+      "target": "scale:commons/us1738989a/catalyst/basic-dual-capacity"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/29",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:507ce5fbfc4c4a546a712e355629d78bfc9e063b9bc4773da79a2b967dfc885f chars:76",
+            "passage": "us1738989a/p1/7",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/no-methane",
+      "target": "scale:commons/us1738989a/catalyst/basic-dual-capacity"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/3",
+      "type": "IDENTIFIED_AS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'zine' = 'zinc'; quote withheld: sha256:2ad42245e660001ec66b739eb7aab6f8cd077a5c6cda37e34c14cb959b8691b8 chars:103",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/catalyst/copper-oxide",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/30",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'zine' = 'zinc'; quote withheld: sha256:2ad42245e660001ec66b739eb7aab6f8cd077a5c6cda37e34c14cb959b8691b8 chars:103",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ce56fff7d7314eed2691d58fc8bfb7c7f0586fd396ed25781305a05e00457440 chars:118",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'¢ar-' = 'car-'; quote withheld: sha256:37cd4a6eea94f2183fee163521827e04204d88d2486f64d8d47e66485b249321 chars:68",
+            "passage": "us1738989a/p2/4",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:70e477a0797c9cf2dce04e12c1906172407db0829e0b074d0e25c8d37e07f627 chars:103",
+            "passage": "us1738989a/p2/4",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/example-catalysts",
+      "target": "scale:commons/us1738989a/catalyst/basic-dual-capacity"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/31",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:dc27a26b0dff29ea1abcf59126fda7212de758fed1f482f16c0b414b20c4fda4 chars:127",
+            "passage": "us1738989a/p2/4",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/basic-salts",
+      "target": "scale:commons/us1738989a/catalyst/basic-dual-capacity"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/32",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:9d8ba20eb3f8ba9bc88d1237f211c226fff54c696c462eaffd7d99c267f679a8 chars:36",
+            "passage": "us1738989a/p2/4",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'vinc oixde' = 'zinc oxide'; quote withheld: sha256:12b85afdaf19fa4625447bea3af560a79f14d87831be0a22c7ea8ba59a181823 chars:40",
+            "passage": "us1738989a/p2/4",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'xceed' = 'exceed'; 'cept' = 'kept'; quote withheld: sha256:966855b3a68c21a8c584c728f8212f91177490be86c8d68c0806f8ecbb41ea9c chars:102",
+            "passage": "us1738989a/p2/5",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/temperature",
+      "target": "scale:commons/us1738989a/catalyst/basic-dual-capacity"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/33",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:9d8ba20eb3f8ba9bc88d1237f211c226fff54c696c462eaffd7d99c267f679a8 chars:36",
+            "passage": "us1738989a/p2/4",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'vinc oixde' = 'zinc oxide'; quote withheld: sha256:12b85afdaf19fa4625447bea3af560a79f14d87831be0a22c7ea8ba59a181823 chars:40",
+            "passage": "us1738989a/p2/4",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'xceed' = 'exceed'; 'cept' = 'kept'; quote withheld: sha256:966855b3a68c21a8c584c728f8212f91177490be86c8d68c0806f8ecbb41ea9c chars:102",
+            "passage": "us1738989a/p2/5",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/temperature",
+      "target": "scale:commons/us1738989a/catalyst/zinc-oxide"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/34",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:22babdc8c7101c97893a6fa12a7d708d06872d2dac90e4e6d01045011ba6fbea chars:33",
+            "passage": "us1738989a/p2/5",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:32289150875fdc3d6008cc159003f48b16292b88557f121e3ebfdd10dc0da41a chars:70",
+            "passage": "us1738989a/p2/5",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/pressure",
+      "target": "scale:commons/us1738989a/catalyst/basic-dual-capacity"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/35",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:22babdc8c7101c97893a6fa12a7d708d06872d2dac90e4e6d01045011ba6fbea chars:33",
+            "passage": "us1738989a/p2/5",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:32289150875fdc3d6008cc159003f48b16292b88557f121e3ebfdd10dc0da41a chars:70",
+            "passage": "us1738989a/p2/5",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/pressure",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/36",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:e7844cf92fec13fcb31de25603423e5c2c206b97153aeba35fb75d263a8cec4b chars:76",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/continuous-quantitative",
+      "target": "scale:commons/us1738989a/catalyst/basic-dual-capacity"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/37",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:e7844cf92fec13fcb31de25603423e5c2c206b97153aeba35fb75d263a8cec4b chars:76",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/continuous-quantitative",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/38",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:79d28b920abb90aa2cd39abcfdf611f8928a67b8fb02f17bb7d4921367bc4c15 chars:149",
+            "passage": "us1738989a/p2/6",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/apparatus",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/39",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d1a051bd914772c0bd80f0a3064617e2ca800ef1066cfbcdfad25599352857ee chars:102",
+            "passage": "us1738989a/p2/6",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:114d80478288e1df134c23d375d4a0f69eeca299eba23fe9dc617f94311baf80 chars:36",
+            "passage": "us1738989a/p2/6",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/gas-speed",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/4",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'zine' = 'zinc'; quote withheld: sha256:2ad42245e660001ec66b739eb7aab6f8cd077a5c6cda37e34c14cb959b8691b8 chars:103",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/copper-chromate",
+      "target": "scale:commons/species/cucro4"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/40",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:23eaf8bd23c78dc74feb352b9e7da76d0fb91cf6d140362f4b492f9234191167 chars:96",
+            "passage": "us1738989a/p1/6",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/hypothesis/formaldehyde-route",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/42",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:7fcaf3abafa681fc3cdff823c95ba31317ca4a5e6005944250e2d728b0580b4d chars:33",
+            "passage": "us1738989a/p2/6",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:bb6196421febc187e785207fc0e1c45c8eb6a56fc8d6fc53d27950be00947bf8 chars:36",
+            "passage": "us1738989a/p2/6",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:f4f4a06733ae0aa07e1a7d5807b1916a8b29fb1bd8eff4fdb4f42ccb163c182b chars:109",
+            "passage": "us1738989a/p2/6",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:d54750f4975e3e8f94fe84b68fec6aa2d72fdcaad8e7e0b9dd5b09f16c00e7df chars:42",
+            "passage": "us1738989a/p2/6",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/patent-claim-1",
+      "target": "scale:commons/us1738989a/catalyst/zinc-oxide"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/43",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:7fcaf3abafa681fc3cdff823c95ba31317ca4a5e6005944250e2d728b0580b4d chars:33",
+            "passage": "us1738989a/p2/6",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:bb6196421febc187e785207fc0e1c45c8eb6a56fc8d6fc53d27950be00947bf8 chars:36",
+            "passage": "us1738989a/p2/6",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:f4f4a06733ae0aa07e1a7d5807b1916a8b29fb1bd8eff4fdb4f42ccb163c182b chars:109",
+            "passage": "us1738989a/p2/6",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:d54750f4975e3e8f94fe84b68fec6aa2d72fdcaad8e7e0b9dd5b09f16c00e7df chars:42",
+            "passage": "us1738989a/p2/6",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/patent-claim-1",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/44",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:beba84612bd216e3ec5d431744e38b554fb3c7ab99e689f50005c3f6f5a2c01d chars:140",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:5783b66b718b9849e82b83d07958c4f8b0bc7781cf00421f3d6470876c665f8f chars:35",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:65ab9554b9de930575cfed46e86afbccf16384c4c6b6ec7d6cfe24c6b902be80 chars:63",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/patent-claim-2",
+      "target": "scale:commons/us1738989a/catalyst/zinc-oxide"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/45",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:beba84612bd216e3ec5d431744e38b554fb3c7ab99e689f50005c3f6f5a2c01d chars:140",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:5783b66b718b9849e82b83d07958c4f8b0bc7781cf00421f3d6470876c665f8f chars:35",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:65ab9554b9de930575cfed46e86afbccf16384c4c6b6ec7d6cfe24c6b902be80 chars:63",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/patent-claim-2",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/46",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:bf0289b2f96c64ef2e6ccd9c0379c03580eaf864c441d6c10bb895703b04cebc chars:105",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:2df897d7da3453a0e4aaf96c84f3c3df873ab5f133c5a46e7804d347c9426caa chars:67",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:49603ca7b6348e700d0bfe4e44a5398d0ef88c96feb26d6483b3f615094f9089 chars:36",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/patent-claim-3",
+      "target": "scale:commons/us1738989a/catalyst/zinc-oxide"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/47",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:bf0289b2f96c64ef2e6ccd9c0379c03580eaf864c441d6c10bb895703b04cebc chars:105",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:2df897d7da3453a0e4aaf96c84f3c3df873ab5f133c5a46e7804d347c9426caa chars:67",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:49603ca7b6348e700d0bfe4e44a5398d0ef88c96feb26d6483b3f615094f9089 chars:36",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/patent-claim-3",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/48",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 4",
+            "note": "quote withheld: sha256:6d3f3fdb084d246f7ea36c71f2a802b0f534f79101fc4ea4b5dcceece31aff40 chars:34",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 4",
+            "note": "quote withheld: sha256:315307ee192d20d5b967f59fb9fff81bfb8badd30d17c244e6a201e11db0f048 chars:41",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 4",
+            "note": "quote withheld: sha256:e364419d2681fc668bdaeb1fe4d349142a574213e1fbd005a7c5cd4b6f5a02ab chars:18",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/patent-claim-4",
+      "target": "scale:commons/us1738989a/catalyst/zinc-oxide"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/49",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 4",
+            "note": "quote withheld: sha256:6d3f3fdb084d246f7ea36c71f2a802b0f534f79101fc4ea4b5dcceece31aff40 chars:34",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 4",
+            "note": "quote withheld: sha256:315307ee192d20d5b967f59fb9fff81bfb8badd30d17c244e6a201e11db0f048 chars:41",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 4",
+            "note": "quote withheld: sha256:e364419d2681fc668bdaeb1fe4d349142a574213e1fbd005a7c5cd4b6f5a02ab chars:18",
+            "passage": "us1738989a/p2/7",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/patent-claim-4",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/5",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/zinc-chromate",
+      "target": "scale:commons/species/zncro4"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/50",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 5",
+            "note": "quote withheld: sha256:83e38d07a2e7b270d8d6abdaaeaf8db560182a20b781137e53bf35c8e3933d3f chars:37",
+            "passage": "us1738989a/p2/8",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 5",
+            "note": "quote withheld: sha256:3e476e338092e8a60c8e5bf87e7eda4523210ff982b75fd697837a183e6aedac chars:41",
+            "passage": "us1738989a/p2/8",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 5",
+            "note": "quote withheld: sha256:bde78de5f218648b8c7324315242de4aa11361c999401c47cbe5f86408c21ac0 chars:25",
+            "passage": "us1738989a/p2/8",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/patent-claim-5",
+      "target": "scale:commons/us1738989a/catalyst/zinc-oxide"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/51",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 5",
+            "note": "quote withheld: sha256:83e38d07a2e7b270d8d6abdaaeaf8db560182a20b781137e53bf35c8e3933d3f chars:37",
+            "passage": "us1738989a/p2/8",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 5",
+            "note": "quote withheld: sha256:3e476e338092e8a60c8e5bf87e7eda4523210ff982b75fd697837a183e6aedac chars:41",
+            "passage": "us1738989a/p2/8",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 5",
+            "note": "quote withheld: sha256:bde78de5f218648b8c7324315242de4aa11361c999401c47cbe5f86408c21ac0 chars:25",
+            "passage": "us1738989a/p2/8",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/patent-claim-5",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/52",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 6",
+            "note": "quote withheld: sha256:ef25086d421dbf13d6e8119278ba26fde8af144f2a2ff32fdfcd438f0ad98144 chars:34",
+            "passage": "us1738989a/p2/8",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 6",
+            "note": "quote withheld: sha256:2b3a69a2214611774d1e004659f32201404465995533b3210532092d4798e6d5 chars:35",
+            "passage": "us1738989a/p2/8",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 6",
+            "note": "quote withheld: sha256:b9789dabf01085e95de7c4a2dbaa4d47cd19b0cdbbed9bcca86a81e94825234e chars:36",
+            "passage": "us1738989a/p2/8",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 6",
+            "note": "quote withheld: sha256:c9280714abc14596178c357349b76b7109b7225c06503c4c11b1f00f9247b970 chars:59",
+            "passage": "us1738989a/p3/1",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/patent-claim-6",
+      "target": "scale:commons/us1738989a/catalyst/zinc-oxide"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/53",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 6",
+            "note": "quote withheld: sha256:ef25086d421dbf13d6e8119278ba26fde8af144f2a2ff32fdfcd438f0ad98144 chars:34",
+            "passage": "us1738989a/p2/8",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 6",
+            "note": "quote withheld: sha256:2b3a69a2214611774d1e004659f32201404465995533b3210532092d4798e6d5 chars:35",
+            "passage": "us1738989a/p2/8",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 6",
+            "note": "quote withheld: sha256:b9789dabf01085e95de7c4a2dbaa4d47cd19b0cdbbed9bcca86a81e94825234e chars:36",
+            "passage": "us1738989a/p2/8",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 6",
+            "note": "quote withheld: sha256:c9280714abc14596178c357349b76b7109b7225c06503c4c11b1f00f9247b970 chars:59",
+            "passage": "us1738989a/p3/1",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/patent-claim-6",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/54",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:45feadae98d52a04f4ad345f5d7909301e61e254a67c50e7e2c4b33bdd56bb02 chars:39",
+            "passage": "us1738989a/p3/1",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:e81f5cce31b6e7283c2f5407d45a868eafa9edb016b5f178b99c46920965dab0 chars:34",
+            "passage": "us1738989a/p3/1",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:180d264bdf24683d7230d7f5c4ca5a67a33b9e523d528e32de077aae81b0a835 chars:34",
+            "passage": "us1738989a/p3/1",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:8134edd4093bd670b1eed37cf7a6092ac9af4dac751e70097be8cb39ea75aeb2 chars:66",
+            "passage": "us1738989a/p3/1",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/patent-claim-7",
+      "target": "scale:commons/us1738989a/catalyst/zinc-oxide"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/55",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:45feadae98d52a04f4ad345f5d7909301e61e254a67c50e7e2c4b33bdd56bb02 chars:39",
+            "passage": "us1738989a/p3/1",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:e81f5cce31b6e7283c2f5407d45a868eafa9edb016b5f178b99c46920965dab0 chars:34",
+            "passage": "us1738989a/p3/1",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:180d264bdf24683d7230d7f5c4ca5a67a33b9e523d528e32de077aae81b0a835 chars:34",
+            "passage": "us1738989a/p3/1",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:8134edd4093bd670b1eed37cf7a6092ac9af4dac751e70097be8cb39ea75aeb2 chars:66",
+            "passage": "us1738989a/p3/1",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738989a/claim/patent-claim-7",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/6",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/zinc-aluminates",
+      "target": "scale:commons/us1738989a/species/zinc-aluminates"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/7",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/potassium-zincate",
+      "target": "scale:commons/us1738989a/species/potassium-zincate"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/8",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/zno-potassium-acetate-or-carbonate",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/9",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed31f9ed43bca7727080b7a33db916084e29f5ea68bcef39b1de2d119c3104b3 chars:183",
+            "passage": "us1738989a/p2/3",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1738989a/catalyst/zno-potassium-acetate-or-carbonate",
+      "target": "scale:commons/species/ch3cook"
+    },
+    {
+      "id": "scale:commons/us1738989a/link/no-methane-produces",
+      "type": "PRODUCES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:507ce5fbfc4c4a546a712e355629d78bfc9e063b9bc4773da79a2b967dfc885f chars:76",
+            "passage": "us1738989a/p1/7",
+            "source": "scale:commons/source/us1738989a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:2434c9dd810a0ffde3d4010c958f9d78287002d7a74a63847b895677f98f3059 chars:52",
+            "passage": "us1738989a/p2/2",
+            "source": "scale:commons/source/us1738989a"
+          }
+        ],
+        "negated": true,
+        "note": "The source allows traces: 'do not promote the formation of methane or more than traces of methane'."
+      },
+      "source": "scale:commons/us1738989a/catalyst/basic-dual-capacity",
+      "target": "scale:commons/species/ch4"
+    },
+    {
+      "id": "scale:commons/us1738989a/species/alkali-acetates/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/species/alkali-acetates",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/species/caustic-alkali/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/species/caustic-alkali",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/species/potassium-zincate/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/species/potassium-zincate",
+      "target": "scale:commons/source/us1738989a"
+    },
+    {
+      "id": "scale:commons/us1738989a/species/zinc-aluminates/reported-in/us1738989a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738989a/species/zinc-aluminates",
+      "target": "scale:commons/source/us1738989a"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/us1738989a"
+}

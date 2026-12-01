@@ -1,0 +1,450 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/10.1002-ange.19270400603/claim/high-percentage-methanol-1923",
+      "label": "Claim",
+      "props": {
+        "name": "high-percentage methanol from CO and excess H2 in 1923",
+        "claim_kind": "finding",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:d9730e2ff35ba17a2f0d6d1400a3770e53b1e66fef9b6035db84980bff28343e chars:86",
+            "passage": "10.1002-ange.19270400603/p1/4",
+            "source": "scale:commons/source/10.1002-ange.19270400603"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:0b6596ba7507000416b9152c6e56aa1283fad58d26bd5c502b2ed7cbdbdf1a32 chars:109",
+            "passage": "10.1002-ange.19270400603/p1/4",
+            "source": "scale:commons/source/10.1002-ange.19270400603"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 1, left column, Ludwigshafen trial dates",
+            "note": "'Ludwigshaf' is cut at the region edge; the page image prints '1922 ²)' where the text layer reads '1923 *)'; transcription withheld: sha256:0427042eaeed005423b819cb8512bbc7d3cd3f543db1d9c6cf7bae3f55d41635 chars:77; second_reading withheld: sha256:92f98e6e79d97c46053d9cf59a904c6771c6d8e2ff8ff68c489161aa6f7881e3 chars:165",
+            "reading": "vision_ocr",
+            "region": [
+              0.06,
+              0.686,
+              0.46,
+              0.715
+            ],
+            "source": "scale:commons/source/10.1002-ange.19270400603"
+          }
+        ],
+        "inference_type": "interventional",
+        "statement": "Particularly promising trials, in which high-percentage methanol was obtained from carbon monoxide and excess hydrogen, succeeded at the Oppau ammonia laboratory on 16 and 27 January 1923 and at the Ludwigshafen main laboratory on 13 November 1922 and 17 January 1923; these quickly led to comprehensive patent applications and to the technical implementation of the methanol process at Leuna."
+      }
+    },
+    {
+      "id": "scale:commons/10.1002-ange.19270400603/claim/interruptions",
+      "label": "Claim",
+      "props": {
+        "name": "work interrupted by the war and the Oppau explosion",
+        "claim_kind": "other",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:e79c9419ac6ff3cde515020d8e5b444461a61a93812f78378791c50ad44ce9fd chars:136",
+            "passage": "10.1002-ange.19270400603/p1/2",
+            "source": "scale:commons/source/10.1002-ange.19270400603"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:25638cb3ad10b034c105b7fe8cd93f3d1df667dfa2e708fd17df16a99b360b07 chars:22",
+            "passage": "10.1002-ange.19270400603/p1/2",
+            "source": "scale:commons/source/10.1002-ange.19270400603"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:f434acf2ef50d64e61cd5c77fddc078dce357b16379e6daa85410d73efbacdd2 chars:163",
+            "passage": "10.1002-ange.19270400603/p1/3",
+            "source": "scale:commons/source/10.1002-ange.19270400603"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Work in this field was impaired by the war (large-scale ammonia synthesis), resumed soon after, disturbed again by the Oppau explosion and other circumstances, but never entirely stopped; preparations for new high-pressure series on methanol were made independently at two places in the works in summer 1922 and experiments began in autumn 1922."
+      }
+    },
+    {
+      "id": "scale:commons/10.1002-ange.19270400603/claim/no-fischer-influence",
+      "label": "Claim",
+      "props": {
+        "name": "Fischer's statements had no influence",
+        "claim_kind": "other",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:df51992a52a34ee460b0059a43c2d8c1880457bed8d6f6a824a51a95d0f38b14 chars:98",
+            "passage": "10.1002-ange.19270400603/p1/4",
+            "source": "scale:commons/source/10.1002-ange.19270400603"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:38f13a12e1381b93c075eef72017745e7be6572116fce55f3460da4b9fa5d277 chars:60",
+            "passage": "10.1002-ange.19270400603/p1/5",
+            "source": "scale:commons/source/10.1002-ange.19270400603"
+          }
+        ],
+        "inference_type": "expert_opinion",
+        "statement": "The statements and publications of F. Fischer had no influence whatever on the company's work; the October-November trials preceded the conversation mentioned by Fischer."
+      }
+    },
+    {
+      "id": "scale:commons/10.1002-ange.19270400603/feed/co-excess-h2",
+      "label": "Feed",
+      "props": {
+        "name": "carbon monoxide with excess hydrogen",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:d9730e2ff35ba17a2f0d6d1400a3770e53b1e66fef9b6035db84980bff28343e chars:86",
+            "passage": "10.1002-ange.19270400603/p1/4",
+            "source": "scale:commons/source/10.1002-ange.19270400603"
+          }
+        ],
+        "ratios": {
+          "h2_co": {
+            "status": "present",
+            "as_reported": "uberschussigeni Wasserstoff",
+            "note": "OCR for 'überschüssigem'",
+            "text_value": "excess hydrogen"
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1002-ange.19270400603/test/high-pressure-methanol-trials-1922-1923",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "high-pressure methanol trials, Oppau and Ludwigshafen, 1922-1923",
+        "conditions": {
+          "dates": {
+            "status": "present",
+            "as_reported": "am 16. und 27. Januar 1923, im Hauptlaboratorium Ludwigshafen am 13. November 1922 ²) und 17. Januar 1923",
+            "note": "corrected 2026-09-29: the page image prints '13. November 1922 ²)' (footnote 2); the text layer read '1923 *)'",
+            "text_value": "Oppau ammonia laboratory 16 and 27 January 1923 (after trials in October and November); Ludwigshafen main laboratory 13 November 1922 and 17 January 1923"
+          }
+        },
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:aa7cec3d17c894af958d96364fb3e2e2bb66d506fb9d24b4c23a1fd0025335fd chars:47",
+            "passage": "10.1002-ange.19270400603/p1/3",
+            "source": "scale:commons/source/10.1002-ange.19270400603"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a2f7fe2221711c9af1bf66f368e5c3f6cba2ff4fd5aeaa0e610b9069508bf74d chars:159",
+            "passage": "10.1002-ange.19270400603/p1/4",
+            "source": "scale:commons/source/10.1002-ange.19270400603"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a803197451a0546d908dddf2a17f8f49b570bea4cb9c93ec3aaa088eab7e0005 chars:90",
+            "passage": "10.1002-ange.19270400603/p1/4",
+            "source": "scale:commons/source/10.1002-ange.19270400603"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 1, left column, Ludwigshafen trial dates",
+            "note": "'Ludwigshaf' is cut at the region edge; the page image prints '1922 ²)' where the text layer reads '1923 *)'; transcription withheld: sha256:0427042eaeed005423b819cb8512bbc7d3cd3f543db1d9c6cf7bae3f55d41635 chars:77; second_reading withheld: sha256:92f98e6e79d97c46053d9cf59a904c6771c6d8e2ff8ff68c489161aa6f7881e3 chars:165",
+            "reading": "vision_ocr",
+            "region": [
+              0.06,
+              0.686,
+              0.46,
+              0.715
+            ],
+            "source": "scale:commons/source/10.1002-ange.19270400603"
+          }
+        ],
+        "experiment_kind": "physical",
+        "note": "Reported as the company's own unpublished trials; the catalyst, temperature and pressure are not given.",
+        "pressure": {
+          "status": "present",
+          "as_reported": "Hochdruckversuchsreihen",
+          "note": "no pressure value given; the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "text_value": "high pressure"
+        },
+        "results": {
+          "product": {
+            "status": "present",
+            "as_reported": "hochprozen- tiges Methanol",
+            "text_value": "high-percentage methanol"
+          }
+        },
+        "temperature": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "test_kind": "activity"
+      }
+    },
+    {
+      "id": "scale:commons/source/10.1002-ange.19270400603",
+      "label": "Source",
+      "props": {
+        "name": "Zur Geschichte der Methanolsynthese",
+        "kind": "article",
+        "date_basis": "published",
+        "description": "Published 1927 (publication year (bibliography)); in scope: before the 1966-01-01 cutoff. Text: 1 pages text_layer. Text not redistributed.",
+        "doi": "10.1002/ange.19270400603",
+        "licence": "no verified publisher licence; short excerpts quoted as evidence under fair use",
+        "origin": "curated",
+        "published_on": "1927",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "Zur Geschichte der Methanolsynthese",
+        "url": "https://doi.org/10.1002/ange.19270400603",
+        "venue": "Angewandte Chemie",
+        "year": 1927
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/10.1002-ange.19270400603/claim/high-percentage-methanol-1923/reported-in/10.1002-ange.19270400603",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 1, left column, Ludwigshafen trial dates"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1002-ange.19270400603/claim/high-percentage-methanol-1923",
+      "target": "scale:commons/source/10.1002-ange.19270400603"
+    },
+    {
+      "id": "scale:commons/10.1002-ange.19270400603/claim/interruptions/reported-in/10.1002-ange.19270400603",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1002-ange.19270400603/claim/interruptions",
+      "target": "scale:commons/source/10.1002-ange.19270400603"
+    },
+    {
+      "id": "scale:commons/10.1002-ange.19270400603/claim/no-fischer-influence/reported-in/10.1002-ange.19270400603",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1002-ange.19270400603/claim/no-fischer-influence",
+      "target": "scale:commons/source/10.1002-ange.19270400603"
+    },
+    {
+      "id": "scale:commons/10.1002-ange.19270400603/feed/co-excess-h2/reported-in/10.1002-ange.19270400603",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1002-ange.19270400603/feed/co-excess-h2",
+      "target": "scale:commons/source/10.1002-ange.19270400603"
+    },
+    {
+      "id": "scale:commons/10.1002-ange.19270400603/link/11",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:d9730e2ff35ba17a2f0d6d1400a3770e53b1e66fef9b6035db84980bff28343e chars:86",
+            "passage": "10.1002-ange.19270400603/p1/4",
+            "source": "scale:commons/source/10.1002-ange.19270400603"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1002-ange.19270400603/claim/high-percentage-methanol-1923",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1002-ange.19270400603/link/12",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:0b6596ba7507000416b9152c6e56aa1283fad58d26bd5c502b2ed7cbdbdf1a32 chars:109",
+            "passage": "10.1002-ange.19270400603/p1/4",
+            "source": "scale:commons/source/10.1002-ange.19270400603"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1002-ange.19270400603/test/high-pressure-methanol-trials-1922-1923",
+      "target": "scale:commons/10.1002-ange.19270400603/claim/high-percentage-methanol-1923"
+    },
+    {
+      "id": "scale:commons/10.1002-ange.19270400603/link/16",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:e79c9419ac6ff3cde515020d8e5b444461a61a93812f78378791c50ad44ce9fd chars:136",
+            "passage": "10.1002-ange.19270400603/p1/2",
+            "source": "scale:commons/source/10.1002-ange.19270400603"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1002-ange.19270400603/claim/interruptions",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1002-ange.19270400603/link/17",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:df51992a52a34ee460b0059a43c2d8c1880457bed8d6f6a824a51a95d0f38b14 chars:98",
+            "passage": "10.1002-ange.19270400603/p1/4",
+            "source": "scale:commons/source/10.1002-ange.19270400603"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1002-ange.19270400603/claim/no-fischer-influence",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1002-ange.19270400603/link/5",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:d9730e2ff35ba17a2f0d6d1400a3770e53b1e66fef9b6035db84980bff28343e chars:86",
+            "passage": "10.1002-ange.19270400603/p1/4",
+            "source": "scale:commons/source/10.1002-ange.19270400603"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/10.1002-ange.19270400603/feed/co-excess-h2",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/10.1002-ange.19270400603/link/6",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:d9730e2ff35ba17a2f0d6d1400a3770e53b1e66fef9b6035db84980bff28343e chars:86",
+            "passage": "10.1002-ange.19270400603/p1/4",
+            "source": "scale:commons/source/10.1002-ange.19270400603"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/10.1002-ange.19270400603/feed/co-excess-h2",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/10.1002-ange.19270400603/link/7",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:d9730e2ff35ba17a2f0d6d1400a3770e53b1e66fef9b6035db84980bff28343e chars:86",
+            "passage": "10.1002-ange.19270400603/p1/4",
+            "source": "scale:commons/source/10.1002-ange.19270400603"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1002-ange.19270400603/test/high-pressure-methanol-trials-1922-1923",
+      "target": "scale:commons/10.1002-ange.19270400603/feed/co-excess-h2"
+    },
+    {
+      "id": "scale:commons/10.1002-ange.19270400603/link/8",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:d9730e2ff35ba17a2f0d6d1400a3770e53b1e66fef9b6035db84980bff28343e chars:86",
+            "passage": "10.1002-ange.19270400603/p1/4",
+            "source": "scale:commons/source/10.1002-ange.19270400603"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1002-ange.19270400603/test/high-pressure-methanol-trials-1922-1923",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1002-ange.19270400603/test/high-pressure-methanol-trials-1922-1923/reported-in/10.1002-ange.19270400603",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 1, left column, Ludwigshafen trial dates"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1002-ange.19270400603/test/high-pressure-methanol-trials-1922-1923",
+      "target": "scale:commons/source/10.1002-ange.19270400603"
+    },
+    {
+      "id": "scale:commons/source/10.1002-ange.19270400603/authored-by/1",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "position": 1,
+        "role": "author"
+      },
+      "source": "scale:commons/source/10.1002-ange.19270400603",
+      "target": "scale:commons/person/i-g-farbenindustrie"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/10.1002-ange.19270400603"
+}
