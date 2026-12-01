@@ -8,6 +8,7 @@
 import { readBundle, readBundleDocument } from "./bundle.js";
 import { closedLevels, gate as egressGate, approve as egressApprove } from "./egress.js";
 import { addSource, labs, unsaved } from "./addsource.js";
+import { questionsFor } from "./questions.js";
 import { draw as drawChart, specFrom, choices, csvHeader, sha256Hex, digestCheck, splitFacets, targetOf, shown as shownValue } from "./analyze.js";
 const $ =(id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -3244,10 +3245,17 @@ function renderFileBuilder(body, id) {
 }
 
 // ------------------------------------------------------------------------------------------ example questions
-// A graph's example questions (graphs/<id>/questions.yaml, carried by the site build): shown under the empty question
-// box, so a reader sees what the graph answers well. A click asks it.
+// Five questions to try, shown under the empty question box so a reader sees what the graph answers well: the graph's
+// own (graphs/<id>/questions.yaml, carried by the site build) first, then ones made from its records (questions.js),
+// so every graph, a private one included, has a list. A click asks it.
+const madeQuestions = new WeakMap();          // per graph document: made once, the same each time
+function examplesOf() {
+  const doc = (G.base || G).doc;
+  if (!madeQuestions.has(doc)) madeQuestions.set(doc, questionsFor(G.entry, doc));
+  return madeQuestions.get(doc);
+}
 function showExamples() {
-  const box = $("examples"), qs = G?.entry?.questions || [];
+  const box = $("examples"), qs = G ? examplesOf() : [];
   if (!qs.length || $("search-input").value.trim() || box.dataset.closed) { box.hidden = true; return; }
   box.innerHTML = `<div class="gx-examples-head">Try a question this graph answers</div>` + qs.map((q, i) =>
     `<button type="button" class="gx-example" role="option" data-i="${i}">${esc(q.question)}${q.kind ? `<span class="gx-example-kind">${esc(q.kind)}</span>` : ""}</button>`).join("")

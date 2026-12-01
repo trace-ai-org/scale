@@ -61,6 +61,46 @@ def test_every_example_question_finds_evidence(built):
             assert len(hits) == 5 and hits[0]["score"] > 0.3, (e["id"], q["question"])
 
 
+def test_every_graph_offers_five_questions_its_own_first_then_made_ones_that_find_evidence(built):
+    """The explorer offers five questions for every graph (site/questions.js): the graph's own (questions.yaml) first,
+    then ones made from its records, no model called; a graph with no list of its own (catal-commons as it grows, a
+    private graph) still gets five, and each made question finds quotes of that graph in the page's search when the graph
+    keeps any."""
+    import shutil
+    import subprocess
+    from scale.passages import Index, evidence_items, search_quotes
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    out, _ = built
+    js = (REPO / "site/explorer.js").read_text(encoding="utf-8")
+    assert 'import { questionsFor } from "./questions.js";' in js and "questions.js" in site.PAGES
+    for e in json.loads((out / "data/graphs.json").read_text())["graphs"]:
+        doc = json.loads((out / e["path"]).read_text())
+        if not doc["nodes"]:
+            continue
+        script = (f"import {{ questionsFor, makeQuestions }} from {json.dumps((REPO / 'site/questions.js').as_uri())};\n"
+                  "import { readFileSync } from 'node:fs';\n"
+                  f"const e = JSON.parse(readFileSync({json.dumps(str(out / 'data/graphs.json'))}, 'utf8')).graphs"
+                  f".find((g) => g.id === {json.dumps(e['id'])});\n"
+                  f"const d = JSON.parse(readFileSync({json.dumps(str(out / e['path']))}, 'utf8'));\n"
+                  "console.log(JSON.stringify([questionsFor(e, d), questionsFor(e, d), makeQuestions(d)]));")
+        run = subprocess.run([node, "--input-type=module", "-e", script], capture_output=True, text=True, timeout=120)
+        assert run.returncode == 0, run.stderr
+        qs, again, made = json.loads(run.stdout)
+        assert qs == again and len(qs) == 5, (e["id"], qs)                # five, the same each time
+        assert len({q["question"] for q in qs}) == 5 and all(q["question"].endswith("?") for q in qs)
+        own = [q["question"] for q in e.get("questions") or []][:5]
+        assert [q["question"] for q in qs[: len(own)]] == own               # the graph's own first
+        items = evidence_items(doc)
+        if not items:                      # every quote withheld (catal-commons): the page's search has nothing to find
+            continue
+        ix = Index.build(items)
+        for q in made:                     # every question it can make, shown or not
+            hits = search_quotes(ix, q["question"], k=5)
+            assert hits and hits[0]["score"] > 0.3, (e["id"], q["question"])
+
+
 def test_the_package_is_the_wheels(built):
     out, res = built
     with zipfile.ZipFile(out / site.PACKAGE_ZIP) as z:

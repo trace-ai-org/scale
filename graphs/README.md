@@ -22,7 +22,7 @@ adding a source adds one file and never collides with another contribution (`too
 | `rights.yaml` | each source's rights: its class (public domain, open, in copyright), licence and basis |
 | `stewardship.yaml` | who curates the graph, for which project |
 | `contributors.yaml` | who contributed each source (the leaderboard's credit); empty when none is recorded |
-| `questions.yaml` | the questions the graph explorer suggests for it |
+| `questions.yaml` | the graph's own questions, which the graph explorer suggests first (five at most; it makes the rest from the graph's records) |
 | `literature/` | what the graph was curated from or with: a corpus (`sources.json`), a topic vocabulary |
 | `queries/`, `use-cases/` | optional: the graph's questions and use cases as query plans, with pinned answers |
 | `incoming/` | catal-commons only: contributions waiting to be folded in |
