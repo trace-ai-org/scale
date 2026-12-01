@@ -1,0 +1,3375 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/source/us1738971a",
+      "label": "Source",
+      "props": {
+        "name": "Process and catalyst for synthesis of methanol",
+        "kind": "patent",
+        "date_basis": "granted",
+        "description": "Published 1929-12-10 (grant date printed on the patent (agrees with the USPTO issue-year table)); in scope: before the 1966-01-01 cutoff. Text: 3 pages text_layer. Text not redistributed.",
+        "identifiers": {
+          "patent": "US1738971A"
+        },
+        "licence": "US patent; not subject to copyright",
+        "origin": "curated",
+        "published_on": "1929-12-10",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "Process and catalyst for synthesis of methanol",
+        "url": "https://patents.google.com/patent/US1738971A",
+        "year": 1929
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/catalyst/cu-mgo-sio2",
+      "label": "Catalyst",
+      "props": {
+        "name": "copper, magnesia and silica (coprecipitated), Cu-MgO-SiO2",
+        "catalyst_family": "mixed_oxide",
+        "description": "Coprecipitated from sodium silicate, magnesium nitrate and copper nitrate with sodium hydroxide; empirical composition after drying about 28.3 % CuO, 28.8 % MgO, 42.9 % SiO2, after reduction about 24 % Cu, 30.5 % MgO, 45.5 % SiO2. Not to be confused with copper deposited on asbestos.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:03c84bf5344f43360bfb1e136659f46e35e58ddcde85dfff4b2e32a8fc40f37c chars:147",
+            "passage": "us1738971a/p1/1",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'35.' is a line number; quote withheld: sha256:cf9e24a6782f9ad20b9b6f7881f46d99bdf690fdb6853ecfaa76f67cdd236064 chars:87",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'SiO,' = SiO2; quote withheld: sha256:c531c1cc87d98a461df6f2f0e41a0cebebb852c9ad4067539d6624da12481510 chars:97",
+            "passage": "us1738971a/p1/3",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:cc1ac4661e59380739969f031020d8fc63e087fbd7d3642cba8da63e425c6438 chars:130",
+            "passage": "us1738971a/p1/5",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "generality": "particular",
+        "nominal_formula": "Cu-MgO-SiO2",
+        "properties": {
+          "dried_cuo": {
+            "status": "present",
+            "as_reported": "about 28.3% CuO",
+            "qualifier": "approximate",
+            "unit": "%",
+            "value": 28.3
+          },
+          "dried_mgo": {
+            "status": "present",
+            "as_reported": "28.8% MgO",
+            "qualifier": "approximate",
+            "unit": "%",
+            "value": 28.8
+          },
+          "dried_sio2": {
+            "status": "present",
+            "as_reported": "42.9% SiO,",
+            "note": "SiO2",
+            "qualifier": "approximate",
+            "unit": "%",
+            "value": 42.9
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/better-than-components",
+      "label": "Claim",
+      "props": {
+        "name": "Cu-MgO-SiO2 better than components alone or Cu-MgO",
+        "claim_kind": "comparison",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:03c84bf5344f43360bfb1e136659f46e35e58ddcde85dfff4b2e32a8fc40f37c chars:147",
+            "passage": "us1738971a/p1/1",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A catalyst mass comprising copper, magnesia and silica gives surprisingly better results than either of these materials alone, or copper and magnesia."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/copper-content-limits",
+      "label": "Claim",
+      "props": {
+        "name": "copper up to 50 %, at least 5-10 %, best 25-30 % by weight",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:4ae08dc1612d93254226d2dec1cff6f19ac8e4156b1be688a2d981c4228c0ae4 chars:106",
+            "passage": "us1738971a/p2/4",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a598f3e6ce5730b51061e102052927ca99da38bbfe6d2762401a9266e63727ea chars:140",
+            "passage": "us1738971a/p2/4",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:521a1f0306fda7fade6f1031e12ca95acd7abf85dd3c92df0d00114a0affe475 chars:116",
+            "passage": "us1738971a/p2/4",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:9444f97ac223071ed1e3ab120fbb8dbb9a2c4c176d7fdf6719f8d7540efe4a67 chars:85",
+            "passage": "us1738971a/p2/5",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The catalysts are valuable with up to 50 % by weight copper; above this they sinter very easily and lose effectiveness; below 5 or 10 % the rate of conversion is not satisfactory; approximately 25-30 % by weight metallic copper gives the best results."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/granules-hard",
+      "label": "Claim",
+      "props": {
+        "name": "reduced granules hard and firm, suited to any synthesis system",
+        "claim_kind": "finding",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b070e9b1b32c6d18c30c697944b43a05785dd01895db56600974c02263bea855 chars:121",
+            "passage": "us1738971a/p1/5",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "After reduction the granules were dark copper coloured and of a hard, firm though brittle structure suited for any methanol synthesis system."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/h2-co-ratio",
+      "label": "Claim",
+      "props": {
+        "name": "any H2/CO ratio works; about 4:1 best, below 1:1 much lower S.T.Y.",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a6d4ead1a22423af6ef13a1a142138e26d2bf307c8479775ec6e32fd35c345c0 chars:150",
+            "passage": "us1738971a/p2/6",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:87d6317fcc6d4730fadae92d44cc94523de8c47c240438bf0f09b910dd696249 chars:161",
+            "passage": "us1738971a/p2/7",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:22223dfba22b884d93b9b6347f52f3ae6c5959d0c8b4fda91f28dae716d7603a chars:90",
+            "passage": "us1738971a/p2/6",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The catalyst forms methanol from any ratio of hydrogen to carbon monoxide, but below one to one by volume the S.T.Y. is considerably lower; about four volumes hydrogen per volume CO gives the best results; with about 6 volumes the S.T.Y. is somewhat lower; preferably not less hydrogen than theoretically required and not over 6 volumes per volume CO."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/mgo-sio2-equimolecular",
+      "label": "Claim",
+      "props": {
+        "name": "MgO and SiO2 in equimolecular amounts form the balance",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b34136821ca903fee9ec85013f25addc2c2e99bf23f0525c6c97716fb5843b08 chars:47",
+            "passage": "us1738971a/p2/5",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:2dc3bff707f5b66aa0572d0291e1333c110751b682a259df9c08e16bc72555ad chars:72",
+            "passage": "us1738971a/p2/5",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The MgO and SiO2 are present in equimolecular amounts and form the balance of the catalyst, preferably in these proportions."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/not-copper-on-asbestos",
+      "label": "Claim",
+      "props": {
+        "name": "the coprecipitated catalyst is distinct from copper on asbestos",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:9c776f6dbac919a8de80ad7519febd3df3880c8599fdb9cdb5df3daba776374c chars:91",
+            "passage": "us1738971a/p1/5",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c16a89001c69deac3dd2fc97c03e90254c1c3abf12267cabf4476c866fc9c06e chars:146",
+            "passage": "us1738971a/p1/6",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The catalyst is not to be confused with copper deposited on asbestos; the copper-magnesia-silica definition applies only to the coprecipitated product, though it may be deposited on asbestos or another carrier."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-1",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 1",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 1",
+            "note": "quote withheld: sha256:54bad762823a8ff89fc3f04d1a29ca36ee39f9ee66481103a55ef0596683c508 chars:105",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A catalyst for the production of methanol from hydrogen and carbon monoxide which comprises copper, magnesia and silica."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-10",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 10",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 10",
+            "note": "quote withheld: sha256:3f59fa3e05c76174dab165998fd5ce0afc0640f157217ac1db26e6dd58984d5b chars:219",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Process: hydrogen and carbon monoxide with excess hydrogen at 5 to 300 atmospheres over a copper-magnesia-silica catalyst maintained at 150-450 °C."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-11",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 11",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 11",
+            "note": "quote withheld: sha256:43a9e6fd80093e38f40015adc529b0f84a74d9d16cd51d46aa93890536e0bb9f chars:106",
+            "passage": "us1738971a/p3/5",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Process: hydrogen and carbon monoxide with excess hydrogen at 5 to 300 atmospheres over a copper-magnesia-silica catalyst maintained at 300-400 °C."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-12",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 12",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 12",
+            "note": "quote withheld: sha256:e91c9d5da1c339e1302d22da46563653bd743ceb1f0efd2d7bcd45304f909917 chars:173",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Process: essentially 4 volumes hydrogen and 1 volume carbon monoxide at 5 to 300 atmospheres over a catalyst of up to 50 % by weight reduced copper, balance magnesia and silica, at 300-400 °C."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-13",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 13",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 13",
+            "note": "quote withheld: sha256:f4d57e1f75a2ec3f40f7626e7d795bb157acecaa453058a96d07a719e6d90ea7 chars:131",
+            "passage": "us1738971a/p3/4",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "As claim 12, with magnesia and silica in equimolecular proportions."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-2",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 2",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 2",
+            "note": "quote withheld: sha256:088685d0714fa0a9b31903e7aec9e53b4fb87152494c2ef9a344ce07ed30f313 chars:112",
+            "passage": "us1738971a/p3/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A catalyst for methanol from hydrogen and carbon monoxide comprising reduced copper, magnesia and silica."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-3",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 3",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 3",
+            "note": "quote withheld: sha256:11c8d9ab21f456c73d564b50f6e241b769a67906fdccd981832d46869c73a6cb chars:143",
+            "passage": "us1738971a/p3/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A catalyst for methanol from hydrogen and carbon monoxide comprising up to 50 % by weight of reduced copper and the balance magnesia and silica."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-4",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 4",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 4",
+            "note": "quote withheld: sha256:4cb6a246bc0d4f9e0b6091fb7f9e9561bf96c8dbbcd56554a2c7ae308e98d4ed chars:110",
+            "passage": "us1738971a/p3/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "As claim 3, with magnesia and silica in equimolecular proportions."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-5",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 5",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 5",
+            "note": "quote withheld: sha256:f7a174d9253af9bc67c2c025b666570953cde2c3d9563a3a263b964135926784 chars:162",
+            "passage": "us1738971a/p3/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Process for methanol: passing hydrogen and carbon monoxide in contact with a hot catalyst mass comprising copper, magnesia and silica."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-6",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 6",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 6",
+            "note": "quote withheld: sha256:d45b451c46ce416aeee4d69ecb0eb28dda5260e83f0ba0fc6954bbab1bf45b0e chars:175",
+            "passage": "us1738971a/p3/3",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Process: hydrogen and carbon monoxide with excess hydrogen, above atmospheric pressure, over a hot catalyst of up to 50 % by weight reduced copper, balance magnesia and silica in equimolecular proportions."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-7",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 7",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:aed1815d1c72b8183d99e81c9063eda41d7fda664274ff8b32399d8eeded737a chars:132",
+            "passage": "us1738971a/p3/3",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Process: hydrogen and carbon monoxide with excess hydrogen at 5 to 300 atmospheres over a hot copper-magnesia-silica catalyst."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-8",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 8",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 8",
+            "note": "quote withheld: sha256:bdb92d95b5fce09d2e96722136ff1a326871309ae1af3187982b25f2ab25176d chars:110",
+            "passage": "us1738971a/p3/4",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Process: hydrogen and carbon monoxide with excess hydrogen above atmospheric pressure over a copper-magnesia-silica catalyst maintained at 150-450 °C."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-9",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 9",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 9",
+            "note": "quote withheld: sha256:74577b9ae59430822a858506260897d8dea415f3c18815981263b3afd4d0d8af chars:166",
+            "passage": "us1738971a/p3/4",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "As claim 8, with up to 50 % by weight reduced copper, balance magnesia and silica in equimolecular proportions."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/poison-free-gas",
+      "label": "Claim",
+      "props": {
+        "name": "use gas free from arsenic, sulphur, phosphorus, volatile iron compounds",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:fd4fb9b64312c67812aab0d474df615e6b51b41ed5c039cd11f622a21b673590 chars:110",
+            "passage": "us1738971a/p1/6",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:89e149e0473a532b41c1747340af4459a181d80af4eb62e09d53db7cf3e52fec chars:122",
+            "passage": "us1738971a/p2/1",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "For methanol synthesis with this catalyst the gases should be substantially free from the common catalyst poisons such as arsenic, sulphur, phosphorus, volatile iron compounds or other deleterious constituents."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/pressure-range",
+      "label": "Claim",
+      "props": {
+        "name": "methanol from 5 atm upward (even 1 atm), best 200-300 atm",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:8443deed7244d2b8df37fa959061b3f8ad17937b899ad81e9f3c16b3f251b601 chars:120",
+            "passage": "us1738971a/p3/1",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:86d2d74c221b25de1d7cbef6920b098125c4eaeaac641e341d1e81b7086f92e7 chars:95",
+            "passage": "us1738971a/p3/1",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:f75c29c71e0af14494e75cc8d396a431bcfcbc42c563b2fad51e08bcf9e4e01c chars:76",
+            "passage": "us1738971a/p3/1",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Within these temperatures methanol is formed in substantial amounts at 5 atmospheres and upwards, and even at one atmosphere, though then the S.T.Y. is so much lower as to be uneconomical; the best results are between 200 and 300 atmospheres."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/proportions-may-vary",
+      "label": "Claim",
+      "props": {
+        "name": "quantities and proportions of the preparation may be varied",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:0f398d77c5e54ea86bd5233ff50d4d01a7f5bc91b3ee9d7907d8a96649ffff25 chars:127",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The exact quantities and proportions given in the preferred examples of catalyst manufacture may be varied and the catalyst still obtained."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/reduction-dilution",
+      "label": "Claim",
+      "props": {
+        "name": "dilute the reducing gas with nitrogen to avoid temperature rises",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'(50' is a line number; quote withheld: sha256:660ab3b5dbbb8cd2cac9f635a0802bd7f05e5b10cb5d93bba1d92d7c3c066782 chars:97",
+            "passage": "us1738971a/p1/3",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:e24948d2dfb834273fb97cb242bbe25281e2b9b96bda6c63f78bf7789be2ebc1 chars:48",
+            "passage": "us1738971a/p1/3",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "To prevent large uncontrollable temperature increases during reduction the reducing gas should be diluted with nitrogen or another inert gas."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/space-velocity-range",
+      "label": "Claim",
+      "props": {
+        "name": "any space velocity; preferably 2000-20,000 at N.T.P.",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:60cb08dcffc6f81505b4c8db66b1f1035051e9b30d4e694696dc4c27f47dad02 chars:178",
+            "passage": "us1738971a/p3/1",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The catalyst forms methanol at any space velocity within these limits; for economic reasons space velocities of 2000 to 20,000 calculated at N.T.P. are preferred."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/temperature-range",
+      "label": "Claim",
+      "props": {
+        "name": "150-450 °C, best 300-400 °C",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:72cda575dcbcb906fcfb03ecc218e1ad131486aa572c2c8e85369a2e401333ba chars:141",
+            "passage": "us1738971a/p2/7",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:e75bab6423f77bc25a9aa9b2c0158e489c6b7998a36565cde03c389f62b76a85 chars:6",
+            "passage": "us1738971a/p3/1",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The catalyst is suited for the synthesis between 150 °C and 450 °C, with the best results between 300 °C and 400 °C."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/wide-conditions",
+      "label": "Claim",
+      "props": {
+        "name": "high activity; wide limits of pressure and temperature",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:0b49877a5c4493c7df6dd95c32b2398a9ac3e205ed5ff2efd3a8f2409556c33b chars:82",
+            "passage": "us1738971a/p2/5",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a04171cb76b1ce2bc52419be6929380571cee2aa2714f5bdeae5a22219f09fb2 chars:57",
+            "passage": "us1738971a/p2/5",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The catalyst is of high activity and operates over a large range of conditions; wide limits of pressure and temperature are permissible, and temperature, space velocity and pressure may be varied to obtain the desired space-time yields or conversions."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/feed/h2-co-4-1",
+      "label": "Feed",
+      "props": {
+        "name": "4 volumes H2 : 1 volume CO, essentially free of catalyst poisons",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:86ba549b30708e6d88b5bde04e90f7f4e114d4656fe29928e55a9d982ef27ea6 chars:96",
+            "passage": "us1738971a/p2/1",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "ratios": {
+          "h2_co_ratio": {
+            "status": "present",
+            "as_reported": "4 volumes hydrogen and one volume carbon monoxide",
+            "basis": "volume",
+            "unit": "1",
+            "value": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/feed/h2-co-4-1-low-pressure",
+      "label": "Feed",
+      "props": {
+        "name": "4 volumes H2 to 1 of CO (low-pressure experiment)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d435f011fd401113e567fde1e9d0cff67fa189fd37b8ae38eb69dff91b926f42 chars:60",
+            "passage": "us1738971a/p2/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "ratios": {
+          "h2_co_ratio": {
+            "status": "present",
+            "as_reported": "4 volumes of hydrogen to 1 of CO",
+            "basis": "volume",
+            "unit": "1",
+            "value": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/hypothesis/complex-structure",
+      "label": "Hypothesis",
+      "props": {
+        "name": "final catalyst probably of an unknown complex structure",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:cc1ac4661e59380739969f031020d8fc63e087fbd7d3642cba8da63e425c6438 chars:130",
+            "passage": "us1738971a/p1/5",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "hypothesis_kind": "descriptive",
+        "hypothesis_status": "proposed",
+        "statement": "In its final form the catalyst is probably of a complex structure, as yet unknown, formulated as Cu-MgO-SiO2; it may be of different structure."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/hypothesis/mgo-sio2-unaffected",
+      "label": "Hypothesis",
+      "props": {
+        "name": "MgO and SiO2 probably unaffected by reduction",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:cbcb858052ece305e85378d2043a07de706a0bcb1253ad97605ea83472cf9127 chars:77",
+            "passage": "us1738971a/p1/4",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "hypothesis_kind": "descriptive",
+        "hypothesis_status": "proposed",
+        "statement": "In the reduction all CuO is reduced to metallic copper, while MgO and SiO2 are probably unaffected."
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/preparation/coprecipitation",
+      "label": "Preparation",
+      "props": {
+        "name": "coprecipitation from sodium silicate, magnesium nitrate and copper nitrate with sodium hydroxide",
+        "conditions": {
+          "drying_temperature": {
+            "status": "present",
+            "as_reported": "about 150-200° C.",
+            "lower": 150,
+            "qualifier": "approximate",
+            "unit": "°C",
+            "upper": 200
+          }
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:128bedebb1bfff33692e1fc24917c6a5b8c8fc66284d7ff5dba023c7e7c3e84b chars:147",
+            "passage": "us1738971a/p1/2",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "text layer 'Cu(NaOs).3H2O' for Cu(NO3)2.3H2O; '25' is a line number; quote withheld: sha256:3bbe89ad27bf1a23fa1214785c8893a87ce1811ec5983889569783743482eb06 chars:116",
+            "passage": "us1738971a/p1/2",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:505a4d12035a24e9b6084a4ae358720a0c3751331718ada01c93a5f2d4e46f86 chars:115",
+            "passage": "us1738971a/p1/2",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:42b30230e43c0d055fbe399d7bd38dd3f296ef4a1cd514b8bcc5afab014ebf49 chars:182",
+            "passage": "us1738971a/p1/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "method": "coprecipitation",
+        "procedure_status": "completed",
+        "steps": [
+          "284 parts by weight of sodium silicate (NaSiO3.9H2O) in 1000 parts by weight of water was mixed with a solution containing 256 parts of magnesium nitrate in 1000 parts of water",
+          "A solution containing 120 parts of copper nitrate Cu(NO3)2.3H2O in 500 parts of water was now thoroughly mixed into the first solution",
+          "then a solution containing 40 parts by weight of sodium hydroxide in 500 parts of water was stirred in, and the whole heated to boiling",
+          "The precipitate which formed was then filtered out on the suction filter and washed until tests showed it to be free from nitrates",
+          "the cake was then dried at about 150-200° C. and crushed to granules of about 10-30 mesh"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/preparation/pilling",
+      "label": "Preparation",
+      "props": {
+        "name": "pulverizing the dried material and compressing into pills before reduction",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'duried' = dried; quote withheld: sha256:0a247ef44e61abc52745a32742c9cdd13dc95ea95dcdb8bce27dee92345622bc chars:197",
+            "passage": "us1738971a/p2/3",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:637617756265df76c8df0d2898d35a68990453d7253d82f273800eaff6ef3127 chars:168",
+            "passage": "us1738971a/p2/3",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "method": "compression into pills",
+        "procedure_status": "completed",
+        "steps": [
+          "pulverize the dried material before reduction",
+          "compress this powder into small compact masses of desired form, such as pills",
+          "pills about one-fourth inch in diameter and about one-eighth inch thick",
+          "after compression into pills the catalyst is reduced as before"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/reactor/copper-lined-steel-bomb",
+      "label": "Reactor",
+      "props": {
+        "name": "copper-lined high-pressure steel bomb",
+        "description": "Copper-lined high-pressure steel bomb packed with the catalyst; outer shell held at about 270 °C; products recovered by cooling under pressure.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:75596c91a324a72804655b2ef096f4af14068539a1dc03c3339f146080ab6c91 chars:74",
+            "passage": "us1738971a/p2/1",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "reactor_kind": "fixed_bed"
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/sample/granular",
+      "label": "CatalystSample",
+      "props": {
+        "name": "granular copper-magnesia-silica catalyst (10-30 mesh)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:128bedebb1bfff33692e1fc24917c6a5b8c8fc66284d7ff5dba023c7e7c3e84b chars:147",
+            "passage": "us1738971a/p1/2",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "text layer 'Cu(NaOs).3H2O' for Cu(NO3)2.3H2O; '25' is a line number; quote withheld: sha256:3bbe89ad27bf1a23fa1214785c8893a87ce1811ec5983889569783743482eb06 chars:116",
+            "passage": "us1738971a/p1/2",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:505a4d12035a24e9b6084a4ae358720a0c3751331718ada01c93a5f2d4e46f86 chars:115",
+            "passage": "us1738971a/p1/2",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:42b30230e43c0d055fbe399d7bd38dd3f296ef4a1cd514b8bcc5afab014ebf49 chars:182",
+            "passage": "us1738971a/p1/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "preparation_status": "prepared",
+        "sample_kind": "granules"
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/sample/pills",
+      "label": "CatalystSample",
+      "props": {
+        "name": "copper-magnesia-silica pills (about 1/4 inch diameter, 1/8 inch thick)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'duried' = dried; quote withheld: sha256:0a247ef44e61abc52745a32742c9cdd13dc95ea95dcdb8bce27dee92345622bc chars:197",
+            "passage": "us1738971a/p2/3",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:637617756265df76c8df0d2898d35a68990453d7253d82f273800eaff6ef3127 chars:168",
+            "passage": "us1738971a/p2/3",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "preparation_status": "prepared",
+        "sample_kind": "pellet"
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/species/sodium-silicate",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "sodium silicate (printed NaSiO3.9H2O)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:128bedebb1bfff33692e1fc24917c6a5b8c8fc66284d7ff5dba023c7e7c3e84b chars:147",
+            "passage": "us1738971a/p1/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/species/volatile-iron-compounds",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "volatile iron compounds",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:89e149e0473a532b41c1747340af4459a181d80af4eb62e09d53db7cf3e52fec chars:122",
+            "passage": "us1738971a/p2/1",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/test/high-pressure-200-atm",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "granular Cu-MgO-SiO2, 4H2:1CO, about 200 atm, 270-335 °C",
+        "conditions": {
+          "exit_catalyst_temperature": {
+            "status": "present",
+            "as_reported": "about 335 C.",
+            "qualifier": "approximate",
+            "unit": "°C",
+            "value": 335
+          },
+          "inlet_catalyst_temperature": {
+            "status": "present",
+            "as_reported": "about 270-300° C.",
+            "lower": 270,
+            "qualifier": "approximate",
+            "unit": "°C",
+            "upper": 300
+          },
+          "shell_temperature": {
+            "status": "present",
+            "as_reported": "about 270° C.",
+            "qualifier": "approximate",
+            "unit": "°C",
+            "value": 270
+          }
+        },
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:86ba549b30708e6d88b5bde04e90f7f4e114d4656fe29928e55a9d982ef27ea6 chars:96",
+            "passage": "us1738971a/p2/1",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:44243f55a903f29520715931f137bddb818372d931e1f19d81ae9c57c51dfeb9 chars:185",
+            "passage": "us1738971a/p2/1",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:146c0aa66db96ae21bb133402a259267e76e8a49e3dbb6120eacc530c12e24d7 chars:134",
+            "passage": "us1738971a/p2/1",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, left column, lines 22-24",
+            "note": "the page image prints 2530 with no decimal point; the text layer's '25.30' is a text-layer error; transcription withheld: sha256:ff9df7664cc673362a602c214e285280f9b198735f37776dedfc72eb5288841d chars:90",
+            "reading": "vision_ocr",
+            "region": [
+              0.18,
+              0.405,
+              0.58,
+              0.445
+            ],
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:05a473d93d9f0ec23115683d04c2d4d81223ef12e771a6e6d6a5d13539312848 chars:113",
+            "passage": "us1738971a/p2/2",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:19452d322fbd4ba2f60df16c1249456afc91d9769c35c3b9e4676fc152e6f124 chars:161",
+            "passage": "us1738971a/p2/2",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "the source's definition of its space velocity; quote withheld: sha256:cf1e73641003b660f8352c0e5d4869874678563a5573266c7a2dead3fdabca64 chars:112",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "experiment_kind": "physical",
+        "feed_ratio": {
+          "status": "present",
+          "as_reported": "4 volumes hydrogen and one volume carbon monoxide",
+          "basis": "H2/CO by volume",
+          "unit": "1",
+          "value": 4
+        },
+        "pressure": {
+          "status": "present",
+          "as_reported": "about 200 atmospheres",
+          "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "unit": "atm",
+          "value": 200
+        },
+        "results": {
+          "methanol_in_product": {
+            "status": "present",
+            "as_reported": "about 95% methanol",
+            "qualifier": "approximate",
+            "unit": "%",
+            "value": 95
+          }
+        },
+        "space_time_yield": {
+          "status": "present",
+          "as_reported": "2530 pounds of methanol per cubic foot of catalyst per 24 hours",
+          "note": "corrected 2026-09-29 from 25.30 to 2530: the page image prints '2530' (Tesseract OCR also reads 2530); the text layer's '25.30' was a text-layer error",
+          "unit": "lb/(ft3·24 h)",
+          "value": 2530
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "about 8100 cubic feet of gas per cubic foot of catalyst per hour",
+          "basis": "calculated at N.T.P. (0 °C and 1 atmosphere); gas hourly space velocity: cubic feet of gas per cubic foot of catalyst per hour, calculated at normal temperature and pressure (N.T.P.), as the source defines it",
+          "note": "space velocity basis and gas reference from the source's definition on p. 2 (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "unit": "ft3/(ft3·h)",
+          "value": 8100
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "about 270–335° C.",
+          "lower": 270,
+          "qualifier": "approximate",
+          "unit": "°C",
+          "upper": 335
+        },
+        "temperature_measured_at": "catalyst_bed",
+        "test_kind": "activity",
+        "test_label": "preferred example (high pressure)",
+        "time_on_stream": {
+          "status": "present",
+          "as_reported": "for extended periods of time",
+          "text_value": "extended periods of time"
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/test/low-pressure-67-atm",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "Cu-MgO-SiO2, 4H2:1CO, 67 atm, 270-300 °C",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:83a57505078fb39a3b2dd17127d58f8ba933d5bd166b6374f84af4da3de82ace chars:90",
+            "passage": "us1738971a/p2/2",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b307567c362305359187b56f1058656d90bd38eb8434962e4233856bc52ffc65 chars:166",
+            "passage": "us1738971a/p2/2",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "the source's definition of its space velocity; quote withheld: sha256:cf1e73641003b660f8352c0e5d4869874678563a5573266c7a2dead3fdabca64 chars:112",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "experiment_kind": "physical",
+        "feed_ratio": {
+          "status": "present",
+          "as_reported": "4 volumes of hydrogen to 1 of CO",
+          "basis": "H2/CO by volume",
+          "unit": "1",
+          "value": 4
+        },
+        "pressure": {
+          "status": "present",
+          "as_reported": "67 atmospheres",
+          "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "atm",
+          "value": 67
+        },
+        "space_time_yield": {
+          "status": "present",
+          "as_reported": "an S.T.Y. of 670",
+          "note": "no unit printed",
+          "unit": "1",
+          "value": 670
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "S. W. H. 8000",
+          "basis": "gas hourly space velocity: cubic feet of gas per cubic foot of catalyst per hour, calculated at normal temperature and pressure (N.T.P.), as the source defines it",
+          "note": "no unit printed; S.W.H. defined above as volume of gas per volume of catalyst per hour at N.T.P.; the page image prints 'S. V. H.' (text layer 'S. W. H.'); space velocity basis and gas reference from the source's definition on p. 2 (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "not stated",
+          "value": 8000
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "catalyst temperature 270 to 300° C.",
+          "lower": 270,
+          "unit": "°C",
+          "upper": 300
+        },
+        "temperature_measured_at": "catalyst_bed",
+        "test_kind": "activity",
+        "test_label": "low pressure experiment"
+      }
+    },
+    {
+      "id": "scale:commons/us1738971a/treatment/reduction",
+      "label": "Treatment",
+      "props": {
+        "name": "reduction with hydrogen/methanol vapour diluted with nitrogen",
+        "atmosphere": "e.g. 3 volumes hydrogen, 2 volumes methanol vapor and 95 volumes nitrogen",
+        "conditions": {
+          "preferred_temperature": {
+            "status": "present",
+            "as_reported": "prefer ably to about 150-200° C.",
+            "lower": 150,
+            "qualifier": "approximate",
+            "unit": "°C",
+            "upper": 200
+          }
+        },
+        "duration": {
+          "status": "present",
+          "as_reported": "a further reduction period of about an hour",
+          "note": "after the maximum temperature has been passed",
+          "qualifier": "approximate",
+          "unit": "h",
+          "value": 1
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a9878c07a656b83d6ebbe407f86e03c647d8f776fd374a12c1a38472007d8658 chars:66",
+            "passage": "us1738971a/p1/3",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:8914d7ae51e2412b07e32244c1525b55bb09de75b50e4c249ff743a15ec7c100 chars:66",
+            "passage": "us1738971a/p1/3",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:268ea258a5bdc61fd3f1f6f119d4ad638638145a07c86937471f37c14ac7a161 chars:97",
+            "passage": "us1738971a/p1/4",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:e0800cef2b84b408b5e241ccb6f7605079236febae63e6f39bd9f7ca4a268f24 chars:163",
+            "passage": "us1738971a/p1/4",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b03e56f0a9aa07dfc4c01d06435c50f907797370e79c0a63ab36890b22c0650f chars:87",
+            "passage": "us1738971a/p1/4",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:2a3ceb193a14fd96d715c65d5849a69ee2be8677417d2959a74cd9814b89eaf3 chars:115",
+            "passage": "us1738971a/p1/4",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "method": "passing a reducing gas (preferably hydrogen saturated with methanol; e.g. 3 vol H2, 2 vol methanol vapour, 95 vol N2) at atmospheric pressure over the dried precipitate in a copper-lined vessel",
+        "note": "end point: no further condensation of water from the cooled off-gases; hydrogen or mixtures with CO or methanol may also be used",
+        "pressure": {
+          "status": "present",
+          "as_reported": "at at mospheric pressure",
+          "note": "printed as atmospheric pressure; recorded as 1 atm; the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "unit": "atm",
+          "value": 1
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "not over 350° C. and prefer ably to about 150-200° C.",
+          "bound": "upper",
+          "note": "preferably about 150-200 °C",
+          "unit": "°C",
+          "value": 350
+        },
+        "treatment_kind": "reduction"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/source/us1738971a/assignee",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "role": "assignee"
+      },
+      "source": "scale:commons/source/us1738971a",
+      "target": "scale:commons/institution/roessler-hasslacher-chemical"
+    },
+    {
+      "id": "scale:commons/us1738971a/catalyst/cu-mgo-sio2/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/catalyst/cu-mgo-sio2",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/better-than-components/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/better-than-components",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/copper-content-limits/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/copper-content-limits",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/granules-hard/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/granules-hard",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/h2-co-ratio/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/h2-co-ratio",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/mgo-sio2-equimolecular/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/mgo-sio2-equimolecular",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/not-copper-on-asbestos/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/not-copper-on-asbestos",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-1/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-1",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-10/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 10"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-10",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-11/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 11"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-11",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-12/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 12"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-12",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-13/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 13"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-13",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-2/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-2",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-3/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-3",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-4/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-4",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-5/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-5",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-6/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-6",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-7/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 7"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-7",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-8/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 8"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-8",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/patent-claim-9/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 9"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-9",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/poison-free-gas/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/poison-free-gas",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/pressure-range/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/pressure-range",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/proportions-may-vary/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/proportions-may-vary",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/reduction-dilution/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/reduction-dilution",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/space-velocity-range/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/space-velocity-range",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/temperature-range/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/temperature-range",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/claim/wide-conditions/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/claim/wide-conditions",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/feed/h2-co-4-1-low-pressure/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/feed/h2-co-4-1-low-pressure",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/feed/h2-co-4-1/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/feed/h2-co-4-1",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/hypothesis/complex-structure/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/hypothesis/complex-structure",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/hypothesis/mgo-sio2-unaffected/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/hypothesis/mgo-sio2-unaffected",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/1",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'SiO,' = SiO2; quote withheld: sha256:c531c1cc87d98a461df6f2f0e41a0cebebb852c9ad4067539d6624da12481510 chars:97",
+            "passage": "us1738971a/p1/3",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "about 24% Cu",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "unit": "%",
+          "value": 24
+        },
+        "fraction_basis": "not_reported",
+        "note": "empirical composition after the reducing treatment",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1738971a/catalyst/cu-mgo-sio2",
+      "target": "scale:commons/species/copper"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/10",
+      "type": "TREATED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a9878c07a656b83d6ebbe407f86e03c647d8f776fd374a12c1a38472007d8658 chars:66",
+            "passage": "us1738971a/p1/3",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "order": 1
+      },
+      "source": "scale:commons/us1738971a/sample/granular",
+      "target": "scale:commons/us1738971a/treatment/reduction"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/11",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:cbcb858052ece305e85378d2043a07de706a0bcb1253ad97605ea83472cf9127 chars:77",
+            "passage": "us1738971a/p1/4",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/hypothesis/mgo-sio2-unaffected",
+      "target": "scale:commons/us1738971a/treatment/reduction"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/12",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:cc1ac4661e59380739969f031020d8fc63e087fbd7d3642cba8da63e425c6438 chars:130",
+            "passage": "us1738971a/p1/5",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/hypothesis/complex-structure",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/13",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:86ba549b30708e6d88b5bde04e90f7f4e114d4656fe29928e55a9d982ef27ea6 chars:96",
+            "passage": "us1738971a/p2/1",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "4 volumes hydrogen",
+          "unit": "volumes",
+          "value": 4
+        },
+        "fraction_basis": "volume",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1738971a/feed/h2-co-4-1",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/14",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:86ba549b30708e6d88b5bde04e90f7f4e114d4656fe29928e55a9d982ef27ea6 chars:96",
+            "passage": "us1738971a/p2/1",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "one volume carbon monoxide",
+          "unit": "volumes",
+          "value": 1
+        },
+        "fraction_basis": "volume",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1738971a/feed/h2-co-4-1",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/15",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:47d9e7dffbc17aa4c0573406efc5c0fc42bc462dde12938b0bbdeb383e18de71 chars:121",
+            "passage": "us1738971a/p2/1",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "state": "reduced"
+      },
+      "source": "scale:commons/us1738971a/test/high-pressure-200-atm",
+      "target": "scale:commons/us1738971a/sample/granular"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/16",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:86ba549b30708e6d88b5bde04e90f7f4e114d4656fe29928e55a9d982ef27ea6 chars:96",
+            "passage": "us1738971a/p2/1",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:44243f55a903f29520715931f137bddb818372d931e1f19d81ae9c57c51dfeb9 chars:185",
+            "passage": "us1738971a/p2/1",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/test/high-pressure-200-atm",
+      "target": "scale:commons/us1738971a/feed/h2-co-4-1"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/17",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:75596c91a324a72804655b2ef096f4af14068539a1dc03c3339f146080ab6c91 chars:74",
+            "passage": "us1738971a/p2/1",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/test/high-pressure-200-atm",
+      "target": "scale:commons/us1738971a/reactor/copper-lined-steel-bomb"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/18",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "printed '25.30' in the text layer; see gap; quote withheld: sha256:4e1e90a9319907a5a6393dd2b94c4fd02fed8274aeeb9af8507856e71eb4c120 chars:127",
+            "passage": "us1738971a/p2/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/test/high-pressure-200-atm",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/19",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d435f011fd401113e567fde1e9d0cff67fa189fd37b8ae38eb69dff91b926f42 chars:60",
+            "passage": "us1738971a/p2/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "4 volumes of hydrogen",
+          "unit": "volumes",
+          "value": 4
+        },
+        "fraction_basis": "volume",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1738971a/feed/h2-co-4-1-low-pressure",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/2",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'SiO,' = SiO2; quote withheld: sha256:c531c1cc87d98a461df6f2f0e41a0cebebb852c9ad4067539d6624da12481510 chars:97",
+            "passage": "us1738971a/p1/3",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "30.5% MgO",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "unit": "%",
+          "value": 30.5
+        },
+        "fraction_basis": "not_reported",
+        "note": "empirical composition after the reducing treatment",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1738971a/catalyst/cu-mgo-sio2",
+      "target": "scale:commons/species/mgo"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/20",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d435f011fd401113e567fde1e9d0cff67fa189fd37b8ae38eb69dff91b926f42 chars:60",
+            "passage": "us1738971a/p2/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "1 of CO",
+          "unit": "volumes",
+          "value": 1
+        },
+        "fraction_basis": "volume",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1738971a/feed/h2-co-4-1-low-pressure",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/21",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:83a57505078fb39a3b2dd17127d58f8ba933d5bd166b6374f84af4da3de82ace chars:90",
+            "passage": "us1738971a/p2/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "note": "'as prepared above'; whether the same charge is not stated",
+        "state": "reduced"
+      },
+      "source": "scale:commons/us1738971a/test/low-pressure-67-atm",
+      "target": "scale:commons/us1738971a/sample/granular"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/22",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b307567c362305359187b56f1058656d90bd38eb8434962e4233856bc52ffc65 chars:166",
+            "passage": "us1738971a/p2/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/test/low-pressure-67-atm",
+      "target": "scale:commons/us1738971a/feed/h2-co-4-1-low-pressure"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/23",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b307567c362305359187b56f1058656d90bd38eb8434962e4233856bc52ffc65 chars:166",
+            "passage": "us1738971a/p2/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/test/low-pressure-67-atm",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/24",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "context": [
+          "scale:commons/us1738971a/test/high-pressure-200-atm",
+          "scale:commons/us1738971a/test/low-pressure-67-atm"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "printed '25.30' in the text layer; see gap; quote withheld: sha256:4e1e90a9319907a5a6393dd2b94c4fd02fed8274aeeb9af8507856e71eb4c120 chars:127",
+            "passage": "us1738971a/p2/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/catalyst/cu-mgo-sio2",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/25",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:fd4fb9b64312c67812aab0d474df615e6b51b41ed5c039cd11f622a21b673590 chars:110",
+            "passage": "us1738971a/p1/6",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:89e149e0473a532b41c1747340af4459a181d80af4eb62e09d53db7cf3e52fec chars:122",
+            "passage": "us1738971a/p2/1",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inhibition_kind": "poison"
+      },
+      "source": "scale:commons/us1738971a/catalyst/cu-mgo-sio2",
+      "target": "scale:commons/species/arsenic"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/26",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:fd4fb9b64312c67812aab0d474df615e6b51b41ed5c039cd11f622a21b673590 chars:110",
+            "passage": "us1738971a/p1/6",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:89e149e0473a532b41c1747340af4459a181d80af4eb62e09d53db7cf3e52fec chars:122",
+            "passage": "us1738971a/p2/1",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inhibition_kind": "poison",
+        "note": "printed 'sulphur'"
+      },
+      "source": "scale:commons/us1738971a/catalyst/cu-mgo-sio2",
+      "target": "scale:commons/species/sulfur"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/27",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:fd4fb9b64312c67812aab0d474df615e6b51b41ed5c039cd11f622a21b673590 chars:110",
+            "passage": "us1738971a/p1/6",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:89e149e0473a532b41c1747340af4459a181d80af4eb62e09d53db7cf3e52fec chars:122",
+            "passage": "us1738971a/p2/1",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inhibition_kind": "poison",
+        "note": "printed 'phosphorous'"
+      },
+      "source": "scale:commons/us1738971a/catalyst/cu-mgo-sio2",
+      "target": "scale:commons/species/phosphorus"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/28",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:fd4fb9b64312c67812aab0d474df615e6b51b41ed5c039cd11f622a21b673590 chars:110",
+            "passage": "us1738971a/p1/6",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:89e149e0473a532b41c1747340af4459a181d80af4eb62e09d53db7cf3e52fec chars:122",
+            "passage": "us1738971a/p2/1",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "inhibition_kind": "poison"
+      },
+      "source": "scale:commons/us1738971a/catalyst/cu-mgo-sio2",
+      "target": "scale:commons/us1738971a/species/volatile-iron-compounds"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/29",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'duried' = dried; quote withheld: sha256:0a247ef44e61abc52745a32742c9cdd13dc95ea95dcdb8bce27dee92345622bc chars:197",
+            "passage": "us1738971a/p2/3",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/sample/pills",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/3",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'SiO,' = SiO2; quote withheld: sha256:c531c1cc87d98a461df6f2f0e41a0cebebb852c9ad4067539d6624da12481510 chars:97",
+            "passage": "us1738971a/p1/3",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "45.5% SiO,",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "unit": "%",
+          "value": 45.5
+        },
+        "fraction_basis": "not_reported",
+        "note": "empirical composition after the reducing treatment",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1738971a/catalyst/cu-mgo-sio2",
+      "target": "scale:commons/species/sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/30",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'duried' = dried; quote withheld: sha256:0a247ef44e61abc52745a32742c9cdd13dc95ea95dcdb8bce27dee92345622bc chars:197",
+            "passage": "us1738971a/p2/3",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/sample/pills",
+      "target": "scale:commons/us1738971a/preparation/coprecipitation"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/31",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'duried' = dried; quote withheld: sha256:0a247ef44e61abc52745a32742c9cdd13dc95ea95dcdb8bce27dee92345622bc chars:197",
+            "passage": "us1738971a/p2/3",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:637617756265df76c8df0d2898d35a68990453d7253d82f273800eaff6ef3127 chars:168",
+            "passage": "us1738971a/p2/3",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/sample/pills",
+      "target": "scale:commons/us1738971a/preparation/pilling"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/32",
+      "type": "TREATED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:637617756265df76c8df0d2898d35a68990453d7253d82f273800eaff6ef3127 chars:168",
+            "passage": "us1738971a/p2/3",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "order": 1
+      },
+      "source": "scale:commons/us1738971a/sample/pills",
+      "target": "scale:commons/us1738971a/treatment/reduction"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/33",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:03c84bf5344f43360bfb1e136659f46e35e58ddcde85dfff4b2e32a8fc40f37c chars:147",
+            "passage": "us1738971a/p1/1",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/better-than-components",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/34",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:9c776f6dbac919a8de80ad7519febd3df3880c8599fdb9cdb5df3daba776374c chars:91",
+            "passage": "us1738971a/p1/5",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/not-copper-on-asbestos",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/35",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:fd4fb9b64312c67812aab0d474df615e6b51b41ed5c039cd11f622a21b673590 chars:110",
+            "passage": "us1738971a/p1/6",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/poison-free-gas",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/36",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:fd4fb9b64312c67812aab0d474df615e6b51b41ed5c039cd11f622a21b673590 chars:110",
+            "passage": "us1738971a/p1/6",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/poison-free-gas",
+      "target": "scale:commons/species/arsenic"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/37",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:fd4fb9b64312c67812aab0d474df615e6b51b41ed5c039cd11f622a21b673590 chars:110",
+            "passage": "us1738971a/p1/6",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/poison-free-gas",
+      "target": "scale:commons/species/sulfur"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/38",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:fd4fb9b64312c67812aab0d474df615e6b51b41ed5c039cd11f622a21b673590 chars:110",
+            "passage": "us1738971a/p1/6",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/poison-free-gas",
+      "target": "scale:commons/species/phosphorus"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/39",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:fd4fb9b64312c67812aab0d474df615e6b51b41ed5c039cd11f622a21b673590 chars:110",
+            "passage": "us1738971a/p1/6",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/poison-free-gas",
+      "target": "scale:commons/us1738971a/species/volatile-iron-compounds"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/4",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'SiO,' = SiO2; quote withheld: sha256:c531c1cc87d98a461df6f2f0e41a0cebebb852c9ad4067539d6624da12481510 chars:97",
+            "passage": "us1738971a/p1/3",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/sample/granular",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/40",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:4ae08dc1612d93254226d2dec1cff6f19ac8e4156b1be688a2d981c4228c0ae4 chars:106",
+            "passage": "us1738971a/p2/4",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/copper-content-limits",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/41",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:4ae08dc1612d93254226d2dec1cff6f19ac8e4156b1be688a2d981c4228c0ae4 chars:106",
+            "passage": "us1738971a/p2/4",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/copper-content-limits",
+      "target": "scale:commons/species/copper"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/42",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b34136821ca903fee9ec85013f25addc2c2e99bf23f0525c6c97716fb5843b08 chars:47",
+            "passage": "us1738971a/p2/5",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/mgo-sio2-equimolecular",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/43",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b34136821ca903fee9ec85013f25addc2c2e99bf23f0525c6c97716fb5843b08 chars:47",
+            "passage": "us1738971a/p2/5",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/mgo-sio2-equimolecular",
+      "target": "scale:commons/species/mgo"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/44",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b34136821ca903fee9ec85013f25addc2c2e99bf23f0525c6c97716fb5843b08 chars:47",
+            "passage": "us1738971a/p2/5",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/mgo-sio2-equimolecular",
+      "target": "scale:commons/species/sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/45",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:0f398d77c5e54ea86bd5233ff50d4d01a7f5bc91b3ee9d7907d8a96649ffff25 chars:127",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/proportions-may-vary",
+      "target": "scale:commons/us1738971a/preparation/coprecipitation"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/46",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:0b49877a5c4493c7df6dd95c32b2398a9ac3e205ed5ff2efd3a8f2409556c33b chars:82",
+            "passage": "us1738971a/p2/5",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/wide-conditions",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/47",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a6d4ead1a22423af6ef13a1a142138e26d2bf307c8479775ec6e32fd35c345c0 chars:150",
+            "passage": "us1738971a/p2/6",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/h2-co-ratio",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/48",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a6d4ead1a22423af6ef13a1a142138e26d2bf307c8479775ec6e32fd35c345c0 chars:150",
+            "passage": "us1738971a/p2/6",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/h2-co-ratio",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/49",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:72cda575dcbcb906fcfb03ecc218e1ad131486aa572c2c8e85369a2e401333ba chars:141",
+            "passage": "us1738971a/p2/7",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/temperature-range",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/5",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:128bedebb1bfff33692e1fc24917c6a5b8c8fc66284d7ff5dba023c7e7c3e84b chars:147",
+            "passage": "us1738971a/p1/2",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "text layer 'Cu(NaOs).3H2O' for Cu(NO3)2.3H2O; '25' is a line number; quote withheld: sha256:3bbe89ad27bf1a23fa1214785c8893a87ce1811ec5983889569783743482eb06 chars:116",
+            "passage": "us1738971a/p1/2",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:505a4d12035a24e9b6084a4ae358720a0c3751331718ada01c93a5f2d4e46f86 chars:115",
+            "passage": "us1738971a/p1/2",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:42b30230e43c0d055fbe399d7bd38dd3f296ef4a1cd514b8bcc5afab014ebf49 chars:182",
+            "passage": "us1738971a/p1/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/sample/granular",
+      "target": "scale:commons/us1738971a/preparation/coprecipitation"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/50",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:8443deed7244d2b8df37fa959061b3f8ad17937b899ad81e9f3c16b3f251b601 chars:120",
+            "passage": "us1738971a/p3/1",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/pressure-range",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/51",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:60cb08dcffc6f81505b4c8db66b1f1035051e9b30d4e694696dc4c27f47dad02 chars:178",
+            "passage": "us1738971a/p3/1",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/space-velocity-range",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/52",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'(50' is a line number; quote withheld: sha256:660ab3b5dbbb8cd2cac9f635a0802bd7f05e5b10cb5d93bba1d92d7c3c066782 chars:97",
+            "passage": "us1738971a/p1/3",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/reduction-dilution",
+      "target": "scale:commons/us1738971a/treatment/reduction"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/53",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b070e9b1b32c6d18c30c697944b43a05785dd01895db56600974c02263bea855 chars:121",
+            "passage": "us1738971a/p1/5",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/granules-hard",
+      "target": "scale:commons/us1738971a/sample/granular"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/54",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 1",
+            "note": "quote withheld: sha256:54bad762823a8ff89fc3f04d1a29ca36ee39f9ee66481103a55ef0596683c508 chars:105",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-1",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/55",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 2",
+            "note": "quote withheld: sha256:088685d0714fa0a9b31903e7aec9e53b4fb87152494c2ef9a344ce07ed30f313 chars:112",
+            "passage": "us1738971a/p3/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-2",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/56",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 3",
+            "note": "quote withheld: sha256:11c8d9ab21f456c73d564b50f6e241b769a67906fdccd981832d46869c73a6cb chars:143",
+            "passage": "us1738971a/p3/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-3",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/57",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 4",
+            "note": "quote withheld: sha256:4cb6a246bc0d4f9e0b6091fb7f9e9561bf96c8dbbcd56554a2c7ae308e98d4ed chars:110",
+            "passage": "us1738971a/p3/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-4",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/58",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 5",
+            "note": "quote withheld: sha256:f7a174d9253af9bc67c2c025b666570953cde2c3d9563a3a263b964135926784 chars:162",
+            "passage": "us1738971a/p3/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-5",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/59",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 5",
+            "note": "quote withheld: sha256:f7a174d9253af9bc67c2c025b666570953cde2c3d9563a3a263b964135926784 chars:162",
+            "passage": "us1738971a/p3/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-5",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/6",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "284 parts by weight of sodium silicate",
+          "unit": "parts by weight",
+          "value": 284
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:128bedebb1bfff33692e1fc24917c6a5b8c8fc66284d7ff5dba023c7e7c3e84b chars:147",
+            "passage": "us1738971a/p1/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1738971a/sample/granular",
+      "target": "scale:commons/us1738971a/species/sodium-silicate"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/60",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 6",
+            "note": "quote withheld: sha256:d45b451c46ce416aeee4d69ecb0eb28dda5260e83f0ba0fc6954bbab1bf45b0e chars:175",
+            "passage": "us1738971a/p3/3",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-6",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/61",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 6",
+            "note": "quote withheld: sha256:d45b451c46ce416aeee4d69ecb0eb28dda5260e83f0ba0fc6954bbab1bf45b0e chars:175",
+            "passage": "us1738971a/p3/3",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-6",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/62",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:aed1815d1c72b8183d99e81c9063eda41d7fda664274ff8b32399d8eeded737a chars:132",
+            "passage": "us1738971a/p3/3",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-7",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/63",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:aed1815d1c72b8183d99e81c9063eda41d7fda664274ff8b32399d8eeded737a chars:132",
+            "passage": "us1738971a/p3/3",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-7",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/64",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 8",
+            "note": "quote withheld: sha256:bdb92d95b5fce09d2e96722136ff1a326871309ae1af3187982b25f2ab25176d chars:110",
+            "passage": "us1738971a/p3/4",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-8",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/65",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 8",
+            "note": "quote withheld: sha256:bdb92d95b5fce09d2e96722136ff1a326871309ae1af3187982b25f2ab25176d chars:110",
+            "passage": "us1738971a/p3/4",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-8",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/66",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 9",
+            "note": "quote withheld: sha256:74577b9ae59430822a858506260897d8dea415f3c18815981263b3afd4d0d8af chars:166",
+            "passage": "us1738971a/p3/4",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-9",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/67",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 9",
+            "note": "quote withheld: sha256:74577b9ae59430822a858506260897d8dea415f3c18815981263b3afd4d0d8af chars:166",
+            "passage": "us1738971a/p3/4",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-9",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/68",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 10",
+            "note": "quote withheld: sha256:3f59fa3e05c76174dab165998fd5ce0afc0640f157217ac1db26e6dd58984d5b chars:219",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-10",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/69",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 10",
+            "note": "quote withheld: sha256:3f59fa3e05c76174dab165998fd5ce0afc0640f157217ac1db26e6dd58984d5b chars:219",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-10",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/7",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "256 parts of magnesium nitrate",
+          "unit": "parts by weight",
+          "value": 256
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:128bedebb1bfff33692e1fc24917c6a5b8c8fc66284d7ff5dba023c7e7c3e84b chars:147",
+            "passage": "us1738971a/p1/2",
+            "source": "scale:commons/source/us1738971a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, left column, lines 18-19",
+            "note": "transcription withheld: sha256:78e3b4c8a6acf0673954ec0f89083b59d316001c8766bd747d5c3810dd45df93 chars:39",
+            "reading": "vision_ocr",
+            "region": [
+              0.05,
+              0.528,
+              0.36,
+              0.568
+            ],
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "note": "the page image prints the formula Mg(NO3)2.6H2O (the hexahydrate) under 'magnesium nitrate'; the text layer omits it (corrected 2026-09-29 from 'hydrate not stated')",
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1738971a/sample/granular",
+      "target": "scale:commons/species/mgno32"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/70",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 11",
+            "note": "quote withheld: sha256:43a9e6fd80093e38f40015adc529b0f84a74d9d16cd51d46aa93890536e0bb9f chars:106",
+            "passage": "us1738971a/p3/5",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-11",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/71",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 11",
+            "note": "quote withheld: sha256:43a9e6fd80093e38f40015adc529b0f84a74d9d16cd51d46aa93890536e0bb9f chars:106",
+            "passage": "us1738971a/p3/5",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-11",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/72",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 12",
+            "note": "quote withheld: sha256:e91c9d5da1c339e1302d22da46563653bd743ceb1f0efd2d7bcd45304f909917 chars:173",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-12",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/73",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 12",
+            "note": "quote withheld: sha256:e91c9d5da1c339e1302d22da46563653bd743ceb1f0efd2d7bcd45304f909917 chars:173",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-12",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/74",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 13",
+            "note": "quote withheld: sha256:f4d57e1f75a2ec3f40f7626e7d795bb157acecaa453058a96d07a719e6d90ea7 chars:131",
+            "passage": "us1738971a/p3/4",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-13",
+      "target": "scale:commons/us1738971a/catalyst/cu-mgo-sio2"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/75",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 13",
+            "note": "quote withheld: sha256:f4d57e1f75a2ec3f40f7626e7d795bb157acecaa453058a96d07a719e6d90ea7 chars:131",
+            "passage": "us1738971a/p3/4",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1738971a/claim/patent-claim-13",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/76",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "printed '25.30' in the text layer; see gap; quote withheld: sha256:4e1e90a9319907a5a6393dd2b94c4fd02fed8274aeeb9af8507856e71eb4c120 chars:127",
+            "passage": "us1738971a/p2/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "warrant": "the example runs pass H2/CO over the hot copper-magnesia-silica mass and give methanol"
+      },
+      "source": "scale:commons/us1738971a/test/high-pressure-200-atm",
+      "target": "scale:commons/us1738971a/claim/patent-claim-5"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/77",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b307567c362305359187b56f1058656d90bd38eb8434962e4233856bc52ffc65 chars:166",
+            "passage": "us1738971a/p2/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "warrant": "the example runs pass H2/CO over the hot copper-magnesia-silica mass and give methanol"
+      },
+      "source": "scale:commons/us1738971a/test/low-pressure-67-atm",
+      "target": "scale:commons/us1738971a/claim/patent-claim-5"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/8",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "120 parts of copper nitrate",
+          "unit": "parts by weight",
+          "value": 120
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "text layer 'Cu(NaOs).3H2O' for Cu(NO3)2.3H2O; '25' is a line number; quote withheld: sha256:3bbe89ad27bf1a23fa1214785c8893a87ce1811ec5983889569783743482eb06 chars:116",
+            "passage": "us1738971a/p1/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "note": "printed 'Cu(NaOs).3H2O' (the trihydrate)",
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1738971a/sample/granular",
+      "target": "scale:commons/species/cuno32"
+    },
+    {
+      "id": "scale:commons/us1738971a/link/9",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "40 parts by weight of sodium hydroxide",
+          "unit": "parts by weight",
+          "value": 40
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:505a4d12035a24e9b6084a4ae358720a0c3751331718ada01c93a5f2d4e46f86 chars:115",
+            "passage": "us1738971a/p1/2",
+            "source": "scale:commons/source/us1738971a"
+          }
+        ],
+        "note": "precipitant",
+        "role": "precipitant"
+      },
+      "source": "scale:commons/us1738971a/sample/granular",
+      "target": "scale:commons/species/naoh"
+    },
+    {
+      "id": "scale:commons/us1738971a/preparation/coprecipitation/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/preparation/coprecipitation",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/preparation/pilling/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/preparation/pilling",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/reactor/copper-lined-steel-bomb/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/reactor/copper-lined-steel-bomb",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/sample/granular/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/sample/granular",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/sample/pills/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/sample/pills",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/species/sodium-silicate/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/species/sodium-silicate",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/species/volatile-iron-compounds/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/species/volatile-iron-compounds",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/test/high-pressure-200-atm/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 2, left column, lines 22-24"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/test/high-pressure-200-atm",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/test/low-pressure-67-atm/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/test/low-pressure-67-atm",
+      "target": "scale:commons/source/us1738971a"
+    },
+    {
+      "id": "scale:commons/us1738971a/treatment/reduction/reported-in/us1738971a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1738971a/treatment/reduction",
+      "target": "scale:commons/source/us1738971a"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/us1738971a"
+}

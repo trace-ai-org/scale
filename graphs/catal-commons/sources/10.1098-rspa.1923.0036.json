@@ -1,0 +1,281 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/10.1098-rspa.1923.0036/characterization/water-soluble-products",
+      "label": "Characterization",
+      "props": {
+        "name": "search for formaldehyde, methyl formate and methyl alcohol in the exit gas",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:3576a20df5ca3e72a51578b61040e6ed49db09e4082dd4f8bb42657c697d72e4 chars:130",
+            "passage": "10.1098-rspa.1923.0036/p5/2",
+            "source": "scale:commons/source/10.1098-rspa.1923.0036"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:bfa134ff612b14d108bfb42f6b079546bd8a23e2d0dc70a517337f1a751e047a chars:96",
+            "passage": "10.1098-rspa.1923.0036/p5/2",
+            "source": "scale:commons/source/10.1098-rspa.1923.0036"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:6a29e3357eb6e37aed51a6016a56908029e7c6cac06e9469488bbb9e2d8a6cef chars:126",
+            "passage": "10.1098-rspa.1923.0036/p5/2",
+            "source": "scale:commons/source/10.1098-rspa.1923.0036"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:1d56801a57e55ef951ca16f8a356dae1d292ce8b4eeea65e17fac6debbd8ab79 chars:101",
+            "passage": "10.1098-rspa.1923.0036/p5/3",
+            "source": "scale:commons/source/10.1098-rspa.1923.0036"
+          }
+        ],
+        "experiment_kind": "physical",
+        "note": "examination of the gases emerging from the nickel catalyst; the conclusion drawn is that no formaldehyde, methyl formate or methyl alcohol is present",
+        "results": {
+          "formaldehyde": {
+            "status": "present",
+            "as_reported": "in no instance was the iodoform test responded to",
+            "text_value": "iodoform test not responded to"
+          },
+          "low_boiling_liquid": {
+            "status": "present",
+            "as_reported": "revealed no trace of any liquid boiling below 100° C. (methyl formate or methyl alcohol)",
+            "text_value": "no liquid boiling below 100 °C (methyl formate or methyl alcohol)"
+          },
+          "reducing_action": {
+            "status": "present",
+            "as_reported": "The solution exerts some slight reducing action on ammoniacal silver nitrate and on mercuric chloride",
+            "text_value": "slight reducing action on ammoniacal silver nitrate and mercuric chloride; answers to tests of formic acid"
+          }
+        },
+        "technique": "exit gas scrubbed through water; iodoform test; fractionation through an 8-pear Young-Thomas column"
+      }
+    },
+    {
+      "id": "scale:commons/10.1098-rspa.1923.0036/reaction/co-h2-to-co2-ch4",
+      "label": "Reaction",
+      "props": {
+        "name": "2CO + 2H2 = CO2 + CH4",
+        "description": "The action the authors report for equal volumes of CO and H2 over nickel below 300 °C.",
+        "equation": "2 CO + 2 H2 -> CO2 + CH4",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:2928d2d268607673a09241e49d697614ef8bb482d1296eca03110b6e19a59879 chars:89",
+            "passage": "10.1098-rspa.1923.0036/p3/3",
+            "source": "scale:commons/source/10.1098-rspa.1923.0036"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/source/10.1098-rspa.1923.0036",
+      "label": "Source",
+      "props": {
+        "name": "A study of catalytic actions at solid surfaces. X. -The interaction of carbon monoxide and hydrogen as conditioned by nickel at relatively low temperatures. -A practical synthesis of methane",
+        "kind": "article",
+        "date_basis": "published",
+        "description": "Published 1923 (publication year (bibliography)); in scope: before the 1966-01-01 cutoff. Text: 10 pages text_layer. Text not redistributed.",
+        "doi": "10.1098/rspa.1923.0036",
+        "licence": "no verified publisher licence; short excerpts quoted as evidence under fair use",
+        "origin": "curated",
+        "published_on": "1923",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "A study of catalytic actions at solid surfaces. X. -The interaction of carbon monoxide and hydrogen as conditioned by nickel at relatively low temperatures. -A practical synthesis of methane",
+        "url": "https://doi.org/10.1098/rspa.1923.0036",
+        "venue": "Proceedings of the Royal Society of London Series A Containing Papers of a Mathematical and Physical Character",
+        "year": 1923
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/10.1098-rspa.1923.0036/characterization/water-soluble-products/reported-in/10.1098-rspa.1923.0036",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1098-rspa.1923.0036/characterization/water-soluble-products",
+      "target": "scale:commons/source/10.1098-rspa.1923.0036"
+    },
+    {
+      "id": "scale:commons/10.1098-rspa.1923.0036/link/1",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:2928d2d268607673a09241e49d697614ef8bb482d1296eca03110b6e19a59879 chars:89",
+            "passage": "10.1098-rspa.1923.0036/p3/3",
+            "source": "scale:commons/source/10.1098-rspa.1923.0036"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/10.1098-rspa.1923.0036/reaction/co-h2-to-co2-ch4",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/10.1098-rspa.1923.0036/link/124",
+      "type": "EXAMINES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:93e5bbe3eeb18bcfec157cacde3790619f94245be1b08ffd1e28a0624207bd86 chars:97",
+            "passage": "10.1098-rspa.1923.0036/p5/2",
+            "source": "scale:commons/source/10.1098-rspa.1923.0036"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1098-rspa.1923.0036/characterization/water-soluble-products",
+      "target": "scale:commons/10.1098-rspa.1923.0036/reaction/co-h2-to-co2-ch4"
+    },
+    {
+      "id": "scale:commons/10.1098-rspa.1923.0036/link/126",
+      "type": "PROCEEDS_VIA",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:ccddac807884f9c68dc9f6908eb73b1c01d91b9994cf984bad4cad5188c3ee9e chars:17",
+            "passage": "10.1098-rspa.1923.0036/p4/3",
+            "source": "scale:commons/source/10.1098-rspa.1923.0036"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1098-rspa.1923.0036/reaction/co-h2-to-co2-ch4",
+      "target": "scale:commons/reaction/water-gas-shift"
+    },
+    {
+      "id": "scale:commons/10.1098-rspa.1923.0036/link/127",
+      "type": "PROCEEDS_VIA",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:c69f08fa8770e2433e5050869d8943b2df8c8fd7a35bc4e18d702bc154edd2fd chars:23",
+            "passage": "10.1098-rspa.1923.0036/p4/3",
+            "source": "scale:commons/source/10.1098-rspa.1923.0036"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1098-rspa.1923.0036/reaction/co-h2-to-co2-ch4",
+      "target": "scale:commons/reaction/co-methanation"
+    },
+    {
+      "id": "scale:commons/10.1098-rspa.1923.0036/link/2",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:2928d2d268607673a09241e49d697614ef8bb482d1296eca03110b6e19a59879 chars:89",
+            "passage": "10.1098-rspa.1923.0036/p3/3",
+            "source": "scale:commons/source/10.1098-rspa.1923.0036"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/10.1098-rspa.1923.0036/reaction/co-h2-to-co2-ch4",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/10.1098-rspa.1923.0036/link/3",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:2928d2d268607673a09241e49d697614ef8bb482d1296eca03110b6e19a59879 chars:89",
+            "passage": "10.1098-rspa.1923.0036/p3/3",
+            "source": "scale:commons/source/10.1098-rspa.1923.0036"
+          }
+        ],
+        "role": "product"
+      },
+      "source": "scale:commons/10.1098-rspa.1923.0036/reaction/co-h2-to-co2-ch4",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/10.1098-rspa.1923.0036/link/4",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:2928d2d268607673a09241e49d697614ef8bb482d1296eca03110b6e19a59879 chars:89",
+            "passage": "10.1098-rspa.1923.0036/p3/3",
+            "source": "scale:commons/source/10.1098-rspa.1923.0036"
+          }
+        ],
+        "role": "product"
+      },
+      "source": "scale:commons/10.1098-rspa.1923.0036/reaction/co-h2-to-co2-ch4",
+      "target": "scale:commons/species/ch4"
+    },
+    {
+      "id": "scale:commons/10.1098-rspa.1923.0036/reaction/co-h2-to-co2-ch4/reported-in/10.1098-rspa.1923.0036",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1098-rspa.1923.0036/reaction/co-h2-to-co2-ch4",
+      "target": "scale:commons/source/10.1098-rspa.1923.0036"
+    },
+    {
+      "id": "scale:commons/source/10.1098-rspa.1923.0036/authored-by/1",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "position": 1,
+        "role": "author"
+      },
+      "source": "scale:commons/source/10.1098-rspa.1923.0036",
+      "target": "scale:commons/person/edward-frankland-armstrong"
+    },
+    {
+      "id": "scale:commons/source/10.1098-rspa.1923.0036/authored-by/2",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "position": 2,
+        "role": "author"
+      },
+      "source": "scale:commons/source/10.1098-rspa.1923.0036",
+      "target": "scale:commons/person/t-p-hilditch"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/10.1098-rspa.1923.0036"
+}

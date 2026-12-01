@@ -1,0 +1,2017 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/source/us1569775a",
+      "label": "Source",
+      "props": {
+        "name": "Synthetic manufacture of methanol",
+        "kind": "patent",
+        "date_basis": "granted",
+        "description": "Published 1926-01-12 (grant date printed on the patent (agrees with the USPTO issue-year table)); in scope: before the 1966-01-01 cutoff. Text: 2 pages text_layer. Text not redistributed.",
+        "identifiers": {
+          "patent": "US1569775A"
+        },
+        "licence": "US patent; not subject to copyright",
+        "origin": "curated",
+        "published_on": "1926-01-12",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "Synthetic manufacture of methanol",
+        "url": "https://patents.google.com/patent/US1569775A",
+        "year": 1926
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/catalyst/cu-cr-oxide",
+      "label": "Catalyst",
+      "props": {
+        "name": "copper and chromium oxide contact mass",
+        "catalyst_family": "other",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:96c94388a70fe5d3b01b49ed834e57f8ebbe0deb4eac322e023690399f7093c4 chars:125",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/catalyst/example-cr-mn-oxide",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example: chromium oxide-manganese oxide contact mass (equal molecular proportions)",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:645f73dcb6553ba59b44bdd499f9fcc98f327b500022652593e9384e7dd4474c chars:158",
+            "passage": "us1569775a/p1/5",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "generality": "particular",
+        "properties": {
+          "cr_oxide_mn_oxide_molar_proportion": {
+            "status": "present",
+            "as_reported": "equal molecular proportions",
+            "text_value": "equal molecular proportions"
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/catalyst/reducible-oxide-k2co3",
+      "label": "Catalyst",
+      "props": {
+        "name": "difficultly reducible metal oxides with a small addition of potassium carbonate",
+        "catalyst_family": "other",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dda5f89554a176cade5f3cd35e5bc8bdee51f51dd5595ba85e907340c4808193 chars:180",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/catalyst/zn-cr-oxides",
+      "label": "Catalyst",
+      "props": {
+        "name": "oxides of zinc and chromium contact mass",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:96c94388a70fe5d3b01b49ed834e57f8ebbe0deb4eac322e023690399f7093c4 chars:125",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/alloys",
+      "label": "Claim",
+      "props": {
+        "name": "metal alloys may be used",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:5d83bc247f8abd3eb81648d92759b3fe16a6aed63b3bda58ed3fc83dd497a3f4 chars:67",
+            "passage": "us1569775a/p1/7",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Metal alloys, for example chromium and manganese, copper and zinc and others, may be employed."
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/claim-1",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 1",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, claim 1",
+            "note": "quote withheld: sha256:c12cda8a8ed34fd40eefbada570c1c0bf52041c9debef874220873a305e32ba8 chars:69",
+            "passage": "us1569775a/p1/7",
+            "source": "scale:commons/source/us1569775a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, claim 1",
+            "note": "quote withheld: sha256:c841eddbf8ce9af828561795a560964601ce2a1fd2df56fba7b25e095baae606 chars:48",
+            "passage": "us1569775a/p1/7",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "In the process of manufacturing methanol by the interaction of carbon monoxide and hydrogen in the presence of a catalyst capable of causing its formation, the step of completely excluding iron from the reaction."
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/claim-2",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 2",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:021552cc9fa2fbb53ad1bf19893ebe4bebeb150de395bcd3bfb71d3641d0bc6f chars:140",
+            "passage": "us1569775a/p2/1",
+            "source": "scale:commons/source/us1569775a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:74a44b2a2cf9bc2a72c97a115937e4f5d4f428e1f5028dce392c9310114e59d2 chars:134",
+            "passage": "us1569775a/p2/1",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The process of manufacturing methanol from carbon monoxide and hydrogen over a catalyst capable of forming methanol, employing a catalyst free from iron, a non-ferrous inner wall of the contact space and a gas mixture completely free from suspended or vaporized iron."
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/claim-3",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 3",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:4efe961cc36f75e1eeabf25fcf12f5932bdca1db46fabd5b652c17ccb1fb8865 chars:166",
+            "passage": "us1569775a/p2/2",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The process of claim 2 carried out at a pressure of more than 50 atmospheres and a temperature between about 250 and 600 degrees centigrade, employing an iron-free catalyst, a non-ferrous inner wall of the contact space and a gas mixture completely free from suspended or vaporized iron."
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/contact-masses-vary-widely",
+      "label": "Claim",
+      "props": {
+        "name": "contact masses may vary widely",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:00524d9701d29c815cd31adf2784b56f8008eafdbfa05f45b377c0d88ca50ecf chars:87",
+            "passage": "us1569775a/p1/3",
+            "source": "scale:commons/source/us1569775a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:526719e4c4add2116a2ad1a875e08208433409af0df0784422d1a605eb173467 chars:123",
+            "passage": "us1569775a/p1/3",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Provided iron is excluded, the other conditions may vary within very wide limits; the contact masses may contain metals or oxides or mixtures of more than one metal, more than one oxide, or of metals and oxides."
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/inert-gases",
+      "label": "Claim",
+      "props": {
+        "name": "inert gases may be present",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:74e9afb287af17a228707807cc2afc6d94a22b7f2f263b03468b412d0cacf888 chars:64",
+            "passage": "us1569775a/p1/4",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Other inert gases may be present in addition to carbon monoxide and hydrogen."
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/iron-must-be-excluded",
+      "label": "Claim",
+      "props": {
+        "name": "iron must be kept out of the contact space",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:03e413ab325d65a2aa9e44313f413e04ce15d8a50a1a4e7f471cb9593b4c3173 chars:63",
+            "passage": "us1569775a/p1/2",
+            "source": "scale:commons/source/us1569775a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "the stray '2' is a truncated line number (25) of the patent's margin; quote withheld: sha256:9f859fe73389ab0f78cbf9f2fa30d472d0543d7650d8b8b62b7535a6ffe8223b chars:66",
+            "passage": "us1569775a/p1/2",
+            "source": "scale:commons/source/us1569775a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:4e0910f539c280a3999f43f1b64426e0af231c570f7a2fb2819cca3bcc421999 chars:161",
+            "passage": "us1569775a/p1/3",
+            "source": "scale:commons/source/us1569775a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:45350c7ddba91a92e39e12cc61057f5c103ffb290eff4c5d38fa7fbf56a08d6c chars:76",
+            "passage": "us1569775a/p1/3",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Methanol can be obtained from carbon monoxide and hydrogen at elevated temperature and pressure with contact masses capable of forming methanol and higher alcohols, provided the interior of the contact space is kept completely free from iron: the contact masses must be free from iron, the inner walls of the reaction chamber must not consist of iron, and the gases must not carry iron as fine particles or volatile compounds such as iron carbonyl."
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/metals-with-promoter",
+      "label": "Claim",
+      "props": {
+        "name": "metals with a promoter oxide or salt",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:ee4922dfc9d3970ee150e8a4ae3733d3089a018a938bac0992bf5ca71e31342b chars:177",
+            "passage": "us1569775a/p1/7",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Metals such as copper, silver, lead or zinc may be employed in conjunction with a metal oxide or metal salt acting as a promoter, especially one derived from a metal of the fourth to seventh groups of the periodic system."
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/non-reducible-oxides",
+      "label": "Claim",
+      "props": {
+        "name": "non-reducible oxides may be used",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a8b6c86cd44a4254e17748c7df242f46810f53f16e3ad7f923b564e10bb7216b chars:124",
+            "passage": "us1569775a/p1/7",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Contact masses containing oxides of vanadium, uranium, aluminium or other oxides non-reducible under the working conditions may also be employed."
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/other-contact-masses-similar",
+      "label": "Claim",
+      "props": {
+        "name": "Cu-Cr oxide and Zn-Cr oxide give very similar results",
+        "claim_kind": "comparison",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:96c94388a70fe5d3b01b49ed834e57f8ebbe0deb4eac322e023690399f7093c4 chars:125",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "With other contact masses, for example copper and chromium oxide, or the oxides of zinc and chromium, the result is very similar to that of the chromium oxide-manganese oxide example."
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/pressure-temperature-range",
+      "label": "Claim",
+      "props": {
+        "name": "preferred pressure and temperature",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:9c2d53ba8a32064aec419cac80a4ba3d4acb637e47e5db41b9a62503adf50f7e chars:177",
+            "passage": "us1569775a/p1/4",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The pressure is preferably from 50 atmospheres upwards and the temperature between about 250 and 600 degrees centigrade, depending on the efficiency of the contact mass in each case."
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/prior-art-methane-hydrocarbons",
+      "label": "Claim",
+      "props": {
+        "name": "earlier CO/H2 catalysis gave methane or liquid hydrocarbons",
+        "claim_kind": "other",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:7abcb297c4aca078cd8d0f1f7ea0be69645e1088bdcf3764b310c79473b981e3 chars:66",
+            "passage": "us1569775a/p1/2",
+            "source": "scale:commons/source/us1569775a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:d7daa93b0d9e7d13092992b0ba0ca5689fa1f99cf0e16afca4d4f65f429db933 chars:99",
+            "passage": "us1569775a/p1/2",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "the patent's account of earlier work; not the patent's own tests",
+        "statement": "Mixtures of carbon monoxide and hydrogen exposed to catalysts under various conditions have given methane or liquid hydrocarbons, in so far as a reaction could be effected at all."
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/product-composition",
+      "label": "Claim",
+      "props": {
+        "name": "product pure or mixed with higher alcohols",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a018d80b3ea81aa575c21a23d5b6a502ce7d33da7230ec377124bccd547a5609 chars:103",
+            "passage": "us1569775a/p1/4",
+            "source": "scale:commons/source/us1569775a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continuation of 'other organic com-' after the OCR interleaved lines ('... depending on the special conditions of working employed.'); quote withheld: sha256:4402ba74b76b2cc65dc77ca05724a7b07709dfa5a159ba70d34168057c432ec6 chars:34",
+            "passage": "us1569775a/p1/4",
+            "source": "scale:commons/source/us1569775a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:82c5b61ef4ec0dd75c8de1891f8f436e5a0c53a3a91b3c49e4e2956001cb8746 chars:38",
+            "passage": "us1569775a/p1/4",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The methanol produced is either pure or mixed with higher alcohols and other oxygen-containing organic compounds, depending on the special conditions of working."
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/feed/example-h2-co",
+      "label": "Feed",
+      "props": {
+        "name": "about 80 vol% hydrogen, 20 vol% carbon monoxide, freed from iron compounds",
+        "description": "Carefully freed from any volatile iron compounds and suspended iron particles; residual gas may be recycled after adding fresh gas mixture.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a7af16b151ec47437db422280ac6722a762bc3f88623c41837e1e461a08456bc chars:171",
+            "passage": "us1569775a/p1/5",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/material/difficultly-reducible-metal-oxides",
+      "label": "Material",
+      "props": {
+        "name": "difficultly reducible metal oxides",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dda5f89554a176cade5f3cd35e5bc8bdee51f51dd5595ba85e907340c4808193 chars:180",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "material_family": "oxide"
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/reaction/co-hydrogenation-to-methanol-and-higher-alcohols",
+      "label": "Reaction",
+      "props": {
+        "name": "Formation of methanol and higher alcohols from carbon monoxide and hydrogen",
+        "description": "Interaction of carbon monoxide and hydrogen giving higher alcohols such as propyl, butyl and amyl alcohols besides methanol; no equation is given.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dda5f89554a176cade5f3cd35e5bc8bdee51f51dd5595ba85e907340c4808193 chars:180",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:064c92b7d10624b619637af078c9bc195311ad56c55410a8a28765f6ccac1074 chars:156",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/reactor/copper-lined-tube",
+      "label": "Reactor",
+      "props": {
+        "name": "high-pressure tube lined inside with copper",
+        "description": "Tube capable of resisting high pressure, lined inside with copper; gas passed through; reaction gas led through a cooler without releasing the pressure; residual gas may be led back after adding fresh gas.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:645f73dcb6553ba59b44bdd499f9fcc98f327b500022652593e9384e7dd4474c chars:158",
+            "passage": "us1569775a/p1/5",
+            "source": "scale:commons/source/us1569775a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:9feecbdc3f415388b9bd22facf44d7411e0228bf5042dd5721afe22255540153 chars:115",
+            "passage": "us1569775a/p1/5",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "reactor_kind": "flow"
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/sample/example-contact-mass",
+      "label": "CatalystSample",
+      "props": {
+        "name": "granular chromium oxide-manganese oxide contact mass of the example",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:645f73dcb6553ba59b44bdd499f9fcc98f327b500022652593e9384e7dd4474c chars:158",
+            "passage": "us1569775a/p1/5",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "preparation_status": "not_reported",
+        "sample_kind": "granules"
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/species/chromium-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "chromium oxide (oxidation state not stated)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:645f73dcb6553ba59b44bdd499f9fcc98f327b500022652593e9384e7dd4474c chars:158",
+            "passage": "us1569775a/p1/5",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/species/higher-alcohols",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "higher alcohols (propyl, butyl and amyl alcohols)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:064c92b7d10624b619637af078c9bc195311ad56c55410a8a28765f6ccac1074 chars:156",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/species/iron-carbonyl",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "iron carbonyl (as named in the patent)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:45350c7ddba91a92e39e12cc61057f5c103ffb290eff4c5d38fa7fbf56a08d6c chars:76",
+            "passage": "us1569775a/p1/3",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/species/liquid-hydrocarbons",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "liquid hydrocarbons",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:d7daa93b0d9e7d13092992b0ba0ca5689fa1f99cf0e16afca4d4f65f429db933 chars:99",
+            "passage": "us1569775a/p1/2",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/species/manganese-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "manganese oxide (oxidation state not stated)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:645f73dcb6553ba59b44bdd499f9fcc98f327b500022652593e9384e7dd4474c chars:158",
+            "passage": "us1569775a/p1/5",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/species/zinc-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "oxide of zinc (as named in the patent)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:96c94388a70fe5d3b01b49ed834e57f8ebbe0deb4eac322e023690399f7093c4 chars:125",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1569775a/test/example",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "Example: methanol from H2/CO over Cr-Mn oxide at 450 °C and about 220 atm",
+        "conditions": {
+          "product_separation": {
+            "status": "present",
+            "as_reported": "reaction gas led through a cooler without releasing the pressure",
+            "text_value": "reaction gas led through a cooler without releasing the pressure"
+          }
+        },
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:645f73dcb6553ba59b44bdd499f9fcc98f327b500022652593e9384e7dd4474c chars:158",
+            "passage": "us1569775a/p1/5",
+            "source": "scale:commons/source/us1569775a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:0e33f6e6de8c84ec01c0273a7f55372f4581bb1e64f2baf7a1969a1a88658737 chars:33",
+            "passage": "us1569775a/p1/5",
+            "source": "scale:commons/source/us1569775a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a7af16b151ec47437db422280ac6722a762bc3f88623c41837e1e461a08456bc chars:171",
+            "passage": "us1569775a/p1/5",
+            "source": "scale:commons/source/us1569775a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:9feecbdc3f415388b9bd22facf44d7411e0228bf5042dd5721afe22255540153 chars:115",
+            "passage": "us1569775a/p1/5",
+            "source": "scale:commons/source/us1569775a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:bfe69142f66270dd7e71bda7801f7c5843235cc536a24f1cb9c8916b2caeb960 chars:106",
+            "passage": "us1569775a/p1/5",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "experiment_kind": "physical",
+        "flow_rate": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "pressure": {
+          "status": "present",
+          "as_reported": "about 220 atmospheres",
+          "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "unit": "atm",
+          "value": 220
+        },
+        "results": {
+          "methanol_obtained": {
+            "status": "present",
+            "as_reported": "ample quantities of methanol will separate out",
+            "note": "no quantity given",
+            "text_value": "ample quantities of methanol will separate out"
+          }
+        },
+        "space_velocity": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "450 degrees centigrade",
+          "unit": "°C",
+          "value": 450
+        },
+        "test_kind": "activity",
+        "test_label": "Example"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/source/us1569775a/assignee",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "role": "assignee"
+      },
+      "source": "scale:commons/source/us1569775a",
+      "target": "scale:commons/institution/basf"
+    },
+    {
+      "id": "scale:commons/species/k2co3/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/species/k2co3",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/catalyst/cu-cr-oxide/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/catalyst/cu-cr-oxide",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/catalyst/example-cr-mn-oxide/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/catalyst/example-cr-mn-oxide",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/catalyst/reducible-oxide-k2co3/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/catalyst/reducible-oxide-k2co3",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/catalyst/zn-cr-oxides/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/catalyst/zn-cr-oxides",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/alloys/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/claim/alloys",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/claim-1/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, claim 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/claim/claim-1",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/claim-2/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/claim/claim-2",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/claim-3/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/claim/claim-3",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/contact-masses-vary-widely/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/claim/contact-masses-vary-widely",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/inert-gases/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/claim/inert-gases",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/iron-must-be-excluded/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/claim/iron-must-be-excluded",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/metals-with-promoter/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/claim/metals-with-promoter",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/non-reducible-oxides/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/claim/non-reducible-oxides",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/other-contact-masses-similar/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/claim/other-contact-masses-similar",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/pressure-temperature-range/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/claim/pressure-temperature-range",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/prior-art-methane-hydrocarbons/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/claim/prior-art-methane-hydrocarbons",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/claim/product-composition/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/claim/product-composition",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/feed/example-h2-co/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/feed/example-h2-co",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/1",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dda5f89554a176cade5f3cd35e5bc8bdee51f51dd5595ba85e907340c4808193 chars:180",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1569775a/reaction/co-hydrogenation-to-methanol-and-higher-alcohols",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/10",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a7af16b151ec47437db422280ac6722a762bc3f88623c41837e1e461a08456bc chars:171",
+            "passage": "us1569775a/p1/5",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/test/example",
+      "target": "scale:commons/us1569775a/feed/example-h2-co"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/11",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:9feecbdc3f415388b9bd22facf44d7411e0228bf5042dd5721afe22255540153 chars:115",
+            "passage": "us1569775a/p1/5",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/test/example",
+      "target": "scale:commons/us1569775a/reactor/copper-lined-tube"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/12",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:bfe69142f66270dd7e71bda7801f7c5843235cc536a24f1cb9c8916b2caeb960 chars:106",
+            "passage": "us1569775a/p1/5",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/test/example",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/13",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:96c94388a70fe5d3b01b49ed834e57f8ebbe0deb4eac322e023690399f7093c4 chars:125",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1569775a/catalyst/cu-cr-oxide",
+      "target": "scale:commons/species/copper"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/14",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:96c94388a70fe5d3b01b49ed834e57f8ebbe0deb4eac322e023690399f7093c4 chars:125",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1569775a/catalyst/cu-cr-oxide",
+      "target": "scale:commons/us1569775a/species/chromium-oxide"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/15",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:96c94388a70fe5d3b01b49ed834e57f8ebbe0deb4eac322e023690399f7093c4 chars:125",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1569775a/catalyst/zn-cr-oxides",
+      "target": "scale:commons/us1569775a/species/zinc-oxide"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/16",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:96c94388a70fe5d3b01b49ed834e57f8ebbe0deb4eac322e023690399f7093c4 chars:125",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1569775a/catalyst/zn-cr-oxides",
+      "target": "scale:commons/us1569775a/species/chromium-oxide"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/17",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "context": [
+          "scale:commons/us1569775a/test/example"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:bfe69142f66270dd7e71bda7801f7c5843235cc536a24f1cb9c8916b2caeb960 chars:106",
+            "passage": "us1569775a/p1/5",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/catalyst/example-cr-mn-oxide",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/18",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:96c94388a70fe5d3b01b49ed834e57f8ebbe0deb4eac322e023690399f7093c4 chars:125",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/catalyst/cu-cr-oxide",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/19",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:96c94388a70fe5d3b01b49ed834e57f8ebbe0deb4eac322e023690399f7093c4 chars:125",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/catalyst/zn-cr-oxides",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/2",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:064c92b7d10624b619637af078c9bc195311ad56c55410a8a28765f6ccac1074 chars:156",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "role": "product"
+      },
+      "source": "scale:commons/us1569775a/reaction/co-hydrogenation-to-methanol-and-higher-alcohols",
+      "target": "scale:commons/species/ch3oh"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/20",
+      "type": "COMPARED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:96c94388a70fe5d3b01b49ed834e57f8ebbe0deb4eac322e023690399f7093c4 chars:125",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "note": "the result is very similar"
+      },
+      "source": "scale:commons/us1569775a/catalyst/cu-cr-oxide",
+      "target": "scale:commons/us1569775a/catalyst/example-cr-mn-oxide"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/21",
+      "type": "COMPARED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:96c94388a70fe5d3b01b49ed834e57f8ebbe0deb4eac322e023690399f7093c4 chars:125",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "note": "the result is very similar"
+      },
+      "source": "scale:commons/us1569775a/catalyst/zn-cr-oxides",
+      "target": "scale:commons/us1569775a/catalyst/example-cr-mn-oxide"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/22",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dda5f89554a176cade5f3cd35e5bc8bdee51f51dd5595ba85e907340c4808193 chars:180",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1569775a/catalyst/reducible-oxide-k2co3",
+      "target": "scale:commons/us1569775a/material/difficultly-reducible-metal-oxides"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/23",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:dda5f89554a176cade5f3cd35e5bc8bdee51f51dd5595ba85e907340c4808193 chars:180",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "a small addition",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "text_value": "a small addition"
+        },
+        "role": "not_stated",
+        "role_detail": "a small addition"
+      },
+      "source": "scale:commons/us1569775a/catalyst/reducible-oxide-k2co3",
+      "target": "scale:commons/species/k2co3"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/24",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:064c92b7d10624b619637af078c9bc195311ad56c55410a8a28765f6ccac1074 chars:156",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/catalyst/reducible-oxide-k2co3",
+      "target": "scale:commons/us1569775a/reaction/co-hydrogenation-to-methanol-and-higher-alcohols"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/25",
+      "type": "PRODUCES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:064c92b7d10624b619637af078c9bc195311ad56c55410a8a28765f6ccac1074 chars:156",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/catalyst/reducible-oxide-k2co3",
+      "target": "scale:commons/us1569775a/species/higher-alcohols"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/26",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:03e413ab325d65a2aa9e44313f413e04ce15d8a50a1a4e7f471cb9593b4c3173 chars:63",
+            "passage": "us1569775a/p1/2",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/claim/iron-must-be-excluded",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/27",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:03e413ab325d65a2aa9e44313f413e04ce15d8a50a1a4e7f471cb9593b4c3173 chars:63",
+            "passage": "us1569775a/p1/2",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/claim/iron-must-be-excluded",
+      "target": "scale:commons/species/iron"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/28",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:03e413ab325d65a2aa9e44313f413e04ce15d8a50a1a4e7f471cb9593b4c3173 chars:63",
+            "passage": "us1569775a/p1/2",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/claim/iron-must-be-excluded",
+      "target": "scale:commons/us1569775a/species/iron-carbonyl"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/3",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:064c92b7d10624b619637af078c9bc195311ad56c55410a8a28765f6ccac1074 chars:156",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "role": "product"
+      },
+      "source": "scale:commons/us1569775a/reaction/co-hydrogenation-to-methanol-and-higher-alcohols",
+      "target": "scale:commons/us1569775a/species/higher-alcohols"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/30",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:4e0910f539c280a3999f43f1b64426e0af231c570f7a2fb2819cca3bcc421999 chars:161",
+            "passage": "us1569775a/p1/3",
+            "source": "scale:commons/source/us1569775a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:45350c7ddba91a92e39e12cc61057f5c103ffb290eff4c5d38fa7fbf56a08d6c chars:76",
+            "passage": "us1569775a/p1/3",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "note": "volatile compounds of iron such as iron carbonyl must not be carried by the gas"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/us1569775a/species/iron-carbonyl"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/31",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:7abcb297c4aca078cd8d0f1f7ea0be69645e1088bdcf3764b310c79473b981e3 chars:66",
+            "passage": "us1569775a/p1/2",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/claim/prior-art-methane-hydrocarbons",
+      "target": "scale:commons/species/ch4"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/32",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:7abcb297c4aca078cd8d0f1f7ea0be69645e1088bdcf3764b310c79473b981e3 chars:66",
+            "passage": "us1569775a/p1/2",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/claim/prior-art-methane-hydrocarbons",
+      "target": "scale:commons/us1569775a/species/liquid-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/33",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:00524d9701d29c815cd31adf2784b56f8008eafdbfa05f45b377c0d88ca50ecf chars:87",
+            "passage": "us1569775a/p1/3",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/claim/contact-masses-vary-widely",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/34",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:74e9afb287af17a228707807cc2afc6d94a22b7f2f263b03468b412d0cacf888 chars:64",
+            "passage": "us1569775a/p1/4",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/claim/inert-gases",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/35",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:9c2d53ba8a32064aec419cac80a4ba3d4acb637e47e5db41b9a62503adf50f7e chars:177",
+            "passage": "us1569775a/p1/4",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/claim/pressure-temperature-range",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/36",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a018d80b3ea81aa575c21a23d5b6a502ce7d33da7230ec377124bccd547a5609 chars:103",
+            "passage": "us1569775a/p1/4",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/claim/product-composition",
+      "target": "scale:commons/species/ch3oh"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/37",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a018d80b3ea81aa575c21a23d5b6a502ce7d33da7230ec377124bccd547a5609 chars:103",
+            "passage": "us1569775a/p1/4",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/claim/product-composition",
+      "target": "scale:commons/us1569775a/species/higher-alcohols"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/38",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:96c94388a70fe5d3b01b49ed834e57f8ebbe0deb4eac322e023690399f7093c4 chars:125",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/claim/other-contact-masses-similar",
+      "target": "scale:commons/us1569775a/catalyst/cu-cr-oxide"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/39",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:96c94388a70fe5d3b01b49ed834e57f8ebbe0deb4eac322e023690399f7093c4 chars:125",
+            "passage": "us1569775a/p1/6",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/claim/other-contact-masses-similar",
+      "target": "scale:commons/us1569775a/catalyst/zn-cr-oxides"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/4",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:645f73dcb6553ba59b44bdd499f9fcc98f327b500022652593e9384e7dd4474c chars:158",
+            "passage": "us1569775a/p1/5",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "equal molecular proportions",
+          "text_value": "equal molecular proportions"
+        },
+        "fraction_basis": "mole",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1569775a/catalyst/example-cr-mn-oxide",
+      "target": "scale:commons/us1569775a/species/chromium-oxide"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/42",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a8b6c86cd44a4254e17748c7df242f46810f53f16e3ad7f923b564e10bb7216b chars:124",
+            "passage": "us1569775a/p1/7",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/claim/non-reducible-oxides",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/43",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:ee4922dfc9d3970ee150e8a4ae3733d3089a018a938bac0992bf5ca71e31342b chars:177",
+            "passage": "us1569775a/p1/7",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/claim/metals-with-promoter",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/44",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:ee4922dfc9d3970ee150e8a4ae3733d3089a018a938bac0992bf5ca71e31342b chars:177",
+            "passage": "us1569775a/p1/7",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/claim/metals-with-promoter",
+      "target": "scale:commons/species/copper"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/45",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:5d83bc247f8abd3eb81648d92759b3fe16a6aed63b3bda58ed3fc83dd497a3f4 chars:67",
+            "passage": "us1569775a/p1/7",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/claim/alloys",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/46",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, claim 1",
+            "note": "quote withheld: sha256:c12cda8a8ed34fd40eefbada570c1c0bf52041c9debef874220873a305e32ba8 chars:69",
+            "passage": "us1569775a/p1/7",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/claim/claim-1",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/47",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, claim 1",
+            "note": "quote withheld: sha256:c12cda8a8ed34fd40eefbada570c1c0bf52041c9debef874220873a305e32ba8 chars:69",
+            "passage": "us1569775a/p1/7",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/claim/claim-1",
+      "target": "scale:commons/species/iron"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/48",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:021552cc9fa2fbb53ad1bf19893ebe4bebeb150de395bcd3bfb71d3641d0bc6f chars:140",
+            "passage": "us1569775a/p2/1",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/claim/claim-2",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/49",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:021552cc9fa2fbb53ad1bf19893ebe4bebeb150de395bcd3bfb71d3641d0bc6f chars:140",
+            "passage": "us1569775a/p2/1",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/claim/claim-2",
+      "target": "scale:commons/species/iron"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/5",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:645f73dcb6553ba59b44bdd499f9fcc98f327b500022652593e9384e7dd4474c chars:158",
+            "passage": "us1569775a/p1/5",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "equal molecular proportions",
+          "text_value": "equal molecular proportions"
+        },
+        "fraction_basis": "mole",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1569775a/catalyst/example-cr-mn-oxide",
+      "target": "scale:commons/us1569775a/species/manganese-oxide"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/50",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:4efe961cc36f75e1eeabf25fcf12f5932bdca1db46fabd5b652c17ccb1fb8865 chars:166",
+            "passage": "us1569775a/p2/2",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/claim/claim-3",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/51",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:4efe961cc36f75e1eeabf25fcf12f5932bdca1db46fabd5b652c17ccb1fb8865 chars:166",
+            "passage": "us1569775a/p2/2",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/claim/claim-3",
+      "target": "scale:commons/species/iron"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/6",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:645f73dcb6553ba59b44bdd499f9fcc98f327b500022652593e9384e7dd4474c chars:158",
+            "passage": "us1569775a/p1/5",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1569775a/sample/example-contact-mass",
+      "target": "scale:commons/us1569775a/catalyst/example-cr-mn-oxide"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/7",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a7af16b151ec47437db422280ac6722a762bc3f88623c41837e1e461a08456bc chars:171",
+            "passage": "us1569775a/p1/5",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "about 80 per cent, by volume",
+          "qualifier": "approximate",
+          "unit": "%",
+          "value": 80
+        },
+        "fraction_basis": "volume",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1569775a/feed/example-h2-co",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/8",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a7af16b151ec47437db422280ac6722a762bc3f88623c41837e1e461a08456bc chars:171",
+            "passage": "us1569775a/p1/5",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "20 per cent, by volume",
+          "note": "'about' is printed once, before 80 per cent",
+          "qualifier": "approximate",
+          "unit": "%",
+          "value": 20
+        },
+        "fraction_basis": "volume",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1569775a/feed/example-h2-co",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us1569775a/link/9",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:645f73dcb6553ba59b44bdd499f9fcc98f327b500022652593e9384e7dd4474c chars:158",
+            "passage": "us1569775a/p1/5",
+            "source": "scale:commons/source/us1569775a"
+          }
+        ],
+        "state": "not_reported"
+      },
+      "source": "scale:commons/us1569775a/test/example",
+      "target": "scale:commons/us1569775a/sample/example-contact-mass"
+    },
+    {
+      "id": "scale:commons/us1569775a/material/difficultly-reducible-metal-oxides/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/material/difficultly-reducible-metal-oxides",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/reaction/co-hydrogenation-to-methanol-and-higher-alcohols/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/reaction/co-hydrogenation-to-methanol-and-higher-alcohols",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/reactor/copper-lined-tube/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/reactor/copper-lined-tube",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/sample/example-contact-mass/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/sample/example-contact-mass",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/species/chromium-oxide/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/species/chromium-oxide",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/species/higher-alcohols/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/species/higher-alcohols",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/species/iron-carbonyl/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/species/iron-carbonyl",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/species/liquid-hydrocarbons/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/species/liquid-hydrocarbons",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/species/manganese-oxide/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/species/manganese-oxide",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/species/zinc-oxide/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/species/zinc-oxide",
+      "target": "scale:commons/source/us1569775a"
+    },
+    {
+      "id": "scale:commons/us1569775a/test/example/reported-in/us1569775a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1569775a/test/example",
+      "target": "scale:commons/source/us1569775a"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/us1569775a"
+}

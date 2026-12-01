@@ -1,0 +1,4924 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/source/us1625926a",
+      "label": "Source",
+      "props": {
+        "name": "Catalyst for synthetic-methanol production",
+        "kind": "patent",
+        "date_basis": "granted",
+        "description": "Published 1927 (grant year from the USPTO issue-year table (no legible grant date)); in scope: before the 1966-01-01 cutoff. Text: 3 pages ocr (tesseract 5.5.3 (eng, 300 dpi, 2 columns)). Text not redistributed.",
+        "identifiers": {
+          "patent": "US1625926A"
+        },
+        "licence": "US patent; not subject to copyright",
+        "origin": "curated",
+        "published_on": "1927",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "Catalyst for synthetic-methanol production",
+        "url": "https://patents.google.com/patent/US1625926A",
+        "year": 1927
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/catalyst/example-1",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example I: chromium hydroxide-nickel hydrate precipitate moistened with zinc chloride",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "the formula printed below it reads (Cr(NO3)3.9H2O); transcription withheld: sha256:dd52e573c8f1bc6794bf3f531916f0a2704cd601c45ec653b362675df17a1b3e chars:26",
+            "reading": "vision_ocr",
+            "region": [
+              0.535,
+              0.374,
+              0.905,
+              0.393
+            ],
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "formula printed '(Ni(NO,),.6H,0)' = Ni(NO3)2.6H2O; quote withheld: sha256:be6a58bc7e5a9fc4ce3c9a35cc8fc9d6899019862363f79ae4b46f1226d4ecc4 chars:30",
+            "passage": "us1625926a/p2/5",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "quote withheld: sha256:c702d4c6a49746109e89cca9a5b2aba1d033d6a6df83258b5fabd15a9f5fb138 chars:170",
+            "passage": "us1625926a/p2/5",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "quote withheld: sha256:ee63f11f223624f0cc04cf355cec0e4bd3d92589790ef9657e515c902d3e5a93 chars:117",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "generality": "particular",
+        "properties": {
+          "chromic_nitrate": {
+            "status": "present",
+            "as_reported": "8 kilograms",
+            "unit": "kg",
+            "value": 8
+          },
+          "nickel_nitrate": {
+            "status": "present",
+            "as_reported": "1.5 kilograms",
+            "unit": "kg",
+            "value": 1.5
+          },
+          "zinc_chloride": {
+            "status": "present",
+            "as_reported": "200 grams zinc chlo- ride",
+            "unit": "g",
+            "value": 200
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/catalyst/example-2",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example II: zinc oxide with precipitated nickel hydrate, 740 g zinc chloride",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "formula printed '(Ni(NO,)..6H,O)' = Ni(NO3)2.6H2O; quote withheld: sha256:4f7908f1debfa6eaae794ef3fb408af311926d72774bea826f4908fc8d80bb62 chars:24",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:e3254b800b096d9e57f443c770812ae9791949f87183bfd26efa07d4986f61f6 chars:158",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:e44238941e98f722f86a512519d694547ce1e4a4eb3439f692d445d7a0052fe8 chars:81",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "generality": "particular",
+        "properties": {
+          "nickel_nitrate": {
+            "status": "present",
+            "as_reported": "2250 grams",
+            "unit": "g",
+            "value": 2250
+          },
+          "zinc_chloride": {
+            "status": "present",
+            "as_reported": "740 grams",
+            "unit": "g",
+            "value": 740
+          },
+          "zinc_oxide": {
+            "status": "present",
+            "as_reported": "7500 grams",
+            "unit": "g",
+            "value": 7500
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/catalyst/example-2-double-zncl2",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example II variant with the amount of zinc chloride doubled",
+        "catalyst_family": "mixed_oxide",
+        "description": "As Example II, with the amount of zinc chloride doubled (the doubled mass is not printed).",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "transcription withheld: sha256:86bf7768a7b70a24c5d6451ed376c9bbddaa7cc46060614ed2552ea6f88811c6 chars:141; second_reading withheld: sha256:bd3835928d61529318994cbf9f3a2f50c7d75e5b323b162abe9adee377f22ef9 chars:244",
+            "reading": "vision_ocr",
+            "region": [
+              0.535,
+              0.878,
+              0.906,
+              0.943
+            ],
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "generality": "particular"
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/catalyst/example-3",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example III: chromic oxide, nickel oxide and zinc oxide (from nitrates), moistened with zinc chloride",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "formula printed '(Cr(NO,),.9H,O)' = Cr(NO3)3.9H2O; quote withheld: sha256:782a1763066bb10ace8a7e7ad586c19aa7b56af09426e4e95ac347560c829ef6 chars:24",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "formula printed '(Ni(NO,)..6H,O)'; quote withheld: sha256:025cf9219bf429981482e8ef09be45caacb7aab8f8e1b0fad24510d43a133be6 chars:24",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "'15' is a stray line number; quote withheld: sha256:c5f03de70fec69904e16fde9fa4bbcb5a121bfaa031e59313eaed8ac4e90c065 chars:160",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:da5da4f91aafb0dda7b4a0677f6744be36711420195c49a3aaaa1f02be61972b chars:71",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:16e88ea4a1d721320664534eb413f7da8ec1b0f03d5230a5374cc3a77e1be8b9 chars:147",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "generality": "particular",
+        "properties": {
+          "chromic_nitrate": {
+            "status": "present",
+            "as_reported": "4 kilograms",
+            "unit": "kg",
+            "value": 4
+          },
+          "nickel_nitrate": {
+            "status": "present",
+            "as_reported": "750 grams",
+            "unit": "g",
+            "value": 750
+          },
+          "zinc_chloride": {
+            "status": "present",
+            "as_reported": "450 grams",
+            "unit": "g",
+            "value": 450
+          },
+          "zinc_oxide": {
+            "status": "present",
+            "as_reported": "2.5 kilo- grams",
+            "unit": "kg",
+            "value": 2.5
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/catalyst/example-4",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example IV: Example III granules moistened with chromic chloride instead of zinc chloride",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example IV",
+            "note": "'sranules' = granules; quote withheld: sha256:8b8addf81504f20b2fb2ec37418a7d3cdfb6aa3b20fb6ff3aa6818147806692c chars:129",
+            "passage": "us1625926a/p3/2",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "generality": "particular"
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/catalyst/three-element-halide-catalyst",
+      "label": "Catalyst",
+      "props": {
+        "name": "methanol catalyst of non-reducible metal oxide(s), easily reducible metal oxide(s) and a metallic halide",
+        "catalyst_family": "mixed_oxide",
+        "description": "The new type of methanol catalyst: (1) one or more non-reducible metal oxides (zinc, magnesium, cadmium, chromium, vanadium, tungsten, etc.), (2) one or more easily reducible metal oxides (copper, silver, iron, nickel, cobalt, etc.), (3) a metallic halide.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:7993f45ce6ad99cd115dfa88fc655bcaaf6e53f030f2b66249273bcdd0ea3dae chars:88",
+            "passage": "us1625926a/p1/5",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "'9 —' is the stray line number 95; 'magnezium' = magnesium; quote withheld: sha256:da274ea8da9d5b5f3efd3cbae7c2643881fdd7715a763bf034bde1d325076745 chars:97",
+            "passage": "us1625926a/p1/6",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "'eas#ly' = easily; 'ete.' = etc.; quote withheld: sha256:fccb37a718a6446a2268819bdf18a21956260b0cb78fff00c0a919b26710e2fa chars:82",
+            "passage": "us1625926a/p1/6",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:eab7ff49f85ccca8dcba006c1993165f06d0ea163d25473d6515a53b1df71d49 chars:20",
+            "passage": "us1625926a/p1/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/claim-1",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 1",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 1",
+            "note": "quote withheld: sha256:2e558c95db58f87f9a61cbc136297c7bd5e89fe8ad940dcb522a7a8854e80958 chars:35",
+            "passage": "us1625926a/p3/2",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 1",
+            "note": "'halied' = halide; quote withheld: sha256:aecc508f1b6d479cb37e706227dedee0a1806ac6fca0f2243a91ed007258cb53 chars:78",
+            "passage": "us1625926a/p3/3",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 1: A methanol catalyst initially comprising a plurality of difficultly reducible metal oxides, nickel oxide, and a metallic halide."
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/claim-2",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 2",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 2",
+            "note": "quote withheld: sha256:d499b3d45121c57f43ce51931c75d29c7ddfedd2acdd4f076df27d886d65448f chars:102",
+            "passage": "us1625926a/p3/3",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 2: A methanol catalyst initially comprising a difficultly reducible metal oxide, nickel oxide, and a metallic halide."
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/claim-3",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 3",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 3",
+            "note": "quote withheld: sha256:3752a39f203da54d0abcc475238e244a8f828e50225b424d4bdcae67ff4e06b6 chars:93",
+            "passage": "us1625926a/p3/3",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 3: A methanol catalyst initially comprising zinc oxide, chromium oxide, nickel oxide, and a metallic halide."
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/claim-4",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 4",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 4",
+            "note": "quote withheld: sha256:bcdbbb9c35ade749d5c986dd033246cd61983f1aa2a232833873283a4b165fe9 chars:75",
+            "passage": "us1625926a/p3/3",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 4: A methanol catalyst initially comprising zinc oxide, nickel oxide, and a metallic halide."
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/claim-5",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 5",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 5",
+            "note": "quote withheld: sha256:f1613ae9863c0fca56f778b949fe629e52668857654b5c8496fa2c9cdbe50272 chars:90",
+            "passage": "us1625926a/p3/3",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 5: A methanol catalyst initially comprising zinc oxide, chromium oxide, nickel oxide, and zinc chloride."
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/claim-6",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 6",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 6",
+            "note": "quote withheld: sha256:86cc49cae4f0b0a57c247eecd9d0dabcf345d593f6df6a513a1cad14a563cd81 chars:37",
+            "passage": "us1625926a/p3/3",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 6",
+            "note": "quote withheld: sha256:7f0000bebbc39f8d4c9a3cae1f9f2cc379dfe57ced9026912105188cf9ff9935 chars:17",
+            "passage": "us1625926a/p3/3",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 6",
+            "note": "quote withheld: sha256:580d0c32953464de74ffbb5ded64370051a2710d16d1dfca25071d9360730cba chars:15",
+            "passage": "us1625926a/p3/3",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 6",
+            "note": "quote withheld: sha256:52b4c0d3838e683b323fb108d2dd6f9c6353e8896c7b36bcddb750b50cc6b564 chars:9",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 6: A methanol catalyst initially comprising zinc oxide, nickel oxide, and zinc chloride."
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/claim-7",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 7",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 7",
+            "note": "quote withheld: sha256:a270b9c4ad656d5264a1ce155a99601db63467ab1000f92955c10c17f83a1a7e chars:133",
+            "passage": "us1625926a/p3/4",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 7: A process for synthetic methanol: passing hydrogen and carbon oxides at a pressure in excess of 50 atmospheres and 350-450° C. over a catalyst initially comprising a plurality of difficultly reducible metal oxides, nickel oxide and a metallic halide."
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/claim-8",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 8",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 8",
+            "note": "quote withheld: sha256:52d9d282bf5c65b92a5251bcd2b613daf457189ea41a2920f25cd3e73c7f0148 chars:32",
+            "passage": "us1625926a/p3/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 8",
+            "note": "quote withheld: sha256:d86b29fa78155a3fb2d4804fd1e7e4430452f19dadcb2bc97cc784fb6e6ba945 chars:46",
+            "passage": "us1625926a/p3/4",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 8: A process for synthetic methanol: passing hydrogen and carbon oxides at a pressure in excess of 50 atmospheres and 350-450° C. over a catalyst initially comprising a difficultly reducible metal oxide, nickel oxide and a metal halide."
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/claim-9",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 9",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 9",
+            "note": "quote withheld: sha256:1c3ba69778d737fbca819a922544f53c78800f9605077ecfcde57711b5c34c99 chars:72",
+            "passage": "us1625926a/p3/4",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 9: A process for synthetic methanol: passing hydrogen and carbon oxides at a pressure in excess of 50 atmospheres and 350-450° C. over a catalyst initially comprising zinc oxide, chromium oxide, nickel oxide and zinc chloride."
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/dextrin-optional",
+      "label": "Claim",
+      "props": {
+        "name": "dextrin gives firmer granules",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:0cf79c2c3e413297507a558d6a94644d4e7b368bf11e56344bce0e88fa990c72 chars:129",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "450 grams of dextrin or a similar agglutinating agent may optionally be added with the zinc chloride in Example III, giving firmer granules on drying."
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/example-4-similar",
+      "label": "Claim",
+      "props": {
+        "name": "chromic chloride in place of zinc chloride: results not greatly varied",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example IV",
+            "note": "'sranules' = granules; quote withheld: sha256:8b8addf81504f20b2fb2ec37418a7d3cdfb6aa3b20fb6ff3aa6818147806692c chars:129",
+            "passage": "us1625926a/p3/2",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example IV",
+            "note": "quote withheld: sha256:acaa5f7a12576bfaf4a64733a67913e77d33181da351b5f4d91d960d28b0fed5 chars:33",
+            "passage": "us1625926a/p3/2",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Moistening the Example III granules with a chemically equivalent amount of chromic chloride instead of zinc chloride does not greatly vary the results."
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/halide-amount",
+      "label": "Claim",
+      "props": {
+        "name": "amount of metallic halide",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:2d3763eb59f5892f1f951e5e2ba1f140f540c0a514596d04878ce95a6fab583f chars:68",
+            "passage": "us1625926a/p2/3",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:1cc67447ffb8d8579460028f47afa8fce3523cd8395d441cad92d50fb8b13fbd chars:208",
+            "passage": "us1625926a/p2/3",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The amount of metallic halide need bear no exact weight relation to the other constituents, but should preferably be less than one chemical equivalent of the amount of principal metallic oxide present."
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/halide-improves-cu-ag",
+      "label": "Claim",
+      "props": {
+        "name": "halide improves otherwise identical catalysts with copper or silver oxides",
+        "claim_kind": "comparison",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:3779c341d14a63f057e588a04e2ea7db532acf7df5911cd47a809b7ac764ea8c chars:140",
+            "passage": "us1625926a/p2/1",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:7e796ca75be32545dabf36e0e2224e7848cfe2b8b212b299428d094ace654fc9 chars:140",
+            "passage": "us1625926a/p2/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "With easily reducible oxides such as those of copper or silver, the improved catalysts containing halides produce far better results than those known in the art for otherwise identical catalyst mixtures."
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/higher-yield-pure-methanol",
+      "label": "Claim",
+      "props": {
+        "name": "halide-containing catalyst gives higher yield of purer methanol and practically no methane",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "'85_' is a stray line number; quote withheld: sha256:f997c771230a51d8b021b0f50e63344877cdc7dce2782153774849cb10386c02 chars:174",
+            "passage": "us1625926a/p1/5",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:67910c8af5825f614300e849f7b560ff1ae5068e538dfa5ee5e356e14eb0d730 chars:165",
+            "passage": "us1625926a/p1/5",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "inference_type": "interventional",
+        "statement": "The new type of methanol catalyst produces a higher yield of methanol than those formerly employed, a very pure methanol uncontaminated by by-products, and practically eliminates the formation of methane."
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/methanating-metals-usable",
+      "label": "Claim",
+      "props": {
+        "name": "methanating metals serve advantageously in the halide catalysts",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "'Tt' = It; '06 —' stray line number; 'vobalt' = cobalt; quote withheld: sha256:f1f724bc9b1d5056ba05e05659bc73ef10683fdf50a8e9666b9a9f1e24edb65b chars:153",
+            "passage": "us1625926a/p1/6",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:bb8e34924807e583cc94d352dd79a13eede559f36f0e61faecaa430b387c7e2b chars:144",
+            "passage": "us1625926a/p2/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "In the improved (halide-containing) catalyst compositions the normally deleterious 'methanating metals' iron, nickel or cobalt may be employed and serve advantageously, apparently exerting only a normal hydrogenating catalytic action productive of methanol."
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/mgcl2-znbr2-substitution",
+      "label": "Claim",
+      "props": {
+        "name": "magnesium chloride or zinc bromide in place of zinc chloride give similar results",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2",
+            "note": "quote withheld: sha256:4de3e3a30e1a57a5ac848f620a6cab24288a201f6b77b966980315b37f2bc816 chars:34",
+            "passage": "us1625926a/p2/7",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1",
+            "note": "quote withheld: sha256:6216a4a8f7bb9fbedc767024fe7c7bace1a50b1b0c9cc2b552c57f31fc79b178 chars:35",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1",
+            "note": "quote withheld: sha256:976b2ba25437df46b137e0e59765cc089c5175244980b8fd4e4bedba0b49a2bf chars:48",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Substitution of chemically equivalent quantities of magnesium chloride or zinc bromide for the zinc chloride (in Example II) produces similar results."
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/pure-co-more-methanol",
+      "label": "Claim",
+      "props": {
+        "name": "pure CO gives higher methanol percentage",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2",
+            "note": "quote withheld: sha256:8e5df80c1bfceea2d00bca745e7e6c6bbfa6ac290f908cc7297574f174ef4077 chars:138",
+            "passage": "us1625926a/p2/5",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2",
+            "note": "quote withheld: sha256:be29be9b12cb6bb14d30990c530920ef6a7f1f94890d4cf36d307b406600c98e chars:71",
+            "passage": "us1625926a/p2/5",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Pure carbon monoxide, as distinguished from carbon dioxide or a mixture of the two, results in an increased methanol percentage in the condensate and, since carbon monoxide seems to react more readily, an increased condensate volume."
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/standard-conditions",
+      "label": "Claim",
+      "props": {
+        "name": "standard conditions of the examples",
+        "claim_kind": "other",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:fe25975c217979b99565885e9e0f6e88ea2ca1e5655e872a2f71ff9173b487cb chars:124",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2",
+            "note": "quote withheld: sha256:13dc68eec35dd0d8b94b608c8b9240b950ccd1b73990d4fa21dea28167b23aa4 chars:94",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The yields of the examples refer to a standard set of conditions: the standard gas passed through 1 liter of catalyst granules at a space velocity of 75,000-100,000, 2000 pounds pressure and 340-400° C.; the conditions only display catalyst efficacy and do not limit the invention."
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/sv-pressure-increase-yield",
+      "label": "Claim",
+      "props": {
+        "name": "higher space velocity or pressure increases hourly yield",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2",
+            "note": "'or example' = 'For example'; quote withheld: sha256:c22340007b5d7ef6a0c4d9efe18aab93ede42f09801ed333da2de99c35a23a4a chars:114",
+            "passage": "us1625926a/p2/5",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "An increased space velocity produces an increased hourly yield, and an increase in operating pressure has the same effect."
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/feed/standard-gas",
+      "label": "Feed",
+      "props": {
+        "name": "standard gas: 8% carbon dioxide, 3% carbon monoxide, 89% hydrogen",
+        "description": "The standard test gas of the examples: 8% carbon dioxide, 3% of carbon monoxide and 89% hydrogen (read from the page image; the OCR text reads '8%' for the carbon monoxide).",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:fe25975c217979b99565885e9e0f6e88ea2ca1e5655e872a2f71ff9173b487cb chars:124",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/hypothesis/halide-oxychloride",
+      "label": "Hypothesis",
+      "props": {
+        "name": "The metallic halide interacts with other metallic oxides in the catalyst to prod",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:28a2ec7a7efcfd7a3ec4470b4cc1cdece57f4aa899f33cc6bd4ba85ea653db71 chars:145",
+            "passage": "us1625926a/p2/2",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:c966f99ce4c1ef42255d931b501a364ccfabd19fc7f9f2496a43f3b8cbe892ad chars:34",
+            "passage": "us1625926a/p2/1",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:2feb9cba8c48d7befc0851039a1f5d8fca30662714787179c6b6d81c228dffdc chars:33",
+            "passage": "us1625926a/p2/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "hypothesis_kind": "competing",
+        "hypothesis_status": "proposed",
+        "note": "one of three theories the patent offers; it states the precise method is not known and forms no part of the invention",
+        "statement": "The metallic halide interacts with other metallic oxides in the catalyst to produce oxychloride compounds which either serve as promoters or modify the physical state of the mass to give a more active catalyst."
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/hypothesis/halide-promoter",
+      "label": "Hypothesis",
+      "props": {
+        "name": "The metallic halide acts as an ordinary promoter in increasing catalyst activity",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:9592422a43cbc57fc96a724cff6744da6d0d5b6a20c75ba7c07e9e8624f7f14a chars:75",
+            "passage": "us1625926a/p2/2",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:c966f99ce4c1ef42255d931b501a364ccfabd19fc7f9f2496a43f3b8cbe892ad chars:34",
+            "passage": "us1625926a/p2/1",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:2feb9cba8c48d7befc0851039a1f5d8fca30662714787179c6b6d81c228dffdc chars:33",
+            "passage": "us1625926a/p2/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "hypothesis_kind": "competing",
+        "hypothesis_status": "proposed",
+        "note": "one of three theories the patent offers; it states the precise method is not known and forms no part of the invention",
+        "statement": "The metallic halide acts as an ordinary promoter in increasing catalyst activity."
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/hypothesis/halide-reduced-to-metal",
+      "label": "Hypothesis",
+      "props": {
+        "name": "The metallic halide may be reduced by high-pressure contact with hydrogen and ca",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:ab2e2a14819cb1f5a7fd5a9fca0a39074ffc567f16dbfd1742ff0bbf0c55dbe2 chars:123",
+            "passage": "us1625926a/p2/2",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:c966f99ce4c1ef42255d931b501a364ccfabd19fc7f9f2496a43f3b8cbe892ad chars:34",
+            "passage": "us1625926a/p2/1",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:2feb9cba8c48d7befc0851039a1f5d8fca30662714787179c6b6d81c228dffdc chars:33",
+            "passage": "us1625926a/p2/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "hypothesis_kind": "competing",
+        "hypothesis_status": "proposed",
+        "note": "one of three theories the patent offers; it states the precise method is not known and forms no part of the invention",
+        "statement": "The metallic halide may be reduced by high-pressure contact with hydrogen and carbon oxides at the start of use, the resulting finely divided metal increasing activity; or it may first react with another metal to give that metal's halide, which is reduced in the same way."
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/preparation/example-1",
+      "label": "Preparation",
+      "props": {
+        "name": "Example I: ammonia precipitation, centrifuging, washing, drying, granulating, impregnation with ZnCl2",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "quote withheld: sha256:c702d4c6a49746109e89cca9a5b2aba1d033d6a6df83258b5fabd15a9f5fb138 chars:170",
+            "passage": "us1625926a/p2/5",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "quote withheld: sha256:5f961b30e9d761cf92bcf6058753894acff674afb7f354f55329292b34415d76 chars:144",
+            "passage": "us1625926a/p2/5",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "quote withheld: sha256:ee63f11f223624f0cc04cf355cec0e4bd3d92589790ef9657e515c902d3e5a93 chars:117",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "method": "co-precipitation with ammonium hydroxide, then impregnation with zinc chloride solution",
+        "procedure_status": "completed",
+        "steps": [
+          "8 kg chromic nitrate and 1.5 kg nickel nitrate dissolved in 150 liters of water",
+          "theoretical amount (5.4 liters of 12.75 normal) of ammonium hydroxide added to precipitate chromium hydroxide and nickel hydrate",
+          "centrifuged; precipitate thoroughly washed with water, dried, broken up into granules",
+          "granules moistened with an aqueous solution of 200 grams zinc chloride and again dried"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/preparation/example-2",
+      "label": "Preparation",
+      "props": {
+        "name": "Example II: nickel hydrate precipitated onto zinc oxide at 95 °C, impregnation with ZnCl2",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:58bec73ed66ffe55449eb897eac085f56b8488d1a8745fbfd3df9dc1f1bd471e chars:36",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:e3254b800b096d9e57f443c770812ae9791949f87183bfd26efa07d4986f61f6 chars:158",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:e600c3abcb13fe5daca0b649717976b48e4de8ebbe87094ef29fc76955479f02 chars:97",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:e44238941e98f722f86a512519d694547ce1e4a4eb3439f692d445d7a0052fe8 chars:81",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "method": "precipitation of nickel hydrate with ammonium hydroxide in a hot suspension of zinc oxide, then impregnation with zinc chloride",
+        "procedure_status": "completed",
+        "steps": [
+          "2250 grams nickel nitrate dissolved in 250 liters of water; solution heated to 95° C.",
+          "7500 grams zinc oxide added with stirring",
+          "sufficient ammonium hydroxide added to precipitate the nickel as nickel hydrate",
+          "recovered by decantation and filtration, washed, dried, broken up into granules",
+          "solution containing 740 grams zinc chloride added; mass again dried"
+        ],
+        "temperature": {
+          "status": "present",
+          "as_reported": "95° C.",
+          "unit": "°C",
+          "value": 95
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/preparation/example-3",
+      "label": "Preparation",
+      "props": {
+        "name": "Example III: nitrates with zinc oxide evaporated and decomposed, granulated, impregnated with ZnCl2",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "'15' is a stray line number; quote withheld: sha256:c5f03de70fec69904e16fde9fa4bbcb5a121bfaa031e59313eaed8ac4e90c065 chars:160",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:da5da4f91aafb0dda7b4a0677f6744be36711420195c49a3aaaa1f02be61972b chars:71",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:16e88ea4a1d721320664534eb413f7da8ec1b0f03d5230a5374cc3a77e1be8b9 chars:147",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:0cf79c2c3e413297507a558d6a94644d4e7b368bf11e56344bce0e88fa990c72 chars:129",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "method": "evaporation of nitrate solution with zinc oxide to dryness and thermal decomposition of the nitrates, then impregnation with zinc chloride",
+        "procedure_status": "completed",
+        "steps": [
+          "4 kg chromic nitrate and 750 grams nickel nitrate dissolved in 5 liters of water",
+          "2.5 kg zinc oxide added with stirring; mass heated to dryness",
+          "further heated till no more nitric oxide fumes are given off (transformed to chromic oxide, nickel oxide and zinc oxide)",
+          "broken up into granules; moistened with a solution containing 450 grams zinc chloride; again dried",
+          "optional: 450 grams dextrin or similar agglutinating agent added with the zinc chloride for firmer granules"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/preparation/example-4",
+      "label": "Preparation",
+      "props": {
+        "name": "Example IV: as Example III with chromic chloride instead of zinc chloride",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example IV",
+            "note": "'sranules' = granules; quote withheld: sha256:8b8addf81504f20b2fb2ec37418a7d3cdfb6aa3b20fb6ff3aa6818147806692c chars:129",
+            "passage": "us1625926a/p3/2",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "method": "as Example III, moistening the granules with a chemically equivalent amount of chromic chloride",
+        "procedure_status": "proposed",
+        "steps": [
+          "granules of the catalyst of Example III moistened with a chemically equivalent amount of chromic chloride in place of zinc chloride"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/sample/example-1",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Example I catalyst granules",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "quote withheld: sha256:5f961b30e9d761cf92bcf6058753894acff674afb7f354f55329292b34415d76 chars:144",
+            "passage": "us1625926a/p2/5",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "quote withheld: sha256:ee63f11f223624f0cc04cf355cec0e4bd3d92589790ef9657e515c902d3e5a93 chars:117",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "preparation_status": "prepared",
+        "sample_kind": "granules"
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/sample/example-2",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Example II catalyst granules",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:e600c3abcb13fe5daca0b649717976b48e4de8ebbe87094ef29fc76955479f02 chars:97",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:e44238941e98f722f86a512519d694547ce1e4a4eb3439f692d445d7a0052fe8 chars:81",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "preparation_status": "prepared",
+        "sample_kind": "granules"
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/sample/example-2-double-zncl2",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Example II catalyst with doubled zinc chloride",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "transcription withheld: sha256:86bf7768a7b70a24c5d6451ed376c9bbddaa7cc46060614ed2552ea6f88811c6 chars:141; second_reading withheld: sha256:bd3835928d61529318994cbf9f3a2f50c7d75e5b323b162abe9adee377f22ef9 chars:244",
+            "reading": "vision_ocr",
+            "region": [
+              0.535,
+              0.878,
+              0.906,
+              0.943
+            ],
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "preparation_status": "prepared",
+        "sample_kind": "granules"
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/sample/example-3",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Example III catalyst granules",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:16e88ea4a1d721320664534eb413f7da8ec1b0f03d5230a5374cc3a77e1be8b9 chars:147",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "preparation_status": "prepared",
+        "sample_kind": "granules"
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/species/chromium-hydroxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "chromium hydroxide (as precipitated)"
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/species/dextrin",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "dextrin",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:0cf79c2c3e413297507a558d6a94644d4e7b368bf11e56344bce0e88fa990c72 chars:129",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "note": "optional agglutinating agent"
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/species/easily-reducible-metal-oxides",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "easily reducible metal oxides (copper, silver, iron, nickel, cobalt, etc.)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "'eas#ly' = easily; 'ete.' = etc.; quote withheld: sha256:fccb37a718a6446a2268819bdf18a21956260b0cb78fff00c0a919b26710e2fa chars:82",
+            "passage": "us1625926a/p1/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "note": "a class named in the patent, not one compound"
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/species/metallic-halide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "metallic halide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:eab7ff49f85ccca8dcba006c1993165f06d0ea163d25473d6515a53b1df71d49 chars:20",
+            "passage": "us1625926a/p1/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "note": "a class named in the patent"
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/species/nickel-hydrate",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "nickel hydrate (as precipitated)",
+        "note": "'nickel hydrate' as the patent names it"
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/species/non-reducible-metal-oxides",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "non-reducible metal oxides (zinc, magnesium, cadmium, chromium, vanadium, tungsten, etc.)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "'9 —' is the stray line number 95; 'magnezium' = magnesium; quote withheld: sha256:da274ea8da9d5b5f3efd3cbae7c2643881fdd7715a763bf034bde1d325076745 chars:97",
+            "passage": "us1625926a/p1/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "note": "a class named in the patent, not one compound"
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/test/example-1",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "Example I, standard conditions",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:fe25975c217979b99565885e9e0f6e88ea2ca1e5655e872a2f71ff9173b487cb chars:124",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "transcription withheld: sha256:a97da7d5a539850a64f534320a37de18a6b8dca9f18f491aeb2c532d9eba9cc7 chars:70",
+            "reading": "vision_ocr",
+            "region": [
+              0.535,
+              0.613,
+              0.905,
+              0.642
+            ],
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "manipulation": "interventional",
+        "pressure": {
+          "status": "present",
+          "as_reported": "2000 pounds",
+          "note": "(per square inch not printed); printed 'pounds'; a pressure, in pounds per square inch; the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "lb/in2",
+          "value": 2000
+        },
+        "results": {
+          "condensate_hourly_yield": {
+            "status": "present",
+            "as_reported": "The hourly yield of condensate is about 1 liter",
+            "qualifier": "approximate",
+            "unit": "L/h",
+            "value": 1
+          },
+          "methanol_in_condensate": {
+            "status": "present",
+            "as_reported": "about 35% methanol",
+            "qualifier": "approximate",
+            "unit": "%",
+            "value": 35
+          }
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "75,000–100,000",
+          "lower": 75000,
+          "note": "no unit printed; recorded 2026-09-29 as numbers with unit 'not stated' (was text only); the source does not define its space velocity (no volumes of gas per volume, or per mass, of catalyst stated) (re-read for scale-catal 0.8.2, 2026-11-20); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "not stated",
+          "upper": 100000
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "340–400° C.",
+          "lower": 340,
+          "unit": "°C",
+          "upper": 400
+        },
+        "test_kind": "activity",
+        "test_label": "Example I, standard conditions"
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/test/example-2",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "Example II, standard conditions",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:fe25975c217979b99565885e9e0f6e88ea2ca1e5655e872a2f71ff9173b487cb chars:124",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:a054c26d95de84ca86ad0b3128e148f4e2a636bbd6ca47116ca0dc2ba26d9fa1 chars:69",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "manipulation": "interventional",
+        "pressure": {
+          "status": "present",
+          "as_reported": "2000 pounds",
+          "note": "(per square inch not printed); printed 'pounds'; a pressure, in pounds per square inch; the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "lb/in2",
+          "value": 2000
+        },
+        "results": {
+          "condensate_hourly_yield": {
+            "status": "present",
+            "as_reported": "The hourly yield of condensate is about 1 liter",
+            "qualifier": "approximate",
+            "unit": "L/h",
+            "value": 1
+          },
+          "methanol_in_condensate": {
+            "status": "present",
+            "as_reported": "about 30% of methanol",
+            "qualifier": "approximate",
+            "unit": "%",
+            "value": 30
+          }
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "75,000–100,000",
+          "lower": 75000,
+          "note": "no unit printed; recorded 2026-09-29 as numbers with unit 'not stated' (was text only); the source does not define its space velocity (no volumes of gas per volume, or per mass, of catalyst stated) (re-read for scale-catal 0.8.2, 2026-11-20); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "not stated",
+          "upper": 100000
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "340–400° C.",
+          "lower": 340,
+          "unit": "°C",
+          "upper": 400
+        },
+        "test_kind": "activity",
+        "test_label": "Example II, standard conditions"
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/test/example-2-double-zncl2",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "Example II with doubled zinc chloride, standard conditions",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:fe25975c217979b99565885e9e0f6e88ea2ca1e5655e872a2f71ff9173b487cb chars:124",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "transcription withheld: sha256:86bf7768a7b70a24c5d6451ed376c9bbddaa7cc46060614ed2552ea6f88811c6 chars:141; second_reading withheld: sha256:bd3835928d61529318994cbf9f3a2f50c7d75e5b323b162abe9adee377f22ef9 chars:244",
+            "reading": "vision_ocr",
+            "region": [
+              0.535,
+              0.878,
+              0.906,
+              0.943
+            ],
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "manipulation": "interventional",
+        "pressure": {
+          "status": "present",
+          "as_reported": "2000 pounds",
+          "note": "(per square inch not printed); printed 'pounds'; a pressure, in pounds per square inch; the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "lb/in2",
+          "value": 2000
+        },
+        "results": {
+          "condensate_hourly_yield": {
+            "status": "present",
+            "as_reported": "the hourly condensate will be in- creased to about 2.5 liters",
+            "qualifier": "approximate",
+            "unit": "L/h",
+            "value": 2.5
+          },
+          "methanol_in_condensate": {
+            "status": "present",
+            "as_reported": "increased to about 56%",
+            "qualifier": "approximate",
+            "unit": "%",
+            "value": 56
+          }
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "75,000–100,000",
+          "lower": 75000,
+          "note": "no unit printed; recorded 2026-09-29 as numbers with unit 'not stated' (was text only); the source does not define its space velocity (no volumes of gas per volume, or per mass, of catalyst stated) (re-read for scale-catal 0.8.2, 2026-11-20); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "not stated",
+          "upper": 100000
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "340–400° C.",
+          "lower": 340,
+          "unit": "°C",
+          "upper": 400
+        },
+        "test_kind": "activity",
+        "test_label": "Example II with doubled zinc chloride, standard conditions"
+      }
+    },
+    {
+      "id": "scale:commons/us1625926a/test/example-3",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "Example III, standard conditions",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:fe25975c217979b99565885e9e0f6e88ea2ca1e5655e872a2f71ff9173b487cb chars:124",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:c13a504d11af1c8716526b538d1d54a9343b7e19830ef1486e904fe8c450cfbd chars:69",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "manipulation": "interventional",
+        "pressure": {
+          "status": "present",
+          "as_reported": "2000 pounds",
+          "note": "(per square inch not printed); printed 'pounds'; a pressure, in pounds per square inch; the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "lb/in2",
+          "value": 2000
+        },
+        "results": {
+          "condensate_hourly_yield": {
+            "status": "present",
+            "as_reported": "The hourly yield of condensate is about 2.5 liters",
+            "qualifier": "approximate",
+            "unit": "L/h",
+            "value": 2.5
+          },
+          "methanol_in_condensate": {
+            "status": "present",
+            "as_reported": "about 58% methanol",
+            "qualifier": "approximate",
+            "unit": "%",
+            "value": 58
+          }
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "75,000–100,000",
+          "lower": 75000,
+          "note": "no unit printed; recorded 2026-09-29 as numbers with unit 'not stated' (was text only); the source does not define its space velocity (no volumes of gas per volume, or per mass, of catalyst stated) (re-read for scale-catal 0.8.2, 2026-11-20); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "not stated",
+          "upper": 100000
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "340–400° C.",
+          "lower": 340,
+          "unit": "°C",
+          "upper": 400
+        },
+        "test_kind": "activity",
+        "test_label": "Example III, standard conditions"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/source/us1625926a/assignee",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "role": "assignee"
+      },
+      "source": "scale:commons/source/us1625926a",
+      "target": "scale:commons/institution/commercial-solvents-corp"
+    },
+    {
+      "id": "scale:commons/us1625926a/catalyst/example-1/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, col. 2, Example I"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-1",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/catalyst/example-2-double-zncl2/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, col. 2, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-2-double-zncl2",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/catalyst/example-2/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, col. 2, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-2",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/catalyst/example-3/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, col. 1, Example III"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-3",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/catalyst/example-4/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, col. 1, Example IV"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-4",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/catalyst/three-element-halide-catalyst/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/catalyst/three-element-halide-catalyst",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/claim-1/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, col. 2, claim 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/claim/claim-1",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/claim-2/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, col. 2, claim 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/claim/claim-2",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/claim-3/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, col. 2, claim 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/claim/claim-3",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/claim-4/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, col. 2, claim 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/claim/claim-4",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/claim-5/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, col. 2, claim 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/claim/claim-5",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/claim-6/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, col. 2, claim 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/claim/claim-6",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/claim-7/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, col. 2, claim 7"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/claim/claim-7",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/claim-8/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, col. 2, claim 8"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/claim/claim-8",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/claim-9/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, col. 2, claim 9"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/claim/claim-9",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/dextrin-optional/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, col. 1, Example III"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/claim/dextrin-optional",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/example-4-similar/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, col. 1, Example IV"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/claim/example-4-similar",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/halide-amount/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/claim/halide-amount",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/halide-improves-cu-ag/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/claim/halide-improves-cu-ag",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/higher-yield-pure-methanol/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/claim/higher-yield-pure-methanol",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/methanating-metals-usable/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 2",
+          "p. 2, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/claim/methanating-metals-usable",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/mgcl2-znbr2-substitution/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, col. 2",
+          "p. 3, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/claim/mgcl2-znbr2-substitution",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/pure-co-more-methanol/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, col. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/claim/pure-co-more-methanol",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/standard-conditions/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, col. 1",
+          "p. 2, col. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/claim/standard-conditions",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/claim/sv-pressure-increase-yield/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, col. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/claim/sv-pressure-increase-yield",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/feed/standard-gas/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/feed/standard-gas",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/hypothesis/halide-oxychloride/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/hypothesis/halide-oxychloride",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/hypothesis/halide-promoter/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/hypothesis/halide-promoter",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/hypothesis/halide-reduced-to-metal/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/hypothesis/halide-reduced-to-metal",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/1",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:fe25975c217979b99565885e9e0f6e88ea2ca1e5655e872a2f71ff9173b487cb chars:124",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "8%",
+          "note": "read from the page image 2026-09-29; 8% + 3% + 89% = 100%; the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 8
+        },
+        "fraction_basis": "not_reported",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1625926a/feed/standard-gas",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/10",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "'Tt' = It; '06 —' stray line number; 'vobalt' = cobalt; quote withheld: sha256:f1f724bc9b1d5056ba05e05659bc73ef10683fdf50a8e9666b9a9f1e24edb65b chars:153",
+            "passage": "us1625926a/p1/6",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:bb8e34924807e583cc94d352dd79a13eede559f36f0e61faecaa430b387c7e2b chars:144",
+            "passage": "us1625926a/p2/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/methanating-metals-usable",
+      "target": "scale:commons/us1625926a/catalyst/three-element-halide-catalyst"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/100",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 7",
+            "note": "quote withheld: sha256:a270b9c4ad656d5264a1ce155a99601db63467ab1000f92955c10c17f83a1a7e chars:133",
+            "passage": "us1625926a/p3/4",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/claim-7",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/101",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 8",
+            "note": "quote withheld: sha256:52d9d282bf5c65b92a5251bcd2b613daf457189ea41a2920f25cd3e73c7f0148 chars:32",
+            "passage": "us1625926a/p3/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 8",
+            "note": "quote withheld: sha256:d86b29fa78155a3fb2d4804fd1e7e4430452f19dadcb2bc97cc784fb6e6ba945 chars:46",
+            "passage": "us1625926a/p3/4",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/claim-8",
+      "target": "scale:commons/us1625926a/catalyst/three-element-halide-catalyst"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/102",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 8",
+            "note": "quote withheld: sha256:52d9d282bf5c65b92a5251bcd2b613daf457189ea41a2920f25cd3e73c7f0148 chars:32",
+            "passage": "us1625926a/p3/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 8",
+            "note": "quote withheld: sha256:d86b29fa78155a3fb2d4804fd1e7e4430452f19dadcb2bc97cc784fb6e6ba945 chars:46",
+            "passage": "us1625926a/p3/4",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/claim-8",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/103",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 9",
+            "note": "quote withheld: sha256:1c3ba69778d737fbca819a922544f53c78800f9605077ecfcde57711b5c34c99 chars:72",
+            "passage": "us1625926a/p3/4",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/claim-9",
+      "target": "scale:commons/us1625926a/catalyst/example-3"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/104",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 9",
+            "note": "quote withheld: sha256:1c3ba69778d737fbca819a922544f53c78800f9605077ecfcde57711b5c34c99 chars:72",
+            "passage": "us1625926a/p3/4",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/claim-9",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/105",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "150 liters",
+          "unit": "L",
+          "value": 150
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "quote withheld: sha256:c0324e99244e1a7ba9e9978754ad49b958bc62ebe7ad8afc86fc255fbf8c4cf7 chars:36",
+            "passage": "us1625926a/p2/5",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "solvent"
+      },
+      "source": "scale:commons/us1625926a/sample/example-1",
+      "target": "scale:commons/species/h2o"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/106",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "250 liters",
+          "unit": "L",
+          "value": 250
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:58bec73ed66ffe55449eb897eac085f56b8488d1a8745fbfd3df9dc1f1bd471e chars:36",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "solvent"
+      },
+      "source": "scale:commons/us1625926a/sample/example-2",
+      "target": "scale:commons/species/h2o"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/107",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "5 liters",
+          "unit": "L",
+          "value": 5
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:010aeb8e80762454161e85f2b8218da24faae667c727e89d16f3f2c8088afb41 chars:29",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "solvent"
+      },
+      "source": "scale:commons/us1625926a/sample/example-3",
+      "target": "scale:commons/species/h2o"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/11",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "'Tt' = It; '06 —' stray line number; 'vobalt' = cobalt; quote withheld: sha256:f1f724bc9b1d5056ba05e05659bc73ef10683fdf50a8e9666b9a9f1e24edb65b chars:153",
+            "passage": "us1625926a/p1/6",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:bb8e34924807e583cc94d352dd79a13eede559f36f0e61faecaa430b387c7e2b chars:144",
+            "passage": "us1625926a/p2/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/methanating-metals-usable",
+      "target": "scale:commons/species/iron"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/12",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "'Tt' = It; '06 —' stray line number; 'vobalt' = cobalt; quote withheld: sha256:f1f724bc9b1d5056ba05e05659bc73ef10683fdf50a8e9666b9a9f1e24edb65b chars:153",
+            "passage": "us1625926a/p1/6",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:bb8e34924807e583cc94d352dd79a13eede559f36f0e61faecaa430b387c7e2b chars:144",
+            "passage": "us1625926a/p2/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/methanating-metals-usable",
+      "target": "scale:commons/species/nickel"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/13",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "'Tt' = It; '06 —' stray line number; 'vobalt' = cobalt; quote withheld: sha256:f1f724bc9b1d5056ba05e05659bc73ef10683fdf50a8e9666b9a9f1e24edb65b chars:153",
+            "passage": "us1625926a/p1/6",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:bb8e34924807e583cc94d352dd79a13eede559f36f0e61faecaa430b387c7e2b chars:144",
+            "passage": "us1625926a/p2/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/methanating-metals-usable",
+      "target": "scale:commons/species/cobalt"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/18",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:3779c341d14a63f057e588a04e2ea7db532acf7df5911cd47a809b7ac764ea8c chars:140",
+            "passage": "us1625926a/p2/1",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:7e796ca75be32545dabf36e0e2224e7848cfe2b8b212b299428d094ace654fc9 chars:140",
+            "passage": "us1625926a/p2/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/halide-improves-cu-ag",
+      "target": "scale:commons/us1625926a/catalyst/three-element-halide-catalyst"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/19",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:3779c341d14a63f057e588a04e2ea7db532acf7df5911cd47a809b7ac764ea8c chars:140",
+            "passage": "us1625926a/p2/1",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:7e796ca75be32545dabf36e0e2224e7848cfe2b8b212b299428d094ace654fc9 chars:140",
+            "passage": "us1625926a/p2/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/halide-improves-cu-ag",
+      "target": "scale:commons/us1625926a/species/metallic-halide"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/2",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:fe25975c217979b99565885e9e0f6e88ea2ca1e5655e872a2f71ff9173b487cb chars:124",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "3%",
+          "note": "corrected 2026-09-29 from 8 (OCR misreading) to 3 as printed on the page image; 8% + 3% + 89% = 100%; the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 3
+        },
+        "fraction_basis": "not_reported",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1625926a/feed/standard-gas",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/20",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:2d3763eb59f5892f1f951e5e2ba1f140f540c0a514596d04878ce95a6fab583f chars:68",
+            "passage": "us1625926a/p2/3",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:1cc67447ffb8d8579460028f47afa8fce3523cd8395d441cad92d50fb8b13fbd chars:208",
+            "passage": "us1625926a/p2/3",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/halide-amount",
+      "target": "scale:commons/us1625926a/catalyst/three-element-halide-catalyst"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/21",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:2d3763eb59f5892f1f951e5e2ba1f140f540c0a514596d04878ce95a6fab583f chars:68",
+            "passage": "us1625926a/p2/3",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:1cc67447ffb8d8579460028f47afa8fce3523cd8395d441cad92d50fb8b13fbd chars:208",
+            "passage": "us1625926a/p2/3",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/halide-amount",
+      "target": "scale:commons/us1625926a/species/metallic-halide"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/22",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:9592422a43cbc57fc96a724cff6744da6d0d5b6a20c75ba7c07e9e8624f7f14a chars:75",
+            "passage": "us1625926a/p2/2",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/hypothesis/halide-promoter",
+      "target": "scale:commons/us1625926a/species/metallic-halide"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/23",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:28a2ec7a7efcfd7a3ec4470b4cc1cdece57f4aa899f33cc6bd4ba85ea653db71 chars:145",
+            "passage": "us1625926a/p2/2",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/hypothesis/halide-oxychloride",
+      "target": "scale:commons/us1625926a/species/metallic-halide"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/24",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:ab2e2a14819cb1f5a7fd5a9fca0a39074ffc567f16dbfd1742ff0bbf0c55dbe2 chars:123",
+            "passage": "us1625926a/p2/2",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/hypothesis/halide-reduced-to-metal",
+      "target": "scale:commons/us1625926a/species/metallic-halide"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/25",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2",
+            "note": "'or example' = 'For example'; quote withheld: sha256:c22340007b5d7ef6a0c4d9efe18aab93ede42f09801ed333da2de99c35a23a4a chars:114",
+            "passage": "us1625926a/p2/5",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/sv-pressure-increase-yield",
+      "target": "scale:commons/us1625926a/catalyst/three-element-halide-catalyst"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/26",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2",
+            "note": "quote withheld: sha256:8e5df80c1bfceea2d00bca745e7e6c6bbfa6ac290f908cc7297574f174ef4077 chars:138",
+            "passage": "us1625926a/p2/5",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2",
+            "note": "quote withheld: sha256:be29be9b12cb6bb14d30990c530920ef6a7f1f94890d4cf36d307b406600c98e chars:71",
+            "passage": "us1625926a/p2/5",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/pure-co-more-methanol",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/27",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2",
+            "note": "quote withheld: sha256:8e5df80c1bfceea2d00bca745e7e6c6bbfa6ac290f908cc7297574f174ef4077 chars:138",
+            "passage": "us1625926a/p2/5",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2",
+            "note": "quote withheld: sha256:be29be9b12cb6bb14d30990c530920ef6a7f1f94890d4cf36d307b406600c98e chars:71",
+            "passage": "us1625926a/p2/5",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/pure-co-more-methanol",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/28",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:fe25975c217979b99565885e9e0f6e88ea2ca1e5655e872a2f71ff9173b487cb chars:124",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2",
+            "note": "quote withheld: sha256:13dc68eec35dd0d8b94b608c8b9240b950ccd1b73990d4fa21dea28167b23aa4 chars:94",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/standard-conditions",
+      "target": "scale:commons/us1625926a/feed/standard-gas"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/29",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "8 kilograms of chromic nitrate",
+          "note": "parts as printed: mass of chromic nitrate nonahydrate precipitated as chromium hydroxide",
+          "unit": "kg",
+          "value": 8
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "quote withheld: sha256:c702d4c6a49746109e89cca9a5b2aba1d033d6a6df83258b5fabd15a9f5fb138 chars:170",
+            "passage": "us1625926a/p2/5",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "states amount ('8 kilograms of chromic nitrate'); the text layer reads 'kulograms'; cited when the value check found the record's quotes did not print it; quote withheld: sha256:ffd4ac4d4a53c7e0c59a26d4e679817610e13c41c4277fc8521634335a26d4c4 chars:26",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-1",
+      "target": "scale:commons/us1625926a/species/chromium-hydroxide"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/3",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:fe25975c217979b99565885e9e0f6e88ea2ca1e5655e872a2f71ff9173b487cb chars:124",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "89%",
+          "note": "read from the page image 2026-09-29; 8% + 3% + 89% = 100%; the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 89
+        },
+        "fraction_basis": "not_reported",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1625926a/feed/standard-gas",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/30",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "1.5 kilograms of nickel nitrate",
+          "note": "parts as printed: mass of nickel nitrate hexahydrate precipitated as nickel hydrate",
+          "unit": "kg",
+          "value": 1.5
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "quote withheld: sha256:c702d4c6a49746109e89cca9a5b2aba1d033d6a6df83258b5fabd15a9f5fb138 chars:170",
+            "passage": "us1625926a/p2/5",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "states amount ('1.5 kilograms of nickel nitrate'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:6394d4d2be3d926954f3d8e9ecfa265798b5a34aa7a40fef58287104f1a5d7b4 chars:230",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-1",
+      "target": "scale:commons/us1625926a/species/nickel-hydrate"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/31",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "200 grams zinc chlo- ride",
+          "unit": "g",
+          "value": 200
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "quote withheld: sha256:ee63f11f223624f0cc04cf355cec0e4bd3d92589790ef9657e515c902d3e5a93 chars:117",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "the metallic halide"
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-1",
+      "target": "scale:commons/species/zncl2"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/32",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "quote withheld: sha256:5f961b30e9d761cf92bcf6058753894acff674afb7f354f55329292b34415d76 chars:144",
+            "passage": "us1625926a/p2/5",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "quote withheld: sha256:ee63f11f223624f0cc04cf355cec0e4bd3d92589790ef9657e515c902d3e5a93 chars:117",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/sample/example-1",
+      "target": "scale:commons/us1625926a/catalyst/example-1"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/33",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "quote withheld: sha256:5f961b30e9d761cf92bcf6058753894acff674afb7f354f55329292b34415d76 chars:144",
+            "passage": "us1625926a/p2/5",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "quote withheld: sha256:ee63f11f223624f0cc04cf355cec0e4bd3d92589790ef9657e515c902d3e5a93 chars:117",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/sample/example-1",
+      "target": "scale:commons/us1625926a/preparation/example-1"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/34",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "8 kilograms",
+          "unit": "kg",
+          "value": 8
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "the formula printed below it reads (Cr(NO3)3.9H2O); transcription withheld: sha256:dd52e573c8f1bc6794bf3f531916f0a2704cd601c45ec653b362675df17a1b3e chars:26",
+            "reading": "vision_ocr",
+            "region": [
+              0.535,
+              0.374,
+              0.905,
+              0.393
+            ],
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1625926a/sample/example-1",
+      "target": "scale:commons/species/crno339h2o"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/35",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "1.5 kilograms",
+          "unit": "kg",
+          "value": 1.5
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "formula printed '(Ni(NO,),.6H,0)' = Ni(NO3)2.6H2O; quote withheld: sha256:be6a58bc7e5a9fc4ce3c9a35cc8fc9d6899019862363f79ae4b46f1226d4ecc4 chars:30",
+            "passage": "us1625926a/p2/5",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1625926a/sample/example-1",
+      "target": "scale:commons/species/nino326h2o"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/36",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "5.4 liters of 12.75 normal",
+          "note": "12.75 normal",
+          "unit": "L",
+          "value": 5.4
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "quote withheld: sha256:c702d4c6a49746109e89cca9a5b2aba1d033d6a6df83258b5fabd15a9f5fb138 chars:170",
+            "passage": "us1625926a/p2/5",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "precipitant"
+      },
+      "source": "scale:commons/us1625926a/sample/example-1",
+      "target": "scale:commons/species/nh4oh"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/37",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "200 grams",
+          "unit": "g",
+          "value": 200
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "quote withheld: sha256:ee63f11f223624f0cc04cf355cec0e4bd3d92589790ef9657e515c902d3e5a93 chars:117",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1625926a/sample/example-1",
+      "target": "scale:commons/species/zncl2"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/38",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "1 liter of catalyst granules",
+          "unit": "L",
+          "value": 1
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "quote withheld: sha256:ee63f11f223624f0cc04cf355cec0e4bd3d92589790ef9657e515c902d3e5a93 chars:117",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "state": "as_prepared"
+      },
+      "source": "scale:commons/us1625926a/test/example-1",
+      "target": "scale:commons/us1625926a/sample/example-1"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/39",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:fe25975c217979b99565885e9e0f6e88ea2ca1e5655e872a2f71ff9173b487cb chars:124",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/test/example-1",
+      "target": "scale:commons/us1625926a/feed/standard-gas"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/4",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "'9 —' is the stray line number 95; 'magnezium' = magnesium; quote withheld: sha256:da274ea8da9d5b5f3efd3cbae7c2643881fdd7715a763bf034bde1d325076745 chars:97",
+            "passage": "us1625926a/p1/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "main element (1)"
+      },
+      "source": "scale:commons/us1625926a/catalyst/three-element-halide-catalyst",
+      "target": "scale:commons/us1625926a/species/non-reducible-metal-oxides"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/40",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:fe25975c217979b99565885e9e0f6e88ea2ca1e5655e872a2f71ff9173b487cb chars:124",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "OCR of 'Carbon monoxide—CO + 2H2 → CH3OH'; quote withheld: sha256:03c1cf378bd1749c9c5ad0b2324ea17ace20cc4a47b9caa5f8db1eafb9936ddb chars:27",
+            "passage": "us1625926a/p1/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/test/example-1",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/41",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:fe25975c217979b99565885e9e0f6e88ea2ca1e5655e872a2f71ff9173b487cb chars:124",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:65b3aa85cd964d3630f140325dcb71ab485a172aa80176f2e19052196a2241f4 chars:113",
+            "passage": "us1625926a/p1/2",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/test/example-1",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/42",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "7500 grams of zinc oxide",
+          "unit": "g",
+          "value": 7500
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:e3254b800b096d9e57f443c770812ae9791949f87183bfd26efa07d4986f61f6 chars:158",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-2",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/43",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "2250 grams of nickel nitrate",
+          "note": "parts as printed: mass of nickel nitrate precipitated as nickel hydrate",
+          "unit": "g",
+          "value": 2250
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:e3254b800b096d9e57f443c770812ae9791949f87183bfd26efa07d4986f61f6 chars:158",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "states amount ('2250 grams of nickel nitrate'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:4531cf18433ccf7211470c880487691d0ecf166d36b4cdf64d614d5317ea1485 chars:128",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-2",
+      "target": "scale:commons/us1625926a/species/nickel-hydrate"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/44",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "740 grams of zinc chloride",
+          "unit": "g",
+          "value": 740
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:e44238941e98f722f86a512519d694547ce1e4a4eb3439f692d445d7a0052fe8 chars:81",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "the metallic halide"
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-2",
+      "target": "scale:commons/species/zncl2"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/45",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:e600c3abcb13fe5daca0b649717976b48e4de8ebbe87094ef29fc76955479f02 chars:97",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:e44238941e98f722f86a512519d694547ce1e4a4eb3439f692d445d7a0052fe8 chars:81",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/sample/example-2",
+      "target": "scale:commons/us1625926a/catalyst/example-2"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/46",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:e600c3abcb13fe5daca0b649717976b48e4de8ebbe87094ef29fc76955479f02 chars:97",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:e44238941e98f722f86a512519d694547ce1e4a4eb3439f692d445d7a0052fe8 chars:81",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/sample/example-2",
+      "target": "scale:commons/us1625926a/preparation/example-2"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/47",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "2250 grams",
+          "unit": "g",
+          "value": 2250
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "formula printed '(Ni(NO,)..6H,O)' = Ni(NO3)2.6H2O; quote withheld: sha256:4f7908f1debfa6eaae794ef3fb408af311926d72774bea826f4908fc8d80bb62 chars:24",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1625926a/sample/example-2",
+      "target": "scale:commons/species/nino326h2o"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/48",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "7500 grams",
+          "unit": "g",
+          "value": 7500
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:e3254b800b096d9e57f443c770812ae9791949f87183bfd26efa07d4986f61f6 chars:158",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1625926a/sample/example-2",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/49",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "740 grams",
+          "unit": "g",
+          "value": 740
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:e44238941e98f722f86a512519d694547ce1e4a4eb3439f692d445d7a0052fe8 chars:81",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1625926a/sample/example-2",
+      "target": "scale:commons/species/zncl2"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/5",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "'eas#ly' = easily; 'ete.' = etc.; quote withheld: sha256:fccb37a718a6446a2268819bdf18a21956260b0cb78fff00c0a919b26710e2fa chars:82",
+            "passage": "us1625926a/p1/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "main element (2)"
+      },
+      "source": "scale:commons/us1625926a/catalyst/three-element-halide-catalyst",
+      "target": "scale:commons/us1625926a/species/easily-reducible-metal-oxides"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/50",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:e3254b800b096d9e57f443c770812ae9791949f87183bfd26efa07d4986f61f6 chars:158",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "precipitant"
+      },
+      "source": "scale:commons/us1625926a/sample/example-2",
+      "target": "scale:commons/species/nh4oh"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/51",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "1 liter of catalyst granules",
+          "unit": "L",
+          "value": 1
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:e44238941e98f722f86a512519d694547ce1e4a4eb3439f692d445d7a0052fe8 chars:81",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "state": "as_prepared"
+      },
+      "source": "scale:commons/us1625926a/test/example-2",
+      "target": "scale:commons/us1625926a/sample/example-2"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/52",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:fe25975c217979b99565885e9e0f6e88ea2ca1e5655e872a2f71ff9173b487cb chars:124",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/test/example-2",
+      "target": "scale:commons/us1625926a/feed/standard-gas"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/53",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:fe25975c217979b99565885e9e0f6e88ea2ca1e5655e872a2f71ff9173b487cb chars:124",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "OCR of 'Carbon monoxide—CO + 2H2 → CH3OH'; quote withheld: sha256:03c1cf378bd1749c9c5ad0b2324ea17ace20cc4a47b9caa5f8db1eafb9936ddb chars:27",
+            "passage": "us1625926a/p1/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/test/example-2",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/54",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:fe25975c217979b99565885e9e0f6e88ea2ca1e5655e872a2f71ff9173b487cb chars:124",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:65b3aa85cd964d3630f140325dcb71ab485a172aa80176f2e19052196a2241f4 chars:113",
+            "passage": "us1625926a/p1/2",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/test/example-2",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/55",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "7500 grams of zinc oxide",
+          "unit": "g",
+          "value": 7500
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:e3254b800b096d9e57f443c770812ae9791949f87183bfd26efa07d4986f61f6 chars:158",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-2-double-zncl2",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/56",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "quote withheld: sha256:e3254b800b096d9e57f443c770812ae9791949f87183bfd26efa07d4986f61f6 chars:158",
+            "passage": "us1625926a/p2/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-2-double-zncl2",
+      "target": "scale:commons/us1625926a/species/nickel-hydrate"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/57",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "transcription withheld: sha256:86bf7768a7b70a24c5d6451ed376c9bbddaa7cc46060614ed2552ea6f88811c6 chars:141; second_reading withheld: sha256:bd3835928d61529318994cbf9f3a2f50c7d75e5b323b162abe9adee377f22ef9 chars:244",
+            "reading": "vision_ocr",
+            "region": [
+              0.535,
+              0.878,
+              0.906,
+              0.943
+            ],
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "the metallic halide; amount doubled relative to Example II"
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-2-double-zncl2",
+      "target": "scale:commons/species/zncl2"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/58",
+      "type": "COMPARED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "transcription withheld: sha256:86bf7768a7b70a24c5d6451ed376c9bbddaa7cc46060614ed2552ea6f88811c6 chars:141; second_reading withheld: sha256:bd3835928d61529318994cbf9f3a2f50c7d75e5b323b162abe9adee377f22ef9 chars:244",
+            "reading": "vision_ocr",
+            "region": [
+              0.535,
+              0.878,
+              0.906,
+              0.943
+            ],
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-2-double-zncl2",
+      "target": "scale:commons/us1625926a/catalyst/example-2"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/59",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "transcription withheld: sha256:86bf7768a7b70a24c5d6451ed376c9bbddaa7cc46060614ed2552ea6f88811c6 chars:141; second_reading withheld: sha256:bd3835928d61529318994cbf9f3a2f50c7d75e5b323b162abe9adee377f22ef9 chars:244",
+            "reading": "vision_ocr",
+            "region": [
+              0.535,
+              0.878,
+              0.906,
+              0.943
+            ],
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/sample/example-2-double-zncl2",
+      "target": "scale:commons/us1625926a/catalyst/example-2-double-zncl2"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/6",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:eab7ff49f85ccca8dcba006c1993165f06d0ea163d25473d6515a53b1df71d49 chars:20",
+            "passage": "us1625926a/p1/6",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "main element (3)"
+      },
+      "source": "scale:commons/us1625926a/catalyst/three-element-halide-catalyst",
+      "target": "scale:commons/us1625926a/species/metallic-halide"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/60",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "transcription withheld: sha256:86bf7768a7b70a24c5d6451ed376c9bbddaa7cc46060614ed2552ea6f88811c6 chars:141; second_reading withheld: sha256:bd3835928d61529318994cbf9f3a2f50c7d75e5b323b162abe9adee377f22ef9 chars:244",
+            "reading": "vision_ocr",
+            "region": [
+              0.535,
+              0.878,
+              0.906,
+              0.943
+            ],
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/sample/example-2-double-zncl2",
+      "target": "scale:commons/us1625926a/preparation/example-2"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/61",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "the amount of zinc chloride used is doubled",
+          "text_value": "double the Example II amount"
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "transcription withheld: sha256:86bf7768a7b70a24c5d6451ed376c9bbddaa7cc46060614ed2552ea6f88811c6 chars:141; second_reading withheld: sha256:bd3835928d61529318994cbf9f3a2f50c7d75e5b323b162abe9adee377f22ef9 chars:244",
+            "reading": "vision_ocr",
+            "region": [
+              0.535,
+              0.878,
+              0.906,
+              0.943
+            ],
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1625926a/sample/example-2-double-zncl2",
+      "target": "scale:commons/species/zncl2"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/62",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "1 liter of catalyst granules",
+          "unit": "L",
+          "value": 1
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2, col. 2, Example II",
+            "note": "transcription withheld: sha256:86bf7768a7b70a24c5d6451ed376c9bbddaa7cc46060614ed2552ea6f88811c6 chars:141; second_reading withheld: sha256:bd3835928d61529318994cbf9f3a2f50c7d75e5b323b162abe9adee377f22ef9 chars:244",
+            "reading": "vision_ocr",
+            "region": [
+              0.535,
+              0.878,
+              0.906,
+              0.943
+            ],
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "state": "as_prepared"
+      },
+      "source": "scale:commons/us1625926a/test/example-2-double-zncl2",
+      "target": "scale:commons/us1625926a/sample/example-2-double-zncl2"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/63",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:fe25975c217979b99565885e9e0f6e88ea2ca1e5655e872a2f71ff9173b487cb chars:124",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/test/example-2-double-zncl2",
+      "target": "scale:commons/us1625926a/feed/standard-gas"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/64",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:fe25975c217979b99565885e9e0f6e88ea2ca1e5655e872a2f71ff9173b487cb chars:124",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "OCR of 'Carbon monoxide—CO + 2H2 → CH3OH'; quote withheld: sha256:03c1cf378bd1749c9c5ad0b2324ea17ace20cc4a47b9caa5f8db1eafb9936ddb chars:27",
+            "passage": "us1625926a/p1/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/test/example-2-double-zncl2",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/65",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:fe25975c217979b99565885e9e0f6e88ea2ca1e5655e872a2f71ff9173b487cb chars:124",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:65b3aa85cd964d3630f140325dcb71ab485a172aa80176f2e19052196a2241f4 chars:113",
+            "passage": "us1625926a/p1/2",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/test/example-2-double-zncl2",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/66",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2",
+            "note": "quote withheld: sha256:4de3e3a30e1a57a5ac848f620a6cab24288a201f6b77b966980315b37f2bc816 chars:34",
+            "passage": "us1625926a/p2/7",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1",
+            "note": "quote withheld: sha256:6216a4a8f7bb9fbedc767024fe7c7bace1a50b1b0c9cc2b552c57f31fc79b178 chars:35",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1",
+            "note": "quote withheld: sha256:976b2ba25437df46b137e0e59765cc089c5175244980b8fd4e4bedba0b49a2bf chars:48",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/mgcl2-znbr2-substitution",
+      "target": "scale:commons/us1625926a/catalyst/example-2"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/67",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2",
+            "note": "quote withheld: sha256:4de3e3a30e1a57a5ac848f620a6cab24288a201f6b77b966980315b37f2bc816 chars:34",
+            "passage": "us1625926a/p2/7",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1",
+            "note": "quote withheld: sha256:6216a4a8f7bb9fbedc767024fe7c7bace1a50b1b0c9cc2b552c57f31fc79b178 chars:35",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1",
+            "note": "quote withheld: sha256:976b2ba25437df46b137e0e59765cc089c5175244980b8fd4e4bedba0b49a2bf chars:48",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/mgcl2-znbr2-substitution",
+      "target": "scale:commons/species/mgcl2"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/68",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 2",
+            "note": "quote withheld: sha256:4de3e3a30e1a57a5ac848f620a6cab24288a201f6b77b966980315b37f2bc816 chars:34",
+            "passage": "us1625926a/p2/7",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1",
+            "note": "quote withheld: sha256:6216a4a8f7bb9fbedc767024fe7c7bace1a50b1b0c9cc2b552c57f31fc79b178 chars:35",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1",
+            "note": "quote withheld: sha256:976b2ba25437df46b137e0e59765cc089c5175244980b8fd4e4bedba0b49a2bf chars:48",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/mgcl2-znbr2-substitution",
+      "target": "scale:commons/species/znbr2"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/69",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "4 kilograms chromic nitrate",
+          "note": "parts as printed: mass of chromic nitrate transformed to chromic oxide",
+          "unit": "kg",
+          "value": 4
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:da5da4f91aafb0dda7b4a0677f6744be36711420195c49a3aaaa1f02be61972b chars:71",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states amount ('4 kilograms chromic nitrate'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:7b5876aade5f8ea3ce3bd0281be2b186c844b5d9f05641ed2d3bb8f75cdcd77c chars:121",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-3",
+      "target": "scale:commons/species/cr2o3"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/7",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "'85_' is a stray line number; quote withheld: sha256:f997c771230a51d8b021b0f50e63344877cdc7dce2782153774849cb10386c02 chars:174",
+            "passage": "us1625926a/p1/5",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/catalyst/three-element-halide-catalyst",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/70",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "750 grams nickel nitrate",
+          "note": "parts as printed: mass of nickel nitrate transformed to nickel oxide",
+          "unit": "g",
+          "value": 750
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:da5da4f91aafb0dda7b4a0677f6744be36711420195c49a3aaaa1f02be61972b chars:71",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states amount ('750 grams nickel nitrate'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:7b5876aade5f8ea3ce3bd0281be2b186c844b5d9f05641ed2d3bb8f75cdcd77c chars:121",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-3",
+      "target": "scale:commons/species/nio"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/71",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "2.5 kilo- grams of zinc oxide",
+          "unit": "kg",
+          "value": 2.5
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:da5da4f91aafb0dda7b4a0677f6744be36711420195c49a3aaaa1f02be61972b chars:71",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states amount ('2.5 kilo- grams of zinc oxide'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:9447330ba45682b3d109edb1ffa96be9226472bffe43c52fb2b1287e131fc813 chars:189",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-3",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/72",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "450 grams of zinc chloride",
+          "unit": "g",
+          "value": 450
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:16e88ea4a1d721320664534eb413f7da8ec1b0f03d5230a5374cc3a77e1be8b9 chars:147",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "the metallic halide"
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-3",
+      "target": "scale:commons/species/zncl2"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/73",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:16e88ea4a1d721320664534eb413f7da8ec1b0f03d5230a5374cc3a77e1be8b9 chars:147",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/sample/example-3",
+      "target": "scale:commons/us1625926a/catalyst/example-3"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/74",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:16e88ea4a1d721320664534eb413f7da8ec1b0f03d5230a5374cc3a77e1be8b9 chars:147",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/sample/example-3",
+      "target": "scale:commons/us1625926a/preparation/example-3"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/75",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "4 kilograms",
+          "unit": "kg",
+          "value": 4
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "formula printed '(Cr(NO,),.9H,O)' = Cr(NO3)3.9H2O; quote withheld: sha256:782a1763066bb10ace8a7e7ad586c19aa7b56af09426e4e95ac347560c829ef6 chars:24",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1625926a/sample/example-3",
+      "target": "scale:commons/species/crno339h2o"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/76",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "750 grams",
+          "unit": "g",
+          "value": 750
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "formula printed '(Ni(NO,)..6H,O)'; quote withheld: sha256:025cf9219bf429981482e8ef09be45caacb7aab8f8e1b0fad24510d43a133be6 chars:24",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1625926a/sample/example-3",
+      "target": "scale:commons/species/nino326h2o"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/77",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "2.5 kilo- grams",
+          "unit": "kg",
+          "value": 2.5
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "'15' is a stray line number; quote withheld: sha256:c5f03de70fec69904e16fde9fa4bbcb5a121bfaa031e59313eaed8ac4e90c065 chars:160",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1625926a/sample/example-3",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/78",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "450 grams",
+          "unit": "g",
+          "value": 450
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:16e88ea4a1d721320664534eb413f7da8ec1b0f03d5230a5374cc3a77e1be8b9 chars:147",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1625926a/sample/example-3",
+      "target": "scale:commons/species/zncl2"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/79",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:0cf79c2c3e413297507a558d6a94644d4e7b368bf11e56344bce0e88fa990c72 chars:129",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/dextrin-optional",
+      "target": "scale:commons/us1625926a/preparation/example-3"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/8",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "'85_' is a stray line number; quote withheld: sha256:f997c771230a51d8b021b0f50e63344877cdc7dce2782153774849cb10386c02 chars:174",
+            "passage": "us1625926a/p1/5",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:67910c8af5825f614300e849f7b560ff1ae5068e538dfa5ee5e356e14eb0d730 chars:165",
+            "passage": "us1625926a/p1/5",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/higher-yield-pure-methanol",
+      "target": "scale:commons/us1625926a/catalyst/three-element-halide-catalyst"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/80",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:0cf79c2c3e413297507a558d6a94644d4e7b368bf11e56344bce0e88fa990c72 chars:129",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/dextrin-optional",
+      "target": "scale:commons/us1625926a/species/dextrin"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/81",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "1 liter of catalyst granules",
+          "unit": "L",
+          "value": 1
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:16e88ea4a1d721320664534eb413f7da8ec1b0f03d5230a5374cc3a77e1be8b9 chars:147",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "state": "as_prepared"
+      },
+      "source": "scale:commons/us1625926a/test/example-3",
+      "target": "scale:commons/us1625926a/sample/example-3"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/82",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:fe25975c217979b99565885e9e0f6e88ea2ca1e5655e872a2f71ff9173b487cb chars:124",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/test/example-3",
+      "target": "scale:commons/us1625926a/feed/standard-gas"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/83",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:fe25975c217979b99565885e9e0f6e88ea2ca1e5655e872a2f71ff9173b487cb chars:124",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "OCR of 'Carbon monoxide—CO + 2H2 → CH3OH'; quote withheld: sha256:03c1cf378bd1749c9c5ad0b2324ea17ace20cc4a47b9caa5f8db1eafb9936ddb chars:27",
+            "passage": "us1625926a/p1/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/test/example-3",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/84",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, col. 1",
+            "note": "quote withheld: sha256:fe25975c217979b99565885e9e0f6e88ea2ca1e5655e872a2f71ff9173b487cb chars:124",
+            "passage": "us1625926a/p2/4",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:b658e2bb56f08b4e8750302ed257c0fbf64aced56cf92993b326bc6b66928911 chars:178",
+            "reading": "vision_ocr",
+            "region": [
+              0.158,
+              0.862,
+              0.54,
+              0.94
+            ],
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:65b3aa85cd964d3630f140325dcb71ab485a172aa80176f2e19052196a2241f4 chars:113",
+            "passage": "us1625926a/p1/2",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/test/example-3",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/85",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:da5da4f91aafb0dda7b4a0677f6744be36711420195c49a3aaaa1f02be61972b chars:71",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-4",
+      "target": "scale:commons/species/cr2o3"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/86",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:da5da4f91aafb0dda7b4a0677f6744be36711420195c49a3aaaa1f02be61972b chars:71",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-4",
+      "target": "scale:commons/species/nio"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/87",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example III",
+            "note": "quote withheld: sha256:da5da4f91aafb0dda7b4a0677f6744be36711420195c49a3aaaa1f02be61972b chars:71",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-4",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/88",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example IV",
+            "note": "'sranules' = granules; quote withheld: sha256:8b8addf81504f20b2fb2ec37418a7d3cdfb6aa3b20fb6ff3aa6818147806692c chars:129",
+            "passage": "us1625926a/p3/2",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "the metallic halide; chemically equivalent amount to the zinc chloride of Example III"
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-4",
+      "target": "scale:commons/species/crcl3"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/89",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example IV",
+            "note": "'sranules' = granules; quote withheld: sha256:8b8addf81504f20b2fb2ec37418a7d3cdfb6aa3b20fb6ff3aa6818147806692c chars:129",
+            "passage": "us1625926a/p3/2",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example IV",
+            "note": "quote withheld: sha256:acaa5f7a12576bfaf4a64733a67913e77d33181da351b5f4d91d960d28b0fed5 chars:33",
+            "passage": "us1625926a/p3/2",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/example-4-similar",
+      "target": "scale:commons/us1625926a/catalyst/example-4"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/9",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "'85_' is a stray line number; quote withheld: sha256:f997c771230a51d8b021b0f50e63344877cdc7dce2782153774849cb10386c02 chars:174",
+            "passage": "us1625926a/p1/5",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:67910c8af5825f614300e849f7b560ff1ae5068e538dfa5ee5e356e14eb0d730 chars:165",
+            "passage": "us1625926a/p1/5",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/higher-yield-pure-methanol",
+      "target": "scale:commons/reaction/co-methanation"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/90",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example IV",
+            "note": "'sranules' = granules; quote withheld: sha256:8b8addf81504f20b2fb2ec37418a7d3cdfb6aa3b20fb6ff3aa6818147806692c chars:129",
+            "passage": "us1625926a/p3/2",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example IV",
+            "note": "quote withheld: sha256:acaa5f7a12576bfaf4a64733a67913e77d33181da351b5f4d91d960d28b0fed5 chars:33",
+            "passage": "us1625926a/p3/2",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/example-4-similar",
+      "target": "scale:commons/us1625926a/preparation/example-4"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/91",
+      "type": "COMPARED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example IV",
+            "note": "'sranules' = granules; quote withheld: sha256:8b8addf81504f20b2fb2ec37418a7d3cdfb6aa3b20fb6ff3aa6818147806692c chars:129",
+            "passage": "us1625926a/p3/2",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 1, Example IV",
+            "note": "quote withheld: sha256:acaa5f7a12576bfaf4a64733a67913e77d33181da351b5f4d91d960d28b0fed5 chars:33",
+            "passage": "us1625926a/p3/2",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/catalyst/example-4",
+      "target": "scale:commons/us1625926a/catalyst/example-3"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/92",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 1",
+            "note": "quote withheld: sha256:2e558c95db58f87f9a61cbc136297c7bd5e89fe8ad940dcb522a7a8854e80958 chars:35",
+            "passage": "us1625926a/p3/2",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 1",
+            "note": "'halied' = halide; quote withheld: sha256:aecc508f1b6d479cb37e706227dedee0a1806ac6fca0f2243a91ed007258cb53 chars:78",
+            "passage": "us1625926a/p3/3",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/claim-1",
+      "target": "scale:commons/us1625926a/catalyst/three-element-halide-catalyst"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/93",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 2",
+            "note": "quote withheld: sha256:d499b3d45121c57f43ce51931c75d29c7ddfedd2acdd4f076df27d886d65448f chars:102",
+            "passage": "us1625926a/p3/3",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/claim-2",
+      "target": "scale:commons/us1625926a/catalyst/three-element-halide-catalyst"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/94",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 3",
+            "note": "quote withheld: sha256:3752a39f203da54d0abcc475238e244a8f828e50225b424d4bdcae67ff4e06b6 chars:93",
+            "passage": "us1625926a/p3/3",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/claim-3",
+      "target": "scale:commons/us1625926a/catalyst/example-3"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/95",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 3",
+            "note": "quote withheld: sha256:3752a39f203da54d0abcc475238e244a8f828e50225b424d4bdcae67ff4e06b6 chars:93",
+            "passage": "us1625926a/p3/3",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/claim-3",
+      "target": "scale:commons/us1625926a/catalyst/example-4"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/96",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 4",
+            "note": "quote withheld: sha256:bcdbbb9c35ade749d5c986dd033246cd61983f1aa2a232833873283a4b165fe9 chars:75",
+            "passage": "us1625926a/p3/3",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/claim-4",
+      "target": "scale:commons/us1625926a/catalyst/example-2"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/97",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 5",
+            "note": "quote withheld: sha256:f1613ae9863c0fca56f778b949fe629e52668857654b5c8496fa2c9cdbe50272 chars:90",
+            "passage": "us1625926a/p3/3",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/claim-5",
+      "target": "scale:commons/us1625926a/catalyst/example-3"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/98",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 6",
+            "note": "quote withheld: sha256:86cc49cae4f0b0a57c247eecd9d0dabcf345d593f6df6a513a1cad14a563cd81 chars:37",
+            "passage": "us1625926a/p3/3",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 6",
+            "note": "quote withheld: sha256:7f0000bebbc39f8d4c9a3cae1f9f2cc379dfe57ced9026912105188cf9ff9935 chars:17",
+            "passage": "us1625926a/p3/3",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 6",
+            "note": "quote withheld: sha256:580d0c32953464de74ffbb5ded64370051a2710d16d1dfca25071d9360730cba chars:15",
+            "passage": "us1625926a/p3/3",
+            "source": "scale:commons/source/us1625926a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 6",
+            "note": "quote withheld: sha256:52b4c0d3838e683b323fb108d2dd6f9c6353e8896c7b36bcddb750b50cc6b564 chars:9",
+            "passage": "us1625926a/p3/1",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/claim-6",
+      "target": "scale:commons/us1625926a/catalyst/example-2"
+    },
+    {
+      "id": "scale:commons/us1625926a/link/99",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, col. 2, claim 7",
+            "note": "quote withheld: sha256:a270b9c4ad656d5264a1ce155a99601db63467ab1000f92955c10c17f83a1a7e chars:133",
+            "passage": "us1625926a/p3/4",
+            "source": "scale:commons/source/us1625926a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625926a/claim/claim-7",
+      "target": "scale:commons/us1625926a/catalyst/three-element-halide-catalyst"
+    },
+    {
+      "id": "scale:commons/us1625926a/preparation/example-1/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, col. 2, Example I"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/preparation/example-1",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/preparation/example-2/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, col. 2, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/preparation/example-2",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/preparation/example-3/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, col. 1, Example III"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/preparation/example-3",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/preparation/example-4/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, col. 1, Example IV"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/preparation/example-4",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/sample/example-1/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, col. 2, Example I"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/sample/example-1",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/sample/example-2-double-zncl2/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, col. 2, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/sample/example-2-double-zncl2",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/sample/example-2/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, col. 2, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/sample/example-2",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/sample/example-3/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, col. 1, Example III"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/sample/example-3",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/species/dextrin/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, col. 1, Example III"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/species/dextrin",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/species/easily-reducible-metal-oxides/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/species/easily-reducible-metal-oxides",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/species/metallic-halide/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/species/metallic-halide",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/species/non-reducible-metal-oxides/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/species/non-reducible-metal-oxides",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/test/example-1/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, col. 1",
+          "p. 2, col. 2, Example I"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/test/example-1",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/test/example-2-double-zncl2/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, col. 1",
+          "p. 2, col. 2, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/test/example-2-double-zncl2",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/test/example-2/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, col. 1",
+          "p. 2, col. 2, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/test/example-2",
+      "target": "scale:commons/source/us1625926a"
+    },
+    {
+      "id": "scale:commons/us1625926a/test/example-3/reported-in/us1625926a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, col. 1",
+          "p. 3, col. 1, Example III"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625926a/test/example-3",
+      "target": "scale:commons/source/us1625926a"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/us1625926a"
+}

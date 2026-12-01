@@ -1,0 +1,4540 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/10.1021-ie50232a005/analysis/combined-equilibrium-180atm-300",
+      "label": "Analysis",
+      "props": {
+        "name": "simultaneous methanol and ether equilibria, 180 atm, 300 °C",
+        "analysis_kind": "equilibrium",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:be24fd18d87926296d6d856b1554ceff68f53b3c64cae7a98da4fe6506879ca6 chars:96",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:875f3322883e7a77168d047efbc9a5c97bd3d5662287d986802dc658716350db chars:7",
+            "passage": "10.1021-ie50232a005/p2/4",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "states pressure ('180 atmospheres reactant pres- sure'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:7b555c05d1aee63e8691f67390c0fb82379956da666f3b348903acd6204a9137 chars:331",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "pressure": {
+          "status": "present",
+          "as_reported": "180 atmospheres reactant pres- sure",
+          "note": "the 300 °C case is introduced as 'similarly'; the pressure is taken from the preceding sentence; the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "atm",
+          "value": 180
+        },
+        "results": {
+          "ch3oh_to_ch3och3_ratio": {
+            "status": "present",
+            "as_reported": "20:80 (equivalent to a molecular ratio ... of 1:2)",
+            "text_value": "20:80 (molecular ratio 1:2)"
+          },
+          "co_to_ch3oh_ratio": {
+            "status": "present",
+            "as_reported": "about 20:80",
+            "qualifier": "approximate",
+            "text_value": "about 20:80"
+          }
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "300° C.",
+          "unit": "°C",
+          "value": 300
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/analysis/combined-equilibrium-180atm-350",
+      "label": "Analysis",
+      "props": {
+        "name": "simultaneous methanol and ether equilibria, 180 atm, 350 °C",
+        "analysis_kind": "equilibrium",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b72c23d0247f3031e0591bfdffd46b03670d859e1f73e09edf5728e76cfb7c7d chars:278",
+            "passage": "10.1021-ie50232a005/p2/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "pressure": {
+          "status": "present",
+          "as_reported": "180 atmospheres reactant pres- sure",
+          "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "atm",
+          "value": 180
+        },
+        "results": {
+          "ch3oh_to_ch3och3_ratio": {
+            "status": "present",
+            "as_reported": "22:78",
+            "note": "calculated to CH3OH equivalents, assuming equilibrium of reaction 1 according to McKee and Burke",
+            "text_value": "22:78"
+          },
+          "co_to_ch3oh_ratio": {
+            "status": "present",
+            "as_reported": "about 1:1",
+            "note": "ratio of CO to CH3OH (calculated to CO) at equilibrium of reaction 2",
+            "qualifier": "approximate",
+            "text_value": "about 1:1"
+          }
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "350° C.",
+          "unit": "°C",
+          "value": 350
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/analysis/equilibrium-1atm-300-assumed-kp",
+      "label": "Analysis",
+      "props": {
+        "name": "methanol and ether equilibria at atmospheric pressure, 300 °C, assumed Kp",
+        "analysis_kind": "equilibrium",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1f666757189efbadc59a8c0721ab0e2575e270649688c4859b4a67b3d3797bef chars:154",
+            "passage": "10.1021-ie50232a005/p2/6",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 2, right column",
+            "note": "transcription withheld: sha256:7c560a41fed1b5e9ab0e1c9ab1da859bc7ff5ed1094604ec313a819856e0ba13 chars:87; second_reading withheld: sha256:6c5eb3b28774ea4541ff163883e1e51d5144ea3df6bc9ae4b659e8835781379d chars:139",
+            "reading": "vision_ocr",
+            "region": [
+              0.48,
+              0.345,
+              0.94,
+              0.395
+            ],
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b24659548472679b40afccffbe865f355bb4d04345749dfebf743b602f4f88fc chars:102",
+            "passage": "10.1021-ie50232a005/p2/7",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:89377bfa70cc89b22f42406b8852615ff8daf2300f488218f858b1624dae8df1 chars:170",
+            "passage": "10.1021-ie50232a005/p2/6",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "note": "hypothetical calculation made 'in the absence of established equilibrium values'",
+        "pressure": {
+          "status": "present",
+          "as_reported": "at atmospheric pressure",
+          "note": "printed as atmospheric pressure; recorded as 1 atm; the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "unit": "atm",
+          "value": 1
+        },
+        "results": {
+          "assumed_kp_methanol": {
+            "status": "present",
+            "as_reported": "Kp = CH3OH/(CO × H2²) at 300° C. = 60.6 × 10⁻⁵",
+            "note": "an assumed value 'for the sake of discussion'; the Kp expression CH3OH/(CO × H2²) and the exponent -5 are read from the page image (the text layer prints '60.6 X 10-t'); unit not printed",
+            "unit": "not stated",
+            "value": 0.000606
+          },
+          "ch3oh_to_ether_converted_ratio": {
+            "status": "present",
+            "as_reported": "20:80 or 1:4",
+            "text_value": "20:80 or 1:4"
+          },
+          "co_to_ch3oh_ratio": {
+            "status": "present",
+            "as_reported": "99.973 to 0.027",
+            "note": "CO to CH3OH (as CO)",
+            "text_value": "99.973 to 0.027"
+          }
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "300° C.",
+          "unit": "°C",
+          "value": 300
+        },
+        "verdict": "the influence of ether formation on the CO/methanol ratio measuring the equilibrium is unimportant"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/catalyst/normal-zinc-chromate",
+      "label": "Catalyst",
+      "props": {
+        "name": "normal zinc chromate",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:01ece43a354a49ba8e63560f173e5d125e4c067873cb5d2957c692d614021973 chars:154",
+            "passage": "10.1021-ie50232a005/p1/6",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6fbbceb2dba122501fef08c756d555c446e4e71f69d03693e83d4675b11d01cc chars:81",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "generality": "particular",
+        "note": "prepared as described in the authors' earlier paper (Brown and Galloway, 1928); the preparation is not repeated here"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/characterization/ether-identification",
+      "label": "Characterization",
+      "props": {
+        "name": "identification of dimethyl ether in the gases released from the synthetic methanol",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:ccf0eccc17716bb259a47c9be8bbe1afede2414c73f8ec9cb9eccfe6d93f58eb chars:112",
+            "passage": "10.1021-ie50232a005/p3/2",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:d301d335eb851d1736706c0f72d30df4e089efd023c8480e8d98a9cabd08bf6b chars:65",
+            "passage": "10.1021-ie50232a005/p3/2",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:ebc913c30f75de06237bf9a6d0695b577598b3290874c97420e004b986516819 chars:102",
+            "passage": "10.1021-ie50232a005/p3/2",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:2f32c17f844898880480b0117d1900c3000235e4ec305acc92017295cc1123df chars:157",
+            "passage": "10.1021-ie50232a005/p3/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:f0083defb47cea8fcf2de2ff5fd8b7c65caa84d7445769ddcee24b29b8f09a68 chars:89",
+            "passage": "10.1021-ie50232a005/p3/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 3, Table II",
+            "note": "quote withheld: sha256:3e64f5f0f92e8e4bb073272b8d3bb5525d0428bbf04ae4e9a1bda1d6f5441902 chars:52",
+            "passage": "10.1021-ie50232a005/p3/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 3, Table II",
+            "note": "quote withheld: sha256:da8036cb4697cf25ec9d631a838a61c22a39480c2140efe90006e1996ad5a931 chars:17",
+            "passage": "10.1021-ie50232a005/p3/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 3, Table II",
+            "note": "quote withheld: sha256:081a63f6e36c350ea9320ef917c281cfc01ea0b0202d558089d930999cac1cad chars:13",
+            "passage": "10.1021-ie50232a005/p3/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 3, Table II",
+            "note": "quote withheld: sha256:45938bb3b9af99ecf8af59e3d280df21806df3cb1130ebe5ba82370ae550cc51 chars:21",
+            "passage": "10.1021-ie50232a005/p3/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "states results.agreement_with_ict ('better than 3 parts in 1000'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:25577943aac04a8495c6b00ac3480820f8bc77b415cb319bdca8dea9d3d52e26 chars:332",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "states results.gas_density_stp ('2.063 grams per liter at 0° C. and 760 mm.'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:7422259527ac5c156fa9d7e6381bcc4e6554b5be21ee395ed47067cec1ad4c8d chars:328",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states results.gas_volume_stp ('986.8 cc. at 0° C. and 760 mm.'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:e257a7ecaf35a53b2d79b7dcec09a4e383136a71092310e2ea0c8a30426eee1a chars:316",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "states results.l0 ('2.1155 for L0 (when 1 + X = 1.0254)'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:4ffc538e4f7b658b79d9b08347f66977b4845728adb8a9f0fc190e6a03f142c0 chars:332",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states results.liquid_mass_if_pure_ether ('2.036 — grams'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:318353ffd027b62305bb2fef39ebd811bd77e720fb8d85e839d2d04faf23cb8b chars:262",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states results.liquid_volume_reading_accuracy ('± 0.001 cc.'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:fb04daf86ca2dce83ece40fbae30f4850a35eb43b287e22bb7e7593198ffec59 chars:308",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "states results.mass_from_gas_volume ('2.0304grams (or 2.805- cc.at -23.67° C.)'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:5ff9b4774b3f0693bf1fc2190a3bee1357e9d90d68b3a0fdf003d7765191390c chars:147",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states results.table2_gas_25_2c_b ('25.2 ____ 1103.4 740'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:075b8051b4537741a3949dcef38130c17bc8e56257ce55b384981d85328e20d6 chars:319",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states results.table2_gas_final_25_20c ('25.20 ____ 1105.1 739.2 +'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:10c9ebd42f334d037a0b84faef14b34e03a548960e308601de93326a8d45ed83 chars:275",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states results.table2_liquid_minus23_0c ('-23.0 ____ 2.814'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:cb132d06b2eb9e5661de04e56843272b6c90b446a1c922174c9119a535dad789 chars:313",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states results.table2_liquid_minus24_0c ('-24.0 ____ 2.810'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:94b017ca114b70a56affce12efea975f2e816393b5fee6399d125df441a29cbe chars:312",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states results.table2_liquid_minus25_0c ('-25.0 .... 2.805'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:ed539cca7a92ee3199aaad09bd92444e8dc7fa473966d178c82f0923d3733e8d chars:312",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states results.table2_liquid_minus26_0c ('-26.0 ____ 2.801'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:bdd228bad866ae353cfe9481f8dba5f838db957fab1bf2cc257c804dbf5a388e chars:312",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states results.table2_liquid_minus28_0c ('-28.0 ____ 2.790'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:92fa3264c7b42abd2aa111094700026819198ca0902f7ebf90e5142209f8be99 chars:311",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states results.table2_liquid_minus30_0c ('-30.0 ____ 2.780'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:8bd95f915cabe2029b7dcb98e599cd94a093c76322a69d444648ee9e82c73936 chars:312",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states results.table2_liquid_minus32_0c ('-32.0 ____ 2.768'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:60939d173fed3ae1f9e0e0df33ece426adfe219fa24ff337c98226b2d978b030 chars:313",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states results.table2_liquid_minus34_0c ('-34.0 ____ 2.759'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:664fdb5feafc3abc4336c22e3371cc87fe21c68ee40adc116b6347eeb74b4d3b chars:312",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states results.table2_liquid_minus38_0c ('-38.0 ____ 2.734'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:9af88720d2f54e774003a40bd1f1b5723403076af07ccceab9aadc70a3ed4d52 chars:310",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states results.table2_liquid_minus39_0c ('-39.0 ____ 2.730'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:6acc1f3716a984d05f4516dcb19f4fa048805dc5e7275cdedd070e75061a8357 chars:311",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states results.table2_liquid_minus52_0c ('-52.0 ____ 2.664'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:ee8447db56bd1de05d8ef9e6f0135bb75b20d07c8579ccbb4d6d8c8187bf55cd chars:311",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states results.table2_liquid_minus53_0c ('-53.0 ____ 2.659'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:103fb714c6da2947880d70b589877528cbeace5d1290113da140cec9b0797bcf chars:312",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states results.table2_liquid_minus53_8c ('-53.8 ____ 2.654'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:15f3a70a441b5cb8e5d65325b4215ca704ef86eec24cae89494d912708672236 chars:313",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states results.table2_liquid_minus55_0c ('-55.0 ____ 2.644'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:74055297bddce18050ecca2e1e119caa906d49b20cee05c1d4d749028832e00d chars:315",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states results.table2_liquid_minus79_0c_b ('-79.0 ____ 2.533'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:b3acec912ea49a43e0eb810c6eb465458f10290277fa65f828afef911e294cb7 chars:316",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "experiment_status": "completed",
+        "results": {
+          "agreement_with_ict": {
+            "status": "present",
+            "as_reported": "better than 3 parts in 1000",
+            "bound": "upper",
+            "unit": "parts in 1000",
+            "value": 3
+          },
+          "boiling_point": {
+            "status": "present",
+            "as_reported": "boiled at —23.5° C.",
+            "note": "'noted in each of two chargings of gas to be about —23.5° C.'",
+            "qualifier": "approximate",
+            "unit": "°C",
+            "value": -23.5
+          },
+          "gas_density_stp": {
+            "status": "present",
+            "as_reported": "2.063 grams per liter at 0° C. and 760 mm.",
+            "note": "International Critical Tables value 2.0576",
+            "unit": "g/L",
+            "value": 2.063
+          },
+          "gas_volume_stp": {
+            "status": "present",
+            "as_reported": "986.8 cc. at 0° C. and 760 mm.",
+            "unit": "cc",
+            "value": 986.8
+          },
+          "l0": {
+            "status": "present",
+            "as_reported": "2.1155 for L0 (when 1 + X = 1.0254)",
+            "note": "International Critical Tables value 2.1098",
+            "unit": "not stated",
+            "value": 2.1155
+          },
+          "liquid_mass_if_pure_ether": {
+            "status": "present",
+            "as_reported": "2.036 — grams",
+            "unit": "g",
+            "value": 2.036
+          },
+          "liquid_volume_at_minus_23_65c": {
+            "status": "present",
+            "as_reported": "2.812 cc.",
+            "note": "read from Figure 3 (plot of Table II)",
+            "unit": "cc",
+            "value": 2.812
+          },
+          "liquid_volume_reading_accuracy": {
+            "status": "present",
+            "as_reported": "± 0.001 cc.",
+            "note": "between 2.5 and 3.0 cc",
+            "unit": "cc",
+            "value": 0.001
+          },
+          "mass_from_gas_volume": {
+            "status": "present",
+            "as_reported": "2.0304grams (or 2.805- cc.at -23.67° C.)",
+            "unit": "g",
+            "value": 2.0304
+          },
+          "molecular_weight": {
+            "status": "present",
+            "as_reported": "a mol weight of 46.17",
+            "note": "International Critical Tables value 46.046",
+            "unit": "not stated",
+            "value": 46.17
+          },
+          "specific_gravity_at_minus_23_65c": {
+            "status": "present",
+            "as_reported": "0.7240 at —23.65° C.",
+            "note": "extrapolated from the data of Cardoso and Coppola (cited)",
+            "unit": "1",
+            "value": 0.724
+          },
+          "table2_gas_25_2c_b": {
+            "status": "present",
+            "as_reported": "25.2 ____ 1103.4 740",
+            "note": "Table II volume at 25.2 °C (corrected temperature); barometric pressure 740 mm",
+            "unit": "cc",
+            "value": 1103.4
+          },
+          "table2_gas_25_3c_a": {
+            "status": "present",
+            "as_reported": "25.3 .... 1104.6 740",
+            "note": "Table II volume at 25.3 °C (corrected temperature); barometric pressure 740 mm",
+            "unit": "cc",
+            "value": 1104.6
+          },
+          "table2_gas_final_25_18c": {
+            "status": "present",
+            "as_reported": "25.18 ____ 1104.7 739.2 +",
+            "note": "Table II volume at 25.18 °C (corrected temperature); barometric pressure 739.2 mm",
+            "unit": "cc",
+            "value": 1104.7
+          },
+          "table2_gas_final_25_20c": {
+            "status": "present",
+            "as_reported": "25.20 ____ 1105.1 739.2 +",
+            "note": "Table II volume at 25.2 °C (corrected temperature); barometric pressure 739.2 mm",
+            "unit": "cc",
+            "value": 1105.1
+          },
+          "table2_liquid_minus23_0c": {
+            "status": "present",
+            "as_reported": "-23.0 ____ 2.814",
+            "note": "Table II volume at -23.0 °C (corrected temperature)",
+            "unit": "cc",
+            "value": 2.814
+          },
+          "table2_liquid_minus24_0c": {
+            "status": "present",
+            "as_reported": "-24.0 ____ 2.810",
+            "note": "Table II volume at -24.0 °C (corrected temperature)",
+            "unit": "cc",
+            "value": 2.81
+          },
+          "table2_liquid_minus25_0c": {
+            "status": "present",
+            "as_reported": "-25.0 .... 2.805",
+            "note": "Table II volume at -25.0 °C (corrected temperature)",
+            "unit": "cc",
+            "value": 2.805
+          },
+          "table2_liquid_minus26_0c": {
+            "status": "present",
+            "as_reported": "-26.0 ____ 2.801",
+            "note": "Table II volume at -26.0 °C (corrected temperature)",
+            "unit": "cc",
+            "value": 2.801
+          },
+          "table2_liquid_minus28_0c": {
+            "status": "present",
+            "as_reported": "-28.0 ____ 2.790",
+            "note": "Table II volume at -28.0 °C (corrected temperature)",
+            "unit": "cc",
+            "value": 2.79
+          },
+          "table2_liquid_minus30_0c": {
+            "status": "present",
+            "as_reported": "-30.0 ____ 2.780",
+            "note": "Table II volume at -30.0 °C (corrected temperature)",
+            "unit": "cc",
+            "value": 2.78
+          },
+          "table2_liquid_minus32_0c": {
+            "status": "present",
+            "as_reported": "-32.0 ____ 2.768",
+            "note": "Table II volume at -32.0 °C (corrected temperature)",
+            "unit": "cc",
+            "value": 2.768
+          },
+          "table2_liquid_minus34_0c": {
+            "status": "present",
+            "as_reported": "-34.0 ____ 2.759",
+            "note": "Table II volume at -34.0 °C (corrected temperature)",
+            "unit": "cc",
+            "value": 2.759
+          },
+          "table2_liquid_minus38_0c": {
+            "status": "present",
+            "as_reported": "-38.0 ____ 2.734",
+            "note": "Table II volume at -38.0 °C (corrected temperature)",
+            "unit": "cc",
+            "value": 2.734
+          },
+          "table2_liquid_minus39_0c": {
+            "status": "present",
+            "as_reported": "-39.0 ____ 2.730",
+            "note": "Table II volume at -39.0 °C (corrected temperature)",
+            "unit": "cc",
+            "value": 2.73
+          },
+          "table2_liquid_minus52_0c": {
+            "status": "present",
+            "as_reported": "-52.0 ____ 2.664",
+            "note": "Table II volume at -52.0 °C (corrected temperature)",
+            "unit": "cc",
+            "value": 2.664
+          },
+          "table2_liquid_minus53_0c": {
+            "status": "present",
+            "as_reported": "-53.0 ____ 2.659",
+            "note": "Table II volume at -53.0 °C (corrected temperature)",
+            "unit": "cc",
+            "value": 2.659
+          },
+          "table2_liquid_minus53_8c": {
+            "status": "present",
+            "as_reported": "-53.8 ____ 2.654",
+            "note": "Table II volume at -53.8 °C (corrected temperature)",
+            "unit": "cc",
+            "value": 2.654
+          },
+          "table2_liquid_minus55_0c": {
+            "status": "present",
+            "as_reported": "-55.0 ____ 2.644",
+            "note": "Table II volume at -55.0 °C (corrected temperature)",
+            "unit": "cc",
+            "value": 2.644
+          },
+          "table2_liquid_minus79_0c_a": {
+            "status": "present",
+            "as_reported": "-79.0 ____ 2.530",
+            "note": "Table II volume at -79.0 °C (corrected temperature)",
+            "unit": "cc",
+            "value": 2.53
+          },
+          "table2_liquid_minus79_0c_b": {
+            "status": "present",
+            "as_reported": "-79.0 ____ 2.533",
+            "note": "Table II volume at -79.0 °C (corrected temperature)",
+            "unit": "cc",
+            "value": 2.533
+          },
+          "unabsorbed_gas": {
+            "status": "present",
+            "as_reported": "principally car- bon dioxide and contained a little air",
+            "text_value": "principally carbon dioxide with a little air"
+          }
+        },
+        "technique": "condensation at -80 °C, fractionation, absorption in sulfuric acid, boiling point, liquid volume vs temperature and gas/liquid volume relation (molecular weight, density)"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/claim/contact-time-affects-ether",
+      "label": "Claim",
+      "props": {
+        "name": "ether formation greatly affected by time of contact",
+        "claim_kind": "causal",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:7b5a67b476bc842b7754a008d1ba82642aaed72fd3a980f8b5ead660f18f147f chars:64",
+            "passage": "10.1021-ie50232a005/p4/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:16d86677f8a8306ff0f401d7398b449bf259014bda193376816312df1eb22bdf chars:84",
+            "passage": "10.1021-ie50232a005/p4/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:8e6d40fa8402bf0310e5ba007edb32ee58bf366b36402cb6eceaecf911e2e9ff chars:86",
+            "passage": "10.1021-ie50232a005/p4/4",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1179e3ef446670af2cbf4ed5510a3c1121a30f23986d1814457ddaff81c74b80 chars:36",
+            "passage": "10.1021-ie50232a005/p2/4",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:17a8bf914151b8228813d9bae8a3b28d402cd29ee339d638a24a478a8e94e888 chars:40",
+            "passage": "10.1021-ie50232a005/p2/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:57befac19fca628e487c4631d9dad97c8dd977261b454a7fce40be622cd21fba chars:154",
+            "passage": "10.1021-ie50232a005/p2/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "inference_type": "interventional",
+        "statement": "Ether formation over zinc chromate is greatly affected by time of contact: at 350 °C the ether found was 1.42 and 0.71 grams per pass at space velocities 3000 and 7500, and at 375 °C 3.16 and 1.47 grams; the high space velocities of the pressure synthesis favor the methanol reaction and limit ether formation."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/claim/conversion-maximum-375",
+      "label": "Claim",
+      "props": {
+        "name": "CO conversion to methanol peaks near 375 °C at SV 3000",
+        "claim_kind": "finding",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:ef25bb1a57c10d5a9c513e0ed29d83d4e5916cd979038cf46aae2b5f4882559c chars:168",
+            "passage": "10.1021-ie50232a005/p1/7",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "inference_type": "interventional",
+        "statement": "At a space velocity of 3000 the conversion of carbon monoxide to methanol over normal zinc chromate at 180 atmospheres increases from about 7 per cent to a maximum of about 30 per cent at 375 °C and then declines to 20 per cent at 400 °C."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/claim/ether-by-product-increases-with-temperature",
+      "label": "Claim",
+      "props": {
+        "name": "dimethyl ether by-product increasing with temperature",
+        "claim_kind": "finding",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6e4e8d0a2527731d16a221081b8b084515b93e9b3e7ecebe29a1d53b11fb6529 chars:136",
+            "passage": "10.1021-ie50232a005/p1/7",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:74671b19909b80a2ae1b7fed28b646e1318fdc7b4bf983b66ed4debe39dfda37 chars:141",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "inference_type": "interventional",
+        "statement": "Dimethyl ether is a by-product of methanol synthesis over normal zinc chromate, formed from the methanol in amounts that increase with temperature between 300 and 400 °C."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/claim/ether-correction-small",
+      "label": "Claim",
+      "props": {
+        "name": "ether formation has small effect on conversions",
+        "claim_kind": "data_quality",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:d977a68e8f044207b83eac9349ee0466cc641855f9922d9bb7be8fa57c72a2b6 chars:123",
+            "passage": "10.1021-ie50232a005/p4/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:25bfb894ea826c3822c60402f356bf782c5ad38d506ad1106a4280baff0a8fda chars:291",
+            "passage": "10.1021-ie50232a005/p4/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "inference_type": "interventional",
+        "statement": "Under the experimental conditions the formation of ether is slow compared with the methanol reaction; subtracting the CO converted to ether from the entering CO corrects the conversions by about +0.6 per cent in runs F and H and negligibly in the others."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/claim/ether-identified",
+      "label": "Claim",
+      "props": {
+        "name": "gas identified as dimethyl ether",
+        "claim_kind": "finding",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:d301d335eb851d1736706c0f72d30df4e089efd023c8480e8d98a9cabd08bf6b chars:65",
+            "passage": "10.1021-ie50232a005/p3/2",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:f0083defb47cea8fcf2de2ff5fd8b7c65caa84d7445769ddcee24b29b8f09a68 chars:89",
+            "passage": "10.1021-ie50232a005/p3/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:16c3b639f43b3a303d47732a23e75fa2c65080985c28d43117357a5ec41e4a69 chars:163",
+            "passage": "10.1021-ie50232a005/p4/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "inference_type": "observational",
+        "statement": "The liquid condensed at -80 °C from the gases released by the synthetic methanol is largely dimethyl ether; its odor, boiling point (about -23.5 °C), solubility in sulfuric acid, density and molecular weight (46.17 vs 46.046) agree with dimethyl ether within 3 parts in 1000, fixing its identity."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/claim/ether-negligible-for-1atm-equilibrium",
+      "label": "Claim",
+      "props": {
+        "name": "ether formation unimportant for equilibrium determination at 1 atm",
+        "claim_kind": "conclusion",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1f666757189efbadc59a8c0721ab0e2575e270649688c4859b4a67b3d3797bef chars:154",
+            "passage": "10.1021-ie50232a005/p2/6",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1c3aad8f00d413f9b5362a216a3a1362199ca72c16916f201d478d2083cd31db chars:177",
+            "passage": "10.1021-ie50232a005/p2/7",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "inference_type": "theoretical",
+        "statement": "At atmospheric pressure and 300 °C, with an assumed methanol equilibrium constant, the ether that could form, although large with respect to the methanol, is so small that its influence on the CO/methanol ratio measuring the equilibrium is unimportant."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/claim/indirect-evidence-of-ether",
+      "label": "Claim",
+      "props": {
+        "name": "indirect evidence of ether formation",
+        "claim_kind": "finding",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:20651fbe463bcd317e39fa769173fe89f07336bf82a8bff510760a88f4f9c1a8 chars:93",
+            "passage": "10.1021-ie50232a005/p2/7",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:cdbc61d3063da2ebdf27c5c12891f003f0ca2a8c7c3eba429b4f2376d51bb291 chars:142",
+            "passage": "10.1021-ie50232a005/p2/7",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:eaf7033036a30b6033c352d3be20c5353eaf5571303b607a1e4512291455c5ee chars:185",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:4c69464e5da01ad026cbd64015bbcd5322c24a5d003c1545507a634438ae8378 chars:77",
+            "passage": "10.1021-ie50232a005/p2/8",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:5d3e8d30265b80670b1ff4b509c1027886fbeaae643d3b0bd4be8bd931468d07 chars:82",
+            "passage": "10.1021-ie50232a005/p3/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "inference_type": "observational",
+        "statement": "Indirect evidences of ether formation were the large amount of gas set free when the methanol was let down from pressure, the distillation curves of methanol made at 400 °C (more water and more crude methanol distilling slightly below the boiling point of methanol, and volume loss), and an apparent carbon monoxide loss in the balances."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/claim/low-sv-conversion-above-estimate",
+      "label": "Claim",
+      "props": {
+        "name": "conversions at low space velocity above the estimated curve",
+        "claim_kind": "comparison",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:38dce1a86beeab7bd9c8d04e35c601dee907490fd4da14bbcc37f3b97bdeaa1f chars:208",
+            "passage": "10.1021-ie50232a005/p1/6",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:54d7cb257bd7a1c48f292dfae41f1d1ea08a8d661a60c6c580e0fc4bcb3b962c chars:55",
+            "passage": "10.1021-ie50232a005/p1/6",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:ca28e0bdfcf79536ac93e8e538c6eb5dcb8dff9f62951adb1e42c8170d861389 chars:86",
+            "passage": "10.1021-ie50232a005/p1/7",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "inference_type": "interventional",
+        "statement": "The experimental conversion curves for space velocities 3000 and 7500 show that at low space velocities and with side reactions excluded the conversions would be greater than the 'estimated' curve (Nernst approximation formula used empirically) indicates."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/claim/methanol-fast-ether-slow",
+      "label": "Claim",
+      "props": {
+        "name": "methanol catalysts much less active for ether formation",
+        "claim_kind": "comparison",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ae01c6e9ed2ded05137adae18c7994f8d6b86bc1ab0d848b7d4b1b7de272de9e chars:219",
+            "passage": "10.1021-ie50232a005/p2/4",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:0aa392ac68c776a8a04ba42f48a6ccb01ac9e9d42b14eac4cc60c0ad2649f762 chars:114",
+            "passage": "10.1021-ie50232a005/p2/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "inference_type": "interventional",
+        "statement": "The methanol catalysts (oxides) are highly active in the rapid methanol reaction and much less active under the same conditions for ether formation, as the data on zinc chromate indicate; the equilibrium ether conversion (about 78-80 per cent of the methanol) is only a limit, the actual conversion depending on catalyst activity and time of contact."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/claim/residual-gas-losses-negligible",
+      "label": "Claim",
+      "props": {
+        "name": "methanol and ether lost in residual gas negligible",
+        "claim_kind": "data_quality",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:e3e2c82f0c88042c6cf2ce80366baa0031e76ad19d821480df1f76ee2f67f33e chars:84",
+            "passage": "10.1021-ie50232a005/p3/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:34db58f8140f6ce0d28d08f944e43e5330bb28c2cf785284adc1f9dc86f6ce7d chars:40",
+            "passage": "10.1021-ie50232a005/p3/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "inference_type": "observational",
+        "statement": "The amounts of methanol vapor and methyl ether lost in the residual gas under the usual procedure were negligible."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/feed/h2-co-2-1",
+      "label": "Feed",
+      "props": {
+        "name": "hydrogen-carbon monoxide mixture, about 2:1",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c2b17cf5f8bb03559c88135f8d4d531ac407c2d1558e72759e19e06562cbebbf chars:93",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:01ece43a354a49ba8e63560f173e5d125e4c067873cb5d2957c692d614021973 chars:154",
+            "passage": "10.1021-ie50232a005/p1/6",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "note": "percentage basis not stated; other constituents not stated",
+        "ratios": {
+          "h2_co_ratio": {
+            "status": "present",
+            "as_reported": "a 2:1 hydrogen- carbon monoxide mixture",
+            "note": "also stated as 'about twice that amount of hydrogen'",
+            "unit": "1",
+            "value": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/hypothesis/double-catalyst-enriched-gas",
+      "label": "Hypothesis",
+      "props": {
+        "name": "mixed or double catalyst for methanol and ether to enrich water gas",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:dd2b2bb48560dce08cd72eb124a4a1a2d193265c0f3d407051bc52f539d62a25 chars:142",
+            "passage": "10.1021-ie50232a005/p2/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:c3e526eb3e7a2a5bffd26e2a5b6e3cb21e4889cbdf23ecf6c232ebd740be5f3b chars:210",
+            "passage": "10.1021-ie50232a005/p2/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ec6b7fa25a93dc9b3dd992f6e7c247ecd0cdafc055c31292a826a3ce4a296f7b chars:129",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "hypothesis_kind": "descriptive",
+        "hypothesis_status": "proposed",
+        "statement": "A mixed or double catalyst highly active for both methanol synthesis and ether formation would give from water gas under pressure a gas reduced in volume but of materially enhanced heating value owing to the ether, with recoverable methanol; increasing the heating value of water gas by catalytic dimethyl ether formation seems a technical possibility."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/hypothesis/oxides-dehydrate-methanol",
+      "label": "Hypothesis",
+      "props": {
+        "name": "chromic and zinc oxides function in dehydration; alumina fairly active",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a6928dfae625fa42ad44d4244a37cf4db74d3d658f031e261c3ee05bea74e19d chars:170",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "hypothesis_kind": "descriptive",
+        "hypothesis_status": "proposed",
+        "note": "argued from Sabatier's classification of oxides (cited)",
+        "statement": "In the dehydration of methanol both chromic and zinc oxides might be expected to function to some degree, whereas aluminium oxide, if present, should be fairly active in converting methanol to methyl ether."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/preparation/as-previously-described",
+      "label": "Preparation",
+      "props": {
+        "name": "preparation as previously described (reference 2)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6fbbceb2dba122501fef08c756d555c446e4e71f69d03693e83d4675b11d01cc chars:81",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "method": "not described in this paper; 'prepared as previously described' (Brown and Galloway, Ind. Eng. Chem., 20, 960 (1928))",
+        "procedure_status": "completed"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/reactor/previously-described-apparatus",
+      "label": "Reactor",
+      "props": {
+        "name": "high-pressure apparatus previously described (reference 2)",
+        "description": "The apparatus and procedure of the authors' earlier paper; not described here.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:50a53f14cb7a6294ffc59bccd1fadd46c0d750a39a364558d4fca95f675888ee chars:204",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "reactor_kind": "not_reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/sample/zinc-chromate-charge",
+      "label": "CatalystSample",
+      "props": {
+        "name": "normal zinc chromate charge, 250 cc (248 g)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6fbbceb2dba122501fef08c756d555c446e4e71f69d03693e83d4675b11d01cc chars:81",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "note": "whether one charge served for all runs is not stated",
+        "preparation_status": "prepared",
+        "sample_kind": "reactor_charge"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/test/table1-run-a",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "methanol synthesis over normal zinc chromate, run A, 300 °C, SV 3000",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 2, Table I, run A",
+            "note": "transcription withheld: sha256:15af236b1c119c9e64bdcbd452257cec4679a463b7aec40254e7bcc31d3abbc1 chars:26",
+            "reading": "vision_ocr",
+            "region": [
+              0.06,
+              0.278,
+              0.48,
+              0.2865
+            ],
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "quote withheld: sha256:5d327e43de507b34f13763bcf05010aa547a0778f08578831523fb865e987fd0 chars:54",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:50a53f14cb7a6294ffc59bccd1fadd46c0d750a39a364558d4fca95f675888ee chars:204",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "manipulation": "interventional",
+        "note": "no ether data printed for this run (the dimethyl ether columns are printed '...')",
+        "pressure": {
+          "status": "present",
+          "as_reported": "180 atmospheres average reactant pressure",
+          "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "atm",
+          "value": 180
+        },
+        "production_rate": {
+          "status": "present",
+          "as_reported": "27.6 G./hr.",
+          "basis": "pure CH3OH",
+          "unit": "g/h",
+          "value": 27.6
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "3000",
+          "note": "unit not stated in the source; the source does not define its space velocity (no volumes of gas per volume, or per mass, of catalyst stated) (re-read for scale-catal 0.8.2, 2026-11-20); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "not stated",
+          "value": 3000
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "300",
+          "note": "'Av. Temp.' column of Table I",
+          "unit": "°C",
+          "value": 300
+        },
+        "test_kind": "activity",
+        "test_label": "Table I, run A",
+        "yield": {
+          "status": "present",
+          "as_reported": "7.0",
+          "basis": "conversion of CO to CH3OH per pass",
+          "note": "target ch3oh: the species this product yield counts, as its basis names it (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "target": "scale:commons/species/ch3oh",
+          "unit": "%",
+          "value": 7
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/test/table1-run-b",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "methanol synthesis over normal zinc chromate, run B, 307 °C, SV 3000",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 2, Table I, run B",
+            "note": "transcription withheld: sha256:0383902ae549d41d9b9d16186d595423868643fcde3635124ffca686003e4def chars:28",
+            "reading": "vision_ocr",
+            "region": [
+              0.06,
+              0.2855,
+              0.48,
+              0.294
+            ],
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "quote withheld: sha256:5d327e43de507b34f13763bcf05010aa547a0778f08578831523fb865e987fd0 chars:54",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:50a53f14cb7a6294ffc59bccd1fadd46c0d750a39a364558d4fca95f675888ee chars:204",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "manipulation": "interventional",
+        "note": "equivalent conversion printed '1.0' in the page image (the text layer reads 'i.o')",
+        "pressure": {
+          "status": "present",
+          "as_reported": "180 atmospheres average reactant pressure",
+          "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "atm",
+          "value": 180
+        },
+        "production_rate": {
+          "status": "present",
+          "as_reported": "29.7 G./hr.",
+          "basis": "pure CH3OH",
+          "unit": "g/h",
+          "value": 29.7
+        },
+        "results": {
+          "co_to_ether_equivalent_conversion_per_pass": {
+            "status": "present",
+            "as_reported": "1.0",
+            "note": "Table I, dimethyl ether column 'Conversion CO to ether per pass' (%)",
+            "unit": "%",
+            "value": 1
+          },
+          "dimethyl_ether_liquid_products_percent": {
+            "status": "present",
+            "as_reported": "1.65",
+            "note": "Table I, dimethyl ether column 'Liquid products' (%), header read from the page image",
+            "unit": "%",
+            "value": 1.65
+          },
+          "dimethyl_ether_total": {
+            "status": "present",
+            "as_reported": "1.0",
+            "note": "Table I, dimethyl ether column 'Total for run' (Grams)",
+            "unit": "g",
+            "value": 1
+          },
+          "equivalent_methanol_production_rate": {
+            "status": "present",
+            "as_reported": "0.7",
+            "note": "Table I, dimethyl ether columns, 'Equivalent methanol' (G./hr.): the column header read from the page image; earlier read as a dimethyl-ether rate from the garbled text layer",
+            "unit": "g/h",
+            "value": 0.7
+          }
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "3000",
+          "note": "unit not stated in the source; the source does not define its space velocity (no volumes of gas per volume, or per mass, of catalyst stated) (re-read for scale-catal 0.8.2, 2026-11-20); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "not stated",
+          "value": 3000
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "307",
+          "note": "'Av. Temp.' column of Table I",
+          "unit": "°C",
+          "value": 307
+        },
+        "test_kind": "activity",
+        "test_label": "Table I, run B",
+        "yield": {
+          "status": "present",
+          "as_reported": "9.1",
+          "basis": "conversion of CO to CH3OH per pass",
+          "note": "target ch3oh: the species this product yield counts, as its basis names it (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "target": "scale:commons/species/ch3oh",
+          "unit": "%",
+          "value": 9.1
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/test/table1-run-c",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "methanol synthesis over normal zinc chromate, run C, 311 °C, SV 3000",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I, run C",
+            "note": "quote withheld: sha256:6a7d5c4d755999dcd6a5f697010c9b46a71933e8d479909b5cd7fa854a775a9a chars:29",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 2, Table I, run C",
+            "note": "transcription withheld: sha256:6a7d5c4d755999dcd6a5f697010c9b46a71933e8d479909b5cd7fa854a775a9a chars:29",
+            "reading": "vision_ocr",
+            "region": [
+              0.06,
+              0.293,
+              0.48,
+              0.3015
+            ],
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "quote withheld: sha256:5d327e43de507b34f13763bcf05010aa547a0778f08578831523fb865e987fd0 chars:54",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:50a53f14cb7a6294ffc59bccd1fadd46c0d750a39a364558d4fca95f675888ee chars:204",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "manipulation": "interventional",
+        "pressure": {
+          "status": "present",
+          "as_reported": "180 atmospheres average reactant pressure",
+          "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "atm",
+          "value": 180
+        },
+        "production_rate": {
+          "status": "present",
+          "as_reported": "38.1 G./hr.",
+          "basis": "pure CH3OH",
+          "unit": "g/h",
+          "value": 38.1
+        },
+        "results": {
+          "co_to_ether_equivalent_conversion_per_pass": {
+            "status": "present",
+            "as_reported": "1.2",
+            "note": "Table I, dimethyl ether column 'Conversion CO to ether per pass' (%)",
+            "unit": "%",
+            "value": 1.2
+          },
+          "dimethyl_ether_liquid_products_percent": {
+            "status": "present",
+            "as_reported": "1.95",
+            "note": "Table I, dimethyl ether column 'Liquid products' (%), header read from the page image",
+            "unit": "%",
+            "value": 1.95
+          },
+          "dimethyl_ether_total": {
+            "status": "present",
+            "as_reported": "1.9",
+            "note": "Table I, dimethyl ether column 'Total for run' (Grams)",
+            "unit": "g",
+            "value": 1.9
+          },
+          "equivalent_methanol_production_rate": {
+            "status": "present",
+            "as_reported": "1.1",
+            "note": "Table I, dimethyl ether columns, 'Equivalent methanol' (G./hr.): the column header read from the page image; earlier read as a dimethyl-ether rate from the garbled text layer",
+            "unit": "g/h",
+            "value": 1.1
+          }
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "3000",
+          "note": "unit not stated in the source; the source does not define its space velocity (no volumes of gas per volume, or per mass, of catalyst stated) (re-read for scale-catal 0.8.2, 2026-11-20); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "not stated",
+          "value": 3000
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "311",
+          "note": "'Av. Temp.' column of Table I",
+          "unit": "°C",
+          "value": 311
+        },
+        "test_kind": "activity",
+        "test_label": "Table I, run C",
+        "yield": {
+          "status": "present",
+          "as_reported": "10.9",
+          "basis": "conversion of CO to CH3OH per pass",
+          "note": "target ch3oh: the species this product yield counts, as its basis names it (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "target": "scale:commons/species/ch3oh",
+          "unit": "%",
+          "value": 10.9
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/test/table1-run-d",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "methanol synthesis over normal zinc chromate, run D, 350 °C, SV 3000",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I, run D",
+            "note": "quote withheld: sha256:11bb689c1a2f3605add1951ef32832f0c55ac1bd4a851bcd1afafe69a3851fe2 chars:30",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 2, Table I, run D",
+            "note": "transcription withheld: sha256:11bb689c1a2f3605add1951ef32832f0c55ac1bd4a851bcd1afafe69a3851fe2 chars:30",
+            "reading": "vision_ocr",
+            "region": [
+              0.06,
+              0.3005,
+              0.48,
+              0.309
+            ],
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "quote withheld: sha256:5d327e43de507b34f13763bcf05010aa547a0778f08578831523fb865e987fd0 chars:54",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:50a53f14cb7a6294ffc59bccd1fadd46c0d750a39a364558d4fca95f675888ee chars:204",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:16d86677f8a8306ff0f401d7398b449bf259014bda193376816312df1eb22bdf chars:84",
+            "passage": "10.1021-ie50232a005/p4/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "manipulation": "interventional",
+        "pressure": {
+          "status": "present",
+          "as_reported": "180 atmospheres average reactant pressure",
+          "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "atm",
+          "value": 180
+        },
+        "production_rate": {
+          "status": "present",
+          "as_reported": "83.3 G./hr.",
+          "basis": "pure CH3OH",
+          "unit": "g/h",
+          "value": 83.3
+        },
+        "results": {
+          "co_to_ether_equivalent_conversion_per_pass": {
+            "status": "present",
+            "as_reported": "1.7",
+            "note": "Table I, dimethyl ether column 'Conversion CO to ether per pass' (%)",
+            "unit": "%",
+            "value": 1.7
+          },
+          "dimethyl_ether_liquid_products_percent": {
+            "status": "present",
+            "as_reported": "2.95",
+            "note": "Table I, dimethyl ether column 'Liquid products' (%), header read from the page image",
+            "unit": "%",
+            "value": 2.95
+          },
+          "dimethyl_ether_per_pass": {
+            "status": "present",
+            "as_reported": "1.42 grams per pass",
+            "unit": "g",
+            "value": 1.42
+          },
+          "dimethyl_ether_total": {
+            "status": "present",
+            "as_reported": "4.8",
+            "note": "Table I, dimethyl ether column 'Total for run' (Grams)",
+            "unit": "g",
+            "value": 4.8
+          },
+          "equivalent_methanol_production_rate": {
+            "status": "present",
+            "as_reported": "3.34",
+            "note": "Table I, dimethyl ether columns, 'Equivalent methanol' (G./hr.): the column header read from the page image; earlier read as a dimethyl-ether rate from the garbled text layer",
+            "unit": "g/h",
+            "value": 3.34
+          }
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "3000",
+          "note": "unit not stated in the source; the source does not define its space velocity (no volumes of gas per volume, or per mass, of catalyst stated) (re-read for scale-catal 0.8.2, 2026-11-20); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "not stated",
+          "value": 3000
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "350",
+          "note": "'Av. Temp.' column of Table I",
+          "unit": "°C",
+          "value": 350
+        },
+        "test_kind": "activity",
+        "test_label": "Table I, run D",
+        "yield": {
+          "status": "present",
+          "as_reported": "22.5",
+          "basis": "conversion of CO to CH3OH per pass",
+          "note": "target ch3oh: the species this product yield counts, as its basis names it (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "target": "scale:commons/species/ch3oh",
+          "unit": "%",
+          "value": 22.5
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/test/table1-run-e",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "methanol synthesis over normal zinc chromate, run E, 350 °C, SV 7500",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 2, Table I, run E",
+            "note": "transcription withheld: sha256:4d62ead0dba9b6574dc4a262b3e54ea131594b6b4cea10ead9df0ea4796a1f4f chars:31",
+            "reading": "vision_ocr",
+            "region": [
+              0.06,
+              0.308,
+              0.48,
+              0.3165
+            ],
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "quote withheld: sha256:5d327e43de507b34f13763bcf05010aa547a0778f08578831523fb865e987fd0 chars:54",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:50a53f14cb7a6294ffc59bccd1fadd46c0d750a39a364558d4fca95f675888ee chars:204",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:16d86677f8a8306ff0f401d7398b449bf259014bda193376816312df1eb22bdf chars:84",
+            "passage": "10.1021-ie50232a005/p4/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "manipulation": "interventional",
+        "note": "run letter printed 'E' in the page image (the text layer reads 'K'); ether total printed '4.2+'",
+        "pressure": {
+          "status": "present",
+          "as_reported": "180 atmospheres average reactant pressure",
+          "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "atm",
+          "value": 180
+        },
+        "production_rate": {
+          "status": "present",
+          "as_reported": "100.2 G./hr.",
+          "basis": "pure CH3OH",
+          "unit": "g/h",
+          "value": 100.2
+        },
+        "results": {
+          "co_to_ether_equivalent_conversion_per_pass": {
+            "status": "present",
+            "as_reported": "0.7",
+            "note": "Table I, dimethyl ether column 'Conversion CO to ether per pass' (%)",
+            "unit": "%",
+            "value": 0.7
+          },
+          "dimethyl_ether_liquid_products_percent": {
+            "status": "present",
+            "as_reported": "2.75",
+            "note": "Table I, dimethyl ether column 'Liquid products' (%), header read from the page image",
+            "unit": "%",
+            "value": 2.75
+          },
+          "dimethyl_ether_per_pass": {
+            "status": "present",
+            "as_reported": "0.71 grams per pass",
+            "unit": "g",
+            "value": 0.71
+          },
+          "dimethyl_ether_total": {
+            "status": "present",
+            "as_reported": "4.2+",
+            "note": "Table I, dimethyl ether column 'Total for run' (Grams)",
+            "unit": "g",
+            "value": 4.2
+          },
+          "equivalent_methanol_production_rate": {
+            "status": "present",
+            "as_reported": "3.8",
+            "note": "Table I, dimethyl ether columns, 'Equivalent methanol' (G./hr.): the column header read from the page image; earlier read as a dimethyl-ether rate from the garbled text layer",
+            "unit": "g/h",
+            "value": 3.8
+          }
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "7500",
+          "note": "unit not stated in the source; the source does not define its space velocity (no volumes of gas per volume, or per mass, of catalyst stated) (re-read for scale-catal 0.8.2, 2026-11-20); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "not stated",
+          "value": 7500
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "350",
+          "note": "'Av. Temp.' column of Table I",
+          "unit": "°C",
+          "value": 350
+        },
+        "test_kind": "activity",
+        "test_label": "Table I, run E",
+        "yield": {
+          "status": "present",
+          "as_reported": "13.2",
+          "basis": "conversion of CO to CH3OH per pass",
+          "note": "target ch3oh: the species this product yield counts, as its basis names it (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "target": "scale:commons/species/ch3oh",
+          "unit": "%",
+          "value": 13.2
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/test/table1-run-f",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "methanol synthesis over normal zinc chromate, run F, 375 °C, SV 3000",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I, run F",
+            "note": "quote withheld: sha256:c148845619010fd01fcc1232457b032a3748c78ff267d7be78bded17fcbf3497 chars:30",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 2, Table I, run F",
+            "note": "transcription withheld: sha256:c148845619010fd01fcc1232457b032a3748c78ff267d7be78bded17fcbf3497 chars:30",
+            "reading": "vision_ocr",
+            "region": [
+              0.06,
+              0.3155,
+              0.48,
+              0.324
+            ],
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "quote withheld: sha256:5d327e43de507b34f13763bcf05010aa547a0778f08578831523fb865e987fd0 chars:54",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:50a53f14cb7a6294ffc59bccd1fadd46c0d750a39a364558d4fca95f675888ee chars:204",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:8e6d40fa8402bf0310e5ba007edb32ee58bf366b36402cb6eceaecf911e2e9ff chars:86",
+            "passage": "10.1021-ie50232a005/p4/4",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:25bfb894ea826c3822c60402f356bf782c5ad38d506ad1106a4280baff0a8fda chars:291",
+            "passage": "10.1021-ie50232a005/p4/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "manipulation": "interventional",
+        "pressure": {
+          "status": "present",
+          "as_reported": "180 atmospheres average reactant pressure",
+          "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "atm",
+          "value": 180
+        },
+        "production_rate": {
+          "status": "present",
+          "as_reported": "95.6 G./hr.",
+          "basis": "pure CH3OH",
+          "unit": "g/h",
+          "value": 95.6
+        },
+        "results": {
+          "co_to_ether_equivalent_conversion_per_pass": {
+            "status": "present",
+            "as_reported": "3.3",
+            "note": "Table I, dimethyl ether column 'Conversion CO to ether per pass' (%)",
+            "unit": "%",
+            "value": 3.3
+          },
+          "dimethyl_ether_liquid_products_percent": {
+            "status": "present",
+            "as_reported": "5.45",
+            "note": "Table I, dimethyl ether column 'Liquid products' (%), header read from the page image",
+            "unit": "%",
+            "value": 5.45
+          },
+          "dimethyl_ether_per_pass": {
+            "status": "present",
+            "as_reported": "3.16 grams",
+            "unit": "g",
+            "value": 3.16
+          },
+          "dimethyl_ether_total": {
+            "status": "present",
+            "as_reported": "8.0",
+            "note": "Table I, dimethyl ether column 'Total for run' (Grams)",
+            "unit": "g",
+            "value": 8
+          },
+          "equivalent_methanol_production_rate": {
+            "status": "present",
+            "as_reported": "7.4",
+            "note": "Table I, dimethyl ether columns, 'Equivalent methanol' (G./hr.): the column header read from the page image; earlier read as a dimethyl-ether rate from the garbled text layer",
+            "unit": "g/h",
+            "value": 7.4
+          },
+          "ether_correction_to_methanol_conversion": {
+            "status": "present",
+            "as_reported": "about +0.6 per cent",
+            "note": "correction to the CO-to-methanol conversion if the CO converted to ether is subtracted from the entering CO",
+            "qualifier": "approximate",
+            "unit": "%",
+            "value": 0.6
+          }
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "3000",
+          "note": "unit not stated in the source; the source does not define its space velocity (no volumes of gas per volume, or per mass, of catalyst stated) (re-read for scale-catal 0.8.2, 2026-11-20); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "not stated",
+          "value": 3000
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "375",
+          "note": "'Av. Temp.' column of Table I",
+          "unit": "°C",
+          "value": 375
+        },
+        "test_kind": "activity",
+        "test_label": "Table I, run F",
+        "yield": {
+          "status": "present",
+          "as_reported": "28.94",
+          "basis": "conversion of CO to CH3OH per pass",
+          "note": "target ch3oh: the species this product yield counts, as its basis names it (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "target": "scale:commons/species/ch3oh",
+          "unit": "%",
+          "value": 28.94
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/test/table1-run-g",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "methanol synthesis over normal zinc chromate, run G, 375 °C, SV 7500",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 2, Table I, run G",
+            "note": "transcription withheld: sha256:030337548c15a99b85088f6ff3a5287eaf7f22d06dd4690d5998b5c4ed18352c chars:30",
+            "reading": "vision_ocr",
+            "region": [
+              0.06,
+              0.323,
+              0.48,
+              0.3315
+            ],
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "quote withheld: sha256:5d327e43de507b34f13763bcf05010aa547a0778f08578831523fb865e987fd0 chars:54",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:50a53f14cb7a6294ffc59bccd1fadd46c0d750a39a364558d4fca95f675888ee chars:204",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:8e6d40fa8402bf0310e5ba007edb32ee58bf366b36402cb6eceaecf911e2e9ff chars:86",
+            "passage": "10.1021-ie50232a005/p4/4",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "manipulation": "interventional",
+        "note": "run letter printed 'G' in the page image (the text layer reads 'Ct')",
+        "pressure": {
+          "status": "present",
+          "as_reported": "180 atmospheres average reactant pressure",
+          "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "atm",
+          "value": 180
+        },
+        "production_rate": {
+          "status": "present",
+          "as_reported": "123.5 G./hr.",
+          "basis": "pure CH3OH",
+          "unit": "g/h",
+          "value": 123.5
+        },
+        "results": {
+          "co_to_ether_equivalent_conversion_per_pass": {
+            "status": "present",
+            "as_reported": "1.2",
+            "note": "Table I, dimethyl ether column 'Conversion CO to ether per pass' (%)",
+            "unit": "%",
+            "value": 1.2
+          },
+          "dimethyl_ether_liquid_products_percent": {
+            "status": "present",
+            "as_reported": "4.45",
+            "note": "Table I, dimethyl ether column 'Liquid products' (%), header read from the page image",
+            "unit": "%",
+            "value": 4.45
+          },
+          "dimethyl_ether_per_pass": {
+            "status": "present",
+            "as_reported": "1.47 grams",
+            "unit": "g",
+            "value": 1.47
+          },
+          "dimethyl_ether_total": {
+            "status": "present",
+            "as_reported": "5.6",
+            "note": "Table I, dimethyl ether column 'Total for run' (Grams)",
+            "unit": "g",
+            "value": 5.6
+          },
+          "equivalent_methanol_production_rate": {
+            "status": "present",
+            "as_reported": "7.8",
+            "note": "Table I, dimethyl ether columns, 'Equivalent methanol' (G./hr.): the column header read from the page image; earlier read as a dimethyl-ether rate from the garbled text layer",
+            "unit": "g/h",
+            "value": 7.8
+          }
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "7500",
+          "note": "unit not stated in the source; the source does not define its space velocity (no volumes of gas per volume, or per mass, of catalyst stated) (re-read for scale-catal 0.8.2, 2026-11-20); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "not stated",
+          "value": 7500
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "375",
+          "note": "'Av. Temp.' column of Table I",
+          "unit": "°C",
+          "value": 375
+        },
+        "test_kind": "activity",
+        "test_label": "Table I, run G",
+        "yield": {
+          "status": "present",
+          "as_reported": "16.4",
+          "basis": "conversion of CO to CH3OH per pass",
+          "note": "target ch3oh: the species this product yield counts, as its basis names it (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "target": "scale:commons/species/ch3oh",
+          "unit": "%",
+          "value": 16.4
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/test/table1-run-h",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "methanol synthesis over normal zinc chromate, run H, 397 °C, SV 3000",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 2, Table I, run H",
+            "note": "transcription withheld: sha256:8e47d45452e3fc33a513a7c5c378f9cccd4ff26a47f116405d56dd079e902a26 chars:29",
+            "reading": "vision_ocr",
+            "region": [
+              0.06,
+              0.3305,
+              0.48,
+              0.339
+            ],
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "quote withheld: sha256:5d327e43de507b34f13763bcf05010aa547a0778f08578831523fb865e987fd0 chars:54",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:50a53f14cb7a6294ffc59bccd1fadd46c0d750a39a364558d4fca95f675888ee chars:204",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:25bfb894ea826c3822c60402f356bf782c5ad38d506ad1106a4280baff0a8fda chars:291",
+            "passage": "10.1021-ie50232a005/p4/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "manipulation": "interventional",
+        "note": "conversion printed '21.4' in the page image (the text layer reads '21,4'); equivalent ether conversion printed '5.2+'",
+        "pressure": {
+          "status": "present",
+          "as_reported": "180 atmospheres average reactant pressure",
+          "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "atm",
+          "value": 180
+        },
+        "production_rate": {
+          "status": "present",
+          "as_reported": "68.0 G./hr.",
+          "basis": "pure CH3OH",
+          "unit": "g/h",
+          "value": 68
+        },
+        "results": {
+          "co_to_ether_equivalent_conversion_per_pass": {
+            "status": "present",
+            "as_reported": "5.2+",
+            "note": "Table I, dimethyl ether column 'Conversion CO to ether per pass' (%)",
+            "unit": "%",
+            "value": 5.2
+          },
+          "dimethyl_ether_liquid_products_percent": {
+            "status": "present",
+            "as_reported": "8.6",
+            "note": "Table I, dimethyl ether column 'Liquid products' (%), header read from the page image",
+            "unit": "%",
+            "value": 8.6
+          },
+          "dimethyl_ether_total": {
+            "status": "present",
+            "as_reported": "7.5",
+            "note": "Table I, dimethyl ether column 'Total for run' (Grams)",
+            "unit": "g",
+            "value": 7.5
+          },
+          "equivalent_methanol_production_rate": {
+            "status": "present",
+            "as_reported": "8.4",
+            "note": "Table I, dimethyl ether columns, 'Equivalent methanol' (G./hr.): the column header read from the page image; earlier read as a dimethyl-ether rate from the garbled text layer",
+            "unit": "g/h",
+            "value": 8.4
+          },
+          "ether_correction_to_methanol_conversion": {
+            "status": "present",
+            "as_reported": "about +0.6 per cent",
+            "note": "correction to the CO-to-methanol conversion if the CO converted to ether is subtracted from the entering CO",
+            "qualifier": "approximate",
+            "unit": "%",
+            "value": 0.6
+          }
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "3000",
+          "note": "unit not stated in the source; the source does not define its space velocity (no volumes of gas per volume, or per mass, of catalyst stated) (re-read for scale-catal 0.8.2, 2026-11-20); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "not stated",
+          "value": 3000
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "397",
+          "note": "'Av. Temp.' column of Table I",
+          "unit": "°C",
+          "value": 397
+        },
+        "test_kind": "activity",
+        "test_label": "Table I, run H",
+        "yield": {
+          "status": "present",
+          "as_reported": "21.4",
+          "basis": "conversion of CO to CH3OH per pass",
+          "note": "target ch3oh: the species this product yield counts, as its basis names it (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "target": "scale:commons/species/ch3oh",
+          "unit": "%",
+          "value": 21.4
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/test/table1-run-i",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "methanol synthesis over normal zinc chromate, run I, 398 °C, SV 3000",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I, run I",
+            "note": "quote withheld: sha256:90e7941d7f5439c337f57caf39978e65f724cd8da5604a15d6c7868fc0cfeb1a chars:16",
+            "passage": "10.1021-ie50232a005/p2/2",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 2, Table I, run I",
+            "note": "transcription withheld: sha256:fc20c3b2843247a32142ab639569b7650285989d418156a00d1328d753cf985c chars:27",
+            "reading": "vision_ocr",
+            "region": [
+              0.06,
+              0.338,
+              0.48,
+              0.3465
+            ],
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "quote withheld: sha256:5d327e43de507b34f13763bcf05010aa547a0778f08578831523fb865e987fd0 chars:54",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:50a53f14cb7a6294ffc59bccd1fadd46c0d750a39a364558d4fca95f675888ee chars:204",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "manipulation": "interventional",
+        "note": "no ether data printed for this run (the dimethyl ether columns are printed '...')",
+        "pressure": {
+          "status": "present",
+          "as_reported": "180 atmospheres average reactant pressure",
+          "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "atm",
+          "value": 180
+        },
+        "production_rate": {
+          "status": "present",
+          "as_reported": "72.4 G./hr.",
+          "basis": "pure CH3OH",
+          "unit": "g/h",
+          "value": 72.4
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "3000",
+          "note": "unit not stated in the source; the source does not define its space velocity (no volumes of gas per volume, or per mass, of catalyst stated) (re-read for scale-catal 0.8.2, 2026-11-20); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "not stated",
+          "value": 3000
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "398",
+          "note": "'Av. Temp.' column of Table I",
+          "unit": "°C",
+          "value": 398
+        },
+        "test_kind": "activity",
+        "test_label": "Table I, run I",
+        "yield": {
+          "status": "present",
+          "as_reported": "20.5",
+          "basis": "conversion of CO to CH3OH per pass",
+          "note": "target ch3oh: the species this product yield counts, as its basis names it (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "target": "scale:commons/species/ch3oh",
+          "unit": "%",
+          "value": 20.5
+        }
+      }
+    },
+    {
+      "id": "scale:commons/source/10.1021-ie50232a005",
+      "label": "Source",
+      "props": {
+        "name": "Methanol from Hydrogen and Carbon Monoxide II–Dimethyl Ether",
+        "kind": "article",
+        "date_basis": "published",
+        "description": "Published 1929 (publication year (bibliography)); in scope: before the 1966-01-01 cutoff. Text: 4 pages text_layer. Text not redistributed.",
+        "doi": "10.1021/ie50232a005",
+        "licence": "no verified publisher licence; short excerpts quoted as evidence under fair use",
+        "origin": "curated",
+        "published_on": "1929",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "Methanol from Hydrogen and Carbon Monoxide II–Dimethyl Ether",
+        "url": "https://doi.org/10.1021/ie50232a005",
+        "venue": "Industrial & Engineering Chemistry",
+        "year": 1929
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/10.1021-ie50232a005/analysis/combined-equilibrium-180atm-300/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/analysis/combined-equilibrium-180atm-300",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/analysis/combined-equilibrium-180atm-350/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/analysis/combined-equilibrium-180atm-350",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/analysis/equilibrium-1atm-300-assumed-kp/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 2, right column"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/analysis/equilibrium-1atm-300-assumed-kp",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/catalyst/normal-zinc-chromate/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/catalyst/normal-zinc-chromate",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/characterization/ether-identification/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3",
+          "p. 3, Table II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/characterization/ether-identification",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/claim/contact-time-affects-ether/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/claim/contact-time-affects-ether",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/claim/conversion-maximum-375/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/claim/conversion-maximum-375",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/claim/ether-by-product-increases-with-temperature/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/claim/ether-by-product-increases-with-temperature",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/claim/ether-correction-small/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/claim/ether-correction-small",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/claim/ether-identified/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3",
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/claim/ether-identified",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/claim/ether-negligible-for-1atm-equilibrium/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/claim/ether-negligible-for-1atm-equilibrium",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/claim/indirect-evidence-of-ether/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/claim/indirect-evidence-of-ether",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/claim/low-sv-conversion-above-estimate/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/claim/low-sv-conversion-above-estimate",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/claim/methanol-fast-ether-slow/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/claim/methanol-fast-ether-slow",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/claim/residual-gas-losses-negligible/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/claim/residual-gas-losses-negligible",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/feed/h2-co-2-1/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/feed/h2-co-2-1",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/hypothesis/double-catalyst-enriched-gas/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/hypothesis/double-catalyst-enriched-gas",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/hypothesis/oxides-dehydrate-methanol/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/hypothesis/oxides-dehydrate-methanol",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/1",
+      "type": "IDENTIFIED_AS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:01ece43a354a49ba8e63560f173e5d125e4c067873cb5d2957c692d614021973 chars:154",
+            "passage": "10.1021-ie50232a005/p1/6",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/catalyst/normal-zinc-chromate",
+      "target": "scale:commons/species/zncro4"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/10",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "quote withheld: sha256:5d327e43de507b34f13763bcf05010aa547a0778f08578831523fb865e987fd0 chars:54",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-a",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/103",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a6928dfae625fa42ad44d4244a37cf4db74d3d658f031e261c3ee05bea74e19d chars:170",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/hypothesis/oxides-dehydrate-methanol",
+      "target": "scale:commons/species/cr2o3"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/104",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a6928dfae625fa42ad44d4244a37cf4db74d3d658f031e261c3ee05bea74e19d chars:170",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/hypothesis/oxides-dehydrate-methanol",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/105",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a6928dfae625fa42ad44d4244a37cf4db74d3d658f031e261c3ee05bea74e19d chars:170",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/hypothesis/oxides-dehydrate-methanol",
+      "target": "scale:commons/species/al2o3"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/108",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:dd2b2bb48560dce08cd72eb124a4a1a2d193265c0f3d407051bc52f539d62a25 chars:142",
+            "passage": "10.1021-ie50232a005/p2/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/hypothesis/double-catalyst-enriched-gas",
+      "target": "scale:commons/reaction/dimethyl-ether-formation"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/109",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:dd2b2bb48560dce08cd72eb124a4a1a2d193265c0f3d407051bc52f539d62a25 chars:142",
+            "passage": "10.1021-ie50232a005/p2/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/hypothesis/double-catalyst-enriched-gas",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/11",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "250 cc. (248 grams)",
+          "unit": "cc",
+          "value": 250
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6fbbceb2dba122501fef08c756d555c446e4e71f69d03693e83d4675b11d01cc chars:81",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "state": "not_reported"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-b",
+      "target": "scale:commons/10.1021-ie50232a005/sample/zinc-chromate-charge"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/12",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c2b17cf5f8bb03559c88135f8d4d531ac407c2d1558e72759e19e06562cbebbf chars:93",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-b",
+      "target": "scale:commons/10.1021-ie50232a005/feed/h2-co-2-1"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/13",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:50a53f14cb7a6294ffc59bccd1fadd46c0d750a39a364558d4fca95f675888ee chars:204",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-b",
+      "target": "scale:commons/10.1021-ie50232a005/reactor/previously-described-apparatus"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/14",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "quote withheld: sha256:5d327e43de507b34f13763bcf05010aa547a0778f08578831523fb865e987fd0 chars:54",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-b",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/15",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:74671b19909b80a2ae1b7fed28b646e1318fdc7b4bf983b66ed4debe39dfda37 chars:141",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "role": "by-product dimethyl ether formation"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-b",
+      "target": "scale:commons/reaction/dimethyl-ether-formation"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/16",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "250 cc. (248 grams)",
+          "unit": "cc",
+          "value": 250
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6fbbceb2dba122501fef08c756d555c446e4e71f69d03693e83d4675b11d01cc chars:81",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "state": "not_reported"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-c",
+      "target": "scale:commons/10.1021-ie50232a005/sample/zinc-chromate-charge"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/17",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c2b17cf5f8bb03559c88135f8d4d531ac407c2d1558e72759e19e06562cbebbf chars:93",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-c",
+      "target": "scale:commons/10.1021-ie50232a005/feed/h2-co-2-1"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/18",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:50a53f14cb7a6294ffc59bccd1fadd46c0d750a39a364558d4fca95f675888ee chars:204",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-c",
+      "target": "scale:commons/10.1021-ie50232a005/reactor/previously-described-apparatus"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/19",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "quote withheld: sha256:5d327e43de507b34f13763bcf05010aa547a0778f08578831523fb865e987fd0 chars:54",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-c",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/2",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:01ece43a354a49ba8e63560f173e5d125e4c067873cb5d2957c692d614021973 chars:154",
+            "passage": "10.1021-ie50232a005/p1/6",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/catalyst/normal-zinc-chromate",
+      "target": "scale:commons/species/zncro4"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/20",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:74671b19909b80a2ae1b7fed28b646e1318fdc7b4bf983b66ed4debe39dfda37 chars:141",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "role": "by-product dimethyl ether formation"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-c",
+      "target": "scale:commons/reaction/dimethyl-ether-formation"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/21",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "250 cc. (248 grams)",
+          "unit": "cc",
+          "value": 250
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6fbbceb2dba122501fef08c756d555c446e4e71f69d03693e83d4675b11d01cc chars:81",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "state": "not_reported"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-d",
+      "target": "scale:commons/10.1021-ie50232a005/sample/zinc-chromate-charge"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/22",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c2b17cf5f8bb03559c88135f8d4d531ac407c2d1558e72759e19e06562cbebbf chars:93",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-d",
+      "target": "scale:commons/10.1021-ie50232a005/feed/h2-co-2-1"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/23",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:50a53f14cb7a6294ffc59bccd1fadd46c0d750a39a364558d4fca95f675888ee chars:204",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-d",
+      "target": "scale:commons/10.1021-ie50232a005/reactor/previously-described-apparatus"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/24",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "quote withheld: sha256:5d327e43de507b34f13763bcf05010aa547a0778f08578831523fb865e987fd0 chars:54",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-d",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/25",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:74671b19909b80a2ae1b7fed28b646e1318fdc7b4bf983b66ed4debe39dfda37 chars:141",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "role": "by-product dimethyl ether formation"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-d",
+      "target": "scale:commons/reaction/dimethyl-ether-formation"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/26",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "250 cc. (248 grams)",
+          "unit": "cc",
+          "value": 250
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6fbbceb2dba122501fef08c756d555c446e4e71f69d03693e83d4675b11d01cc chars:81",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "state": "not_reported"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-e",
+      "target": "scale:commons/10.1021-ie50232a005/sample/zinc-chromate-charge"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/27",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c2b17cf5f8bb03559c88135f8d4d531ac407c2d1558e72759e19e06562cbebbf chars:93",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-e",
+      "target": "scale:commons/10.1021-ie50232a005/feed/h2-co-2-1"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/28",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:50a53f14cb7a6294ffc59bccd1fadd46c0d750a39a364558d4fca95f675888ee chars:204",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-e",
+      "target": "scale:commons/10.1021-ie50232a005/reactor/previously-described-apparatus"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/29",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "quote withheld: sha256:5d327e43de507b34f13763bcf05010aa547a0778f08578831523fb865e987fd0 chars:54",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-e",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/3",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6fbbceb2dba122501fef08c756d555c446e4e71f69d03693e83d4675b11d01cc chars:81",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/sample/zinc-chromate-charge",
+      "target": "scale:commons/10.1021-ie50232a005/catalyst/normal-zinc-chromate"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/30",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:74671b19909b80a2ae1b7fed28b646e1318fdc7b4bf983b66ed4debe39dfda37 chars:141",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "role": "by-product dimethyl ether formation"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-e",
+      "target": "scale:commons/reaction/dimethyl-ether-formation"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/31",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "250 cc. (248 grams)",
+          "unit": "cc",
+          "value": 250
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6fbbceb2dba122501fef08c756d555c446e4e71f69d03693e83d4675b11d01cc chars:81",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "state": "not_reported"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-f",
+      "target": "scale:commons/10.1021-ie50232a005/sample/zinc-chromate-charge"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/32",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c2b17cf5f8bb03559c88135f8d4d531ac407c2d1558e72759e19e06562cbebbf chars:93",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-f",
+      "target": "scale:commons/10.1021-ie50232a005/feed/h2-co-2-1"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/33",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:50a53f14cb7a6294ffc59bccd1fadd46c0d750a39a364558d4fca95f675888ee chars:204",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-f",
+      "target": "scale:commons/10.1021-ie50232a005/reactor/previously-described-apparatus"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/34",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "quote withheld: sha256:5d327e43de507b34f13763bcf05010aa547a0778f08578831523fb865e987fd0 chars:54",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-f",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/35",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:74671b19909b80a2ae1b7fed28b646e1318fdc7b4bf983b66ed4debe39dfda37 chars:141",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "role": "by-product dimethyl ether formation"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-f",
+      "target": "scale:commons/reaction/dimethyl-ether-formation"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/36",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "250 cc. (248 grams)",
+          "unit": "cc",
+          "value": 250
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6fbbceb2dba122501fef08c756d555c446e4e71f69d03693e83d4675b11d01cc chars:81",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "state": "not_reported"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-g",
+      "target": "scale:commons/10.1021-ie50232a005/sample/zinc-chromate-charge"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/37",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c2b17cf5f8bb03559c88135f8d4d531ac407c2d1558e72759e19e06562cbebbf chars:93",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-g",
+      "target": "scale:commons/10.1021-ie50232a005/feed/h2-co-2-1"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/38",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:50a53f14cb7a6294ffc59bccd1fadd46c0d750a39a364558d4fca95f675888ee chars:204",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-g",
+      "target": "scale:commons/10.1021-ie50232a005/reactor/previously-described-apparatus"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/39",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "quote withheld: sha256:5d327e43de507b34f13763bcf05010aa547a0778f08578831523fb865e987fd0 chars:54",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-g",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/4",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6fbbceb2dba122501fef08c756d555c446e4e71f69d03693e83d4675b11d01cc chars:81",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/sample/zinc-chromate-charge",
+      "target": "scale:commons/10.1021-ie50232a005/preparation/as-previously-described"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/40",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:74671b19909b80a2ae1b7fed28b646e1318fdc7b4bf983b66ed4debe39dfda37 chars:141",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "role": "by-product dimethyl ether formation"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-g",
+      "target": "scale:commons/reaction/dimethyl-ether-formation"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/41",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "250 cc. (248 grams)",
+          "unit": "cc",
+          "value": 250
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6fbbceb2dba122501fef08c756d555c446e4e71f69d03693e83d4675b11d01cc chars:81",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "state": "not_reported"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-h",
+      "target": "scale:commons/10.1021-ie50232a005/sample/zinc-chromate-charge"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/42",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c2b17cf5f8bb03559c88135f8d4d531ac407c2d1558e72759e19e06562cbebbf chars:93",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-h",
+      "target": "scale:commons/10.1021-ie50232a005/feed/h2-co-2-1"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/43",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:50a53f14cb7a6294ffc59bccd1fadd46c0d750a39a364558d4fca95f675888ee chars:204",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-h",
+      "target": "scale:commons/10.1021-ie50232a005/reactor/previously-described-apparatus"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/44",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "quote withheld: sha256:5d327e43de507b34f13763bcf05010aa547a0778f08578831523fb865e987fd0 chars:54",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-h",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/45",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:74671b19909b80a2ae1b7fed28b646e1318fdc7b4bf983b66ed4debe39dfda37 chars:141",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "role": "by-product dimethyl ether formation"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-h",
+      "target": "scale:commons/reaction/dimethyl-ether-formation"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/46",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "250 cc. (248 grams)",
+          "unit": "cc",
+          "value": 250
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6fbbceb2dba122501fef08c756d555c446e4e71f69d03693e83d4675b11d01cc chars:81",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "state": "not_reported"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-i",
+      "target": "scale:commons/10.1021-ie50232a005/sample/zinc-chromate-charge"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/47",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c2b17cf5f8bb03559c88135f8d4d531ac407c2d1558e72759e19e06562cbebbf chars:93",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-i",
+      "target": "scale:commons/10.1021-ie50232a005/feed/h2-co-2-1"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/48",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:50a53f14cb7a6294ffc59bccd1fadd46c0d750a39a364558d4fca95f675888ee chars:204",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-i",
+      "target": "scale:commons/10.1021-ie50232a005/reactor/previously-described-apparatus"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/49",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 2, Table I",
+            "note": "quote withheld: sha256:5d327e43de507b34f13763bcf05010aa547a0778f08578831523fb865e987fd0 chars:54",
+            "passage": "10.1021-ie50232a005/p2/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-i",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/5",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c2b17cf5f8bb03559c88135f8d4d531ac407c2d1558e72759e19e06562cbebbf chars:93",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "on an average of 32+ per cent",
+          "note": "printed '32+', an average; the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'molecular ratio' (p. 2), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "unit": "%",
+          "value": 32
+        },
+        "fraction_basis": "not_reported",
+        "role": "reactant"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/feed/h2-co-2-1",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/50",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "context": [
+          "scale:commons/10.1021-ie50232a005/test/table1-run-a",
+          "scale:commons/10.1021-ie50232a005/test/table1-run-b",
+          "scale:commons/10.1021-ie50232a005/test/table1-run-c",
+          "scale:commons/10.1021-ie50232a005/test/table1-run-d",
+          "scale:commons/10.1021-ie50232a005/test/table1-run-e",
+          "scale:commons/10.1021-ie50232a005/test/table1-run-f",
+          "scale:commons/10.1021-ie50232a005/test/table1-run-g",
+          "scale:commons/10.1021-ie50232a005/test/table1-run-h",
+          "scale:commons/10.1021-ie50232a005/test/table1-run-i"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:01ece43a354a49ba8e63560f173e5d125e4c067873cb5d2957c692d614021973 chars:154",
+            "passage": "10.1021-ie50232a005/p1/6",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/catalyst/normal-zinc-chromate",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/51",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "context": [
+          "scale:commons/10.1021-ie50232a005/test/table1-run-b",
+          "scale:commons/10.1021-ie50232a005/test/table1-run-c",
+          "scale:commons/10.1021-ie50232a005/test/table1-run-d",
+          "scale:commons/10.1021-ie50232a005/test/table1-run-e",
+          "scale:commons/10.1021-ie50232a005/test/table1-run-f",
+          "scale:commons/10.1021-ie50232a005/test/table1-run-g",
+          "scale:commons/10.1021-ie50232a005/test/table1-run-h"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6e4e8d0a2527731d16a221081b8b084515b93e9b3e7ecebe29a1d53b11fb6529 chars:136",
+            "passage": "10.1021-ie50232a005/p1/7",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:74671b19909b80a2ae1b7fed28b646e1318fdc7b4bf983b66ed4debe39dfda37 chars:141",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/catalyst/normal-zinc-chromate",
+      "target": "scale:commons/reaction/dimethyl-ether-formation"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/52",
+      "type": "PRODUCES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:74671b19909b80a2ae1b7fed28b646e1318fdc7b4bf983b66ed4debe39dfda37 chars:141",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/catalyst/normal-zinc-chromate",
+      "target": "scale:commons/species/ch3och3"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/55",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b72c23d0247f3031e0591bfdffd46b03670d859e1f73e09edf5728e76cfb7c7d chars:278",
+            "passage": "10.1021-ie50232a005/p2/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "role": "equilibrium computed"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/analysis/combined-equilibrium-180atm-350",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/56",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:b72c23d0247f3031e0591bfdffd46b03670d859e1f73e09edf5728e76cfb7c7d chars:278",
+            "passage": "10.1021-ie50232a005/p2/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "role": "equilibrium computed"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/analysis/combined-equilibrium-180atm-350",
+      "target": "scale:commons/reaction/dimethyl-ether-formation"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/57",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:be24fd18d87926296d6d856b1554ceff68f53b3c64cae7a98da4fe6506879ca6 chars:96",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "role": "equilibrium computed"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/analysis/combined-equilibrium-180atm-300",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/58",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:be24fd18d87926296d6d856b1554ceff68f53b3c64cae7a98da4fe6506879ca6 chars:96",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "role": "equilibrium computed"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/analysis/combined-equilibrium-180atm-300",
+      "target": "scale:commons/reaction/dimethyl-ether-formation"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/59",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1f666757189efbadc59a8c0721ab0e2575e270649688c4859b4a67b3d3797bef chars:154",
+            "passage": "10.1021-ie50232a005/p2/6",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "role": "equilibrium computed"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/analysis/equilibrium-1atm-300-assumed-kp",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/6",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c2b17cf5f8bb03559c88135f8d4d531ac407c2d1558e72759e19e06562cbebbf chars:93",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "about twice that amount of hydro- gen",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'molecular ratio' (p. 2), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "text_value": "about twice the carbon monoxide"
+        },
+        "fraction_basis": "not_reported",
+        "role": "reactant"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/feed/h2-co-2-1",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/60",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1f666757189efbadc59a8c0721ab0e2575e270649688c4859b4a67b3d3797bef chars:154",
+            "passage": "10.1021-ie50232a005/p2/6",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "role": "equilibrium computed"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/analysis/equilibrium-1atm-300-assumed-kp",
+      "target": "scale:commons/reaction/dimethyl-ether-formation"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/61",
+      "type": "EXAMINES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:f0083defb47cea8fcf2de2ff5fd8b7c65caa84d7445769ddcee24b29b8f09a68 chars:89",
+            "passage": "10.1021-ie50232a005/p3/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/characterization/ether-identification",
+      "target": "scale:commons/species/ch3och3"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/62",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:ef25bb1a57c10d5a9c513e0ed29d83d4e5916cd979038cf46aae2b5f4882559c chars:168",
+            "passage": "10.1021-ie50232a005/p1/7",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-a",
+      "target": "scale:commons/10.1021-ie50232a005/claim/conversion-maximum-375"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/63",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:ef25bb1a57c10d5a9c513e0ed29d83d4e5916cd979038cf46aae2b5f4882559c chars:168",
+            "passage": "10.1021-ie50232a005/p1/7",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-d",
+      "target": "scale:commons/10.1021-ie50232a005/claim/conversion-maximum-375"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/64",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:ef25bb1a57c10d5a9c513e0ed29d83d4e5916cd979038cf46aae2b5f4882559c chars:168",
+            "passage": "10.1021-ie50232a005/p1/7",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-f",
+      "target": "scale:commons/10.1021-ie50232a005/claim/conversion-maximum-375"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/65",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:ef25bb1a57c10d5a9c513e0ed29d83d4e5916cd979038cf46aae2b5f4882559c chars:168",
+            "passage": "10.1021-ie50232a005/p1/7",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-h",
+      "target": "scale:commons/10.1021-ie50232a005/claim/conversion-maximum-375"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/66",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:ef25bb1a57c10d5a9c513e0ed29d83d4e5916cd979038cf46aae2b5f4882559c chars:168",
+            "passage": "10.1021-ie50232a005/p1/7",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-i",
+      "target": "scale:commons/10.1021-ie50232a005/claim/conversion-maximum-375"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/67",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:ef25bb1a57c10d5a9c513e0ed29d83d4e5916cd979038cf46aae2b5f4882559c chars:168",
+            "passage": "10.1021-ie50232a005/p1/7",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/claim/conversion-maximum-375",
+      "target": "scale:commons/10.1021-ie50232a005/catalyst/normal-zinc-chromate"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/68",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:74671b19909b80a2ae1b7fed28b646e1318fdc7b4bf983b66ed4debe39dfda37 chars:141",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-b",
+      "target": "scale:commons/10.1021-ie50232a005/claim/ether-by-product-increases-with-temperature"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/69",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:74671b19909b80a2ae1b7fed28b646e1318fdc7b4bf983b66ed4debe39dfda37 chars:141",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-c",
+      "target": "scale:commons/10.1021-ie50232a005/claim/ether-by-product-increases-with-temperature"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/7",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "250 cc. (248 grams)",
+          "unit": "cc",
+          "value": 250
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6fbbceb2dba122501fef08c756d555c446e4e71f69d03693e83d4675b11d01cc chars:81",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ],
+        "state": "not_reported"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-a",
+      "target": "scale:commons/10.1021-ie50232a005/sample/zinc-chromate-charge"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/70",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:74671b19909b80a2ae1b7fed28b646e1318fdc7b4bf983b66ed4debe39dfda37 chars:141",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-d",
+      "target": "scale:commons/10.1021-ie50232a005/claim/ether-by-product-increases-with-temperature"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/71",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:74671b19909b80a2ae1b7fed28b646e1318fdc7b4bf983b66ed4debe39dfda37 chars:141",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-f",
+      "target": "scale:commons/10.1021-ie50232a005/claim/ether-by-product-increases-with-temperature"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/72",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:74671b19909b80a2ae1b7fed28b646e1318fdc7b4bf983b66ed4debe39dfda37 chars:141",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-h",
+      "target": "scale:commons/10.1021-ie50232a005/claim/ether-by-product-increases-with-temperature"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/73",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:d301d335eb851d1736706c0f72d30df4e089efd023c8480e8d98a9cabd08bf6b chars:65",
+            "passage": "10.1021-ie50232a005/p3/2",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/characterization/ether-identification",
+      "target": "scale:commons/10.1021-ie50232a005/claim/ether-by-product-increases-with-temperature"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/74",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6e4e8d0a2527731d16a221081b8b084515b93e9b3e7ecebe29a1d53b11fb6529 chars:136",
+            "passage": "10.1021-ie50232a005/p1/7",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/claim/ether-by-product-increases-with-temperature",
+      "target": "scale:commons/species/ch3och3"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/75",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:74671b19909b80a2ae1b7fed28b646e1318fdc7b4bf983b66ed4debe39dfda37 chars:141",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/claim/ether-by-product-increases-with-temperature",
+      "target": "scale:commons/10.1021-ie50232a005/catalyst/normal-zinc-chromate"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/76",
+      "type": "CONCLUDES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:16c3b639f43b3a303d47732a23e75fa2c65080985c28d43117357a5ec41e4a69 chars:163",
+            "passage": "10.1021-ie50232a005/p4/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/characterization/ether-identification",
+      "target": "scale:commons/10.1021-ie50232a005/claim/ether-identified"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/77",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:f0083defb47cea8fcf2de2ff5fd8b7c65caa84d7445769ddcee24b29b8f09a68 chars:89",
+            "passage": "10.1021-ie50232a005/p3/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/claim/ether-identified",
+      "target": "scale:commons/species/ch3och3"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/78",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:20651fbe463bcd317e39fa769173fe89f07336bf82a8bff510760a88f4f9c1a8 chars:93",
+            "passage": "10.1021-ie50232a005/p2/7",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/claim/indirect-evidence-of-ether",
+      "target": "scale:commons/species/ch3och3"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/79",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:e3e2c82f0c88042c6cf2ce80366baa0031e76ad19d821480df1f76ee2f67f33e chars:84",
+            "passage": "10.1021-ie50232a005/p3/1",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/claim/residual-gas-losses-negligible",
+      "target": "scale:commons/species/ch3och3"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/8",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c2b17cf5f8bb03559c88135f8d4d531ac407c2d1558e72759e19e06562cbebbf chars:93",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-a",
+      "target": "scale:commons/10.1021-ie50232a005/feed/h2-co-2-1"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/80",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:25bfb894ea826c3822c60402f356bf782c5ad38d506ad1106a4280baff0a8fda chars:291",
+            "passage": "10.1021-ie50232a005/p4/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-f",
+      "target": "scale:commons/10.1021-ie50232a005/claim/ether-correction-small"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/81",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:25bfb894ea826c3822c60402f356bf782c5ad38d506ad1106a4280baff0a8fda chars:291",
+            "passage": "10.1021-ie50232a005/p4/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-h",
+      "target": "scale:commons/10.1021-ie50232a005/claim/ether-correction-small"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/82",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:25bfb894ea826c3822c60402f356bf782c5ad38d506ad1106a4280baff0a8fda chars:291",
+            "passage": "10.1021-ie50232a005/p4/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/claim/ether-correction-small",
+      "target": "scale:commons/reaction/dimethyl-ether-formation"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/83",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:7b5a67b476bc842b7754a008d1ba82642aaed72fd3a980f8b5ead660f18f147f chars:64",
+            "passage": "10.1021-ie50232a005/p4/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-d",
+      "target": "scale:commons/10.1021-ie50232a005/claim/contact-time-affects-ether"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/84",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:7b5a67b476bc842b7754a008d1ba82642aaed72fd3a980f8b5ead660f18f147f chars:64",
+            "passage": "10.1021-ie50232a005/p4/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-e",
+      "target": "scale:commons/10.1021-ie50232a005/claim/contact-time-affects-ether"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/85",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:7b5a67b476bc842b7754a008d1ba82642aaed72fd3a980f8b5ead660f18f147f chars:64",
+            "passage": "10.1021-ie50232a005/p4/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-f",
+      "target": "scale:commons/10.1021-ie50232a005/claim/contact-time-affects-ether"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/86",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:7b5a67b476bc842b7754a008d1ba82642aaed72fd3a980f8b5ead660f18f147f chars:64",
+            "passage": "10.1021-ie50232a005/p4/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-g",
+      "target": "scale:commons/10.1021-ie50232a005/claim/contact-time-affects-ether"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/87",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:7b5a67b476bc842b7754a008d1ba82642aaed72fd3a980f8b5ead660f18f147f chars:64",
+            "passage": "10.1021-ie50232a005/p4/3",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/claim/contact-time-affects-ether",
+      "target": "scale:commons/reaction/dimethyl-ether-formation"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/88",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1179e3ef446670af2cbf4ed5510a3c1121a30f23986d1814457ddaff81c74b80 chars:36",
+            "passage": "10.1021-ie50232a005/p2/4",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/claim/contact-time-affects-ether",
+      "target": "scale:commons/10.1021-ie50232a005/catalyst/normal-zinc-chromate"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/9",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:50a53f14cb7a6294ffc59bccd1fadd46c0d750a39a364558d4fca95f675888ee chars:204",
+            "passage": "10.1021-ie50232a005/p1/5",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-a",
+      "target": "scale:commons/10.1021-ie50232a005/reactor/previously-described-apparatus"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/90",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ae01c6e9ed2ded05137adae18c7994f8d6b86bc1ab0d848b7d4b1b7de272de9e chars:219",
+            "passage": "10.1021-ie50232a005/p2/4",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-d",
+      "target": "scale:commons/10.1021-ie50232a005/claim/methanol-fast-ether-slow"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/91",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ae01c6e9ed2ded05137adae18c7994f8d6b86bc1ab0d848b7d4b1b7de272de9e chars:219",
+            "passage": "10.1021-ie50232a005/p2/4",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/claim/methanol-fast-ether-slow",
+      "target": "scale:commons/10.1021-ie50232a005/catalyst/normal-zinc-chromate"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/92",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:38dce1a86beeab7bd9c8d04e35c601dee907490fd4da14bbcc37f3b97bdeaa1f chars:208",
+            "passage": "10.1021-ie50232a005/p1/6",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-a",
+      "target": "scale:commons/10.1021-ie50232a005/claim/low-sv-conversion-above-estimate"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/93",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:38dce1a86beeab7bd9c8d04e35c601dee907490fd4da14bbcc37f3b97bdeaa1f chars:208",
+            "passage": "10.1021-ie50232a005/p1/6",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-d",
+      "target": "scale:commons/10.1021-ie50232a005/claim/low-sv-conversion-above-estimate"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/94",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:38dce1a86beeab7bd9c8d04e35c601dee907490fd4da14bbcc37f3b97bdeaa1f chars:208",
+            "passage": "10.1021-ie50232a005/p1/6",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-e",
+      "target": "scale:commons/10.1021-ie50232a005/claim/low-sv-conversion-above-estimate"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/95",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:38dce1a86beeab7bd9c8d04e35c601dee907490fd4da14bbcc37f3b97bdeaa1f chars:208",
+            "passage": "10.1021-ie50232a005/p1/6",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-f",
+      "target": "scale:commons/10.1021-ie50232a005/claim/low-sv-conversion-above-estimate"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/96",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:38dce1a86beeab7bd9c8d04e35c601dee907490fd4da14bbcc37f3b97bdeaa1f chars:208",
+            "passage": "10.1021-ie50232a005/p1/6",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-g",
+      "target": "scale:commons/10.1021-ie50232a005/claim/low-sv-conversion-above-estimate"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/97",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:38dce1a86beeab7bd9c8d04e35c601dee907490fd4da14bbcc37f3b97bdeaa1f chars:208",
+            "passage": "10.1021-ie50232a005/p1/6",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/claim/low-sv-conversion-above-estimate",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/98",
+      "type": "CONCLUDES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1c3aad8f00d413f9b5362a216a3a1362199ca72c16916f201d478d2083cd31db chars:177",
+            "passage": "10.1021-ie50232a005/p2/7",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/analysis/equilibrium-1atm-300-assumed-kp",
+      "target": "scale:commons/10.1021-ie50232a005/claim/ether-negligible-for-1atm-equilibrium"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/link/99",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1c3aad8f00d413f9b5362a216a3a1362199ca72c16916f201d478d2083cd31db chars:177",
+            "passage": "10.1021-ie50232a005/p2/7",
+            "source": "scale:commons/source/10.1021-ie50232a005"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50232a005/claim/ether-negligible-for-1atm-equilibrium",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/preparation/as-previously-described/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/preparation/as-previously-described",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/reactor/previously-described-apparatus/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/reactor/previously-described-apparatus",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/sample/zinc-chromate-charge/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/sample/zinc-chromate-charge",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/test/table1-run-a/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2, Table I",
+          "p. 2, Table I, run A"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-a",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/test/table1-run-b/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2, Table I",
+          "p. 2, Table I, run B"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-b",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/test/table1-run-c/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2, Table I",
+          "p. 2, Table I, run C"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-c",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/test/table1-run-d/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2, Table I",
+          "p. 2, Table I, run D",
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-d",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/test/table1-run-e/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2, Table I",
+          "p. 2, Table I, run E",
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-e",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/test/table1-run-f/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2, Table I",
+          "p. 2, Table I, run F",
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-f",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/test/table1-run-g/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2, Table I",
+          "p. 2, Table I, run G",
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-g",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/test/table1-run-h/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2, Table I",
+          "p. 2, Table I, run H",
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-h",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50232a005/test/table1-run-i/reported-in/10.1021-ie50232a005",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2, Table I",
+          "p. 2, Table I, run I"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50232a005/test/table1-run-i",
+      "target": "scale:commons/source/10.1021-ie50232a005"
+    },
+    {
+      "id": "scale:commons/source/10.1021-ie50232a005/authored-by/1",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "position": 1,
+        "role": "author"
+      },
+      "source": "scale:commons/source/10.1021-ie50232a005",
+      "target": "scale:commons/person/ralph-l-brown"
+    },
+    {
+      "id": "scale:commons/source/10.1021-ie50232a005/authored-by/2",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "position": 2,
+        "role": "author"
+      },
+      "source": "scale:commons/source/10.1021-ie50232a005",
+      "target": "scale:commons/person/a-e-galloway"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/10.1021-ie50232a005"
+}

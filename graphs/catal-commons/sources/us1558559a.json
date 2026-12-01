@@ -1,0 +1,1644 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/source/us1558559a",
+      "label": "Source",
+      "props": {
+        "name": "Production of oxygenated organic compounds",
+        "kind": "patent",
+        "date_basis": "granted",
+        "description": "Published 1925-10-27 (grant date printed on the patent (agrees with the USPTO issue-year table)); in scope: before the 1966-01-01 cutoff. Text: 3 pages text_layer. Text not redistributed.",
+        "identifiers": {
+          "patent": "US1558559A"
+        },
+        "licence": "US patent; not subject to copyright",
+        "origin": "curated",
+        "published_on": "1925-10-27",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "Production of oxygenated organic compounds",
+        "url": "https://patents.google.com/patent/US1558559A",
+        "year": 1925
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/catalyst/cerium-manganese-oxides",
+      "label": "Catalyst",
+      "props": {
+        "name": "mixed oxides of cerium and manganese, more basic oxide preponderating",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:569a6432b9b2a0b6e6f9a7f3cb4f080b596d56d4f3cda4504cbf21a877a8c6ed chars:79",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/catalyst/magnesium-molybdenum-oxides",
+      "label": "Catalyst",
+      "props": {
+        "name": "mixed oxides of magnesium and molybdenum, more basic oxide preponderating",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:569a6432b9b2a0b6e6f9a7f3cb4f080b596d56d4f3cda4504cbf21a877a8c6ed chars:79",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/catalyst/mixed-non-reducible-oxides",
+      "label": "Catalyst",
+      "props": {
+        "name": "mixed contact masses of non-reducible oxides of metals of different periodic groups, more basic oxide preponderating",
+        "catalyst_family": "mixed_oxide",
+        "description": "Contact masses containing mixtures of oxides of metals of different groups of the periodic system that are not reduced to the metals under the working conditions, with the more basic oxide in preponderating quantity; non-reducible oxides of the second to seventh groups especially suitable.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:f28e2c1fed770ca7c52416079c145bac4a7e9d5c5462c74af48fec28df31b9bc chars:208",
+            "passage": "us1558559a/p1/2",
+            "source": "scale:commons/source/us1558559a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:c84104f8fc511303897181c32351bdaa4a5157db3fabb42040492e49a45dd929 chars:156",
+            "passage": "us1558559a/p1/2",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/catalyst/zinc-chromium-oxide",
+      "label": "Catalyst",
+      "props": {
+        "name": "zinc oxide-chromium oxide contact mass, zinc oxide preponderating (2 to 12 or more mol ZnO per mol chromium oxide)",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:848e82e66d7b3855940da83e111375b1d74372690710dc80c49d2567fcfbe090 chars:183",
+            "passage": "us1558559a/p1/2",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "generality": "kind",
+        "properties": {
+          "zno_to_chromium_oxide_mol_ratio": {
+            "status": "present",
+            "as_reported": "from two to twelve or more mol. weights of zinc oxid may be present for each one molecular weight of chromium oxid",
+            "lower": 2,
+            "note": "'or more': the upper figure is not a limit",
+            "unit": "1",
+            "upper": 12
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/catalyst/zinc-tungsten-oxides",
+      "label": "Catalyst",
+      "props": {
+        "name": "mixed oxides of zinc and tungsten, more basic oxide preponderating",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:569a6432b9b2a0b6e6f9a7f3cb4f080b596d56d4f3cda4504cbf21a877a8c6ed chars:79",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/catalyst/zinc-uranium-oxides",
+      "label": "Catalyst",
+      "props": {
+        "name": "mixed oxides of zinc and uranium, more basic oxide preponderating",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:569a6432b9b2a0b6e6f9a7f3cb4f080b596d56d4f3cda4504cbf21a877a8c6ed chars:79",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/catalyst/zinc-vanadium-oxides",
+      "label": "Catalyst",
+      "props": {
+        "name": "mixed oxides of zinc and vanadium, more basic oxide preponderating",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:569a6432b9b2a0b6e6f9a7f3cb4f080b596d56d4f3cda4504cbf21a877a8c6ed chars:79",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/claim/feed-composition",
+      "label": "Claim",
+      "props": {
+        "name": "feed gas composition",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:8af442eb043e04a66e519fb035ee8451e374c250b6268bea0eb61a5e3573c08e chars:163",
+            "passage": "us1558559a/p1/5",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The feed is a mixture of carbon monoxide or dioxide, or both, with hydrogen, the hydrogen preferably exceeding the carbon oxides by volume; it may also contain gaseous hydrocarbons, nitrogen or other gases."
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/claim/keep-free-of-iron-nickel",
+      "label": "Claim",
+      "props": {
+        "name": "keep contact mass free of iron and nickel and gas free of volatile iron and nickel compounds",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:f0e5e865e5224d9103ff901bf821aef572bccd5daceb4981c90333de8c24c05c chars:70",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "continues from the foot of column 1; 'gas mix tlle Serving' reads 'gas mixture serving'; quote withheld: sha256:078e186e1c26d944016e0c73ef5ed4b568f5e0079db9eebd58a24ea831e0d1e2 chars:135",
+            "passage": "us1558559a/p1/4",
+            "source": "scale:commons/source/us1558559a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:75b7bd5e6b94758592757f197fc51556da579ee6bc31b04d1cfa430a7c1ee186 chars:122",
+            "passage": "us1558559a/p1/4",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "It is advisable to keep the contact masses free from iron and nickel (or allow only comparatively small amounts), to keep the reaction gas free from volatile iron and nickel compounds, and to build the apparatus so that the contact mass is not contaminated by iron, e.g. making it from copper or lining it inside with copper."
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/claim/metals-may-be-present",
+      "label": "Claim",
+      "props": {
+        "name": "other substances such as metals may be present",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:dfa485f28fdf3e353badac6eadc332df5647ee35c0f15e4e67d9a98d7014465b chars:54",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Other substances, for example metals, may be present in the mixed contact masses besides the oxides."
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/claim/preparation-alternatives",
+      "label": "Claim",
+      "props": {
+        "name": "preparation of the mixed contact masses",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:f4f3762483326e8156ab1ddd99a55e834cd8153a7fbed6f7a8ebcfbe199ad418 chars:210",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:b6265339ca06cd290cde68573b25d2783bbb856c8e15c21208fdcc1116e26785 chars:26",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The mixed contact masses may be prepared by intimately mixing the constituents, by simultaneously precipitating them from solutions of proper salts, by melting suitable salts together, or in any other suitable way; supports may also be employed."
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/feed/carbon-oxides-hydrogen",
+      "label": "Feed",
+      "props": {
+        "name": "carbon monoxide and/or dioxide with hydrogen (hydrogen preferably exceeding by volume)",
+        "description": "Mixture of carbon monoxide or dioxide, or both, and hydrogen, the hydrogen preferably exceeding the carbon oxides by volume; may also contain gaseous hydrocarbons, nitrogen or other gases.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:8af442eb043e04a66e519fb035ee8451e374c250b6268bea0eb61a5e3573c08e chars:163",
+            "passage": "us1558559a/p1/5",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/preparation/mixed-contact-mass-general",
+      "label": "Preparation",
+      "props": {
+        "name": "preparation of the mixed contact masses (alternatives)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:f4f3762483326e8156ab1ddd99a55e834cd8153a7fbed6f7a8ebcfbe199ad418 chars:210",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:b6265339ca06cd290cde68573b25d2783bbb856c8e15c21208fdcc1116e26785 chars:26",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "method": "intimate mixing of the constituents, simultaneous precipitation from solutions of proper salts, or melting suitable salts together, or any other suitable way",
+        "procedure_status": "proposed",
+        "steps": [
+          "intimately mixing the constituents",
+          "or simultaneously precipitating them from solutions of proper salts",
+          "or melting suitable salts together",
+          "or in any other suitable way",
+          "Supports may also be employed."
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/reaction/carbon-oxides-to-oxygenated-organics",
+      "label": "Reaction",
+      "props": {
+        "name": "reduction of carbon monoxide or dioxide with hydrogen to methanol or other oxygenated organic compounds",
+        "description": "The process as the patent names it: carbon monoxide or dioxide reduced with hydrogen at elevated temperature and pressure to methanol or other oxygenated organic compounds.",
+        "direction": "forward",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "OCR/text-layer reading 'ten perature' = 'temperature', 'pro duced' = 'produced'; quote withheld: sha256:9fe14f9b754c357ffa2140b4596ca1759dc6cde9d84e9479bc29256c27a9f6ad chars:169",
+            "passage": "us1558559a/p1/2",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/reactor/copper-or-copper-lined",
+      "label": "Reactor",
+      "props": {
+        "name": "apparatus made from copper or lined inside with copper",
+        "description": "Apparatus made from copper or lined inside with copper to avoid contamination of the contact mass by iron (proposed).",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:75b7bd5e6b94758592757f197fc51556da579ee6bc31b04d1cfa430a7c1ee186 chars:122",
+            "passage": "us1558559a/p1/4",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "reactor_kind": "not_reported"
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/species/cerium-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "cerium oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "note": "named only as 'the oxids of ... cerium'; which oxide is not stated"
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/species/chromium-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "chromium oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:848e82e66d7b3855940da83e111375b1d74372690710dc80c49d2567fcfbe090 chars:183",
+            "passage": "us1558559a/p1/2",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "note": "named only as 'chromium oxid'; which oxide of chromium is not stated"
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/species/gaseous-hydrocarbons",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "gaseous hydrocarbons",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:8af442eb043e04a66e519fb035ee8451e374c250b6268bea0eb61a5e3573c08e chars:163",
+            "passage": "us1558559a/p1/5",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/species/manganese-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "manganese oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "note": "named only as 'the oxids of ... manganese'; which oxide is not stated"
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/species/molybdenum-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "molybdenum oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "note": "named only as 'the oxids of ... molybdenum'; which oxide is not stated"
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/species/tungsten-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "tungsten oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "note": "named only as 'the oxids of ... tungsten'; which oxide is not stated"
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/species/uranium-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "uranium oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "note": "named only as 'the oxids of ... uranium'; which oxide is not stated"
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/species/vanadium-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "vanadium oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "note": "named only as 'the oxids of ... vanadium'; which oxide is not stated"
+      }
+    },
+    {
+      "id": "scale:commons/us1558559a/species/volatile-iron-and-nickel-compounds",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "volatile iron and nickel compounds",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "continues from the foot of column 1; 'gas mix tlle Serving' reads 'gas mixture serving'; quote withheld: sha256:078e186e1c26d944016e0c73ef5ed4b568f5e0079db9eebd58a24ea831e0d1e2 chars:135",
+            "passage": "us1558559a/p1/4",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "note": "named only as 'volatile iron and nickel compounds'; no compound is named"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/source/us1558559a/assignee",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "role": "assignee"
+      },
+      "source": "scale:commons/source/us1558559a",
+      "target": "scale:commons/institution/basf"
+    },
+    {
+      "id": "scale:commons/species/mgo/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/species/mgo",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/catalyst/cerium-manganese-oxides/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/catalyst/cerium-manganese-oxides",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/catalyst/magnesium-molybdenum-oxides/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/catalyst/magnesium-molybdenum-oxides",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/catalyst/mixed-non-reducible-oxides/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/catalyst/mixed-non-reducible-oxides",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/catalyst/zinc-chromium-oxide/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/catalyst/zinc-chromium-oxide",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/catalyst/zinc-tungsten-oxides/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/catalyst/zinc-tungsten-oxides",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/catalyst/zinc-uranium-oxides/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/catalyst/zinc-uranium-oxides",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/catalyst/zinc-vanadium-oxides/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/catalyst/zinc-vanadium-oxides",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/claim/feed-composition/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/claim/feed-composition",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/claim/keep-free-of-iron-nickel/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 1",
+          "p. 1, col. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/claim/keep-free-of-iron-nickel",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/claim/metals-may-be-present/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/claim/metals-may-be-present",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/claim/preparation-alternatives/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/claim/preparation-alternatives",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/feed/carbon-oxides-hydrogen/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/feed/carbon-oxides-hydrogen",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/1",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "OCR/text-layer reading 'ten perature' = 'temperature', 'pro duced' = 'produced'; quote withheld: sha256:9fe14f9b754c357ffa2140b4596ca1759dc6cde9d84e9479bc29256c27a9f6ad chars:169",
+            "passage": "us1558559a/p1/2",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1558559a/reaction/carbon-oxides-to-oxygenated-organics",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/10",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1558559a/catalyst/zinc-uranium-oxides",
+      "target": "scale:commons/us1558559a/species/uranium-oxide"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/11",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1558559a/catalyst/zinc-uranium-oxides",
+      "target": "scale:commons/us1558559a/reaction/carbon-oxides-to-oxygenated-organics"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/12",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1558559a/catalyst/zinc-vanadium-oxides",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/13",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1558559a/catalyst/zinc-vanadium-oxides",
+      "target": "scale:commons/us1558559a/species/vanadium-oxide"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/14",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1558559a/catalyst/zinc-vanadium-oxides",
+      "target": "scale:commons/us1558559a/reaction/carbon-oxides-to-oxygenated-organics"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/15",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1558559a/catalyst/zinc-tungsten-oxides",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/16",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1558559a/catalyst/zinc-tungsten-oxides",
+      "target": "scale:commons/us1558559a/species/tungsten-oxide"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/17",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1558559a/catalyst/zinc-tungsten-oxides",
+      "target": "scale:commons/us1558559a/reaction/carbon-oxides-to-oxygenated-organics"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/18",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1558559a/catalyst/magnesium-molybdenum-oxides",
+      "target": "scale:commons/species/mgo"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/19",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1558559a/catalyst/magnesium-molybdenum-oxides",
+      "target": "scale:commons/us1558559a/species/molybdenum-oxide"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/2",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "OCR/text-layer reading 'ten perature' = 'temperature', 'pro duced' = 'produced'; quote withheld: sha256:9fe14f9b754c357ffa2140b4596ca1759dc6cde9d84e9479bc29256c27a9f6ad chars:169",
+            "passage": "us1558559a/p1/2",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1558559a/reaction/carbon-oxides-to-oxygenated-organics",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/20",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1558559a/catalyst/magnesium-molybdenum-oxides",
+      "target": "scale:commons/us1558559a/reaction/carbon-oxides-to-oxygenated-organics"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/21",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1558559a/catalyst/cerium-manganese-oxides",
+      "target": "scale:commons/us1558559a/species/cerium-oxide"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/22",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1558559a/catalyst/cerium-manganese-oxides",
+      "target": "scale:commons/us1558559a/species/manganese-oxide"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/23",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1558559a/catalyst/cerium-manganese-oxides",
+      "target": "scale:commons/us1558559a/reaction/carbon-oxides-to-oxygenated-organics"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/24",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:f4f3762483326e8156ab1ddd99a55e834cd8153a7fbed6f7a8ebcfbe199ad418 chars:210",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:b6265339ca06cd290cde68573b25d2783bbb856c8e15c21208fdcc1116e26785 chars:26",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1558559a/claim/preparation-alternatives",
+      "target": "scale:commons/us1558559a/preparation/mixed-contact-mass-general"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/25",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:f4f3762483326e8156ab1ddd99a55e834cd8153a7fbed6f7a8ebcfbe199ad418 chars:210",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:b6265339ca06cd290cde68573b25d2783bbb856c8e15c21208fdcc1116e26785 chars:26",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1558559a/claim/preparation-alternatives",
+      "target": "scale:commons/us1558559a/catalyst/mixed-non-reducible-oxides"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/26",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:dfa485f28fdf3e353badac6eadc332df5647ee35c0f15e4e67d9a98d7014465b chars:54",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1558559a/claim/metals-may-be-present",
+      "target": "scale:commons/us1558559a/catalyst/mixed-non-reducible-oxides"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/29",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:f0e5e865e5224d9103ff901bf821aef572bccd5daceb4981c90333de8c24c05c chars:70",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "continues from the foot of column 1; 'gas mix tlle Serving' reads 'gas mixture serving'; quote withheld: sha256:078e186e1c26d944016e0c73ef5ed4b568f5e0079db9eebd58a24ea831e0d1e2 chars:135",
+            "passage": "us1558559a/p1/4",
+            "source": "scale:commons/source/us1558559a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:75b7bd5e6b94758592757f197fc51556da579ee6bc31b04d1cfa430a7c1ee186 chars:122",
+            "passage": "us1558559a/p1/4",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1558559a/claim/keep-free-of-iron-nickel",
+      "target": "scale:commons/us1558559a/catalyst/mixed-non-reducible-oxides"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/3",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "OCR/text-layer reading 'ten perature' = 'temperature', 'pro duced' = 'produced'; quote withheld: sha256:9fe14f9b754c357ffa2140b4596ca1759dc6cde9d84e9479bc29256c27a9f6ad chars:169",
+            "passage": "us1558559a/p1/2",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1558559a/reaction/carbon-oxides-to-oxygenated-organics",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/30",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:f0e5e865e5224d9103ff901bf821aef572bccd5daceb4981c90333de8c24c05c chars:70",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "continues from the foot of column 1; 'gas mix tlle Serving' reads 'gas mixture serving'; quote withheld: sha256:078e186e1c26d944016e0c73ef5ed4b568f5e0079db9eebd58a24ea831e0d1e2 chars:135",
+            "passage": "us1558559a/p1/4",
+            "source": "scale:commons/source/us1558559a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:75b7bd5e6b94758592757f197fc51556da579ee6bc31b04d1cfa430a7c1ee186 chars:122",
+            "passage": "us1558559a/p1/4",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1558559a/claim/keep-free-of-iron-nickel",
+      "target": "scale:commons/species/iron"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/31",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:f0e5e865e5224d9103ff901bf821aef572bccd5daceb4981c90333de8c24c05c chars:70",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "continues from the foot of column 1; 'gas mix tlle Serving' reads 'gas mixture serving'; quote withheld: sha256:078e186e1c26d944016e0c73ef5ed4b568f5e0079db9eebd58a24ea831e0d1e2 chars:135",
+            "passage": "us1558559a/p1/4",
+            "source": "scale:commons/source/us1558559a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:75b7bd5e6b94758592757f197fc51556da579ee6bc31b04d1cfa430a7c1ee186 chars:122",
+            "passage": "us1558559a/p1/4",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1558559a/claim/keep-free-of-iron-nickel",
+      "target": "scale:commons/species/nickel"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/32",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:f0e5e865e5224d9103ff901bf821aef572bccd5daceb4981c90333de8c24c05c chars:70",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "continues from the foot of column 1; 'gas mix tlle Serving' reads 'gas mixture serving'; quote withheld: sha256:078e186e1c26d944016e0c73ef5ed4b568f5e0079db9eebd58a24ea831e0d1e2 chars:135",
+            "passage": "us1558559a/p1/4",
+            "source": "scale:commons/source/us1558559a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:75b7bd5e6b94758592757f197fc51556da579ee6bc31b04d1cfa430a7c1ee186 chars:122",
+            "passage": "us1558559a/p1/4",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1558559a/claim/keep-free-of-iron-nickel",
+      "target": "scale:commons/us1558559a/species/volatile-iron-and-nickel-compounds"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/33",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:75b7bd5e6b94758592757f197fc51556da579ee6bc31b04d1cfa430a7c1ee186 chars:122",
+            "passage": "us1558559a/p1/4",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1558559a/claim/keep-free-of-iron-nickel",
+      "target": "scale:commons/us1558559a/reactor/copper-or-copper-lined"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/37",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:8af442eb043e04a66e519fb035ee8451e374c250b6268bea0eb61a5e3573c08e chars:163",
+            "passage": "us1558559a/p1/5",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1558559a/feed/carbon-oxides-hydrogen",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/38",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:8af442eb043e04a66e519fb035ee8451e374c250b6268bea0eb61a5e3573c08e chars:163",
+            "passage": "us1558559a/p1/5",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1558559a/feed/carbon-oxides-hydrogen",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/39",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:8af442eb043e04a66e519fb035ee8451e374c250b6268bea0eb61a5e3573c08e chars:163",
+            "passage": "us1558559a/p1/5",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1558559a/feed/carbon-oxides-hydrogen",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/4",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "OCR/text-layer reading 'ten perature' = 'temperature', 'pro duced' = 'produced'; quote withheld: sha256:9fe14f9b754c357ffa2140b4596ca1759dc6cde9d84e9479bc29256c27a9f6ad chars:169",
+            "passage": "us1558559a/p1/2",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "role": "product"
+      },
+      "source": "scale:commons/us1558559a/reaction/carbon-oxides-to-oxygenated-organics",
+      "target": "scale:commons/species/ch3oh"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/40",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:8af442eb043e04a66e519fb035ee8451e374c250b6268bea0eb61a5e3573c08e chars:163",
+            "passage": "us1558559a/p1/5",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "role": "diluent"
+      },
+      "source": "scale:commons/us1558559a/feed/carbon-oxides-hydrogen",
+      "target": "scale:commons/species/n2"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/41",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:8af442eb043e04a66e519fb035ee8451e374c250b6268bea0eb61a5e3573c08e chars:163",
+            "passage": "us1558559a/p1/5",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "role": "diluent",
+        "role_detail": "may also be contained"
+      },
+      "source": "scale:commons/us1558559a/feed/carbon-oxides-hydrogen",
+      "target": "scale:commons/us1558559a/species/gaseous-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/42",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 2",
+            "note": "quote withheld: sha256:8af442eb043e04a66e519fb035ee8451e374c250b6268bea0eb61a5e3573c08e chars:163",
+            "passage": "us1558559a/p1/5",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1558559a/claim/feed-composition",
+      "target": "scale:commons/us1558559a/feed/carbon-oxides-hydrogen"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/5",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:f28e2c1fed770ca7c52416079c145bac4a7e9d5c5462c74af48fec28df31b9bc chars:208",
+            "passage": "us1558559a/p1/2",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1558559a/catalyst/mixed-non-reducible-oxides",
+      "target": "scale:commons/us1558559a/reaction/carbon-oxides-to-oxygenated-organics"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/6",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:848e82e66d7b3855940da83e111375b1d74372690710dc80c49d2567fcfbe090 chars:183",
+            "passage": "us1558559a/p1/2",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "from two to twelve or more mol. weights of zinc oxid",
+          "lower": 2,
+          "note": "mol weights of zinc oxide per one molecular weight of chromium oxide; 'or more'",
+          "unit": "1",
+          "upper": 12
+        },
+        "fraction_basis": "mole",
+        "role": "not_stated",
+        "role_detail": "the more basic oxide, in preponderating quantity"
+      },
+      "source": "scale:commons/us1558559a/catalyst/zinc-chromium-oxide",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/7",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:848e82e66d7b3855940da83e111375b1d74372690710dc80c49d2567fcfbe090 chars:183",
+            "passage": "us1558559a/p1/2",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "each one molecular weight of chromium oxid",
+          "note": "the reference quantity of the ratio",
+          "unit": "1",
+          "value": 1
+        },
+        "fraction_basis": "mole",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1558559a/catalyst/zinc-chromium-oxide",
+      "target": "scale:commons/us1558559a/species/chromium-oxide"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/8",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:848e82e66d7b3855940da83e111375b1d74372690710dc80c49d2567fcfbe090 chars:183",
+            "passage": "us1558559a/p1/2",
+            "source": "scale:commons/source/us1558559a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:f28e2c1fed770ca7c52416079c145bac4a7e9d5c5462c74af48fec28df31b9bc chars:208",
+            "passage": "us1558559a/p1/2",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1558559a/catalyst/zinc-chromium-oxide",
+      "target": "scale:commons/us1558559a/reaction/carbon-oxides-to-oxygenated-organics"
+    },
+    {
+      "id": "scale:commons/us1558559a/link/9",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, col. 1",
+            "note": "quote withheld: sha256:5f6343eafc4238cf34d9a995d31f6544aeee594b2e43ad0aff050bbb677ea4f5 chars:149",
+            "passage": "us1558559a/p1/3",
+            "source": "scale:commons/source/us1558559a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1558559a/catalyst/zinc-uranium-oxides",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1558559a/preparation/mixed-contact-mass-general/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/preparation/mixed-contact-mass-general",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/reaction/carbon-oxides-to-oxygenated-organics/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/reaction/carbon-oxides-to-oxygenated-organics",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/reactor/copper-or-copper-lined/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/reactor/copper-or-copper-lined",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/species/cerium-oxide/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/species/cerium-oxide",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/species/chromium-oxide/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/species/chromium-oxide",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/species/gaseous-hydrocarbons/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/species/gaseous-hydrocarbons",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/species/manganese-oxide/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/species/manganese-oxide",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/species/molybdenum-oxide/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/species/molybdenum-oxide",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/species/tungsten-oxide/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/species/tungsten-oxide",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/species/uranium-oxide/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/species/uranium-oxide",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/species/vanadium-oxide/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/species/vanadium-oxide",
+      "target": "scale:commons/source/us1558559a"
+    },
+    {
+      "id": "scale:commons/us1558559a/species/volatile-iron-and-nickel-compounds/reported-in/us1558559a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, col. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1558559a/species/volatile-iron-and-nickel-compounds",
+      "target": "scale:commons/source/us1558559a"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/us1558559a"
+}

@@ -1,0 +1,3163 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/source/us1625927a",
+      "label": "Source",
+      "props": {
+        "name": "Catalyst for synthetic-methanol production",
+        "kind": "patent",
+        "date_basis": "granted",
+        "description": "Published 1927-04-26 (grant date printed on the patent (agrees with the USPTO issue-year table)); in scope: before the 1966-01-01 cutoff. Text: 3 pages text_layer. Text not redistributed.",
+        "identifiers": {
+          "patent": "US1625927A"
+        },
+        "licence": "US patent; not subject to copyright",
+        "origin": "curated",
+        "published_on": "1927-04-26",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "Catalyst for synthetic-methanol production",
+        "url": "https://patents.google.com/patent/US1625927A",
+        "year": 1927
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/catalyst/cobalt-oxide-halide",
+      "label": "Catalyst",
+      "props": {
+        "name": "difficultly reducible oxide(s) + cobalt oxide + metallic halide catalyst",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:23efb28a7df11d8a9836cddf512e73e8066b4152112d48e73dcae600b513f42c chars:75",
+            "passage": "us1625927a/p2/3",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:325d34ec56dea164956b76690ac5383ae12fce7061a83482a6acbefcfc1299c6 chars:113",
+            "passage": "us1625927a/p2/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/catalyst/example-1",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example I: cobalt hydrate on zinc oxide with zinc chloride",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:b3792bc984faee1079f773ac3edbd8453bd7fe3f474b19f504419be07b97b834 chars:94",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:6e6ee59fec503b48a80564ea28e39ada1d89d4935cd1a34ece43ab65cd277186 chars:154",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:6b3754abfb0182df859025ea152ced319d9563578bfcaeb8dbb42c5baf26b434 chars:96",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:938299341590dab601613e1ebbf38defaf2d47bd9700683502b47a63c66ecf82 chars:83",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "generality": "particular"
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/catalyst/example-2",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example II: as Example I with magnesium bromide in place of zinc chloride",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "quote withheld: sha256:71732050e6eba45bc2f49d78117b8b93ca8a4467c3e5c893e9608d0754822356 chars:141",
+            "passage": "us1625927a/p2/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "generality": "particular"
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/catalyst/oxide-oxide-halide",
+      "label": "Catalyst",
+      "props": {
+        "name": "non-reducible oxide + easily reducible oxide + metallic halide catalyst",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:da234b52aaef12cf2de18d85d819211b1b10f510aa7159279d4d83ddf924ff32 chars:88",
+            "passage": "us1625927a/p1/5",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:0b4676d79036f71dbdf7ae44b0ed42b376c90a8495652daea9fceebba6b6a003 chars:96",
+            "passage": "us1625927a/p1/6",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b8dfe342096c0f708738c0b0b738c7ad2e9bb731e64f3652529872f2f8759144 chars:82",
+            "passage": "us1625927a/p1/6",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:150e4eb7559b7265ddbe373b997606d184f3332ca973d63e152f7e5d955a4c5d chars:18",
+            "passage": "us1625927a/p1/6",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:51cacb57765ff03d9f9a6f573cf4ac045a4aa528e08220d94cfd9cb13a827c0b chars:131",
+            "passage": "us1625927a/p2/3",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "generality": "kind",
+        "note": "the generic claims to this type are made in the parent application Serial No. 111,884, not in this patent"
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/catalyst/zno-cr-oxide-coo-zncl2",
+      "label": "Catalyst",
+      "props": {
+        "name": "zinc oxide, chromium oxide, cobalt oxide and zinc chloride catalyst",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 5",
+            "note": "quote withheld: sha256:f8ef6d1d5e7f6e8ff31ce143ee04f98cf218467f91ab488c5de716491f6383a3 chars:90",
+            "passage": "us1625927a/p2/7",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/condition-effects",
+      "label": "Claim",
+      "props": {
+        "name": "effects of space velocity, pressure and CO",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d269598ce11ee17f494d87470a30f67c045e8c20c48f1908c16a6d5bd7259ef2 chars:114",
+            "passage": "us1625927a/p2/4",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ae45f536edb47af330682d1483b1b1d802ed0996c2658994c004c13db092517b chars:137",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:000f98efff38d3acbcd46a81e3c98f56365b268eaab5b1bb3da1b76048ea7c90 chars:60",
+            "passage": "us1625927a/p2/4",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Increased space velocity and increased operating pressure increase the hourly yield; pure carbon monoxide instead of carbon dioxide or a mixture increases the methanol percentage in the condensate and the condensate volume; results are always proportionate to the catalyst employed."
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/general-conditions",
+      "label": "Claim",
+      "props": {
+        "name": "carbon oxides and hydrogen react above 50 atm and 250 °C",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:7a785edcd6c175b13cc302e2659badc49449c212b30c213701b83b84d5775528 chars:38",
+            "passage": "us1625927a/p1/3",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:f83296aab10eb3aa04b43f6c3a511cebf926ad3d6d4cd9f6c2906ac1fe6c1856 chars:35",
+            "passage": "us1625927a/p1/6",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:850ecd88df834f1ef823da50f0019bf4069b0e9fe64df4883fe586754788f931 chars:89",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:4c999f31302748b0342a142d438bf03df246f9aa64c7e4f97c7472f990b71706 chars:67",
+            "passage": "us1625927a/p1/4",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "When carbon oxides with excess hydrogen are passed over a catalytic substance of metals or their oxides at a pressure above 50 atmospheres and a temperature above 250 °C some reaction nearly always occurs; its extent depends on space velocity, temperature and pressure, and the products depend almost entirely on the nature and activity of the catalyst."
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/halide-amount",
+      "label": "Claim",
+      "props": {
+        "name": "halide amount need not be exact; preferably < 1 equivalent",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed716250949ae1b757e70f3cb1590054a258a3b8e7ef1c697e594137c2eda440 chars:144",
+            "passage": "us1625927a/p2/3",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:51cacb57765ff03d9f9a6f573cf4ac045a4aa528e08220d94cfd9cb13a827c0b chars:131",
+            "passage": "us1625927a/p2/3",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The amount of metallic halide need not bear any exact weight relation to the other constituents, though it should preferably be less than one chemical equivalent of the principal metallic oxide."
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/halide-better",
+      "label": "Claim",
+      "props": {
+        "name": "halide catalysts better than identical catalysts without halide",
+        "claim_kind": "comparison",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:7e796ca75be32545dabf36e0e2224e7848cfe2b8b212b299428d094ace654fc9 chars:140",
+            "passage": "us1625927a/p2/1",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "With easily reducible oxides such as those of copper or silver, the catalysts containing halides produce far better results than those known in the art for otherwise identical catalyst mixtures."
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/methanating-metals-serve",
+      "label": "Claim",
+      "props": {
+        "name": "methanating metals serve advantageously in the halide catalysts",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:2f45a325f38c0082444310018f5458bf2d4b961b214e62ace189adae1d9aa705 chars:141",
+            "passage": "us1625927a/p1/6",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:be732b860d09108bb45c7023751c79e42e5aff6e09cf4a485826275ab3411065 chars:139",
+            "passage": "us1625927a/p2/1",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "In the improved catalyst compositions the normally deleterious methanating metals iron, nickel or cobalt serve advantageously, apparently exerting only a normal hydrogenating catalytic action productive of methanol."
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/patent-claim-1",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 1",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:325d34ec56dea164956b76690ac5383ae12fce7061a83482a6acbefcfc1299c6 chars:113",
+            "passage": "us1625927a/p2/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A methanol catalyst initially comprising a plurality of difficultly reducible metal oxides, cobalt oxide, and a metallic halide."
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/patent-claim-2",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 2",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:afbd5b796c0e568f40ec9dd0d7575ce76b46aeef4f39930cc2e2e4b7f557293d chars:101",
+            "passage": "us1625927a/p2/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A methanol catalyst initially comprising a difficultly reducible metal oxide, cobalt oxide, and a metallic halide."
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/patent-claim-3",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 3",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:037c140855a5e8f520555cc171db3c3a809372291273f73ab7cda327ecd49f86 chars:93",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A methanol catalyst initially comprising zinc oxide, chromium oxide, cobalt oxide, and a metallic halide."
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/patent-claim-4",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 4",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 4",
+            "note": "quote withheld: sha256:688148db209459ce1d50df6b0b2396bb250c799d4648bdc2d9eb2e7615e49ccd chars:79",
+            "passage": "us1625927a/p2/7",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A methanol catalyst initially comprising zinc oxide, cobalt oxide, and a metallic halide."
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/patent-claim-5",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 5",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 5",
+            "note": "quote withheld: sha256:f8ef6d1d5e7f6e8ff31ce143ee04f98cf218467f91ab488c5de716491f6383a3 chars:90",
+            "passage": "us1625927a/p2/7",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A methanol catalyst initially comprising zinc oxide, chromium oxide, cobalt oxide, and zinc chloride."
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/patent-claim-6",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 6",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 6",
+            "note": "quote withheld: sha256:98be51fb4a0695589ccaff31d489418ff9fbe9ddae20d0399b7ab499a2a539b6 chars:35",
+            "passage": "us1625927a/p2/7",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 6",
+            "note": "quote withheld: sha256:4e2d5646788c8e4935d3ed399c04e6e9294ad95cefba4f0666ca766433bac5da chars:42",
+            "passage": "us1625927a/p3/1",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A methanol catalyst initially comprising zinc oxide, cobalt oxide, and zinc chloride."
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/patent-claim-7",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 7",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:35e4fc35defc99967de78c5f4db75d018449993ba923c7ecf0dc158e803fc762 chars:167",
+            "passage": "us1625927a/p3/1",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A process for the production of synthetic methanol which comprises passing a mixture of hydrogen and carbon oxides at a pressure in excess of 50 atmospheres and at a temperature of 350-450 °C over a catalyst initially comprising a plurality of difficultly reducible metal oxides, cobalt oxide, and a metallic halide."
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/patent-claim-8",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 8",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 8",
+            "note": "quote withheld: sha256:510cc2ae8a5d123b70129bb551557d636c6ffcb5264a9de199ddbd2d9d933308 chars:35",
+            "passage": "us1625927a/p3/1",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 8",
+            "note": "quote withheld: sha256:3aa32be20827fbdd836d69da706a5329a5b1817fa7d8af740269eaf039d36bf1 chars:30",
+            "passage": "us1625927a/p3/1",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 3, claim 8",
+            "note": "transcription withheld: sha256:7e7dbc27160f62f4ed9235c258016d1e515d8514005c9f7827a7c60fa479b608 chars:89",
+            "reading": "vision_ocr",
+            "region": [
+              0.45,
+              0.078,
+              0.84,
+              0.127
+            ],
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "the text layer of claim 8 is garbled ('catal st initial comprising a di?tically E. metal Epists oxide and a metallic halide'); the catalyst was read 2026-09-29 from the page image: 'a difficultly reducible metal oxide, cobalt oxide and a metallic halide'",
+        "statement": "A process for the production of synthetic methanol which comprises passing a mixture of hydrogen and carbon oxides at a pressure in excess of 50 atmospheres and at a temperature of 350-450 °C over a catalyst initially comprising a difficultly reducible metal oxide, cobalt oxide and a metallic halide."
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/patent-claim-9",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 9",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 9",
+            "note": "quote withheld: sha256:c1b009723353b115b54faa9d294e6a8300b2675453d1906f3d0859abda3fc24e chars:30",
+            "passage": "us1625927a/p3/2",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 9",
+            "note": "quote withheld: sha256:7bccabf0ce5631fe799d6febf07bce0028bd5b65050fed803050e201d86ca728 chars:71",
+            "passage": "us1625927a/p3/2",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A process for the production of synthetic methanol which comprises passing a mixture of hydrogen and carbon oxides at a pressure in excess of 50 atmospheres and at a temperature of 350-450 °C over a catalyst initially comprising zinc oxide, chromium oxide, cobalt oxide and zinc chloride."
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/prior-art-methanating-metals",
+      "label": "Claim",
+      "props": {
+        "name": "iron, nickel, cobalt oxides described as worthless (prior art)",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:8e44b291f916c7722214fadee07a09528a76f63caf6bcedf66f6accb6270e792 chars:229",
+            "passage": "us1625927a/p1/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "cited from the prior art; the patent argues against it",
+        "statement": "In the past the oxides of iron, nickel and cobalt have been described as absolutely worthless for methanol catalysts, since these metals under normal conditions prevent the formation of methanol, the reaction producing only methane."
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/prior-types",
+      "label": "Claim",
+      "props": {
+        "name": "two principal types of prior methanol catalysts",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:64ed410e76b89bd8ac399ee23b2a8970d53cbb3d83e83550643e4636793869a8 chars:89",
+            "passage": "us1625927a/p1/4",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:58969d94673ca4a5c7e6039c6dd363337d7415d0c75a4eff483aca1a8a674275 chars:101",
+            "passage": "us1625927a/p1/4",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "description of the prior art",
+        "statement": "Methanol catalysts proposed in the past were of two principal types: mixtures of finely divided metals (or easily reducible metal oxides), and mixtures of oxides of metals non-reducible or difficultly reducible under the synthesis conditions."
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/feed/standard-gas",
+      "label": "Feed",
+      "props": {
+        "name": "standard gas: 8% CO2, 3% CO, 89% H2",
+        "description": "standard gas mixture of the comparison conditions; basis of the percentages not stated",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:7504c33304684b51653b73138fb3b3778cf009fab87a2fa1c34b81dd29cc780e chars:170",
+            "passage": "us1625927a/p2/4",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/hypothesis/co-reacts-more-readily",
+      "label": "Hypothesis",
+      "props": {
+        "name": "carbon monoxide seems to react more readily",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:79a70aa19c5bdb4477e5aba1dae3a879d992346397a1c95643dbe823b702ef0f chars:75",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "hypothesis_kind": "descriptive",
+        "hypothesis_status": "proposed",
+        "statement": "Carbon monoxide seems to react more readily than carbon dioxide, giving an increased condensate volume."
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/hypothesis/halide-oxychloride",
+      "label": "Hypothesis",
+      "props": {
+        "name": "halide forms oxychloride compounds",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:af8bab4ff31f17f928a6fbd99bd0883482b304f177b125d07c7cb6b2ba5c42f1 chars:77",
+            "passage": "us1625927a/p2/1",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:3249131dd3dfdc6022d9b371b325ae567a0534284629a86dca507077c92a7009 chars:144",
+            "passage": "us1625927a/p2/2",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "hypothesis_kind": "explanatory",
+        "hypothesis_status": "proposed",
+        "statement": "The metallic halide interacts with other metallic oxides in the catalyst to produce oxychloride compounds which either serve as promoters or modify the physical state of the mass to give a more active catalyst."
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/hypothesis/halide-promoter",
+      "label": "Hypothesis",
+      "props": {
+        "name": "halide acts as an ordinary promoter",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:af8bab4ff31f17f928a6fbd99bd0883482b304f177b125d07c7cb6b2ba5c42f1 chars:77",
+            "passage": "us1625927a/p2/1",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:da2ae2c73c7257130555a1db9cca9ffb1c65c21760822b90b6f54b23a273ef4b chars:75",
+            "passage": "us1625927a/p2/2",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "hypothesis_kind": "explanatory",
+        "hypothesis_status": "proposed",
+        "statement": "The metallic halide acts as an ordinary promoter in increasing catalyst activity."
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/hypothesis/halide-reduced-to-metal",
+      "label": "Hypothesis",
+      "props": {
+        "name": "halide reduced to finely divided metal",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:af8bab4ff31f17f928a6fbd99bd0883482b304f177b125d07c7cb6b2ba5c42f1 chars:77",
+            "passage": "us1625927a/p2/1",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:426a1aa3ed0d36f50280f67557000755af6d3e061006430d8a633a0f057f7667 chars:186",
+            "passage": "us1625927a/p2/2",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "hypothesis_kind": "explanatory",
+        "hypothesis_status": "proposed",
+        "statement": "The metallic halide may be reduced by the high-pressure contact with hydrogen and carbon oxides at the start of use, and the resulting finely divided metal may increase activity; or the halide may first react with another metal to give its halide, which is reduced in the same way."
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/preparation/example-1",
+      "label": "Preparation",
+      "props": {
+        "name": "Example I: precipitation of cobalt hydrate on zinc oxide, impregnation with zinc chloride",
+        "conditions": {
+          "water_volume": {
+            "status": "present",
+            "as_reported": "250 liters of water",
+            "unit": "L",
+            "value": 250
+          }
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:b3792bc984faee1079f773ac3edbd8453bd7fe3f474b19f504419be07b97b834 chars:94",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:6e6ee59fec503b48a80564ea28e39ada1d89d4935cd1a34ece43ab65cd277186 chars:154",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:6b3754abfb0182df859025ea152ced319d9563578bfcaeb8dbb42c5baf26b434 chars:96",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:938299341590dab601613e1ebbf38defaf2d47bd9700683502b47a63c66ecf82 chars:83",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 2, Example I",
+            "note": "transcription withheld: sha256:c02c248de4874c49b53e28c805d77ce49c7ae22874114d64fa978aa0b52115e7 chars:41",
+            "reading": "vision_ocr",
+            "region": [
+              0.56,
+              0.449,
+              0.93,
+              0.478
+            ],
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "method": "precipitation of cobalt hydrate with ammonium hydroxide from hot cobalt nitrate solution containing zinc oxide; decantation, filtration, washing, drying, granulating; moistening the granules with zinc chloride solution and drying",
+        "procedure_status": "completed",
+        "steps": [
+          "2250 grams of cobalt nitrate (Co(NO3)2.6H2O) are dissolved in 250 liters of water and the solution is heated to 95° C.",
+          "7.5 kilograms of zinc oxide are added, the solution is vigorously stirred and sufficient ammonium hydroxide is added to precipitate the cobalt as cobalt hydrate",
+          "the precipitated mass is recovered by decantation and filtration, washed, dried, and broken up into granules",
+          "the granules are moistened with a solution containing 1480 grams zinc chloride and dried once more"
+        ],
+        "temperature": {
+          "status": "present",
+          "as_reported": "95° C.",
+          "note": "temperature of the cobalt nitrate solution",
+          "unit": "°C",
+          "value": 95
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/preparation/example-2",
+      "label": "Preparation",
+      "props": {
+        "name": "Example II: as Example I, magnesium bromide replacing zinc chloride",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "quote withheld: sha256:71732050e6eba45bc2f49d78117b8b93ca8a4467c3e5c893e9608d0754822356 chars:141",
+            "passage": "us1625927a/p2/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "method": "as Example I, with the zinc chloride replaced by 1300 grams of magnesium bromide",
+        "procedure_status": "completed"
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/sample/example-1",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Example I catalyst granules",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:6b3754abfb0182df859025ea152ced319d9563578bfcaeb8dbb42c5baf26b434 chars:96",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:938299341590dab601613e1ebbf38defaf2d47bd9700683502b47a63c66ecf82 chars:83",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "preparation_status": "prepared",
+        "sample_kind": "granules"
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/sample/example-2",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Example II catalyst granules",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "quote withheld: sha256:71732050e6eba45bc2f49d78117b8b93ca8a4467c3e5c893e9608d0754822356 chars:141",
+            "passage": "us1625927a/p2/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "preparation_status": "prepared",
+        "sample_kind": "granules"
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/species/chromium-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "chromium oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:dc12345b3aac0da1d6c922157d248039c568bbe1aa4e578d23de787e776f135a chars:33",
+            "passage": "us1625927a/p2/7",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "note": "formula not stated"
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/species/cobalt-hydrate",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "cobalt hydrate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:ae82191d4cb6972f11cbaded9e6a5f0bee6fb811e83ef931c58b6d78aa170fae chars:38",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/species/cobalt-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "cobalt oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:a79a147c85b27d205aef2401e200d74db124fbe4b80de9d9d10bacb809ac61e2 chars:41",
+            "passage": "us1625927a/p2/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "note": "formula not stated"
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/species/easily-reducible-metal-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "easily reducible metal oxide (class)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b8dfe342096c0f708738c0b0b738c7ad2e9bb731e64f3652529872f2f8759144 chars:82",
+            "passage": "us1625927a/p1/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/species/metallic-halide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "a metallic halide (class)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'8.' is the text layer's reading of '(3)'; quote withheld: sha256:150e4eb7559b7265ddbe373b997606d184f3332ca973d63e152f7e5d955a4c5d chars:18",
+            "passage": "us1625927a/p1/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/species/non-reducible-metal-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "non-reducible (difficultly reducible) metal oxide (class)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:0b4676d79036f71dbdf7ae44b0ed42b376c90a8495652daea9fceebba6b6a003 chars:96",
+            "passage": "us1625927a/p1/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/species/principal-metallic-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "principal metallic oxide of the catalyst (class)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:51cacb57765ff03d9f9a6f573cf4ac045a4aa528e08220d94cfd9cb13a827c0b chars:131",
+            "passage": "us1625927a/p2/3",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "note": "the source does not say which oxide is the principal one"
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/test/example-1",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "Example I test at the standard conditions",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "'meth' continues as 'methanol'; '80.' is a line number; quote withheld: sha256:b814ff8a2a76a32061a1606e3554212ec84f1c29751f404601eb1197a1386fc1 chars:67",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:7504c33304684b51653b73138fb3b3778cf009fab87a2fa1c34b81dd29cc780e chars:170",
+            "passage": "us1625927a/p2/4",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:90f1e8677c148f081e9f5c4402b5e7e3165a9b68dbc3d73719708400f47db080 chars:171",
+            "reading": "vision_ocr",
+            "region": [
+              0.18,
+              0.818,
+              0.555,
+              0.884
+            ],
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "pressure": {
+          "status": "present",
+          "as_reported": "2000 pounds",
+          "note": "printed '2000 pounds'; per square inch not printed; the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "lb/in2",
+          "value": 2000
+        },
+        "production_rate": {
+          "status": "present",
+          "as_reported": "The hourly yield of condensate is about 1.5 liters",
+          "basis": "condensate",
+          "qualifier": "approximate",
+          "unit": "L/h",
+          "value": 1.5
+        },
+        "results": {
+          "methanol_in_condensate": {
+            "status": "present",
+            "as_reported": "about 58% of meth",
+            "qualifier": "approximate",
+            "unit": "%",
+            "value": 58
+          }
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "75,000-100,000",
+          "lower": 75000,
+          "note": "no unit printed; the source does not define its space velocity (no volumes of gas per volume, or per mass, of catalyst stated) (re-read for scale-catal 0.8.2, 2026-11-20); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "not stated",
+          "upper": 100000
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "340–400° C.",
+          "lower": 340,
+          "note": "standard conditions; the degree sign, lost in the text layer, is read from the page image",
+          "unit": "°C",
+          "upper": 400
+        },
+        "temperature_measured_at": "not_reported",
+        "test_kind": "activity"
+      }
+    },
+    {
+      "id": "scale:commons/us1625927a/test/example-2",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "Example II test at the standard conditions",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "quote withheld: sha256:71732050e6eba45bc2f49d78117b8b93ca8a4467c3e5c893e9608d0754822356 chars:141",
+            "passage": "us1625927a/p2/6",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:7504c33304684b51653b73138fb3b3778cf009fab87a2fa1c34b81dd29cc780e chars:170",
+            "passage": "us1625927a/p2/4",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, col. 1",
+            "note": "transcription withheld: sha256:90f1e8677c148f081e9f5c4402b5e7e3165a9b68dbc3d73719708400f47db080 chars:171",
+            "reading": "vision_ocr",
+            "region": [
+              0.18,
+              0.818,
+              0.555,
+              0.884
+            ],
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "pressure": {
+          "status": "present",
+          "as_reported": "2000 pounds",
+          "note": "printed '2000 pounds'; per square inch not printed; the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "lb/in2",
+          "value": 2000
+        },
+        "results": {
+          "condensate_and_methanol_vs_example_1": {
+            "status": "present",
+            "as_reported": "not greatly modified",
+            "text_value": "hourly condensate yield and percentage of methanol not greatly modified from Example I"
+          }
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "75,000-100,000",
+          "lower": 75000,
+          "note": "no unit printed; the source does not define its space velocity (no volumes of gas per volume, or per mass, of catalyst stated) (re-read for scale-catal 0.8.2, 2026-11-20); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "not stated",
+          "upper": 100000
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "340–400° C.",
+          "lower": 340,
+          "note": "standard conditions; the degree sign, lost in the text layer, is read from the page image",
+          "unit": "°C",
+          "upper": 400
+        },
+        "temperature_measured_at": "not_reported",
+        "test_kind": "activity"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/reaction/co-hydrogenation-to-methanol/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/reaction/co-methanation/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/reaction/co-methanation",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/reaction/co2-hydrogenation-to-methanol/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/reaction/co2-hydrogenation-to-methanol",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/source/us1625927a/assignee",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "role": "assignee"
+      },
+      "source": "scale:commons/source/us1625927a",
+      "target": "scale:commons/institution/commercial-solvents-corp"
+    },
+    {
+      "id": "scale:commons/us1625927a/catalyst/cobalt-oxide-halide/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 2, claim 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/catalyst/cobalt-oxide-halide",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/catalyst/example-1/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example I"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/catalyst/example-1",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/catalyst/example-2/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/catalyst/example-2",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/catalyst/oxide-oxide-halide/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/catalyst/oxide-oxide-halide",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/catalyst/zno-cr-oxide-coo-zncl2/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/catalyst/zno-cr-oxide-coo-zncl2",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/condition-effects/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/claim/condition-effects",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/general-conditions/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/claim/general-conditions",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/halide-amount/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/claim/halide-amount",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/halide-better/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/claim/halide-better",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/methanating-metals-serve/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/claim/methanating-metals-serve",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/patent-claim-1/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-1",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/patent-claim-2/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-2",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/patent-claim-3/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-3",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/patent-claim-4/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-4",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/patent-claim-5/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-5",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/patent-claim-6/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 6",
+          "p. 3, claim 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-6",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/patent-claim-7/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 7"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-7",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/patent-claim-8/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 8"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-8",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/patent-claim-9/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 9"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-9",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/prior-art-methanating-metals/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/claim/prior-art-methanating-metals",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/claim/prior-types/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/claim/prior-types",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/feed/standard-gas/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/feed/standard-gas",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/hypothesis/co-reacts-more-readily/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/hypothesis/co-reacts-more-readily",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/hypothesis/halide-oxychloride/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/hypothesis/halide-oxychloride",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/hypothesis/halide-promoter/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/hypothesis/halide-promoter",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/hypothesis/halide-reduced-to-metal/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/hypothesis/halide-reduced-to-metal",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/1",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:0b4676d79036f71dbdf7ae44b0ed42b376c90a8495652daea9fceebba6b6a003 chars:96",
+            "passage": "us1625927a/p1/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625927a/catalyst/oxide-oxide-halide",
+      "target": "scale:commons/us1625927a/species/non-reducible-metal-oxide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/10",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 5",
+            "note": "quote withheld: sha256:f8ef6d1d5e7f6e8ff31ce143ee04f98cf218467f91ab488c5de716491f6383a3 chars:90",
+            "passage": "us1625927a/p2/7",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625927a/catalyst/zno-cr-oxide-coo-zncl2",
+      "target": "scale:commons/species/zncl2"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/11",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:7504c33304684b51653b73138fb3b3778cf009fab87a2fa1c34b81dd29cc780e chars:170",
+            "passage": "us1625927a/p2/4",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "8% carbon dioxide",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 8
+        },
+        "fraction_basis": "not_reported",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1625927a/feed/standard-gas",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/12",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:7504c33304684b51653b73138fb3b3778cf009fab87a2fa1c34b81dd29cc780e chars:170",
+            "passage": "us1625927a/p2/4",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "3% of carbon monoxide",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 3
+        },
+        "fraction_basis": "not_reported",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1625927a/feed/standard-gas",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/13",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:7504c33304684b51653b73138fb3b3778cf009fab87a2fa1c34b81dd29cc780e chars:170",
+            "passage": "us1625927a/p2/4",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "89% hydrogen",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 89
+        },
+        "fraction_basis": "not_reported",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1625927a/feed/standard-gas",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/14",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "7.5 kilograms of zinc oxide",
+          "note": "amount added in the preparation",
+          "unit": "kg",
+          "value": 7.5
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:6e6ee59fec503b48a80564ea28e39ada1d89d4935cd1a34ece43ab65cd277186 chars:154",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625927a/catalyst/example-1",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/15",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:6e6ee59fec503b48a80564ea28e39ada1d89d4935cd1a34ece43ab65cd277186 chars:154",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "note": "precipitated from 2250 grams of cobalt nitrate",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625927a/catalyst/example-1",
+      "target": "scale:commons/us1625927a/species/cobalt-hydrate"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/16",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "1480 grams zinc chloride",
+          "note": "amount in the solution used to moisten the granules",
+          "unit": "g",
+          "value": 1480
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:938299341590dab601613e1ebbf38defaf2d47bd9700683502b47a63c66ecf82 chars:83",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625927a/catalyst/example-1",
+      "target": "scale:commons/species/zncl2"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/17",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:938299341590dab601613e1ebbf38defaf2d47bd9700683502b47a63c66ecf82 chars:83",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/sample/example-1",
+      "target": "scale:commons/us1625927a/catalyst/example-1"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/18",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:b3792bc984faee1079f773ac3edbd8453bd7fe3f474b19f504419be07b97b834 chars:94",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/sample/example-1",
+      "target": "scale:commons/us1625927a/preparation/example-1"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/19",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "2250 grams",
+          "unit": "g",
+          "value": 2250
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:b3792bc984faee1079f773ac3edbd8453bd7fe3f474b19f504419be07b97b834 chars:94",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1625927a/sample/example-1",
+      "target": "scale:commons/species/cono326h2o"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/2",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b8dfe342096c0f708738c0b0b738c7ad2e9bb731e64f3652529872f2f8759144 chars:82",
+            "passage": "us1625927a/p1/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625927a/catalyst/oxide-oxide-halide",
+      "target": "scale:commons/us1625927a/species/easily-reducible-metal-oxide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/20",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "7.5 kilograms",
+          "unit": "kg",
+          "value": 7.5
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:6e6ee59fec503b48a80564ea28e39ada1d89d4935cd1a34ece43ab65cd277186 chars:154",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1625927a/sample/example-1",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/21",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "sufficient ammonium hydroxide",
+          "text_value": "sufficient to precipitate the cobalt"
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:6e6ee59fec503b48a80564ea28e39ada1d89d4935cd1a34ece43ab65cd277186 chars:154",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "role": "precipitant"
+      },
+      "source": "scale:commons/us1625927a/sample/example-1",
+      "target": "scale:commons/species/nh4oh"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/22",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "1480 grams",
+          "unit": "g",
+          "value": 1480
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "quote withheld: sha256:938299341590dab601613e1ebbf38defaf2d47bd9700683502b47a63c66ecf82 chars:83",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "role": "impregnant"
+      },
+      "source": "scale:commons/us1625927a/sample/example-1",
+      "target": "scale:commons/species/zncl2"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/23",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "1 liter of catalyst granules",
+          "unit": "L",
+          "value": 1
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8530165b0f320731e3b9e007905040bc37eff210c5a3b4dc0a03d44cac2b9fc0 chars:87",
+            "passage": "us1625927a/p2/4",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "state": "as_prepared"
+      },
+      "source": "scale:commons/us1625927a/test/example-1",
+      "target": "scale:commons/us1625927a/sample/example-1"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/24",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:7504c33304684b51653b73138fb3b3778cf009fab87a2fa1c34b81dd29cc780e chars:170",
+            "passage": "us1625927a/p2/4",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/test/example-1",
+      "target": "scale:commons/us1625927a/feed/standard-gas"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/25",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:9dbe0889a7654913af46562c0d6bb4386cd2b52dbd48a79237f6f65851504050 chars:98",
+            "passage": "us1625927a/p2/4",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/test/example-1",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/26",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:9dbe0889a7654913af46562c0d6bb4386cd2b52dbd48a79237f6f65851504050 chars:98",
+            "passage": "us1625927a/p2/4",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/test/example-1",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/27",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "7.5 kilograms of zinc oxide",
+          "note": "as in Example I",
+          "unit": "kg",
+          "value": 7.5
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "quote withheld: sha256:71732050e6eba45bc2f49d78117b8b93ca8a4467c3e5c893e9608d0754822356 chars:141",
+            "passage": "us1625927a/p2/6",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "states amount ('7.5 kilograms of zinc oxide'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:6e6ee59fec503b48a80564ea28e39ada1d89d4935cd1a34ece43ab65cd277186 chars:154",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625927a/catalyst/example-2",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/28",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "quote withheld: sha256:71732050e6eba45bc2f49d78117b8b93ca8a4467c3e5c893e9608d0754822356 chars:141",
+            "passage": "us1625927a/p2/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625927a/catalyst/example-2",
+      "target": "scale:commons/us1625927a/species/cobalt-hydrate"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/29",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "1300 grams of magnesium bro mide",
+          "unit": "g",
+          "value": 1300
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "quote withheld: sha256:71732050e6eba45bc2f49d78117b8b93ca8a4467c3e5c893e9608d0754822356 chars:141",
+            "passage": "us1625927a/p2/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625927a/catalyst/example-2",
+      "target": "scale:commons/species/mgbr2"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/3",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:150e4eb7559b7265ddbe373b997606d184f3332ca973d63e152f7e5d955a4c5d chars:18",
+            "passage": "us1625927a/p1/6",
+            "source": "scale:commons/source/us1625927a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:51cacb57765ff03d9f9a6f573cf4ac045a4aa528e08220d94cfd9cb13a827c0b chars:131",
+            "passage": "us1625927a/p2/3",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "less than one chemical equivalent of the amount of principal me tallic oxide",
+          "basis": "chemical equivalents of the principal metallic oxide",
+          "bound": "upper",
+          "note": "preferred, not required",
+          "unit": "1",
+          "value": 1
+        },
+        "fraction_basis": "relative_to_component",
+        "relative_to": "scale:commons/us1625927a/species/principal-metallic-oxide",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625927a/catalyst/oxide-oxide-halide",
+      "target": "scale:commons/us1625927a/species/metallic-halide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/30",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "quote withheld: sha256:71732050e6eba45bc2f49d78117b8b93ca8a4467c3e5c893e9608d0754822356 chars:141",
+            "passage": "us1625927a/p2/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/sample/example-2",
+      "target": "scale:commons/us1625927a/catalyst/example-2"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/31",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "quote withheld: sha256:71732050e6eba45bc2f49d78117b8b93ca8a4467c3e5c893e9608d0754822356 chars:141",
+            "passage": "us1625927a/p2/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/sample/example-2",
+      "target": "scale:commons/us1625927a/preparation/example-2"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/32",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "1300 grams",
+          "unit": "g",
+          "value": 1300
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "quote withheld: sha256:71732050e6eba45bc2f49d78117b8b93ca8a4467c3e5c893e9608d0754822356 chars:141",
+            "passage": "us1625927a/p2/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "role": "impregnant"
+      },
+      "source": "scale:commons/us1625927a/sample/example-2",
+      "target": "scale:commons/species/mgbr2"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/33",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "1 liter of catalyst granules",
+          "unit": "L",
+          "value": 1
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8530165b0f320731e3b9e007905040bc37eff210c5a3b4dc0a03d44cac2b9fc0 chars:87",
+            "passage": "us1625927a/p2/4",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "state": "as_prepared"
+      },
+      "source": "scale:commons/us1625927a/test/example-2",
+      "target": "scale:commons/us1625927a/sample/example-2"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/34",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:7504c33304684b51653b73138fb3b3778cf009fab87a2fa1c34b81dd29cc780e chars:170",
+            "passage": "us1625927a/p2/4",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/test/example-2",
+      "target": "scale:commons/us1625927a/feed/standard-gas"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/35",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:9dbe0889a7654913af46562c0d6bb4386cd2b52dbd48a79237f6f65851504050 chars:98",
+            "passage": "us1625927a/p2/4",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/test/example-2",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/36",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:9dbe0889a7654913af46562c0d6bb4386cd2b52dbd48a79237f6f65851504050 chars:98",
+            "passage": "us1625927a/p2/4",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/test/example-2",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/37",
+      "type": "COMPARED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "quote withheld: sha256:71732050e6eba45bc2f49d78117b8b93ca8a4467c3e5c893e9608d0754822356 chars:141",
+            "passage": "us1625927a/p2/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/catalyst/example-2",
+      "target": "scale:commons/us1625927a/catalyst/example-1"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/38",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example I",
+            "note": "'meth' continues as 'methanol'; '80.' is a line number; quote withheld: sha256:b814ff8a2a76a32061a1606e3554212ec84f1c29751f404601eb1197a1386fc1 chars:67",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/catalyst/example-1",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/39",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example II",
+            "note": "quote withheld: sha256:71732050e6eba45bc2f49d78117b8b93ca8a4467c3e5c893e9608d0754822356 chars:141",
+            "passage": "us1625927a/p2/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/catalyst/example-2",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/4",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:325d34ec56dea164956b76690ac5383ae12fce7061a83482a6acbefcfc1299c6 chars:113",
+            "passage": "us1625927a/p2/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625927a/catalyst/cobalt-oxide-halide",
+      "target": "scale:commons/us1625927a/species/non-reducible-metal-oxide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/40",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:8e44b291f916c7722214fadee07a09528a76f63caf6bcedf66f6accb6270e792 chars:229",
+            "passage": "us1625927a/p1/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/prior-art-methanating-metals",
+      "target": "scale:commons/species/iron"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/41",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:8e44b291f916c7722214fadee07a09528a76f63caf6bcedf66f6accb6270e792 chars:229",
+            "passage": "us1625927a/p1/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/prior-art-methanating-metals",
+      "target": "scale:commons/species/nickel"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/42",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:8e44b291f916c7722214fadee07a09528a76f63caf6bcedf66f6accb6270e792 chars:229",
+            "passage": "us1625927a/p1/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/prior-art-methanating-metals",
+      "target": "scale:commons/species/cobalt"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/46",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:2f45a325f38c0082444310018f5458bf2d4b961b214e62ace189adae1d9aa705 chars:141",
+            "passage": "us1625927a/p1/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/methanating-metals-serve",
+      "target": "scale:commons/us1625927a/catalyst/oxide-oxide-halide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/47",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:2f45a325f38c0082444310018f5458bf2d4b961b214e62ace189adae1d9aa705 chars:141",
+            "passage": "us1625927a/p1/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/methanating-metals-serve",
+      "target": "scale:commons/species/cobalt"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/5",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:325d34ec56dea164956b76690ac5383ae12fce7061a83482a6acbefcfc1299c6 chars:113",
+            "passage": "us1625927a/p2/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625927a/catalyst/cobalt-oxide-halide",
+      "target": "scale:commons/us1625927a/species/cobalt-oxide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/50",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:7e796ca75be32545dabf36e0e2224e7848cfe2b8b212b299428d094ace654fc9 chars:140",
+            "passage": "us1625927a/p2/1",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/halide-better",
+      "target": "scale:commons/us1625927a/catalyst/oxide-oxide-halide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/51",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:7e796ca75be32545dabf36e0e2224e7848cfe2b8b212b299428d094ace654fc9 chars:140",
+            "passage": "us1625927a/p2/1",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/halide-better",
+      "target": "scale:commons/us1625927a/species/metallic-halide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/52",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:7a785edcd6c175b13cc302e2659badc49449c212b30c213701b83b84d5775528 chars:38",
+            "passage": "us1625927a/p1/3",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/general-conditions",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/53",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:7a785edcd6c175b13cc302e2659badc49449c212b30c213701b83b84d5775528 chars:38",
+            "passage": "us1625927a/p1/3",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/general-conditions",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/56",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:64ed410e76b89bd8ac399ee23b2a8970d53cbb3d83e83550643e4636793869a8 chars:89",
+            "passage": "us1625927a/p1/4",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/prior-types",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/57",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed716250949ae1b757e70f3cb1590054a258a3b8e7ef1c697e594137c2eda440 chars:144",
+            "passage": "us1625927a/p2/3",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/halide-amount",
+      "target": "scale:commons/us1625927a/catalyst/oxide-oxide-halide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/58",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed716250949ae1b757e70f3cb1590054a258a3b8e7ef1c697e594137c2eda440 chars:144",
+            "passage": "us1625927a/p2/3",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/halide-amount",
+      "target": "scale:commons/us1625927a/species/metallic-halide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/59",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d269598ce11ee17f494d87470a30f67c045e8c20c48f1908c16a6d5bd7259ef2 chars:114",
+            "passage": "us1625927a/p2/4",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/condition-effects",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/6",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:325d34ec56dea164956b76690ac5383ae12fce7061a83482a6acbefcfc1299c6 chars:113",
+            "passage": "us1625927a/p2/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625927a/catalyst/cobalt-oxide-halide",
+      "target": "scale:commons/us1625927a/species/metallic-halide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/60",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d269598ce11ee17f494d87470a30f67c045e8c20c48f1908c16a6d5bd7259ef2 chars:114",
+            "passage": "us1625927a/p2/4",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/condition-effects",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/61",
+      "type": "CONCLUDES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:6130f0be46bca86dbc9c32852db4fe12932dd0ce3f36bf8fd7278ce32f4384f7 chars:65",
+            "passage": "us1625927a/p2/4",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/test/example-1",
+      "target": "scale:commons/us1625927a/claim/condition-effects"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/62",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:79a70aa19c5bdb4477e5aba1dae3a879d992346397a1c95643dbe823b702ef0f chars:75",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/hypothesis/co-reacts-more-readily",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/63",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:79a70aa19c5bdb4477e5aba1dae3a879d992346397a1c95643dbe823b702ef0f chars:75",
+            "passage": "us1625927a/p2/5",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/hypothesis/co-reacts-more-readily",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/64",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:af8bab4ff31f17f928a6fbd99bd0883482b304f177b125d07c7cb6b2ba5c42f1 chars:77",
+            "passage": "us1625927a/p2/1",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/hypothesis/halide-promoter",
+      "target": "scale:commons/us1625927a/species/metallic-halide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/65",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:af8bab4ff31f17f928a6fbd99bd0883482b304f177b125d07c7cb6b2ba5c42f1 chars:77",
+            "passage": "us1625927a/p2/1",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/hypothesis/halide-promoter",
+      "target": "scale:commons/us1625927a/catalyst/oxide-oxide-halide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/66",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:af8bab4ff31f17f928a6fbd99bd0883482b304f177b125d07c7cb6b2ba5c42f1 chars:77",
+            "passage": "us1625927a/p2/1",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/hypothesis/halide-oxychloride",
+      "target": "scale:commons/us1625927a/species/metallic-halide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/67",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:af8bab4ff31f17f928a6fbd99bd0883482b304f177b125d07c7cb6b2ba5c42f1 chars:77",
+            "passage": "us1625927a/p2/1",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/hypothesis/halide-oxychloride",
+      "target": "scale:commons/us1625927a/catalyst/oxide-oxide-halide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/68",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:af8bab4ff31f17f928a6fbd99bd0883482b304f177b125d07c7cb6b2ba5c42f1 chars:77",
+            "passage": "us1625927a/p2/1",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/hypothesis/halide-reduced-to-metal",
+      "target": "scale:commons/us1625927a/species/metallic-halide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/69",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:af8bab4ff31f17f928a6fbd99bd0883482b304f177b125d07c7cb6b2ba5c42f1 chars:77",
+            "passage": "us1625927a/p2/1",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/hypothesis/halide-reduced-to-metal",
+      "target": "scale:commons/us1625927a/catalyst/oxide-oxide-halide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/7",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 5",
+            "note": "quote withheld: sha256:f8ef6d1d5e7f6e8ff31ce143ee04f98cf218467f91ab488c5de716491f6383a3 chars:90",
+            "passage": "us1625927a/p2/7",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625927a/catalyst/zno-cr-oxide-coo-zncl2",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/70",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:325d34ec56dea164956b76690ac5383ae12fce7061a83482a6acbefcfc1299c6 chars:113",
+            "passage": "us1625927a/p2/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-1",
+      "target": "scale:commons/us1625927a/catalyst/cobalt-oxide-halide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/71",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:afbd5b796c0e568f40ec9dd0d7575ce76b46aeef4f39930cc2e2e4b7f557293d chars:101",
+            "passage": "us1625927a/p2/6",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-2",
+      "target": "scale:commons/us1625927a/catalyst/cobalt-oxide-halide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/72",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:037c140855a5e8f520555cc171db3c3a809372291273f73ab7cda327ecd49f86 chars:93",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-3",
+      "target": "scale:commons/us1625927a/catalyst/cobalt-oxide-halide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/73",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 4",
+            "note": "quote withheld: sha256:688148db209459ce1d50df6b0b2396bb250c799d4648bdc2d9eb2e7615e49ccd chars:79",
+            "passage": "us1625927a/p2/7",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-4",
+      "target": "scale:commons/us1625927a/catalyst/cobalt-oxide-halide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/74",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 5",
+            "note": "quote withheld: sha256:f8ef6d1d5e7f6e8ff31ce143ee04f98cf218467f91ab488c5de716491f6383a3 chars:90",
+            "passage": "us1625927a/p2/7",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-5",
+      "target": "scale:commons/us1625927a/catalyst/zno-cr-oxide-coo-zncl2"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/75",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 6",
+            "note": "quote withheld: sha256:98be51fb4a0695589ccaff31d489418ff9fbe9ddae20d0399b7ab499a2a539b6 chars:35",
+            "passage": "us1625927a/p2/7",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-6",
+      "target": "scale:commons/us1625927a/catalyst/example-1"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/76",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:35e4fc35defc99967de78c5f4db75d018449993ba923c7ecf0dc158e803fc762 chars:167",
+            "passage": "us1625927a/p3/1",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-7",
+      "target": "scale:commons/us1625927a/catalyst/cobalt-oxide-halide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/77",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:35e4fc35defc99967de78c5f4db75d018449993ba923c7ecf0dc158e803fc762 chars:167",
+            "passage": "us1625927a/p3/1",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-7",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/78",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:35e4fc35defc99967de78c5f4db75d018449993ba923c7ecf0dc158e803fc762 chars:167",
+            "passage": "us1625927a/p3/1",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-7",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/79",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 8",
+            "note": "quote withheld: sha256:510cc2ae8a5d123b70129bb551557d636c6ffcb5264a9de199ddbd2d9d933308 chars:35",
+            "passage": "us1625927a/p3/1",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-8",
+      "target": "scale:commons/us1625927a/catalyst/cobalt-oxide-halide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/8",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 5",
+            "note": "quote withheld: sha256:f8ef6d1d5e7f6e8ff31ce143ee04f98cf218467f91ab488c5de716491f6383a3 chars:90",
+            "passage": "us1625927a/p2/7",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625927a/catalyst/zno-cr-oxide-coo-zncl2",
+      "target": "scale:commons/us1625927a/species/chromium-oxide"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/80",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 8",
+            "note": "quote withheld: sha256:510cc2ae8a5d123b70129bb551557d636c6ffcb5264a9de199ddbd2d9d933308 chars:35",
+            "passage": "us1625927a/p3/1",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-8",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/81",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 8",
+            "note": "quote withheld: sha256:510cc2ae8a5d123b70129bb551557d636c6ffcb5264a9de199ddbd2d9d933308 chars:35",
+            "passage": "us1625927a/p3/1",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-8",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/82",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 9",
+            "note": "quote withheld: sha256:c1b009723353b115b54faa9d294e6a8300b2675453d1906f3d0859abda3fc24e chars:30",
+            "passage": "us1625927a/p3/2",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-9",
+      "target": "scale:commons/us1625927a/catalyst/zno-cr-oxide-coo-zncl2"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/83",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 9",
+            "note": "quote withheld: sha256:c1b009723353b115b54faa9d294e6a8300b2675453d1906f3d0859abda3fc24e chars:30",
+            "passage": "us1625927a/p3/2",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-9",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/84",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 9",
+            "note": "quote withheld: sha256:c1b009723353b115b54faa9d294e6a8300b2675453d1906f3d0859abda3fc24e chars:30",
+            "passage": "us1625927a/p3/2",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1625927a/claim/patent-claim-9",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1625927a/link/9",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 5",
+            "note": "quote withheld: sha256:f8ef6d1d5e7f6e8ff31ce143ee04f98cf218467f91ab488c5de716491f6383a3 chars:90",
+            "passage": "us1625927a/p2/7",
+            "source": "scale:commons/source/us1625927a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1625927a/catalyst/zno-cr-oxide-coo-zncl2",
+      "target": "scale:commons/us1625927a/species/cobalt-oxide"
+    },
+    {
+      "id": "scale:commons/us1625927a/preparation/example-1/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example I",
+          "p. 2, col. 2, Example I"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/preparation/example-1",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/preparation/example-2/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/preparation/example-2",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/sample/example-1/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example I"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/sample/example-1",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/sample/example-2/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/sample/example-2",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/species/chromium-oxide/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/species/chromium-oxide",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/species/cobalt-hydrate/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example I"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/species/cobalt-hydrate",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/species/cobalt-oxide/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/species/cobalt-oxide",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/species/easily-reducible-metal-oxide/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/species/easily-reducible-metal-oxide",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/species/metallic-halide/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/species/metallic-halide",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/species/non-reducible-metal-oxide/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/species/non-reducible-metal-oxide",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/species/principal-metallic-oxide/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/species/principal-metallic-oxide",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/test/example-1/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 2, Example I",
+          "p. 2, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/test/example-1",
+      "target": "scale:commons/source/us1625927a"
+    },
+    {
+      "id": "scale:commons/us1625927a/test/example-2/reported-in/us1625927a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 2, Example II",
+          "p. 2, col. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1625927a/test/example-2",
+      "target": "scale:commons/source/us1625927a"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/us1625927a"
+}

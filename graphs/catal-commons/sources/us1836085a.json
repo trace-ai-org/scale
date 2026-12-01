@@ -1,0 +1,4485 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/source/us1836085a",
+      "label": "Source",
+      "props": {
+        "name": "Method for the simultaneous production of methyl alcohol and liquid &hellip;",
+        "kind": "patent",
+        "date_basis": "granted",
+        "description": "Published 1931-12-15 (grant date printed on the patent (agrees with the USPTO issue-year table)); in scope: before the 1966-01-01 cutoff. Text: 3 pages ocr (tesseract 5.5.3 (eng, 300 dpi, 2 columns)). Text not redistributed.",
+        "identifiers": {
+          "patent": "US1836085A"
+        },
+        "licence": "US patent; not subject to copyright",
+        "origin": "curated",
+        "published_on": "1931-12-15",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "Method for the simultaneous production of methyl alcohol and liquid &hellip;",
+        "url": "https://patents.google.com/patent/US1836085A",
+        "year": 1931
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/catalyst/example-1",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example 1: zinc oxide + chromium oxide from reduced agglomerated basic zinc chromate",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:b339f4aabe5cee1211ecfe75508b19a80425c4f9ab571a9c6019fc5211e2bd11 chars:119",
+            "passage": "us1836085a/p1/5",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "generality": "particular"
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/catalyst/example-2",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example 2: basic zinc chromate grains, reduced in the reaction chamber",
+        "catalyst_family": "not_reported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "'zine' = zinc; quote withheld: sha256:8396b9361f295c0ae809f5b5695d50937fca1b4ecc926290a4f9b99902219b5a chars:169",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:d04f800e0927ae495ee68f2cbf6e61eb9314388ec9d149d374fe762d17cffdbc chars:108",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "generality": "particular"
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/catalyst/methanol-forming-catalyzer",
+      "label": "Catalyst",
+      "props": {
+        "name": "methanol-forming catalyzer (generic)",
+        "catalyst_family": "not_reported",
+        "description": "the catalyzers most suitable for synthesizing oxygen-containing organic compounds from hydrogen and carbon monoxide, which also polymerize and hydrogenate the aromatic and nonsaturated hydrocarbons",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues 'taining oxygen, are at the same time those by means of which the aromatic hydrocarbons and the nonsaturated hydrocarbons can be polymerized (or condensed) and combined with hydrogen'; quote withheld: sha256:0669e8a57ec0470a941ff002911c233bb003e581185619651561b745f8a72d03 chars:142",
+            "passage": "us1836085a/p1/2",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b8fa619d2de4199741488b3686000c097a85d1cc98d5540a7efc20137387fa3d chars:142",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/coal-gas-use",
+      "label": "Claim",
+      "props": {
+        "name": "coal distillation gas can be used directly as additional hydrogen source",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'120' is a line number; quote withheld: sha256:2fe827f7d6092c2cd27a4b13c5385eee113fd36597b49d89b8833b7f587647d2 chars:165",
+            "passage": "us1836085a/p2/8",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The invention permits directly using coal distillation gas, after only tars and ammonia have been eliminated, as an additional source of hydrogen to be added to water gas for methanol synthesis gas mixtures."
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/hydrocarbon-fuel",
+      "label": "Claim",
+      "props": {
+        "name": "the hydrocarbon layer is an excellent engine fuel",
+        "claim_kind": "finding",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:dc2d72623def796d3d5631fce3c8a685d533470f38a2397355745d01d4e9c0bd chars:84",
+            "passage": "us1836085a/p2/3",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The hydrocarbon upper layer of the 2nd example, simply filtered, constitutes an excellent fuel for internal combustion engines such as aeroplane or motor vehicle engines."
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/hydrocarbons-not-prejudicial",
+      "label": "Claim",
+      "props": {
+        "name": "unsaturated and aromatic hydrocarbons do not harm and seem to further methanol synthesis",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'20' is a line number; quote withheld: sha256:71f14143339e24d081fbbc823a99c700814c0418c4628f1dafd6c84a3cf95125 chars:116",
+            "passage": "us1836085a/p1/2",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues 'cial for the direct catalytic combination of carbon monoxide and hydrogen into methanol'; quote withheld: sha256:8b5cd1fd12e6e389fcfc4d5e4ab9941ee2084b97e67c8eccd2942f1eea61f308 chars:38",
+            "passage": "us1836085a/p1/2",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'armatic' = aromatic; quote withheld: sha256:0b1ad3477de67c15663365cad6a29743ca3d2c41b9814670eed5a58f35ef0da1 chars:105",
+            "passage": "us1836085a/p1/1",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Nonsaturated or aromatic hydrocarbons present in industrial gas mixtures such as coal distillation gas, or purposely added, are not prejudicial to the direct catalytic combination of carbon monoxide and hydrogen into methanol, and even seem to further it."
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/invention",
+      "label": "Claim",
+      "props": {
+        "name": "invention: methanol synthesis from a gas containing unsaturated or aromatic hydrocarbons",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'&' is the line number 55; quote withheld: sha256:0d3b773b350ea010a38c49a852bc3cb502bfcc72ca4e762db0ae945bab1d8917 chars:206",
+            "passage": "us1836085a/p1/4",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'60' is a line number; quote withheld: sha256:36bc62357a13a140a08d0c83888674885fa5904ab118d74380a765a6641888a6 chars:84",
+            "passage": "us1836085a/p1/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The invention consists in using, for synthesizing methyl alcohol by catalytic action under pressure on carbon oxides and hydrogen, a gas mixture that also contains nonsaturated hydrocarbons (ethylene, acetylene or homologues) or aromatic hydrocarbons (benzene, toluene), coming from the source of the gas or purposely added."
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/liquid-product-use",
+      "label": "Claim",
+      "props": {
+        "name": "the condensed product is slightly hydrated methanol with hydrocarbons in solution",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:06e5ba75030d6e76d609e1f56769c10439d5881d04e635f1af30779652caf7e7 chars:138",
+            "passage": "us1836085a/p2/8",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The liquid condensed under pressure consists of slightly hydrated methanol with hydrocarbons in solution; it may be used without further treatment for heating or carburetion, or the hydrocarbons are separated by decantation after adding water and the methanol distilled."
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/low-h2-operation",
+      "label": "Claim",
+      "props": {
+        "name": "operation continues until hydrogen is reduced to 4-5%",
+        "claim_kind": "conclusion",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 1st example",
+            "note": "'1s' = is; quote withheld: sha256:d34f09921873aaa933f7295ae9cb4ca24f82b4bfe6d398ce0cee50d19b40bdf0 chars:128",
+            "passage": "us1836085a/p2/1",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, 1st example",
+            "note": "line numbers '15' and '20' removed; quote withheld: sha256:f045a6f394bb1b6c484e7b420fd5f34da789b7d8e876dd6e868b2cb1d5a633cc chars:154",
+            "passage": "us1836085a/p2/1",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "inference_type": "observational",
+        "statement": "Toward the end of the 1st example the methanol production is scarcely reduced while the hydrogen partial pressure is hardly over 34 atm, so at a total pressure of 800-1000 atm the operation can be continued with satisfactory output until the hydrogen in the mixture is reduced to 4 or 5 per cent."
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/methane-consumed",
+      "label": "Claim",
+      "props": {
+        "name": "more than 25% of the methane enters the reaction",
+        "claim_kind": "conclusion",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:bb54f2c0eb3fcbe480944a9f81f3c2084d453a7c6c51cda6f5e01e26b1dd2dcd chars:67",
+            "passage": "us1836085a/p1/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "inference_type": "observational",
+        "statement": "From the relative changes of methane and nitrogen (the latter inert) in the 1st example, more than 25 per cent of the methane enters into the reaction to furnish part of the liquid products, so methane can be utilized for liquid carbon compounds."
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/methane-recycle",
+      "label": "Claim",
+      "props": {
+        "name": "methane from the residual gas is liquefied, partially burned with oxygen and recycled",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'85' is a line number; quote withheld: sha256:f02235f2e8e9ce3523d0213b4fb41e00f877b587171eda5c39a1aa1c3ad8714f chars:78",
+            "passage": "us1836085a/p2/6",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'20' is an OCR reading of the line number 90; quote withheld: sha256:20f22f6aa1e06badf5e2ab04724e8a69a7727bd9192741a3f79f619c35bb22a0 chars:136",
+            "passage": "us1836085a/p2/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "partial combustion as stated in the copending application Serial No. 84,772",
+        "scope": "the first example",
+        "statement": "After the synthesis the residual gas is expanded to liquefy its methane, which is partially burned with practically pure oxygen to give a mixture of substantially 3 volumes of hydrogen to 2 volumes of carbon monoxide that is added to the original gas mixture; hydrogen separated from the rest is also added."
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/no-carbon-deposit",
+      "label": "Claim",
+      "props": {
+        "name": "no carbon deposit after several days on ethylene-rich gas",
+        "claim_kind": "finding",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:f1305af6e6802e0a6c9fe81afbe320449eec75a7b4ace3683a4be2480c72780e chars:71",
+            "passage": "us1836085a/p2/4",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:0285ca18ea51bdffe0def1b02729317f1518a80f6c3b2b050419d4b98caf4c5c chars:36",
+            "passage": "us1836085a/p2/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "inference_type": "observational",
+        "statement": "Even after continuous operation for several days on the ethylene-rich gas of the 2nd example, no carbon deposit forms on the catalyzer or in the reaction chamber."
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/patent-claim-1",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 1",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 1",
+            "note": "quote withheld: sha256:71fccfc141175e2a4131011007f825cbf15ce3581a75ede84f7c506bf4746522 chars:140",
+            "passage": "us1836085a/p3/1",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 1: in a method for the simultaneous production of methanol and liquid hydrocarbons, subjecting a gas mixture containing hydrogen, carbon oxides and unsaturated hydrocarbons to a methanol-forming catalyzer under pressure and temperature known to be suitable for methanol synthesis."
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/patent-claim-2",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 2",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 2",
+            "note": "quote withheld: sha256:cc56ad24646b1898c699cfeb20ca097e3f45ce54dc69eb9617bd0d7ebdc99897 chars:105",
+            "passage": "us1836085a/p3/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 2: in a method for the simultaneous production of methanol and liquid hydrocarbons, subjecting a gas mixture containing hydrogen, carbon oxides and aromatic hydrocarbons to a methanol-forming catalyzer under pressure and temperature known to be suitable for methanol synthesis."
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/patent-claim-3",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 3",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 3",
+            "note": "quote withheld: sha256:5da0c44369bb30a5d6f53fe8d69ea312369e3825360da15a68ad32cafe5ac923 chars:109",
+            "passage": "us1836085a/p3/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 3: in a method for the simultaneous production of methanol and liquid hydrocarbons, subjecting a gas mixture containing hydrogen, carbon oxides, unsaturated and aromatic hydrocarbons to a methanol-forming catalyzer under pressure and temperature known to be suitable for methanol synthesis."
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/patent-claim-4",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 4",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 4",
+            "note": "quote withheld: sha256:3550fc7c43be12167433c1561a240f85f021dd667645d7b7f25a8186e968fd36 chars:129",
+            "passage": "us1836085a/p3/3",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 4: in a method for the simultaneous production of methanol and liquid hydrocarbons, mixing a gas containing hydrogen and carbon oxides with a gas containing gaseous unsaturated hydrocarbons, then subjecting the mixture to a methanol-forming catalyst under suitable pressure and temperature."
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/patent-claim-5",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 5",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 5",
+            "note": "quote withheld: sha256:2ac9d9106adcba55ef7a1de20490e4954fdf347afd1627a326dc55a79e11fe43 chars:41",
+            "passage": "us1836085a/p3/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 5: in a method for the simultaneous production of methanol and liquid hydrocarbons, mixing a gas containing hydrogen and carbon oxides with an industrial coal distillation gas still containing its unsaturated and aromatic hydrocarbons, then subjecting the mixture to a methanol-forming catalyst under suitable pressure and temperature."
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/patent-claim-6",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 6",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 6",
+            "note": "quote withheld: sha256:72a75cf3488e6e76209a3436286fbfbfe7f39699f1a984cdeddaba328da8b17c chars:112",
+            "passage": "us1836085a/p3/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 6: in a method for the simultaneous production of methanol and liquid hydrocarbons, subjecting a mixture of water gas and unsaturated hydrocarbons to a methanol-forming catalyst under suitable pressure and temperature."
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/patent-claim-7",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 7",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:0848bb4439b529af179a1a12ff9397fa2d4c7a6055aa52c749d7a22eee0df9f8 chars:111",
+            "passage": "us1836085a/p3/5",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 7: in a method for the simultaneous production of methanol and liquid hydrocarbons, subjecting a gas mixture of equal parts by volume of water gas and coke oven gas of normal industrial composition to a methanol-forming catalyst under suitable pressure and temperature."
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/patent-claim-8",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 8",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 8",
+            "note": "quote withheld: sha256:5a7a35de37ec16cafcd85ed6e0b96523ac91b5be7e200ea8f5e65a0dcf6a28f8 chars:140",
+            "passage": "us1836085a/p3/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Claim 8: in a method for the simultaneous production of methanol and liquid hydrocarbons, mixing an initial hydrogen/carbon oxides gas with a gas containing unsaturated hydrocarbons, passing it several times over a methanol-forming catalyst, condensing the methane of the residual gas, partially burning it to carbon monoxide and hydrogen, and substituting these and the gas remaining after methane condensation for the initial gas mixture."
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/prior-art-remove-hydrocarbons",
+      "label": "Claim",
+      "props": {
+        "name": "prior view: unsaturated and aromatic hydrocarbons had to be removed",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues after the line number '10': 'hydrocarbons should be eliminated from the gaseous mixture'; quote withheld: sha256:5737692ff412f5f2b375c39c4cef67054828cb1815b805b8551afe32e125431b chars:71",
+            "passage": "us1836085a/p1/1",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:f280d4ff0799577caa4780100d54d008aac714d32bdf1c3690a36dfcdd068804 chars:115",
+            "passage": "us1836085a/p1/1",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b263cf54a0a2575ef5928aa724c46f825576107972b2b43b416414c3391c9dd9 chars:125",
+            "passage": "us1836085a/p1/1",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "prior view the patent argues against; not a finding of this patent",
+        "statement": "It has been thought heretofore that the nonsaturated and the aromatic hydrocarbons should be eliminated from the gaseous mixture before submitting it to the catalyzer, while small amounts of saturated hydrocarbons such as methane may be admitted."
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/same-catalysts",
+      "label": "Claim",
+      "props": {
+        "name": "the best methanol catalysts also polymerize and hydrogenate the hydrocarbons",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues 'taining oxygen, are at the same time those by means of which the aromatic hydrocarbons and the nonsaturated hydrocarbons can be polymerized (or condensed) and combined with hydrogen'; quote withheld: sha256:0669e8a57ec0470a941ff002911c233bb003e581185619651561b745f8a72d03 chars:142",
+            "passage": "us1836085a/p1/2",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b8fa619d2de4199741488b3686000c097a85d1cc98d5540a7efc20137387fa3d chars:142",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The catalyzers most suitable for the synthetic combination of hydrogen with carbon monoxide into oxygen-containing organic compounds are at the same time those by which the aromatic and nonsaturated hydrocarbons can be polymerized (or condensed) and combined with hydrogen in the most practical manner."
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/simultaneous-output",
+      "label": "Claim",
+      "props": {
+        "name": "simultaneous reactions give output equal or superior to separate operation",
+        "claim_kind": "comparison",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues on the next column: 'reactions of one class separately and independently'; quote withheld: sha256:11684e49b4371abb255a79a61fbd03dc080578fd20a39afe59a76be34c0fb76f chars:149",
+            "passage": "us1836085a/p1/3",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The two classes of reactions take place simultaneously and independently without being detrimental to each other; the output of each is equal, and even superior, to what could be obtained by carrying out the reactions of one class separately in the most favorable conditions for each."
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/feed/example-1",
+      "label": "Feed",
+      "props": {
+        "name": "Example 1 gas: equal parts Paris city gas and industrial water gas",
+        "description": "equal parts of Paris city gas as commonly used and industrial water gas; the reacted part is periodically replaced by initial gas mixture",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "'65' is a line number; 'obtamed' = obtained; quote withheld: sha256:e6bc5196f7b70ea7a7b39561e5979d6aba6b695ecc6466611d7236cb82d1b913 chars:138",
+            "passage": "us1836085a/p1/5",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, 1st example, initial gas composition",
+            "note": "transcription withheld: sha256:8368f0cd0c73791ab9902efeb11badb04a3fd004352f866cc09b15a12c851ba4 chars:133",
+            "reading": "vision_ocr",
+            "region": [
+              0.41,
+              0.522,
+              0.8,
+              0.57
+            ],
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "generality": "particular",
+        "scope": "composition in per cent; basis not stated"
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/feed/example-2",
+      "label": "Feed",
+      "props": {
+        "name": "Example 2 gas: water gas with added ethylene and hydrogen",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, 2nd example, gas composition",
+            "note": "transcription withheld: sha256:be363999eb63643a0230fc72aeb2321937995eb8d4b059bc288651b18d32c7cd chars:141",
+            "reading": "vision_ocr",
+            "region": [
+              0.2,
+              0.378,
+              0.575,
+              0.435
+            ],
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:b8e7b0b5af2747d0d5f090f926b6532edcfc9ef7468db0b6d5d12e5861108d51 chars:116",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "generality": "particular",
+        "scope": "composition by volume"
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/hypothesis/methane-use-pressure",
+      "label": "Hypothesis",
+      "props": {
+        "name": "methane utilization likely increased at higher total pressure",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 1st example",
+            "note": "'5' is a line number; quote withheld: sha256:23bedb836a0d13b456807c9e311bb118196304ac0e2786dc4c27af8293f377ee chars:118",
+            "passage": "us1836085a/p2/1",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "hypothesis_kind": "causal",
+        "hypothesis_status": "proposed",
+        "statement": "The utilization of methane could likely be increased by continuing the operation under an increased total pressure."
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/preparation/example-1",
+      "label": "Preparation",
+      "props": {
+        "name": "agglomeration of basic chromate of zinc",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:b339f4aabe5cee1211ecfe75508b19a80425c4f9ab571a9c6019fc5211e2bd11 chars:119",
+            "passage": "us1836085a/p1/5",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "method": "agglomeration of basic chromate of zinc",
+        "steps": [
+          "agglomerated basic chromate of zinc"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/preparation/example-2",
+      "label": "Preparation",
+      "props": {
+        "name": "agglomeration of basic zinc chromate into grains",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "'zine' = zinc; quote withheld: sha256:8396b9361f295c0ae809f5b5695d50937fca1b4ecc926290a4f9b99902219b5a chars:169",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "method": "basic chromate of zinc formed into grains by agglomeration"
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/reaction/unsaturated-hydrocarbon-polymerization-hydrogenation",
+      "label": "Reaction",
+      "props": {
+        "name": "polymerization (condensation) and hydrogenation of nonsaturated hydrocarbons to liquid hydrocarbons",
+        "description": "the nonsaturated hydrocarbons are polymerized (or condensed) while partially combining with hydrogen and transformed into nearly saturated liquid hydrocarbons",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues 'drocarbons which are nearly entirely saturated'; quote withheld: sha256:138b0dde02a69648ade53125128fbac7c624862f026590ae75b87440897f145a chars:118",
+            "passage": "us1836085a/p1/2",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b8fa619d2de4199741488b3686000c097a85d1cc98d5540a7efc20137387fa3d chars:142",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/reactor/closed-circuit",
+      "label": "Reactor",
+      "props": {
+        "name": "closed-circuit reaction chamber with condensation under pressure",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 1, 1st example",
+            "note": "transcription withheld: sha256:84ea3807dfe74831f922d8d115b0bfb70a190f2276eea7dc2876aa4a9fbbddd3 chars:110; second_reading withheld: sha256:5ce8b171832d675bfeb8dc42afa163dd7ffba4b64c06f2b540419903f2d8b8b3 chars:177",
+            "reading": "vision_ocr",
+            "region": [
+              0.41,
+              0.585,
+              0.8,
+              0.62
+            ],
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:a253a6511b5bb2483a33a13c99e5648f8aa1d928dc464d78211287eb6a8ebd4c chars:63",
+            "passage": "us1836085a/p1/5",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "'zine' = zinc; quote withheld: sha256:8396b9361f295c0ae809f5b5695d50937fca1b4ecc926290a4f9b99902219b5a chars:169",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "reactor_kind": "circulating"
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/sample/example-1",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Example 1 catalyzer charge",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:b339f4aabe5cee1211ecfe75508b19a80425c4f9ab571a9c6019fc5211e2bd11 chars:119",
+            "passage": "us1836085a/p1/5",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "preparation_status": "prepared",
+        "sample_kind": "batch"
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/sample/example-2",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Example 2 catalytic mass (agglomerated grains)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "'zine' = zinc; quote withheld: sha256:8396b9361f295c0ae809f5b5695d50937fca1b4ecc926290a4f9b99902219b5a chars:169",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "preparation_status": "prepared",
+        "sample_kind": "granules"
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/species/aldehydes-higher-alcohols",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "aldehydes or higher alcohols",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:e7a0ff668bca32454a984f2917fc394ffea90316668a9bdc92600c5498c82b03 chars:93",
+            "passage": "us1836085a/p2/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "generality": "kind",
+        "species_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/species/aromatic-hydrocarbons",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "aromatic hydrocarbons (benzene, toluene ...)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'60' is a line number; quote withheld: sha256:36bc62357a13a140a08d0c83888674885fa5904ab118d74380a765a6641888a6 chars:84",
+            "passage": "us1836085a/p1/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "generality": "kind",
+        "species_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/species/basic-zinc-chromate",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "basic chromate of zinc",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:b339f4aabe5cee1211ecfe75508b19a80425c4f9ab571a9c6019fc5211e2bd11 chars:119",
+            "passage": "us1836085a/p1/5",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "'zine' = zinc; quote withheld: sha256:8396b9361f295c0ae809f5b5695d50937fca1b4ecc926290a4f9b99902219b5a chars:169",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "note": "composition not stated"
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/species/chromium-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "chromium oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:b339f4aabe5cee1211ecfe75508b19a80425c4f9ab571a9c6019fc5211e2bd11 chars:119",
+            "passage": "us1836085a/p1/5",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "note": "oxidation state not stated"
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/species/liquid-hydrocarbons",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "liquid hydrocarbons (nearly entirely saturated)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues 'drocarbons which are nearly entirely saturated'; quote withheld: sha256:138b0dde02a69648ade53125128fbac7c624862f026590ae75b87440897f145a chars:118",
+            "passage": "us1836085a/p1/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "generality": "kind",
+        "species_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/species/nonsaturated-hydrocarbons",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "nonsaturated hydrocarbons (ethylene, acetylene or homologous compounds)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'60' is a line number; quote withheld: sha256:36bc62357a13a140a08d0c83888674885fa5904ab118d74380a765a6641888a6 chars:84",
+            "passage": "us1836085a/p1/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "generality": "kind",
+        "species_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/test/example-1",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "1st example: city gas + water gas over reduced basic zinc chromate, 300 °C, closed circuit 8 h",
+        "conditions": {
+          "operation": {
+            "status": "present",
+            "text_value": "closed circuit; reacted gas periodically replaced by initial gas; liquid condensed while maintaining the pressure"
+          }
+        },
+        "description": "the condensate is a homogeneous liquid that separates on dilution with water into a hydrocarbon upper layer and practically pure methanol diluted with water",
+        "driving_forces": [
+          "thermo"
+        ],
+        "duration": {
+          "status": "present",
+          "as_reported": "eight hours",
+          "unit": "h",
+          "value": 8
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 1, 1st example",
+            "note": "transcription withheld: sha256:84ea3807dfe74831f922d8d115b0bfb70a190f2276eea7dc2876aa4a9fbbddd3 chars:110; second_reading withheld: sha256:5ce8b171832d675bfeb8dc42afa163dd7ffba4b64c06f2b540419903f2d8b8b3 chars:177",
+            "reading": "vision_ocr",
+            "region": [
+              0.41,
+              0.585,
+              0.8,
+              0.62
+            ],
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:a253a6511b5bb2483a33a13c99e5648f8aa1d928dc464d78211287eb6a8ebd4c chars:63",
+            "passage": "us1836085a/p1/5",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:b339f4aabe5cee1211ecfe75508b19a80425c4f9ab571a9c6019fc5211e2bd11 chars:119",
+            "passage": "us1836085a/p1/5",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, 1st example",
+            "note": "transcription withheld: sha256:835a3baa5c0a11806ade0420e76042fc1e4cc6fcf90ef75c79e5f158ccfb3f63 chars:74",
+            "reading": "vision_ocr",
+            "region": [
+              0.41,
+              0.757,
+              0.8,
+              0.785
+            ],
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:65449d47cb6261d9e0b58a2479e269d7f6cdf7ce73d6fa5509d0d5d7d423d4d7 chars:74",
+            "passage": "us1836085a/p1/6",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, 1st example, final gas composition",
+            "note": "transcription withheld: sha256:3a4f55ebef07ecd562cfc2612c6bf6108b99d00b94eaea9984c925e6f7a218ac chars:132",
+            "reading": "vision_ocr",
+            "region": [
+              0.41,
+              0.822,
+              0.8,
+              0.87
+            ],
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, 1st example",
+            "note": "quote withheld: sha256:2b1c1d63232b9217348d19c710bebf59e8d869513b7379199f13d6a132d2987c chars:87",
+            "passage": "us1836085a/p2/1",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:10fad44400bfb9b86b405f261e55af7587eab6a29df65b35fb6f2d45957ebb5d chars:65",
+            "passage": "us1836085a/p1/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "pressure": {
+          "status": "present",
+          "as_reported": "150–250 atm.",
+          "lower": 150,
+          "note": "corrected 2026-09-29 from 150-950: the page image prints 150–250 (OCR text '150- 950'); the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "atm",
+          "upper": 250
+        },
+        "results": {
+          "final_gas_c2_hydrocarbon": {
+            "status": "present",
+            "as_reported": "C₂H₄, 2.2 per cent",
+            "note": "the page image prints C₂H₄ (ethylene); OCR text 'C2Hy'",
+            "unit": "%",
+            "value": 2.2
+          },
+          "final_gas_ch4": {
+            "status": "present",
+            "as_reported": "CH,, 27.3 per cent",
+            "unit": "%",
+            "value": 27.3
+          },
+          "final_gas_co": {
+            "status": "present",
+            "as_reported": "CO, 27.2 per cent",
+            "unit": "%",
+            "value": 27.2
+          },
+          "final_gas_co2": {
+            "status": "present",
+            "as_reported": "CO., 1.2 per cent",
+            "unit": "%",
+            "value": 1.2
+          },
+          "final_gas_h2": {
+            "status": "present",
+            "as_reported": "Hz, 16.7 per cent",
+            "unit": "%",
+            "value": 16.7
+          },
+          "final_gas_n2": {
+            "status": "present",
+            "as_reported": "N., 25.4 per cent",
+            "unit": "%",
+            "value": 25.4
+          },
+          "final_gas_o2": {
+            "status": "present",
+            "as_reported": "Oz, 0 per cent",
+            "unit": "%",
+            "value": 0
+          },
+          "h2_partial_pressure_last_hour": {
+            "status": "present",
+            "as_reported": "hardly over 34 atm",
+            "bound": "upper",
+            "note": "during the last hour of operation, while methanol production is scarcely reduced",
+            "unit": "atm",
+            "value": 34
+          },
+          "hydrocarbon_layer_fraction_of_liquid": {
+            "status": "present",
+            "as_reported": "some 2.5 per cent of the total amount",
+            "note": "upper layer of the condensate after dilution with water; corrected 2026-09-29 from 9.5: the page image prints 2.5 (OCR text '9.5')",
+            "qualifier": "approximate",
+            "unit": "%",
+            "value": 2.5
+          },
+          "methane_reacted": {
+            "status": "present",
+            "as_reported": "more than 25 per cent of the ~ methane enters into the reaction",
+            "bound": "lower",
+            "note": "deduced by the patentee from the methane and nitrogen changes",
+            "unit": "%",
+            "value": 25
+          }
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "300 degrees C.",
+          "unit": "°C",
+          "value": 300
+        },
+        "temperature_measured_at": "not_reported",
+        "test_kind": "activity",
+        "test_label": "1st example"
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/test/example-2",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "2nd example: ethylene-enriched water gas over reduced basic zinc chromate, about 300 °C, 150-200 atm",
+        "description": "liquid separates into an upper layer solely of hydrocarbons (fluorescent, a motor fuel when filtered) and a lower layer of practically pure methyl alcohol with traces of hydrocarbons and very small quantities of aldehydes or higher alcohols; gas composition in ethylene, hydrogen and CO does not change appreciably with make-up; very small quantities of saturated gaseous hydrocarbons, chiefly ethane",
+        "driving_forces": [
+          "thermo"
+        ],
+        "duration": {
+          "status": "present",
+          "as_reported": "continuous operation for sev- eral days",
+          "text_value": "several days",
+          "unit": "d"
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "'zine' = zinc; quote withheld: sha256:8396b9361f295c0ae809f5b5695d50937fca1b4ecc926290a4f9b99902219b5a chars:169",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:2f988d3f6eb17573b90386dcb94afc06b8499faa275e8452927562b15e1e9ae9 chars:65",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "agreement": "no_ocr",
+            "locator": "p. 2, 2nd example",
+            "note": "transcription withheld: sha256:cae4429a2c2c221e5df215c22dbf32bb51e24e081a2a78ca38f8141958975035 chars:36; second_reading withheld: sha256:5b3ad8e96c150564be43c0a00ac6d984b5fb5439daccd4ebe0d1334b95e0c489 chars:108",
+            "reading": "vision_ocr",
+            "region": [
+              0.2,
+              0.59,
+              0.58,
+              0.615
+            ],
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:7726b2b09c088dde967a9388355425d65fc75baf292f5247de0cbfbc28d343c4 chars:65",
+            "passage": "us1836085a/p2/3",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:ae7bd6fd4f4ad1aeb0034bbbe7bc07435f77445858c43b8d5b443c8a958a864a chars:157",
+            "passage": "us1836085a/p2/3",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:f1305af6e6802e0a6c9fe81afbe320449eec75a7b4ace3683a4be2480c72780e chars:71",
+            "passage": "us1836085a/p2/4",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:d43b14d1dfc718f7fccc4ce67a45ab7b2de7049d3622c472e7a39f40108471e6 chars:38",
+            "passage": "us1836085a/p2/3",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "pressure": {
+          "status": "present",
+          "as_reported": "150-200 atmospheres",
+          "lower": 150,
+          "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "atm",
+          "upper": 200
+        },
+        "results": {
+          "carbon_deposit": {
+            "status": "present",
+            "as_reported": "no carbon deposit is formed upon the catalyzer nor in the reaction chamber",
+            "boolean_value": false
+          },
+          "hydrocarbon_layer_fraction_of_liquid": {
+            "status": "present",
+            "as_reported": "about ¼ of the total amount of the liquid",
+            "note": "added 2026-09-29: the page image prints the fraction ¼ (OCR text '14'); upper hydrocarbon layer of the condensed liquid",
+            "qualifier": "approximate",
+            "unit": "1",
+            "value": 0.25
+          },
+          "hydrocarbon_layer_specific_gravity": {
+            "status": "present",
+            "as_reported": "0.735 at 15 degrees C.",
+            "note": "at 15 °C",
+            "unit": "1",
+            "value": 0.735
+          },
+          "methanol_layer_distillation_range": {
+            "status": "present",
+            "as_reported": "between 66 and 68 degrees C.",
+            "lower": 66,
+            "note": "almost entirely distilled over",
+            "qualifier": "approximate",
+            "unit": "°C",
+            "upper": 68
+          },
+          "methanol_layer_specific_gravity": {
+            "status": "present",
+            "as_reported": "0.805 at 15 degrees C.",
+            "note": "at 15 °C",
+            "unit": "1",
+            "value": 0.805
+          }
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "about 300 degrees C.",
+          "note": "temperature of the reaction chamber",
+          "qualifier": "approximate",
+          "unit": "°C",
+          "value": 300
+        },
+        "temperature_measured_at": "not_reported",
+        "test_kind": "activity",
+        "test_label": "2nd example"
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/treatment/example-1-reduction",
+      "label": "Treatment",
+      "props": {
+        "name": "reduction of agglomerated basic zinc chromate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:b339f4aabe5cee1211ecfe75508b19a80425c4f9ab571a9c6019fc5211e2bd11 chars:119",
+            "passage": "us1836085a/p1/5",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "note": "reducing agent, temperature and place not stated in the 1st example",
+        "treatment_kind": "reduction"
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/treatment/example-2-reduction",
+      "label": "Treatment",
+      "props": {
+        "name": "preliminary reduction in the reaction chamber",
+        "atmosphere": "a current of pure hydrogen or the gas mixture to be treated",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:d04f800e0927ae495ee68f2cbf6e61eb9314388ec9d149d374fe762d17cffdbc chars:108",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "treatment_kind": "reduction"
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/unit/hydrogen-separation",
+      "label": "ProcessUnit",
+      "props": {
+        "name": "separation of hydrogen from the non-liquefied residual gas (hydrogen, nitrogen, carbon monoxide)",
+        "design_status": "not_reported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'100' is a line number; quote withheld: sha256:60021c64a13cebfb02d6b4ff5a44c90a93974336a654f069996194a334518345 chars:184",
+            "passage": "us1836085a/p2/7",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a4ef1e833f9cd8314f1527add0815d81ae6de3b9a48e7af29a749d380d3fc5c7 chars:64",
+            "passage": "us1836085a/p2/7",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "note": "the patent describes this step as the continuation of the first example, 'by any known process' or 'by means known per se', without a design and without saying it was carried out",
+        "unit_kind": "separator"
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/unit/methane-liquefaction",
+      "label": "ProcessUnit",
+      "props": {
+        "name": "liquefaction of the methane of the residual gas by expansion with production of cold",
+        "design_status": "not_reported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'©' is OCR noise; quote withheld: sha256:63c211436d69d9eba86a8c913d2051b09aa7a0d38538e8a4b2a8e9749b11a120 chars:181",
+            "passage": "us1836085a/p2/5",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "note": "the patent describes this step as the continuation of the first example, 'by any known process' or 'by means known per se', without a design and without saying it was carried out",
+        "unit_kind": "separator"
+      }
+    },
+    {
+      "id": "scale:commons/us1836085a/unit/methane-partial-combustion",
+      "label": "ProcessUnit",
+      "props": {
+        "name": "partial combustion of the separated methane with practically pure oxygen",
+        "design_status": "not_reported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'85' is a line number; quote withheld: sha256:f02235f2e8e9ce3523d0213b4fb41e00f877b587171eda5c39a1aa1c3ad8714f chars:78",
+            "passage": "us1836085a/p2/6",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'20' is an OCR reading of the line number 90; quote withheld: sha256:6a1da78f0d04d74375b68a9ba6f77328ca245f4d2f5ed1e362f4215eae87218b chars:138",
+            "passage": "us1836085a/p2/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "note": "the patent describes this step as the continuation of the first example, 'by any known process' or 'by means known per se', without a design and without saying it was carried out; the partial combustion is as stated in the copending application Serial No. 84,772",
+        "specifications": {
+          "product_composition": {
+            "status": "present",
+            "as_reported": "substantially 3 volumes of hydrogen for 2 volumes of carbon monoxide",
+            "basis": "volumes in the product mixture",
+            "qualifier": "approximate",
+            "text_value": "3 volumes of hydrogen for 2 volumes of carbon monoxide"
+          }
+        },
+        "unit_kind": "other"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/reaction/co-hydrogenation-to-methanol/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/source/us1836085a/assignee",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "role": "assignee"
+      },
+      "source": "scale:commons/source/us1836085a",
+      "target": "scale:commons/institution/patart-georges"
+    },
+    {
+      "id": "scale:commons/us1836085a/catalyst/example-1/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, 1st example"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/catalyst/example-1",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/catalyst/example-2/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, 2nd example"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/catalyst/example-2",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/catalyst/methanol-forming-catalyzer/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/catalyst/methanol-forming-catalyzer",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/coal-gas-use/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/claim/coal-gas-use",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/hydrocarbon-fuel/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, 2nd example"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/claim/hydrocarbon-fuel",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/hydrocarbons-not-prejudicial/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/claim/hydrocarbons-not-prejudicial",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/invention/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/claim/invention",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/liquid-product-use/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/claim/liquid-product-use",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/low-h2-operation/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, 1st example"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/claim/low-h2-operation",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/methane-consumed/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, 1st example"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/claim/methane-consumed",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/methane-recycle/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/claim/methane-recycle",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/no-carbon-deposit/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, 2nd example"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/claim/no-carbon-deposit",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/patent-claim-1/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-1",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/patent-claim-2/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-2",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/patent-claim-3/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-3",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/patent-claim-4/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-4",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/patent-claim-5/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-5",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/patent-claim-6/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-6",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/patent-claim-7/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 7"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-7",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/patent-claim-8/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 8"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-8",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/prior-art-remove-hydrocarbons/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/claim/prior-art-remove-hydrocarbons",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/same-catalysts/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/claim/same-catalysts",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/claim/simultaneous-output/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/claim/simultaneous-output",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/feed/example-1/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, 1st example",
+          "p. 1, 1st example, initial gas composition"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/feed/example-1",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/feed/example-2/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, 2nd example",
+          "p. 2, 2nd example, gas composition"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/feed/example-2",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/hypothesis/methane-use-pressure/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, 1st example"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/hypothesis/methane-use-pressure",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/1",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues 'taining oxygen, are at the same time those by means of which the aromatic hydrocarbons and the nonsaturated hydrocarbons can be polymerized (or condensed) and combined with hydrogen'; quote withheld: sha256:0669e8a57ec0470a941ff002911c233bb003e581185619651561b745f8a72d03 chars:142",
+            "passage": "us1836085a/p1/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/catalyst/methanol-forming-catalyzer",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/10",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'20' is a line number; quote withheld: sha256:71f14143339e24d081fbbc823a99c700814c0418c4628f1dafd6c84a3cf95125 chars:116",
+            "passage": "us1836085a/p1/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/hydrocarbons-not-prejudicial",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/100",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "'zine' = zinc; quote withheld: sha256:8396b9361f295c0ae809f5b5695d50937fca1b4ecc926290a4f9b99902219b5a chars:169",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/test/example-2",
+      "target": "scale:commons/us1836085a/feed/example-2"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/101",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:ae7bd6fd4f4ad1aeb0034bbbe7bc07435f77445858c43b8d5b443c8a958a864a chars:157",
+            "passage": "us1836085a/p2/3",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/test/example-2",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/102",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "no_ocr",
+            "locator": "p. 2, 2nd example",
+            "note": "transcription withheld: sha256:cae4429a2c2c221e5df215c22dbf32bb51e24e081a2a78ca38f8141958975035 chars:36; second_reading withheld: sha256:5b3ad8e96c150564be43c0a00ac6d984b5fb5439daccd4ebe0d1334b95e0c489 chars:108",
+            "reading": "vision_ocr",
+            "region": [
+              0.2,
+              0.59,
+              0.58,
+              0.615
+            ],
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:7726b2b09c088dde967a9388355425d65fc75baf292f5247de0cbfbc28d343c4 chars:65",
+            "passage": "us1836085a/p2/3",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/test/example-2",
+      "target": "scale:commons/us1836085a/reaction/unsaturated-hydrocarbon-polymerization-hydrogenation"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/103",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "'zine' = zinc; quote withheld: sha256:8396b9361f295c0ae809f5b5695d50937fca1b4ecc926290a4f9b99902219b5a chars:169",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:d04f800e0927ae495ee68f2cbf6e61eb9314388ec9d149d374fe762d17cffdbc chars:108",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/test/example-2",
+      "target": "scale:commons/us1836085a/reactor/closed-circuit"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/104",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "context": [
+          "scale:commons/us1836085a/test/example-2"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:ae7bd6fd4f4ad1aeb0034bbbe7bc07435f77445858c43b8d5b443c8a958a864a chars:157",
+            "passage": "us1836085a/p2/3",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/catalyst/example-2",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/105",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "context": [
+          "scale:commons/us1836085a/test/example-2"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "no_ocr",
+            "locator": "p. 2, 2nd example",
+            "note": "transcription withheld: sha256:cae4429a2c2c221e5df215c22dbf32bb51e24e081a2a78ca38f8141958975035 chars:36; second_reading withheld: sha256:5b3ad8e96c150564be43c0a00ac6d984b5fb5439daccd4ebe0d1334b95e0c489 chars:108",
+            "reading": "vision_ocr",
+            "region": [
+              0.2,
+              0.59,
+              0.58,
+              0.615
+            ],
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:7726b2b09c088dde967a9388355425d65fc75baf292f5247de0cbfbc28d343c4 chars:65",
+            "passage": "us1836085a/p2/3",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/catalyst/example-2",
+      "target": "scale:commons/us1836085a/reaction/unsaturated-hydrocarbon-polymerization-hydrogenation"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/106",
+      "type": "PRODUCES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:2fe07f8a5511657572f3daf1e20bfb39917f37de1e450f43bb0097fcbcbfa5a7 chars:99",
+            "passage": "us1836085a/p2/5",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/catalyst/example-2",
+      "target": "scale:commons/species/c2h6"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/107",
+      "type": "PRODUCES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:e7a0ff668bca32454a984f2917fc394ffea90316668a9bdc92600c5498c82b03 chars:93",
+            "passage": "us1836085a/p2/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/catalyst/example-2",
+      "target": "scale:commons/us1836085a/species/aldehydes-higher-alcohols"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/108",
+      "type": "PRODUCES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "no_ocr",
+            "locator": "p. 2, 2nd example",
+            "note": "transcription withheld: sha256:cae4429a2c2c221e5df215c22dbf32bb51e24e081a2a78ca38f8141958975035 chars:36; second_reading withheld: sha256:5b3ad8e96c150564be43c0a00ac6d984b5fb5439daccd4ebe0d1334b95e0c489 chars:108",
+            "reading": "vision_ocr",
+            "region": [
+              0.2,
+              0.59,
+              0.58,
+              0.615
+            ],
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:7726b2b09c088dde967a9388355425d65fc75baf292f5247de0cbfbc28d343c4 chars:65",
+            "passage": "us1836085a/p2/3",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/catalyst/example-2",
+      "target": "scale:commons/us1836085a/species/liquid-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/109",
+      "type": "PRODUCES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:ae7bd6fd4f4ad1aeb0034bbbe7bc07435f77445858c43b8d5b443c8a958a864a chars:157",
+            "passage": "us1836085a/p2/3",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/catalyst/example-2",
+      "target": "scale:commons/species/ch3oh"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/110",
+      "type": "PRODUCES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, 1st example",
+            "note": "transcription withheld: sha256:835a3baa5c0a11806ade0420e76042fc1e4cc6fcf90ef75c79e5f158ccfb3f63 chars:74",
+            "reading": "vision_ocr",
+            "region": [
+              0.41,
+              0.757,
+              0.8,
+              0.785
+            ],
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:65449d47cb6261d9e0b58a2479e269d7f6cdf7ce73d6fa5509d0d5d7d423d4d7 chars:74",
+            "passage": "us1836085a/p1/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/catalyst/example-1",
+      "target": "scale:commons/species/ch3oh"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/111",
+      "type": "PRODUCES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, 1st example",
+            "note": "transcription withheld: sha256:835a3baa5c0a11806ade0420e76042fc1e4cc6fcf90ef75c79e5f158ccfb3f63 chars:74",
+            "reading": "vision_ocr",
+            "region": [
+              0.41,
+              0.757,
+              0.8,
+              0.785
+            ],
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:65449d47cb6261d9e0b58a2479e269d7f6cdf7ce73d6fa5509d0d5d7d423d4d7 chars:74",
+            "passage": "us1836085a/p1/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/catalyst/example-1",
+      "target": "scale:commons/us1836085a/species/liquid-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/112",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:f1305af6e6802e0a6c9fe81afbe320449eec75a7b4ace3683a4be2480c72780e chars:71",
+            "passage": "us1836085a/p2/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/no-carbon-deposit",
+      "target": "scale:commons/us1836085a/catalyst/example-2"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/113",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:f1305af6e6802e0a6c9fe81afbe320449eec75a7b4ace3683a4be2480c72780e chars:71",
+            "passage": "us1836085a/p2/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/no-carbon-deposit",
+      "target": "scale:commons/species/carbon"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/114",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:f1305af6e6802e0a6c9fe81afbe320449eec75a7b4ace3683a4be2480c72780e chars:71",
+            "passage": "us1836085a/p2/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/no-carbon-deposit",
+      "target": "scale:commons/us1836085a/test/example-2"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/115",
+      "type": "CONCLUDES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:f1305af6e6802e0a6c9fe81afbe320449eec75a7b4ace3683a4be2480c72780e chars:71",
+            "passage": "us1836085a/p2/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/test/example-2",
+      "target": "scale:commons/us1836085a/claim/no-carbon-deposit"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/116",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:dc2d72623def796d3d5631fce3c8a685d533470f38a2397355745d01d4e9c0bd chars:84",
+            "passage": "us1836085a/p2/3",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/hydrocarbon-fuel",
+      "target": "scale:commons/us1836085a/species/liquid-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/117",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:dc2d72623def796d3d5631fce3c8a685d533470f38a2397355745d01d4e9c0bd chars:84",
+            "passage": "us1836085a/p2/3",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/hydrocarbon-fuel",
+      "target": "scale:commons/us1836085a/test/example-2"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/118",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:ae7bd6fd4f4ad1aeb0034bbbe7bc07435f77445858c43b8d5b443c8a958a864a chars:157",
+            "passage": "us1836085a/p2/3",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "note": "methanol formed practically pure from a gas containing ethylene"
+      },
+      "source": "scale:commons/us1836085a/test/example-2",
+      "target": "scale:commons/us1836085a/claim/hydrocarbons-not-prejudicial"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/119",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, 1st example",
+            "note": "transcription withheld: sha256:835a3baa5c0a11806ade0420e76042fc1e4cc6fcf90ef75c79e5f158ccfb3f63 chars:74",
+            "reading": "vision_ocr",
+            "region": [
+              0.41,
+              0.757,
+              0.8,
+              0.785
+            ],
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:65449d47cb6261d9e0b58a2479e269d7f6cdf7ce73d6fa5509d0d5d7d423d4d7 chars:74",
+            "passage": "us1836085a/p1/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/test/example-1",
+      "target": "scale:commons/us1836085a/claim/hydrocarbons-not-prejudicial"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/15",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues 'taining oxygen, are at the same time those by means of which the aromatic hydrocarbons and the nonsaturated hydrocarbons can be polymerized (or condensed) and combined with hydrogen'; quote withheld: sha256:0669e8a57ec0470a941ff002911c233bb003e581185619651561b745f8a72d03 chars:142",
+            "passage": "us1836085a/p1/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/same-catalysts",
+      "target": "scale:commons/us1836085a/catalyst/methanol-forming-catalyzer"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/16",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues 'taining oxygen, are at the same time those by means of which the aromatic hydrocarbons and the nonsaturated hydrocarbons can be polymerized (or condensed) and combined with hydrogen'; quote withheld: sha256:0669e8a57ec0470a941ff002911c233bb003e581185619651561b745f8a72d03 chars:142",
+            "passage": "us1836085a/p1/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/same-catalysts",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/17",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues 'taining oxygen, are at the same time those by means of which the aromatic hydrocarbons and the nonsaturated hydrocarbons can be polymerized (or condensed) and combined with hydrogen'; quote withheld: sha256:0669e8a57ec0470a941ff002911c233bb003e581185619651561b745f8a72d03 chars:142",
+            "passage": "us1836085a/p1/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/same-catalysts",
+      "target": "scale:commons/us1836085a/reaction/unsaturated-hydrocarbon-polymerization-hydrogenation"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/18",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues on the next column: 'reactions of one class separately and independently'; quote withheld: sha256:11684e49b4371abb255a79a61fbd03dc080578fd20a39afe59a76be34c0fb76f chars:149",
+            "passage": "us1836085a/p1/3",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/simultaneous-output",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/19",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues on the next column: 'reactions of one class separately and independently'; quote withheld: sha256:11684e49b4371abb255a79a61fbd03dc080578fd20a39afe59a76be34c0fb76f chars:149",
+            "passage": "us1836085a/p1/3",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/simultaneous-output",
+      "target": "scale:commons/us1836085a/reaction/unsaturated-hydrocarbon-polymerization-hydrogenation"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/2",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:b8fa619d2de4199741488b3686000c097a85d1cc98d5540a7efc20137387fa3d chars:142",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/catalyst/methanol-forming-catalyzer",
+      "target": "scale:commons/us1836085a/reaction/unsaturated-hydrocarbon-polymerization-hydrogenation"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/20",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'&' is the line number 55; quote withheld: sha256:0d3b773b350ea010a38c49a852bc3cb502bfcc72ca4e762db0ae945bab1d8917 chars:206",
+            "passage": "us1836085a/p1/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/invention",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/21",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'&' is the line number 55; quote withheld: sha256:0d3b773b350ea010a38c49a852bc3cb502bfcc72ca4e762db0ae945bab1d8917 chars:206",
+            "passage": "us1836085a/p1/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/invention",
+      "target": "scale:commons/us1836085a/species/nonsaturated-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/22",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'&' is the line number 55; quote withheld: sha256:0d3b773b350ea010a38c49a852bc3cb502bfcc72ca4e762db0ae945bab1d8917 chars:206",
+            "passage": "us1836085a/p1/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/invention",
+      "target": "scale:commons/us1836085a/species/aromatic-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/23",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'85' is a line number; quote withheld: sha256:f02235f2e8e9ce3523d0213b4fb41e00f877b587171eda5c39a1aa1c3ad8714f chars:78",
+            "passage": "us1836085a/p2/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/methane-recycle",
+      "target": "scale:commons/species/ch4"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/24",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'120' is a line number; quote withheld: sha256:2fe827f7d6092c2cd27a4b13c5385eee113fd36597b49d89b8833b7f587647d2 chars:165",
+            "passage": "us1836085a/p2/8",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/coal-gas-use",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/25",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:06e5ba75030d6e76d609e1f56769c10439d5881d04e635f1af30779652caf7e7 chars:138",
+            "passage": "us1836085a/p2/8",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/liquid-product-use",
+      "target": "scale:commons/species/ch3oh"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/26",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:06e5ba75030d6e76d609e1f56769c10439d5881d04e635f1af30779652caf7e7 chars:138",
+            "passage": "us1836085a/p2/8",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/liquid-product-use",
+      "target": "scale:commons/us1836085a/species/liquid-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/27",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 1",
+            "note": "quote withheld: sha256:71fccfc141175e2a4131011007f825cbf15ce3581a75ede84f7c506bf4746522 chars:140",
+            "passage": "us1836085a/p3/1",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-1",
+      "target": "scale:commons/us1836085a/catalyst/methanol-forming-catalyzer"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/28",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 1",
+            "note": "quote withheld: sha256:71fccfc141175e2a4131011007f825cbf15ce3581a75ede84f7c506bf4746522 chars:140",
+            "passage": "us1836085a/p3/1",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-1",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/29",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 1",
+            "note": "quote withheld: sha256:71fccfc141175e2a4131011007f825cbf15ce3581a75ede84f7c506bf4746522 chars:140",
+            "passage": "us1836085a/p3/1",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-1",
+      "target": "scale:commons/us1836085a/reaction/unsaturated-hydrocarbon-polymerization-hydrogenation"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/3",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'20' is a line number; quote withheld: sha256:71f14143339e24d081fbbc823a99c700814c0418c4628f1dafd6c84a3cf95125 chars:116",
+            "passage": "us1836085a/p1/2",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues 'cial for the direct catalytic combination of carbon monoxide and hydrogen into methanol'; quote withheld: sha256:8b5cd1fd12e6e389fcfc4d5e4ab9941ee2084b97e67c8eccd2942f1eea61f308 chars:38",
+            "passage": "us1836085a/p1/2",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'armatic' = aromatic; quote withheld: sha256:0b1ad3477de67c15663365cad6a29743ca3d2c41b9814670eed5a58f35ef0da1 chars:105",
+            "passage": "us1836085a/p1/1",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "negated": true
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/us1836085a/species/nonsaturated-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/30",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 1",
+            "note": "quote withheld: sha256:71fccfc141175e2a4131011007f825cbf15ce3581a75ede84f7c506bf4746522 chars:140",
+            "passage": "us1836085a/p3/1",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-1",
+      "target": "scale:commons/us1836085a/species/nonsaturated-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/31",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 2",
+            "note": "quote withheld: sha256:cc56ad24646b1898c699cfeb20ca097e3f45ce54dc69eb9617bd0d7ebdc99897 chars:105",
+            "passage": "us1836085a/p3/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-2",
+      "target": "scale:commons/us1836085a/catalyst/methanol-forming-catalyzer"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/32",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 2",
+            "note": "quote withheld: sha256:cc56ad24646b1898c699cfeb20ca097e3f45ce54dc69eb9617bd0d7ebdc99897 chars:105",
+            "passage": "us1836085a/p3/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-2",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/33",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 2",
+            "note": "quote withheld: sha256:cc56ad24646b1898c699cfeb20ca097e3f45ce54dc69eb9617bd0d7ebdc99897 chars:105",
+            "passage": "us1836085a/p3/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-2",
+      "target": "scale:commons/us1836085a/reaction/unsaturated-hydrocarbon-polymerization-hydrogenation"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/34",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 2",
+            "note": "quote withheld: sha256:cc56ad24646b1898c699cfeb20ca097e3f45ce54dc69eb9617bd0d7ebdc99897 chars:105",
+            "passage": "us1836085a/p3/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-2",
+      "target": "scale:commons/us1836085a/species/aromatic-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/35",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 3",
+            "note": "quote withheld: sha256:5da0c44369bb30a5d6f53fe8d69ea312369e3825360da15a68ad32cafe5ac923 chars:109",
+            "passage": "us1836085a/p3/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-3",
+      "target": "scale:commons/us1836085a/catalyst/methanol-forming-catalyzer"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/36",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 3",
+            "note": "quote withheld: sha256:5da0c44369bb30a5d6f53fe8d69ea312369e3825360da15a68ad32cafe5ac923 chars:109",
+            "passage": "us1836085a/p3/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-3",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/37",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 3",
+            "note": "quote withheld: sha256:5da0c44369bb30a5d6f53fe8d69ea312369e3825360da15a68ad32cafe5ac923 chars:109",
+            "passage": "us1836085a/p3/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-3",
+      "target": "scale:commons/us1836085a/reaction/unsaturated-hydrocarbon-polymerization-hydrogenation"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/38",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 3",
+            "note": "quote withheld: sha256:5da0c44369bb30a5d6f53fe8d69ea312369e3825360da15a68ad32cafe5ac923 chars:109",
+            "passage": "us1836085a/p3/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-3",
+      "target": "scale:commons/us1836085a/species/nonsaturated-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/39",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 3",
+            "note": "quote withheld: sha256:5da0c44369bb30a5d6f53fe8d69ea312369e3825360da15a68ad32cafe5ac923 chars:109",
+            "passage": "us1836085a/p3/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-3",
+      "target": "scale:commons/us1836085a/species/aromatic-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/4",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'20' is a line number; quote withheld: sha256:71f14143339e24d081fbbc823a99c700814c0418c4628f1dafd6c84a3cf95125 chars:116",
+            "passage": "us1836085a/p1/2",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues 'cial for the direct catalytic combination of carbon monoxide and hydrogen into methanol'; quote withheld: sha256:8b5cd1fd12e6e389fcfc4d5e4ab9941ee2084b97e67c8eccd2942f1eea61f308 chars:38",
+            "passage": "us1836085a/p1/2",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'armatic' = aromatic; quote withheld: sha256:0b1ad3477de67c15663365cad6a29743ca3d2c41b9814670eed5a58f35ef0da1 chars:105",
+            "passage": "us1836085a/p1/1",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "negated": true
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/us1836085a/species/aromatic-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/40",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 4",
+            "note": "quote withheld: sha256:3550fc7c43be12167433c1561a240f85f021dd667645d7b7f25a8186e968fd36 chars:129",
+            "passage": "us1836085a/p3/3",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-4",
+      "target": "scale:commons/us1836085a/catalyst/methanol-forming-catalyzer"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/41",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 4",
+            "note": "quote withheld: sha256:3550fc7c43be12167433c1561a240f85f021dd667645d7b7f25a8186e968fd36 chars:129",
+            "passage": "us1836085a/p3/3",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-4",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/42",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 4",
+            "note": "quote withheld: sha256:3550fc7c43be12167433c1561a240f85f021dd667645d7b7f25a8186e968fd36 chars:129",
+            "passage": "us1836085a/p3/3",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-4",
+      "target": "scale:commons/us1836085a/reaction/unsaturated-hydrocarbon-polymerization-hydrogenation"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/43",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 4",
+            "note": "quote withheld: sha256:3550fc7c43be12167433c1561a240f85f021dd667645d7b7f25a8186e968fd36 chars:129",
+            "passage": "us1836085a/p3/3",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-4",
+      "target": "scale:commons/us1836085a/species/nonsaturated-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/44",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 5",
+            "note": "quote withheld: sha256:2ac9d9106adcba55ef7a1de20490e4954fdf347afd1627a326dc55a79e11fe43 chars:41",
+            "passage": "us1836085a/p3/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-5",
+      "target": "scale:commons/us1836085a/catalyst/methanol-forming-catalyzer"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/45",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 5",
+            "note": "quote withheld: sha256:2ac9d9106adcba55ef7a1de20490e4954fdf347afd1627a326dc55a79e11fe43 chars:41",
+            "passage": "us1836085a/p3/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-5",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/46",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 5",
+            "note": "quote withheld: sha256:2ac9d9106adcba55ef7a1de20490e4954fdf347afd1627a326dc55a79e11fe43 chars:41",
+            "passage": "us1836085a/p3/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-5",
+      "target": "scale:commons/us1836085a/reaction/unsaturated-hydrocarbon-polymerization-hydrogenation"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/47",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 5",
+            "note": "quote withheld: sha256:2ac9d9106adcba55ef7a1de20490e4954fdf347afd1627a326dc55a79e11fe43 chars:41",
+            "passage": "us1836085a/p3/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-5",
+      "target": "scale:commons/us1836085a/species/nonsaturated-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/48",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 5",
+            "note": "quote withheld: sha256:2ac9d9106adcba55ef7a1de20490e4954fdf347afd1627a326dc55a79e11fe43 chars:41",
+            "passage": "us1836085a/p3/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-5",
+      "target": "scale:commons/us1836085a/species/aromatic-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/49",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 6",
+            "note": "quote withheld: sha256:72a75cf3488e6e76209a3436286fbfbfe7f39699f1a984cdeddaba328da8b17c chars:112",
+            "passage": "us1836085a/p3/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-6",
+      "target": "scale:commons/us1836085a/catalyst/methanol-forming-catalyzer"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/5",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues after the line number '10': 'hydrocarbons should be eliminated from the gaseous mixture'; quote withheld: sha256:5737692ff412f5f2b375c39c4cef67054828cb1815b805b8551afe32e125431b chars:71",
+            "passage": "us1836085a/p1/1",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/prior-art-remove-hydrocarbons",
+      "target": "scale:commons/us1836085a/species/nonsaturated-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/50",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 6",
+            "note": "quote withheld: sha256:72a75cf3488e6e76209a3436286fbfbfe7f39699f1a984cdeddaba328da8b17c chars:112",
+            "passage": "us1836085a/p3/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-6",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/51",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 6",
+            "note": "quote withheld: sha256:72a75cf3488e6e76209a3436286fbfbfe7f39699f1a984cdeddaba328da8b17c chars:112",
+            "passage": "us1836085a/p3/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-6",
+      "target": "scale:commons/us1836085a/reaction/unsaturated-hydrocarbon-polymerization-hydrogenation"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/52",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 6",
+            "note": "quote withheld: sha256:72a75cf3488e6e76209a3436286fbfbfe7f39699f1a984cdeddaba328da8b17c chars:112",
+            "passage": "us1836085a/p3/4",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-6",
+      "target": "scale:commons/us1836085a/species/nonsaturated-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/53",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:0848bb4439b529af179a1a12ff9397fa2d4c7a6055aa52c749d7a22eee0df9f8 chars:111",
+            "passage": "us1836085a/p3/5",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-7",
+      "target": "scale:commons/us1836085a/catalyst/methanol-forming-catalyzer"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/54",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:0848bb4439b529af179a1a12ff9397fa2d4c7a6055aa52c749d7a22eee0df9f8 chars:111",
+            "passage": "us1836085a/p3/5",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-7",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/55",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 7",
+            "note": "quote withheld: sha256:0848bb4439b529af179a1a12ff9397fa2d4c7a6055aa52c749d7a22eee0df9f8 chars:111",
+            "passage": "us1836085a/p3/5",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-7",
+      "target": "scale:commons/us1836085a/reaction/unsaturated-hydrocarbon-polymerization-hydrogenation"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/56",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 8",
+            "note": "quote withheld: sha256:5a7a35de37ec16cafcd85ed6e0b96523ac91b5be7e200ea8f5e65a0dcf6a28f8 chars:140",
+            "passage": "us1836085a/p3/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-8",
+      "target": "scale:commons/us1836085a/catalyst/methanol-forming-catalyzer"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/57",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 8",
+            "note": "quote withheld: sha256:5a7a35de37ec16cafcd85ed6e0b96523ac91b5be7e200ea8f5e65a0dcf6a28f8 chars:140",
+            "passage": "us1836085a/p3/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-8",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/58",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 8",
+            "note": "quote withheld: sha256:5a7a35de37ec16cafcd85ed6e0b96523ac91b5be7e200ea8f5e65a0dcf6a28f8 chars:140",
+            "passage": "us1836085a/p3/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-8",
+      "target": "scale:commons/us1836085a/reaction/unsaturated-hydrocarbon-polymerization-hydrogenation"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/59",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 8",
+            "note": "quote withheld: sha256:5a7a35de37ec16cafcd85ed6e0b96523ac91b5be7e200ea8f5e65a0dcf6a28f8 chars:140",
+            "passage": "us1836085a/p3/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-8",
+      "target": "scale:commons/us1836085a/species/nonsaturated-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/6",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues after the line number '10': 'hydrocarbons should be eliminated from the gaseous mixture'; quote withheld: sha256:5737692ff412f5f2b375c39c4cef67054828cb1815b805b8551afe32e125431b chars:71",
+            "passage": "us1836085a/p1/1",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/prior-art-remove-hydrocarbons",
+      "target": "scale:commons/us1836085a/species/aromatic-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/60",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 8",
+            "note": "quote withheld: sha256:5a7a35de37ec16cafcd85ed6e0b96523ac91b5be7e200ea8f5e65a0dcf6a28f8 chars:140",
+            "passage": "us1836085a/p3/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/patent-claim-8",
+      "target": "scale:commons/species/ch4"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/61",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:b339f4aabe5cee1211ecfe75508b19a80425c4f9ab571a9c6019fc5211e2bd11 chars:119",
+            "passage": "us1836085a/p1/5",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1836085a/catalyst/example-1",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/62",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:b339f4aabe5cee1211ecfe75508b19a80425c4f9ab571a9c6019fc5211e2bd11 chars:119",
+            "passage": "us1836085a/p1/5",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1836085a/catalyst/example-1",
+      "target": "scale:commons/us1836085a/species/chromium-oxide"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/63",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:b339f4aabe5cee1211ecfe75508b19a80425c4f9ab571a9c6019fc5211e2bd11 chars:119",
+            "passage": "us1836085a/p1/5",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/sample/example-1",
+      "target": "scale:commons/us1836085a/catalyst/example-1"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/64",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:b339f4aabe5cee1211ecfe75508b19a80425c4f9ab571a9c6019fc5211e2bd11 chars:119",
+            "passage": "us1836085a/p1/5",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/sample/example-1",
+      "target": "scale:commons/us1836085a/preparation/example-1"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/65",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:b339f4aabe5cee1211ecfe75508b19a80425c4f9ab571a9c6019fc5211e2bd11 chars:119",
+            "passage": "us1836085a/p1/5",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1836085a/sample/example-1",
+      "target": "scale:commons/us1836085a/species/basic-zinc-chromate"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/66",
+      "type": "TREATED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:b339f4aabe5cee1211ecfe75508b19a80425c4f9ab571a9c6019fc5211e2bd11 chars:119",
+            "passage": "us1836085a/p1/5",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "order": 1
+      },
+      "source": "scale:commons/us1836085a/sample/example-1",
+      "target": "scale:commons/us1836085a/treatment/example-1-reduction"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/67",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, 1st example, initial gas composition",
+            "note": "transcription withheld: sha256:8368f0cd0c73791ab9902efeb11badb04a3fd004352f866cc09b15a12c851ba4 chars:133",
+            "reading": "vision_ocr",
+            "region": [
+              0.41,
+              0.522,
+              0.8,
+              0.57
+            ],
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "3 per cent",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'by volume' (p. 2), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 3
+        },
+        "fraction_basis": "not_reported",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1836085a/feed/example-1",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/68",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, 1st example, initial gas composition",
+            "note": "transcription withheld: sha256:8368f0cd0c73791ab9902efeb11badb04a3fd004352f866cc09b15a12c851ba4 chars:133",
+            "reading": "vision_ocr",
+            "region": [
+              0.41,
+              0.522,
+              0.8,
+              0.57
+            ],
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "0.6 per cent",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'by volume' (p. 2), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 0.6
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1836085a/feed/example-1",
+      "target": "scale:commons/species/o2"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/69",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, 1st example, initial gas composition",
+            "note": "transcription withheld: sha256:8368f0cd0c73791ab9902efeb11badb04a3fd004352f866cc09b15a12c851ba4 chars:133",
+            "reading": "vision_ocr",
+            "region": [
+              0.41,
+              0.522,
+              0.8,
+              0.57
+            ],
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "26 per cent",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'by volume' (p. 2), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 26
+        },
+        "fraction_basis": "not_reported",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1836085a/feed/example-1",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/7",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "continues after the line number '10': 'hydrocarbons should be eliminated from the gaseous mixture'; quote withheld: sha256:5737692ff412f5f2b375c39c4cef67054828cb1815b805b8551afe32e125431b chars:71",
+            "passage": "us1836085a/p1/1",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/prior-art-remove-hydrocarbons",
+      "target": "scale:commons/species/ch4"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/70",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, 1st example, initial gas composition",
+            "note": "transcription withheld: sha256:8368f0cd0c73791ab9902efeb11badb04a3fd004352f866cc09b15a12c851ba4 chars:133",
+            "reading": "vision_ocr",
+            "region": [
+              0.41,
+              0.522,
+              0.8,
+              0.57
+            ],
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "54 per cent",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'by volume' (p. 2), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 54
+        },
+        "fraction_basis": "not_reported",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1836085a/feed/example-1",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/71",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, 1st example, initial gas composition",
+            "note": "transcription withheld: sha256:8368f0cd0c73791ab9902efeb11badb04a3fd004352f866cc09b15a12c851ba4 chars:133",
+            "reading": "vision_ocr",
+            "region": [
+              0.41,
+              0.522,
+              0.8,
+              0.57
+            ],
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "8.9 per cent",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'by volume' (p. 2), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 8.9
+        },
+        "fraction_basis": "not_reported",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1836085a/feed/example-1",
+      "target": "scale:commons/species/ch4"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/72",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, 1st example, initial gas composition",
+            "note": "transcription withheld: sha256:8368f0cd0c73791ab9902efeb11badb04a3fd004352f866cc09b15a12c851ba4 chars:133",
+            "reading": "vision_ocr",
+            "region": [
+              0.41,
+              0.522,
+              0.8,
+              0.57
+            ],
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "6 per cent",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'by volume' (p. 2), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 6
+        },
+        "fraction_basis": "not_reported",
+        "role": "diluent"
+      },
+      "source": "scale:commons/us1836085a/feed/example-1",
+      "target": "scale:commons/species/n2"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/73",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, 1st example, initial gas composition",
+            "note": "transcription withheld: sha256:8368f0cd0c73791ab9902efeb11badb04a3fd004352f866cc09b15a12c851ba4 chars:133",
+            "reading": "vision_ocr",
+            "region": [
+              0.41,
+              0.522,
+              0.8,
+              0.57
+            ],
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "C₂H₄, 1.4 per cent",
+          "note": "added 2026-09-29: read from the page image (OCR text '14 |'); formula printed C₂H₄; the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'by volume' (p. 2), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 1.4
+        },
+        "note": "the page image prints 'C₂H₄, 1.4 per cent' (re-curation 2026-09-29; target changed from the source-scoped placeholder to the shared species ethylene)",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1836085a/feed/example-1",
+      "target": "scale:commons/species/c2h4"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/74",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:b339f4aabe5cee1211ecfe75508b19a80425c4f9ab571a9c6019fc5211e2bd11 chars:119",
+            "passage": "us1836085a/p1/5",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "state": "reduced"
+      },
+      "source": "scale:commons/us1836085a/test/example-1",
+      "target": "scale:commons/us1836085a/sample/example-1"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/75",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 1, 1st example",
+            "note": "transcription withheld: sha256:84ea3807dfe74831f922d8d115b0bfb70a190f2276eea7dc2876aa4a9fbbddd3 chars:110; second_reading withheld: sha256:5ce8b171832d675bfeb8dc42afa163dd7ffba4b64c06f2b540419903f2d8b8b3 chars:177",
+            "reading": "vision_ocr",
+            "region": [
+              0.41,
+              0.585,
+              0.8,
+              0.62
+            ],
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:a253a6511b5bb2483a33a13c99e5648f8aa1d928dc464d78211287eb6a8ebd4c chars:63",
+            "passage": "us1836085a/p1/5",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/test/example-1",
+      "target": "scale:commons/us1836085a/feed/example-1"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/76",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, 1st example",
+            "note": "transcription withheld: sha256:835a3baa5c0a11806ade0420e76042fc1e4cc6fcf90ef75c79e5f158ccfb3f63 chars:74",
+            "reading": "vision_ocr",
+            "region": [
+              0.41,
+              0.757,
+              0.8,
+              0.785
+            ],
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:65449d47cb6261d9e0b58a2479e269d7f6cdf7ce73d6fa5509d0d5d7d423d4d7 chars:74",
+            "passage": "us1836085a/p1/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/test/example-1",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/77",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, 1st example",
+            "note": "transcription withheld: sha256:835a3baa5c0a11806ade0420e76042fc1e4cc6fcf90ef75c79e5f158ccfb3f63 chars:74",
+            "reading": "vision_ocr",
+            "region": [
+              0.41,
+              0.757,
+              0.8,
+              0.785
+            ],
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:65449d47cb6261d9e0b58a2479e269d7f6cdf7ce73d6fa5509d0d5d7d423d4d7 chars:74",
+            "passage": "us1836085a/p1/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/test/example-1",
+      "target": "scale:commons/us1836085a/reaction/unsaturated-hydrocarbon-polymerization-hydrogenation"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/78",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 1, 1st example",
+            "note": "transcription withheld: sha256:84ea3807dfe74831f922d8d115b0bfb70a190f2276eea7dc2876aa4a9fbbddd3 chars:110; second_reading withheld: sha256:5ce8b171832d675bfeb8dc42afa163dd7ffba4b64c06f2b540419903f2d8b8b3 chars:177",
+            "reading": "vision_ocr",
+            "region": [
+              0.41,
+              0.585,
+              0.8,
+              0.62
+            ],
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:a253a6511b5bb2483a33a13c99e5648f8aa1d928dc464d78211287eb6a8ebd4c chars:63",
+            "passage": "us1836085a/p1/5",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/test/example-1",
+      "target": "scale:commons/us1836085a/reactor/closed-circuit"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/79",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "context": [
+          "scale:commons/us1836085a/test/example-1"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, 1st example",
+            "note": "transcription withheld: sha256:835a3baa5c0a11806ade0420e76042fc1e4cc6fcf90ef75c79e5f158ccfb3f63 chars:74",
+            "reading": "vision_ocr",
+            "region": [
+              0.41,
+              0.757,
+              0.8,
+              0.785
+            ],
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:65449d47cb6261d9e0b58a2479e269d7f6cdf7ce73d6fa5509d0d5d7d423d4d7 chars:74",
+            "passage": "us1836085a/p1/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/catalyst/example-1",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/8",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'20' is a line number; quote withheld: sha256:71f14143339e24d081fbbc823a99c700814c0418c4628f1dafd6c84a3cf95125 chars:116",
+            "passage": "us1836085a/p1/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/hydrocarbons-not-prejudicial",
+      "target": "scale:commons/us1836085a/species/nonsaturated-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/80",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "context": [
+          "scale:commons/us1836085a/test/example-1"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, 1st example",
+            "note": "transcription withheld: sha256:835a3baa5c0a11806ade0420e76042fc1e4cc6fcf90ef75c79e5f158ccfb3f63 chars:74",
+            "reading": "vision_ocr",
+            "region": [
+              0.41,
+              0.757,
+              0.8,
+              0.785
+            ],
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:65449d47cb6261d9e0b58a2479e269d7f6cdf7ce73d6fa5509d0d5d7d423d4d7 chars:74",
+            "passage": "us1836085a/p1/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/catalyst/example-1",
+      "target": "scale:commons/us1836085a/reaction/unsaturated-hydrocarbon-polymerization-hydrogenation"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/81",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:bb54f2c0eb3fcbe480944a9f81f3c2084d453a7c6c51cda6f5e01e26b1dd2dcd chars:67",
+            "passage": "us1836085a/p1/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/methane-consumed",
+      "target": "scale:commons/species/ch4"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/82",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:bb54f2c0eb3fcbe480944a9f81f3c2084d453a7c6c51cda6f5e01e26b1dd2dcd chars:67",
+            "passage": "us1836085a/p1/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/methane-consumed",
+      "target": "scale:commons/us1836085a/test/example-1"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/83",
+      "type": "CONCLUDES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, 1st example",
+            "note": "quote withheld: sha256:bb54f2c0eb3fcbe480944a9f81f3c2084d453a7c6c51cda6f5e01e26b1dd2dcd chars:67",
+            "passage": "us1836085a/p1/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/test/example-1",
+      "target": "scale:commons/us1836085a/claim/methane-consumed"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/84",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 1st example",
+            "note": "'5' is a line number; quote withheld: sha256:23bedb836a0d13b456807c9e311bb118196304ac0e2786dc4c27af8293f377ee chars:118",
+            "passage": "us1836085a/p2/1",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/hypothesis/methane-use-pressure",
+      "target": "scale:commons/species/ch4"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/85",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 1st example",
+            "note": "'1s' = is; quote withheld: sha256:d34f09921873aaa933f7295ae9cb4ca24f82b4bfe6d398ce0cee50d19b40bdf0 chars:128",
+            "passage": "us1836085a/p2/1",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/low-h2-operation",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/86",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 1st example",
+            "note": "'1s' = is; quote withheld: sha256:d34f09921873aaa933f7295ae9cb4ca24f82b4bfe6d398ce0cee50d19b40bdf0 chars:128",
+            "passage": "us1836085a/p2/1",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/low-h2-operation",
+      "target": "scale:commons/us1836085a/test/example-1"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/87",
+      "type": "CONCLUDES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 1st example",
+            "note": "'1s' = is; quote withheld: sha256:d34f09921873aaa933f7295ae9cb4ca24f82b4bfe6d398ce0cee50d19b40bdf0 chars:128",
+            "passage": "us1836085a/p2/1",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/test/example-1",
+      "target": "scale:commons/us1836085a/claim/low-h2-operation"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/88",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "'zine' = zinc; quote withheld: sha256:8396b9361f295c0ae809f5b5695d50937fca1b4ecc926290a4f9b99902219b5a chars:169",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1836085a/catalyst/example-2",
+      "target": "scale:commons/us1836085a/species/basic-zinc-chromate"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/89",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "'zine' = zinc; quote withheld: sha256:8396b9361f295c0ae809f5b5695d50937fca1b4ecc926290a4f9b99902219b5a chars:169",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/sample/example-2",
+      "target": "scale:commons/us1836085a/catalyst/example-2"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/9",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'20' is a line number; quote withheld: sha256:71f14143339e24d081fbbc823a99c700814c0418c4628f1dafd6c84a3cf95125 chars:116",
+            "passage": "us1836085a/p1/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/claim/hydrocarbons-not-prejudicial",
+      "target": "scale:commons/us1836085a/species/aromatic-hydrocarbons"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/90",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "'zine' = zinc; quote withheld: sha256:8396b9361f295c0ae809f5b5695d50937fca1b4ecc926290a4f9b99902219b5a chars:169",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1836085a/sample/example-2",
+      "target": "scale:commons/us1836085a/preparation/example-2"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/91",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "'zine' = zinc; quote withheld: sha256:8396b9361f295c0ae809f5b5695d50937fca1b4ecc926290a4f9b99902219b5a chars:169",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1836085a/sample/example-2",
+      "target": "scale:commons/us1836085a/species/basic-zinc-chromate"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/92",
+      "type": "TREATED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:d04f800e0927ae495ee68f2cbf6e61eb9314388ec9d149d374fe762d17cffdbc chars:108",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "order": 1
+      },
+      "source": "scale:commons/us1836085a/sample/example-2",
+      "target": "scale:commons/us1836085a/treatment/example-2-reduction"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/93",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 2, 2nd example, gas composition",
+            "note": "transcription withheld: sha256:be363999eb63643a0230fc72aeb2321937995eb8d4b059bc288651b18d32c7cd chars:141",
+            "reading": "vision_ocr",
+            "region": [
+              0.2,
+              0.378,
+              0.575,
+              0.435
+            ],
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:b8e7b0b5af2747d0d5f090f926b6532edcfc9ef7468db0b6d5d12e5861108d51 chars:116",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "by volume 23 per cent of ethylene",
+          "note": "added 2026-09-29: read from the page image (OCR text '238')",
+          "unit": "%",
+          "value": 23
+        },
+        "fraction_basis": "volume",
+        "note": "the page image prints '23 per cent of ethylene' (re-curation 2026-09-29)",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1836085a/feed/example-2",
+      "target": "scale:commons/species/c2h4"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/94",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:b8e7b0b5af2747d0d5f090f926b6532edcfc9ef7468db0b6d5d12e5861108d51 chars:116",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "22 per cent",
+          "unit": "%",
+          "value": 22
+        },
+        "fraction_basis": "volume",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1836085a/feed/example-2",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/95",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:b8e7b0b5af2747d0d5f090f926b6532edcfc9ef7468db0b6d5d12e5861108d51 chars:116",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "49.3 per cent",
+          "unit": "%",
+          "value": 49.3
+        },
+        "fraction_basis": "volume",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1836085a/feed/example-2",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/96",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:b8e7b0b5af2747d0d5f090f926b6532edcfc9ef7468db0b6d5d12e5861108d51 chars:116",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "1.2 per cent",
+          "unit": "%",
+          "value": 1.2
+        },
+        "fraction_basis": "volume",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1836085a/feed/example-2",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/97",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:b8e7b0b5af2747d0d5f090f926b6532edcfc9ef7468db0b6d5d12e5861108d51 chars:116",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "0.5 of oxygen",
+          "unit": "%",
+          "value": 0.5
+        },
+        "fraction_basis": "volume",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1836085a/feed/example-2",
+      "target": "scale:commons/species/o2"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/98",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:b8e7b0b5af2747d0d5f090f926b6532edcfc9ef7468db0b6d5d12e5861108d51 chars:116",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "4 per cent",
+          "unit": "%",
+          "value": 4
+        },
+        "fraction_basis": "volume",
+        "role": "diluent"
+      },
+      "source": "scale:commons/us1836085a/feed/example-2",
+      "target": "scale:commons/species/n2"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/99",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, 2nd example",
+            "note": "quote withheld: sha256:d04f800e0927ae495ee68f2cbf6e61eb9314388ec9d149d374fe762d17cffdbc chars:108",
+            "passage": "us1836085a/p2/2",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "state": "reduced"
+      },
+      "source": "scale:commons/us1836085a/test/example-2",
+      "target": "scale:commons/us1836085a/sample/example-2"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/cs5-1",
+      "type": "FEEDS_INTO",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'43' is a line number; quote withheld: sha256:c8abab939972fe7a78d8a25c7eb6125cbf5e87a3e0b6bd8a17e83b9548c81120 chars:123",
+            "passage": "us1836085a/p2/5",
+            "source": "scale:commons/source/us1836085a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'©' is OCR noise; quote withheld: sha256:63c211436d69d9eba86a8c913d2051b09aa7a0d38538e8a4b2a8e9749b11a120 chars:181",
+            "passage": "us1836085a/p2/5",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "order": 1,
+        "stream": "residual gas"
+      },
+      "source": "scale:commons/us1836085a/reactor/closed-circuit",
+      "target": "scale:commons/us1836085a/unit/methane-liquefaction"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/cs5-2",
+      "type": "FEEDS_INTO",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'85' is a line number; quote withheld: sha256:f02235f2e8e9ce3523d0213b4fb41e00f877b587171eda5c39a1aa1c3ad8714f chars:78",
+            "passage": "us1836085a/p2/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "order": 2,
+        "stream": "the methane, separately collected (liquefied)"
+      },
+      "source": "scale:commons/us1836085a/unit/methane-liquefaction",
+      "target": "scale:commons/us1836085a/unit/methane-partial-combustion"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/cs5-3",
+      "type": "FEEDS_INTO",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'20' is an OCR reading of the line number 90; quote withheld: sha256:6a1da78f0d04d74375b68a9ba6f77328ca245f4d2f5ed1e362f4215eae87218b chars:138",
+            "passage": "us1836085a/p2/6",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "order": 3,
+        "stream": "mixture of substantially 3 volumes of hydrogen for 2 volumes of carbon monoxide, added to the original gas mixture"
+      },
+      "source": "scale:commons/us1836085a/unit/methane-partial-combustion",
+      "target": "scale:commons/us1836085a/reactor/closed-circuit"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/cs5-4",
+      "type": "FEEDS_INTO",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'100' is a line number; quote withheld: sha256:60021c64a13cebfb02d6b4ff5a44c90a93974336a654f069996194a334518345 chars:184",
+            "passage": "us1836085a/p2/7",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "order": 2,
+        "stream": "the part of the residual gas mixture which has not been liquefied"
+      },
+      "source": "scale:commons/us1836085a/unit/methane-liquefaction",
+      "target": "scale:commons/us1836085a/unit/hydrogen-separation"
+    },
+    {
+      "id": "scale:commons/us1836085a/link/cs5-5",
+      "type": "FEEDS_INTO",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a4ef1e833f9cd8314f1527add0815d81ae6de3b9a48e7af29a749d380d3fc5c7 chars:64",
+            "passage": "us1836085a/p2/7",
+            "source": "scale:commons/source/us1836085a"
+          }
+        ],
+        "order": 3,
+        "stream": "hydrogen, added to the gas mixture concerned in the reaction"
+      },
+      "source": "scale:commons/us1836085a/unit/hydrogen-separation",
+      "target": "scale:commons/us1836085a/reactor/closed-circuit"
+    },
+    {
+      "id": "scale:commons/us1836085a/preparation/example-1/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, 1st example"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/preparation/example-1",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/preparation/example-2/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, 2nd example"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/preparation/example-2",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/reaction/unsaturated-hydrocarbon-polymerization-hydrogenation/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/reaction/unsaturated-hydrocarbon-polymerization-hydrogenation",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/reactor/closed-circuit/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, 1st example",
+          "p. 2, 2nd example"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/reactor/closed-circuit",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/sample/example-1/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, 1st example"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/sample/example-1",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/sample/example-2/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, 2nd example"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/sample/example-2",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/species/aldehydes-higher-alcohols/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, 2nd example"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/species/aldehydes-higher-alcohols",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/species/aromatic-hydrocarbons/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/species/aromatic-hydrocarbons",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/species/basic-zinc-chromate/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, 1st example",
+          "p. 2, 2nd example"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/species/basic-zinc-chromate",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/species/chromium-oxide/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, 1st example"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/species/chromium-oxide",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/species/liquid-hydrocarbons/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/species/liquid-hydrocarbons",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/species/nonsaturated-hydrocarbons/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/species/nonsaturated-hydrocarbons",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/test/example-1/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, 1st example",
+          "p. 1, 1st example, final gas composition",
+          "p. 2, 1st example"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/test/example-1",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/test/example-2/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, 2nd example"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/test/example-2",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/treatment/example-1-reduction/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, 1st example"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/treatment/example-1-reduction",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/treatment/example-2-reduction/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, 2nd example"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/treatment/example-2-reduction",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/unit/hydrogen-separation/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/unit/hydrogen-separation",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/unit/methane-liquefaction/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/unit/methane-liquefaction",
+      "target": "scale:commons/source/us1836085a"
+    },
+    {
+      "id": "scale:commons/us1836085a/unit/methane-partial-combustion/reported-in/us1836085a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1836085a/unit/methane-partial-combustion",
+      "target": "scale:commons/source/us1836085a"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/us1836085a"
+}

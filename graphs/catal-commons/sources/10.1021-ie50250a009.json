@@ -1,0 +1,4951 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/10.1021-ie50250a009/analysis/table2-run-1",
+      "label": "Analysis",
+      "props": {
+        "name": "Table II run 1: equilibrium constants of four reactions at 304 °C",
+        "analysis_kind": "equilibrium",
+        "evidence": [
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 3, Table II, run 1",
+            "note": "transcription withheld: sha256:1e2f3a1d7e6263f329f60f1d69093a82d6871a12d2d3403ba93eeb5dfb546d3c chars:62",
+            "reading": "vision_ocr",
+            "region": [
+              0.02,
+              0.817,
+              0.98,
+              0.827
+            ],
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 3, Table II",
+            "note": "quote withheld: sha256:0b7bbbd70676c236f2c62e79f55ba3596f525ef4e1680d0cb499e40f10230e39 chars:51",
+            "passage": "10.1021-ie50250a009/p3/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:b4c1036856dcf4f4a08a5c4bfaed2a751d0f420e184c8783af3b990c8e38a377 chars:114",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "experiment_status": "completed",
+        "note": "K exponents, lost in the text layer, read from the page image (vision_ocr evidence); the fourth reaction's heading reads 'CO + H2O = H2 + CO2' on the page image",
+        "results": {
+          "df0_ch3oh_2h2_co_ch3oh": {
+            "status": "present",
+            "as_reported": "−28,886",
+            "note": "ΔF° of CH3OH derived from this reaction and Eastman's free energies of CO, CO2 and water",
+            "unit": "unit not stated",
+            "value": -28886
+          },
+          "df0_ch3oh_3co_2h2o_ch3oh_2co2": {
+            "status": "present",
+            "as_reported": "−29,447",
+            "note": "ΔF° of CH3OH derived from this reaction and Eastman's free energies of CO, CO2 and water",
+            "unit": "unit not stated",
+            "value": -29447
+          },
+          "df0_ch3oh_co2_3h2_ch3oh_h2o": {
+            "status": "present",
+            "as_reported": "−28,597",
+            "note": "ΔF° of CH3OH derived from this reaction and Eastman's free energies of CO, CO2 and water",
+            "unit": "unit not stated",
+            "value": -28597
+          },
+          "df_2h2_co_ch3oh": {
+            "status": "present",
+            "as_reported": "+9037",
+            "note": "free-energy change ΔF as printed; unit not printed in Table II (the text gives free energies in calories)",
+            "unit": "unit not stated",
+            "value": 9037
+          },
+          "df_3co_2h2o_ch3oh_2co2": {
+            "status": "present",
+            "as_reported": "+437",
+            "note": "free-energy change ΔF as printed; unit not printed in Table II (the text gives free energies in calories)",
+            "unit": "unit not stated",
+            "value": 437
+          },
+          "df_co2_3h2_ch3oh_h2o": {
+            "status": "present",
+            "as_reported": "+13,345",
+            "note": "free-energy change ΔF as printed; unit not printed in Table II (the text gives free energies in calories)",
+            "unit": "unit not stated",
+            "value": 13345
+          },
+          "df_co_h2o_h2_co2": {
+            "status": "present",
+            "as_reported": "−4300",
+            "note": "free-energy change ΔF as printed; unit not printed in Table II (the text gives free energies in calories)",
+            "unit": "unit not stated",
+            "value": -4300
+          },
+          "k_2h2_co_ch3oh": {
+            "status": "present",
+            "as_reported": "3.8 × 10⁻⁴",
+            "note": "equilibrium constant as printed in Table II; unit not printed; as_reported corrected from the text-layer string '3.8 x 10-4' to the printed form read on the page image (value unchanged)",
+            "unit": "unit not stated",
+            "value": 0.00038
+          },
+          "k_3co_2h2o_ch3oh_2co2": {
+            "status": "present",
+            "as_reported": "6.8 × 10⁻¹",
+            "note": "equilibrium constant as printed in Table II; unit not printed; as_reported corrected from the text-layer string '6.8 X 10-1' to the printed form read on the page image (value unchanged)",
+            "unit": "unit not stated",
+            "value": 0.68
+          },
+          "k_co2_3h2_ch3oh_h2o": {
+            "status": "present",
+            "as_reported": "8.9 × 10⁻⁶",
+            "note": "equilibrium constant as printed in Table II; unit not printed; as_reported corrected from the text-layer string '8.9 X 10-6' to the printed form read on the page image (value unchanged)",
+            "unit": "unit not stated",
+            "value": 8.9e-06
+          },
+          "k_co_h2o_h2_co2": {
+            "status": "present",
+            "as_reported": "42",
+            "note": "equilibrium constant as printed in Table II; unit not printed",
+            "unit": "unit not stated",
+            "value": 42
+          }
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "at 304° G.",
+          "note": "Table II caption; text layer 'G' for C",
+          "unit": "°C",
+          "value": 304
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/analysis/table2-run-2",
+      "label": "Analysis",
+      "props": {
+        "name": "Table II run 2: equilibrium constants of four reactions at 304 °C",
+        "analysis_kind": "equilibrium",
+        "evidence": [
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 3, Table II, run 2",
+            "note": "transcription withheld: sha256:e053e96eb80c25250e6f2f0de7495444b6579922bfb4abde6e362dbdec189f81 chars:63",
+            "reading": "vision_ocr",
+            "region": [
+              0.02,
+              0.826,
+              0.98,
+              0.834
+            ],
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 3, Table II",
+            "note": "quote withheld: sha256:0b7bbbd70676c236f2c62e79f55ba3596f525ef4e1680d0cb499e40f10230e39 chars:51",
+            "passage": "10.1021-ie50250a009/p3/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:b4c1036856dcf4f4a08a5c4bfaed2a751d0f420e184c8783af3b990c8e38a377 chars:114",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "experiment_status": "completed",
+        "note": "K exponents, lost in the text layer, read from the page image (vision_ocr evidence); the fourth reaction's heading reads 'CO + H2O = H2 + CO2' on the page image",
+        "results": {
+          "df0_ch3oh_2h2_co_ch3oh": {
+            "status": "present",
+            "as_reported": "−29,533",
+            "note": "ΔF° of CH3OH derived from this reaction and Eastman's free energies of CO, CO2 and water",
+            "unit": "unit not stated",
+            "value": -29533
+          },
+          "df0_ch3oh_3co_2h2o_ch3oh_2co2": {
+            "status": "present",
+            "as_reported": "−30,480",
+            "note": "ΔF° of CH3OH derived from this reaction and Eastman's free energies of CO, CO2 and water",
+            "unit": "unit not stated",
+            "value": -30480
+          },
+          "df0_ch3oh_co2_3h2_ch3oh_h2o": {
+            "status": "present",
+            "as_reported": "−29,045",
+            "note": "ΔF° of CH3OH derived from this reaction and Eastman's free energies of CO, CO2 and water",
+            "unit": "unit not stated",
+            "value": -29045
+          },
+          "df_2h2_co_ch3oh": {
+            "status": "present",
+            "as_reported": "+8390",
+            "note": "free-energy change ΔF as printed; unit not printed in Table II (the text gives free energies in calories)",
+            "unit": "unit not stated",
+            "value": 8390
+          },
+          "df_3co_2h2o_ch3oh_2co2": {
+            "status": "present",
+            "as_reported": "−595",
+            "note": "free-energy change ΔF as printed; unit not printed in Table II (the text gives free energies in calories)",
+            "unit": "unit not stated",
+            "value": -595
+          },
+          "df_co2_3h2_ch3oh_h2o": {
+            "status": "present",
+            "as_reported": "+12,897",
+            "note": "free-energy change ΔF as printed; unit not printed in Table II (the text gives free energies in calories)",
+            "unit": "unit not stated",
+            "value": 12897
+          },
+          "df_co_h2o_h2_co2": {
+            "status": "present",
+            "as_reported": "−4498",
+            "note": "free-energy change ΔF as printed; unit not printed in Table II (the text gives free energies in calories)",
+            "unit": "unit not stated",
+            "value": -4498
+          },
+          "k_2h2_co_ch3oh": {
+            "status": "present",
+            "as_reported": "6.7 × 10⁻⁴",
+            "note": "equilibrium constant as printed in Table II; unit not printed; as_reported corrected from the text-layer string '6.7 X 10-1' to the printed form read on the page image (value unchanged)",
+            "unit": "unit not stated",
+            "value": 0.00067
+          },
+          "k_3co_2h2o_ch3oh_2co2": {
+            "status": "present",
+            "as_reported": "17.0 × 10⁻¹",
+            "note": "equilibrium constant as printed in Table II; unit not printed; as_reported corrected from the text-layer string '17.0 X 10-!' to the printed form read on the page image (value unchanged)",
+            "unit": "unit not stated",
+            "value": 1.7
+          },
+          "k_co2_3h2_ch3oh_h2o": {
+            "status": "present",
+            "as_reported": "13.0 × 10⁻⁶",
+            "note": "equilibrium constant as printed in Table II; unit not printed; as_reported corrected from the text-layer string '13.0 X 10-6' to the printed form read on the page image (value unchanged)",
+            "unit": "unit not stated",
+            "value": 1.3e-05
+          },
+          "k_co_h2o_h2_co2": {
+            "status": "present",
+            "as_reported": "50",
+            "note": "equilibrium constant as printed in Table II; unit not printed",
+            "unit": "unit not stated",
+            "value": 50
+          }
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "at 304° G.",
+          "note": "Table II caption; text layer 'G' for C",
+          "unit": "°C",
+          "value": 304
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/analysis/table2-run-3",
+      "label": "Analysis",
+      "props": {
+        "name": "Table II run 3: equilibrium constants of four reactions at 304 °C",
+        "analysis_kind": "equilibrium",
+        "evidence": [
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 3, Table II, run 3",
+            "note": "transcription withheld: sha256:6fe0b9355995aed81c8e35eb74ef65f136df911317bfc3a22f2d5699c00a21da chars:62",
+            "reading": "vision_ocr",
+            "region": [
+              0.02,
+              0.834,
+              0.98,
+              0.842
+            ],
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 3, Table II",
+            "note": "quote withheld: sha256:0b7bbbd70676c236f2c62e79f55ba3596f525ef4e1680d0cb499e40f10230e39 chars:51",
+            "passage": "10.1021-ie50250a009/p3/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:b4c1036856dcf4f4a08a5c4bfaed2a751d0f420e184c8783af3b990c8e38a377 chars:114",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "experiment_status": "completed",
+        "note": "K exponents, lost in the text layer, read from the page image (vision_ocr evidence); the fourth reaction's heading reads 'CO + H2O = H2 + CO2' on the page image",
+        "results": {
+          "df0_ch3oh_2h2_co_ch3oh": {
+            "status": "present",
+            "as_reported": "−28,623",
+            "note": "ΔF° of CH3OH derived from this reaction and Eastman's free energies of CO, CO2 and water",
+            "unit": "unit not stated",
+            "value": -28623
+          },
+          "df0_ch3oh_3co_2h2o_ch3oh_2co2": {
+            "status": "present",
+            "as_reported": "−28,890",
+            "note": "ΔF° of CH3OH derived from this reaction and Eastman's free energies of CO, CO2 and water",
+            "unit": "unit not stated",
+            "value": -28890
+          },
+          "df0_ch3oh_co2_3h2_ch3oh_h2o": {
+            "status": "present",
+            "as_reported": "−28,085",
+            "note": "ΔF° of CH3OH derived from this reaction and Eastman's free energies of CO, CO2 and water",
+            "unit": "unit not stated",
+            "value": -28085
+          },
+          "df_2h2_co_ch3oh": {
+            "status": "present",
+            "as_reported": "+9300",
+            "note": "free-energy change ΔF as printed; unit not printed in Table II (the text gives free energies in calories)",
+            "unit": "unit not stated",
+            "value": 9300
+          },
+          "df_3co_2h2o_ch3oh_2co2": {
+            "status": "present",
+            "as_reported": "+995",
+            "note": "free-energy change ΔF as printed; unit not printed in Table II (the text gives free energies in calories)",
+            "unit": "unit not stated",
+            "value": 995
+          },
+          "df_co2_3h2_ch3oh_h2o": {
+            "status": "present",
+            "as_reported": "+13,857",
+            "note": "free-energy change ΔF as printed; unit not printed in Table II (the text gives free energies in calories)",
+            "unit": "unit not stated",
+            "value": 13857
+          },
+          "df_co_h2o_h2_co2": {
+            "status": "present",
+            "as_reported": "−4264",
+            "note": "free-energy change ΔF as printed; unit not printed in Table II (the text gives free energies in calories)",
+            "unit": "unit not stated",
+            "value": -4264
+          },
+          "k_2h2_co_ch3oh": {
+            "status": "present",
+            "as_reported": "2.4 × 10⁻⁴",
+            "note": "equilibrium constant as printed in Table II; unit not printed; as_reported corrected from the text-layer string '2.4 x 10-1' to the printed form read on the page image (value unchanged)",
+            "unit": "unit not stated",
+            "value": 0.00024
+          },
+          "k_3co_2h2o_ch3oh_2co2": {
+            "status": "present",
+            "as_reported": "4.2 × 10⁻¹",
+            "note": "equilibrium constant as printed in Table II; unit not printed; as_reported corrected from the text-layer string '4.2 X 10-1' to the printed form read on the page image (value unchanged)",
+            "unit": "unit not stated",
+            "value": 0.42
+          },
+          "k_co2_3h2_ch3oh_h2o": {
+            "status": "present",
+            "as_reported": "5.7 × 10⁻⁶",
+            "note": "equilibrium constant as printed in Table II; unit not printed; as_reported corrected from the text-layer string '5.7 X 10-6' to the printed form read on the page image (value unchanged)",
+            "unit": "unit not stated",
+            "value": 5.7e-06
+          },
+          "k_co_h2o_h2_co2": {
+            "status": "present",
+            "as_reported": "41",
+            "note": "equilibrium constant as printed in Table II; unit not printed",
+            "unit": "unit not stated",
+            "value": 41
+          }
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "at 304° G.",
+          "note": "Table II caption; text layer 'G' for C",
+          "unit": "°C",
+          "value": 304
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/analysis/table2-run-4",
+      "label": "Analysis",
+      "props": {
+        "name": "Table II run 4: equilibrium constants of four reactions at 304 °C",
+        "analysis_kind": "equilibrium",
+        "evidence": [
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 3, Table II, run 4",
+            "note": "transcription withheld: sha256:816115f01e7dfceaedd6f9da39f34ed8f901179d167bf2aa52cb2dab27eb13e6 chars:64",
+            "reading": "vision_ocr",
+            "region": [
+              0.02,
+              0.842,
+              0.98,
+              0.851
+            ],
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 3, Table II",
+            "note": "quote withheld: sha256:0b7bbbd70676c236f2c62e79f55ba3596f525ef4e1680d0cb499e40f10230e39 chars:51",
+            "passage": "10.1021-ie50250a009/p3/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:b4c1036856dcf4f4a08a5c4bfaed2a751d0f420e184c8783af3b990c8e38a377 chars:114",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "experiment_status": "completed",
+        "note": "K exponents, lost in the text layer, read from the page image (vision_ocr evidence); the fourth reaction's heading reads 'CO + H2O = H2 + CO2' on the page image",
+        "results": {
+          "df0_ch3oh_2h2_co_ch3oh": {
+            "status": "present",
+            "as_reported": "−28.845",
+            "note": "ΔF° of CH3OH derived from this reaction and Eastman's free energies of CO, CO2 and water; printed '-28.845' in the text layer; the rendered PDF shows -28,845; printed '−28.845' with a point where the other entries have a thousands comma; recorded as −28845 like the other entries of the column",
+            "unit": "unit not stated",
+            "value": -28845
+          },
+          "df0_ch3oh_3co_2h2o_ch3oh_2co2": {
+            "status": "present",
+            "as_reported": "−30,928",
+            "note": "ΔF° of CH3OH derived from this reaction and Eastman's free energies of CO, CO2 and water",
+            "unit": "unit not stated",
+            "value": -30928
+          },
+          "df0_ch3oh_co2_3h2_ch3oh_h2o": {
+            "status": "present",
+            "as_reported": "−27,814",
+            "note": "ΔF° of CH3OH derived from this reaction and Eastman's free energies of CO, CO2 and water",
+            "unit": "unit not stated",
+            "value": -27814
+          },
+          "df_2h2_co_ch3oh": {
+            "status": "present",
+            "as_reported": "+9078",
+            "note": "free-energy change ΔF as printed; unit not printed in Table II (the text gives free energies in calories)",
+            "unit": "unit not stated",
+            "value": 9078
+          },
+          "df_3co_2h2o_ch3oh_2co2": {
+            "status": "present",
+            "as_reported": "−1043",
+            "note": "free-energy change ΔF as printed; unit not printed in Table II (the text gives free energies in calories)",
+            "unit": "unit not stated",
+            "value": -1043
+          },
+          "df_co2_3h2_ch3oh_h2o": {
+            "status": "present",
+            "as_reported": "+14,128",
+            "note": "free-energy change ΔF as printed; unit not printed in Table II (the text gives free energies in calories)",
+            "unit": "unit not stated",
+            "value": 14128
+          },
+          "df_co_h2o_h2_co2": {
+            "status": "present",
+            "as_reported": "—5029",
+            "note": "free-energy change ΔF as printed; unit not printed in Table II (the text gives free energies in calories)",
+            "unit": "unit not stated",
+            "value": -5029
+          },
+          "k_2h2_co_ch3oh": {
+            "status": "present",
+            "as_reported": "3.67 × 10⁻⁴",
+            "note": "equilibrium constant as printed in Table II; unit not printed; printed '-28.845' in the text layer; the rendered PDF shows -28,845; as_reported corrected from the text-layer string '3.67 x 10-4' to the printed form read on the page image (value unchanged)",
+            "unit": "unit not stated",
+            "value": 0.000367
+          },
+          "k_3co_2h2o_ch3oh_2co2": {
+            "status": "present",
+            "as_reported": "24.8 × 10⁻¹",
+            "note": "equilibrium constant as printed in Table II; unit not printed; as_reported corrected from the text-layer string '24.8 X 10-1' to the printed form read on the page image (value unchanged)",
+            "unit": "unit not stated",
+            "value": 2.48
+          },
+          "k_co2_3h2_ch3oh_h2o": {
+            "status": "present",
+            "as_reported": "4.5 × 10⁻⁶",
+            "note": "equilibrium constant as printed in Table II; unit not printed; as_reported corrected from the text-layer string '4.5 X 10-6' to the printed form read on the page image (value unchanged)",
+            "unit": "unit not stated",
+            "value": 4.5e-06
+          },
+          "k_co_h2o_h2_co2": {
+            "status": "present",
+            "as_reported": "80",
+            "note": "equilibrium constant as printed in Table II; unit not printed",
+            "unit": "unit not stated",
+            "value": 80
+          }
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "at 304° G.",
+          "note": "Table II caption; text layer 'G' for C",
+          "unit": "°C",
+          "value": 304
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/catalyst/zno-cr2o3-4-1",
+      "label": "Catalyst",
+      "props": {
+        "name": "zinc oxide-chromium oxide catalyst, about 4 Zn : 1 Cr (atomic)",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:84bffe17e8c1642bbdfc983d8ff4aa72d56cc41247af33680107e68a11b642ab chars:131",
+            "passage": "10.1021-ie50250a009/p2/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1ee6c7b8e44e862020e9d7de9cfeea59f5c64ffe42ec45fa12e9dc9774fc01bb chars:129",
+            "passage": "10.1021-ie50250a009/p1/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:f87fea697465e3d3efd0a8e95897e792473743ba96a6fca1a7db98bbbb0c014e chars:28",
+            "passage": "10.1021-ie50250a009/p2/4",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "generality": "particular",
+        "properties": {
+          "zn_cr_atomic_proportion": {
+            "status": "present",
+            "as_reported": "about 4 Zn to 1 Cr",
+            "qualifier": "approximate",
+            "text_value": "about 4:1"
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/claim/K-agreement",
+      "label": "Claim",
+      "props": {
+        "name": "calculated K 7.4 x 10^-4 agrees with 5.6 x 10^-4",
+        "claim_kind": "comparison",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:84a8e7a5f747a859046765427f68156b21f7c51a54a38e24f919f218ccde5ebb chars:167",
+            "passage": "10.1021-ie50250a009/p3/9",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "inference_type": "computational",
+        "note": "5.6 x 10^-4 is cited from Smith and Branting",
+        "statement": "The equilibrium constant of Reaction 1 at 304° C. calculated from the new free-energy equation, 7.4 x 10^-4, is in very satisfactory agreement with the value 5.6 x 10^-4 determined experimentally by Smith and Branting."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/claim/catalysts-produce-co2-water",
+      "label": "Claim",
+      "props": {
+        "name": "most known methanol catalysts give CO2 or water with methanol",
+        "claim_kind": "generalization",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:ccf492bf1a68e5a309ce9dc41cc2531a2e6cdfb01bc96cce877a529619b3ad75 chars:97",
+            "passage": "10.1021-ie50250a009/p4/1",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:decd78fbf8bd35a63e8a849a1b94f7e3ff3912d1980ddcf2139b42b338749ae2 chars:198",
+            "passage": "10.1021-ie50250a009/p1/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "inference_type": "expert_opinion",
+        "statement": "Most methanol catalysts known to the authors produce carbon dioxide or water or both with methanol."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/claim/co2-h2-gives-meoh-co-water",
+      "label": "Claim",
+      "props": {
+        "name": "CO2 + H2 on ZnO-Cr oxide at 304 °C give methanol, CO and water",
+        "claim_kind": "finding",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1ee6c7b8e44e862020e9d7de9cfeea59f5c64ffe42ec45fa12e9dc9774fc01bb chars:129",
+            "passage": "10.1021-ie50250a009/p1/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "inference_type": "interventional",
+        "statement": "Carbon dioxide and hydrogen react upon a zinc oxide-chromium oxide catalyst at 304° C. to form methanol, carbon monoxide, and water."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/claim/colorimetric-accuracy",
+      "label": "Claim",
+      "props": {
+        "name": "colorimetric methanol determination accurate only near the standard's concentration",
+        "claim_kind": "data_quality",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:61301f708679f7ccb2a5af3c575f709c46531363be73cda07c8008f72826e6cd chars:211",
+            "passage": "10.1021-ie50250a009/p2/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1775a821b6899b4f831c7c28fcbc79f1f3d972c0a3add0ee9a7fb701600c368c chars:90",
+            "passage": "10.1021-ie50250a009/p2/3",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "inference_type": "observational",
+        "statement": "The colorimetric determination of methanol gives accurate results only when the unknown solution is very close in concentration to the known solution with which it is compared; some of the preliminary data of Smith and Branting may be in error on this score."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/claim/constant-comparable",
+      "label": "Claim",
+      "props": {
+        "name": "CH3OH/CO(H2)2 from CO2-H2 comparable with CO-H2 values",
+        "claim_kind": "comparison",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:00f8425a79b2e572993650d078c0627a31749fd0ac2acb9306e2237669efda0a chars:51",
+            "passage": "10.1021-ie50250a009/p2/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:2dd5a3a08ca76a0b1c199f71346e66c5be5c3214e0f8f9706987ed9b204044e1 chars:21",
+            "passage": "10.1021-ie50250a009/p2/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:7288f0a4321ac11eb7ff1f8aa1b41e2bdc0b2b0197c2fb6947e0670d53cd7ffc chars:154",
+            "passage": "10.1021-ie50250a009/p3/1",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "inference_type": "interventional",
+        "statement": "The constant CH3OH/CO(H2)2 of 3.68 x 10^-4 obtained from the CO2-H2 mixture is comparable with those obtained using carbon monoxide-hydrogen mixtures, although reactions other than those producing methanol took place to a large extent."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/claim/improved-apparatus-scatter",
+      "label": "Claim",
+      "props": {
+        "name": "improved-apparatus CO-H2 results scattered beyond error",
+        "claim_kind": "data_quality",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a29e73905b3e48c528fa710df2b4fa5d9e7584d760fb66d04ceef4b0db0af4be chars:131",
+            "passage": "10.1021-ie50250a009/p2/3",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:6a5cb2dfa3d014119d28733ede6ad86e7c3a851bd9026dfd5fc8719a81c84dd7 chars:130",
+            "passage": "10.1021-ie50250a009/p2/3",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "inference_type": "observational",
+        "statement": "With the improved apparatus the variations of the results were more than accounted for by the limits of error of the method, and the apparent nearness of approach to equilibrium did not correspond to what would be expected from the gas flow rates."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/claim/nearest-equilibrium-undetermined",
+      "label": "Claim",
+      "props": {
+        "name": "which reaction is nearest equilibrium could not be determined",
+        "claim_kind": "finding",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:96427cfcf33b4ae720f10a6e41ee69069bec31822244f95b8e58718a6333180f chars:120",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:602f96bd45c3736e09f316e90718c777d27ce6f7cacde82938851721ac9e838f chars:205",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "inference_type": "interventional",
+        "statement": "It was not found possible to determine which of the reactions occurring on the catalyst at 304° C. upon hydrogen-carbon dioxide-water mixtures comes nearest to equilibrium."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/claim/no-single-reaction",
+      "label": "Claim",
+      "props": {
+        "name": "inconsistent to pick one methanol reaction as nearest equilibrium",
+        "claim_kind": "conclusion",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:3beac2471556d037d79bbefcc1f0e4c34265c5420b3f8322825f4148b0c24828 chars:240",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "inference_type": "observational",
+        "statement": "The data of Table II together with the other facts show the inconsistency of picking out any one reaction involving methanol (for example, the hydrogen-carbon monoxide reaction) as the one in which the methanol is nearest to equilibrium."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/claim/side-reactions-error",
+      "label": "Claim",
+      "props": {
+        "name": "side reactions may introduce error into methanol-equilibrium measurements",
+        "claim_kind": "conclusion",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:f4c41a87f580cf92e90cbbcb1e8ac81d1507a03d2fd2052aab175c7319bd22e8 chars:150",
+            "passage": "10.1021-ie50250a009/p3/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "inference_type": "observational",
+        "statement": "Side reactions may under certain conditions introduce some error into measurements of the methanol equilibrium."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/claim/water-deactivates",
+      "label": "Claim",
+      "props": {
+        "name": "large water-vapour concentrations deteriorate the catalyst",
+        "claim_kind": "finding",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:c11b7ae2e71c6e15fae73a8ccbbf952b59ef1623b42ea0d598009e3896ee69fd chars:179",
+            "passage": "10.1021-ie50250a009/p3/1",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "inference_type": "interventional",
+        "statement": "Large concentrations of water vapor in the gas at temperatures as low as 300° C. caused a rather rapid deterioration in the activity of the catalyst."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/computation/reaction1-free-energy-equation",
+      "label": "Computation",
+      "props": {
+        "name": "free-energy equation of Reaction 1 and K at 304 °C",
+        "conditions": {
+          "heat_of_combustion_liquid_methanol": {
+            "status": "present",
+            "as_reported": "173,300 calories per gram-molecule",
+            "note": "Roth's value, personal communication, used as input",
+            "unit": "cal per gram-molecule",
+            "value": 173300
+          }
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:1fd9a20f723bbbd916feb229e492cc8ff8a64de4c3ad44f1960bce731a4aff3f chars:114",
+            "passage": "10.1021-ie50250a009/p3/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:64eca3dac80dccf76154c2036a3b8a80ee34420e9a97e634f4ba9f893228b76c chars:54",
+            "passage": "10.1021-ie50250a009/p3/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "agreement": "partial",
+            "locator": "p. 3, note, equation for Reaction 1",
+            "note": "transcription withheld: sha256:3246cac8a3e4ebb94291e604eeaae9104ec5e3c8a5eb0fe289e784a7f7ce4dbe chars:36; second_reading withheld: sha256:3246cac8a3e4ebb94291e604eeaae9104ec5e3c8a5eb0fe289e784a7f7ce4dbe chars:36",
+            "reading": "vision_ocr",
+            "region": [
+              0.48,
+              0.895,
+              0.98,
+              0.903
+            ],
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 3, note",
+            "note": "transcription withheld: sha256:7d06fc70cebadcb1abd465bd93e12302a4b27c0699c86bb12254c34ce7d7cc73 chars:67",
+            "reading": "vision_ocr",
+            "region": [
+              0.48,
+              0.9035,
+              0.98,
+              0.9225
+            ],
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:84a8e7a5f747a859046765427f68156b21f7c51a54a38e24f919f218ccde5ebb chars:167",
+            "passage": "10.1021-ie50250a009/p3/9",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:bc66e35353fc2501dbc7d251cd256c3095eb1b76439c310b0e39b4ee46bb4533 chars:93",
+            "passage": "10.1021-ie50250a009/p3/9",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "experiment_status": "completed",
+        "note": "Uses Kelley's specific-heat data, Eastman's free energy of CO and Roth's heat of combustion (all cited). The printed equation, garbled in the text layer, was read on the page image (vision_ocr evidence).",
+        "results": {
+          "df_ch3oh_g_304c": {
+            "status": "present",
+            "as_reported": "—29,590 calories",
+            "unit": "cal",
+            "value": -29590
+          },
+          "k_reaction1_304c": {
+            "status": "present",
+            "as_reported": "7.4 × 10⁻⁴",
+            "note": "as_reported corrected from the text-layer string '7.4 X 10 ~4' to the printed form read on the page image (value unchanged)",
+            "unit": "unit not stated",
+            "value": 0.00074
+          }
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "304° C.",
+          "unit": "°C",
+          "value": 304
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/feed/co-h2",
+      "label": "Feed",
+      "props": {
+        "name": "carbon monoxide-hydrogen mixture (composition not stated)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:48d3c38edb4a5e0bb0977a6102f235d827d555fb92a6a7c9a8ab67af91d94746 chars:132",
+            "passage": "10.1021-ie50250a009/p2/4",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/feed/co2-h2-24-74",
+      "label": "Feed",
+      "props": {
+        "name": "CO2-H2 mixture, 24 % CO2, 74 % H2, 2 % N2",
+        "description": "made from commercial carbon dioxide and electrolytic hydrogen; passed over hot platinized asbestos",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:c2edf78a999f521919c89e588cae068bd4a7d7759bc172267d0282ff906c44f0 chars:187",
+            "passage": "10.1021-ie50250a009/p2/4",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/feed/co2-h2-water-20c",
+      "label": "Feed",
+      "props": {
+        "name": "CO2-H2 mixture saturated with water vapour at 20 °C",
+        "description": "gas of 24 per cent CO2, 74 per cent H2, 2 per cent N2 after platinized asbestos, saturated with the vapor from water held at 20° C.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:d418f0c0fa95f6c7e2de7607390eb47da5aa6f4248b90568013d2adca3f4f881 chars:173",
+            "passage": "10.1021-ie50250a009/p3/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/hypothesis/activity-changes-defeated-purpose",
+      "label": "Hypothesis",
+      "props": {
+        "name": "uncontrollable changes in catalyst activity probably defeated the purpose",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:602f96bd45c3736e09f316e90718c777d27ce6f7cacde82938851721ac9e838f chars:205",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "hypothesis_kind": "auxiliary",
+        "hypothesis_status": "proposed",
+        "statement": "The purpose of determining which reaction came nearest to equilibrium at different gas flow rates was probably defeated by uncontrollable changes in activity of the catalyst."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/hypothesis/mechanism-not-direct",
+      "label": "Hypothesis",
+      "props": {
+        "name": "methanol formation from CO and H2 may not be direct",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:decd78fbf8bd35a63e8a849a1b94f7e3ff3912d1980ddcf2139b42b338749ae2 chars:198",
+            "passage": "10.1021-ie50250a009/p1/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:c0f2477779ea9268eddd62ccf756623de77ebbc2a9197b4852fbe688ef124d26 chars:154",
+            "passage": "10.1021-ie50250a009/p4/1",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:30398f4a73beaf780a0fe52d1d1a9f543e68d4b32515719623b704e8358ae85c chars:124",
+            "passage": "10.1021-ie50250a009/p2/1",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "hypothesis_kind": "mechanistic",
+        "hypothesis_status": "proposed",
+        "statement": "The mechanism of formation of methanol from hydrogen and carbon monoxide may not be so simple as indicated by Equation 1 (it may not be direct), especially as a steady state is approached."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/hypothesis/side-reactions-block-equilibrium",
+      "label": "Hypothesis",
+      "props": {
+        "name": "other reactions at comparable rates may prevent the methanol equilibrium being reached",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:7ee6d1c1887272cad3ef776b0992924cc759798d23a804c143565a4525b78e70 chars:149",
+            "passage": "10.1021-ie50250a009/p1/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:f1273e2796f6120bd72fff5d5077c7435a9cfe1f1c3657f8ae130af3ac78878a chars:149",
+            "passage": "10.1021-ie50250a009/p2/1",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "hypothesis_kind": "explanatory",
+        "hypothesis_status": "proposed",
+        "statement": "If, as equilibrium is approached in one reaction, other reactions take place at comparable rates, equilibrium may not be readily reached; the work was to determine whether this was so for the measurements of the methanol equilibrium."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/preparation/chromic-acid-on-zno",
+      "label": "Preparation",
+      "props": {
+        "name": "chromic acid solution added to purified zinc oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:84bffe17e8c1642bbdfc983d8ff4aa72d56cc41247af33680107e68a11b642ab chars:131",
+            "passage": "10.1021-ie50250a009/p2/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "method": "addition of chromic acid solution to purified zinc oxide",
+        "procedure_status": "completed",
+        "steps": [
+          "prepared by adding chromic acid solution to purified zinc oxide"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/reaction/co-water-to-methanol",
+      "label": "Reaction",
+      "props": {
+        "name": "3CO + 2H2O = CH3OH + 2CO2",
+        "equation": "3 CO + 2 H2O -> CH3OH + 2 CO2",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 3, Table II",
+            "note": "quote withheld: sha256:52d12b912b67b86d9946eb8e13979d4aa0b3c36dd497dbeeb03fcf9b5312548c chars:19",
+            "passage": "10.1021-ie50250a009/p3/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "note": "Table II heading; text layer reads '3CO + 2HsO = CH3OH + 2C02'"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/reactor/figure1-atmospheric",
+      "label": "Reactor",
+      "props": {
+        "name": "Figure 1 apparatus for H2-CO2 at atmospheric pressure",
+        "description": "gas from a storage cylinder through reducing valve and flowmeter, platinized-asbestos tube removing oxygen, water saturator at 20 °C, heated tubing 1.5 mm i.d., catalyst surrounded by a thin metal umbrella and heated by the vapor of boiling benzophenone; traps cooled in acetone-carbon dioxide snow and a weighed amount of water in a wash coil",
+        "evidence": [
+          {
+            "kind": "figure",
+            "locator": "p. 2, Figure 1",
+            "note": "quote withheld: sha256:18f945f1498a9744e6c3a34b3e096ad330ea1eaa3cd8b601af45e4232df20afa chars:82",
+            "passage": "10.1021-ie50250a009/p2/1",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:769f683f4ff6d58c4cec9f33507543abe366ce97cfb03f052764e2db7b155e57 chars:133",
+            "passage": "10.1021-ie50250a009/p3/3",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:8a9f131b97cbd991d65adcaa197c2c220a31d60f973e1acf72b23a042cb22951 chars:160",
+            "passage": "10.1021-ie50250a009/p3/3",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:61726250afb9f822d91926882438ee1b7393990b70776e0755906cae81b32fce chars:87",
+            "passage": "10.1021-ie50250a009/p3/4",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "reactor_kind": "flow"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/reactor/improved-smith-branting",
+      "label": "Reactor",
+      "props": {
+        "name": "Smith and Branting apparatus with improvements (off-gas to calibrated evacuated cylinder)",
+        "description": "flow apparatus of Smith and Branting with improvements: off-gas exhausted through an electrically operated pressure regulator into an evacuated cylinder of known volume with thermometer and manometer; methanol removed in water wash coils at 0 °C",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:4a4cb726433a0becd86cb9fba703e5975175d0cb2247976f1d516c1a031d6bc1 chars:98",
+            "passage": "10.1021-ie50250a009/p2/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:f1bcc2866cc160357e84f053a5b1ad87a7b0c027a862a1db085fc773b0b43b32 chars:174",
+            "passage": "10.1021-ie50250a009/p2/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "reactor_kind": "flow"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/sample/zno-cr-charge-600cc",
+      "label": "CatalystSample",
+      "props": {
+        "name": "ZnO-Cr oxide catalyst charge, 600 cc (the 'original catalyst')",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1d02d1f38f468052efd232e2997f6d8d06242cb4d046bcf8213cc914518a7baf chars:55",
+            "passage": "10.1021-ie50250a009/p2/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:10a06bc16f1b6032bd8194bd45fb832562e583f048f88041219de6bc47ef23b0 chars:175",
+            "passage": "10.1021-ie50250a009/p3/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "note": "The source says 'catalysts' were prepared; whether the charges of the successive apparatus were one batch is not stated",
+        "preparation_status": "prepared",
+        "sample_kind": "reactor_charge"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/species/chromic-acid",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "chromic acid solution",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:84bffe17e8c1642bbdfc983d8ff4aa72d56cc41247af33680107e68a11b642ab chars:131",
+            "passage": "10.1021-ie50250a009/p2/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/test/co2-h2-304",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "CO2 + H2 over ZnO-Cr2O3 at 304 °C",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed9df9f16d786ed42c7144c80ca05577c73aa05590cc749a141dadebc1c6cf64 chars:172",
+            "passage": "10.1021-ie50250a009/p2/4",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:c2edf78a999f521919c89e588cae068bd4a7d7759bc172267d0282ff906c44f0 chars:187",
+            "passage": "10.1021-ie50250a009/p2/4",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:48d3c38edb4a5e0bb0977a6102f235d827d555fb92a6a7c9a8ab67af91d94746 chars:132",
+            "passage": "10.1021-ie50250a009/p2/4",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:5188fdfce4a0c2680e2ea9fe92caf5a571e67bec6b73e0f0bcb67e703437fbfd chars:103",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:10bcf1ed6dc1d4169e03ebeab7200f0809f481d03db08a96989d8808c2c28c05 chars:61",
+            "passage": "10.1021-ie50250a009/p2/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:00f8425a79b2e572993650d078c0627a31749fd0ac2acb9306e2237669efda0a chars:51",
+            "passage": "10.1021-ie50250a009/p2/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "states temperature ('304° C.'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:92ae762905abd527b1f6dbcf1a70356fe0ca3ecb363a303444f733c2192359cd chars:174",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "pressure": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "results": {
+          "constant_ch3oh_over_co_h2_squared": {
+            "status": "present",
+            "as_reported": "3.68 X 10~4",
+            "note": "CH3OH/CO(H2)2, calculated by the authors from the data, the total pressure and the total gas collected; printed '10~4' for 10^-4",
+            "unit": "unit not stated",
+            "value": 0.000368
+          },
+          "methanol_first_wash_coil": {
+            "status": "present",
+            "as_reported": "0.00095 gram of methanol",
+            "unit": "g",
+            "value": 0.00095
+          },
+          "methanol_second_wash_coil": {
+            "status": "present",
+            "as_reported": "No detectable amount of methanol",
+            "text_value": "none detectable"
+          },
+          "off_gas_co": {
+            "status": "present",
+            "as_reported": "12.3 per cent CO",
+            "unit": "%",
+            "value": 12.3
+          },
+          "off_gas_co2": {
+            "status": "present",
+            "as_reported": "14.1 per cent C02",
+            "unit": "%",
+            "value": 14.1
+          },
+          "off_gas_h2": {
+            "status": "present",
+            "as_reported": "69 per cent H2",
+            "unit": "%",
+            "value": 69
+          }
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "about the space velocity used in previous equilibrium experiments with carbon monoxide-hydrogen mixtures",
+          "note": "the source does not define its space velocity (no volumes of gas per volume, or per mass, of catalyst stated) (re-read for scale-catal 0.8.2, 2026-11-20); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "text_value": "about the space velocity of the previous CO-H2 equilibrium experiments"
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "304° C.",
+          "unit": "°C",
+          "value": 304
+        },
+        "test_kind": "activity"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/test/improved-co-h2-equilibrium",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "CO-H2 methanol equilibrium experiments with the improved apparatus",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:4a4cb726433a0becd86cb9fba703e5975175d0cb2247976f1d516c1a031d6bc1 chars:98",
+            "passage": "10.1021-ie50250a009/p2/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a29e73905b3e48c528fa710df2b4fa5d9e7584d760fb66d04ceef4b0db0af4be chars:131",
+            "passage": "10.1021-ie50250a009/p2/3",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:6a5cb2dfa3d014119d28733ede6ad86e7c3a851bd9026dfd5fc8719a81c84dd7 chars:130",
+            "passage": "10.1021-ie50250a009/p2/3",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1d02d1f38f468052efd232e2997f6d8d06242cb4d046bcf8213cc914518a7baf chars:55",
+            "passage": "10.1021-ie50250a009/p2/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "note": "several experiments on the methanol equilibrium from CO-H2; no numbers given",
+        "pressure": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "304° C.",
+          "unit": "°C",
+          "value": 304
+        },
+        "test_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/test/table1-expt-1",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "Table I experiment 1: H2-CO2-H2O at 304 °C",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 3, Table I",
+            "note": "quote withheld: sha256:346dec98143c9bd77875a014449b1131307b22797ff82f7dc66ae58438e59285 chars:33",
+            "passage": "10.1021-ie50250a009/p3/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 3, Table I, expt. 1",
+            "note": "transcription withheld: sha256:346dec98143c9bd77875a014449b1131307b22797ff82f7dc66ae58438e59285 chars:33",
+            "reading": "vision_ocr",
+            "region": [
+              0.5,
+              0.3755,
+              0.9,
+              0.3835
+            ],
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 3, Table I",
+            "note": "quote withheld: sha256:690bebaf144a6d5ce0f354e2ba935ab9f3fafbf24cd42055faef33355b95a908 chars:50",
+            "passage": "10.1021-ie50250a009/p3/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:806757690cdf6ef3b083496ffd3737fa2f5a5d9c8b780213e103e6ffe608c727 chars:52",
+            "passage": "10.1021-ie50250a009/p3/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "flow_rate": {
+          "status": "present",
+          "as_reported": "0.6",
+          "note": "gas flow rate, liters per hour (unit read from the rendered PDF; text layer shows 'Liters per'); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "L/h",
+          "value": 0.6
+        },
+        "pressure": {
+          "status": "present",
+          "as_reported": "800",
+          "note": "Table I column 'Total Pressure', Mm. Hg. (heading read from the rendered PDF); the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "mm Hg",
+          "value": 800
+        },
+        "results": {
+          "ch3oh": {
+            "status": "present",
+            "as_reported": "0.0008",
+            "unit": "g",
+            "value": 0.0008
+          },
+          "h2o": {
+            "status": "present",
+            "as_reported": "1.95",
+            "unit": "g",
+            "value": 1.95
+          },
+          "off_gas_co": {
+            "status": "present",
+            "as_reported": "13.2",
+            "unit": "%",
+            "value": 13.2
+          },
+          "off_gas_co2": {
+            "status": "present",
+            "as_reported": "20.0",
+            "unit": "%",
+            "value": 20
+          },
+          "off_gas_h2": {
+            "status": "present",
+            "as_reported": "66.0",
+            "unit": "%",
+            "value": 66
+          },
+          "volume_off_gas_stp": {
+            "status": "present",
+            "as_reported": "41.0",
+            "unit": "L",
+            "value": 41
+          }
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "at 304° G,",
+          "note": "Table I caption; text layer 'G' for C",
+          "unit": "°C",
+          "value": 304
+        },
+        "test_kind": "activity",
+        "test_label": "1"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/test/table1-expt-2",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "Table I experiment 2: H2-CO2-H2O at 304 °C",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 3, Table I",
+            "note": "quote withheld: sha256:64f61e730c606da810b25f22f419214357289915ec816009d32ac9f618e7d246 chars:32",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 3, Table I, expt. 2",
+            "note": "transcription withheld: sha256:64f61e730c606da810b25f22f419214357289915ec816009d32ac9f618e7d246 chars:32",
+            "reading": "vision_ocr",
+            "region": [
+              0.5,
+              0.3835,
+              0.9,
+              0.391
+            ],
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 3, Table I",
+            "note": "quote withheld: sha256:690bebaf144a6d5ce0f354e2ba935ab9f3fafbf24cd42055faef33355b95a908 chars:50",
+            "passage": "10.1021-ie50250a009/p3/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:806757690cdf6ef3b083496ffd3737fa2f5a5d9c8b780213e103e6ffe608c727 chars:52",
+            "passage": "10.1021-ie50250a009/p3/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "flow_rate": {
+          "status": "present",
+          "as_reported": "0.8",
+          "note": "gas flow rate, liters per hour (unit read from the rendered PDF; text layer shows 'Liters per'); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "L/h",
+          "value": 0.8
+        },
+        "pressure": {
+          "status": "present",
+          "as_reported": "817",
+          "note": "Table I column 'Total Pressure', Mm. Hg. (heading read from the rendered PDF); the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "mm Hg",
+          "value": 817
+        },
+        "results": {
+          "ch3oh": {
+            "status": "present",
+            "as_reported": "0.0006",
+            "unit": "g",
+            "value": 0.0006
+          },
+          "h2o": {
+            "status": "present",
+            "as_reported": "1.87",
+            "unit": "g",
+            "value": 1.87
+          },
+          "off_gas_co": {
+            "status": "present",
+            "as_reported": "5.1",
+            "note": "as_reported from the page image (text layer split the digits)",
+            "unit": "%",
+            "value": 5.1
+          },
+          "off_gas_co2": {
+            "status": "present",
+            "as_reported": "27.2",
+            "unit": "%",
+            "value": 27.2
+          },
+          "off_gas_h2": {
+            "status": "present",
+            "as_reported": "64.6",
+            "unit": "%",
+            "value": 64.6
+          },
+          "volume_off_gas_stp": {
+            "status": "present",
+            "as_reported": "34.9",
+            "unit": "L",
+            "value": 34.9
+          }
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "at 304° G,",
+          "note": "Table I caption; text layer 'G' for C",
+          "unit": "°C",
+          "value": 304
+        },
+        "test_kind": "activity",
+        "test_label": "2"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/test/table1-expt-3",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "Table I experiment 3: H2-CO2-H2O at 304 °C",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 3, Table I",
+            "note": "quote withheld: sha256:79a47171c70866c9b94da768625a262300c7ef1186b42696525556cdf0d69930 chars:34",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 3, Table I, expt. 3",
+            "note": "transcription withheld: sha256:79a47171c70866c9b94da768625a262300c7ef1186b42696525556cdf0d69930 chars:34",
+            "reading": "vision_ocr",
+            "region": [
+              0.5,
+              0.391,
+              0.9,
+              0.399
+            ],
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 3, Table I",
+            "note": "quote withheld: sha256:690bebaf144a6d5ce0f354e2ba935ab9f3fafbf24cd42055faef33355b95a908 chars:50",
+            "passage": "10.1021-ie50250a009/p3/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:806757690cdf6ef3b083496ffd3737fa2f5a5d9c8b780213e103e6ffe608c727 chars:52",
+            "passage": "10.1021-ie50250a009/p3/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "flow_rate": {
+          "status": "present",
+          "as_reported": "0.33",
+          "note": "gas flow rate, liters per hour (unit read from the rendered PDF; text layer shows 'Liters per'); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "L/h",
+          "value": 0.33
+        },
+        "pressure": {
+          "status": "present",
+          "as_reported": "813",
+          "note": "Table I column 'Total Pressure', Mm. Hg. (heading read from the rendered PDF); the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "mm Hg",
+          "value": 813
+        },
+        "results": {
+          "ch3oh": {
+            "status": "present",
+            "as_reported": "0.00024",
+            "unit": "g",
+            "value": 0.00024
+          },
+          "h2o": {
+            "status": "present",
+            "as_reported": "1.97",
+            "unit": "g",
+            "value": 1.97
+          },
+          "off_gas_co": {
+            "status": "present",
+            "as_reported": "5.2",
+            "unit": "%",
+            "value": 5.2
+          },
+          "off_gas_co2": {
+            "status": "present",
+            "as_reported": "25.6",
+            "unit": "%",
+            "value": 25.6
+          },
+          "off_gas_h2": {
+            "status": "present",
+            "as_reported": "67.3",
+            "unit": "%",
+            "value": 67.3
+          },
+          "volume_off_gas_stp": {
+            "status": "present",
+            "as_reported": "30.5",
+            "unit": "L",
+            "value": 30.5
+          }
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "at 304° G,",
+          "note": "Table I caption; text layer 'G' for C",
+          "unit": "°C",
+          "value": 304
+        },
+        "test_kind": "activity",
+        "test_label": "3"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/test/table1-expt-4",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "Table I experiment 4: H2-CO2-H2O at 304 °C",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 3, Table I",
+            "note": "quote withheld: sha256:9d6620665d220f3159da29bf96fc518bc5e207b3941d8f60402b8d78e5407061 chars:34",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "table",
+            "agreement": "agree",
+            "locator": "p. 3, Table I, expt. 4",
+            "note": "transcription withheld: sha256:9d6620665d220f3159da29bf96fc518bc5e207b3941d8f60402b8d78e5407061 chars:34",
+            "reading": "vision_ocr",
+            "region": [
+              0.5,
+              0.399,
+              0.9,
+              0.4065
+            ],
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 3, Table I",
+            "note": "quote withheld: sha256:690bebaf144a6d5ce0f354e2ba935ab9f3fafbf24cd42055faef33355b95a908 chars:50",
+            "passage": "10.1021-ie50250a009/p3/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:806757690cdf6ef3b083496ffd3737fa2f5a5d9c8b780213e103e6ffe608c727 chars:52",
+            "passage": "10.1021-ie50250a009/p3/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "experiment_kind": "physical",
+        "experiment_status": "completed",
+        "flow_rate": {
+          "status": "present",
+          "as_reported": "0.93",
+          "note": "gas flow rate, liters per hour (unit read from the rendered PDF; text layer shows 'Liters per'); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "L/h",
+          "value": 0.93
+        },
+        "pressure": {
+          "status": "present",
+          "as_reported": "817",
+          "note": "Table I column 'Total Pressure', Mm. Hg. (heading read from the rendered PDF); the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "mm Hg",
+          "value": 817
+        },
+        "results": {
+          "ch3oh": {
+            "status": "present",
+            "as_reported": "0.00030",
+            "unit": "g",
+            "value": 0.0003
+          },
+          "h2o": {
+            "status": "present",
+            "as_reported": "1.03",
+            "unit": "g",
+            "value": 1.03
+          },
+          "off_gas_co": {
+            "status": "present",
+            "as_reported": "4.8",
+            "unit": "%",
+            "value": 4.8
+          },
+          "off_gas_co2": {
+            "status": "present",
+            "as_reported": "25.5",
+            "unit": "%",
+            "value": 25.5
+          },
+          "off_gas_h2": {
+            "status": "present",
+            "as_reported": "66.1",
+            "note": "as_reported from the page image (text layer split the digits)",
+            "unit": "%",
+            "value": 66.1
+          },
+          "volume_off_gas_stp": {
+            "status": "present",
+            "as_reported": "30.9",
+            "unit": "L",
+            "value": 30.9
+          }
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "at 304° G,",
+          "note": "Table I caption; text layer 'G' for C",
+          "unit": "°C",
+          "value": 304
+        },
+        "test_kind": "activity",
+        "test_label": "4"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/treatment/equilibration-several-days",
+      "label": "Treatment",
+      "props": {
+        "name": "several days' flow of the H2-CO2-H2O mixture",
+        "atmosphere": "H2-CO2-H2O mixture",
+        "duration": {
+          "status": "present",
+          "as_reported": "several days",
+          "qualifier": "approximate",
+          "text_value": "several days"
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:cc065c3d9cdf36bdd4f1aa63f4177a8c91a54a0e076b4ce4cc0df08d6b460cb4 chars:111",
+            "passage": "10.1021-ie50250a009/p3/4",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states temperature ('304° C.'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:d843c18c5ceb4d9b183108d6f6f975b2871d066d60654c7c7976178224433032 chars:321",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "note": "to bring the catalyst into equilibrium with the H2-CO2-H2O mixture before the Table I experiments",
+        "procedure_status": "completed",
+        "temperature": {
+          "status": "present",
+          "as_reported": "304° C.",
+          "unit": "°C",
+          "value": 304
+        },
+        "treatment_kind": "activation"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/treatment/hot-evacuation",
+      "label": "Treatment",
+      "props": {
+        "name": "evacuation of the hot catalyst with a mercury diffusion pump",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ac59fff9346e9d3c50958c9c8c4c22fde58235c0ea89e4d0e4f8a0fec9837a0e chars:165",
+            "passage": "10.1021-ie50250a009/p2/3",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:05532eaf8c0bf94d21196c4a8d221eaf7e9635bbeab2e8989ce4efdd27e54dc1 chars:160",
+            "passage": "10.1021-ie50250a009/p3/4",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "method": "thorough evacuation of the heated catalyst with a mercury diffusion pump",
+        "procedure_status": "completed",
+        "treatment_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/variable/gas-flow-rate",
+      "label": "Variable",
+      "props": {
+        "name": "gas flow rate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:602f96bd45c3736e09f316e90718c777d27ce6f7cacde82938851721ac9e838f chars:205",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "quantity_kind": "volumetric_flow_rate",
+        "scale": "quantitative",
+        "unit": "L/h"
+      }
+    },
+    {
+      "id": "scale:commons/source/10.1021-ie50250a009",
+      "label": "Source",
+      "props": {
+        "name": "Reactions That Occur on a Methanol Catalyst",
+        "kind": "article",
+        "date_basis": "published",
+        "description": "Published 1930 (publication year (bibliography)); in scope: before the 1966-01-01 cutoff. Text: 4 pages text_layer. Text not redistributed.",
+        "doi": "10.1021/ie50250a009",
+        "licence": "no verified publisher licence; short excerpts quoted as evidence under fair use",
+        "origin": "curated",
+        "published_on": "1930",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "Reactions That Occur on a Methanol Catalyst",
+        "url": "https://doi.org/10.1021/ie50250a009",
+        "venue": "Industrial & Engineering Chemistry",
+        "year": 1930
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/10.1021-ie50250a009/analysis/table2-run-1/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3",
+          "p. 3, Table II",
+          "p. 3, Table II, run 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-1",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/analysis/table2-run-2/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3",
+          "p. 3, Table II",
+          "p. 3, Table II, run 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-2",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/analysis/table2-run-3/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3",
+          "p. 3, Table II",
+          "p. 3, Table II, run 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-3",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/analysis/table2-run-4/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3",
+          "p. 3, Table II",
+          "p. 3, Table II, run 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-4",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/catalyst/zno-cr2o3-4-1/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/catalyst/zno-cr2o3-4-1",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/claim/K-agreement/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/K-agreement",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/claim/catalysts-produce-co2-water/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/catalysts-produce-co2-water",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/claim/co2-h2-gives-meoh-co-water/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/co2-h2-gives-meoh-co-water",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/claim/colorimetric-accuracy/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/colorimetric-accuracy",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/claim/constant-comparable/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/constant-comparable",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/claim/improved-apparatus-scatter/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/improved-apparatus-scatter",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/claim/nearest-equilibrium-undetermined/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/nearest-equilibrium-undetermined",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/claim/no-single-reaction/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/no-single-reaction",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/claim/side-reactions-error/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/side-reactions-error",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/claim/water-deactivates/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/water-deactivates",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/computation/reaction1-free-energy-equation/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3",
+          "p. 3, note",
+          "p. 3, note, equation for Reaction 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/computation/reaction1-free-energy-equation",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/feed/co-h2/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/feed/co-h2",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/feed/co2-h2-24-74/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/feed/co2-h2-24-74",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/feed/co2-h2-water-20c/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/feed/co2-h2-water-20c",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/hypothesis/activity-changes-defeated-purpose/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/hypothesis/activity-changes-defeated-purpose",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/hypothesis/mechanism-not-direct/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2",
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/hypothesis/mechanism-not-direct",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/hypothesis/side-reactions-block-equilibrium/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/hypothesis/side-reactions-block-equilibrium",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/1",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "coefficient": 3,
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 3, Table II",
+            "note": "quote withheld: sha256:52d12b912b67b86d9946eb8e13979d4aa0b3c36dd497dbeeb03fcf9b5312548c chars:19",
+            "passage": "10.1021-ie50250a009/p3/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/reaction/co-water-to-methanol",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/10",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:84bffe17e8c1642bbdfc983d8ff4aa72d56cc41247af33680107e68a11b642ab chars:131",
+            "passage": "10.1021-ie50250a009/p2/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/sample/zno-cr-charge-600cc",
+      "target": "scale:commons/10.1021-ie50250a009/species/chromic-acid"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/100",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-3",
+      "target": "scale:commons/10.1021-ie50250a009/reaction/co-water-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/101",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-3",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/102",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-3",
+      "target": "scale:commons/reaction/water-gas-shift"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/103",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "role": "data"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-4",
+      "target": "scale:commons/10.1021-ie50250a009/test/table1-expt-4"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/104",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-4",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/105",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-4",
+      "target": "scale:commons/10.1021-ie50250a009/reaction/co-water-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/106",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-4",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/107",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-4",
+      "target": "scale:commons/reaction/water-gas-shift"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/108",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:9ef6dbd3189ded9b0e7f69b9e39967ce93380f35354591d549a771471033981a chars:80",
+            "passage": "10.1021-ie50250a009/p3/9",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/computation/reaction1-free-energy-equation",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/109",
+      "type": "HAS_VARIABLE",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:602f96bd45c3736e09f316e90718c777d27ce6f7cacde82938851721ac9e838f chars:205",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states level ('0.6'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:701c81405ffd709ae865a31dbe35e4a5f37241ff9f38328e9b20bd1d7aeb108e chars:92",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "level": {
+          "status": "present",
+          "as_reported": "0.6",
+          "unit": "L/h",
+          "value": 0.6
+        },
+        "role": "factor"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-1",
+      "target": "scale:commons/10.1021-ie50250a009/variable/gas-flow-rate"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/11",
+      "type": "TREATED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ac59fff9346e9d3c50958c9c8c4c22fde58235c0ea89e4d0e4f8a0fec9837a0e chars:165",
+            "passage": "10.1021-ie50250a009/p2/3",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "order": 1
+      },
+      "source": "scale:commons/10.1021-ie50250a009/sample/zno-cr-charge-600cc",
+      "target": "scale:commons/10.1021-ie50250a009/treatment/hot-evacuation"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/110",
+      "type": "HAS_VARIABLE",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:602f96bd45c3736e09f316e90718c777d27ce6f7cacde82938851721ac9e838f chars:205",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states level ('0.8'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:701c81405ffd709ae865a31dbe35e4a5f37241ff9f38328e9b20bd1d7aeb108e chars:92",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "level": {
+          "status": "present",
+          "as_reported": "0.8",
+          "unit": "L/h",
+          "value": 0.8
+        },
+        "role": "factor"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-2",
+      "target": "scale:commons/10.1021-ie50250a009/variable/gas-flow-rate"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/111",
+      "type": "HAS_VARIABLE",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:602f96bd45c3736e09f316e90718c777d27ce6f7cacde82938851721ac9e838f chars:205",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states level ('0.33'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:c79a3417f652095e5d16c199c9f9a049d7de38c7210b4400eba6532100a62b28 chars:65",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "level": {
+          "status": "present",
+          "as_reported": "0.33",
+          "unit": "L/h",
+          "value": 0.33
+        },
+        "role": "factor"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-3",
+      "target": "scale:commons/10.1021-ie50250a009/variable/gas-flow-rate"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/112",
+      "type": "HAS_VARIABLE",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:602f96bd45c3736e09f316e90718c777d27ce6f7cacde82938851721ac9e838f chars:205",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "states level ('0.93'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:c79a3417f652095e5d16c199c9f9a049d7de38c7210b4400eba6532100a62b28 chars:65",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "level": {
+          "status": "present",
+          "as_reported": "0.93",
+          "unit": "L/h",
+          "value": 0.93
+        },
+        "role": "factor"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-4",
+      "target": "scale:commons/10.1021-ie50250a009/variable/gas-flow-rate"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/113",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1ee6c7b8e44e862020e9d7de9cfeea59f5c64ffe42ec45fa12e9dc9774fc01bb chars:129",
+            "passage": "10.1021-ie50250a009/p1/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/co2-h2-304",
+      "target": "scale:commons/10.1021-ie50250a009/claim/co2-h2-gives-meoh-co-water"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/114",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:7288f0a4321ac11eb7ff1f8aa1b41e2bdc0b2b0197c2fb6947e0670d53cd7ffc chars:154",
+            "passage": "10.1021-ie50250a009/p3/1",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/co2-h2-304",
+      "target": "scale:commons/10.1021-ie50250a009/claim/constant-comparable"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/12",
+      "type": "TREATED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:cc065c3d9cdf36bdd4f1aa63f4177a8c91a54a0e076b4ce4cc0df08d6b460cb4 chars:111",
+            "passage": "10.1021-ie50250a009/p3/4",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "order": 2
+      },
+      "source": "scale:commons/10.1021-ie50250a009/sample/zno-cr-charge-600cc",
+      "target": "scale:commons/10.1021-ie50250a009/treatment/equilibration-several-days"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/126",
+      "type": "CONCLUDES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:3beac2471556d037d79bbefcc1f0e4c34265c5420b3f8322825f4148b0c24828 chars:240",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-1",
+      "target": "scale:commons/10.1021-ie50250a009/claim/no-single-reaction"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/127",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:602f96bd45c3736e09f316e90718c777d27ce6f7cacde82938851721ac9e838f chars:205",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-1",
+      "target": "scale:commons/10.1021-ie50250a009/claim/nearest-equilibrium-undetermined"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/128",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:f4c41a87f580cf92e90cbbcb1e8ac81d1507a03d2fd2052aab175c7319bd22e8 chars:150",
+            "passage": "10.1021-ie50250a009/p3/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-1",
+      "target": "scale:commons/10.1021-ie50250a009/claim/side-reactions-error"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/13",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:c2edf78a999f521919c89e588cae068bd4a7d7759bc172267d0282ff906c44f0 chars:187",
+            "passage": "10.1021-ie50250a009/p2/4",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "24 per cent",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 24
+        },
+        "fraction_basis": "not_reported",
+        "role": "reactant"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/feed/co2-h2-24-74",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/130",
+      "type": "CONCLUDES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:3beac2471556d037d79bbefcc1f0e4c34265c5420b3f8322825f4148b0c24828 chars:240",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-2",
+      "target": "scale:commons/10.1021-ie50250a009/claim/no-single-reaction"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/131",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:602f96bd45c3736e09f316e90718c777d27ce6f7cacde82938851721ac9e838f chars:205",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-2",
+      "target": "scale:commons/10.1021-ie50250a009/claim/nearest-equilibrium-undetermined"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/132",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:f4c41a87f580cf92e90cbbcb1e8ac81d1507a03d2fd2052aab175c7319bd22e8 chars:150",
+            "passage": "10.1021-ie50250a009/p3/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-2",
+      "target": "scale:commons/10.1021-ie50250a009/claim/side-reactions-error"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/134",
+      "type": "CONCLUDES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:3beac2471556d037d79bbefcc1f0e4c34265c5420b3f8322825f4148b0c24828 chars:240",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-3",
+      "target": "scale:commons/10.1021-ie50250a009/claim/no-single-reaction"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/135",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:602f96bd45c3736e09f316e90718c777d27ce6f7cacde82938851721ac9e838f chars:205",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-3",
+      "target": "scale:commons/10.1021-ie50250a009/claim/nearest-equilibrium-undetermined"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/136",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:f4c41a87f580cf92e90cbbcb1e8ac81d1507a03d2fd2052aab175c7319bd22e8 chars:150",
+            "passage": "10.1021-ie50250a009/p3/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-3",
+      "target": "scale:commons/10.1021-ie50250a009/claim/side-reactions-error"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/138",
+      "type": "CONCLUDES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:3beac2471556d037d79bbefcc1f0e4c34265c5420b3f8322825f4148b0c24828 chars:240",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-4",
+      "target": "scale:commons/10.1021-ie50250a009/claim/no-single-reaction"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/139",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:602f96bd45c3736e09f316e90718c777d27ce6f7cacde82938851721ac9e838f chars:205",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-4",
+      "target": "scale:commons/10.1021-ie50250a009/claim/nearest-equilibrium-undetermined"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/14",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:c2edf78a999f521919c89e588cae068bd4a7d7759bc172267d0282ff906c44f0 chars:187",
+            "passage": "10.1021-ie50250a009/p2/4",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "74 per cent",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 74
+        },
+        "fraction_basis": "not_reported",
+        "role": "reactant"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/feed/co2-h2-24-74",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/140",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:f4c41a87f580cf92e90cbbcb1e8ac81d1507a03d2fd2052aab175c7319bd22e8 chars:150",
+            "passage": "10.1021-ie50250a009/p3/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-4",
+      "target": "scale:commons/10.1021-ie50250a009/claim/side-reactions-error"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/141",
+      "type": "AIMS_TO_TEST",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:602f96bd45c3736e09f316e90718c777d27ce6f7cacde82938851721ac9e838f chars:205",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-1",
+      "target": "scale:commons/10.1021-ie50250a009/hypothesis/side-reactions-block-equilibrium"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/142",
+      "type": "AIMS_TO_TEST",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:602f96bd45c3736e09f316e90718c777d27ce6f7cacde82938851721ac9e838f chars:205",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-2",
+      "target": "scale:commons/10.1021-ie50250a009/hypothesis/side-reactions-block-equilibrium"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/143",
+      "type": "AIMS_TO_TEST",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:602f96bd45c3736e09f316e90718c777d27ce6f7cacde82938851721ac9e838f chars:205",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-3",
+      "target": "scale:commons/10.1021-ie50250a009/hypothesis/side-reactions-block-equilibrium"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/144",
+      "type": "AIMS_TO_TEST",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:602f96bd45c3736e09f316e90718c777d27ce6f7cacde82938851721ac9e838f chars:205",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-4",
+      "target": "scale:commons/10.1021-ie50250a009/hypothesis/side-reactions-block-equilibrium"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/146",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a29e73905b3e48c528fa710df2b4fa5d9e7584d760fb66d04ceef4b0db0af4be chars:131",
+            "passage": "10.1021-ie50250a009/p2/3",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:6a5cb2dfa3d014119d28733ede6ad86e7c3a851bd9026dfd5fc8719a81c84dd7 chars:130",
+            "passage": "10.1021-ie50250a009/p2/3",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/improved-co-h2-equilibrium",
+      "target": "scale:commons/10.1021-ie50250a009/claim/improved-apparatus-scatter"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/147",
+      "type": "CONCLUDES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:84a8e7a5f747a859046765427f68156b21f7c51a54a38e24f919f218ccde5ebb chars:167",
+            "passage": "10.1021-ie50250a009/p3/9",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/computation/reaction1-free-energy-equation",
+      "target": "scale:commons/10.1021-ie50250a009/claim/K-agreement"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/148",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:f4c41a87f580cf92e90cbbcb1e8ac81d1507a03d2fd2052aab175c7319bd22e8 chars:150",
+            "passage": "10.1021-ie50250a009/p3/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/no-single-reaction",
+      "target": "scale:commons/10.1021-ie50250a009/claim/side-reactions-error"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/149",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:f4c41a87f580cf92e90cbbcb1e8ac81d1507a03d2fd2052aab175c7319bd22e8 chars:150",
+            "passage": "10.1021-ie50250a009/p3/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "warrant": "side reactions may introduce error into equilibrium measurements"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/side-reactions-error",
+      "target": "scale:commons/10.1021-ie50250a009/hypothesis/side-reactions-block-equilibrium"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/15",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:c2edf78a999f521919c89e588cae068bd4a7d7759bc172267d0282ff906c44f0 chars:187",
+            "passage": "10.1021-ie50250a009/p2/4",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "2 per cent",
+          "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 2
+        },
+        "fraction_basis": "not_reported",
+        "role": "diluent"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/feed/co2-h2-24-74",
+      "target": "scale:commons/species/n2"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/150",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:decd78fbf8bd35a63e8a849a1b94f7e3ff3912d1980ddcf2139b42b338749ae2 chars:198",
+            "passage": "10.1021-ie50250a009/p1/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "warrant": "most methanol catalysts produce CO2 or water or both with methanol"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/catalysts-produce-co2-water",
+      "target": "scale:commons/10.1021-ie50250a009/hypothesis/mechanism-not-direct"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/152",
+      "type": "SUPPORTS",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:f1273e2796f6120bd72fff5d5077c7435a9cfe1f1c3657f8ae130af3ac78878a chars:149",
+            "passage": "10.1021-ie50250a009/p2/1",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "warrant": "the scatter led to the investigation"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/improved-apparatus-scatter",
+      "target": "scale:commons/10.1021-ie50250a009/hypothesis/side-reactions-block-equilibrium"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/153",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1ee6c7b8e44e862020e9d7de9cfeea59f5c64ffe42ec45fa12e9dc9774fc01bb chars:129",
+            "passage": "10.1021-ie50250a009/p1/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/co2-h2-gives-meoh-co-water",
+      "target": "scale:commons/10.1021-ie50250a009/catalyst/zno-cr2o3-4-1"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/155",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:00f8425a79b2e572993650d078c0627a31749fd0ac2acb9306e2237669efda0a chars:51",
+            "passage": "10.1021-ie50250a009/p2/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/constant-comparable",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/157",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:c11b7ae2e71c6e15fae73a8ccbbf952b59ef1623b42ea0d598009e3896ee69fd chars:179",
+            "passage": "10.1021-ie50250a009/p3/1",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/water-deactivates",
+      "target": "scale:commons/10.1021-ie50250a009/catalyst/zno-cr2o3-4-1"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/159",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:96427cfcf33b4ae720f10a6e41ee69069bec31822244f95b8e58718a6333180f chars:120",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/nearest-equilibrium-undetermined",
+      "target": "scale:commons/10.1021-ie50250a009/catalyst/zno-cr2o3-4-1"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/16",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:d418f0c0fa95f6c7e2de7607390eb47da5aa6f4248b90568013d2adca3f4f881 chars:173",
+            "passage": "10.1021-ie50250a009/p3/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "24 per cent",
+          "note": "before saturation with water vapour; the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 24
+        },
+        "fraction_basis": "not_reported",
+        "role": "reactant"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/feed/co2-h2-water-20c",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/160",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:3beac2471556d037d79bbefcc1f0e4c34265c5420b3f8322825f4148b0c24828 chars:240",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/no-single-reaction",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/161",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:f4c41a87f580cf92e90cbbcb1e8ac81d1507a03d2fd2052aab175c7319bd22e8 chars:150",
+            "passage": "10.1021-ie50250a009/p3/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/side-reactions-error",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/162",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a29e73905b3e48c528fa710df2b4fa5d9e7584d760fb66d04ceef4b0db0af4be chars:131",
+            "passage": "10.1021-ie50250a009/p2/3",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:6a5cb2dfa3d014119d28733ede6ad86e7c3a851bd9026dfd5fc8719a81c84dd7 chars:130",
+            "passage": "10.1021-ie50250a009/p2/3",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/improved-apparatus-scatter",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/163",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:61301f708679f7ccb2a5af3c575f709c46531363be73cda07c8008f72826e6cd chars:211",
+            "passage": "10.1021-ie50250a009/p2/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/colorimetric-accuracy",
+      "target": "scale:commons/species/ch3oh"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/164",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:84a8e7a5f747a859046765427f68156b21f7c51a54a38e24f919f218ccde5ebb chars:167",
+            "passage": "10.1021-ie50250a009/p3/9",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/K-agreement",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/165",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:decd78fbf8bd35a63e8a849a1b94f7e3ff3912d1980ddcf2139b42b338749ae2 chars:198",
+            "passage": "10.1021-ie50250a009/p1/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/hypothesis/mechanism-not-direct",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/166",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:7ee6d1c1887272cad3ef776b0992924cc759798d23a804c143565a4525b78e70 chars:149",
+            "passage": "10.1021-ie50250a009/p1/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/hypothesis/side-reactions-block-equilibrium",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/169",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:602f96bd45c3736e09f316e90718c777d27ce6f7cacde82938851721ac9e838f chars:205",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/hypothesis/activity-changes-defeated-purpose",
+      "target": "scale:commons/10.1021-ie50250a009/catalyst/zno-cr2o3-4-1"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/17",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:d418f0c0fa95f6c7e2de7607390eb47da5aa6f4248b90568013d2adca3f4f881 chars:173",
+            "passage": "10.1021-ie50250a009/p3/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "74 per cent",
+          "note": "before saturation with water vapour; the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 74
+        },
+        "fraction_basis": "not_reported",
+        "role": "reactant"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/feed/co2-h2-water-20c",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/170",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:ccf492bf1a68e5a309ce9dc41cc2531a2e6cdfb01bc96cce877a529619b3ad75 chars:97",
+            "passage": "10.1021-ie50250a009/p4/1",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/claim/catalysts-produce-co2-water",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/18",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:d418f0c0fa95f6c7e2de7607390eb47da5aa6f4248b90568013d2adca3f4f881 chars:173",
+            "passage": "10.1021-ie50250a009/p3/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "2 per cent",
+          "note": "before saturation with water vapour; the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "%",
+          "value": 2
+        },
+        "fraction_basis": "not_reported",
+        "role": "diluent"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/feed/co2-h2-water-20c",
+      "target": "scale:commons/species/n2"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/19",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:d418f0c0fa95f6c7e2de7607390eb47da5aa6f4248b90568013d2adca3f4f881 chars:173",
+            "passage": "10.1021-ie50250a009/p3/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "role": "reactant",
+        "role_detail": "saturated with the vapor from water held at 20° C."
+      },
+      "source": "scale:commons/10.1021-ie50250a009/feed/co2-h2-water-20c",
+      "target": "scale:commons/species/h2o"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/2",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "coefficient": 2,
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 3, Table II",
+            "note": "quote withheld: sha256:52d12b912b67b86d9946eb8e13979d4aa0b3c36dd497dbeeb03fcf9b5312548c chars:19",
+            "passage": "10.1021-ie50250a009/p3/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/reaction/co-water-to-methanol",
+      "target": "scale:commons/species/h2o"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/24",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:48d3c38edb4a5e0bb0977a6102f235d827d555fb92a6a7c9a8ab67af91d94746 chars:132",
+            "passage": "10.1021-ie50250a009/p2/4",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/feed/co-h2",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/25",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:48d3c38edb4a5e0bb0977a6102f235d827d555fb92a6a7c9a8ab67af91d94746 chars:132",
+            "passage": "10.1021-ie50250a009/p2/4",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/feed/co-h2",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/26",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "600 cc. of catalyst",
+          "unit": "cc",
+          "value": 600
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1d02d1f38f468052efd232e2997f6d8d06242cb4d046bcf8213cc914518a7baf chars:55",
+            "passage": "10.1021-ie50250a009/p2/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "state": "not_reported"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/improved-co-h2-equilibrium",
+      "target": "scale:commons/10.1021-ie50250a009/sample/zno-cr-charge-600cc"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/27",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:4a4cb726433a0becd86cb9fba703e5975175d0cb2247976f1d516c1a031d6bc1 chars:98",
+            "passage": "10.1021-ie50250a009/p2/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/improved-co-h2-equilibrium",
+      "target": "scale:commons/10.1021-ie50250a009/feed/co-h2"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/28",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:4a4cb726433a0becd86cb9fba703e5975175d0cb2247976f1d516c1a031d6bc1 chars:98",
+            "passage": "10.1021-ie50250a009/p2/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/improved-co-h2-equilibrium",
+      "target": "scale:commons/10.1021-ie50250a009/reactor/improved-smith-branting"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/29",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:a29e73905b3e48c528fa710df2b4fa5d9e7584d760fb66d04ceef4b0db0af4be chars:131",
+            "passage": "10.1021-ie50250a009/p2/3",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:6a5cb2dfa3d014119d28733ede6ad86e7c3a851bd9026dfd5fc8719a81c84dd7 chars:130",
+            "passage": "10.1021-ie50250a009/p2/3",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/improved-co-h2-equilibrium",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/3",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "coefficient": 1,
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 3, Table II",
+            "note": "quote withheld: sha256:52d12b912b67b86d9946eb8e13979d4aa0b3c36dd497dbeeb03fcf9b5312548c chars:19",
+            "passage": "10.1021-ie50250a009/p3/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "role": "product"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/reaction/co-water-to-methanol",
+      "target": "scale:commons/species/ch3oh"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/30",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "600 cc. of catalyst",
+          "unit": "cc",
+          "value": 600
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:ed9df9f16d786ed42c7144c80ca05577c73aa05590cc749a141dadebc1c6cf64 chars:172",
+            "passage": "10.1021-ie50250a009/p2/4",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "states amount ('600 cc. of catalyst'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:f9282bc22dce9bd99c9c6a1587f19a887c1af05799c59454487d3df91325af10 chars:336",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "state": "not_reported"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/co2-h2-304",
+      "target": "scale:commons/10.1021-ie50250a009/sample/zno-cr-charge-600cc"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/31",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:c2edf78a999f521919c89e588cae068bd4a7d7759bc172267d0282ff906c44f0 chars:187",
+            "passage": "10.1021-ie50250a009/p2/4",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/co2-h2-304",
+      "target": "scale:commons/10.1021-ie50250a009/feed/co2-h2-24-74"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/32",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:2c29731d2b7fdda26b323f1c902f58c5584fdba5d769442b703a1871485a5d2a chars:96",
+            "passage": "10.1021-ie50250a009/p2/4",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/co2-h2-304",
+      "target": "scale:commons/10.1021-ie50250a009/reactor/improved-smith-branting"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/33",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1ee6c7b8e44e862020e9d7de9cfeea59f5c64ffe42ec45fa12e9dc9774fc01bb chars:129",
+            "passage": "10.1021-ie50250a009/p1/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/co2-h2-304",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/34",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1ee6c7b8e44e862020e9d7de9cfeea59f5c64ffe42ec45fa12e9dc9774fc01bb chars:129",
+            "passage": "10.1021-ie50250a009/p1/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/co2-h2-304",
+      "target": "scale:commons/reaction/reverse-water-gas-shift"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/4",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "status": "asserted",
+        "coefficient": 2,
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 3, Table II",
+            "note": "quote withheld: sha256:52d12b912b67b86d9946eb8e13979d4aa0b3c36dd497dbeeb03fcf9b5312548c chars:19",
+            "passage": "10.1021-ie50250a009/p3/7",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "role": "product"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/reaction/co-water-to-methanol",
+      "target": "scale:commons/species/co2"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/5",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:84bffe17e8c1642bbdfc983d8ff4aa72d56cc41247af33680107e68a11b642ab chars:131",
+            "passage": "10.1021-ie50250a009/p2/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:f87fea697465e3d3efd0a8e95897e792473743ba96a6fca1a7db98bbbb0c014e chars:28",
+            "passage": "10.1021-ie50250a009/p2/4",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "fraction_basis": "atom",
+        "role": "not_stated",
+        "role_detail": "prepared from purified zinc oxide; Zn:Cr about 4 to 1"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/catalyst/zno-cr2o3-4-1",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/52",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "600 cc. of catalyst",
+          "unit": "cc",
+          "value": 600
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:10a06bc16f1b6032bd8194bd45fb832562e583f048f88041219de6bc47ef23b0 chars:175",
+            "passage": "10.1021-ie50250a009/p3/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "states amount ('600 cc. of catalyst'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:f9282bc22dce9bd99c9c6a1587f19a887c1af05799c59454487d3df91325af10 chars:336",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "state": "activated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-1",
+      "target": "scale:commons/10.1021-ie50250a009/sample/zno-cr-charge-600cc"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/53",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:d418f0c0fa95f6c7e2de7607390eb47da5aa6f4248b90568013d2adca3f4f881 chars:173",
+            "passage": "10.1021-ie50250a009/p3/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-1",
+      "target": "scale:commons/10.1021-ie50250a009/feed/co2-h2-water-20c"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/54",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "figure",
+            "locator": "p. 2, Figure 1",
+            "note": "quote withheld: sha256:18f945f1498a9744e6c3a34b3e096ad330ea1eaa3cd8b601af45e4232df20afa chars:82",
+            "passage": "10.1021-ie50250a009/p2/1",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-1",
+      "target": "scale:commons/10.1021-ie50250a009/reactor/figure1-atmospheric"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/55",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-1",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/56",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-1",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/57",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-1",
+      "target": "scale:commons/10.1021-ie50250a009/reaction/co-water-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/58",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-1",
+      "target": "scale:commons/reaction/water-gas-shift"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/59",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "600 cc. of catalyst",
+          "unit": "cc",
+          "value": 600
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:10a06bc16f1b6032bd8194bd45fb832562e583f048f88041219de6bc47ef23b0 chars:175",
+            "passage": "10.1021-ie50250a009/p3/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "states amount ('600 cc. of catalyst'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:f9282bc22dce9bd99c9c6a1587f19a887c1af05799c59454487d3df91325af10 chars:336",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "state": "activated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-2",
+      "target": "scale:commons/10.1021-ie50250a009/sample/zno-cr-charge-600cc"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/6",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:f87fea697465e3d3efd0a8e95897e792473743ba96a6fca1a7db98bbbb0c014e chars:28",
+            "passage": "10.1021-ie50250a009/p2/4",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:c11b7ae2e71c6e15fae73a8ccbbf952b59ef1623b42ea0d598009e3896ee69fd chars:179",
+            "passage": "10.1021-ie50250a009/p3/1",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "fraction_basis": "atom",
+        "role": "not_stated",
+        "role_detail": "'chromium oxide' in the text, 'Cr203' in the heading"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/catalyst/zno-cr2o3-4-1",
+      "target": "scale:commons/species/cr2o3"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/60",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:d418f0c0fa95f6c7e2de7607390eb47da5aa6f4248b90568013d2adca3f4f881 chars:173",
+            "passage": "10.1021-ie50250a009/p3/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-2",
+      "target": "scale:commons/10.1021-ie50250a009/feed/co2-h2-water-20c"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/61",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "figure",
+            "locator": "p. 2, Figure 1",
+            "note": "quote withheld: sha256:18f945f1498a9744e6c3a34b3e096ad330ea1eaa3cd8b601af45e4232df20afa chars:82",
+            "passage": "10.1021-ie50250a009/p2/1",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-2",
+      "target": "scale:commons/10.1021-ie50250a009/reactor/figure1-atmospheric"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/62",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-2",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/63",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-2",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/64",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-2",
+      "target": "scale:commons/10.1021-ie50250a009/reaction/co-water-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/65",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-2",
+      "target": "scale:commons/reaction/water-gas-shift"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/66",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "600 cc. of catalyst",
+          "unit": "cc",
+          "value": 600
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:10a06bc16f1b6032bd8194bd45fb832562e583f048f88041219de6bc47ef23b0 chars:175",
+            "passage": "10.1021-ie50250a009/p3/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "states amount ('600 cc. of catalyst'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:f9282bc22dce9bd99c9c6a1587f19a887c1af05799c59454487d3df91325af10 chars:336",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "state": "activated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-3",
+      "target": "scale:commons/10.1021-ie50250a009/sample/zno-cr-charge-600cc"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/67",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:d418f0c0fa95f6c7e2de7607390eb47da5aa6f4248b90568013d2adca3f4f881 chars:173",
+            "passage": "10.1021-ie50250a009/p3/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-3",
+      "target": "scale:commons/10.1021-ie50250a009/feed/co2-h2-water-20c"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/68",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "figure",
+            "locator": "p. 2, Figure 1",
+            "note": "quote withheld: sha256:18f945f1498a9744e6c3a34b3e096ad330ea1eaa3cd8b601af45e4232df20afa chars:82",
+            "passage": "10.1021-ie50250a009/p2/1",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-3",
+      "target": "scale:commons/10.1021-ie50250a009/reactor/figure1-atmospheric"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/69",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-3",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/7",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:84bffe17e8c1642bbdfc983d8ff4aa72d56cc41247af33680107e68a11b642ab chars:131",
+            "passage": "10.1021-ie50250a009/p2/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/sample/zno-cr-charge-600cc",
+      "target": "scale:commons/10.1021-ie50250a009/catalyst/zno-cr2o3-4-1"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/70",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-3",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/71",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-3",
+      "target": "scale:commons/10.1021-ie50250a009/reaction/co-water-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/72",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-3",
+      "target": "scale:commons/reaction/water-gas-shift"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/73",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "600 cc. of catalyst",
+          "unit": "cc",
+          "value": 600
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:10a06bc16f1b6032bd8194bd45fb832562e583f048f88041219de6bc47ef23b0 chars:175",
+            "passage": "10.1021-ie50250a009/p3/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "states amount ('600 cc. of catalyst'); cited when the value check found the record's quotes did not print it; quote withheld: sha256:f9282bc22dce9bd99c9c6a1587f19a887c1af05799c59454487d3df91325af10 chars:336",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "state": "activated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-4",
+      "target": "scale:commons/10.1021-ie50250a009/sample/zno-cr-charge-600cc"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/74",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:d418f0c0fa95f6c7e2de7607390eb47da5aa6f4248b90568013d2adca3f4f881 chars:173",
+            "passage": "10.1021-ie50250a009/p3/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-4",
+      "target": "scale:commons/10.1021-ie50250a009/feed/co2-h2-water-20c"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/75",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "figure",
+            "locator": "p. 2, Figure 1",
+            "note": "quote withheld: sha256:18f945f1498a9744e6c3a34b3e096ad330ea1eaa3cd8b601af45e4232df20afa chars:82",
+            "passage": "10.1021-ie50250a009/p2/1",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-4",
+      "target": "scale:commons/10.1021-ie50250a009/reactor/figure1-atmospheric"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/76",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-4",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/77",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-4",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/78",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-4",
+      "target": "scale:commons/10.1021-ie50250a009/reaction/co-water-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/79",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-4",
+      "target": "scale:commons/reaction/water-gas-shift"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/8",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:84bffe17e8c1642bbdfc983d8ff4aa72d56cc41247af33680107e68a11b642ab chars:131",
+            "passage": "10.1021-ie50250a009/p2/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/sample/zno-cr-charge-600cc",
+      "target": "scale:commons/10.1021-ie50250a009/preparation/chromic-acid-on-zno"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/80",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:c11b7ae2e71c6e15fae73a8ccbbf952b59ef1623b42ea0d598009e3896ee69fd chars:179",
+            "passage": "10.1021-ie50250a009/p3/1",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "inhibition_kind": "not_stated",
+        "note": "large concentrations of water vapour at 300 °C caused rather rapid deterioration of activity"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/catalyst/zno-cr2o3-4-1",
+      "target": "scale:commons/species/h2o"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/81",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "context": [
+          "scale:commons/10.1021-ie50250a009/test/co2-h2-304"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1ee6c7b8e44e862020e9d7de9cfeea59f5c64ffe42ec45fa12e9dc9774fc01bb chars:129",
+            "passage": "10.1021-ie50250a009/p1/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/catalyst/zno-cr2o3-4-1",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/82",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "context": [
+          "scale:commons/10.1021-ie50250a009/test/co2-h2-304"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1ee6c7b8e44e862020e9d7de9cfeea59f5c64ffe42ec45fa12e9dc9774fc01bb chars:129",
+            "passage": "10.1021-ie50250a009/p1/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/catalyst/zno-cr2o3-4-1",
+      "target": "scale:commons/reaction/reverse-water-gas-shift"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/83",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:0ab61573636e9851a62adf2bfa163413549a3630680175542c302add3fc70658 chars:123",
+            "passage": "10.1021-ie50250a009/p1/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/catalyst/zno-cr2o3-4-1",
+      "target": "scale:commons/reaction/water-gas-shift"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/84",
+      "type": "PRODUCES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1ee6c7b8e44e862020e9d7de9cfeea59f5c64ffe42ec45fa12e9dc9774fc01bb chars:129",
+            "passage": "10.1021-ie50250a009/p1/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/catalyst/zno-cr2o3-4-1",
+      "target": "scale:commons/species/ch3oh"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/85",
+      "type": "PRODUCES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1ee6c7b8e44e862020e9d7de9cfeea59f5c64ffe42ec45fa12e9dc9774fc01bb chars:129",
+            "passage": "10.1021-ie50250a009/p1/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/catalyst/zno-cr2o3-4-1",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/86",
+      "type": "PRODUCES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:1ee6c7b8e44e862020e9d7de9cfeea59f5c64ffe42ec45fa12e9dc9774fc01bb chars:129",
+            "passage": "10.1021-ie50250a009/p1/5",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/catalyst/zno-cr2o3-4-1",
+      "target": "scale:commons/species/h2o"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/88",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "role": "data"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-1",
+      "target": "scale:commons/10.1021-ie50250a009/test/table1-expt-1"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/89",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-1",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/9",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:84bffe17e8c1642bbdfc983d8ff4aa72d56cc41247af33680107e68a11b642ab chars:131",
+            "passage": "10.1021-ie50250a009/p2/2",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "grade": "purified",
+        "role": "precursor"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/sample/zno-cr-charge-600cc",
+      "target": "scale:commons/species/zno"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/90",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-1",
+      "target": "scale:commons/10.1021-ie50250a009/reaction/co-water-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/91",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-1",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/92",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-1",
+      "target": "scale:commons/reaction/water-gas-shift"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/93",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "role": "data"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-2",
+      "target": "scale:commons/10.1021-ie50250a009/test/table1-expt-2"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/94",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-2",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/95",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-2",
+      "target": "scale:commons/10.1021-ie50250a009/reaction/co-water-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/96",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-2",
+      "target": "scale:commons/reaction/co2-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/97",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-2",
+      "target": "scale:commons/reaction/water-gas-shift"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/98",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ],
+        "role": "data"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-3",
+      "target": "scale:commons/10.1021-ie50250a009/test/table1-expt-3"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/link/99",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:db7fac860473de7cf2bd4d9ea9e95eee6bba02f9177c18bb2971a36d74ce72a2 chars:148",
+            "passage": "10.1021-ie50250a009/p3/6",
+            "source": "scale:commons/source/10.1021-ie50250a009"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-ie50250a009/analysis/table2-run-3",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/preparation/chromic-acid-on-zno/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/preparation/chromic-acid-on-zno",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/reaction/co-water-to-methanol/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, Table II"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/reaction/co-water-to-methanol",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/reactor/figure1-atmospheric/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Figure 1",
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/reactor/figure1-atmospheric",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/reactor/improved-smith-branting/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/reactor/improved-smith-branting",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/sample/zno-cr-charge-600cc/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/sample/zno-cr-charge-600cc",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/species/chromic-acid/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/species/chromic-acid",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/test/co2-h2-304/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/co2-h2-304",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/test/improved-co-h2-equilibrium/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/improved-co-h2-equilibrium",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/test/table1-expt-1/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3",
+          "p. 3, Table I",
+          "p. 3, Table I, expt. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-1",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/test/table1-expt-2/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3",
+          "p. 3, Table I",
+          "p. 3, Table I, expt. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-2",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/test/table1-expt-3/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3",
+          "p. 3, Table I",
+          "p. 3, Table I, expt. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-3",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/test/table1-expt-4/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3",
+          "p. 3, Table I",
+          "p. 3, Table I, expt. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/test/table1-expt-4",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/treatment/equilibration-several-days/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/treatment/equilibration-several-days",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/treatment/hot-evacuation/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/treatment/hot-evacuation",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/10.1021-ie50250a009/variable/gas-flow-rate/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-ie50250a009/variable/gas-flow-rate",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    },
+    {
+      "id": "scale:commons/source/10.1021-ie50250a009/authored-by/1",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "position": 1,
+        "role": "author"
+      },
+      "source": "scale:commons/source/10.1021-ie50250a009",
+      "target": "scale:commons/person/david-f-smith"
+    },
+    {
+      "id": "scale:commons/source/10.1021-ie50250a009/authored-by/2",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "position": 2,
+        "role": "author"
+      },
+      "source": "scale:commons/source/10.1021-ie50250a009",
+      "target": "scale:commons/person/l-l-hirst"
+    },
+    {
+      "id": "scale:commons/species/cr2o3/reported-in/10.1021-ie50250a009",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/species/cr2o3",
+      "target": "scale:commons/source/10.1021-ie50250a009"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/10.1021-ie50250a009"
+}

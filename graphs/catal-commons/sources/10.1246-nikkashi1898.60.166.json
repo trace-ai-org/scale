@@ -1,0 +1,64 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/source/10.1246-nikkashi1898.60.166",
+      "label": "Source",
+      "props": {
+        "name": "Releasing Rate of Oxygen from Methanol Synthetic Catalyst Composed of ZnO-CrO3",
+        "kind": "article",
+        "date_basis": "published",
+        "description": "Published 1957 (publication year (bibliography)); in scope: before the 1966-01-01 cutoff. Text: 5 pages text_layer. Text not redistributed.",
+        "doi": "10.1246/nikkashi1898.60.166",
+        "licence": "no verified publisher licence; short excerpts quoted as evidence under fair use",
+        "origin": "curated",
+        "published_on": "1957",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "Releasing Rate of Oxygen from Methanol Synthetic Catalyst Composed of ZnO-CrO3",
+        "url": "https://doi.org/10.1246/nikkashi1898.60.166",
+        "venue": "The Journal of the Society of Chemical Industry Japan",
+        "year": 1957
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/source/10.1246-nikkashi1898.60.166/authored-by/1",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "position": 1,
+        "role": "author"
+      },
+      "source": "scale:commons/source/10.1246-nikkashi1898.60.166",
+      "target": "scale:commons/person/masao-kawamura"
+    },
+    {
+      "id": "scale:commons/source/10.1246-nikkashi1898.60.166/authored-by/2",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "position": 2,
+        "role": "author"
+      },
+      "source": "scale:commons/source/10.1246-nikkashi1898.60.166",
+      "target": "scale:commons/person/tsuneo-irie"
+    },
+    {
+      "id": "scale:commons/species/kmno4/reported-in/10.1246-nikkashi1898.60.166",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/species/kmno4",
+      "target": "scale:commons/source/10.1246-nikkashi1898.60.166"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/10.1246-nikkashi1898.60.166"
+}

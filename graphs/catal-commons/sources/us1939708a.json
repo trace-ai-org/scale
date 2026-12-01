@@ -1,0 +1,4721 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/source/us1939708a",
+      "label": "Source",
+      "props": {
+        "name": "Catalysts for the production of methanol and other carbon compounds",
+        "kind": "patent",
+        "date_basis": "granted",
+        "description": "Published 1933 (grant year from the USPTO issue-year table); in scope: before the 1966-01-01 cutoff. Text: 3 pages ocr (tesseract 5.5.3 (eng, 300 dpi, 2 columns)). Text not redistributed.",
+        "identifiers": {
+          "patent": "US1939708A"
+        },
+        "licence": "US patent; not subject to copyright",
+        "origin": "curated",
+        "published_on": "1933",
+        "stewardship": {
+          "access": "public",
+          "note": "bibliographic record"
+        },
+        "title": "Catalysts for the production of methanol and other carbon compounds",
+        "url": "https://patents.google.com/patent/US1939708A",
+        "year": 1933
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element",
+      "label": "Catalyst",
+      "props": {
+        "name": "reduced fused copper oxide-manganese oxide with one or more of Mg, Al, Cr, Zr, V, Ti, Th, Si, Ce",
+        "catalyst_family": "mixed_oxide",
+        "description": "reduction product of a fused mixture of copper oxide and manganese oxide in which one or more of the listed elements is incorporated",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:71f8ce0b9963c3b4ef717fafc598bb8f072a3c647f6b92621199c4ff3cf04681 chars:156",
+            "passage": "us1939708a/p1/2",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'35' is a line number; quote withheld: sha256:5f1275639d173c0a69d24428608b67a34fb2fbfde61767102a7a5932d2d70507 chars:172",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "generality": "kind"
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/catalyst/example-1",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example 1: CuO 75, MnO2 20, MgO 5 parts by weight, fused and reduced",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "'90' is a line number; quote withheld: sha256:a3f0402e0592e1468acfd557490ed41eb9903cee58357191146782cf95bc2ce6 chars:146",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "quote withheld: sha256:5f7957854f11b7d1b487c6e2c4b8fc21f442011f6112550f5b4d77074b4d4b2c chars:57",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "'95' is a line number; quote withheld: sha256:6faa02e441efcba9af024186ff969661aa1380aca25413c35bc6910023320bfb chars:102",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "generality": "particular"
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/catalyst/example-2",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example 2: CuO 80, MnO2 15, Cr2O3 5 parts",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "quote withheld: sha256:e3a973697060fad7dc1ae8dec24d7761a4ea7a8b4e794122d00559f26de03cf4 chars:103",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "generality": "particular",
+        "note": "proportions for preparing the catalyst; prepared and used as in Example 1; no result is reported"
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/catalyst/example-3",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example 3: CuO 87, MnO2 10, Al2O3 3 parts",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 3",
+            "note": "'‘10' is a line number; quote withheld: sha256:9042a10261eceb9d788a1ab49e74fb42de7e57f25728b8f0d9223080301f9241 chars:108",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "generality": "particular",
+        "note": "proportions for preparing the catalyst; prepared and used as in Example 1; no result is reported"
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/catalyst/example-4",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example 4: CuO 82, MnO2 15, ZrO2 3 parts",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 4",
+            "note": "quote withheld: sha256:375bfbcb90d3336d725f99c070b23fc3311dc885011aff3aa92be1b9a5e01734 chars:109",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "generality": "particular",
+        "note": "proportions for preparing the catalyst; prepared and used as in Example 1; no result is reported"
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/catalyst/example-5",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example 5: CuO 85, MnO2 10, vanadium oxide 5 parts",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 5",
+            "note": "'Gxide' is OCR of 'oxide'; quote withheld: sha256:b0dd55683e51714dde92272c89b1a8265ed7e8c08f9f11762f97adaf40c4f914 chars:105",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "generality": "particular",
+        "note": "proportions for preparing the catalyst; prepared and used as in Example 1; no result is reported"
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/catalyst/example-6",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example 6: CuO 87, MnO2 10, titanium oxide 3 parts",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 6",
+            "note": "'20' is a line number; quote withheld: sha256:024f8ef7fd1d93240bc1f2aef022bb0806efc2fe3afb8576a4dda12679bdbfdf chars:106",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "generality": "particular",
+        "note": "proportions for preparing the catalyst; prepared and used as in Example 1; no result is reported"
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/catalyst/example-7",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example 7: CuO 78, MnO2 20, ThO2 2 parts",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 7",
+            "note": "quote withheld: sha256:6adddabb641e8654948c8a074623d6f1f4cb870268a502e03ef9e30ff02c84a4 chars:107",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "generality": "particular",
+        "note": "proportions for preparing the catalyst; prepared and used as in Example 1; no result is reported"
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/catalyst/example-8",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example 8: CuO 75, MnO2 20, SiO2 5 parts",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 8",
+            "note": "'25' is a line number; quote withheld: sha256:e6343a666bffe349537d961c4fd6ad454a3867906cde465898aa76829e56eba0 chars:103",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "generality": "particular",
+        "note": "proportions for preparing the catalyst; prepared and used as in Example 1; no result is reported"
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/catalyst/example-9",
+      "label": "Catalyst",
+      "props": {
+        "name": "Example 9: CuO 79, MnO2 20, cerium oxide 1 parts",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 9",
+            "note": "quote withheld: sha256:fa24164b2d04e5d9fc89fda46e6148442b76d4f81158307f470d0ceaae35c8d7 chars:104",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "generality": "particular",
+        "note": "proportions for preparing the catalyst; prepared and used as in Example 1; no result is reported"
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/catalyst/fused-reduced-cu-mn-oxide",
+      "label": "Catalyst",
+      "props": {
+        "name": "fused and reduced copper oxide and manganese oxide alone",
+        "catalyst_family": "mixed_oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a763f93c2a4bf4349b50775c53878e8769294ad4974d4582378a721e63551b9d chars:134",
+            "passage": "us1939708a/p1/3",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, col. 1, line 16",
+            "note": "transcription withheld: sha256:25768ff0582af33dfb379ebbd8a776b8ab88e95b9de25cfdb0dc657d19a12946 chars:40",
+            "reading": "vision_ocr",
+            "region": [
+              0.08,
+              0.485,
+              0.45,
+              0.497
+            ],
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "generality": "kind",
+        "note": "the catalyst of the copending application Serial No. 183,905 (read from the page image, p. 1, col. 1, line 16; the OCR text reads 183,805); reference catalyst of the comparison"
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/advantages",
+      "label": "Claim",
+      "props": {
+        "name": "superior activity, improved physical form, lower catalyst consumption, smoother operation",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8c401b52eca8c995e3579fc45ba190c560e33e8d95dc8a6e4f04bba936295137 chars:85",
+            "passage": "us1939708a/p2/5",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:fad8d8e6115d88485e71cdce027ecf8caad907fb6219d91cb8979624186bd722 chars:42",
+            "passage": "us1939708a/p2/5",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The new catalysts provide superior activity and improved physical form, decrease catalyst consumption and improve smoothness of operation."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/avoid-iron-group",
+      "label": "Claim",
+      "props": {
+        "name": "avoid iron, nickel and cobalt in catalyst and gases",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'jron' is OCR of 'iron'; '$0' is a line number (60); quote withheld: sha256:a786640c67bcc0f29e3f63ff970df7377d94a31e095e7f2effdc2385d3194463 chars:156",
+            "passage": "us1939708a/p2/4",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "no reason is given",
+        "statement": "In synthesizing methanol, precautions should be taken to avoid the presence of metals of the iron group (iron, nickel and cobalt) in the catalyst and in the gases that are to react."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/condensation",
+      "label": "Claim",
+      "props": {
+        "name": "above 200 atm methanol condenses by water cooling",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:e2ea0e6988a28f61c63a47c0cc1844a8efd48396ea36c0b20cffb60ef800c194 chars:121",
+            "passage": "us1939708a/p2/6",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "In methanol synthesis at pressures above 200 atmospheres, methanol can be practically completely condensed from the gases by cooling with water at ordinary temperature."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/high-co-heat",
+      "label": "Claim",
+      "props": {
+        "name": "higher CO: more vigorous reaction, heat must be dissipated",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:34237959b2d8b6771008815230231511aa3353450c156b2c3921b1a25695802d chars:137",
+            "passage": "us1939708a/p1/5",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:14c725f6b2ead6611e73e72abf00a9461cc4e1bbf4360411a5d2204ce004e669 chars:108",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "With higher proportions of carbon monoxide the reaction proceeds more vigorously and more heat is evolved; provision must be made for dissipating the heat so that the catalyst is not damaged by overheating and undesirable side reactions such as methanation are avoided."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/improved-catalyst",
+      "label": "Claim",
+      "props": {
+        "name": "incorporating Mg, Al, Cr, Zr, V, Ti, Th, Si or Ce improves fused reduced Cu-Mn oxide",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:71f8ce0b9963c3b4ef717fafc598bb8f072a3c647f6b92621199c4ff3cf04681 chars:156",
+            "passage": "us1939708a/p1/2",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'35' is a line number; quote withheld: sha256:5f1275639d173c0a69d24428608b67a34fb2fbfde61767102a7a5932d2d70507 chars:172",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Improved results in gaseous-phase reactions are obtained with a catalyst consisting of a reduction product of a fused mixture of copper oxide and manganese oxide if one or more of the elements magnesium, aluminum, chromium, zirconium, vanadium, titanium, thorium, silicon and cerium is incorporated in it."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/low-co-feeds",
+      "label": "Claim",
+      "props": {
+        "name": "synthesis possible with 3-15% CO",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'97§' is the line number 75; the range reads 3 to 15%; quote withheld: sha256:bb8f64706315eb6c0dcb3b3a213ee330b3134e142ee498e72eec648bf4217e71 chars:122",
+            "passage": "us1939708a/p1/5",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, col. 2, lines 74-75",
+            "note": "transcription withheld: sha256:bb9367ec3be2ac31445ff608bd9eed3fa047911a5a2e64606ed276d3fe85342f chars:119",
+            "reading": "vision_ocr",
+            "region": [
+              0.45,
+              0.525,
+              0.83,
+              0.555
+            ],
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The catalysts are not limited to gas mixtures of any particular composition; methanol can be synthesized from hydrogen-carbon monoxide mixtures with relatively low carbon monoxide, for example between 3 and 15%."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/multi-element",
+      "label": "Claim",
+      "props": {
+        "name": "catalysts with two or more added elements",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'Acatalyst' is OCR of 'A catalyst'; '40' is a line number; quote withheld: sha256:b16fdf7b30aabfc022610374990f850c6fcd4258762c7d877a40ae00550c91c0 chars:145",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A catalyst containing two or more of the listed elements in combination with copper and manganese can be prepared similarly by combining their oxides, and has the same desirable characteristics."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/patent-claim-1",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 1",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:15d5dca3d61d5c694a492cc8ba3069336f9e43483d04b911ac8108bc9fb9c5cb chars:194",
+            "passage": "us1939708a/p2/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The improved catalyst for gaseous-phase reactions, comprising the reduction product of a fused mixture of copper oxide, manganese oxide and an oxide of one of the elements magnesium, aluminum and silicon."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/patent-claim-10",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 10",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 10",
+            "note": "quote withheld: sha256:17755e62ec8b9f31a9cfa9466f6dbe1ce6438887a67f260c85d6f3c6fd621eba chars:234",
+            "passage": "us1939708a/p3/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "reduction at about 250-350 °C",
+        "statement": "An improved catalyst for gaseous-phase reactions comprising the reduction product of a fused mixture of copper oxide, manganese oxide and magnesium oxide, obtained by reducing the solidified and subdivided mixture at a temperature between about 250-350 °C."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/patent-claim-2",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 2",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:b5ac3086807d46f219b5edd89ac3cc3b09f393704dad13813925e9f3356cfd1d chars:144",
+            "passage": "us1939708a/p2/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The improved catalyst for gaseous-phase reactions, comprising the reduction product of a fused mixture of copper oxide, manganese oxide and magnesium oxide."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/patent-claim-3",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 3",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:e22d4b756cfcb512b035c55fd85a355d466565a4678b55d326744448578b6a1c chars:196",
+            "passage": "us1939708a/p2/7",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:460d961ada8280ab4eb70f072364925a5def424c07746c91cda2215aed5d68bc chars:129",
+            "passage": "us1939708a/p2/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A method of forming the catalyst: fusing a mixture of copper oxide, manganese oxide and an oxide of magnesium, aluminum or silicon, cooling and crushing the fused mass, and subjecting it to a reducing agent at a temperature favorable to reduction of the copper oxide."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/patent-claim-4",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 4",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 4",
+            "note": "quote withheld: sha256:5b673350b1bd1007818c93b65be232240d516ad2044a7798d1a903c3da9b2ba3 chars:176",
+            "passage": "us1939708a/p2/8",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "A method of forming the catalyst: fusing a mixture of copper oxide, manganese oxide and magnesium oxide, cooling and crushing the fused mass, and subjecting it to a reducing agent at a temperature favorable to reduction of the copper oxide."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/patent-claim-5",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 5",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 5",
+            "note": "quote withheld: sha256:75b189a7fc6a6654dc24493c6ffb44365b47a7166690d3805b7697c399f90194 chars:225",
+            "passage": "us1939708a/p2/8",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "An improved catalyst for gaseous-phase reactions, comprising the reduction product of an intimate and substantially homogeneous mixture of copper oxide, manganese oxide and an oxide of magnesium, aluminum or silicon."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/patent-claim-6",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 6",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 6",
+            "note": "quote withheld: sha256:8ef8803b18af273de4e4ed227a7a0624969482330b055d1b6b33a3583db72217 chars:178",
+            "passage": "us1939708a/p2/8",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "An improved catalyst for gaseous-phase reactions, comprising the reduction product of an intimate and substantially homogeneous mixture of copper oxide, manganese oxide and magnesium oxide."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/patent-claim-7",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 7",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 7",
+            "note": "quote withheld: sha256:bb9e501ef3fa7888f2d18a958c76f55d336b21d8f50e4267e23288f1a0829b02 chars:206",
+            "passage": "us1939708a/p2/9",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 7",
+            "note": "quote withheld: sha256:1068834b785cd2cd45af46bd3da89c31567c74446b35bb52eaaaa2497a48becd chars:151",
+            "passage": "us1939708a/p2/9",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "An improved catalyst for gaseous-phase reactions, comprising an oxide of magnesium, aluminum or silicon together with an oxide of manganese, intimately associated with copper, obtained by fusing together a mixture of the oxides and reducing the resulting mixture, suitably solidified and subdivided."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/patent-claim-8",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 8",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2–3, claim 8",
+            "note": "quote withheld: sha256:2ce6fade3bac641b75b88e968c3bc2736f7fbfc0c80d6344d1e88e2d59047f1d chars:82",
+            "passage": "us1939708a/p2/9",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2–3, claim 8",
+            "note": "quote withheld: sha256:04970440d42ea287d64ef561609204e119f4d04fa9e9621a4ebb7e327e7e3cd0 chars:91",
+            "passage": "us1939708a/p3/1",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 3, col. 1, lines 1-5, claim 8",
+            "note": "transcription withheld: sha256:ce16e735462e19514f9754b1b6523a25293237fafa6f43e0ffad9e638ad2dbd2 chars:192",
+            "reading": "vision_ocr",
+            "region": [
+              0.12,
+              0.1,
+              0.5,
+              0.155
+            ],
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "note": "the middle of claim 8 (top of p. 3, left column), missing from the OCR text, was read from the page image in the re-curation of 2026-09-29",
+        "scope": "reduction at about 250-350 °C",
+        "statement": "An improved catalyst for gaseous-phase reactions, comprising the reduction product of a fused mixture of copper oxide, manganese oxide, and an oxide of one of the elements of the group magnesium, aluminum, and silicon, and obtained by reducing the solidified and subdivided mixture at a temperature between about 250-350 °C."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/patent-claim-9",
+      "label": "Claim",
+      "props": {
+        "name": "patent claim 9",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 9",
+            "note": "quote withheld: sha256:687a553208712ec064b1c84bd1eeb54ae487a125b102ca7058740ad95635c492 chars:117",
+            "passage": "us1939708a/p3/1",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 9",
+            "note": "quote withheld: sha256:b9e950ea3c0b33480efd86111295fbb40596182040650b569cba1204c3b9ce6a chars:37",
+            "passage": "us1939708a/p3/1",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 9",
+            "note": "quote withheld: sha256:8dbc083e6cc4abeee487e4f3e3d1b7bade4d6944137b78bcb35391740475d7db chars:106",
+            "passage": "us1939708a/p3/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "An improved catalyst for gaseous-phase reactions comprising copper, manganese oxide and magnesium oxide, obtained by fusing together a mixture of copper oxide, manganese oxide and magnesium oxide and reducing the resulting mixture, suitably solidified and subdivided."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/preferred-conditions",
+      "label": "Claim",
+      "props": {
+        "name": "preferred conditions: 400-1000 atm, 250-500 °C",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'65' is a line number; quote withheld: sha256:5028db566aa340ae955e4582e803bc5a9e274142eedc8fc295e8ba64bca2509c chars:122",
+            "passage": "us1939708a/p1/5",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "scope": "pressure 400-1000 atm; temperature 250-500 °C",
+        "statement": "Methanol synthesis with the described catalysts may be conducted at various pressures and temperatures, but preferably at 400 to 1000 atmospheres and 250 to 500 °C."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/reduction-care",
+      "label": "Claim",
+      "props": {
+        "name": "reduction is exothermic: reduce slowly",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "'earried' is OCR of 'carried'; quote withheld: sha256:18359ff4e1f81797e7878f349f27d0a8b2929e2b54d9708debf0fac7800893f7 chars:133",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "Since the reduction is exothermic it should be carried out slowly and with care so that the catalyst is not damaged by excessive temperature."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/sulfur-free-gases",
+      "label": "Claim",
+      "props": {
+        "name": "gases must be freed from impurities, chiefly sulphur compounds",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'59' is a line number (50); quote withheld: sha256:e82f12bef392026fbef2901f63812009f3f0bacc38be31cfba9afacce49a5651 chars:120",
+            "passage": "us1939708a/p2/3",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:150c9d41134c85aacc2273709d295ec80d977a92de1c9f8e487957d8e752ae20 chars:39",
+            "passage": "us1939708a/p2/3",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The gases should be freed from impurities likely to affect the catalyst deleteriously, of which sulphur compounds are the most commonly encountered; these may be removed beforehand by suitable treatment."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/superior-activity",
+      "label": "Claim",
+      "props": {
+        "name": "superior to Cu-Mn oxide alone and to the added elements alone",
+        "claim_kind": "comparison",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'40' is a line number; quote withheld: sha256:a763f93c2a4bf4349b50775c53878e8769294ad4974d4582378a721e63551b9d chars:134",
+            "passage": "us1939708a/p1/3",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'gombination' is OCR of 'combination'; quote withheld: sha256:6ede57fadbaf6a628ebe92f451f522fc7039fb7434bc815773270c7f0ef4a61f chars:105",
+            "passage": "us1939708a/p1/3",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'48' is a line number (45); quote withheld: sha256:e2e169d8d61ef1043020c8247049a75de2f4dcda2327bd71e0d86760e59266f2 chars:117",
+            "passage": "us1939708a/p1/3",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The described catalysts exhibit an activity superior to that of fused and reduced copper oxide and manganese oxide alone, and superior to that of any of the listed elements taken singly or in combination with each other; superior activity means a higher hourly yield at a given gas flow, or a lower gas flow for a given hourly production."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/wide-conditions",
+      "label": "Claim",
+      "props": {
+        "name": "usable for other gas-phase reactions over wide conditions",
+        "claim_kind": "generalization",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:5bedbf151371539913a0f519b7e3fec9643db8e67437af02d90d5eea8afd7e19 chars:131",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inference_type": "not_stated",
+        "statement": "The catalysts may be used in the synthesis of methanol and other oxygenated hydrocarbons and in other gaseous-phase reactions under pressures and temperatures varying within a wide range, depending on the reaction and product."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/feed/h2-co-20-1",
+      "label": "Feed",
+      "props": {
+        "name": "H2 : CO 20 : 1 by volume",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "quote withheld: sha256:7d67c3917c1266d45ba464f405afedd930567f8ec4069a05c0cf5a166d80f271 chars:190",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "ratios": {
+          "h2_co_ratio": {
+            "status": "present",
+            "as_reported": "hydrogen and — carbon monoxide in the volume ratio of twenty ‘to one",
+            "basis": "volume",
+            "unit": "1",
+            "value": 20
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/hypothesis/lower-active-oxide",
+      "label": "Hypothesis",
+      "props": {
+        "name": "reduction may yield a lower, especially active oxide",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'yeduction' is OCR of 'reduction'; '35' is a line number (65); quote withheld: sha256:d1352b6d6db993448a82a275456cb7ec76817e3dbf30e7ac77f548b5156399c9 chars:187",
+            "passage": "us1939708a/p2/4",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "hypothesis_kind": "explanatory",
+        "hypothesis_status": "proposed",
+        "note": "the inventor states he has no theory to offer for changes in the catalyst during reduction or use",
+        "statement": "In some cases the reduction may yield a lower and especially active oxide which, with the activated copper associated with it, forms a mass peculiarly adapted for the catalytic production of oxygenated hydrocarbons."
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/preparation/example-1",
+      "label": "Preparation",
+      "props": {
+        "name": "Example 1: fusion of intimate oxide mixture, cooling, crushing",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "'90' is a line number; quote withheld: sha256:a3f0402e0592e1468acfd557490ed41eb9903cee58357191146782cf95bc2ce6 chars:146",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "quote withheld: sha256:5f7957854f11b7d1b487c6e2c4b8fc21f442011f6112550f5b4d77074b4d4b2c chars:57",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "method": "fusion of an intimate mixture of the oxides; cooling; crushing to suitable size",
+        "steps": [
+          "Prepare an intimate mixture of seventy-five parts by weight of pure cupric oxide, twenty parts of pure manganese dioxide and five parts of pure magnesium oxide.",
+          "The mixture is fused, allowed to cool and crushed to suitable size."
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/preparation/example-2",
+      "label": "Preparation",
+      "props": {
+        "name": "Example 2: as Example 1 (fusion, crushing, reduction)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "quote withheld: sha256:e3a973697060fad7dc1ae8dec24d7761a4ea7a8b4e794122d00559f26de03cf4 chars:103",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1c4203a931602af5095d3fb2763ee7e4bda8c2065bf41ae0813edde95ce7574c chars:100",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "method": "as in Example 1: fusion of the oxide mixture, cooling, crushing and reduction",
+        "procedure_status": "proposed"
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/preparation/example-3",
+      "label": "Preparation",
+      "props": {
+        "name": "Example 3: as Example 1 (fusion, crushing, reduction)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 3",
+            "note": "'‘10' is a line number; quote withheld: sha256:9042a10261eceb9d788a1ab49e74fb42de7e57f25728b8f0d9223080301f9241 chars:108",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1c4203a931602af5095d3fb2763ee7e4bda8c2065bf41ae0813edde95ce7574c chars:100",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "method": "as in Example 1: fusion of the oxide mixture, cooling, crushing and reduction",
+        "procedure_status": "proposed"
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/preparation/example-4",
+      "label": "Preparation",
+      "props": {
+        "name": "Example 4: as Example 1 (fusion, crushing, reduction)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 4",
+            "note": "quote withheld: sha256:375bfbcb90d3336d725f99c070b23fc3311dc885011aff3aa92be1b9a5e01734 chars:109",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1c4203a931602af5095d3fb2763ee7e4bda8c2065bf41ae0813edde95ce7574c chars:100",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "method": "as in Example 1: fusion of the oxide mixture, cooling, crushing and reduction",
+        "procedure_status": "proposed"
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/preparation/example-5",
+      "label": "Preparation",
+      "props": {
+        "name": "Example 5: as Example 1 (fusion, crushing, reduction)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 5",
+            "note": "'Gxide' is OCR of 'oxide'; quote withheld: sha256:b0dd55683e51714dde92272c89b1a8265ed7e8c08f9f11762f97adaf40c4f914 chars:105",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1c4203a931602af5095d3fb2763ee7e4bda8c2065bf41ae0813edde95ce7574c chars:100",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "method": "as in Example 1: fusion of the oxide mixture, cooling, crushing and reduction",
+        "procedure_status": "proposed"
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/preparation/example-6",
+      "label": "Preparation",
+      "props": {
+        "name": "Example 6: as Example 1 (fusion, crushing, reduction)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 6",
+            "note": "'20' is a line number; quote withheld: sha256:024f8ef7fd1d93240bc1f2aef022bb0806efc2fe3afb8576a4dda12679bdbfdf chars:106",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1c4203a931602af5095d3fb2763ee7e4bda8c2065bf41ae0813edde95ce7574c chars:100",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "method": "as in Example 1: fusion of the oxide mixture, cooling, crushing and reduction",
+        "procedure_status": "proposed"
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/preparation/example-7",
+      "label": "Preparation",
+      "props": {
+        "name": "Example 7: as Example 1 (fusion, crushing, reduction)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 7",
+            "note": "quote withheld: sha256:6adddabb641e8654948c8a074623d6f1f4cb870268a502e03ef9e30ff02c84a4 chars:107",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1c4203a931602af5095d3fb2763ee7e4bda8c2065bf41ae0813edde95ce7574c chars:100",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "method": "as in Example 1: fusion of the oxide mixture, cooling, crushing and reduction",
+        "procedure_status": "proposed"
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/preparation/example-8",
+      "label": "Preparation",
+      "props": {
+        "name": "Example 8: as Example 1 (fusion, crushing, reduction)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 8",
+            "note": "'25' is a line number; quote withheld: sha256:e6343a666bffe349537d961c4fd6ad454a3867906cde465898aa76829e56eba0 chars:103",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1c4203a931602af5095d3fb2763ee7e4bda8c2065bf41ae0813edde95ce7574c chars:100",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "method": "as in Example 1: fusion of the oxide mixture, cooling, crushing and reduction",
+        "procedure_status": "proposed"
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/preparation/example-9",
+      "label": "Preparation",
+      "props": {
+        "name": "Example 9: as Example 1 (fusion, crushing, reduction)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 9",
+            "note": "quote withheld: sha256:fa24164b2d04e5d9fc89fda46e6148442b76d4f81158307f470d0ceaae35c8d7 chars:104",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1c4203a931602af5095d3fb2763ee7e4bda8c2065bf41ae0813edde95ce7574c chars:100",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "method": "as in Example 1: fusion of the oxide mixture, cooling, crushing and reduction",
+        "procedure_status": "proposed"
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/reactor/pressure-receptacle",
+      "label": "Reactor",
+      "props": {
+        "name": "suitable pressure receptacle",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6312116039472f9a74901e38a0ba7a2a427e2388cfffaa19235e5dbf284f3cd1 chars:109",
+            "passage": "us1939708a/p1/4",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "note": "not further described",
+        "reactor_kind": "not_reported"
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/sample/example-1",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Example 1 catalyst (crushed, reduced)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "quote withheld: sha256:5f7957854f11b7d1b487c6e2c4b8fc21f442011f6112550f5b4d77074b4d4b2c chars:57",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "'95' is a line number; quote withheld: sha256:6faa02e441efcba9af024186ff969661aa1380aca25413c35bc6910023320bfb chars:102",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "preparation_status": "prepared",
+        "sample_kind": "batch"
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/species/cerium-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "cerium oxide",
+        "description": "oxidation state not stated",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 9",
+            "note": "quote withheld: sha256:d0df8c6fd00c16cc953a985713767841a4f7457c921e59a3d4867ff40dda2f49 chars:25",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/species/copper-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "copper oxide",
+        "description": "copper oxide as named in the general teaching and the claims (oxidation state not stated)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c0f931b57252c59f8098eec9751f761a2aa8a72395b5500a952f34c7283b2ee2 chars:30",
+            "passage": "us1939708a/p1/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/species/manganese-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "manganese oxide",
+        "description": "manganese oxide as named in the general teaching and the claims (oxidation state not stated)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:c0f931b57252c59f8098eec9751f761a2aa8a72395b5500a952f34c7283b2ee2 chars:30",
+            "passage": "us1939708a/p1/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/species/sulfur-compounds",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "compounds of sulphur",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:d21de7c689cdabd8ec6e22e54ad3ddbc34c56bcf31c76465bc5525f2aaf4402d chars:51",
+            "passage": "us1939708a/p2/3",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/species/titanium-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "titanium oxide",
+        "description": "oxidation state not stated",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 6",
+            "note": "quote withheld: sha256:e0d8030c2be09fe0d3842a1362658cb11dad1814cbe50b2589f577f0abc3a1e5 chars:28",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/species/vanadium-oxide",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "vanadium oxide",
+        "description": "oxidation state not stated",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 5",
+            "note": "quote withheld: sha256:dd60abb9ef646d77daa481a660ca713eb64f5d169ca80c5328811482d9c8b2d3 chars:29",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/test/example-1",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "Example 1 methanol synthesis at 900 atm, 250-400 °C",
+        "driving_forces": [
+          "thermo"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "quote withheld: sha256:7d67c3917c1266d45ba464f405afedd930567f8ec4069a05c0cf5a166d80f271 chars:190",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "quote withheld: sha256:4db3acc5e0261d08ad10539135050669856cb18c1dc5124bfd330ea2a6c60b5b chars:83",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "quote withheld: sha256:95f72929d19c7eb9a4906b0041635b4474b4536c79a186ef8ebb2fb20e1a57a0 chars:77",
+            "passage": "us1939708a/p1/8",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "experiment_kind": "physical",
+        "note": "worded as how the catalyst \"may be employed\"; no yield, conversion or duration is given",
+        "pressure": {
+          "status": "present",
+          "as_reported": "900 atmospheres",
+          "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "atm",
+          "value": 900
+        },
+        "results": {
+          "principal_product": {
+            "status": "present",
+            "as_reported": "The principal product is methanol, which — is associated with some of its higher homologues.",
+            "text_value": "methanol, with some of its higher homologues"
+          }
+        },
+        "space_velocity": {
+          "status": "present",
+          "as_reported": "100,000 to 150,000",
+          "lower": 100000,
+          "note": "no unit printed; the source does not define its space velocity (no volumes of gas per volume, or per mass, of catalyst stated) (re-read for scale-catal 0.8.2, 2026-11-20); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "not stated",
+          "upper": 150000
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "250° to 400°C.",
+          "lower": 250,
+          "unit": "°C",
+          "upper": 400
+        },
+        "temperature_measured_at": "not_reported",
+        "test_kind": "activity",
+        "test_label": "Example 1"
+      }
+    },
+    {
+      "id": "scale:commons/us1939708a/treatment/example-1-reduction",
+      "label": "Treatment",
+      "props": {
+        "name": "Example 1: slow reduction in pure hydrogen, 150-350 °C, atmospheric pressure",
+        "atmosphere": "pure hydrogen",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "'95' is a line number; quote withheld: sha256:6faa02e441efcba9af024186ff969661aa1380aca25413c35bc6910023320bfb chars:102",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "'earried' is OCR of 'carried'; quote withheld: sha256:18359ff4e1f81797e7878f349f27d0a8b2929e2b54d9708debf0fac7800893f7 chars:133",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "method": "slow reduction in a current of pure hydrogen",
+        "pressure": {
+          "status": "present",
+          "as_reported": "atmospheric pressure",
+          "note": "printed as atmospheric pressure; recorded as 1 atm; the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "qualifier": "approximate",
+          "unit": "atm",
+          "value": 1
+        },
+        "temperature": {
+          "status": "present",
+          "as_reported": "150° to 350° C.",
+          "lower": 150,
+          "unit": "°C",
+          "upper": 350
+        },
+        "treatment_kind": "reduction"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/reaction/co-hydrogenation-to-methanol/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/reaction/co-hydrogenation-to-methanol",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/reaction/co-methanation/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/reaction/co-methanation",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/source/us1939708a/assignee",
+      "type": "AUTHORED_BY",
+      "props": {
+        "origin": "curated",
+        "role": "assignee"
+      },
+      "source": "scale:commons/source/us1939708a",
+      "target": "scale:commons/institution/du-pont"
+    },
+    {
+      "id": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/catalyst/example-1/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, Example 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-1",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/catalyst/example-2/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-2",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/catalyst/example-3/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-3",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/catalyst/example-4/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-4",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/catalyst/example-5/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-5",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/catalyst/example-6/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-6",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/catalyst/example-7/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 7"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-7",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/catalyst/example-8/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 8"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-8",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/catalyst/example-9/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 9"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-9",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/catalyst/fused-reduced-cu-mn-oxide/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 1, col. 1, line 16"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/fused-reduced-cu-mn-oxide",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/advantages/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/claim/advantages",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/avoid-iron-group/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/claim/avoid-iron-group",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/condensation/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/claim/condensation",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/high-co-heat/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/claim/high-co-heat",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/improved-catalyst/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/claim/improved-catalyst",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/low-co-feeds/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1",
+          "p. 1, col. 2, lines 74-75"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/claim/low-co-feeds",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/multi-element/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/claim/multi-element",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/patent-claim-1/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/claim/patent-claim-1",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/patent-claim-10/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 10"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/claim/patent-claim-10",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/patent-claim-2/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/claim/patent-claim-2",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/patent-claim-3/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/claim/patent-claim-3",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/patent-claim-4/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/claim/patent-claim-4",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/patent-claim-5/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/claim/patent-claim-5",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/patent-claim-6/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/claim/patent-claim-6",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/patent-claim-7/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, claim 7"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/claim/patent-claim-7",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/patent-claim-8/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2–3, claim 8",
+          "p. 3, col. 1, lines 1-5, claim 8"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/claim/patent-claim-8",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/patent-claim-9/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, claim 9"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/claim/patent-claim-9",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/preferred-conditions/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/claim/preferred-conditions",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/reduction-care/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, Example 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/claim/reduction-care",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/sulfur-free-gases/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/claim/sulfur-free-gases",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/superior-activity/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/claim/superior-activity",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/claim/wide-conditions/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/claim/wide-conditions",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/feed/h2-co-20-1/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, Example 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/feed/h2-co-20-1",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/hypothesis/lower-active-oxide/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/hypothesis/lower-active-oxide",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/1",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:71f8ce0b9963c3b4ef717fafc598bb8f072a3c647f6b92621199c4ff3cf04681 chars:156",
+            "passage": "us1939708a/p1/2",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'35' is a line number; quote withheld: sha256:5f1275639d173c0a69d24428608b67a34fb2fbfde61767102a7a5932d2d70507 chars:172",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "in the fused mixture that is reduced"
+      },
+      "source": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element",
+      "target": "scale:commons/us1939708a/species/copper-oxide"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/10",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'35' is a line number; quote withheld: sha256:5f1275639d173c0a69d24428608b67a34fb2fbfde61767102a7a5932d2d70507 chars:172",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "one or more of the listed elements incorporated in the catalyst"
+      },
+      "source": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element",
+      "target": "scale:commons/species/silicon"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/100",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "'earried' is OCR of 'carried'; quote withheld: sha256:18359ff4e1f81797e7878f349f27d0a8b2929e2b54d9708debf0fac7800893f7 chars:133",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/reduction-care",
+      "target": "scale:commons/us1939708a/treatment/example-1-reduction"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/101",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "'earried' is OCR of 'carried'; quote withheld: sha256:18359ff4e1f81797e7878f349f27d0a8b2929e2b54d9708debf0fac7800893f7 chars:133",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/reduction-care",
+      "target": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/102",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'Acatalyst' is OCR of 'A catalyst'; '40' is a line number; quote withheld: sha256:b16fdf7b30aabfc022610374990f850c6fcd4258762c7d877a40ae00550c91c0 chars:145",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/multi-element",
+      "target": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/103",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:5bedbf151371539913a0f519b7e3fec9643db8e67437af02d90d5eea8afd7e19 chars:131",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/wide-conditions",
+      "target": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/104",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'59' is a line number (50); quote withheld: sha256:e82f12bef392026fbef2901f63812009f3f0bacc38be31cfba9afacce49a5651 chars:120",
+            "passage": "us1939708a/p2/3",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/sulfur-free-gases",
+      "target": "scale:commons/us1939708a/species/sulfur-compounds"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/105",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'59' is a line number (50); quote withheld: sha256:e82f12bef392026fbef2901f63812009f3f0bacc38be31cfba9afacce49a5651 chars:120",
+            "passage": "us1939708a/p2/3",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/sulfur-free-gases",
+      "target": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/106",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'jron' is OCR of 'iron'; '$0' is a line number (60); quote withheld: sha256:a786640c67bcc0f29e3f63ff970df7377d94a31e095e7f2effdc2385d3194463 chars:156",
+            "passage": "us1939708a/p2/4",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/avoid-iron-group",
+      "target": "scale:commons/species/iron"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/107",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'jron' is OCR of 'iron'; '$0' is a line number (60); quote withheld: sha256:a786640c67bcc0f29e3f63ff970df7377d94a31e095e7f2effdc2385d3194463 chars:156",
+            "passage": "us1939708a/p2/4",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/avoid-iron-group",
+      "target": "scale:commons/species/nickel"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/108",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'jron' is OCR of 'iron'; '$0' is a line number (60); quote withheld: sha256:a786640c67bcc0f29e3f63ff970df7377d94a31e095e7f2effdc2385d3194463 chars:156",
+            "passage": "us1939708a/p2/4",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/avoid-iron-group",
+      "target": "scale:commons/species/cobalt"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/109",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'jron' is OCR of 'iron'; '$0' is a line number (60); quote withheld: sha256:a786640c67bcc0f29e3f63ff970df7377d94a31e095e7f2effdc2385d3194463 chars:156",
+            "passage": "us1939708a/p2/4",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/avoid-iron-group",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/11",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'35' is a line number; quote withheld: sha256:5f1275639d173c0a69d24428608b67a34fb2fbfde61767102a7a5932d2d70507 chars:172",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "one or more of the listed elements incorporated in the catalyst"
+      },
+      "source": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element",
+      "target": "scale:commons/species/cerium"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/110",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:8c401b52eca8c995e3579fc45ba190c560e33e8d95dc8a6e4f04bba936295137 chars:85",
+            "passage": "us1939708a/p2/5",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/advantages",
+      "target": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/111",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:e2ea0e6988a28f61c63a47c0cc1844a8efd48396ea36c0b20cffb60ef800c194 chars:121",
+            "passage": "us1939708a/p2/6",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/condensation",
+      "target": "scale:commons/species/ch3oh"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/112",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'yeduction' is OCR of 'reduction'; '35' is a line number (65); quote withheld: sha256:d1352b6d6db993448a82a275456cb7ec76817e3dbf30e7ac77f548b5156399c9 chars:187",
+            "passage": "us1939708a/p2/4",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/hypothesis/lower-active-oxide",
+      "target": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/113",
+      "type": "ABOUT",
+      "props": {
+        "status": "hypothesized",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'yeduction' is OCR of 'reduction'; '35' is a line number (65); quote withheld: sha256:d1352b6d6db993448a82a275456cb7ec76817e3dbf30e7ac77f548b5156399c9 chars:187",
+            "passage": "us1939708a/p2/4",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/hypothesis/lower-active-oxide",
+      "target": "scale:commons/species/copper"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/114",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 1",
+            "note": "quote withheld: sha256:15d5dca3d61d5c694a492cc8ba3069336f9e43483d04b911ac8108bc9fb9c5cb chars:194",
+            "passage": "us1939708a/p2/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/patent-claim-1",
+      "target": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/115",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 2",
+            "note": "quote withheld: sha256:b5ac3086807d46f219b5edd89ac3cc3b09f393704dad13813925e9f3356cfd1d chars:144",
+            "passage": "us1939708a/p2/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/patent-claim-2",
+      "target": "scale:commons/us1939708a/catalyst/example-1"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/116",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 3",
+            "note": "quote withheld: sha256:e22d4b756cfcb512b035c55fd85a355d466565a4678b55d326744448578b6a1c chars:196",
+            "passage": "us1939708a/p2/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/patent-claim-3",
+      "target": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/117",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 4",
+            "note": "quote withheld: sha256:5b673350b1bd1007818c93b65be232240d516ad2044a7798d1a903c3da9b2ba3 chars:176",
+            "passage": "us1939708a/p2/8",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/patent-claim-4",
+      "target": "scale:commons/us1939708a/catalyst/example-1"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/118",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 5",
+            "note": "quote withheld: sha256:75b189a7fc6a6654dc24493c6ffb44365b47a7166690d3805b7697c399f90194 chars:225",
+            "passage": "us1939708a/p2/8",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/patent-claim-5",
+      "target": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/119",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 6",
+            "note": "quote withheld: sha256:8ef8803b18af273de4e4ed227a7a0624969482330b055d1b6b33a3583db72217 chars:178",
+            "passage": "us1939708a/p2/8",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/patent-claim-6",
+      "target": "scale:commons/us1939708a/catalyst/example-1"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/12",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:904929dde5677e77c41ee908632ee2fbcbf477775a46846bb4e2309c4816bda2 chars:100",
+            "passage": "us1939708a/p1/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/fused-reduced-cu-mn-oxide",
+      "target": "scale:commons/us1939708a/species/copper-oxide"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/120",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, claim 7",
+            "note": "quote withheld: sha256:bb9e501ef3fa7888f2d18a958c76f55d336b21d8f50e4267e23288f1a0829b02 chars:206",
+            "passage": "us1939708a/p2/9",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/patent-claim-7",
+      "target": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/121",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2–3, claim 8",
+            "note": "quote withheld: sha256:2ce6fade3bac641b75b88e968c3bc2736f7fbfc0c80d6344d1e88e2d59047f1d chars:82",
+            "passage": "us1939708a/p2/9",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/patent-claim-8",
+      "target": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/122",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 9",
+            "note": "quote withheld: sha256:687a553208712ec064b1c84bd1eeb54ae487a125b102ca7058740ad95635c492 chars:117",
+            "passage": "us1939708a/p3/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/patent-claim-9",
+      "target": "scale:commons/us1939708a/catalyst/example-1"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/123",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3, claim 10",
+            "note": "quote withheld: sha256:17755e62ec8b9f31a9cfa9466f6dbe1ce6438887a67f260c85d6f3c6fd621eba chars:234",
+            "passage": "us1939708a/p3/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/patent-claim-10",
+      "target": "scale:commons/us1939708a/catalyst/example-1"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/13",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:904929dde5677e77c41ee908632ee2fbcbf477775a46846bb4e2309c4816bda2 chars:100",
+            "passage": "us1939708a/p1/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/fused-reduced-cu-mn-oxide",
+      "target": "scale:commons/us1939708a/species/manganese-oxide"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/14",
+      "type": "COMPARED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'40' is a line number; quote withheld: sha256:a763f93c2a4bf4349b50775c53878e8769294ad4974d4582378a721e63551b9d chars:134",
+            "passage": "us1939708a/p1/3",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "note": "the described catalysts have superior activity"
+      },
+      "source": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element",
+      "target": "scale:commons/us1939708a/catalyst/fused-reduced-cu-mn-oxide"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/15",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:a413680dbb35a6a76c9f047e023c52ff4a1cadeea85cd839ee192fce7f7d9dad chars:120",
+            "passage": "us1939708a/p1/4",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/16",
+      "type": "INHIBITED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "'59' is a line number (50); quote withheld: sha256:e82f12bef392026fbef2901f63812009f3f0bacc38be31cfba9afacce49a5651 chars:120",
+            "passage": "us1939708a/p2/3",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:150c9d41134c85aacc2273709d295ec80d977a92de1c9f8e487957d8e752ae20 chars:39",
+            "passage": "us1939708a/p2/3",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "inhibition_kind": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element",
+      "target": "scale:commons/us1939708a/species/sulfur-compounds"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/17",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "'90' is a line number; quote withheld: sha256:a3f0402e0592e1468acfd557490ed41eb9903cee58357191146782cf95bc2ce6 chars:146",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "seventy-five parts by weights of pure cupric oxide",
+          "note": "parts by weight in the mixture before fusion and reduction",
+          "unit": "1",
+          "value": 75
+        },
+        "fraction_basis": "mass",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-1",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/18",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "'90' is a line number; quote withheld: sha256:a3f0402e0592e1468acfd557490ed41eb9903cee58357191146782cf95bc2ce6 chars:146",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "twenty parts of pure manganese dioxide",
+          "note": "parts by weight in the mixture before fusion and reduction",
+          "unit": "1",
+          "value": 20
+        },
+        "fraction_basis": "mass",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-1",
+      "target": "scale:commons/species/mno2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/19",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "'90' is a line number; quote withheld: sha256:a3f0402e0592e1468acfd557490ed41eb9903cee58357191146782cf95bc2ce6 chars:146",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "five parts of pure magnesium oxide",
+          "note": "parts by weight in the mixture before fusion and reduction",
+          "unit": "1",
+          "value": 5
+        },
+        "fraction_basis": "mass",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-1",
+      "target": "scale:commons/species/mgo"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/2",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:71f8ce0b9963c3b4ef717fafc598bb8f072a3c647f6b92621199c4ff3cf04681 chars:156",
+            "passage": "us1939708a/p1/2",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'35' is a line number; quote withheld: sha256:5f1275639d173c0a69d24428608b67a34fb2fbfde61767102a7a5932d2d70507 chars:172",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "in the fused mixture that is reduced"
+      },
+      "source": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element",
+      "target": "scale:commons/us1939708a/species/manganese-oxide"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/20",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "'90' is a line number; quote withheld: sha256:a3f0402e0592e1468acfd557490ed41eb9903cee58357191146782cf95bc2ce6 chars:146",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/sample/example-1",
+      "target": "scale:commons/us1939708a/catalyst/example-1"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/21",
+      "type": "PREPARED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "quote withheld: sha256:5f7957854f11b7d1b487c6e2c4b8fc21f442011f6112550f5b4d77074b4d4b2c chars:57",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/sample/example-1",
+      "target": "scale:commons/us1939708a/preparation/example-1"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/22",
+      "type": "TREATED_BY",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "'95' is a line number; quote withheld: sha256:6faa02e441efcba9af024186ff969661aa1380aca25413c35bc6910023320bfb chars:102",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "order": 1
+      },
+      "source": "scale:commons/us1939708a/sample/example-1",
+      "target": "scale:commons/us1939708a/treatment/example-1-reduction"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/23",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "seventy-five parts by weights",
+          "note": "parts by weight",
+          "unit": "1",
+          "value": 75
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "'90' is a line number; quote withheld: sha256:a3f0402e0592e1468acfd557490ed41eb9903cee58357191146782cf95bc2ce6 chars:146",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1939708a/sample/example-1",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/24",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "twenty parts",
+          "note": "parts by weight",
+          "unit": "1",
+          "value": 20
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "'90' is a line number; quote withheld: sha256:a3f0402e0592e1468acfd557490ed41eb9903cee58357191146782cf95bc2ce6 chars:146",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1939708a/sample/example-1",
+      "target": "scale:commons/species/mno2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/25",
+      "type": "PREPARED_FROM",
+      "props": {
+        "status": "asserted",
+        "amount": {
+          "status": "present",
+          "as_reported": "five parts",
+          "note": "parts by weight",
+          "unit": "1",
+          "value": 5
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "'90' is a line number; quote withheld: sha256:a3f0402e0592e1468acfd557490ed41eb9903cee58357191146782cf95bc2ce6 chars:146",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "precursor"
+      },
+      "source": "scale:commons/us1939708a/sample/example-1",
+      "target": "scale:commons/species/mgo"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/26",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "quote withheld: sha256:7d67c3917c1266d45ba464f405afedd930567f8ec4069a05c0cf5a166d80f271 chars:190",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "twenty",
+          "note": "parts by volume (volume ratio twenty to one)",
+          "unit": "1",
+          "value": 20
+        },
+        "fraction_basis": "volume",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1939708a/feed/h2-co-20-1",
+      "target": "scale:commons/species/h2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/27",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "quote withheld: sha256:7d67c3917c1266d45ba464f405afedd930567f8ec4069a05c0cf5a166d80f271 chars:190",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "one",
+          "note": "parts by volume (volume ratio twenty to one)",
+          "unit": "1",
+          "value": 1
+        },
+        "fraction_basis": "volume",
+        "role": "reactant"
+      },
+      "source": "scale:commons/us1939708a/feed/h2-co-20-1",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/28",
+      "type": "USES_CATALYST",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "quote withheld: sha256:7d67c3917c1266d45ba464f405afedd930567f8ec4069a05c0cf5a166d80f271 chars:190",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "state": "reduced"
+      },
+      "source": "scale:commons/us1939708a/test/example-1",
+      "target": "scale:commons/us1939708a/sample/example-1"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/29",
+      "type": "FED_WITH",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "quote withheld: sha256:7d67c3917c1266d45ba464f405afedd930567f8ec4069a05c0cf5a166d80f271 chars:190",
+            "passage": "us1939708a/p1/7",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/test/example-1",
+      "target": "scale:commons/us1939708a/feed/h2-co-20-1"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/3",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'35' is a line number; quote withheld: sha256:5f1275639d173c0a69d24428608b67a34fb2fbfde61767102a7a5932d2d70507 chars:172",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "one or more of the listed elements incorporated in the catalyst"
+      },
+      "source": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element",
+      "target": "scale:commons/species/magnesium"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/30",
+      "type": "OF_REACTION",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "quote withheld: sha256:95f72929d19c7eb9a4906b0041635b4474b4536c79a186ef8ebb2fb20e1a57a0 chars:77",
+            "passage": "us1939708a/p1/8",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/test/example-1",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/31",
+      "type": "IN_REACTOR",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:6312116039472f9a74901e38a0ba7a2a427e2388cfffaa19235e5dbf284f3cd1 chars:109",
+            "passage": "us1939708a/p1/4",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "note": "general description of the process, not specific to Example 1"
+      },
+      "source": "scale:commons/us1939708a/test/example-1",
+      "target": "scale:commons/us1939708a/reactor/pressure-receptacle"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/32",
+      "type": "CATALYZES",
+      "props": {
+        "status": "asserted",
+        "context": [
+          "scale:commons/us1939708a/test/example-1"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, Example 1",
+            "note": "quote withheld: sha256:95f72929d19c7eb9a4906b0041635b4474b4536c79a186ef8ebb2fb20e1a57a0 chars:77",
+            "passage": "us1939708a/p1/8",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-1",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/33",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "quote withheld: sha256:e3a973697060fad7dc1ae8dec24d7761a4ea7a8b4e794122d00559f26de03cf4 chars:103",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1c4203a931602af5095d3fb2763ee7e4bda8c2065bf41ae0813edde95ce7574c chars:100",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/preparation/example-2",
+      "target": "scale:commons/us1939708a/catalyst/example-2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/34",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "quote withheld: sha256:e3a973697060fad7dc1ae8dec24d7761a4ea7a8b4e794122d00559f26de03cf4 chars:103",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "Eighty parts of pure cupric oxide",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'parts by weight' (p. 1), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 80
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-2",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/35",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "quote withheld: sha256:e3a973697060fad7dc1ae8dec24d7761a4ea7a8b4e794122d00559f26de03cf4 chars:103",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-2",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/36",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "quote withheld: sha256:e3a973697060fad7dc1ae8dec24d7761a4ea7a8b4e794122d00559f26de03cf4 chars:103",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "fifteen parts of pure manganese dioxide",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'parts by weight' (p. 1), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 15
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-2",
+      "target": "scale:commons/species/mno2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/37",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "quote withheld: sha256:e3a973697060fad7dc1ae8dec24d7761a4ea7a8b4e794122d00559f26de03cf4 chars:103",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-2",
+      "target": "scale:commons/species/mno2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/38",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "quote withheld: sha256:e3a973697060fad7dc1ae8dec24d7761a4ea7a8b4e794122d00559f26de03cf4 chars:103",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "five parts of pure chromic oxide",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'parts by weight' (p. 1), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 5
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-2",
+      "target": "scale:commons/species/cr2o3"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/39",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 2",
+            "note": "quote withheld: sha256:e3a973697060fad7dc1ae8dec24d7761a4ea7a8b4e794122d00559f26de03cf4 chars:103",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-2",
+      "target": "scale:commons/species/cr2o3"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/4",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'35' is a line number; quote withheld: sha256:5f1275639d173c0a69d24428608b67a34fb2fbfde61767102a7a5932d2d70507 chars:172",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "one or more of the listed elements incorporated in the catalyst"
+      },
+      "source": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element",
+      "target": "scale:commons/species/aluminium"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/40",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 3",
+            "note": "'‘10' is a line number; quote withheld: sha256:9042a10261eceb9d788a1ab49e74fb42de7e57f25728b8f0d9223080301f9241 chars:108",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1c4203a931602af5095d3fb2763ee7e4bda8c2065bf41ae0813edde95ce7574c chars:100",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/preparation/example-3",
+      "target": "scale:commons/us1939708a/catalyst/example-3"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/41",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 3",
+            "note": "'‘10' is a line number; quote withheld: sha256:9042a10261eceb9d788a1ab49e74fb42de7e57f25728b8f0d9223080301f9241 chars:108",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "Eighty-seven parts of pure cupric ‘10 oxide",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'parts by weight' (p. 1), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 87
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-3",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/42",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 3",
+            "note": "'‘10' is a line number; quote withheld: sha256:9042a10261eceb9d788a1ab49e74fb42de7e57f25728b8f0d9223080301f9241 chars:108",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-3",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/43",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 3",
+            "note": "'‘10' is a line number; quote withheld: sha256:9042a10261eceb9d788a1ab49e74fb42de7e57f25728b8f0d9223080301f9241 chars:108",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "ten parts of pure manganese dioxide",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'parts by weight' (p. 1), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 10
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-3",
+      "target": "scale:commons/species/mno2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/44",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 3",
+            "note": "'‘10' is a line number; quote withheld: sha256:9042a10261eceb9d788a1ab49e74fb42de7e57f25728b8f0d9223080301f9241 chars:108",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-3",
+      "target": "scale:commons/species/mno2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/45",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 3",
+            "note": "'‘10' is a line number; quote withheld: sha256:9042a10261eceb9d788a1ab49e74fb42de7e57f25728b8f0d9223080301f9241 chars:108",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "three parts of pure aluminum oxide",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'parts by weight' (p. 1), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 3
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-3",
+      "target": "scale:commons/species/al2o3"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/46",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 3",
+            "note": "'‘10' is a line number; quote withheld: sha256:9042a10261eceb9d788a1ab49e74fb42de7e57f25728b8f0d9223080301f9241 chars:108",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-3",
+      "target": "scale:commons/species/al2o3"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/47",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 4",
+            "note": "quote withheld: sha256:375bfbcb90d3336d725f99c070b23fc3311dc885011aff3aa92be1b9a5e01734 chars:109",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1c4203a931602af5095d3fb2763ee7e4bda8c2065bf41ae0813edde95ce7574c chars:100",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/preparation/example-4",
+      "target": "scale:commons/us1939708a/catalyst/example-4"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/48",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 4",
+            "note": "quote withheld: sha256:375bfbcb90d3336d725f99c070b23fc3311dc885011aff3aa92be1b9a5e01734 chars:109",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "Eighty-two parts of pure cupric oxide",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'parts by weight' (p. 1), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 82
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-4",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/49",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 4",
+            "note": "quote withheld: sha256:375bfbcb90d3336d725f99c070b23fc3311dc885011aff3aa92be1b9a5e01734 chars:109",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-4",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/5",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'35' is a line number; quote withheld: sha256:5f1275639d173c0a69d24428608b67a34fb2fbfde61767102a7a5932d2d70507 chars:172",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "one or more of the listed elements incorporated in the catalyst"
+      },
+      "source": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element",
+      "target": "scale:commons/species/chromium"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/50",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 4",
+            "note": "quote withheld: sha256:375bfbcb90d3336d725f99c070b23fc3311dc885011aff3aa92be1b9a5e01734 chars:109",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "fifteen parts of pure manganese dioxide",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'parts by weight' (p. 1), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 15
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-4",
+      "target": "scale:commons/species/mno2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/51",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 4",
+            "note": "quote withheld: sha256:375bfbcb90d3336d725f99c070b23fc3311dc885011aff3aa92be1b9a5e01734 chars:109",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-4",
+      "target": "scale:commons/species/mno2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/52",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 4",
+            "note": "quote withheld: sha256:375bfbcb90d3336d725f99c070b23fc3311dc885011aff3aa92be1b9a5e01734 chars:109",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "three parts of pure zirconium oxide",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'parts by weight' (p. 1), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 3
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-4",
+      "target": "scale:commons/species/zro2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/53",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 4",
+            "note": "quote withheld: sha256:375bfbcb90d3336d725f99c070b23fc3311dc885011aff3aa92be1b9a5e01734 chars:109",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-4",
+      "target": "scale:commons/species/zro2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/54",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 5",
+            "note": "'Gxide' is OCR of 'oxide'; quote withheld: sha256:b0dd55683e51714dde92272c89b1a8265ed7e8c08f9f11762f97adaf40c4f914 chars:105",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1c4203a931602af5095d3fb2763ee7e4bda8c2065bf41ae0813edde95ce7574c chars:100",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/preparation/example-5",
+      "target": "scale:commons/us1939708a/catalyst/example-5"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/55",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 5",
+            "note": "'Gxide' is OCR of 'oxide'; quote withheld: sha256:b0dd55683e51714dde92272c89b1a8265ed7e8c08f9f11762f97adaf40c4f914 chars:105",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "Eighty-five parts of pure cupric Gxide",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'parts by weight' (p. 1), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 85
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-5",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/56",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 5",
+            "note": "'Gxide' is OCR of 'oxide'; quote withheld: sha256:b0dd55683e51714dde92272c89b1a8265ed7e8c08f9f11762f97adaf40c4f914 chars:105",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-5",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/57",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 5",
+            "note": "'Gxide' is OCR of 'oxide'; quote withheld: sha256:b0dd55683e51714dde92272c89b1a8265ed7e8c08f9f11762f97adaf40c4f914 chars:105",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "ten parts of pure manganese dioxide",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'parts by weight' (p. 1), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 10
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-5",
+      "target": "scale:commons/species/mno2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/58",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 5",
+            "note": "'Gxide' is OCR of 'oxide'; quote withheld: sha256:b0dd55683e51714dde92272c89b1a8265ed7e8c08f9f11762f97adaf40c4f914 chars:105",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-5",
+      "target": "scale:commons/species/mno2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/59",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 5",
+            "note": "'Gxide' is OCR of 'oxide'; quote withheld: sha256:b0dd55683e51714dde92272c89b1a8265ed7e8c08f9f11762f97adaf40c4f914 chars:105",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "five parts of pure vanadium oxide",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'parts by weight' (p. 1), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 5
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-5",
+      "target": "scale:commons/us1939708a/species/vanadium-oxide"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/6",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'35' is a line number; quote withheld: sha256:5f1275639d173c0a69d24428608b67a34fb2fbfde61767102a7a5932d2d70507 chars:172",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "one or more of the listed elements incorporated in the catalyst"
+      },
+      "source": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element",
+      "target": "scale:commons/species/zirconium"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/60",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 5",
+            "note": "'Gxide' is OCR of 'oxide'; quote withheld: sha256:b0dd55683e51714dde92272c89b1a8265ed7e8c08f9f11762f97adaf40c4f914 chars:105",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-5",
+      "target": "scale:commons/us1939708a/species/vanadium-oxide"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/61",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 6",
+            "note": "'20' is a line number; quote withheld: sha256:024f8ef7fd1d93240bc1f2aef022bb0806efc2fe3afb8576a4dda12679bdbfdf chars:106",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1c4203a931602af5095d3fb2763ee7e4bda8c2065bf41ae0813edde95ce7574c chars:100",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/preparation/example-6",
+      "target": "scale:commons/us1939708a/catalyst/example-6"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/62",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 6",
+            "note": "'20' is a line number; quote withheld: sha256:024f8ef7fd1d93240bc1f2aef022bb0806efc2fe3afb8576a4dda12679bdbfdf chars:106",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "Eighty-seven parts of pure cupric oxide",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'parts by weight' (p. 1), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 87
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-6",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/63",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 6",
+            "note": "'20' is a line number; quote withheld: sha256:024f8ef7fd1d93240bc1f2aef022bb0806efc2fe3afb8576a4dda12679bdbfdf chars:106",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-6",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/64",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 6",
+            "note": "'20' is a line number; quote withheld: sha256:024f8ef7fd1d93240bc1f2aef022bb0806efc2fe3afb8576a4dda12679bdbfdf chars:106",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "ten parts of pure manganese dioxide",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'parts by weight' (p. 1), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 10
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-6",
+      "target": "scale:commons/species/mno2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/65",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 6",
+            "note": "'20' is a line number; quote withheld: sha256:024f8ef7fd1d93240bc1f2aef022bb0806efc2fe3afb8576a4dda12679bdbfdf chars:106",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-6",
+      "target": "scale:commons/species/mno2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/66",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 6",
+            "note": "'20' is a line number; quote withheld: sha256:024f8ef7fd1d93240bc1f2aef022bb0806efc2fe3afb8576a4dda12679bdbfdf chars:106",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "three parts pure titanium oxide",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'parts by weight' (p. 1), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 3
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-6",
+      "target": "scale:commons/us1939708a/species/titanium-oxide"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/67",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 6",
+            "note": "'20' is a line number; quote withheld: sha256:024f8ef7fd1d93240bc1f2aef022bb0806efc2fe3afb8576a4dda12679bdbfdf chars:106",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-6",
+      "target": "scale:commons/us1939708a/species/titanium-oxide"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/68",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 7",
+            "note": "quote withheld: sha256:6adddabb641e8654948c8a074623d6f1f4cb870268a502e03ef9e30ff02c84a4 chars:107",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1c4203a931602af5095d3fb2763ee7e4bda8c2065bf41ae0813edde95ce7574c chars:100",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/preparation/example-7",
+      "target": "scale:commons/us1939708a/catalyst/example-7"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/69",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 7",
+            "note": "quote withheld: sha256:6adddabb641e8654948c8a074623d6f1f4cb870268a502e03ef9e30ff02c84a4 chars:107",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "Seventy-eight parts of pure cupric oxide",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'parts by weight' (p. 1), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 78
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-7",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/7",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'35' is a line number; quote withheld: sha256:5f1275639d173c0a69d24428608b67a34fb2fbfde61767102a7a5932d2d70507 chars:172",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "one or more of the listed elements incorporated in the catalyst"
+      },
+      "source": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element",
+      "target": "scale:commons/species/vanadium"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/70",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 7",
+            "note": "quote withheld: sha256:6adddabb641e8654948c8a074623d6f1f4cb870268a502e03ef9e30ff02c84a4 chars:107",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-7",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/71",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 7",
+            "note": "quote withheld: sha256:6adddabb641e8654948c8a074623d6f1f4cb870268a502e03ef9e30ff02c84a4 chars:107",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "the sentence that prints this fraction, with its basis; quote withheld: sha256:7a4079195d400cc1c57f9cd87e94e6f7e18bcd88e1af21951932ec4ae123ceed chars:203",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "twenty parts of pure manganese dioxide",
+          "basis": "by weight, as the sentence that prints it states",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); fraction basis from its own sentence (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 20
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-7",
+      "target": "scale:commons/species/mno2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/72",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 7",
+            "note": "quote withheld: sha256:6adddabb641e8654948c8a074623d6f1f4cb870268a502e03ef9e30ff02c84a4 chars:107",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-7",
+      "target": "scale:commons/species/mno2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/73",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 7",
+            "note": "quote withheld: sha256:6adddabb641e8654948c8a074623d6f1f4cb870268a502e03ef9e30ff02c84a4 chars:107",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "two parts of pure thorium oxide",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'parts by weight' (p. 1), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 2
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-7",
+      "target": "scale:commons/species/tho2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/74",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 7",
+            "note": "quote withheld: sha256:6adddabb641e8654948c8a074623d6f1f4cb870268a502e03ef9e30ff02c84a4 chars:107",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-7",
+      "target": "scale:commons/species/tho2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/75",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 8",
+            "note": "'25' is a line number; quote withheld: sha256:e6343a666bffe349537d961c4fd6ad454a3867906cde465898aa76829e56eba0 chars:103",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1c4203a931602af5095d3fb2763ee7e4bda8c2065bf41ae0813edde95ce7574c chars:100",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/preparation/example-8",
+      "target": "scale:commons/us1939708a/catalyst/example-8"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/76",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 8",
+            "note": "'25' is a line number; quote withheld: sha256:e6343a666bffe349537d961c4fd6ad454a3867906cde465898aa76829e56eba0 chars:103",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "Seventy-five parts of pure cupric 25 oxide",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'parts by weight' (p. 1), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 75
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-8",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/77",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 8",
+            "note": "'25' is a line number; quote withheld: sha256:e6343a666bffe349537d961c4fd6ad454a3867906cde465898aa76829e56eba0 chars:103",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-8",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/78",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 8",
+            "note": "'25' is a line number; quote withheld: sha256:e6343a666bffe349537d961c4fd6ad454a3867906cde465898aa76829e56eba0 chars:103",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "the sentence that prints this fraction, with its basis; quote withheld: sha256:7a4079195d400cc1c57f9cd87e94e6f7e18bcd88e1af21951932ec4ae123ceed chars:203",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "twenty parts of pure manganese dioxide",
+          "basis": "by weight, as the sentence that prints it states",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); fraction basis from its own sentence (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 20
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-8",
+      "target": "scale:commons/species/mno2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/79",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 8",
+            "note": "'25' is a line number; quote withheld: sha256:e6343a666bffe349537d961c4fd6ad454a3867906cde465898aa76829e56eba0 chars:103",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-8",
+      "target": "scale:commons/species/mno2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/8",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'35' is a line number; quote withheld: sha256:5f1275639d173c0a69d24428608b67a34fb2fbfde61767102a7a5932d2d70507 chars:172",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "one or more of the listed elements incorporated in the catalyst"
+      },
+      "source": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element",
+      "target": "scale:commons/species/titanium"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/80",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 8",
+            "note": "'25' is a line number; quote withheld: sha256:e6343a666bffe349537d961c4fd6ad454a3867906cde465898aa76829e56eba0 chars:103",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "five parts of pure silica",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'parts by weight' (p. 1), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 5
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-8",
+      "target": "scale:commons/species/sio2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/81",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 8",
+            "note": "'25' is a line number; quote withheld: sha256:e6343a666bffe349537d961c4fd6ad454a3867906cde465898aa76829e56eba0 chars:103",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-8",
+      "target": "scale:commons/species/sio2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/82",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 9",
+            "note": "quote withheld: sha256:fa24164b2d04e5d9fc89fda46e6148442b76d4f81158307f470d0ceaae35c8d7 chars:104",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "note": "quote withheld: sha256:1c4203a931602af5095d3fb2763ee7e4bda8c2065bf41ae0813edde95ce7574c chars:100",
+            "passage": "us1939708a/p2/1",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/preparation/example-9",
+      "target": "scale:commons/us1939708a/catalyst/example-9"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/83",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 9",
+            "note": "quote withheld: sha256:fa24164b2d04e5d9fc89fda46e6148442b76d4f81158307f470d0ceaae35c8d7 chars:104",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "Seventy-nine parts of pure cupric oxide",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'parts by weight' (p. 1), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 79
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-9",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/84",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 9",
+            "note": "quote withheld: sha256:fa24164b2d04e5d9fc89fda46e6148442b76d4f81158307f470d0ceaae35c8d7 chars:104",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-9",
+      "target": "scale:commons/species/cuo"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/85",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 9",
+            "note": "quote withheld: sha256:fa24164b2d04e5d9fc89fda46e6148442b76d4f81158307f470d0ceaae35c8d7 chars:104",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "the sentence that prints this fraction, with its basis; quote withheld: sha256:7a4079195d400cc1c57f9cd87e94e6f7e18bcd88e1af21951932ec4ae123ceed chars:203",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "twenty parts of pure manganese dioxide",
+          "basis": "by weight, as the sentence that prints it states",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); fraction basis from its own sentence (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 20
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-9",
+      "target": "scale:commons/species/mno2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/86",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 9",
+            "note": "quote withheld: sha256:fa24164b2d04e5d9fc89fda46e6148442b76d4f81158307f470d0ceaae35c8d7 chars:104",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-9",
+      "target": "scale:commons/species/mno2"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/87",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 9",
+            "note": "quote withheld: sha256:fa24164b2d04e5d9fc89fda46e6148442b76d4f81158307f470d0ceaae35c8d7 chars:104",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "one part of pure cerium oxide",
+          "note": "parts; the basis is not stated (Example 1 gives parts by weight); the sentence that prints this value does not say by weight, by volume, molar or atomic; elsewhere the source says 'parts by weight' (p. 1), not carried over to this value (re-read for scale-catal 0.8.2, 2026-11-20)",
+          "unit": "1",
+          "value": 1
+        },
+        "fraction_basis": "not_reported",
+        "role": "not_stated"
+      },
+      "source": "scale:commons/us1939708a/catalyst/example-9",
+      "target": "scale:commons/us1939708a/species/cerium-oxide"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/88",
+      "type": "HAS_INPUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Example 9",
+            "note": "quote withheld: sha256:fa24164b2d04e5d9fc89fda46e6148442b76d4f81158307f470d0ceaae35c8d7 chars:104",
+            "passage": "us1939708a/p2/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-9",
+      "target": "scale:commons/us1939708a/species/cerium-oxide"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/89",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:71f8ce0b9963c3b4ef717fafc598bb8f072a3c647f6b92621199c4ff3cf04681 chars:156",
+            "passage": "us1939708a/p1/2",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/improved-catalyst",
+      "target": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/9",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'35' is a line number; quote withheld: sha256:5f1275639d173c0a69d24428608b67a34fb2fbfde61767102a7a5932d2d70507 chars:172",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ],
+        "role": "not_stated",
+        "role_detail": "one or more of the listed elements incorporated in the catalyst"
+      },
+      "source": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element",
+      "target": "scale:commons/species/thorium"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/90",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'40' is a line number; quote withheld: sha256:a763f93c2a4bf4349b50775c53878e8769294ad4974d4582378a721e63551b9d chars:134",
+            "passage": "us1939708a/p1/3",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/superior-activity",
+      "target": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/91",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'40' is a line number; quote withheld: sha256:a763f93c2a4bf4349b50775c53878e8769294ad4974d4582378a721e63551b9d chars:134",
+            "passage": "us1939708a/p1/3",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/superior-activity",
+      "target": "scale:commons/us1939708a/catalyst/fused-reduced-cu-mn-oxide"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/92",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'65' is a line number; quote withheld: sha256:5028db566aa340ae955e4582e803bc5a9e274142eedc8fc295e8ba64bca2509c chars:122",
+            "passage": "us1939708a/p1/5",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/preferred-conditions",
+      "target": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/93",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'65' is a line number; quote withheld: sha256:5028db566aa340ae955e4582e803bc5a9e274142eedc8fc295e8ba64bca2509c chars:122",
+            "passage": "us1939708a/p1/5",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/preferred-conditions",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/94",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'97§' is the line number 75; the range reads 3 to 15%; quote withheld: sha256:bb8f64706315eb6c0dcb3b3a213ee330b3134e142ee498e72eec648bf4217e71 chars:122",
+            "passage": "us1939708a/p1/5",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, col. 2, lines 74-75",
+            "note": "transcription withheld: sha256:bb9367ec3be2ac31445ff608bd9eed3fa047911a5a2e64606ed276d3fe85342f chars:119",
+            "reading": "vision_ocr",
+            "region": [
+              0.45,
+              0.525,
+              0.83,
+              0.555
+            ],
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/low-co-feeds",
+      "target": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/95",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'97§' is the line number 75; the range reads 3 to 15%; quote withheld: sha256:bb8f64706315eb6c0dcb3b3a213ee330b3134e142ee498e72eec648bf4217e71 chars:122",
+            "passage": "us1939708a/p1/5",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, col. 2, lines 74-75",
+            "note": "transcription withheld: sha256:bb9367ec3be2ac31445ff608bd9eed3fa047911a5a2e64606ed276d3fe85342f chars:119",
+            "reading": "vision_ocr",
+            "region": [
+              0.45,
+              0.525,
+              0.83,
+              0.555
+            ],
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/low-co-feeds",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/96",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "'97§' is the line number 75; the range reads 3 to 15%; quote withheld: sha256:bb8f64706315eb6c0dcb3b3a213ee330b3134e142ee498e72eec648bf4217e71 chars:122",
+            "passage": "us1939708a/p1/5",
+            "source": "scale:commons/source/us1939708a"
+          },
+          {
+            "kind": "text",
+            "agreement": "agree",
+            "locator": "p. 1, col. 2, lines 74-75",
+            "note": "transcription withheld: sha256:bb9367ec3be2ac31445ff608bd9eed3fa047911a5a2e64606ed276d3fe85342f chars:119",
+            "reading": "vision_ocr",
+            "region": [
+              0.45,
+              0.525,
+              0.83,
+              0.555
+            ],
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/low-co-feeds",
+      "target": "scale:commons/species/co"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/97",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:34237959b2d8b6771008815230231511aa3353450c156b2c3921b1a25695802d chars:137",
+            "passage": "us1939708a/p1/5",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/high-co-heat",
+      "target": "scale:commons/reaction/co-hydrogenation-to-methanol"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/98",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:34237959b2d8b6771008815230231511aa3353450c156b2c3921b1a25695802d chars:137",
+            "passage": "us1939708a/p1/5",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/high-co-heat",
+      "target": "scale:commons/reaction/co-methanation"
+    },
+    {
+      "id": "scale:commons/us1939708a/link/99",
+      "type": "ABOUT",
+      "props": {
+        "status": "asserted",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "note": "quote withheld: sha256:34237959b2d8b6771008815230231511aa3353450c156b2c3921b1a25695802d chars:137",
+            "passage": "us1939708a/p1/5",
+            "source": "scale:commons/source/us1939708a"
+          }
+        ]
+      },
+      "source": "scale:commons/us1939708a/claim/high-co-heat",
+      "target": "scale:commons/us1939708a/catalyst/cu-mn-oxide-plus-element"
+    },
+    {
+      "id": "scale:commons/us1939708a/preparation/example-1/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, Example 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-1",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/preparation/example-2/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 2, Example 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-2",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/preparation/example-3/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 2, Example 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-3",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/preparation/example-4/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 2, Example 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-4",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/preparation/example-5/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 2, Example 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-5",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/preparation/example-6/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 2, Example 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-6",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/preparation/example-7/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 2, Example 7"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-7",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/preparation/example-8/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 2, Example 8"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-8",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/preparation/example-9/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 2, Example 9"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/preparation/example-9",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/reactor/pressure-receptacle/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/reactor/pressure-receptacle",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/sample/example-1/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, Example 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/sample/example-1",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/species/cerium-oxide/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 9"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/species/cerium-oxide",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/species/copper-oxide/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/species/copper-oxide",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/species/manganese-oxide/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/species/manganese-oxide",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/species/sulfur-compounds/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/species/sulfur-compounds",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/species/titanium-oxide/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/species/titanium-oxide",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/species/vanadium-oxide/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Example 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/species/vanadium-oxide",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/test/example-1/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, Example 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/test/example-1",
+      "target": "scale:commons/source/us1939708a"
+    },
+    {
+      "id": "scale:commons/us1939708a/treatment/example-1-reduction/reported-in/us1939708a",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, Example 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/us1939708a/treatment/example-1-reduction",
+      "target": "scale:commons/source/us1939708a"
+    }
+  ],
+  "schema_version": "0.8.4",
+  "source": "scale:commons/source/us1939708a"
+}
