@@ -5,7 +5,8 @@ A private graph is a folder (``ROOT/<id>/``) laid out as its download is, so tha
 
 * ``graph.json``: the document (``scale data new``, then each source added by ``scale add-source``);
 * ``rights.yaml``: the rights of the sources it quotes (written by ``scale add-source``);
-* ``sources/``: the files added (a table, a graph; a publication's curated graph and its rights, never its PDF);
+* ``sources/``: the files added (a table, a graph; a publication's curated graph and its rights, never its PDF; a
+  knowledge-graph bundle's scale-catal document and its rights);
 * ``work/mappings/``: the mapping each table was read with (``scale add-source`` saves it);
 * ``manifest.json``: what made it: the tool and schema versions (the spec's sha256), each source's sha256 and how it
   was read, and the commands that rebuild ``graph.json`` from ``sources/`` in an empty folder.
@@ -243,8 +244,9 @@ def table(base: str | Path, gid: str, file: str, opts: dict | None = None, write
 
 def graph(base: str | Path, gid: str, file: str, write: bool = False, repo: Path | None = None,
           step: dict | None = None) -> dict:
-    """Merge a graph file under sources/ into the private graph (``scale add-source FILE --merge``): refused on an id
-    conflict or another schema version, as the command refuses it."""
+    """Merge a graph file under sources/ into the private graph (``scale add-source FILE --merge``): one of an older
+    schema version moved up to the private graph's first, refused on an id conflict or a newer schema version, as the
+    command does."""
     repo = Path(repo) if repo else find_repo_root()
     root = _root(base, gid)
     with _inside(root):
@@ -293,6 +295,42 @@ def publication(base: str | Path, gid: str, slug: str, doc: dict, rights_yaml: s
             "rights": f"{SOURCES}/{slug}/rights.yaml"}
     try:
         res = graph(base, gid, f"{SOURCES}/{slug}/{GRAPH}", write=write, repo=repo, step={"publication": step})
+    except ScaleError:
+        if fresh:
+            shutil.rmtree(folder, ignore_errors=True)   # nothing of a refused merge stays
+        raise
+    if fresh and res.get("status") not in ("merged", "unchanged"):
+        shutil.rmtree(folder, ignore_errors=True)
+    return res
+
+
+def bundle(base: str | Path, gid: str, name: str, text: str, rights_yaml: str | None = None,
+           about: dict | None = None, write: bool = True, repo: Path | None = None) -> dict:
+    """A knowledge-graph bundle's scale-catal document (``scale/graph.json``, which ``scale graph export --to kg-bundle
+    --with-document`` ships, with the rights of the sources it quotes, ``scale/rights.yaml``), kept byte for byte as
+    sources/<name>-<digest>/graph.json beside its rights.yaml and merged into the private graph as ``scale add-source
+    --merge`` merges it: moved up to the private graph's schema version when it pins an older one. ``about``: the
+    bundle's id, version and file, for the manifest."""
+    repo = Path(repo) if repo else find_repo_root()
+    stem = re.sub(r"[^a-z0-9]+", "-", Path(str(name or "bundle")).stem.lower()).strip("-")[:50] or "bundle"
+    body = (text or "").encode("utf-8")
+    try:
+        doc = json.loads(body)
+    except ValueError as exc:
+        raise ScaleError(f"{name}: its scale-catal document is not JSON ({exc})") from None
+    if not isinstance(doc, dict) or (doc.get("graph") or {}).get("schema") != "scale-catal":
+        _fail(f"{name}: its document is not a scale-catal document")
+    slug = f"{stem}-{sha256(body + (rights_yaml or '').encode('utf-8'))[:10]}"
+    root = _root(base, gid)
+    folder = root / SOURCES / slug
+    fresh = not folder.exists()
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / GRAPH).write_bytes(body)
+    (folder / "rights.yaml").write_text(rights_yaml or "sources: {}\n", encoding="utf-8")
+    step = {"bundle": {**(about or {}), "name": name, "document_sha256": sha256(body)},
+            "rights": f"{SOURCES}/{slug}/rights.yaml"}
+    try:
+        res = graph(base, gid, f"{SOURCES}/{slug}/{GRAPH}", write=write, repo=repo, step=step)
     except ScaleError:
         if fresh:
             shutil.rmtree(folder, ignore_errors=True)   # nothing of a refused merge stays

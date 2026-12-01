@@ -330,3 +330,33 @@ def test_a_graph_of_several_sources_is_contributed_one_file_per_source():
         assert all(e["source"] in ids and e["target"] in ids for e in d["links"])      # no dangling link
         assert not any(i.startswith("lab:") for i in ids)
     assert res["left_out"]["labels"].get("Dataset") == 1
+
+
+def test_sources_contributed_one_after_another_fold_with_their_shared_records_and_slugs_made_file_names(folder):
+    """A graph of several sources goes as one file per source and is folded one source after another into one folder
+    (the intake): a shared record a value names (a yield's target) goes with the source, a shared record carries the
+    file's own source's evidence only and gains the next one's, a source whose slug is no file name (a DOI's
+    parentheses) gets one, its records following it, and the folder validates with all of them."""
+    parts = graphparts.read_parts(REPO / "graphs/methanol-synthesis-pre1966")
+    some = ["10.1016-0021-9517(65)90002-3", "10.1021-ie50232a005", "10.1246-bcsj.29.587"]
+    doc = graphparts.build(graphparts.subset(parts, some))
+    done = []
+    for f in commons.contribution_files(doc)["files"]:
+        held = {n["id"] for n in f["doc"]["nodes"]}
+        assert all(ev["source"] in held for _, _, _, ev in rights.items(f["doc"]) if ev.get("source"))
+        named = graphparts._strings([{k: v for k, v in (n.get("props") or {}).items() if k != "evidence"}
+                                     for n in f["doc"]["nodes"]])
+        assert not {i for i in named if i.startswith("ex:msyn/species/")} - held      # a value's target goes with it
+        res = commons.contribute(f["doc"], folder, {"class": "in_copyright", "licence": "x", "basis": "y"}, REPO,
+                                 contributor="reader", on="2026-11-30")
+        commons.write(res, folder)
+        done.append(res["slug"])
+    assert "10.1016-0021-9517-65-90002-3" in done and (folder / "sources/10.1016-0021-9517-65-90002-3.json").is_file()
+    built = graphparts.build_folder(folder)
+    assert not any("(65)" in n["id"] for n in built["nodes"])
+    spec = pgraph.load_spec(pgraph.spec_for(REPO, built["graph"]["schema_version"], None, built))
+    assert not pgraph.validate(built, spec).errors
+    shared = graphparts.read_parts(folder)["shared"]["nodes"]
+    keys = [k for n in shared for k in set(commons._identity(n))]
+    assert len(keys) == len(set(keys))                                                  # each shared record once
+    assert len(commons.contributions(folder)) == len(some)

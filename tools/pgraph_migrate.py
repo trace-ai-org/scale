@@ -197,3 +197,22 @@ def raise_version(doc: dict, to: str, spec: dict | None = None) -> tuple[dict, d
         have = nxt
     new["graph"]["schema_version"] = to
     return new, {"steps": steps}
+
+
+def up_to(doc: dict, want: str | None, repo, what: str = "the graph", into: str = "the destination") -> tuple[dict, str | None]:
+    """``doc`` at version ``want`` before it joins a graph of that version (a merge, a contribution): moved up step by
+    step when it pins an older version (returned with the version it pinned), as it is when it pins ``want``; refused
+    when it pins a newer one (moving the destination up is a person's decision: ``scale graph migrate``) or one with
+    no steps to ``want``."""
+    from . import pgraph
+    from .versions import parse_version
+    have = (doc.get("graph") or {}).get("schema_version")
+    if have == want or not want:
+        return doc, None
+    if have and parse_version(have) > parse_version(want):
+        raise ScaleError(f"{what} pins scale-catal {have}, {into} {want}: {into} moves to {have} first "
+                         f"(scale graph migrate), or {what} is made under {want} (scale source start --version {want})")
+    if route(have, want) is None:
+        raise ScaleError(f"{what} pins scale-catal {have}; there is no migration path to {into}'s {want}")
+    spec = pgraph.load_spec(pgraph.spec_for(repo, want, None, None))
+    return raise_version(doc, want, spec)[0], have
