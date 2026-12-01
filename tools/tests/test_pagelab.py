@@ -252,7 +252,8 @@ def test_a_bundles_document_of_an_older_schema_merges_moved_up_and_a_newer_one_i
     made = pagelab.new(base, "g1", PROJECT, LAB, "public", "Seed", repo=REPO)
     pub = REPO / "graphs" / "methanol-synthesis-pre1966"
     old = graphparts.build(graphparts.subset(graphparts.read_parts(pub), ["10.1246-bcsj.29.587"]))
-    assert old["graph"]["schema_version"] != made["schema_version"]                # the methanol graph pins an older one
+    old = {**old, "graph": {**old["graph"], "schema_version": "0.8.2"}}         # a bundle made under an older version
+    assert old["graph"]["schema_version"] != made["schema_version"]
     text, rights_text = json.dumps(old), (pub / "rights.yaml").read_text()
     res = pagelab.bundle(base, "g1", "seed_v1.0.0.zip", text, rights_text, about={"bundle_id": "seed"}, repo=REPO)
     assert res["status"] == "merged" and res["migrated_from"] == old["graph"]["schema_version"]
