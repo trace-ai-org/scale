@@ -23,9 +23,10 @@ The router reads what the source is and sends it the way that kind goes (:func:`
   ``scale source start``, with DOC's stewardship and project; the reading is the agent's, by the curate-corpus skill.
   ``--finish FOLDER`` then folds the checked graph into DOC: records keep their ids, the Source's rights entry goes to
   the destination's ``rights.yaml``, and the result must validate.
-* **a graph** (a scale-catal document, .json): validated; merged into DOC only with ``--merge``. A record DOC holds
-  with other content is a conflict and refuses the merge; records keep their own audience (an incoming header's
-  stewardship is written on each record where DOC's header would give it another).
+* **a graph** (a scale-catal document, .json): validated; merged into DOC only with ``--merge``. A graph of an older
+  schema version is moved up to DOC's first (the steps of ``scale graph migrate``); one of a newer version is refused.
+  A record DOC holds with other content is a conflict and refuses the merge; records keep their own audience (an
+  incoming header's stewardship is written on each record where DOC's header would give it another).
 
 Writing is refused inside the SCALE framework repository (:func:`scale.datarepo.refuse_framework`), and, in a data
 repository, when the result would hold a record some reader of the repository may not read (its audience rule).
@@ -838,10 +839,16 @@ def _graph(source: str, det: dict, dest: dict, doc: dict, repo: Path, opts: dict
                          f"or query it beside the document without merging: scale graph query --graph a={dest['path']} "
                          f"--graph b={p} PLAN"]}
     from . import rights
+    from .pgraph_migrate import up_to
+    # a graph of an older schema version is moved up to the destination's first (scale graph migrate's steps); one of
+    # a newer version is refused: moving the destination up is a person's decision
+    g, migrated = up_to(g, (doc.get("graph") or {}).get("schema_version"), repo, str(p), "the destination")
     srcs = _cited(g)
     rf = rights.rights_file(p)
     entries = {k: _plain(v) for k, v in rights.load_rights(rf).items() if k in srcs} if rf else {}
     res = _fold(dest, doc, g, repo, str(p), opts.get("dry_run", False), entries, p.parent)
+    if migrated:
+        res["migrated_from"] = migrated
     have = set(((load_yaml(_rights_file(dest)) or {}).get("sources") or {}) if _rights_file(dest).is_file() else ())
     missing = sorted(srcs - set(entries) - have)
     if missing:

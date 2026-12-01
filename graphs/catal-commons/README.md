@@ -8,6 +8,32 @@ with spare compute; the skills and the workflow for that come later.
 [`literature/`](literature/README.md) holds what catalysis brings to SCALE's general skills: the topic vocabulary
 `index-sources` uses.
 
+## Every source, quoted as its licence allows
+
+The commons takes every source, whatever its licence: open access or not, public domain or in copyright. What a
+source's licence changes is only how much of its text the commons quotes, never whether its records are kept. Every
+record (each value with its unit, conditions, outcomes and claims written in our own words) and every evidence
+locator (page, section, figure, table) is kept for every source; the records are CC-BY-4.0. Each source's class is
+recorded in [`rights.yaml`](rights.yaml) with its licence and the basis for it, and `scale check` enforces the quoting
+([`tools/rights.py`](../../tools/rights.py)):
+
+| class in `rights.yaml` | for example | what the commons quotes |
+|---|---|---|
+| `public_domain` | US patents; works published in the US before 1931 | every quote, verbatim |
+| `open` | an open licence, named by its SPDX id (CC-BY-4.0, CC0-1.0, …) | every quote, verbatim |
+| `restricted` | text under terms that limit reuse | no text: each quote withheld |
+| `in_copyright`, or no entry | most journal articles | no text: each quote withheld |
+
+A withheld quote keeps its locator, and its note keeps the quote's sha256 and length, so anyone who holds the source
+restores the exact text (`scale evidence rehydrate`) and checks it. Elsewhere SCALE allows short quotes of a source in
+copyright (at most 300 characters each, 4,000 per source); the graphs in this repository set that cap to 0
+(`limits` in `rights.yaml`).
+
+A contribution's licence is not verified when it arrives, so the intake records every contributed source as
+`in_copyright` and keeps no quote. The person who reviews the fold pull request, or a later one, may record a source's
+actual class with its basis (a public-domain patent, an open licence printed on the article); its quotes then come
+back with `scale evidence rehydrate` from the source text.
+
 ## Adding a source
 
 From the [graph explorer](https://trace-ai-org.github.io/scale/): curate the publication with your own model key,

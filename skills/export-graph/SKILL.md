@@ -15,7 +15,7 @@ allowed-tools:
   - Bash(scale evidence access:*)   # what is public
   - Bash(scale graph filter:*)   # what the audience may see
   - Bash(scale corpus check:*)   # the frozen corpus, for the bundle's corpus block
-  - Bash(scale graph export:*)   # --to kg-bundle --out <dir> [--public | --as <id> ...] [--version] [--previous | --ids-from] [--corpus] [--text <id>=<file>:<licence>]
+  - Bash(scale graph export:*)   # --to kg-bundle --out <dir> [--public | --as <id> ...] [--version] [--previous | --ids-from] [--corpus] [--text <id>=<file>:<licence>] [--with-document]
   # write access to the working directory only
 outputs:
   - The exported document or bundle (sealed, with SHA256SUMS), for the stated audience
@@ -72,6 +72,9 @@ lost.
      `tools/kgbundle.py` lists them). A platform names the imported graph after the bundle's title:
      give it with `--title` (a short name, at most 40 characters), or let it default to the graph's
      `title` when that is short; a longer title is cut to its leading words, and the export says so.
+   - **kg-bundle with its document** — add `--with-document` when a SCALE reader receives it too (the graph
+     explorer's *Add a source*, and from there catal-commons): the bundle then ships the scale-catal document under
+     `scale/` with the rights of the sources it quotes, lossless and within the caps (docs/kg-bundle-format.md).
 5. **Ship texts only under a stated licence:** `--text <publication id>=<file>:<licence>` for a source
    whose licence allows redistribution (a US patent, an open licence), never a text you may only quote.
 6. **Seal and link the release.** The export writes SHA256SUMS. A later release names its predecessor

@@ -3,6 +3,31 @@
 ## Unreleased
 
 - **Graph computations with GRAPH (tools, docs, skills; no schema change).** SCALE depends on `graph-runtime-sci` pinned to exactly 0.2.0 (a regular dependency; a new version is a deliberate change of its own, and the tools refuse another installed version), and runs its operations on a document's links: `scale graph compute G --op OP --params JSON` and the agent tool `scale_graph_compute` (`scale call graph_compute`, MCP). Records are typed by their labels and their schema ancestors and links by their link types, with the schema's `is_a` and `specializes` as GRAPH's hierarchies; the result is GRAPH's, checked by its `verify_result`, with every record the answer names mapped back to its label, name and evidence. With `--public` or `--as` it computes only on the view `scale graph filter` makes, so no witness names a record the reader may not see. It answers questions about the graph's shape a plan cannot state (cheapest and k cheapest routes, dominators, components, flows, rankings) without changing the query plans (docs/querying.md, Graph computations).
+- **catal-commons can be seeded from a kg-bundle through the graph explorer (tools, site, service, docs; no schema
+  change).** A bundle can ship the scale-catal document it was made of (`scale graph export --to kg-bundle
+  --with-document`: `scale/graph.json`, filtered for the bundle's audience, with `scale/rights.yaml`, within the caps,
+  named and digested in `bundle.json`'s `scale_document`), because the format's own graph is a display form that loses
+  values and ids and could never be merged. *Add a source* merges that document into a private graph
+  (`pagelab.bundle`, its sha256 checked) and says plainly that a bundle without one is not merged. `scale add-source
+  --merge` (and so every merge into a private graph) moves a graph of an older schema version up to the destination's
+  first instead of refusing it, and still refuses a newer one (`pgraph_migrate.up_to`, shared with `scale graph
+  contribute`). *Contribute* commits one file per source in one commit of the reader's fork (git trees of a few
+  megabytes each) instead of one request per file, which a graph of many sources would take past GitHub's limit on
+  writing requests, and names only the first files in the pull request's description. The commons intake reads a
+  contribution's files page after page and folds every source of it into ONE fold pull request, one source after
+  another in one working copy of the commons, so that shared records found in an earlier source are matched by the
+  later ones (the one-pull-request-per-source fold made every pull request after the first conflict on `shared.json`,
+  `rights.yaml` and `contributors.yaml`); it reports each source as added, held already (on main or earlier in the
+  same pull request) or not folded and why, and never merges. Contribution files carry, on a shared record, only the
+  evidence of their own source and also the shared records their values name (a yield's target); a source whose slug is
+  no file name (a DOI's parentheses) gets one; and the project and institutions a record's own stewardship names on the
+  way through a private graph are left out of the commons, whose header is theirs. Contributed sources stay taken as in
+  copyright, so no quote is kept; a person who records a public-domain source's rights restores its quotes with `scale
+  evidence rehydrate`.
+- **The methanol graph pins the current schema (graphs; no schema change).** `graphs/methanol-synthesis-pre1966` is
+  moved from 0.8.2 to 0.8.4 by `scale graph upgrade --write`: only its version changes, since neither step concerns its
+  records; every record and link is unchanged and it validates with 0 errors. Both graphs in `graphs/` now pin the
+  current version.
 - **The contributors card is a table (site; no schema change).** Each contributor is a row with the user, the nodes,
   rels and props they added in columns of their own, and the score last; a row opens their sources. The card's button
   is **Add a source**, the same dialog as the toolbar's, and the dialog that sends a paper to the service reads **Add a

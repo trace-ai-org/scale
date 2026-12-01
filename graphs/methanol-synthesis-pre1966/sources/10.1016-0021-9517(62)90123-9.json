@@ -3789,6 +3789,6 @@
       "target": "ex:msyn/person/i-pasquon"
     }
   ],
-  "schema_version": "0.8.2",
+  "schema_version": "0.8.4",
   "source": "ex:msyn/source/10.1016-0021-9517(62)90123-9"
 }

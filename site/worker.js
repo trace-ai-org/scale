@@ -54,15 +54,8 @@ def curate_graph():
     return json.dumps(_cur.graph(), default=str)
 
 def contribution(text):                      # the graph as it is contributed: one graph per source, no quoted text kept
-    from scale import commons, rights
-    split = commons.contribution_files(json.loads(text))
-    files = []
-    for f in split["files"]:
-        sid = commons.sources_of(f["doc"])[0]["id"]
-        capped, rep = rights.cap(f["doc"], {sid: {"class": "in_copyright", "licence": "not verified", "quote_chars": 0,
-                                                  "source_chars": 0, "basis": "contributed from a reader's browser"}})
-        files.append({"doc": capped, "withheld": rep["withheld"], "slug": f["slug"]})
-    return json.dumps({"files": files, "left_out": split["left_out"]}, default=str)
+    from scale import commons
+    return json.dumps(commons.contribution(json.loads(text)), default=str)
 
 def scale_call(tool, args_json):             # every tool, stats included, through the toolkit (scale.api)
     return json.dumps(_kit.call(tool, json.loads(args_json)), default=str)
@@ -81,7 +74,7 @@ def plot_table(args_json):                   # a linked data file, read here: it
 
 from scale import pagelab
 from scale.util import ScaleError as _ScaleError
-_LAB_FNS = {"new", "detect", "stage", "unstage", "table", "graph", "publication", "sources_of", "files", "restore", "verify", "drop"}
+_LAB_FNS = {"new", "detect", "stage", "unstage", "table", "graph", "publication", "bundle", "sources_of", "files", "restore", "verify", "drop"}
 
 def lab_call(fn, args_json):                 # a private graph made in this page (scale add-source's code), in /lab
     a = json.loads(args_json)

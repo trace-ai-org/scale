@@ -1,17 +1,24 @@
 """The repository's intake of a graph contributed by pull request, run by ``.github/workflows/commons-intake.yml``.
 
 The graph explorer's *Contribute* (with no web service running) downloads the reader's graph, its quotes withheld, and
-opens GitHub's upload page for ``graphs/catal-commons/incoming/``: GitHub opens the pull request under the reader's
-own login, which is their credit. This intake then, for that pull request:
+opens GitHub's upload page for ``graphs/catal-commons/incoming/``; signed in with GitHub, it commits one file per source
+of the reader's graph to a branch of their fork and opens GitHub's pull request page. Either way GitHub opens the pull
+request under the reader's own login, which is their credit. This intake then, for that pull request:
 
-1. reads its files as data (never running anything from it): only ``graphs/catal-commons/incoming/<name>.json``,
-   each a scale-catal graph of one source, at most ``MAX_BYTES`` (GitHub's limit for one file), as many as the
-   contribution holds;
-2. folds each into catal-commons with ``scale graph contribute`` (``commons.contribute``), crediting the pull
-   request's author: the source is taken as in copyright (``RIGHTS``), so no quote is kept, and the commons must build
-   and validate with it; a source the commons holds, or an open contribution proposes, is said and not added again;
-3. opens the fold pull request (a ``contrib/<slug>`` branch, with the bot's token, ``SCALE_COMMONS_TOKEN``, so the
-   checks run on it), for a person to review, and closes the contributor's pull request with a comment that links it.
+1. reads its files as data (never running anything from it), every page of them: only
+   ``graphs/catal-commons/incoming/<name>.json``, each a scale-catal graph of one source, at most ``MAX_BYTES``
+   (GitHub's limit for one file), as many as the contribution holds;
+2. folds them into catal-commons one after the other in one working copy of the commons with ``scale graph
+   contribute`` (``commons.contribute``, each result written before the next is folded, ``commons.write``), crediting
+   the pull request's author: so a shared record (a species, a reaction) an earlier source added is matched by the later
+   ones and its evidence grows, instead of being added again. Each source is taken as in copyright (``RIGHTS``), so no
+   quote is kept, and the commons must build and validate with it; a source the commons holds (on main, or from an
+   earlier file of the same pull request), or that an open contribution proposes, is said and not added again; one
+   that does not fold is said with the reason, and the others still fold;
+3. opens ONE fold pull request with every source it folded (a ``contrib/<slug>`` branch for one source,
+   ``contrib/pr-<number>`` for several; with the bot's token, ``SCALE_COMMONS_TOKEN``, so the checks run on it), for a
+   person to review, and closes the contributor's pull request with a comment that links it and says, source by
+   source, what was added, what was held already and what was not folded and why. It never merges.
 
 Without the bot's token it only comments what folding would add. ``python -m scaleweb.intake --pr N --repo O/R``.
 """
@@ -50,7 +57,7 @@ def _comment(repo: Repo, pr: int, body: str) -> None:
 
 def _graphs(repo: Repo, pr: dict, request: Callable) -> tuple[list[tuple[str, dict]], list[str]]:
     """The pull request's contributed graphs, read as data, and what is wrong with its files."""
-    files = repo._api("GET", f"/pulls/{pr['number']}/files?per_page=100")
+    files = repo.pull_files(pr["number"])
     head = pr["head"]
     out, problems = [], []
     for f in files:
@@ -78,37 +85,71 @@ def _graphs(repo: Repo, pr: dict, request: Callable) -> tuple[list[tuple[str, di
     return out, problems
 
 
-def _fold_text(author: str, pr: int, doc: dict, res: dict) -> tuple[str, str]:
+BODY_CHARS = 60000                                 # GitHub keeps a pull request's description up to 65536 characters
+
+
+def _name(doc: dict, slug: str) -> str:
     src = next(n for n in doc["nodes"] if n.get("label") == "Source").get("props") or {}
-    name = (doc.get("graph") or {}).get("title") or src.get("title") or res["slug"]     # the concise title the page gave
-    title = f"catal-commons: add {name[:70]}{'…' if len(name) > 70 else ''}"
-    p = res
-    body = "\n".join([
-        f"**What it adds.** `{p['source']}` to `{COMMONS}`: {p['records']['triples']} triples ({p['records']['nodes']} "
-        f"records and {p['records']['links']} links) in `sources/{p['slug']}.json`, {len(p['shared_added'])} new "
-        f"shared records and {len(p['shared_with_new_evidence'])} shared records with new evidence, the source's entry "
-        "in `rights.yaml`, and the contribution in `contributors.yaml` (the leaderboard).",
+    return src.get("title") or (doc.get("graph") or {}).get("title") or slug
+
+
+def _fold_text(author: str, pr: int, folded: list[tuple[str, dict, dict]], skipped: list[str]) -> tuple[str, str]:
+    """The fold pull request's title and description: what it adds in all and source by source, who contributed it,
+    what was not folded, and what the reviewer checks."""
+    if len(folded) == 1:
+        doc, res = folded[0][1], folded[0][2]
+        name = (doc.get("graph") or {}).get("title") or _name(doc, res["slug"])     # the concise title the page gave
+        title = f"catal-commons: add {name[:70]}{'…' if len(name) > 70 else ''}"
+    else:
+        name = (folded[0][1].get("graph") or {}).get("title") or ""
+        title = f"catal-commons: add {len(folded)} sources" + (f" ({name[:50]}{'…' if len(name) > 50 else ''})" if name else "")
+    total = {k: sum(r["records"][k] for _, _, r in folded) for k in ("triples", "nodes", "links")}
+    shared_added = sum(len(r["shared_added"]) for _, _, r in folded)
+    shared_ev = len({i for _, _, r in folded for i in r["shared_with_new_evidence"]})
+    withheld = sum(r["quotes"]["withheld"] for _, _, r in folded)
+    rep_records = sum(len(r["repeats"]["records"]) for _, _, r in folded)
+    rep_links = sum(r["repeats"]["links"] for _, _, r in folded)
+    rep_values = sum(r["repeats"]["values"] for _, _, r in folded)
+    conflicts = sum(len(r["conflicts"]) for _, _, r in folded)
+    parts = ", ".join(f"`sources/{r['slug']}.json`" for _, _, r in folded) if len(folded) == 1 else \
+        "one file each under `sources/`"
+    head = [
+        f"**What it adds.** {len(folded)} source{'s' if len(folded) > 1 else ''} to `{COMMONS}`: {total['triples']} "
+        f"triples ({total['nodes']} records and {total['links']} links) in {parts}, {shared_added} new shared records "
+        f"and {shared_ev} shared records with new evidence, {'each' if len(folded) > 1 else 'the'} source's entry in "
+        f"`rights.yaml`, and the contribution{'s' if len(folded) > 1 else ''} in `contributors.yaml` (the leaderboard).",
         "",
-        f"**Who.** Contributed by @{author} in #{pr}, curated in their own browser with their own model key by the "
-        "curate-corpus skill. The source's licence was not verified, so it is taken as in copyright: "
-        f"{p['quotes']['withheld']} quotes are withheld as sha256 and length, none kept. Check its values against the "
-        "source.",
+        f"**Who.** Contributed by @{author} in #{pr}, from their own curation. The sources' licences were not verified, "
+        f"so each is taken as in copyright: {withheld} quotes are withheld as sha256 and length, none kept (a source in "
+        "the public domain or under an open licence can have its quotes restored by a person who records its rights: "
+        "`scale evidence rehydrate`). Check its values against the sources.",
         "",
-        f"**Repeats discarded.** {len(p['repeats']['records'])} shared records, {p['repeats']['links']} links and "
-        f"{p['repeats']['values']} values catal-commons holds already."
-        + (f" **{len(p['conflicts'])} values differ from the held records**, left out for the reviewer." if p["conflicts"] else ""),
+        f"**Repeats discarded.** {rep_records} shared records, {rep_links} links and {rep_values} values catal-commons "
+        "holds already" + (" (or an earlier source of this contribution added)" if len(folded) > 1 else "") + "."
+        + (f" **{conflicts} values differ from the held records**, left out for the reviewer." if conflicts else ""),
         "",
-        "**Checked.** The source is not in catal-commons on main (by DOI, identifier, text digest, or title and year) "
-        "nor in an open contribution; the commons builds and validates with it (`scale graph contribute`).",
-        "",
-        f"Closes #{pr}. Opened by the commons intake (`service/scaleweb/intake.py`); a person reviews and merges it.",
-    ])
+        "**Checked.** " + ("Each source was folded after the one before it, so shared records are matched across them; "
+                           if len(folded) > 1 else "")
+        + "the source" + ("s are" if len(folded) > 1 else " is") + " not in catal-commons on main (by DOI, identifier, "
+        "text digest, or title and year) nor in an open contribution; the commons builds and validates with "
+        + ("them" if len(folded) > 1 else "it") + " (`scale graph contribute`).",
+    ]
+    rows = [f"- `{r['source']}`: {r['records']['nodes']} records, {r['records']['links']} links, "
+            f"{len(r['shared_added'])} new shared records" for _, _, r in folded] if len(folded) > 1 else []
+    tail = ([""] + ["**Not folded.**"] + skipped if skipped else []) + [
+        "", f"Closes #{pr}. Opened by the commons intake (`service/scaleweb/intake.py`); a person reviews and merges it."]
+    body = "\n".join(head + ([""] + ["**Sources.**"] + rows if rows else []) + tail)
+    while len(body) > BODY_CHARS and rows:          # GitHub's limit: the list is cut, the commit holds every file
+        rows = rows[:len(rows) // 2]
+        body = "\n".join(head + ["", "**Sources.**"] + rows
+                         + [f"- and {len(folded) - len(rows)} more (the commit lists every file)"] + tail)
     return title, body
 
 
 def intake(pr_number: int, repo_name: str, read_token: str, bot_token: str = "", repo_root: Path | None = None,
            request: Callable = http, today: str | None = None) -> dict:
-    """Fold the graphs a pull request contributes into catal-commons (module docstring); returns what was done."""
+    """Fold the graphs a pull request contributes into catal-commons, all in one fold pull request (module
+    docstring); returns what was done: ``{state, opened, lines, sources: [{file, outcome, ...}]}``."""
     repo_root = Path(repo_root) if repo_root else find_repo_root()
     today = today or datetime.date.today().isoformat()
     reader = Repo(repo_name, read_token, COMMONS, request)
@@ -122,47 +163,72 @@ def intake(pr_number: int, repo_name: str, read_token: str, bot_token: str = "",
                  f"`{COMMONS}/incoming/README.md`.")
         return {"state": "refused", "problems": problems}
     d = Path(tempfile.mkdtemp(prefix="scale-intake-"))
-    lines, opened = [], []
+    lines, opened, report, folded, files, skipped = [], [], [], [], {}, []
     try:
         base_sha = reader.fetch_folder(d)
         proposed = reader.open_contributions()
+        mine: dict[str, str] = {}                    # a part this contribution added: its file -> the incoming file
         for path, doc in graphs:
             try:
                 res = commons.contribute(doc, d, dict(RIGHTS), repo_root, contributor=author, on=today)
             except ScaleError as e:
                 lines.append(f"- `{path}`: not folded: {e}")
+                skipped.append(lines[-1])
+                report.append({"file": path, "outcome": "not_folded", "reason": str(e)})
                 continue
             if res.get("already"):
-                lines.append(f"- `{path}`: catal-commons holds this source already ("
-                             + ", ".join(f"`{h['file']}`, the same {', '.join(h['by'])}" for h in res["already"]) + ").")
+                earlier = [mine[h["file"]] for h in res["already"] if h["file"] in mine]
+                lines.append(f"- `{path}`: " + (f"the same source as `{earlier[0]}` of this pull request." if earlier else
+                             "catal-commons holds this source already (" + ", ".join(
+                                 f"`{h['file']}`, the same {', '.join(h['by'])}" for h in res["already"]) + ")."))
+                report.append({"file": path, "outcome": "already", "held": [h["file"] for h in res["already"]]})
                 continue
             hit = next((p for p in proposed if commons.find(doc, {"sources": p["sources"]})), None)
             if hit:
                 lines.append(f"- `{path}`: proposed already in #{hit['number']}.")
+                report.append({"file": path, "outcome": "proposed", "pull_request": hit["number"]})
                 continue
-            if not bot_token:
-                lines.append(f"- `{path}`: would add `{res['source']}`, {res['records']['triples']} triples "
-                             f"({res['records']['nodes']} records, {res['records']['links']} links), crediting @{author}. "
-                             "The fold pull request opens once the repository's `SCALE_COMMONS_TOKEN` is set.")
-                continue
-            title, body = _fold_text(author, pr_number, doc, res)
+            commons.write(res, d)                    # the next source is folded into the commons with this one in it
+            files.update(res["files"])               # shared.json, rights.yaml, contributors.yaml: the latest holds all
+            mine[next(f for f in res["files"] if f.endswith(f"sources/{res['slug']}.json"))] = path
+            folded.append((path, doc, res))
+            report.append({"file": path, "outcome": "added", "source": res["source"], "slug": res["slug"],
+                           "records": res["records"], "shared_added": len(res["shared_added"]),
+                           "shared_with_new_evidence": len(res["shared_with_new_evidence"]),
+                           "repeats": {"records": len(res["repeats"]["records"]), "links": res["repeats"]["links"],
+                                       "values": res["repeats"]["values"]},
+                           "conflicts": len(res["conflicts"]), "quotes_withheld": res["quotes"]["withheld"]})
+            lines.append(f"- `{path}`: " + ("would add" if not bot_token else "adds")
+                         + f" `{res['source']}`, {res['records']['triples']} triples ({res['records']['nodes']} records, "
+                         f"{res['records']['links']} links), crediting @{author}.")
+        if folded and bot_token:
+            title, body = _fold_text(author, pr_number, folded, skipped)
+            branch = f"{BRANCH_PREFIX}{folded[0][2]['slug']}" if len(folded) == 1 else f"{BRANCH_PREFIX}pr-{pr_number}"
             try:
-                out = writer.open_pull_request(base_sha, f"{BRANCH_PREFIX}{res['slug']}", res["files"], title, body,
-                                               f"{title}\n\nContributed by @{author} in #{pr_number}.")
+                opened.append(writer.open_pull_request(base_sha, branch, files, title, body,
+                                                       f"{title}\n\nContributed by @{author} in #{pr_number}."))
             except FileExistsError as e:
-                lines.append(f"- `{path}`: {e}")
-                continue
-            opened.append(out)
-            lines.append(f"- `{path}`: folded into #{out['number']}, {res['records']['triples']} triples credited to @{author}.")
+                lines.append(f"- {e}")
     finally:
         shutil.rmtree(d, ignore_errors=True)
+    if folded and not bot_token:
+        lines.append(f"\nOne fold pull request would carry the {len(folded)} source{'s' if len(folded) > 1 else ''} "
+                     "above; it opens once the repository's `SCALE_COMMONS_TOKEN` is set.")
+    if opened:
+        lines.append(f"\nThe {'source' if len(folded) == 1 else f'{len(folded)} sources'} added above "
+                     f"{'is' if len(folded) == 1 else 'are'} folded into #{opened[0]['number']}, credited to @{author}.")
     head = "**Thank you.** " if opened else "**catal-commons intake.** "
-    _comment(writer, pr_number, head + "\n".join(lines) + (
+    _comment(writer, pr_number, head + _cut("\n".join(lines)) + (
         "\n\nThis pull request closes: the fold pull request carries the contribution, for a person to review."
         if opened else ""))
     if opened:
         writer._api("PATCH", f"/pulls/{pr_number}", {"state": "closed"})
-    return {"state": "folded" if opened else "commented", "opened": opened, "lines": lines}
+    return {"state": "folded" if opened else "commented", "opened": opened, "lines": lines, "sources": report}
+
+
+def _cut(text: str) -> str:
+    """A comment within GitHub's limit (the per-source lines cut at the end, which the intake's log keeps whole)."""
+    return text if len(text) <= BODY_CHARS else text[:BODY_CHARS].rsplit("\n", 1)[0] + "\n- … (cut: GitHub's limit)"
 
 
 def main(argv: list[str] | None = None) -> int:
