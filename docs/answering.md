@@ -1,7 +1,7 @@
 # Answering questions from the evidence graph
 
 How an answer drawn from a scale-catal graph is found, written and checked: in the graph explorer (questions answered
-with a reader's own key, `site/explorer.js`), and for any agent that follows the query-graph skill. The principles
+with a reader's own key, `site/explorer.js`, in the `scale ask` loop or, in Deep mode, the skill's tool loop), and for any agent that follows the query-graph skill. The principles
 come from a design review that weighed what a reader needs, scientific rigor and cost against one another, and
 measured the tools' real output on the public methanol graph.
 
@@ -103,8 +103,156 @@ that disagree.
 - **Found by**: the routes used and what each returned.
 - **Limits**: what was left out and why, from the coverage.
 
+## scale ask
+
+`scale ask <graph> "<question>"` (`scale_ask` in the agent tools, `scale call ask`) is a short answering path with a
+fixed number of model calls, built on the same executor and the same checks. The model never calls a tool; code reads
+and checks:
+
+1. **Context, in code.** An evidence search for the question (the graph's evidence index, hybrid or keyword-only), a
+   digest of what the graph uses of its schema (each label with its count and its properties, how many records fill
+   each, the units in use and an enumeration's values; the link patterns between labels, from `scale graph stats`), and
+   the worked plans (three at Fast, five at Thorough) whose questions share the most words with the question (the catalysis competency questions,
+   and for a graph kept as a folder its `queries/` and `use-cases/`), weighted by how much of what each plan names the
+   graph holds. Each is a deterministic function of the graph and the question.
+2. **One plan.** The model writes one query plan, under the rules that matter for plans: a numeric filter states its
+   unit, units and bases are kept apart, a plan that compares or ranks values takes `comparison: scientific`, and a
+   question about one result binds it with an `entries` step.
+3. **Run and revise.** SCALE's executor runs the plan (on the toolkit's cached graph). A plan that cannot run or
+   returns no rows goes back with `scale graph explain`'s diagnostics and the rows each stage kept, at most
+   `max_revisions` times (the depth's: 2 at Fast, 4 at Thorough); the model may send the same plan again when the empty result is the answer to the
+   question as asked. A plan is never weakened by code.
+4. **The answer, from the rows.** The model reads the first 30 rows (or groups) with their bound ids, values as reported
+   and evidence, the result's status, counts, stages, records left out, limitations and access, and writes a lead,
+   typed claims (value, relation, interpretation, count, own), each with its sentence (`says`), the claims the lead
+   rests on (`lead_claims`) and limits. `render_answer` checks them as `scale graph render-answer` does and writes them
+   in the cited form (below); a failed check goes back once with its failures. An answer whose check still fails says
+   so at its top.
+5. **Absences, in code.** A final result with no rows is answered without a model: "not found by these routes", an
+   absence claim resting on the plan that ran, and the reminder that an absence in the graph is not one in the
+   literature. At Thorough a second route runs first (below).
+
+**The cited form.** Every answer of the loop is written in one form, by one renderer
+(`scale.answering.render_answer(..., style="cited")`, which calls `cited_answer` for the structure and
+`cited_markdown` for its Markdown). For a question about catalysts reported inactive for methanol synthesis it reads:
+
+```
+The 1927 patent's account of earlier work identifies oxides of iron, nickel, and cobalt as considered inactive for
+methanol synthesis under "normal conditions"; it says the reaction produced only methane. This is a report of
+prior-art claims, not a finding that these substances are always inactive. [1, 2]
+
+- The catalysts described as ineffective were the oxides of iron, nickel, and cobalt. The record gives no specific
+  operating values for "normal conditions." [1, 2]
+- A 1932 source likewise recommends avoiding iron-group metals in the catalyst and reacting gases, but does not
+  specify conditions or report an inactivity test. [3]
+
+Limits: answered; 20 rows returned; no candidates excluded; 60 fields missing. The conditions are reported only as
+"normal conditions"; an absence is an absence in this graph, not in the literature.
+
+1. Catalyst for synthetic-methanol production (1927), p. 1 ↗
+2. Catalyst for synthetic-methanol production (1927), p. 2 ↗
+3. Production of methanol and other carbon compounds by the … (1932), p. 2 ↗
+▸ Data · 20 rows
+▸ How it was answered
+```
+
+- **Lead**: the writer's prose answer, followed by the citations of the claims it rests on (`lead_claims`; the first
+  claim when none are named). What a source states or concludes is framed as the source's ("the patent says"), never
+  as a finding of SCALE.
+- **Bullets**: one per claim, its `says` in prose, values as reported with their units as written, each ending with
+  its citations. Claims that share a `point` make one bullet. A claim without `says` gets a sentence written from what
+  it states. The writer's own computations (`own` claims) stand apart, labelled as the writer's.
+- **Limits**: one line whose counts are read by code from the result (its status, the rows returned, the candidates
+  excluded and the fields missing a context, from the result's coverage), then the writer's limits, then always the
+  reminder that an absence is an absence in this graph, not in the literature.
+- **Numbered sources**: citation numbers are given by code, never by the model: each distinct (source, locator) a
+  claim cites gets the next number in order of first use (the lead first, then the bullets), so one source cited at
+  two locators has two numbers. An entry gives the source's title (cut at 60 characters, at a word, with …), its year
+  and the locator, and links (↗) to the source's `url`, else its DOI (`https://doi.org/…`); a source with neither has
+  no link. Every citation is still evidence of a record the plan returned (the check).
+- **Data · N rows** (folded): the rows as a table, the plan's returned values as reported and each row's first
+  evidence item (the source's title and year, and the locator), at most 100 rows.
+- **How it was answered** (folded): the depth, the model calls, each plan tried (status, rows, error), the plan that
+  ran, the evidence search (`search: hybrid` or `keyword-only`) and Thorough's second route.
+
+An **absence** (no rows) has the same form without bullets and sources: its lead says what was not found and by which
+routes (the plan, the evidence search, and at Thorough the second route), its Limits line states the counts, and How it
+was answered is open. The result also carries the form as data (`cited`: `form` answer, absence or unanswered; `lead`
+{text, cites}; `points` [{text, cites, kind, claims}]; `own`; `limits` {counts, line, text, full}; `sources` [{n,
+source, record, title, year, locator, url}]; `rows` {columns, rows, records, row_count}; `how`), which the explorer
+draws; the Markdown (`scale ask --format markdown`) is written from the same structure.
+
+`scale graph render-answer` (and `scale_render_answer`) keeps its table form by default, as documented under The answer
+and in the query-graph skill; `--style cited` (`style: "cited"`) writes the cited form from the same claims (without a
+result, its Limits line has no counts).
+
+The result holds the plan, every attempt (its plan, status, rows, error and feedback), the result's summary, the
+answer, its cited structure, its claims and check, the number of model calls and the time each step took. A question costs at
+most `2 + max_revisions + 1` model calls (five at Fast, seven at Thorough).
+
+**Depth.** How much context and room the loop takes is one setting, `depth` (`scale ask --depth fast|thorough`,
+`scale_ask` and `scale_ask_step`'s `depth`, `scale.ask.DEPTHS`); the first step keeps it in the state, so every later
+step, `ask()` and the toolkit use the same numbers:
+
+| depth | evidence passages (k) | worked plans | plan revisions | second route before an absence | model calls (clean run, at most) |
+| --- | --- | --- | --- | --- | --- |
+| `fast` (default) | 8 | 3 | 2 | no | 2, 5 |
+| `thorough` | 16 | 5 | 4 | yes | 2, 7 |
+
+Thorough's **second route** is a keyword search over the whole graph's evidence for the question's distinctive words
+(those found in at most 5% of the passages; words of asking such as *tested* or *reported* are left out, a word no
+passage holds is named, and nothing is searched by common words alone when one is missing). It runs, in code, the first
+time a plan returns no rows: the records its 50 passages cite go to the reviser with explain's feedback, and an absence
+lists them in **How it was answered** and rests on both routes (the search route checking the plan's recall, the plan's
+records the answer), so the check says "not found by these routes". It adds no model call. `max_revisions` still
+overrides a depth's revisions. **Deep** (the explorer's third stop) is no depth of this loop: it is the query-graph
+skill's tool loop, and `scale ask --depth deep` is refused with a pointer to that skill.
+
+**No model package is needed.** The toolkit and the explorer call no model library: `scale.ask.ask(graph, question,
+model)` takes any callable from messages to text, and the loop is also a set of model-free steps a caller drives with
+its own model (below). Only the command line's convenience client (`messages_client`, used when `scale ask` is given no
+model) needs a model package, imported when it is called and never a dependency; it uses `claude-opus-5-5` (`--model`
+names another) with the key from the environment, never logged. A graph whose records are not public reaches the model only when the
+egress policy approves the endpoint for their levels ([private-data.md](private-data.md)); otherwise it is refused
+before any model call, with the gate's message.
+
+**The steps.** `scale.ask.prepare(graph, question)` returns `{state, messages}`: the context and the plan prompt.
+Send `messages` (`[{role, content}]`, the first the system's) to the model, then give its reply to
+`scale.ask.step(graph, state, reply)` (`run_plan` at the plan stage, `finish` at the answer stage), which returns the next
+`{state, messages}` (a revision with explain's feedback, the answer prompt, or the one repair) or `{done: true, result}`
+with what `ask` returns. The state is plain JSON and the graph is given again at each step (a path is read once, through
+the toolkit's cache), so the steps can run in another process or a web worker; the agent tools expose them as
+`scale_ask_step` (`scale call ask_step`), and `ask` itself runs them, so the same replies give the same answer.
+
+**When to use the full query-graph skill instead.** `scale ask` writes one plan and reads one result: it suits a lookup,
+a list of what a plan returns, a comparison one plan can make. Discovery (what does the graph hold about X), an
+exhaustive list or an absence that must hold across several routes (`scale graph retrieve`), a question that needs
+grounding of ambiguous names, several plans or a recipe read whole, and a proposal (how to make a material, how to run
+a test) need the skill's procedure.
+
 ## What the explorer does with it
 
+- **Answer depth.** A slider beside the question box sets how a question asked with the reader's own key is answered,
+  in three stops: **Fast** (the default), **Thorough** and **Deep**. Each stop's tooltip says what it does and roughly
+  how many model calls it takes; the arrow keys move it; the choice is remembered on this device (when the browser
+  keeps storage; otherwise Fast in each new tab).
+- **Fast and Thorough** run the `scale ask` loop at that depth: its steps run in the page's worker (`scale_ask_step`
+  on the graph on the canvas, given the depth), and between them the page sends the plan and answer prompts to the
+  reader's provider as plain requests, with no tools: two calls for a clean run, at most five (Fast) or seven
+  (Thorough). The card draws the answer's cited structure (never its Markdown): the lead and bullets with their
+  citation numbers, the Limits line, the numbered sources, **Data · N rows** and **How it was answered** folded (open
+  for an absence), the code check, and which depth answered with its calls ("Fast · 2 model calls (at most 5)").
+  Hovering a number lights its source; clicking it scrolls to the source and marks it; clicking a source selects the
+  record that cites it in the graph, and a row of Data the record it is about; ↗ opens the source online in a new tab.
+  Everything from the graph or the model is escaped. A cited record counts as returned when the plan's rows returned it. An absence, an unanswered question or an
+  answer whose check failed offers the next depth in one click (**Try Thorough**, **Try Deep**), which moves the
+  slider and asks again.
+- **Deep** runs the query-graph skill's tool loop instead: the model calls the tools below itself, many turns. It is
+  slower and costlier, and is for discovery, exhaustive lists and proposals. Its tools are the page's own and, when the
+  worker's toolkit holds one, its graph computation tool (`scale_graph_compute`, offered as `graph_compute`): the page
+  asks the worker which tools it holds, so Deep picks it up once it is there.
+- The egress gate runs before every request to the provider, at every depth. The rest of this section is about
+  Deep.
 - The prompt is the query-graph skill without the proposal procedure (`data/query-graph.md`, built by `scale site
   build`); a question that asks how to make a material or run a test fetches the procedure through the
   `proposal_procedure` tool (`data/query-graph-propose.md`). The answering rules above follow the skill in the prompt.

@@ -233,7 +233,7 @@ def cmd_graph_render_answer(args):
     claims = load_doc(args.claims)
     needs = "text" in json.dumps(claims)
     res = answering.render_answer(doc, claims, args.lead, args.limits, spec=_graph_spec(args, doc), search=search,
-                                  evidence_index=index() if needs else None)
+                                  evidence_index=index() if needs else None, style=args.style)
     if args.out:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.out).write_text(res["markdown"], encoding="utf-8")
@@ -1087,6 +1087,26 @@ def cmd_call(args):
     return 1 if isinstance(result, dict) and "error" in result else 0
 
 
+def cmd_ask(args):
+    """scale ask: the answer (Markdown) or the whole record of the loop (JSON). A non-public graph needs the egress
+    policy's approval for the model's endpoint (docs/private-data.md)."""
+    from . import ask
+    from .api import ScaleToolkit
+    if args.depth == "deep":
+        print("scale ask: deep is the query-graph skill's tool loop, not this fixed loop; answer with the query-graph "
+              "skill (skills/query-graph/SKILL.md), or in the graph explorer with the slider at Deep", file=sys.stderr)
+        return 2
+    tk = ScaleToolkit(workspace=Path.cwd(), repo=_repo(args))
+    out = ask.ask(str(Path(args.graph).resolve()), args.question, args.model, depth=args.depth,
+                  max_revisions=args.max_revisions, toolkit=tk)
+    text = out["answer"] if args.format == "markdown" else json.dumps(out, ensure_ascii=False, indent=1, default=str)
+    if args.out:
+        Path(args.out).write_text(text if text.endswith("\n") else text + "\n", encoding="utf-8")
+    else:
+        print(text)
+    return 0 if out["answer_kind"] != "unanswered" else 1
+
+
 def cmd_serve(args):
     from .http_server import serve
     serve(args.host, args.port, workspace=args.workspace)
@@ -1735,6 +1755,8 @@ def build_parser() -> argparse.ArgumentParser:
              "table with citations, relations, counts, the authors' readings, what is missing, own computations)", gr)
     sp.add_argument("file"); sp.add_argument("claims"); sp.add_argument("--lead", required=True)
     sp.add_argument("--limits"); sp.add_argument("--spec")
+    sp.add_argument("--style", choices=["table", "cited"], default="table",
+                    help="table (default): the values as one table; cited: prose bullets and numbered sources, as scale ask writes")
     sp.add_argument("--out", help="write the answer here (the check is printed either way)")
     sp = add("pattern", cmd_graph_pattern, "list the reusable query patterns, or compile one to a plan", gr)
     sp.add_argument("name", nargs="?"); sp.add_argument("--params", help="the pattern's parameters as JSON"); out_opts(sp)
@@ -2057,6 +2079,19 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("arguments", nargs="?", help="JSON object of arguments, or - to read from stdin")
     sp.add_argument("--workspace", help=WS_HELP)
     sp.add_argument("--compact", action="store_true", help="single-line JSON output")
+
+    sp = add("ask", cmd_ask, "answer a question about a graph in a fixed loop of a few model calls: the model writes one "
+             "plan, SCALE's executor runs it (revised with explain's diagnostics when it fails or finds nothing), and "
+             "the model writes the answer from the rows, checked by code (docs/answering.md)")
+    sp.add_argument("graph", help="a scale-catal document, or a folder of a graph kept as parts")
+    sp.add_argument("question")
+    sp.add_argument("--model", default=None, help="the model id (default: claude-opus-5-5; the key from the environment)")
+    sp.add_argument("--depth", choices=["fast", "thorough", "deep"], default="fast",
+                    help="fast (default: 8 passages, 3 worked plans, 2 revisions) or thorough (16, 5, 4, and a second "
+                         "retrieval route before an absence); deep is the query-graph skill's tool loop, not this command")
+    sp.add_argument("--max-revisions", type=int, default=None,
+                    help="plan revisions after an error or an empty result (default: the depth's)")
+    sp.add_argument("--format", choices=["markdown", "json"], default="markdown"); sp.add_argument("--out")
 
     sp = add("serve", cmd_serve, "serve the agent tools over local HTTP with an OpenAPI description")
     sp.add_argument("--host", default="127.0.0.1"); sp.add_argument("--port", type=int, default=8765)

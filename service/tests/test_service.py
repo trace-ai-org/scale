@@ -1045,6 +1045,12 @@ def empty_commons(dest: Path) -> Path:
     shutil.copytree(REPO / "graphs" / "catal-commons", dest)
     for p in (dest / "sources").glob("*.json"):
         p.unlink()
+    s = dest / "shared.json"                         # the shared records of contributed sources go with them
+    sh = json.loads(s.read_text(encoding="utf-8"))
+    sh["nodes"] = [n for n in sh["nodes"] if not n["id"].startswith("scale:commons/")]
+    keep = {n["id"] for n in sh["nodes"]}
+    sh["links"] = [lk for lk in sh["links"] if lk["source"] in keep and lk["target"] in keep]
+    write_canonical(s, sh)
     r = dest / "rights.yaml"
     r.write_text(re.sub(r"(?ms)^sources:.*", "sources: {}\n", r.read_text(encoding="utf-8")), encoding="utf-8")
     c = dest / "contributors.yaml"

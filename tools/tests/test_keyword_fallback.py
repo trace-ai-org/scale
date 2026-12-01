@@ -47,3 +47,5 @@ def test_a_text_plan_says_when_it_ran_on_keywords_only(doc, monkeypatch):  # noq
     text = next(s for s in res["coverage"]["steps"] if s["kind"] == "text")
     assert text["mode"] == "keyword" and text["requested_mode"] == "vector"
     assert any("keywords only" in x for x in res["limitations"])
+    assert res["search"] == "keyword-only"                      # which search ran, said at the top of the result
+    assert "search" not in pgraph_query.run(doc, spec, {"match": {"label": "CatalyticTest", "as": "test"}})

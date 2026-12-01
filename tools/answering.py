@@ -777,6 +777,21 @@ def _short_id(x: Any, prefix: str | None) -> str:
     return "~" + s[len(prefix):] if prefix and s.startswith(prefix) else s
 
 
+def shown_value(v: Any) -> str:
+    """A value object as reported: its reported text, else its value and unit, its range or bound, or its status."""
+    if not isinstance(v, dict):
+        return "" if v is None else str(v)
+    if v.get("as_reported"):
+        return str(v["as_reported"])
+    if "value" in v:
+        return f"{v['value']} {v.get('unit', '')}".strip()
+    if "lower" in v or "upper" in v:               # a range, or a one-sided bound
+        lo, hi = v.get("lower"), v.get("upper")
+        return (f"{lo}–{hi}" if lo is not None and hi is not None else
+                f"≥ {lo}" if lo is not None else f"≤ {hi}") + (f" {v['unit']}" if v.get("unit") else "")
+    return str(v.get("status") or "").replace("_", " ")    # a status only (not reported, not applicable...)
+
+
 def _cites(c: dict, prefix: str | None, rid: str | None = None) -> str:
     out = []
     for ct in c.get("cite") or []:
@@ -787,7 +802,8 @@ def _cites(c: dict, prefix: str | None, rid: str | None = None) -> str:
 
 def render_answer(doc: dict, claims: list[dict], lead: str, limits: str | None = None, short_ids: bool = False,
                   spec: dict | None = None, search: Callable[..., dict] | None = None, graph=None,
-                  evidence_index=None) -> dict:
+                  evidence_index=None, style: str = "table", result: dict | None = None,
+                  lead_claims: list | None = None) -> dict:
     """An answer written from its typed claims, so each fact is written once: the lead (the writer's own sentences),
     then the values as one table (record, what, the value as reported, its citation), the relations and counts, the
     authors' readings, what is missing (each absence in the wording its claim states) and the writer's own
@@ -796,7 +812,13 @@ def render_answer(doc: dict, claims: list[dict], lead: str, limits: str | None =
     reads as a strikethrough, so only for text no Markdown renderer reads). A claim's ``cite: auto`` is filled from its record's evidence. With the
     schema (``spec``) the claims are checked as check_answer checks them, and the lead and Limits (the writer's own
     words) for numbers, records and absences no claim backs: returns {markdown, id_prefix, check}, where check holds
-    the summary, each failing claim's reasons and that coverage, so one call writes and checks the answer."""
+    the summary, each failing claim's reasons and that coverage, so one call writes and checks the answer.
+
+    ``style="cited"`` writes the same claims in the cited form instead (:func:`cited_answer`): a prose lead, one bullet
+    per point, a Limits line whose counts come from ``result`` and numbered sources; it returns {markdown, cited,
+    check}, ``cited`` being the structure a page renders. The default, ``"table"``, is the form above."""
+    if style not in ("table", "cited"):
+        raise ScaleError(f"style is table or cited, not {style!r}")
     if not isinstance(claims, list) or not isinstance(lead, str) or not lead.strip():
         raise ScaleError("render an answer from a lead (its first one to three sentences) and a list of claims")
     check = None
@@ -814,6 +836,9 @@ def render_answer(doc: dict, claims: list[dict], lead: str, limits: str | None =
                                                    "negative_statements_not_claimed")},
                  "passes": not rep["summary"]["fail"] and cov["complete"],
                  "unverifiable": rep["summary"]["unverifiable"]}
+    if style == "cited":
+        cited = cited_answer(doc, claims, lead, limits, result=result, lead_claims=lead_claims)
+        return {"markdown": cited_markdown(cited), "cited": cited, **({"check": check} if check else {})}
     nodes = {n["id"]: n for n in doc.get("nodes") or []}
     prefix = None
     if short_ids:
@@ -826,16 +851,7 @@ def render_answer(doc: dict, claims: list[dict], lead: str, limits: str | None =
         lines += ["| Record | What | Value as reported | Evidence |", "|---|---|---|---|"]
         for c in values:
             v = c.get("value") or {}
-            if v.get("as_reported"):
-                shown = v["as_reported"]
-            elif "value" in v:
-                shown = f"{v['value']} {v.get('unit', '')}".strip()
-            elif "lower" in v or "upper" in v:     # a range, or a one-sided bound
-                lo, hi = v.get("lower"), v.get("upper")
-                shown = (f"{lo}–{hi}" if lo is not None and hi is not None else
-                         f"≥ {lo}" if lo is not None else f"≤ {hi}") + (f" {v['unit']}" if v.get("unit") else "")
-            else:                                  # a status only (not reported, not applicable...)
-                shown = str(v.get("status") or "").replace("_", " ")
+            shown = shown_value(v)
             rid, _, ptr = str(c.get("record")).partition("#")
             what = c.get("path") or ptr or ""
             if v.get("kind") or v.get("target"):
@@ -876,3 +892,242 @@ def render_answer(doc: dict, claims: list[dict], lead: str, limits: str | None =
     if prefix:
         lines += ["", f"(~ stands for {prefix})"]
     return {"markdown": "\n".join(lines) + "\n", "id_prefix": prefix, **({"check": check} if check else {})}
+
+
+# ------------------------------------------------------------------------------------------ the cited form
+TITLE_CHARS = 60        # a source's title in the numbered list, cut here (at a word) with an ellipsis
+ABSENCE_REMINDER = "an absence is an absence in this graph, not in the literature"
+
+
+def _plural(n: int, one: str, many: str | None = None) -> str:
+    return f"{n} {one if n == 1 else (many or one + 's')}"
+
+
+def limits_counts(result: dict | None) -> dict | None:
+    """The counts the Limits line states, read from a query result (or its summary): its status, the rows (or groups)
+    it returned, the candidates it excluded and the fields missing a context a comparison needs."""
+    if not isinstance(result, dict):
+        return None
+    cov = result.get("coverage") or {}
+
+    def total(key: str) -> int:
+        x = result.get(key)
+        if isinstance(x, int) and not isinstance(x, bool):
+            return x
+        c = cov.get(key) if isinstance(cov.get(key), dict) else {}
+        return int(c.get("total", len(x) if isinstance(x, list) else 0))
+    rows = result.get("row_count")
+    if not isinstance(rows, int):
+        rows = len(result.get("rows") or result.get("groups") or [])
+    return {"status": result.get("status"), "rows": rows, "excluded": total("excluded"),
+            "missing": total("missing_context")}
+
+
+def limits_line(counts: dict | None) -> str:
+    """``answered; 20 rows returned; no candidates excluded; 60 fields missing`` (empty without counts)."""
+    if not counts:
+        return ""
+    ex, miss = counts.get("excluded") or 0, counts.get("missing") or 0
+    return "; ".join([str(counts.get("status") or "unknown"), f"{_plural(counts.get('rows') or 0, 'row')} returned",
+                      f"{_plural(ex, 'candidate')} excluded" if ex else "no candidates excluded",
+                      f"{_plural(miss, 'field')} missing" if miss else "no fields missing"])
+
+
+def short_title(t: str, n: int = TITLE_CHARS) -> str:
+    t = re.sub(r"\s+", " ", str(t or "")).strip()
+    if len(t) <= n:
+        return t
+    cut = t[:n - 1]
+    return (cut.rsplit(" ", 1)[0] if " " in cut[n // 2:] else cut).rstrip(" ,;:.-") + " …"
+
+
+def source_link(props: dict) -> str | None:
+    """Where a source is online: its url, else its DOI as a doi.org link; None when it records neither (or a link that
+    is not http or https)."""
+    url = props.get("url")
+    if isinstance(url, str) and re.match(r"https?://", url.strip(), re.I):
+        return url.strip()
+    doi = props.get("doi")
+    if isinstance(doi, str) and doi.strip():
+        d = re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:)", "", doi.strip(), flags=re.I)
+        return f"https://doi.org/{d}"
+    return None
+
+
+def _claim_record(c: dict) -> str | None:
+    rid = c.get("record") if c.get("kind") in ("value", "interpretation") else c.get("from") if c.get("kind") == "relation" else None
+    return str(rid).split("#")[0] if rid else None
+
+
+def _claim_text(c: dict, name: Callable[[Any], str]) -> str:
+    """A claim's sentence: its ``says``, else one written from what it states."""
+    if isinstance(c.get("says"), str) and c["says"].strip():
+        return c["says"].strip()
+    kind = c.get("kind")
+    if kind == "value":
+        rid, _, ptr = str(c.get("record")).partition("#")
+        what = (c.get("path") or ptr or "value").replace("_", " ")
+        return f"{name(rid) or rid}: {what} {shown_value(c.get('value')).rstrip('. ')}."
+    if kind == "relation":
+        return f"{name(c.get('from')) or c.get('from')} {c.get('edge')} {name(c.get('to')) or c.get('to')}."
+    if kind == "interpretation":
+        return f"The source's authors state a {str(c.get('status') or 'claim').replace('_', ' ')} reading ({name(c.get('record')) or c.get('record')})."
+    if kind == "count":
+        return f"Count: {c.get('value')}."
+    if kind == "absence":
+        return "Not found by these routes."
+    return str(c.get("text") or "")
+
+
+def cited_answer(doc: dict, claims: list[dict], lead: str, limits: str | None = None, *, result: dict | None = None,
+                 lead_claims: list | None = None) -> dict:
+    """The cited form of an answer, as a structure (a page renders it; :func:`cited_markdown` writes it as Markdown):
+
+    - ``lead``: the writer's prose with the citations of the claims it rests on (``lead_claims``, claim indexes; the
+      first claim when none are named);
+    - ``points``: one bullet per point, in order, each the sentences of its claims (``says``; claims sharing a ``point``
+      make one bullet) with their citations; own computations apart (``own``), labelled as the writer's;
+    - ``limits``: the counts read from ``result`` by code, the writer's own limits and the reminder that an absence is
+      an absence in this graph, not in the literature;
+    - ``sources``: one entry per citation number. Numbers are given by code, in order of first use, one per distinct
+      (source, locator) the claims cite: the same source at two locators has two numbers. Each entry has the source's
+      title (cut at :data:`TITLE_CHARS`), year, locator, its link (url, else DOI) and the record that cites it.
+
+    An answer whose claims are all absences is the ``absence`` form: the lead says what was not found and by which
+    routes; it has no bullets and no sources. Claims are rendered as given (their ``cite: auto`` already resolved:
+    :func:`render_answer` does that and checks them)."""
+    nodes = {n["id"]: n for n in doc.get("nodes") or []}
+    props = lambda i: (nodes.get(str(i).split("#")[0]) or {}).get("props") or {}   # noqa: E731
+    name = lambda i: props(i).get("name") or ""                                     # noqa: E731
+    claims = [c for c in claims if isinstance(c, dict)]
+    numbers: dict[tuple, int] = {}
+    sources: list[dict] = []
+
+    def number(c: dict) -> list[int]:
+        out = []
+        for ct in c.get("cite") if isinstance(c.get("cite"), list) else []:
+            if not isinstance(ct, dict) or not ct.get("source"):
+                continue
+            key = (str(ct["source"]), str(ct.get("locator") or ""))
+            if key not in numbers:
+                p = props(key[0])
+                numbers[key] = len(sources) + 1
+                year = p.get("year") or (str(p.get("published_on") or p.get("date") or "")[:4] or None)
+                sources.append({"n": numbers[key], "source": key[0], "record": _claim_record(c) or key[0],
+                                "title": short_title(p.get("title") or p.get("name") or key[0]), "year": year,
+                                "locator": key[1] or None, "url": source_link(p)})
+            if numbers[key] not in out:
+                out.append(numbers[key])
+        return out
+
+    absence = bool(claims) and all(c.get("kind") == "absence" for c in claims)
+    picked = [i for i in (lead_claims if isinstance(lead_claims, list) else [0])
+              if isinstance(i, int) and not isinstance(i, bool) and 0 <= i < len(claims)]
+    lead_cites: list[int] = []
+    if not absence:
+        for i in picked:
+            lead_cites += [n for n in number(claims[i]) if n not in lead_cites]
+    points: list[dict] = []
+    own: list[dict] = []
+    by_point: dict[Any, dict] = {}
+    for i, c in enumerate(claims):
+        if c.get("kind") == "own":
+            own.append({"text": str(c.get("text") or ""), "note": str(c.get("note") or "")})
+            continue
+        if absence:
+            continue
+        key = c.get("point", f"#{i}")
+        cites = number(c)
+        if isinstance(key, (str, int)) and key in by_point:
+            pt = by_point[key]
+            if isinstance(c.get("says"), str) and c["says"].strip():
+                pt["text"] = f"{pt['text']} {c['says'].strip()}"
+            pt["cites"] += [n for n in cites if n not in pt["cites"]]
+            pt["claims"].append(i)
+            continue
+        pt = {"text": _claim_text(c, name), "cites": cites, "kind": c.get("kind"), "claims": [i]}
+        points.append(pt)
+        if isinstance(key, (str, int)):
+            by_point[key] = pt
+    counts = limits_counts(result)
+    text = (limits or "").strip()
+    full = limits_line(counts)
+    if text:
+        full = f"{full}. {text}" if full else text
+    if "not in the literature" not in text.lower():
+        full = (full.rstrip(" .;") + "; " + ABSENCE_REMINDER + ".") if full else ABSENCE_REMINDER[0].upper() + ABSENCE_REMINDER[1:] + "."
+    elif not full.endswith((".", "!", "?")):
+        full += "."
+    return {"form": "absence" if absence else "answer",
+            "lead": {"text": lead.strip(), "cites": lead_cites}, "points": points, "own": own,
+            "limits": {"counts": counts, "line": limits_line(counts), "text": text, "full": full},
+            "sources": sources if not absence else []}
+
+
+def _nums(ns: list[int]) -> str:
+    return f" [{', '.join(str(n) for n in ns)}]" if ns else ""
+
+
+def _cell(x: Any) -> str:
+    return re.sub(r"\s+", " ", str("" if x is None else x)).replace("|", "\\|").strip()
+
+
+def how_markdown(how: dict) -> list[str]:
+    """What "How it was answered" holds, as Markdown lines: the depth and model calls, each plan tried, the plan that
+    ran, the evidence search and the second route."""
+    lines = []
+    head = [f"Depth: {how['depth']}" if how.get("depth") else "",
+            (f"{_plural(how['model_calls'], 'model call')}" + (f" (at most {how['max_model_calls']})"
+                                                               if how.get("max_model_calls") else ""))
+            if how.get("model_calls") is not None else ""]
+    if any(head):
+        lines += ["; ".join(x for x in head if x) + ".", ""]
+    for a in how.get("attempts") or []:
+        what = (f"did not run ({a['error']})" if a.get("error") else f"{a.get('status')}, {_plural(a.get('rows') or 0, 'row')}"
+                + ("; the same plan again, its result kept" if a.get("kept") else ""))
+        lines.append(f"- Plan {a.get('n')}: {what}")
+    if how.get("attempts"):
+        lines.append("")
+    ran = how.get("ran")
+    lines += ["The query plan, run by SCALE's executor"
+              + ((f" (status {ran['status']}; {_plural(ran.get('row_count') or 0, 'row')})" if ran else " (it did not run)")) + ":",
+              "", "```json", json.dumps(how.get("plan"), ensure_ascii=False, indent=1), "```", ""]
+    srch = how.get("search") or {}
+    if srch:
+        lines += [f"The evidence search for the question (search: {srch.get('route')}) returned "
+                  f"{_plural(srch.get('hits') or 0, 'passage')}, given to the plan writer as context.", ""]
+    if how.get("second"):
+        lines += [str(how["second"]), ""]
+    return lines
+
+
+def cited_markdown(cited: dict) -> str:
+    """The cited form (:func:`cited_answer`) as Markdown: the lead, the bullets, the writer's own computations, the
+    Limits line, the numbered sources, then "Data · N rows" and "How it was answered" folded (``<details>``), when the
+    structure holds ``rows`` and ``how``. An absence has no sources, and its "How it was answered" is open."""
+    lines = [cited["lead"]["text"] + _nums(cited["lead"]["cites"]), ""]
+    if cited["points"]:
+        lines += [f"- {p['text']}{_nums(p['cites'])}" for p in cited["points"]] + [""]
+    for o in cited.get("own") or []:
+        lines += [f"My own computation, not the sources': {o['text']}" + (f" ({o['note']})" if o.get("note") else ""), ""]
+    lines += [f"**Limits:** {cited['limits']['full']}", ""]
+    for s in cited["sources"]:
+        where = ", ".join(x for x in (s["title"] + (f" ({s['year']})" if s.get("year") else ""), s.get("locator")) if x)
+        lines.append(f"{s['n']}. {where}" + (f" [↗]({s['url']})" if s.get("url") else ""))
+    if cited["sources"]:
+        lines.append("")
+    rows = cited.get("rows")
+    if rows and rows.get("rows"):
+        total = rows.get("row_count", len(rows["rows"]))
+        lines += [f"<details><summary>Data · {_plural(total, 'row')}</summary>", "",
+                  "| " + " | ".join(_cell(c) for c in rows["columns"]) + " |",
+                  "|" + "---|" * len(rows["columns"])]
+        lines += ["| " + " | ".join(_cell(x) for x in r) + " |" for r in rows["rows"]]
+        if total > len(rows["rows"]):
+            lines += ["", f"The first {len(rows['rows'])} of {total}."]
+        lines += ["", "</details>", ""]
+    how = cited.get("how")
+    if how:
+        lines += [f"<details{' open' if cited.get('form') == 'absence' else ''}><summary>How it was answered</summary>", ""]
+        lines += how_markdown(how) + ["</details>", ""]
+    return "\n".join(lines).rstrip("\n") + "\n"
