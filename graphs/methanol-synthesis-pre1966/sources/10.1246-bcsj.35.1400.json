@@ -8396,6 +8396,6 @@
       "target": "ex:msyn/person/kin-ya-shimomura"
     }
   ],
-  "schema_version": "0.8.2",
+  "schema_version": "0.8.4",
   "source": "ex:msyn/source/10.1246-bcsj.35.1400"
 }

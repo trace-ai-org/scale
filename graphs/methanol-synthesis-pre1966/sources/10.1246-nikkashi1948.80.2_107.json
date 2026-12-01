@@ -1191,6 +1191,6 @@
       "target": "ex:msyn/person/tatsuo-shiraishi"
     }
   ],
-  "schema_version": "0.8.2",
+  "schema_version": "0.8.4",
   "source": "ex:msyn/source/10.1246-nikkashi1948.80.2_107"
 }

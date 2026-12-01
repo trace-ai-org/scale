@@ -2,7 +2,7 @@
 
 The knowledge graph of the historical methanol-synthesis literature, scoped to **CO and CO2 hydrogenation** (CO + D2
 included): 105 sources from 1923 to 1965, 4,866 nodes and 16,584 links, kept as one part per source. It is public
-research data (`access: public`) maintained by SCALE's researchers, valid under scale-catal 0.8.2 (curated under
+research data (`access: public`) maintained by SCALE's researchers, valid under scale-catal 0.8.4 (curated under
 0.2.0 and upgraded mechanically: see *Schema version* below).
 
 **Each source is quoted only as far as its rights allow** (`rights.yaml`): the 55 public-domain sources (US patents,
@@ -55,6 +55,10 @@ part, which was then kept apart with its PDFs and page texts (it has since left 
 mechanical: every record id is kept, the 0.2.1 → 0.3.0 migration rule moved 47 `HAS_COMPONENT.fraction` values given
 in a mass or amount unit to `amount` (39 of them in the public part), every other step only raised the version, and the graph validates with 0 errors.
 Every query plan answered as before.
+
+Upgraded from 0.8.2 to 0.8.4 with `scale graph upgrade --write`: only the version changed. Neither step concerns its
+records (0.8.3 adds a synthesis function it does not use; 0.8.4 adds an optional table description for a Dataset and an
+evidence cell), so every record and link is unchanged, the graph validates with 0 errors, and nothing was re-read.
 
 ### Re-reading for 0.8.2 (2026-11-20)
 
