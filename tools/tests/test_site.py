@@ -842,6 +842,39 @@ def test_each_pinned_schema_version_is_published_whole(built):
     assert "data/schemas/" in js and "of ${nl} labels" in js and 'id="schema-all"' in js
 
 
+def test_a_fixed_loop_answer_is_drawn_from_its_cited_structure():
+    js = (REPO / "site" / "explorer.js").read_text(encoding="utf-8")
+    css = (REPO / "site" / "explorer.css").read_text(encoding="utf-8")
+    fast = js[js.index("async function askOwnKey("):js.index("// Deep's tools:")]
+    card = js[js.index("function answerCard("):js.index("function citedCard(")]
+    cited = js[js.index("function citedCard("):js.index("// ------------------------------------------------------------------------------------------ citations")]
+    # the fixed loop hands the card the structure (never its Markdown to parse); other answers keep the Markdown path
+    assert "cited: out.cited, check: out.check" in fast and "if (r.cited) return citedCard(r, cost);" in card
+    assert "md(" not in cited and "marked" not in cited
+    # lead and bullets in prose, each with citation anchors to the numbered sources
+    assert '<p class="gx-cited-lead">${esc(c.lead?.text' in cited and "citedNums(c.lead?.cites, uid)" in cited
+    assert '<ul class="gx-cited-points">' in cited and "citedNums(p.cites, uid)" in cited
+    nums = js[js.index("function citedNums("):js.index("function citedCard(")]
+    assert 'href="#${uid}-src-${Number(n)}" class="gx-cnum" data-n="${Number(n)}"' in nums
+    # the Limits line, the numbered sources (title, year, locator; ↗ only to an http(s) link, opened safely)
+    assert "<b>Limits:</b> ${esc(c.limits?.full" in cited
+    assert '<ol class="gx-cited-sources">' in cited and 'id="${uid}-src-${Number(s.n)}"' in cited
+    assert 'target="_blank" rel="noopener noreferrer"' in cited and "/^https?:\\/\\//i.test(" in cited and ">↗</a>" in cited
+    assert 'data-goto="${esc(s.record || s.source)}"' in cited and "goTo(b.dataset.goto)" in cited
+    # hovering a number lights its entry, clicking scrolls to it and marks it
+    assert 'a.onmouseenter = () => entry(a.dataset.n)?.classList.add("is-hot")' in cited
+    assert 'li.scrollIntoView({ block: "nearest", behavior: "smooth" })' in cited and ".is-picked" in css
+    # Data and How it was answered folded in details; How open for an absence
+    assert '<details class="gx-cited-data"><summary>Data · ${' in cited
+    assert '<details class="gx-cited-how"${c.form === "absence"' in cited and '" open" : ""}><summary>How it was answered</summary>' in cited
+    assert "how.second" in cited and "JSON.stringify(how.plan, null, 1)" in cited and "how.model_calls" in cited
+    # every text from the graph or the model goes through esc
+    for x in ("esc(p.text)", "esc(o.text)", "esc(o.note)", "esc(how.second)", "esc(c.limits?.full", "esc(x)", "esc(h)",
+              "esc(JSON.stringify(how.plan, null, 1))", "esc(href(s.url))", "esc(s.title)", "esc(a.error ?",
+              "esc(how.search.route)", "esc(how.ran.status)", "esc([`${s.title}"):
+        assert x in cited, x
+
+
 def test_the_answer_card_lies_over_the_graphs_panel_and_widens_from_its_right_edge():
     """The answer never covers the graph: it is laid over the graphs panel, at the panel's width at first, and its right
     edge drags it wider (remembered, with try/catch), a double-click giving back the panel's width."""

@@ -28,8 +28,15 @@
   beside the question box, Fast by default and remembered on the device: Fast, Thorough, and Deep, the skill's tool
   loop for discovery, exhaustive lists and proposals, which also offers the toolkit's graph computation tool once the
   toolkit holds one. The card says which depth answered, and an absence or a failed check offers the next depth in
-  one click. Neither the toolkit nor the explorer needs a model package; only the
-  command line's default client does, imported when called.
+  one click. Every answer of the loop is written in one cited form, by one renderer (`render_answer(...,
+  style="cited")`): a prose lead and one bullet per claim, each ending with citation numbers that code gives (one per
+  distinct source and locator, in order of first use), a Limits line whose counts (status, rows returned, candidates
+  excluded, fields missing) code reads from the result, followed by the writer's limits and the reminder that an
+  absence is an absence in this graph, not in the literature, the numbered sources (title, year, locator, a link to the
+  source's url or DOI), and the rows and how it was answered folded; the result carries the same form as data
+  (`cited`), which the explorer's card draws (numbers that light and scroll to their source, a source that selects its
+  record). `scale graph render-answer` keeps its table form by default and takes `--style cited`. Neither the toolkit
+  nor the explorer needs a model package; only the command line's default client does, imported when called.
 - **Graph computations with GRAPH (tools, docs, skills; no schema change).** SCALE depends on `graph-runtime-sci` pinned to exactly 0.2.0 (a regular dependency; a new version is a deliberate change of its own, and the tools refuse another installed version), and runs its operations on a document's links: `scale graph compute G --op OP --params JSON` and the agent tool `scale_graph_compute` (`scale call graph_compute`, MCP). Records are typed by their labels and their schema ancestors and links by their link types, with the schema's `is_a` and `specializes` as GRAPH's hierarchies; the result is GRAPH's, checked by its `verify_result`, with every record the answer names mapped back to its label, name and evidence. With `--public` or `--as` it computes only on the view `scale graph filter` makes, so no witness names a record the reader may not see. It answers questions about the graph's shape a plan cannot state (cheapest and k cheapest routes, dominators, components, flows, rankings) without changing the query plans (docs/querying.md, Graph computations).
 - **catal-commons can be seeded from a kg-bundle through the graph explorer (tools, site, service, docs; no schema
   change).** A bundle can ship the scale-catal document it was made of (`scale graph export --to kg-bundle

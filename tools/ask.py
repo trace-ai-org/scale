@@ -13,8 +13,10 @@ The model never calls a tool. Code does the reading and the checking; the model 
    graph). A plan that does not run, or returns no rows, goes back to the model with ``scale graph explain``'s
    diagnostics (:func:`scale.grounding.explain`) and the rows each stage kept, at most ``max_revisions`` times.
 4. **Answer (one model call).** From the returned rows only (at most :data:`ROWS_SENT`, with the result's counts,
-   coverage, limitations and access), as typed claims, a lead and limits; code renders and checks them
-   (:func:`scale.answering.render_answer`). A failed check goes back once with its failures.
+   coverage, limitations and access), as typed claims, a lead and limits; code checks them and writes them in the
+   cited form (:func:`scale.answering.render_answer` with ``style="cited"``: a prose lead and bullets with citation
+   numbers given by code, a Limits line with the result's counts, numbered sources, the rows and how it was answered).
+   A failed check goes back once with its failures.
 5. **Absence, in code.** A final result with no rows is answered without a model: what the plan and the search found
    (nothing), in the wording "not found by these routes", with the plan and the search route that ran. A gap is never
    filled.
@@ -22,7 +24,7 @@ The model never calls a tool. Code does the reading and the checking; the model 
 How much context and room the loop takes is one setting, ``depth`` (:data:`DEPTHS`): ``fast`` (the default) and
 ``thorough``, which gives the plan writer more search hits and worked plans and more revisions, and before an absence is
 reported runs a second retrieval route in code (a keyword search over the whole graph's evidence for the question's
-terms, :func:`second_route`), given to the reviser and reported in "What was searched" and the absence's retrieval. The
+terms, :func:`second_route`), given to the reviser and reported in "How it was answered" and the absence's retrieval. The
 depth travels in the step state, so the steps, :func:`ask`, ``scale ask --depth`` and the toolkit use the same numbers.
 Deep answering, the query-graph skill's tool loop, is no part of this module.
 
@@ -65,6 +67,7 @@ WIDE_K = 50                         # passages the second route (thorough) reads
 WIDE_LISTED = 12                    # records of the second route listed to the reviser and the reader
 WIDE_COMMON = 0.05                  # a question's word in more passages than this share is too common to search by
 ROWS_SENT = 30                      # rows (or groups) shown to the answer writer
+ROWS_SHOWN = 100                    # rows (or groups) in the answer's "Data" table
 EVIDENCE_PER_ROW = 3
 TEXT_CHARS = 300                    # a quote or a long text value shown to a model, cut here
 LABEL_PROPS = 24                    # properties listed per label in the digest
@@ -121,26 +124,37 @@ ANSWER_SYSTEM = """You write the answer to a question from the rows a SCALE quer
 Every fact comes from the rows given; never add a value, a record, a reason or a typical value they do not hold. Reply \
 with one JSON object in a ```json block:
 
-{"lead": "one to three sentences of your own that answer the question from the rows",
+{"lead": "one to three prose sentences of your own that answer the question from the rows",
+ "lead_claims": [<the indexes of the claims the lead rests on>],
  "claims": [ ...typed claims, each checked by code against the graph... ],
  "limits": "one or two sentences: what the result does not cover, from its status, coverage and limitations"}
 
-Claims:
+The answer is shown as the lead, then one bullet per claim (its "says"), then a Limits line and the numbered sources. \
+Code numbers the citations: each claim cites its evidence ("cite": "auto"), and the lead takes the citations of the \
+claims named in lead_claims. Never write citation numbers, brackets, source ids or record ids in the lead, a says or \
+the limits.
+
+Claims, each with "says": one or two prose sentences for its bullet:
 - {"kind": "value", "record": "<an id from a row's bound>", "path": "<the property, e.g. temperature>", "value": \
 {<the row's value object, its value/lower/upper/unit/status/as_reported/basis copied exactly>}, "cite": "auto", \
-"says": "<optional sentence>"}. For a bound result entry, record is the "<record>#<entry>" the row gives.
-- {"kind": "relation", "from": "<id>", "edge": "<EDGE>", "to": "<id>", "cite": "auto"}: a link one of the plan's steps \
-followed between two ids of one row.
+"says": "..."}. For a bound result entry, record is the "<record>#<entry>" the row gives.
+- {"kind": "relation", "from": "<id>", "edge": "<EDGE>", "to": "<id>", "cite": "auto", "says": "..."}: a link one of \
+the plan's steps followed between two ids of one row.
 - {"kind": "interpretation", "record": "<a Claim or Hypothesis id>", "status": "<its claim_status or \
 hypothesis_status>", "attributed_to": "<the source id of its evidence>", "cite": "auto", "says": "<the authors' \
-statement, in your words>"}: what the authors read their results as showing, always as theirs.
+statement, in your words, framed as theirs>"}: what the authors read their results as showing.
 - {"kind": "count", "value": N, "plan": "final", "var": "<a variable of the plan>", "says": "..."}: distinct records \
 of a variable in the plan's rows (only when the limit did not cut them).
-- {"kind": "own", "text": "...", "note": "how it was computed"}: your own computation, labelled as yours.
+- {"kind": "own", "text": "...", "note": "how it was computed"}: your own computation, shown apart and labelled as yours.
+Claims that make one point share a "point" number (one bullet: their sentences joined, their citations together).
 
-Rules: values as reported, units and bases kept apart. Every number in the lead or limits is a value of a claim (or \
-write it in words); name record ids only in claims. Never write that the graph lacks something: a part of the question \
-the rows do not answer goes in limits as "not found by these routes". Your own extrapolation, if any, is an own claim."""
+Writing: plain prose sentences, no tables or headings. Give values as reported, with their units as written (the \
+as_reported text), keeping units and bases apart. Frame what a source states or concludes as the source's ("the 1927 \
+patent says ...", "the authors propose ..."), never as a finding of yours or of SCALE; say when a record is a report \
+of earlier work. Every number in the lead or limits is a value of a claim (or write it in words). Never write that the \
+graph lacks something: a part of the question the rows do not answer goes in limits as "not found by these routes". \
+Code adds the result's counts to the Limits line and the reminder that an absence is an absence in this graph, not in \
+the literature. Your own extrapolation, if any, is an own claim."""
 
 REPAIR = """The code check of your answer failed:
 
@@ -525,7 +539,8 @@ def compact_result(res: dict, rows: int = ROWS_SENT) -> dict:
            "access": (res.get("access") or {}).get("level"),
            "stages": [{k: s[k] for k in ("kind", "rows_in", "rows_out") if k in s} for s in cov.get("steps") or []],
            "left_out": (cov.get("excluded") or {}).get("by_reason") or {},
-           "missing_context": len(res.get("missing_context") or []),
+           "excluded": (cov.get("excluded") or {}).get("total", len(res.get("excluded") or [])),
+           "missing_context": (cov.get("missing_context") or {}).get("total", len(res.get("missing_context") or [])),
            "limitations": res.get("limitations") or [],
            **({"search": res["search"]} if res.get("search") else {}),
            **({"schema_gaps": res["schema_gaps"]} if res.get("schema_gaps") else {})}
@@ -542,6 +557,51 @@ def compact_result(res: dict, rows: int = ROWS_SENT) -> dict:
         out["rows"] = shown
         out["shown"] = len(shown)
     return out
+
+
+def display_rows(loaded: _Loaded, res: dict, n: int = ROWS_SHOWN) -> dict:
+    """The rows as a reader's table ("Data · N rows"): the plan's returned values as reported, and each row's first
+    evidence item (its source's title and year, and the locator); with the record each row is about, so a page can
+    select it. Groups show their keys and aggregates."""
+    from .answering import short_title, shown_value
+    nodes = loaded.graph.nodes
+
+    def text(v: Any) -> str:
+        if isinstance(v, dict):
+            if v.get("record"):
+                return str(((nodes.get(v["record"]) or {}).get("props") or {}).get("name") or v["record"])
+            return shown_value(v)
+        if isinstance(v, list):
+            return "; ".join(text(x) for x in v[:10]) + (" …" if len(v) > 10 else "")
+        return "" if v is None else str(v)
+
+    def where(ev: dict | None) -> str:
+        if not ev:
+            return ""
+        p = (nodes.get(ev.get("source")) or {}).get("props") or {}
+        t = short_title(p.get("title") or p.get("name") or ev.get("source") or "", 48)
+        return ", ".join(x for x in (t + (f" ({p['year']})" if p.get("year") else ""), ev.get("locator")) if x)
+    if res.get("result_kind") == "groups":
+        groups = res.get("groups") or []
+        keys = list((groups[0].get("key") or {}).keys()) if groups else []
+        aggs = [k for k in (groups[0] if groups else {}) if k not in ("key", "rows", "names")]
+        rows = [[text((g.get("key") or {}).get(k)) for k in keys] + [text(g.get(a)) for a in aggs] for g in groups[:n]]
+        recs = [next((v for v in (g.get("key") or {}).values() if isinstance(v, str) and v in nodes), None)
+                for g in groups[:n]]
+        return {"columns": keys + aggs, "rows": rows, "records": recs, "row_count": len(groups)}
+    all_rows = res.get("rows") or []
+    cols = list((all_rows[0].get("values") or {}).keys()) if all_rows else []
+    root = None
+    if all_rows:
+        b = all_rows[0].get("bound") or {}
+        root = next(iter(b), None)
+    out, recs = [], []
+    for r in all_rows[:n]:
+        out.append([text((r.get("values") or {}).get(c)) for c in cols] + [where((r.get("evidence") or [None])[0])])
+        b = (r.get("bound") or {}).get(root) if root else None
+        recs.append((b.get("record") if isinstance(b, dict) else b) if b else None)
+    return {"columns": cols + ["evidence"] if all_rows else [], "rows": out, "records": recs,
+            "row_count": res.get("row_count") if isinstance(res.get("row_count"), int) else len(all_rows)}
 
 
 def _returned(res: dict) -> list[str]:
@@ -598,21 +658,6 @@ def _feedback(loaded: _Loaded, plan: Any, error: str | None, res: dict | None) -
         if (cov.get("excluded") or {}).get("by_reason"):
             parts.append("left out: " + _dump(cov["excluded"]["by_reason"]))
     return "\n".join(parts) or "(no diagnostics)"
-
-
-def _searched(plan: Any, ctx: dict, ran: dict | None, second: dict | None = None) -> str:
-    """The section saying what was searched: the plan as it ran (``ran``: its status, rows and row count), the
-    evidence search (``ctx``: its route and how many passages it returned) and thorough's second route (``second``)."""
-    lines = ["", "**What was searched.**", "", "The query plan, run by SCALE's executor"
-             + ((f" (status {ran['status']}; {min(ran['rows'], ROWS_SENT)} of {ran['row_count']} rows shown to "
-                 "the answer writer)" if ran["rows"] else f" (status {ran['status']}; no rows)")
-                if ran else " (it did not run)") + ":", "", "```json", json.dumps(plan, ensure_ascii=False, indent=1),
-             "```", "", f"The evidence search for the question (search: {ctx['search']}) returned "
-             f"{ctx['search_hits']} passages, given to the plan writer as context."]
-    if second is not None:
-        lines += ["", _second_text(second) + (" The plan did not return them: read them before taking this as an "
-                                              "absence." if second["of_label"] else "")]
-    return "\n".join(lines) + "\n"
 
 
 def _root_key(plan: dict) -> str:
@@ -762,6 +807,7 @@ def run_plan(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict
                 state["plan"] = new
                 state["ran"] = {"status": res.get("status"), "rows": _rows(res), "row_count": res.get("row_count"),
                                 "access": res.get("access"), "records": _returned(res),
+                                "display": display_rows(loaded, res),
                                 "result": {k: v for k, v in compact_result(res, 0).items()
                                            if k not in ("rows", "groups", "shown")}}
     t = _lap(state, "run", t)
@@ -785,31 +831,41 @@ def run_plan(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict
             return {"state": state, "messages": state["conv"]}
     ran = state["ran"]
     if ran is None:                                 # no plan ran: said so, nothing filled
-        md = ("No query plan written for the question ran on this graph, so it is not answered here. "
-              f"The last error: {attempts[-1].get('error') if attempts else 'none'}.\n")
-        return _done(state, "unanswered", md + _searched(state["tried"], state["context"], None), None, None)
+        from . import answering
+        lead = ("No query plan written for the question ran on this graph, so it is not answered here. "
+                f"The last error: {attempts[-1].get('error') if attempts else 'none'}.")
+        cited = {"form": "unanswered", "lead": {"text": lead, "cites": []}, "points": [], "own": [],
+                 "limits": {"counts": None, "line": "", "text": "",
+                            "full": answering.ABSENCE_REMINDER[0].upper() + answering.ABSENCE_REMINDER[1:] + "."},
+                 "sources": []}
+        return _done(state, "unanswered", cited, None, None)
     if not ran["rows"]:                             # an absence: written by code, in the wording the routes allow
         from . import answering
         plan = state["plan"]
-        says = (f"Not found by these routes: the query plan matched no record of this graph (status "
-                f"{ran['status']}).")
         if state["settings"]["second_route"] and state["second"] is None:   # a kept plan's empty result, unrun here
             state["second"] = second_route(loaded, question, plan)
         sec = state["second"]
+        label = _root_label(plan)
+        lead = (f"Not found by these routes: the query plan matched no {label + ' ' if label else ''}record of this graph "
+                f"that answers the question as asked (status {ran['status']}), and the evidence search for the question "
+                f"(search: {state['context']['search']}) gave the plan writer the passages closest to it.")
+        if sec is not None and sec["query"]:
+            lead += (f" Thorough's second route, a keyword search over the whole graph's evidence for {sec['query']!r}, "
+                     + ("found passages citing records the plan did not return; they are listed under How it was "
+                        "answered." if sec["of_label"] else "found no record of that label the plan did not return."))
         routes = [{"name": "plan", "plan": plan, "key": _root_key(plan)}]
         if sec is not None and sec["label"] and sec["query"]:       # the second route checks the plan's recall; the answer is the plan's
             routes.append({"name": "search", "search": {"query": sec["query"], "k": sec["k"], "mode": "keyword"},
                            "label": sec["label"], "checks": "plan"})
-        claims = [{"kind": "absence", "wording": "not_found", "says": says,
+        claims = [{"kind": "absence", "wording": "not_found", "says": lead,
                    "retrieve": {"routes": routes, "combine": "plan", "intent": {"answer_kind": "absence"}}}]
-        lead = "The plan found no record in this graph that answers the question as asked."
-        limits = ("An absence in this graph is not an absence in the literature; the plan and the evidence search that "
-                  "ran are listed below, and a differently worded question may find records they did not.")
+        limits = "A differently worded question may find records these routes did not."
         rendered = answering.render_answer(loaded.doc, claims, lead, limits, spec=loaded.spec, search=loaded.search,
-                                           graph=loaded.graph, evidence_index=loaded.index())
+                                           graph=loaded.graph, evidence_index=loaded.index(), style="cited",
+                                           result=ran["result"])
         _lap(state, "check", t)
-        return _done(state, "absence", rendered["markdown"] + _searched(plan, state["context"], ran, sec),
-                     {"lead": lead, "claims": claims, "limits": limits}, rendered.get("check"))
+        return _done(state, "absence", rendered["cited"], {"lead": lead, "claims": claims, "limits": limits},
+                     rendered.get("check"))
     shown = compact_result(res)                     # the answer, from the returned rows only
     state["stage"], state["repaired"] = "answer", False
     state["answer_conv"] = [
@@ -841,7 +897,9 @@ def finish(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict:
                    and c.get("plan") in (None, "final") else c) for c in claims]
         spec["claims"] = claims
         rendered = answering.render_answer(loaded.doc, claims, spec["lead"], spec.get("limits"), spec=loaded.spec,
-                                           search=loaded.search, graph=loaded.graph, evidence_index=loaded.index())
+                                           search=loaded.search, graph=loaded.graph, evidence_index=loaded.index(),
+                                           style="cited", result=state["ran"]["result"],
+                                           lead_claims=spec.get("lead_claims"))
         check = rendered.get("check")
         if not (check and check.get("passes")):
             failures = [f"claim {f['index']} ({f['kind']}): {'; '.join(f.get('reasons') or [])}"
@@ -857,10 +915,16 @@ def finish(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict:
         state["repaired"] = True
         state["answer_conv"].append({"role": "user", "content": REPAIR.format(failures="\n".join(f"- {x}" for x in failures))})
         return {"state": state, "messages": state["answer_conv"]}
-    md = rendered["markdown"] if rendered else "The answer could not be written from its claims.\n"
+    cited = rendered["cited"] if rendered else {
+        "form": "answer", "lead": {"text": "The answer could not be written from its claims.", "cites": []},
+        "points": [], "own": [], "sources": [],
+        "limits": {"counts": answering.limits_counts(state["ran"]["result"]),
+                   "line": answering.limits_line(answering.limits_counts(state["ran"]["result"])), "text": "",
+                   "full": answering.limits_line(answering.limits_counts(state["ran"]["result"]))
+                   + "; " + answering.ABSENCE_REMINDER + "."}}
     if not passes:
-        md = "> The code check of this answer did not pass: read its claims against the rows before using it.\n\n" + md
-    return _done(state, "answered", md + _searched(plan, state["context"], state["ran"]), spec, check)
+        cited["warning"] = "The code check of this answer did not pass: read its claims against the rows before using it."
+    return _done(state, "answered", cited, spec, check)
 
 
 def step(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict:
@@ -873,8 +937,28 @@ def step(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict:
     raise ScaleError(f"no step follows a state at stage {stage!r}: start with prepare")
 
 
-def _done(state: dict, kind: str, answer: str, spec: Any, check: Any) -> dict:
+def _how(state: dict) -> dict:
+    """What "How it was answered" shows: the depth, the model calls, every plan tried, the plan that ran, the evidence
+    search and thorough's second route."""
     ran = state["ran"]
+    return {"depth": state["depth"], "model_calls": state["model_calls"], "max_model_calls": 2 + state["max_revisions"] + 1,
+            "attempts": [{"n": i + 1, **{k: a[k] for k in ("plan", "status", "rows", "error", "kept") if k in a}}
+                         for i, a in enumerate(state["attempts"])],
+            "plan": state["plan"] if ran else state["tried"],
+            "ran": {k: ran[k] for k in ("status", "rows", "row_count")} if ran else None,
+            "search": {"route": state["context"]["search"], "hits": state["context"]["search_hits"]},
+            "second": (_second_text(state["second"]) + (" The plan did not return them: read them before taking this as "
+                                                       "an absence." if state["second"]["of_label"] else ""))
+            if state["second"] is not None else None}
+
+
+def _done(state: dict, kind: str, cited: dict, spec: Any, check: Any) -> dict:
+    from .answering import cited_markdown
+    ran = state["ran"]
+    cited = {**cited, "rows": ran["display"] if ran and ran["rows"] else None, "how": _how(state)}
+    answer = cited_markdown(cited)
+    if cited.get("warning"):
+        answer = f"> {cited['warning']}\n\n" + answer
     out: dict[str, Any] = {"question": state["question"], "depth": state["depth"],
                            "plan": state["plan"] if ran else state["tried"],
                            "attempts": state["attempts"], "search": state["context"]["search"],
@@ -884,7 +968,7 @@ def _done(state: dict, kind: str, answer: str, spec: Any, check: Any) -> dict:
         out["result"] = ran["result"]
     if state["second"] is not None:
         out["second_route"] = state["second"]
-    out.update(answer_kind=kind, answer=answer, spec=spec, check=check, model_calls=state["model_calls"],
+    out.update(answer_kind=kind, answer=answer, cited=cited, spec=spec, check=check, model_calls=state["model_calls"],
                max_model_calls=2 + state["max_revisions"] + 1, timings=dict(state["timings"]),
                access=ran["access"] if ran else None, records=ran["records"] if ran else [])
     state["stage"] = "done"

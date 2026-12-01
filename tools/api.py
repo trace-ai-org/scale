@@ -241,10 +241,16 @@ TOOLS: list[dict] = [
                        "cites a claim's own record evidence (no locator copied by hand). It checks the answer too, as "
                        "scale_check_answer would: returns markdown and check (summary, the failing claims' reasons, and "
                        "the numbers, records and absences in your lead and limits that no claim backs); fix what check "
-                       "lists and render again. This is the way to write the final answer.",
+                       "lists and render again. This is the way to write the final answer. style cited writes the "
+                       "same claims as scale ask's answers are written instead: a prose lead, one bullet per claim's "
+                       "says, a Limits line and numbered sources (one number per source and locator, by first use); "
+                       "it also returns that structure as cited.",
         "input_schema": {"type": "object", "required": ["claims", "lead"], "properties": {**_DOC,
             "claims": {"type": "array", "items": {"type": "object"}}, "lead": {"type": "string"},
-            "limits": {"type": "string"}, "domain": {"type": "string"}}},
+            "limits": {"type": "string"}, "domain": {"type": "string"},
+            "style": {"type": "string", "enum": ["table", "cited"], "default": "table"},
+            "lead_claims": {"type": "array", "items": {"type": "integer"},
+                            "description": "style cited: the claims the lead rests on (their citations follow it)."}}},
     },
     {
         "name": "scale_pattern",
@@ -414,8 +420,11 @@ TOOLS: list[dict] = [
                        "and the closest worked plans; the model writes one query plan, SCALE's executor runs it (a plan "
                        "that fails or returns nothing goes back with scale_explain's diagnostics, at most max_revisions "
                        "times), and the model writes the answer from the returned rows as typed claims, rendered and "
-                       "checked by code (scale_render_answer). An empty result is answered by code as an absence, with "
-                       "what was searched. Returns the plan, every attempt, the answer (Markdown), its claims and check, "
+                       "checked by code (scale_render_answer), written in the cited form (a prose lead and bullets with "
+                       "citation numbers, a Limits line with the result's counts, numbered sources, the rows and how it "
+                       "was answered). An empty result is answered by code as an absence, with what was searched. "
+                       "Returns the plan, every attempt, the answer (Markdown) and the same form as data (cited), its "
+                       "claims and check, "
                        "the search route (hybrid or keyword-only), the model calls and timings. Calls a model itself "
                        "(the key from the environment); a graph whose records are not public is refused unless the "
                        "egress policy approves the endpoint. depth: fast (default; k 8 passages, 3 worked plans, 2 "
@@ -1222,7 +1231,8 @@ class ScaleToolkit:
                                       evidence_index=self._index(path, doc) if path else None, answer=answer)
 
     def _scale_render_answer(self, claims: list, lead: str, document: dict | None = None, path: str | None = None,
-                             limits: str | None = None, domain: str | None = None) -> dict:
+                             limits: str | None = None, domain: str | None = None, style: str = "table",
+                             lead_claims: list | None = None) -> dict:
         from . import answering
         if document is not None and path:
             raise ScaleError("give a document or a path, not both")
@@ -1230,7 +1240,8 @@ class ScaleToolkit:
         search = (lambda q, k, mode, before: self._scale_search(q, path, k=k, mode=mode, published_before=before)) \
             if path else None
         return answering.render_answer(doc, claims, lead, limits, spec=self._doc_spec(doc, domain), search=search,
-                                       evidence_index=self._index(path, doc) if path else None)
+                                       evidence_index=self._index(path, doc) if path else None, style=style,
+                                       lead_claims=lead_claims)
 
     def _scale_pattern(self, name: str | None = None, params: dict | None = None) -> dict:
         from . import answering

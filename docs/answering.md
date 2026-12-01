@@ -124,16 +124,70 @@ and checks:
    question as asked. A plan is never weakened by code.
 4. **The answer, from the rows.** The model reads the first 30 rows (or groups) with their bound ids, values as reported
    and evidence, the result's status, counts, stages, records left out, limitations and access, and writes a lead,
-   typed claims (value, relation, interpretation, count, own) and limits. `render_answer` renders and checks them as
-   `scale graph render-answer` does; a failed check goes back once with its failures. An answer whose check still fails
-   says so at its top.
+   typed claims (value, relation, interpretation, count, own), each with its sentence (`says`), the claims the lead
+   rests on (`lead_claims`) and limits. `render_answer` checks them as `scale graph render-answer` does and writes them
+   in the cited form (below); a failed check goes back once with its failures. An answer whose check still fails says
+   so at its top.
 5. **Absences, in code.** A final result with no rows is answered without a model: "not found by these routes", an
    absence claim resting on the plan that ran, and the reminder that an absence in the graph is not one in the
    literature. At Thorough a second route runs first (below).
 
-Every answer ends with **What was searched**: the plan as it ran and the evidence search (`search: hybrid` or
-`keyword-only`). The result holds the plan, every attempt (its plan, status, rows, error and feedback), the result's
-summary, the answer, its claims and check, the number of model calls and the time each step took. A question costs at
+**The cited form.** Every answer of the loop is written in one form, by one renderer
+(`scale.answering.render_answer(..., style="cited")`, which calls `cited_answer` for the structure and
+`cited_markdown` for its Markdown). For a question about catalysts reported inactive for methanol synthesis it reads:
+
+```
+The 1927 patent's account of earlier work identifies oxides of iron, nickel, and cobalt as considered inactive for
+methanol synthesis under "normal conditions"; it says the reaction produced only methane. This is a report of
+prior-art claims, not a finding that these substances are always inactive. [1, 2]
+
+- The catalysts described as ineffective were the oxides of iron, nickel, and cobalt. The record gives no specific
+  operating values for "normal conditions." [1, 2]
+- A 1932 source likewise recommends avoiding iron-group metals in the catalyst and reacting gases, but does not
+  specify conditions or report an inactivity test. [3]
+
+Limits: answered; 20 rows returned; no candidates excluded; 60 fields missing. The conditions are reported only as
+"normal conditions"; an absence is an absence in this graph, not in the literature.
+
+1. Catalyst for synthetic-methanol production (1927), p. 1 ↗
+2. Catalyst for synthetic-methanol production (1927), p. 2 ↗
+3. Production of methanol and other carbon compounds by the … (1932), p. 2 ↗
+▸ Data · 20 rows
+▸ How it was answered
+```
+
+- **Lead**: the writer's prose answer, followed by the citations of the claims it rests on (`lead_claims`; the first
+  claim when none are named). What a source states or concludes is framed as the source's ("the patent says"), never
+  as a finding of SCALE.
+- **Bullets**: one per claim, its `says` in prose, values as reported with their units as written, each ending with
+  its citations. Claims that share a `point` make one bullet. A claim without `says` gets a sentence written from what
+  it states. The writer's own computations (`own` claims) stand apart, labelled as the writer's.
+- **Limits**: one line whose counts are read by code from the result (its status, the rows returned, the candidates
+  excluded and the fields missing a context, from the result's coverage), then the writer's limits, then always the
+  reminder that an absence is an absence in this graph, not in the literature.
+- **Numbered sources**: citation numbers are given by code, never by the model: each distinct (source, locator) a
+  claim cites gets the next number in order of first use (the lead first, then the bullets), so one source cited at
+  two locators has two numbers. An entry gives the source's title (cut at 60 characters, at a word, with …), its year
+  and the locator, and links (↗) to the source's `url`, else its DOI (`https://doi.org/…`); a source with neither has
+  no link. Every citation is still evidence of a record the plan returned (the check).
+- **Data · N rows** (folded): the rows as a table, the plan's returned values as reported and each row's first
+  evidence item (the source's title and year, and the locator), at most 100 rows.
+- **How it was answered** (folded): the depth, the model calls, each plan tried (status, rows, error), the plan that
+  ran, the evidence search (`search: hybrid` or `keyword-only`) and Thorough's second route.
+
+An **absence** (no rows) has the same form without bullets and sources: its lead says what was not found and by which
+routes (the plan, the evidence search, and at Thorough the second route), its Limits line states the counts, and How it
+was answered is open. The result also carries the form as data (`cited`: `form` answer, absence or unanswered; `lead`
+{text, cites}; `points` [{text, cites, kind, claims}]; `own`; `limits` {counts, line, text, full}; `sources` [{n,
+source, record, title, year, locator, url}]; `rows` {columns, rows, records, row_count}; `how`), which the explorer
+draws; the Markdown (`scale ask --format markdown`) is written from the same structure.
+
+`scale graph render-answer` (and `scale_render_answer`) keeps its table form by default, as documented under The answer
+and in the query-graph skill; `--style cited` (`style: "cited"`) writes the cited form from the same claims (without a
+result, its Limits line has no counts).
+
+The result holds the plan, every attempt (its plan, status, rows, error and feedback), the result's summary, the
+answer, its cited structure, its claims and check, the number of model calls and the time each step took. A question costs at
 most `2 + max_revisions + 1` model calls (five at Fast, seven at Thorough).
 
 **Depth.** How much context and room the loop takes is one setting, `depth` (`scale ask --depth fast|thorough`,
@@ -149,7 +203,7 @@ Thorough's **second route** is a keyword search over the whole graph's evidence 
 (those found in at most 5% of the passages; words of asking such as *tested* or *reported* are left out, a word no
 passage holds is named, and nothing is searched by common words alone when one is missing). It runs, in code, the first
 time a plan returns no rows: the records its 50 passages cite go to the reviser with explain's feedback, and an absence
-lists them in **What was searched** and rests on both routes (the search route checking the plan's recall, the plan's
+lists them in **How it was answered** and rests on both routes (the search route checking the plan's recall, the plan's
 records the answer), so the check says "not found by these routes". It adds no model call. `max_revisions` still
 overrides a depth's revisions. **Deep** (the explorer's third stop) is no depth of this loop: it is the query-graph
 skill's tool loop, and `scale ask --depth deep` is refused with a pointer to that skill.
@@ -185,9 +239,12 @@ a test) need the skill's procedure.
 - **Fast and Thorough** run the `scale ask` loop at that depth: its steps run in the page's worker (`scale_ask_step`
   on the graph on the canvas, given the depth), and between them the page sends the plan and answer prompts to the
   reader's provider as plain requests, with no tools: two calls for a clean run, at most five (Fast) or seven
-  (Thorough). The card shows each plan's attempt (status, rows), the answer with its citations and **What was
-  searched** (with Thorough's second route), and which depth answered with its calls ("Fast · 2 model calls (at most
-  5)"); a cited record counts as returned when the plan's rows returned it. An absence, an unanswered question or an
+  (Thorough). The card draws the answer's cited structure (never its Markdown): the lead and bullets with their
+  citation numbers, the Limits line, the numbered sources, **Data · N rows** and **How it was answered** folded (open
+  for an absence), the code check, and which depth answered with its calls ("Fast · 2 model calls (at most 5)").
+  Hovering a number lights its source; clicking it scrolls to the source and marks it; clicking a source selects the
+  record that cites it in the graph, and a row of Data the record it is about; ↗ opens the source online in a new tab.
+  Everything from the graph or the model is escaped. A cited record counts as returned when the plan's rows returned it. An absence, an unanswered question or an
   answer whose check failed offers the next depth in one click (**Try Thorough**, **Try Deep**), which moves the
   slider and asks again.
 - **Deep** runs the query-graph skill's tool loop instead: the model calls the tools below itself, many turns. It is

@@ -62,7 +62,8 @@ answers in a few model calls: code builds the context (evidence hits, the graph'
 writes one plan, SCALE's executor runs it (revised with `scale graph explain`'s diagnostics when it fails or finds
 nothing), and the answer is written from the rows as typed claims, checked by code; an empty result is an absence with
 what was searched. `--depth thorough` gives it more context and revisions and a second retrieval route before an
-absence. Read its check and its **What was searched** before giving the answer. For discovery, an exhaustive
+absence. Its answer is in the cited form (a lead, bullets with numbered citations, a Limits line with the result's
+counts, numbered sources); read its check and **How it was answered** before giving the answer. For discovery, an exhaustive
 list or an absence across routes, ambiguous names and proposals, follow the procedure below (docs/answering.md,
 "scale ask").
 

@@ -39,9 +39,10 @@ def answer_from_rows(prompt: str) -> str:
     for row in res["rows"][:3]:
         v = row["values"]["test.temperature"]
         claims.append({"kind": "value", "record": row["bound"]["test"], "path": "temperature",
-                       "value": {k: v[k] for k in ("value", "lower", "upper", "unit", "status", "as_reported") if k in v}, "cite": "auto"})
+                       "value": {k: v[k] for k in ("value", "lower", "upper", "unit", "status", "as_reported") if k in v},
+                       "cite": "auto", "says": "The source reports the test's temperature as written."})
     return _block({"lead": "Copper-containing catalysts were tested under these conditions; their temperatures follow.",
-                   "claims": claims, "limits": "Only what the rows report is stated."})
+                   "lead_claims": [0], "claims": claims, "limits": "Only what the rows report is stated."})
 
 
 class Stub:
@@ -64,8 +65,28 @@ def test_a_valid_plan_gives_rows_and_an_answer_that_passes_the_check(tk):
     assert out["answer_kind"] == "answered" and out["model_calls"] == 2
     assert out["attempts"][0]["status"] == "answered" and out["attempts"][0]["rows"] > 0
     assert out["check"]["passes"], out["check"]
-    assert "| Record | What | Value as reported | Evidence |" in out["answer"]
-    assert "**What was searched.**" in out["answer"] and out["search"] in ("hybrid", "keyword-only")
+    # the cited form: a prose lead and bullets with numbered citations, a Limits line with the result's counts, the
+    # numbered sources, then the rows and how it was answered, folded; the same structure as data for a page
+    md, cited = out["answer"], out["cited"]
+    assert "| Record | What |" not in md and cited["form"] == "answer"
+    assert md.startswith(cited["lead"]["text"] + " [" + ", ".join(map(str, cited["lead"]["cites"])) + "]\n")
+    assert len(cited["points"]) == 2 and all(p["cites"] for p in cited["points"])
+    assert all(f"- {p['text']} [" in md for p in cited["points"])
+    n = out["result"]["row_count"]
+    assert cited["limits"]["line"] == (f"answered; {n} row{'s' if n != 1 else ''} returned; "
+                                       f"{out['result']['excluded']} candidates excluded; "
+                                       f"{out['result']['missing_context']} fields missing")
+    assert f"**Limits:** {cited['limits']['line']}. Only what the rows report is stated; an absence is an absence in " \
+           "this graph, not in the literature." in md
+    assert [s["n"] for s in cited["sources"]] == list(range(1, len(cited["sources"]) + 1))
+    used = cited["lead"]["cites"] + [n for p in cited["points"] for n in p["cites"]]
+    assert sorted(set(used)) == [s["n"] for s in cited["sources"]] and used[0] == 1
+    assert all(s["record"] in out["records"] for s in cited["sources"])          # each cites a record the plan returned
+    assert f"<details><summary>Data · {n} row" in md and cited["rows"]["row_count"] == n
+    assert cited["rows"]["columns"][-1] == "evidence" and len(cited["rows"]["rows"]) == n
+    assert "<details><summary>How it was answered</summary>" in md and out["search"] in ("hybrid", "keyword-only")
+    assert cited["how"]["depth"] == "fast" and cited["how"]["model_calls"] == 2 and cited["how"]["attempts"][0]["n"] == 1
+    assert md.index("**Limits:**") < md.index("\n1. ") < md.index("Data ·") < md.index("How it was answered")
     assert out["result"]["status"] == "answered" and "rows" not in out["result"]
     # the plan writer saw the digest, the worked plans and the search hits; the answer writer the rows only
     first = stub.calls[0][-1]["content"]
@@ -95,6 +116,12 @@ def test_no_matching_record_is_an_absence_that_says_what_was_searched(tk):
     assert out["answer_kind"] == "absence" and out["model_calls"] == 2          # no answer-writing call
     assert out["attempts"][-1].get("kept") and out["result"]["status"] == "no_matching_record"
     assert "Not found by these routes" in out["answer"] and out["check"]["passes"], out["check"]
+    cited = out["cited"]
+    assert cited["form"] == "absence" and cited["sources"] == [] and cited["points"] == [] and cited["rows"] is None
+    assert cited["lead"]["text"].startswith("Not found by these routes: the query plan matched no Catalyst record")
+    assert "evidence search for the question" in cited["lead"]["text"]
+    assert cited["limits"]["line"] == "no_matching_record; 0 rows returned; no candidates excluded; no fields missing"
+    assert "<details open><summary>How it was answered</summary>" in out["answer"] and "Data ·" not in out["answer"]
     assert '"value": "unobtainium"' in out["answer"] and f"search: {out['search']}" in out["answer"]
     assert not re.search(r"typical|usually|generally", out["answer"], re.I)
 
@@ -274,7 +301,7 @@ def test_thorough_runs_a_second_route_before_an_absence(tk):
     assert sec["of_label"] > 0 and all(x["label"] == "Catalyst" for x in sec["listed"])
     # given to the reviser with explain's feedback, and reported in What was searched
     assert "A second route" in stub.calls[1][-1]["content"] and sec["listed"][0]["record"] in stub.calls[1][-1]["content"]
-    searched = out["answer"][out["answer"].index("**What was searched.**"):]
+    searched = out["answer"][out["answer"].index("<details open><summary>How it was answered</summary>"):]
     assert "A second route, a keyword search over the whole graph's evidence" in searched
     assert "'manganous'" in searched and "read them before taking this as an absence" in searched
     # the absence rests on both routes: the plan's, and the search checking its recall

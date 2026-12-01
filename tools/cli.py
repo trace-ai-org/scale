@@ -233,7 +233,7 @@ def cmd_graph_render_answer(args):
     claims = load_doc(args.claims)
     needs = "text" in json.dumps(claims)
     res = answering.render_answer(doc, claims, args.lead, args.limits, spec=_graph_spec(args, doc), search=search,
-                                  evidence_index=index() if needs else None)
+                                  evidence_index=index() if needs else None, style=args.style)
     if args.out:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.out).write_text(res["markdown"], encoding="utf-8")
@@ -1755,6 +1755,8 @@ def build_parser() -> argparse.ArgumentParser:
              "table with citations, relations, counts, the authors' readings, what is missing, own computations)", gr)
     sp.add_argument("file"); sp.add_argument("claims"); sp.add_argument("--lead", required=True)
     sp.add_argument("--limits"); sp.add_argument("--spec")
+    sp.add_argument("--style", choices=["table", "cited"], default="table",
+                    help="table (default): the values as one table; cited: prose bullets and numbered sources, as scale ask writes")
     sp.add_argument("--out", help="write the answer here (the check is printed either way)")
     sp = add("pattern", cmd_graph_pattern, "list the reusable query patterns, or compile one to a plan", gr)
     sp.add_argument("name", nargs="?"); sp.add_argument("--params", help="the pattern's parameters as JSON"); out_opts(sp)

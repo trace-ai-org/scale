@@ -2036,7 +2036,10 @@ async function ask(question) {
   } catch (err) { card("Answer", `<p class="gx-card-warn">${esc(err.message || err)}</p>`); search(question); }
 }
 // The answer, the query plans that gave its rows, and what it cost (the service's answer and the page's own alike).
+// An answer of the fixed loop (scale ask) comes as its cited structure (r.cited: lead, points, limits, numbered sources,
+// rows, how it was answered; scale.answering.cited_answer) and is drawn from it, never parsed from its Markdown.
 function answerCard(r, cost) {
+  if (r.cited) return citedCard(r, cost);
   const cited = r.seen ? citeLinks(md(r.answer || "No answer."), r.seen) : { html: idLinks(md(r.answer || "No answer.")), checks: null };
   card("Answer", `${cited.html}
     ${cited.checks && (cited.checks.cited || !r.kind || r.kind === "answered") ? checksLine(cited.checks) : ""}
@@ -2053,6 +2056,71 @@ function answerCard(r, cost) {
     const el = $("card-body").querySelector(`[data-chart="${i}"]`);
     if (el) showResult(res, el, { dark: true, compact: true, onPick: pickGraph });
   });
+}
+
+// The cited form: a prose lead and one bullet per point, each ending with its citation numbers; the Limits line (the
+// result's counts, written by code, then the writer's limits and the absence reminder); the numbered sources (title,
+// year, locator; ↗ to the source online when it records a url or DOI); then the rows and how it was answered, folded
+// (open for an absence). A number in the text points at its source: hovering it lights the entry, clicking scrolls to
+// it; clicking an entry selects the record that cites it in the graph. Everything from the graph or the model is escaped.
+let citedSeq = 0;
+function citedNums(ns, uid) {
+  if (!ns || !ns.length) return "";
+  return ` <span class="gx-cnums">[${ns.map((n) => `<a href="#${uid}-src-${Number(n)}" class="gx-cnum" data-n="${Number(n)}" title="Source ${Number(n)}">${Number(n)}</a>`).join(", ")}]</span>`;
+}
+function citedCard(r, cost) {
+  const c = r.cited, uid = `cited${++citedSeq}`, seen = r.seen || new Set();
+  const href = (u) => (/^https?:\/\//i.test(String(u || "")) ? String(u) : "");
+  const unreturned = (c.sources || []).filter((s) => s.record && !seen.has(s.record));
+  const chk = r.check;
+  const checkLine = !chk ? "" : chk.passes
+    ? `<p class="gx-meta gx-checks-ok" title="Code checked each claim against the graph: its record, value as reported, link or count, and that each citation is evidence of a record the plan returned. It does not judge whether a sentence says what its evidence says.">Code check: ${Number(chk.summary?.pass || 0)} claim${chk.summary?.pass === 1 ? "" : "s"} pass; every citation is evidence of a record the plan returned.</p>`
+    : `<p class="gx-card-warn">The code check of this answer did not pass: read its claims against the rows before using it.</p>`;
+  const rows = c.rows && (c.rows.rows || []).length ? c.rows : null;
+  const how = c.how || {};
+  const attempts = how.attempts || [];
+  card("Answer", `<div class="gx-cited" id="${uid}">
+    <p class="gx-cited-lead">${esc(c.lead?.text || "No answer.")}${citedNums(c.lead?.cites, uid)}</p>
+    ${(c.points || []).length ? `<ul class="gx-cited-points">${c.points.map((p) => `<li>${esc(p.text)}${citedNums(p.cites, uid)}</li>`).join("")}</ul>` : ""}
+    ${(c.own || []).map((o) => `<p class="gx-cited-own"><b>My own computation, not the sources':</b> ${esc(o.text)}${o.note ? ` (${esc(o.note)})` : ""}</p>`).join("")}
+    <p class="gx-cited-limits"><b>Limits:</b> ${esc(c.limits?.full || "")}</p>
+    ${(c.sources || []).length ? `<ol class="gx-cited-sources">${c.sources.map((s) => `<li id="${uid}-src-${Number(s.n)}" value="${Number(s.n)}" data-n="${Number(s.n)}">
+      <button type="button" class="gx-link-btn gx-cited-src" data-goto="${esc(s.record || s.source)}" title="Select ${esc(s.record || s.source)} in the graph">${esc([`${s.title}${s.year ? ` (${s.year})` : ""}`, s.locator].filter(Boolean).join(", "))}</button>${
+        href(s.url) ? ` <a class="gx-cited-ext" href="${esc(href(s.url))}" target="_blank" rel="noopener noreferrer" title="Open the source online: ${esc(href(s.url))}" aria-label="Open ${esc(s.title)} online">↗</a>` : ""}</li>`).join("")}</ol>` : ""}
+    ${checkLine}
+    ${unreturned.length ? `<p class="gx-card-warn">${unreturned.length} cited record${unreturned.length > 1 ? "s were" : " was"} not returned by the plan.</p>` : ""}
+    ${rows ? `<details class="gx-cited-data"><summary>Data · ${Number(rows.row_count ?? rows.rows.length)} row${Number(rows.row_count ?? rows.rows.length) === 1 ? "" : "s"}</summary>
+      <table><thead><tr>${rows.columns.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.rows.map((row, i) =>
+        `<tr>${row.map((x, j) => `<td>${j === 0 && rows.records?.[i] ? `<button type="button" class="gx-link-btn" data-goto="${esc(rows.records[i])}">${esc(x || rows.records[i])}</button>` : esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+      ${(rows.row_count ?? 0) > rows.rows.length ? `<p class="gx-meta">The first ${rows.rows.length} of ${Number(rows.row_count)}.</p>` : ""}</details>` : ""}
+    <details class="gx-cited-how"${c.form === "absence" || c.form === "unanswered" ? " open" : ""}><summary>How it was answered</summary>
+      <p class="gx-meta">${esc([how.depth ? `Depth: ${how.depth}` : "", how.model_calls != null ? `${how.model_calls} model call${how.model_calls === 1 ? "" : "s"}${how.max_model_calls ? ` (at most ${how.max_model_calls})` : ""}` : ""].filter(Boolean).join("; "))}</p>
+      ${attempts.map((a) => `<p class="gx-meta">Plan ${Number(a.n)}: ${esc(a.error ? `did not run (${a.error})` : `${a.status}, ${a.rows ?? 0} rows${a.kept ? "; the same plan again, its result kept" : ""}`)}</p>`).join("")}
+      <p class="gx-meta">The query plan, run by SCALE's executor${how.ran ? ` (status ${esc(how.ran.status)}; ${Number(how.ran.row_count ?? how.ran.rows ?? 0)} rows)` : " (it did not run)"}:</p>
+      <pre>${esc(JSON.stringify(how.plan, null, 1))}</pre>
+      ${how.search ? `<p class="gx-meta">The evidence search for the question (search: ${esc(how.search.route)}) returned ${Number(how.search.hits || 0)} passages, given to the plan writer as context.</p>` : ""}
+      ${how.second ? `<p class="gx-meta gx-cited-second">${esc(how.second)}</p>` : ""}
+      ${attempts.length > 1 ? `<details><summary>Every plan tried (${attempts.length})</summary>${attempts.map((a) => `<p class="gx-meta">Plan ${Number(a.n)}</p><pre>${esc(JSON.stringify(a.plan, null, 1))}</pre>`).join("")}</details>` : ""}
+    </details>
+    <p class="gx-meta">${esc(cost)}</p>
+    ${r.next ? `<button type="button" class="gx-btn gx-btn-tiny" id="answer-next" title="${esc(r.next.tip)}">Try ${esc(r.next.name)}</button>` : ""}
+  </div>`);
+  const box = $(uid);
+  if (r.next) $("answer-next").onclick = r.next.go;
+  const entry = (n) => box.querySelector(`.gx-cited-sources li[data-n="${Number(n)}"]`);
+  box.querySelectorAll(".gx-cnum").forEach((a) => {
+    a.onmouseenter = () => entry(a.dataset.n)?.classList.add("is-hot");
+    a.onmouseleave = () => entry(a.dataset.n)?.classList.remove("is-hot");
+    a.onclick = (e) => {
+      e.preventDefault();
+      const li = entry(a.dataset.n);
+      if (!li) return;
+      box.querySelectorAll(".gx-cited-sources li.is-picked").forEach((x) => x.classList.remove("is-picked"));
+      li.classList.add("is-picked");
+      li.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    };
+  });
+  box.querySelectorAll("[data-goto]").forEach((b) => (b.onclick = () => { if (G && (G.byId.has(b.dataset.goto) || G.doc.links.some((l) => l.id === b.dataset.goto))) goTo(b.dataset.goto); }));
 }
 
 // ------------------------------------------------------------------------------------------ citations
@@ -2528,7 +2596,7 @@ async function askOwnKey(question, depth = depthAt().id) {
     const out = r.result;
     // an absence, an unanswered question or an answer whose check failed offers the next depth in one click
     const short = out.answer_kind !== "answered" || !(out.check && out.check.passes);
-    answerCard({ answer: out.answer, seen: new Set(out.records || []), kind: out.answer_kind,
+    answerCard({ answer: out.answer, cited: out.cited, check: out.check, seen: new Set(out.records || []), kind: out.answer_kind,
       next: short ? nextDepth(depth, question) : null,
       plans: out.attempts.map((a) => ({ plan: a.plan, status: a.error ? `error: ${a.error}` : a.status, rows: a.rows })) },
     `${stop.name} · ${use.calls} model call${use.calls === 1 ? "" : "s"} (at most ${out.max_model_calls}); ${accountLine(use)}`);
