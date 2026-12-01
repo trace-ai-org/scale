@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Every graph's details have the same lines (site; no schema change).** A graph made with Add a source no longer
+  shows a Saved row or a contribution link on its Visibility line: its row keeps the Unsaved dot until it is
+  downloaded and the Catal-Commons link to its pull request once contributed.
 - **The commons tests start from an empty commons, whatever it holds (tests; no schema change).** The tests that fold a
   source into catal-commons emptied a copy of it of its sources but kept its shared records, whose evidence cites those
   sources; they now drop the shared records of contributed sources too, so they pass once the commons holds sources.

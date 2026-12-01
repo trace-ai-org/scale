@@ -455,7 +455,10 @@ def test_a_readers_own_key_curates_a_pdf_in_the_browser_with_the_services_tools(
     assert "/compare/main...${encodeURIComponent(me.login)}:${encodeURIComponent(branch)}?expand=1" in tok
     assert "win.location = compare" in tok and 'gh("POST", `/repos/${REPO}/pulls`' not in tok and "watchForPullRequest(" in tok
     assert "e.origin !== from" in js and "e.data.nonce !== nonce" in js
-    assert "curated-download" not in js and "contrib-box" not in js and '["Visibility", `${visibilityText(e)}' in js
+    assert "curated-download" not in js and "contrib-box" not in js and '["Visibility", visibilityText(e)],' in js
+    # every graph's card has the same lines: no Saved row, no contribution link on the Visibility line (the row's
+    # Catal-Commons link shows the pull request, the Unsaved dot whether it is downloaded)
+    assert '["Saved",' not in js and '>contributed</a>' not in js
     # Visibility says who may read the graph (Public, Consortium, Team, Private), never the level's badge again
     assert "· access ${" not in js and '["Origin"' not in js
     # once a pull request to catal-commons exists, the label reads catal-commons and links it; the by-hand route
