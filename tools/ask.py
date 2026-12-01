@@ -19,7 +19,14 @@ The model never calls a tool. Code does the reading and the checking; the model 
    (nothing), in the wording "not found by these routes", with the plan and the search route that ran. A gap is never
    filled.
 
-So a question costs at most ``2 + max_revisions + 1`` model calls. ``model`` is any callable ``messages -> text`` (a list
+How much context and room the loop takes is one setting, ``depth`` (:data:`DEPTHS`): ``fast`` (the default) and
+``thorough``, which gives the plan writer more search hits and worked plans and more revisions, and before an absence is
+reported runs a second retrieval route in code (a keyword search over the whole graph's evidence for the question's
+terms, :func:`second_route`), given to the reviser and reported in "What was searched" and the absence's retrieval. The
+depth travels in the step state, so the steps, :func:`ask`, ``scale ask --depth`` and the toolkit use the same numbers.
+Deep answering, the query-graph skill's tool loop, is no part of this module.
+
+So a question costs at most ``2 + max_revisions + 1`` model calls (5 fast, 7 thorough). ``model`` is any callable ``messages -> text`` (a list
 of ``{"role", "content"}``, the first one the system's). :func:`messages_client` is the command line's default, and the
 only code here that needs a model package (imported when it is called); the toolkit and the explorer need none. A
 graph whose records are not public reaches the model only when the egress gate approves the endpoint
@@ -44,8 +51,19 @@ from .util import ScaleError, load_yaml
 
 DEFAULT_MODEL = "claude-opus-5-5"
 DEFAULT_ENDPOINT = "anthropic"      # the endpoint the default client sends to, as an egress policy names it
-SEARCH_K = 8                        # evidence hits shown to the plan writer
-WORKED_PLANS = 3                    # worked plans shown to the plan writer
+# The depths of the fixed loop: evidence hits (k) and worked plans shown to the plan writer, plan revisions after an
+# error or an empty result, and whether a second retrieval route runs before an absence is reported. Deep answering
+# (the query-graph skill's tool loop) is not a depth of this loop.
+DEPTHS: dict[str, dict[str, Any]] = {
+    "fast": {"k": 8, "worked_plans": 3, "max_revisions": 2, "second_route": False},
+    "thorough": {"k": 16, "worked_plans": 5, "max_revisions": 4, "second_route": True},
+}
+DEFAULT_DEPTH = "fast"
+SEARCH_K = DEPTHS["fast"]["k"]                    # evidence hits shown to the plan writer (fast)
+WORKED_PLANS = DEPTHS["fast"]["worked_plans"]     # worked plans shown to the plan writer (fast)
+WIDE_K = 50                         # passages the second route (thorough) reads, by keyword, over the whole graph
+WIDE_LISTED = 12                    # records of the second route listed to the reviser and the reader
+WIDE_COMMON = 0.05                  # a question's word in more passages than this share is too common to search by
 ROWS_SENT = 30                      # rows (or groups) shown to the answer writer
 EVIDENCE_PER_ROW = 3
 TEXT_CHARS = 300                    # a quote or a long text value shown to a model, cut here
@@ -314,6 +332,106 @@ def worked_plans(loaded: _Loaded, question: str, n: int = WORKED_PLANS) -> list[
     return [{"from": c["from"], "question": c["question"], "score": -s, "plan": c["plan"]} for s, _, c in scored[:n]]
 
 
+def _root_label(plan: Any) -> str | None:
+    """The label of the records a plan's answer is about (its root variable, or the first group key), if it names one."""
+    if not isinstance(plan, dict) or not isinstance(plan.get("match"), dict):
+        return None
+    key = _root_key(plan)
+    if key == plan["match"].get("as", "self"):
+        lab = plan["match"].get("label")
+    else:
+        lab = next((st.get("to") for st in plan.get("steps") or [] if isinstance(st, dict) and st.get("as") == key), None)
+    return lab if isinstance(lab, str) else None
+
+
+# words of how a question is asked, not of what it is about: never searched by in the second route
+_ASKING = {_w for _w in "test tested report reported use used measure measured study studied show shown find found give "
+           "given list record recorded graph source paper literature data value known".split()}
+
+
+def _stem(w: str) -> str:
+    """A word without its plural or verb ending, so tested matches test and catalysts catalyst."""
+    for end in ("ing", "es", "ed", "s"):
+        if w.endswith(end) and len(w) - len(end) >= 4 and not w.endswith("ss"):
+            return w[: -len(end)]
+    return w
+
+
+def second_route(loaded: _Loaded, question: str, plan: Any) -> dict:
+    """Thorough's second retrieval route, in code: a keyword search over the whole graph's evidence for the question's
+    distinctive terms (its words found in at most :data:`WIDE_COMMON` of the passages, else its common ones; the words
+    no passage holds and the common ones are listed apart; none when a word is in no passage and none is distinctive), :data:`WIDE_K` passages, and the records its passages cite: all of them, and
+    those of the plan's root label (a link's passage counts for its two ends), as ``scale graph retrieve``'s search
+    route finds them."""
+    from collections import Counter
+    from .passages import tokens
+    ix = loaded.index()
+    df = getattr(ix, "_ask_df", None)
+    if df is None:              # in how many passages each word occurs (by its stem), and its commonest form, once per index
+        df, forms = Counter(), Counter()
+        for it in ix.items:
+            ws = tokens(str(it.get("text") or ""))
+            forms.update(ws)
+            df.update({_stem(w) for w in ws})
+        form = {}
+        for w, c in sorted(forms.items(), key=lambda x: (-x[1], x[0])):
+            form.setdefault(_stem(w), w)
+        df = ix._ask_df = {"df": df, "form": form}
+    n = max(len(ix.items), 1)
+    count, form = df["df"], df["form"]
+    asked = [w for w in tokens(question) if w not in _STOP and w not in _ASKING and _stem(w) not in _ASKING and len(w) > 2]
+    words = sorted({_stem(w) for w in asked})
+    distinctive = [form[w] for w in words if 0 < count.get(w, 0) <= WIDE_COMMON * n]
+    absent = sorted({w for w in asked if not count.get(_stem(w))})
+    common = [form[w] for w in words if count.get(w, 0) > WIDE_COMMON * n]
+    # no distinctive word: the common ones, ranked by BM25 all the same, unless a word of the question is in no passage
+    # (the common ones alone would list records about something else)
+    terms = " ".join(distinctive or ([] if absent else common))
+    res = loaded.search(terms, k=WIDE_K, mode="keyword") if terms else {"hits": []}
+    g = loaded.graph
+    label = _root_label(plan)
+    if label is not None and label not in (loaded.spec.get("nodes") or {}):
+        label = None
+    cited: list[str] = []
+    of_label: list[str] = []
+    for h in res["hits"]:
+        for rec in [h.get("record")] + [a.get("record") for a in h.get("also") or []]:
+            if not isinstance(rec, str):
+                continue
+            if rec not in cited:
+                cited.append(rec)
+            lk = g.links.get(rec)
+            for c in ([lk["source"], lk["target"]] if lk else [rec] if rec in g.nodes else []):
+                if label and c in g.nodes and g.is_a(c, label) and c not in of_label:
+                    of_label.append(c)
+
+    def named(rid: str) -> dict:
+        rec = g.nodes.get(rid) or g.links.get(rid) or {}
+        return {"record": rid, "label": rec.get("label") or rec.get("type"), "name": (rec.get("props") or {}).get("name")}
+    return {"query": terms, "distinctive": bool(distinctive), "absent_terms": absent, "common_terms": common,
+            "mode": "keyword", "k": WIDE_K,
+            "hits": len(res["hits"]), "records": len(cited),
+            "label": label, "of_label": len(of_label), "listed": [named(r) for r in (of_label or cited)[:WIDE_LISTED]]}
+
+
+def _second_text(sec: dict) -> str:
+    head = "A second route, a keyword search over the whole graph's evidence"
+    apart = "".join([f"; no passage holds {', '.join(sec['absent_terms'])}" if sec["absent_terms"] else "",
+                     f"; left out as common: {', '.join(sec['common_terms'])}"
+                     if sec["common_terms"] and sec["distinctive"] else ""])
+    if not sec["query"]:
+        return (f"{head}, had no word of the question to search by: no passage holds "
+                f"{', '.join(sec['absent_terms']) or 'any of them'}"
+                + (f", and the others are common ({', '.join(sec['common_terms'])})" if sec["common_terms"] else "") + ".")
+    found = (f"{sec['of_label']} of them records of {sec['label']}" if sec["label"] else "")
+    listed = "; ".join(f"{x['record']} ({x['label']}{', ' + _cut(str(x['name']), 80) if x.get('name') else ''})"
+                       for x in sec["listed"])
+    what = "distinctive terms" if sec["distinctive"] else "words (none of them distinctive)"
+    return (f"{head} for the question's {what} ({sec['query']!r}, k={sec['k']}{apart}), returned "
+            f"{sec['hits']} passages citing {sec['records']} records" + (f", {found}" if found else "")
+            + (f": {listed}" if listed else "") + ".")
+
+
 def context(doc_or_path: Any, question: str, toolkit=None) -> dict:
     """The code-side context of a question (search hits, schema digest, worked plans), as :func:`ask` gives the model."""
     from .api import ScaleToolkit
@@ -482,15 +600,18 @@ def _feedback(loaded: _Loaded, plan: Any, error: str | None, res: dict | None) -
     return "\n".join(parts) or "(no diagnostics)"
 
 
-def _searched(plan: Any, ctx: dict, ran: dict | None) -> str:
-    """The section saying what was searched: the plan as it ran (``ran``: its status, rows and row count) and the
-    evidence search (``ctx``: its route and how many passages it returned)."""
+def _searched(plan: Any, ctx: dict, ran: dict | None, second: dict | None = None) -> str:
+    """The section saying what was searched: the plan as it ran (``ran``: its status, rows and row count), the
+    evidence search (``ctx``: its route and how many passages it returned) and thorough's second route (``second``)."""
     lines = ["", "**What was searched.**", "", "The query plan, run by SCALE's executor"
              + ((f" (status {ran['status']}; {min(ran['rows'], ROWS_SENT)} of {ran['row_count']} rows shown to "
                  "the answer writer)" if ran["rows"] else f" (status {ran['status']}; no rows)")
                 if ran else " (it did not run)") + ":", "", "```json", json.dumps(plan, ensure_ascii=False, indent=1),
              "```", "", f"The evidence search for the question (search: {ctx['search']}) returned "
              f"{ctx['search_hits']} passages, given to the plan writer as context."]
+    if second is not None:
+        lines += ["", _second_text(second) + (" The plan did not return them: read them before taking this as an "
+                                              "absence." if second["of_label"] else "")]
     return "\n".join(lines) + "\n"
 
 
@@ -558,24 +679,40 @@ def _lap(state: dict, name: str, t: float) -> float:
     return now
 
 
-def _check_args(question: Any, max_revisions: Any) -> None:
+def settings(depth: Any = DEFAULT_DEPTH, max_revisions: Any = None) -> dict:
+    """The numbers a depth stands for (:data:`DEPTHS`), with ``max_revisions`` overriding its revisions when given."""
+    if depth == "deep":
+        raise ScaleError("depth deep is the query-graph skill's tool loop, not this fixed loop: answer with the "
+                         "query-graph skill (skills/query-graph/SKILL.md), or in the graph explorer with the slider at Deep")
+    if depth not in DEPTHS:
+        raise ScaleError(f"depth is one of {', '.join(DEPTHS)}, not {depth!r}")
+    out = dict(DEPTHS[depth])
+    if max_revisions is not None:
+        if isinstance(max_revisions, bool) or not isinstance(max_revisions, int) or not 0 <= max_revisions <= 5:
+            raise ScaleError("max_revisions is a whole number from 0 to 5")
+        out["max_revisions"] = max_revisions
+    return out
+
+
+def _check_args(question: Any, depth: Any = DEFAULT_DEPTH, max_revisions: Any = None) -> dict:
     if not isinstance(question, str) or not question.strip():
         raise ScaleError("ask a question")
-    if isinstance(max_revisions, bool) or not isinstance(max_revisions, int) or not 0 <= max_revisions <= 5:
-        raise ScaleError("max_revisions is a whole number from 0 to 5")
+    return settings(depth, max_revisions)
 
 
-def prepare(doc_or_path: Any, question: str, *, max_revisions: int = 2, k: int = SEARCH_K, toolkit=None) -> dict:
-    """Step 1, code only: the question's context (search hits, schema digest, worked plans) and the plan prompt.
-    Returns ``{"state", "messages"}``: send ``messages`` to the model and give its reply to :func:`run_plan`."""
-    _check_args(question, max_revisions)
+def prepare(doc_or_path: Any, question: str, *, depth: str = DEFAULT_DEPTH, max_revisions: int | None = None,
+            toolkit=None) -> dict:
+    """Step 1, code only: the question's context (search hits, schema digest, worked plans, as many as ``depth`` gives)
+    and the plan prompt. Returns ``{"state", "messages"}``: send ``messages`` to the model and give its reply to
+    :func:`run_plan`. The depth and its numbers are kept in the state, which every later step reads."""
+    conf = _check_args(question, depth, max_revisions)
     t = time.perf_counter()
-    state: dict[str, Any] = {"stage": "plan", "question": question, "max_revisions": max_revisions, "timings": {},
-                             "model_calls": 0}
+    state: dict[str, Any] = {"stage": "plan", "question": question, "depth": depth, "settings": conf,
+                             "max_revisions": conf["max_revisions"], "timings": {}, "model_calls": 0, "second": None}
     loaded = _loaded(_kit(toolkit), doc_or_path)
     t = _lap(state, "load", t)
-    ctx = {"search": search_hits(loaded, question, k), "digest": schema_digest(loaded),
-           "worked_plans": worked_plans(loaded, question)}
+    ctx = {"search": search_hits(loaded, question, conf["k"]), "digest": schema_digest(loaded),
+           "worked_plans": worked_plans(loaded, question, conf["worked_plans"])}
     state["context"] = {"search": ctx["search"]["search"], "search_hits": len(ctx["search"]["hits"]),
                         "worked_plans": [w["from"] for w in ctx["worked_plans"]]}
     state["conv"] = [{"role": "system", "content": PLAN_SYSTEM}, {"role": "user", "content": _plan_prompt(question, ctx)}]
@@ -634,8 +771,13 @@ def run_plan(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict
         if error:
             att["error"] = error
         attempts.append(att)
+        if not error and not _rows(res) and state["settings"]["second_route"] and state["second"] is None:
+            state["second"] = second_route(loaded, question, new)      # thorough: once, before any absence
+            t = _lap(state, "second_route", t)
         if (error or not _rows(res)) and len(attempts) <= state["max_revisions"]:
             fb = _feedback(loaded, new, error, None if error else res)
+            if not error and state["second"] is not None:
+                fb += "\n" + _second_text(state["second"])
             att["feedback"] = fb
             _lap(state, "explain", t)
             what = "could not be run" if error else f"returned no rows (status {res.get('status')})"
@@ -651,16 +793,22 @@ def run_plan(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict
         plan = state["plan"]
         says = (f"Not found by these routes: the query plan matched no record of this graph (status "
                 f"{ran['status']}).")
+        if state["settings"]["second_route"] and state["second"] is None:   # a kept plan's empty result, unrun here
+            state["second"] = second_route(loaded, question, plan)
+        sec = state["second"]
+        routes = [{"name": "plan", "plan": plan, "key": _root_key(plan)}]
+        if sec is not None and sec["label"] and sec["query"]:       # the second route checks the plan's recall; the answer is the plan's
+            routes.append({"name": "search", "search": {"query": sec["query"], "k": sec["k"], "mode": "keyword"},
+                           "label": sec["label"], "checks": "plan"})
         claims = [{"kind": "absence", "wording": "not_found", "says": says,
-                   "retrieve": {"routes": [{"name": "plan", "plan": plan, "key": _root_key(plan)}],
-                                "intent": {"answer_kind": "absence"}}}]
+                   "retrieve": {"routes": routes, "combine": "plan", "intent": {"answer_kind": "absence"}}}]
         lead = "The plan found no record in this graph that answers the question as asked."
         limits = ("An absence in this graph is not an absence in the literature; the plan and the evidence search that "
                   "ran are listed below, and a differently worded question may find records they did not.")
         rendered = answering.render_answer(loaded.doc, claims, lead, limits, spec=loaded.spec, search=loaded.search,
                                            graph=loaded.graph, evidence_index=loaded.index())
         _lap(state, "check", t)
-        return _done(state, "absence", rendered["markdown"] + _searched(plan, state["context"], ran),
+        return _done(state, "absence", rendered["markdown"] + _searched(plan, state["context"], ran, sec),
                      {"lead": lead, "claims": claims, "limits": limits}, rendered.get("check"))
     shown = compact_result(res)                     # the answer, from the returned rows only
     state["stage"], state["repaired"] = "answer", False
@@ -727,12 +875,15 @@ def step(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict:
 
 def _done(state: dict, kind: str, answer: str, spec: Any, check: Any) -> dict:
     ran = state["ran"]
-    out: dict[str, Any] = {"question": state["question"], "plan": state["plan"] if ran else state["tried"],
+    out: dict[str, Any] = {"question": state["question"], "depth": state["depth"],
+                           "plan": state["plan"] if ran else state["tried"],
                            "attempts": state["attempts"], "search": state["context"]["search"],
                            "context": {"search_hits": state["context"]["search_hits"],
                                        "worked_plans": state["context"]["worked_plans"]}}
     if ran:
         out["result"] = ran["result"]
+    if state["second"] is not None:
+        out["second_route"] = state["second"]
     out.update(answer_kind=kind, answer=answer, spec=spec, check=check, model_calls=state["model_calls"],
                max_model_calls=2 + state["max_revisions"] + 1, timings=dict(state["timings"]),
                access=ran["access"] if ran else None, records=ran["records"] if ran else [])
@@ -741,15 +892,15 @@ def _done(state: dict, kind: str, answer: str, spec: Any, check: Any) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------------------- the loop
-def ask(doc_or_path: Any, question: str, model: Model | str | None = None, *, max_revisions: int = 2,
-        k: int = SEARCH_K, toolkit=None, egress=None) -> dict:
+def ask(doc_or_path: Any, question: str, model: Model | str | None = None, *, depth: str = DEFAULT_DEPTH,
+        max_revisions: int | None = None, toolkit=None, egress=None) -> dict:
     """Answer ``question`` from one graph (a document, a file or a folder of parts) in a fixed loop (module docstring):
     :func:`prepare`, then :func:`step` with each reply of ``model`` until done. ``model`` is a callable ``messages ->
     text``, or a model id for :func:`messages_client` (the command line's convenience; nothing else needs a model
-    package). ``egress`` (default: the model's endpoint and the policy from the environment or the graph's data
+    package). ``depth`` is ``fast`` or ``thorough`` (:data:`DEPTHS`); ``max_revisions`` overrides its revisions. ``egress`` (default: the model's endpoint and the policy from the environment or the graph's data
     repository) is checked before any model call, and so is the toolkit's own gate."""
     from .egress import EgressGate
-    _check_args(question, max_revisions)
+    _check_args(question, depth, max_revisions)
     t0 = time.perf_counter()
     tk = _kit(toolkit)
     loaded = _Loaded(tk, doc_or_path)
@@ -761,7 +912,7 @@ def ask(doc_or_path: Any, question: str, model: Model | str | None = None, *, ma
     if model is None or isinstance(model, str):
         model = messages_client(model or DEFAULT_MODEL)
     load = time.perf_counter() - t0
-    r = prepare(loaded, question, max_revisions=max_revisions, k=k, toolkit=tk)
+    r = prepare(loaded, question, depth=depth, max_revisions=max_revisions, toolkit=tk)
     spent = 0.0
     while not r.get("done"):
         s = time.perf_counter()
@@ -777,4 +928,5 @@ def ask(doc_or_path: Any, question: str, model: Model | str | None = None, *, ma
 
 
 __all__ = ["ask", "prepare", "run_plan", "finish", "step", "context", "messages_client", "compact_result",
-           "extract_json", "schema_digest", "search_hits", "worked_plans", "DEFAULT_MODEL"]
+           "extract_json", "schema_digest", "search_hits", "worked_plans", "second_route", "settings", "DEFAULT_MODEL",
+           "DEPTHS", "DEFAULT_DEPTH"]

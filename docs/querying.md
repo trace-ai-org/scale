@@ -494,7 +494,8 @@ order_by: [{prop: sources, desc: true}]
 calls, on this executor: code gathers the context (an evidence search for the question, a digest of the labels,
 properties, units and links the graph uses, and the closest worked plans), the model writes one plan, `scale graph
 query`'s executor runs it, and a plan that fails or returns no rows goes back with `scale graph explain`'s diagnostics
-(at most `--max-revisions` times). The answer is written from the rows and checked by code
+(at most `--max-revisions` times; `--depth thorough` gives more context, more revisions and a second retrieval route
+before an absence). The answer is written from the rows and checked by code
 ([answering.md](answering.md#scale-ask)). The plans it runs are ordinary plans: the result shows each one, so it can
 be rerun with `scale graph query`.
 

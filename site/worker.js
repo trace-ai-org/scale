@@ -1,6 +1,7 @@
 // SCALE in the browser: Pyodide runs the scale package (py/scale-py.zip, built by `scale site build`), so a search, a
 // query plan or a description here is the code of `scale graph search`, `scale graph query` and `scale describe`.
-// Messages: {id, op: "put", name, text} stores a graph; {id, op: "call", tool, args} runs a tool on it (ask_step too: the
+// Messages: {id, op: "tools"} lists the toolkit's tools (scale.api schemas), so the page can tell which it holds;
+// {id, op: "put", name, text} stores a graph; {id, op: "call", tool, args} runs a tool on it (ask_step too: the
 // steps of `scale ask`, which the page drives with the reader's provider between them, on this worker's cached graph). Curating with a
 // reader's own key: {id, op: "curate_start", text, name, version} starts a source folder from its page texts (scale source
 // start), {id, op: "curate_call", tool, args} runs one of scale.curation_tools on it, {id, op: "curate_graph"} returns
@@ -68,6 +69,9 @@ def contribution(text):                      # the graph as it is contributed: o
 def scale_call(tool, args_json):             # every tool, stats included, through the toolkit (scale.api)
     return json.dumps(_kit.call(tool, json.loads(args_json)), default=str)
 
+def tool_schemas():                          # the toolkit's tools, so the page can tell which it holds
+    return json.dumps(ScaleToolkit.schemas(), default=str)
+
 def plot_table(args_json):                   # a linked data file, read here: its chart data and the rows the graph cites
     from scale import plotdata
     from scale.util import ScaleError
@@ -100,6 +104,7 @@ def lab_call(fn, args_json):                 # a private graph made in this page
         return json.dumps({"error": str(exc)})
 `);
   call = py.globals.get("scale_call");
+  self.toolSchemas = py.globals.get("tool_schemas");
   self.lab = py.globals.get("lab_call");
   self.plotTable = py.globals.get("plot_table");
   self.curate = { start: py.globals.get("curate_start"), call: py.globals.get("curate_call"), graph: py.globals.get("curate_graph"),
@@ -118,6 +123,8 @@ onmessage = async (e) => {
       postMessage({ id, ok: true });
     } else if (op === "call") {
       postMessage({ id, ok: true, result: JSON.parse(call(e.data.tool, JSON.stringify(e.data.args || {}))) });
+    } else if (op === "tools") {
+      postMessage({ id, ok: true, result: JSON.parse(self.toolSchemas()) });
     } else if (op === "lab") {
       postMessage({ id, ok: true, result: JSON.parse(self.lab(e.data.fn, JSON.stringify(e.data.args || {}))) });
     } else if (op === "table") {

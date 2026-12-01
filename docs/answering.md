@@ -112,7 +112,7 @@ and checks:
 1. **Context, in code.** An evidence search for the question (the graph's evidence index, hybrid or keyword-only), a
    digest of what the graph uses of its schema (each label with its count and its properties, how many records fill
    each, the units in use and an enumeration's values; the link patterns between labels, from `scale graph stats`), and
-   the three worked plans whose questions share the most words with the question (the catalysis competency questions,
+   the worked plans (three at Fast, five at Thorough) whose questions share the most words with the question (the catalysis competency questions,
    and for a graph kept as a folder its `queries/` and `use-cases/`), weighted by how much of what each plan names the
    graph holds. Each is a deterministic function of the graph and the question.
 2. **One plan.** The model writes one query plan, under the rules that matter for plans: a numeric filter states its
@@ -120,7 +120,7 @@ and checks:
    question about one result binds it with an `entries` step.
 3. **Run and revise.** SCALE's executor runs the plan (on the toolkit's cached graph). A plan that cannot run or
    returns no rows goes back with `scale graph explain`'s diagnostics and the rows each stage kept, at most
-   `max_revisions` times (default 2); the model may send the same plan again when the empty result is the answer to the
+   `max_revisions` times (the depth's: 2 at Fast, 4 at Thorough); the model may send the same plan again when the empty result is the answer to the
    question as asked. A plan is never weakened by code.
 4. **The answer, from the rows.** The model reads the first 30 rows (or groups) with their bound ids, values as reported
    and evidence, the result's status, counts, stages, records left out, limitations and access, and writes a lead,
@@ -129,12 +129,30 @@ and checks:
    says so at its top.
 5. **Absences, in code.** A final result with no rows is answered without a model: "not found by these routes", an
    absence claim resting on the plan that ran, and the reminder that an absence in the graph is not one in the
-   literature.
+   literature. At Thorough a second route runs first (below).
 
 Every answer ends with **What was searched**: the plan as it ran and the evidence search (`search: hybrid` or
 `keyword-only`). The result holds the plan, every attempt (its plan, status, rows, error and feedback), the result's
 summary, the answer, its claims and check, the number of model calls and the time each step took. A question costs at
-most `2 + max_revisions + 1` model calls (with the default, five).
+most `2 + max_revisions + 1` model calls (five at Fast, seven at Thorough).
+
+**Depth.** How much context and room the loop takes is one setting, `depth` (`scale ask --depth fast|thorough`,
+`scale_ask` and `scale_ask_step`'s `depth`, `scale.ask.DEPTHS`); the first step keeps it in the state, so every later
+step, `ask()` and the toolkit use the same numbers:
+
+| depth | evidence passages (k) | worked plans | plan revisions | second route before an absence | model calls (clean run, at most) |
+| --- | --- | --- | --- | --- | --- |
+| `fast` (default) | 8 | 3 | 2 | no | 2, 5 |
+| `thorough` | 16 | 5 | 4 | yes | 2, 7 |
+
+Thorough's **second route** is a keyword search over the whole graph's evidence for the question's distinctive words
+(those found in at most 5% of the passages; words of asking such as *tested* or *reported* are left out, a word no
+passage holds is named, and nothing is searched by common words alone when one is missing). It runs, in code, the first
+time a plan returns no rows: the records its 50 passages cite go to the reviser with explain's feedback, and an absence
+lists them in **What was searched** and rests on both routes (the search route checking the plan's recall, the plan's
+records the answer), so the check says "not found by these routes". It adds no model call. `max_revisions` still
+overrides a depth's revisions. **Deep** (the explorer's third stop) is no depth of this loop: it is the query-graph
+skill's tool loop, and `scale ask --depth deep` is refused with a pointer to that skill.
 
 **No model package is needed.** The toolkit and the explorer call no model library: `scale.ask.ask(graph, question,
 model)` takes any callable from messages to text, and the loop is also a set of model-free steps a caller drives with
@@ -160,15 +178,24 @@ a test) need the skill's procedure.
 
 ## What the explorer does with it
 
-- A question asked with the reader's own key runs the `scale ask` loop: its steps run in the page's worker
-  (`scale_ask_step` on the graph on the canvas), and between them the page sends the plan and answer prompts to the
-  reader's provider as plain requests, with no tools: two calls for a clean run, at most `2 + max_revisions + 1`. The
-  egress gate runs before the first step and before every request. The card shows each plan's attempt (status, rows),
-  the answer with its citations and **What was searched**, and the number of calls; a cited record counts as returned
-  when the plan's rows returned it.
-- **Deep** (*Ask again in Deep mode* on the answer card, off by default) runs the query-graph skill's tool loop
-  instead: the model calls the tools below itself, many turns. It is slower and costlier, and is for discovery,
-  exhaustive lists and proposals. The rest of this section is about Deep.
+- **Answer depth.** A slider beside the question box sets how a question asked with the reader's own key is answered,
+  in three stops: **Fast** (the default), **Thorough** and **Deep**. Each stop's tooltip says what it does and roughly
+  how many model calls it takes; the arrow keys move it; the choice is remembered on this device (when the browser
+  keeps storage; otherwise Fast in each new tab).
+- **Fast and Thorough** run the `scale ask` loop at that depth: its steps run in the page's worker (`scale_ask_step`
+  on the graph on the canvas, given the depth), and between them the page sends the plan and answer prompts to the
+  reader's provider as plain requests, with no tools: two calls for a clean run, at most five (Fast) or seven
+  (Thorough). The card shows each plan's attempt (status, rows), the answer with its citations and **What was
+  searched** (with Thorough's second route), and which depth answered with its calls ("Fast · 2 model calls (at most
+  5)"); a cited record counts as returned when the plan's rows returned it. An absence, an unanswered question or an
+  answer whose check failed offers the next depth in one click (**Try Thorough**, **Try Deep**), which moves the
+  slider and asks again.
+- **Deep** runs the query-graph skill's tool loop instead: the model calls the tools below itself, many turns. It is
+  slower and costlier, and is for discovery, exhaustive lists and proposals. Its tools are the page's own and, when the
+  worker's toolkit holds one, its graph computation tool (`scale_graph_compute`, offered as `graph_compute`): the page
+  asks the worker which tools it holds, so Deep picks it up once it is there.
+- The egress gate runs before every request to the provider, at every depth. The rest of this section is about
+  Deep.
 - The prompt is the query-graph skill without the proposal procedure (`data/query-graph.md`, built by `scale site
   build`); a question that asks how to make a material or run a test fetches the procedure through the
   `proposal_procedure` tool (`data/query-graph-propose.md`). The answering rules above follow the skill in the prompt.

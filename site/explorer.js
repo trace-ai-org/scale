@@ -2027,8 +2027,8 @@ function answerCard(r, cost) {
     ${(r.plans || []).length ? `<details><summary>How it was answered (${r.plans.length} plan${r.plans.length > 1 ? "s" : ""}, ${r.plans.reduce((n, p) => n + (p.rows || 0), 0)} rows)</summary>${r.plans.map((p, i) =>
       `<p class="gx-meta">Plan ${i + 1}: ${esc(p.status || "?")}, ${p.rows ?? 0} rows</p><pre>${esc(JSON.stringify(p.plan, null, 1))}</pre>`).join("")}</details>` : ""}
     <p class="gx-meta">${esc(cost)}</p>
-    ${r.deep ? `<button type="button" class="gx-btn gx-btn-tiny" id="answer-deep" title="${esc(DEEP_TIP)}">Ask again in Deep mode</button>` : ""}`);
-  if (r.deep) $("answer-deep").onclick = () => askOwnKey(r.deep, { deep: true });
+    ${r.next ? `<button type="button" class="gx-btn gx-btn-tiny" id="answer-next" title="${esc(r.next.tip)}">Try ${esc(r.next.name)}</button>` : ""}`);
+  if (r.next) $("answer-next").onclick = r.next.go;
   $("card-body").querySelectorAll(".gx-cite[data-id]").forEach((a) => (a.onclick = (e) => { e.preventDefault(); goTo(a.dataset.id); }));
   // the charts the model drew (its plot tool), each point linked to its record; the full data for download
   (r.charts || []).forEach((res, i) => {
@@ -2314,6 +2314,7 @@ async function ownTool(name, a, plans, charts = []) {
     }
     return proposeText;
   }
+  if (name === "graph_compute") return scale("graph_compute", a);      // offered only when the toolkit holds it
   if (name === "describe") return scale("describe", { names: a.names || [], domain: "catalysis", checklist: false });
   if (name === "ground") return scale("ground", { mention: String(a.mention || ""), ...(a.label ? { label: a.label } : {}), element: !!a.element, limit: Number(a.limit) || 12 });
   if (name === "explain") return scale("explain", { plan: a.plan });
@@ -2340,7 +2341,7 @@ async function ownTool(name, a, plans, charts = []) {
 // completions format (OpenAI, OpenRouter) the provider caches the repeated prefix itself.
 async function modelLoop({ system, tools, first, run, stop = "", wrapUp, stopNow, progress, alive, gate = () => {} }) {
   const provider = ownProvider, model = ownModel;
-  const out = { text: "", stopInput: null, stopped: "", inTok: 0, cacheTok: 0, outTok: 0 };
+  const out = { text: "", stopInput: null, stopped: "", inTok: 0, cacheTok: 0, outTok: 0, calls: 0 };
   const chatTools = tools.map((t) => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.input_schema } }));
   const messages = provider === "anthropic" ? [{ role: "user", content: first }]
     : [{ role: "system", content: system }, { role: "user", content: first }];
@@ -2352,6 +2353,7 @@ async function modelLoop({ system, tools, first, run, stop = "", wrapUp, stopNow
       gate(provider);                                       // egress: throws before a request it may not send
       markCache(messages);
       const r = await claude({ model, max_tokens: OWN_OUTPUT, system: sys, tools, messages });
+      out.calls += 1;
       if (!alive()) return null;
       const u = r.usage || {};
       out.inTok += (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0);
@@ -2365,6 +2367,7 @@ async function modelLoop({ system, tools, first, run, stop = "", wrapUp, stopNow
     } else {
       gate(provider);
       const r = await chat(provider, { model, messages, tools: chatTools, [PROVIDERS[provider].limit]: OWN_OUTPUT });
+      out.calls += 1;
       if (!alive()) return null;
       out.inTok += r.usage?.prompt_tokens || 0; out.cacheTok += r.usage?.prompt_tokens_details?.cached_tokens || 0;
       out.outTok += r.usage?.completion_tokens || 0;
@@ -2411,10 +2414,47 @@ const accountLine = (r) => `${tokenLine(r.inTok, r.cacheTok, r.outTok)} on your 
 // this page's worker (the toolkit's ask_step) finds the context, runs the plan, revises it with explain's feedback and
 // renders and checks the answer; the reader's provider is called between the steps, a plain request with no tools: a
 // plan, then an answer (2 calls for a clean run, at most 2 + revisions + 1). No model package is needed anywhere: the
-// page calls the provider itself. Deep (askDeep) is the query-graph skill's tool loop, kept for discovery, exhaustive
-// lists and proposals; the reader opts into it from the answer card.
-const DEEP_TIP = "Ask again in Deep mode: the model runs the query-graph skill's tools itself, many turns. Slower and "
-  + "costlier; for discovery, exhaustive lists and proposals.";
+// page calls the provider itself. How much room it takes is the answer-depth slider beside the question box: Fast (the
+// default) and Thorough are depths of that loop (tools/ask.py DEPTHS, carried in its step state), Deep (askDeep) is the
+// query-graph skill's tool loop, for discovery, exhaustive lists and proposals. The reader's choice is kept on this
+// device; an absence or a failed check offers the next depth in one click.
+const DEPTH_STOPS = [
+  { id: "fast", name: "Fast", tip: "Fast (default): the model writes one query plan, the plan runs in this browser, and "
+    + "the model writes the answer, which code checks; up to 2 revisions of the plan. 2 model calls for a clean run, at most 5." },
+  { id: "thorough", name: "Thorough", tip: "Thorough: the same loop with more context (16 evidence passages, 5 worked "
+    + "plans) and up to 4 revisions, and a second search over the whole graph before an absence is reported. 2 model "
+    + "calls for a clean run, at most 7." },
+  { id: "deep", name: "Deep", tip: "Deep: the model runs the query-graph skill's tools itself, turn after turn (often 10 "
+    + "to 30 model calls). Slower and costlier; for discovery, exhaustive lists and proposals." },
+];
+const DEPTH_KEY = "scale-answer-depth";
+const depthAt = () => DEPTH_STOPS[Number($("depth-input").value)] || DEPTH_STOPS[0];
+function setDepth(i, keep = true) {
+  const stop = DEPTH_STOPS[i] || DEPTH_STOPS[0], input = $("depth-input");
+  input.value = String(DEPTH_STOPS.indexOf(stop));
+  input.title = `${stop.tip} Applies to questions answered with your API key.`;
+  input.setAttribute("aria-valuetext", `${stop.name}: ${stop.tip}`);
+  document.querySelectorAll(".gx-depth-stop").forEach((b) => {
+    const s = DEPTH_STOPS[Number(b.dataset.stop)];
+    b.classList.toggle("is-on", s === stop);
+    b.title = s.tip;
+  });
+  if (keep) try { localStorage.setItem(DEPTH_KEY, stop.id); } catch { /* not kept: the slider still works in this tab */ }
+}
+{
+  let saved = "fast";
+  try { saved = localStorage.getItem(DEPTH_KEY) || "fast"; } catch { /* storage blocked: Fast */ }
+  setDepth(Math.max(0, DEPTH_STOPS.findIndex((s) => s.id === saved)), false);
+  $("depth-input").addEventListener("input", () => setDepth(Number($("depth-input").value)));
+  document.querySelectorAll(".gx-depth-stop").forEach((b) => (b.onclick = () => { setDepth(Number(b.dataset.stop)); $("depth-input").focus(); }));
+}
+// The next depth up, offered on an answer that is an absence or failed its check: the slider moves and the question is
+// asked again.
+function nextDepth(id, question) {
+  const i = DEPTH_STOPS.findIndex((s) => s.id === id);
+  const next = DEPTH_STOPS[i + 1];
+  return next && { name: next.name, tip: next.tip, go: () => { setDepth(i + 1); askOwnKey(question); } };
+}
 async function plainReply(provider, model, messages, use) {
   const system = messages.filter((m) => m.role === "system").map((m) => m.content).join("\n\n");
   const rest = messages.filter((m) => m.role !== "system").map((m) => ({ role: m.role, content: m.content }));
@@ -2433,26 +2473,27 @@ async function plainReply(provider, model, messages, use) {
   if (msg.refusal || choice.finish_reason === "content_filter") throw new Error("The model declined the request.");
   return typeof msg.content === "string" ? msg.content : (msg.content || []).map((c) => c.text || "").join("\n");
 }
-async function askOwnKey(question, { deep = false } = {}) {
-  if (deep) return askDeep(question);
+async function askOwnKey(question, depth = depthAt().id) {
+  if (depth === "deep") return askDeep(question);
+  const stop = DEPTH_STOPS.find((s) => s.id === depth) || DEPTH_STOPS[0];
   leaveSchema();
   const g = G, modelName = modelLabel(), provider = ownProvider, model = ownModel;
   // egress: the plan prompt holds this graph's digest and evidence, the answer prompt its rows; a graph with closed
   // records reaches the provider only once the reader approves it for their levels (checked here and before each call)
   const levels = graphLevels(), destination = `provider:${provider}`;
   const check = () => egressGate(levels, destination, PROVIDERS[provider].name, egressApprovals)();
-  try { check(); } catch (err) { return egressCard(err, levels, destination, () => askOwnKey(question)); }
+  try { check(); } catch (err) { return egressCard(err, levels, destination, () => askOwnKey(question, depth)); }
   const lines = [];
   const progress = (line) => {
     if (G !== g) return;
     if (line) lines.push(line);
-    card("Answer", `<p class="gx-meta">Answering with ${esc(modelName)} and your API key: the model writes a query plan and then the answer; the plan runs in this browser.</p>
+    card("Answer", `<p class="gx-meta">Answering (${esc(stop.name)}) with ${esc(modelName)} and your API key: the model writes a query plan and then the answer; the plan runs in this browser.</p>
       ${lines.map((l) => `<p class="gx-meta">${esc(l)}</p>`).join("")}`);
   };
-  progress("Finding the context: evidence search, schema digest, worked plans…");
+  progress(`Finding the context: evidence search, schema digest, worked plans${depth === "thorough" ? " (Thorough: more of each)" : ""}…`);
   const use = { inTok: 0, cacheTok: 0, outTok: 0, calls: 0 };
   try {
-    let r = await scale("ask_step", { question });
+    let r = await scale("ask_step", { question, depth });
     while (r && !r.error && !r.done) {
       const st = r.state, n = st.attempts.length;
       if (n) { const a = st.attempts[n - 1]; progress(`Plan ${n}: ${a.error ? `did not run (${String(a.error).slice(0, 160)})` : `${a.status}, ${a.rows} rows`}`); }
@@ -2467,15 +2508,35 @@ async function askOwnKey(question, { deep = false } = {}) {
     if (!r || r.error) throw new Error((r && r.error) || "the answer step returned nothing");
     if (G !== g) return;
     const out = r.result;
-    answerCard({ answer: out.answer, seen: new Set(out.records || []), deep: question, kind: out.answer_kind,
+    // an absence, an unanswered question or an answer whose check failed offers the next depth in one click
+    const short = out.answer_kind !== "answered" || !(out.check && out.check.passes);
+    answerCard({ answer: out.answer, seen: new Set(out.records || []), kind: out.answer_kind,
+      next: short ? nextDepth(depth, question) : null,
       plans: out.attempts.map((a) => ({ plan: a.plan, status: a.error ? `error: ${a.error}` : a.status, rows: a.rows })) },
-    `${use.calls} model call${use.calls === 1 ? "" : "s"} (at most ${out.max_model_calls}); ${accountLine(use)}`);
+    `${stop.name} · ${use.calls} model call${use.calls === 1 ? "" : "s"} (at most ${out.max_model_calls}); ${accountLine(use)}`);
   } catch (err) {
-    if (G === g) card("Answer", `<p class="gx-card-warn">${esc(err.message || err)}</p>
-      <button type="button" class="gx-btn gx-btn-tiny" id="answer-deep" title="${esc(DEEP_TIP)}">Ask in Deep mode</button>`);
-    const b = $("answer-deep");
-    if (b) b.onclick = () => askOwnKey(question, { deep: true });
+    if (G !== g) return;
+    const next = nextDepth(depth, question);
+    card("Answer", `<p class="gx-card-warn">${esc(err.message || err)}</p>
+      ${next ? `<button type="button" class="gx-btn gx-btn-tiny" id="answer-next" title="${esc(next.tip)}">Try ${esc(next.name)}</button>` : ""}`);
+    if (next) $("answer-next").onclick = next.go;
   }
+}
+// Deep's tools: the page's own (OWN_TOOLS), and the toolkit's graph computation (scale_graph_compute) when the worker's
+// toolkit holds it, found by asking the worker which tools it has, so Deep picks it up once it is there.
+let deepToolList = null;
+async function deepTools() {
+  if (deepToolList) return deepToolList;
+  const extra = [];
+  try {
+    const gc = (await rpc({ op: "tools" }) || []).find((t) => t.name === "scale_graph_compute");
+    if (gc) {
+      const { document: _d, path: _p, ...props } = (gc.parameters && gc.parameters.properties) || {};
+      extra.push({ name: "graph_compute", description: gc.description, input_schema: { type: "object", properties: props,
+        required: ((gc.parameters && gc.parameters.required) || []).filter((x) => x !== "document" && x !== "path") } });
+    }
+  } catch { /* the worker could not list its tools: the page's own */ }
+  return (deepToolList = [...OWN_TOOLS, ...extra]);
 }
 // Deep: the query-graph skill's tool loop over the graph on the canvas (slower; discovery, exhaustive lists, proposals).
 async function askDeep(question) {
@@ -2504,11 +2565,11 @@ async function askDeep(question) {
       if (!s.ok) throw new Error(`data/query-graph.md: HTTP ${s.status}`);
       skillText = await s.text();
     }
-    const r = await modelLoop({ system: skillText + WORKING_HERE, tools: OWN_TOOLS, first: question,
+    const r = await modelLoop({ system: skillText + WORKING_HERE, tools: await deepTools(), first: question,
       run, wrapUp: WRAP_UP, stopNow: () => answerNow, progress, alive: () => G === g, gate: check });
     if (!r) return;                                         // another graph was opened meanwhile
     const stopped = r.stopped === "finished early, on request" ? ANSWERED_EARLY : r.stopped;
-    answerCard({ answer: r.text, plans, stopped, seen, charts }, accountLine(r));
+    answerCard({ answer: r.text, plans, stopped, seen, charts }, `Deep · ${r.calls} model call${r.calls === 1 ? "" : "s"}; ${accountLine(r)}`);
   } catch (err) {
     if (G === g) card("Answer", `<p class="gx-card-warn">${esc(err.message || err)}</p>`);
   }

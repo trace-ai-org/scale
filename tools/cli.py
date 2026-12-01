@@ -1058,9 +1058,13 @@ def cmd_ask(args):
     policy's approval for the model's endpoint (docs/private-data.md)."""
     from . import ask
     from .api import ScaleToolkit
+    if args.depth == "deep":
+        print("scale ask: deep is the query-graph skill's tool loop, not this fixed loop; answer with the query-graph "
+              "skill (skills/query-graph/SKILL.md), or in the graph explorer with the slider at Deep", file=sys.stderr)
+        return 2
     tk = ScaleToolkit(workspace=Path.cwd(), repo=_repo(args))
-    out = ask.ask(str(Path(args.graph).resolve()), args.question, args.model, max_revisions=args.max_revisions,
-                  toolkit=tk)
+    out = ask.ask(str(Path(args.graph).resolve()), args.question, args.model, depth=args.depth,
+                  max_revisions=args.max_revisions, toolkit=tk)
     text = out["answer"] if args.format == "markdown" else json.dumps(out, ensure_ascii=False, indent=1, default=str)
     if args.out:
         Path(args.out).write_text(text if text.endswith("\n") else text + "\n", encoding="utf-8")
@@ -2033,7 +2037,11 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("graph", help="a scale-catal document, or a folder of a graph kept as parts")
     sp.add_argument("question")
     sp.add_argument("--model", default=None, help="the model id (default: claude-opus-5-5; the key from the environment)")
-    sp.add_argument("--max-revisions", type=int, default=2, help="plan revisions after an error or an empty result")
+    sp.add_argument("--depth", choices=["fast", "thorough", "deep"], default="fast",
+                    help="fast (default: 8 passages, 3 worked plans, 2 revisions) or thorough (16, 5, 4, and a second "
+                         "retrieval route before an absence); deep is the query-graph skill's tool loop, not this command")
+    sp.add_argument("--max-revisions", type=int, default=None,
+                    help="plan revisions after an error or an empty result (default: the depth's)")
     sp.add_argument("--format", choices=["markdown", "json"], default="markdown"); sp.add_argument("--out")
 
     sp = add("serve", cmd_serve, "serve the agent tools over local HTTP with an OpenAPI description")

@@ -39,9 +39,12 @@ with its source, its reported unit, a short verbatim quote and its uncertainty, 
    button turns green and names the model. You can save several keys and switch between them. Keys stay in your
    browser and go only to their provider; use a key with a low spend limit. A question is answered in a few model
    calls (usually two): the model writes a query plan, the plan runs in your browser, and the model writes the answer
-   from the rows it returned, checked by code. **Ask again in Deep mode** on the answer has the model run the tools
+   from the rows it returned, checked by code. The **answer depth** slider beside the question box sets how much it
+   tries: **Fast** (the default; at most 5 calls), **Thorough** (more context and revisions, and a second search over
+   the whole graph before it reports that nothing was found; at most 7 calls) or **Deep** (the model runs the tools
    itself over many turns: slower and costlier, for discovery, exhaustive lists and proposals; while it runs, **Answer
-   now** stops further queries and has the model answer from the rows it already has.
+   now** stops further queries and has the model answer from the rows it already has). Your choice is remembered, and
+   an answer that finds nothing offers the next depth in one click.
 4. **Ask the three kinds of question**, naming the conditions that matter. For example:
    - *Which Cu–Zn catalysts were tested at or below 300 °C, and what did they produce?*
    - *Has CO2 hydrogenation to methanol over copper been reported, and in which sources?*

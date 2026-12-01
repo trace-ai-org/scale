@@ -228,3 +228,86 @@ def test_no_model_package_is_imported_by_the_steps_or_the_toolkit():
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=300)
     assert out.returncode == 0, out.stderr
     assert out.stdout.strip() == "[]"
+
+
+# ---------------------------------------------------------------------------------------------------------- depths
+def test_the_depths_are_one_table():
+    assert A.DEPTHS == {"fast": {"k": 8, "worked_plans": 3, "max_revisions": 2, "second_route": False},
+                        "thorough": {"k": 16, "worked_plans": 5, "max_revisions": 4, "second_route": True}}
+    assert A.DEFAULT_DEPTH == "fast" and A.settings() == A.DEPTHS["fast"]
+    assert A.settings("thorough", 1)["max_revisions"] == 1 and A.DEPTHS["thorough"]["max_revisions"] == 4
+    with pytest.raises(ScaleError, match="query-graph skill"):           # deep is the tool loop, not a depth here
+        A.settings("deep")
+    with pytest.raises(ScaleError, match="depth is one of fast, thorough"):
+        A.settings("slow")
+
+
+def test_thorough_gives_more_context_and_room(tk):
+    fast = A.prepare(str(GRAPH), QUESTION, toolkit=tk)["state"]
+    thorough = A.prepare(str(GRAPH), QUESTION, depth="thorough", toolkit=tk)["state"]
+    assert fast["depth"] == "fast" and thorough["depth"] == "thorough"
+    assert thorough["settings"] == A.DEPTHS["thorough"] and thorough["max_revisions"] == 4
+    assert fast["context"]["search_hits"] == 8 and thorough["context"]["search_hits"] == 16
+    assert len(fast["context"]["worked_plans"]) == 3 and len(thorough["context"]["worked_plans"]) == 5
+    assert thorough["context"]["worked_plans"][:3] == fast["context"]["worked_plans"]
+    # at most 2 + 4 + 1 model calls: every revision used, then an answer that fails its check and one repair
+    wrong = _block({"lead": "An answer.", "claims": [{"kind": "value", "record": "ex:nope", "path": "temperature",
+                                                      "value": {"value": 1}, "cite": "auto"}]})
+    stub = Stub(*[_block({**NOTHING, "limit": n}) for n in (5, 6, 7, 8)], _block(PLAN), wrong, wrong)
+    out = A.ask(str(GRAPH), QUESTION, stub, depth="thorough", toolkit=tk)
+    assert out["depth"] == "thorough" and out["model_calls"] == len(stub.calls) == 7 == out["max_model_calls"]
+
+
+MANGANOUS = "Which manganous oxide catalysts were tested?"
+
+
+def test_thorough_runs_a_second_route_before_an_absence(tk):
+    fast = A.ask(str(GRAPH), MANGANOUS, Stub(_block(NOTHING), _block(NOTHING)), toolkit=tk)
+    assert "second_route" not in fast and "A second route" not in fast["answer"]
+    stub = Stub(_block(NOTHING), _block(NOTHING))
+    out = A.ask(str(GRAPH), MANGANOUS, stub, depth="thorough", toolkit=tk)
+    assert out["answer_kind"] == "absence" and out["model_calls"] == 2 and out["check"]["passes"], out["check"]
+    sec = out["second_route"]
+    # a keyword search over the whole graph's evidence for the question's distinctive words, the asking words left out
+    assert sec["mode"] == "keyword" and sec["k"] == A.WIDE_K and sec["query"] == "manganous" and sec["distinctive"]
+    assert "tested" not in sec["common_terms"] + sec["absent_terms"] and sec["label"] == "Catalyst"
+    assert sec["of_label"] > 0 and all(x["label"] == "Catalyst" for x in sec["listed"])
+    # given to the reviser with explain's feedback, and reported in What was searched
+    assert "A second route" in stub.calls[1][-1]["content"] and sec["listed"][0]["record"] in stub.calls[1][-1]["content"]
+    searched = out["answer"][out["answer"].index("**What was searched.**"):]
+    assert "A second route, a keyword search over the whole graph's evidence" in searched
+    assert "'manganous'" in searched and "read them before taking this as an absence" in searched
+    # the absence rests on both routes: the plan's, and the search checking its recall
+    routes = out["spec"]["claims"][0]["retrieve"]["routes"]
+    assert [r["name"] for r in routes] == ["plan", "search"] and routes[1]["checks"] == "plan"
+    assert out["spec"]["claims"][0]["retrieve"]["combine"] == "plan"
+    # a word no passage holds is said, and nothing is searched by the common words alone
+    none = A.ask(str(GRAPH), "Which unobtainium catalysts were tested?", Stub(_block(NOTHING), _block(NOTHING)),
+                 depth="thorough", toolkit=tk)
+    assert none["second_route"]["absent_terms"] == ["unobtainium"] and none["second_route"]["hits"] == 0
+    assert "no passage holds unobtainium" in none["answer"] and none["check"]["passes"]
+
+
+@pytest.mark.parametrize("script", ["answered", "absence"])
+def test_the_depth_travels_in_the_state(tk, script):
+    replies = {"answered": [_block(PLAN), answer_from_rows], "absence": [_block(NOTHING), _block(NOTHING)]}[script]
+    question = MANGANOUS if script == "absence" else QUESTION
+    want = A.ask(str(GRAPH), question, Stub(*replies), depth="thorough", toolkit=tk)
+    stub = Stub(*replies)
+    first = tk.call("ask_step", {"path": str(GRAPH), "question": question, "depth": "thorough"})
+    assert first["state"]["depth"] == "thorough"
+    via_tool = _drive(first, lambda m: stub(m),        # later steps get the state only: the depth comes with it
+                      lambda st, reply: tk.call("ask_step", {"path": str(GRAPH), "state": st, "reply": reply}))
+    _same(via_tool, want)
+    stub = Stub(*replies)
+    by_hand = _drive(A.prepare(str(GRAPH), question, depth="thorough", toolkit=tk), lambda m: stub(m),
+                     lambda st, reply: A.step(str(GRAPH), st, reply, toolkit=tk))
+    _same(by_hand, want)
+    assert want["depth"] == "thorough" and want["max_model_calls"] == 7
+    assert tk.call("ask", {"path": str(GRAPH), "question": question, "depth": "deep"})["error"].startswith("depth deep")
+
+
+def test_the_command_refuses_deep(capsys):
+    from scale.cli import main
+    assert main(["--repo", str(REPO), "ask", str(GRAPH), "Which catalysts were tested?", "--depth", "deep"]) == 2
+    assert "query-graph skill" in capsys.readouterr().err

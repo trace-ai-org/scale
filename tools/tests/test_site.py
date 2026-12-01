@@ -323,28 +323,55 @@ def test_a_readers_own_key_runs_unlimited_reads_the_conversation_from_the_cache_
     assert 'id="answer-now"' in ask and "stopNow: () => answerNow" in ask and "await modelLoop(" in ask
 
 
-def test_a_readers_own_key_asks_in_the_fixed_loop_and_deep_mode_is_opt_in():
+def test_a_readers_own_key_asks_in_the_fixed_loop_at_the_depth_the_slider_sets():
     js = (REPO / "site" / "explorer.js").read_text(encoding="utf-8")
-    fast = js[js.index("async function askOwnKey("):js.index("async function askDeep(")]
+    html = (REPO / "site" / "index.html").read_text(encoding="utf-8")
+    fast = js[js.index("async function askOwnKey("):js.index("// Deep's tools:")]
     plain = js[js.index("async function plainReply("):js.index("async function askOwnKey(")]
     deep = js[js.index("async function askDeep("):js.index("const ANSWERED_EARLY")]
-    # the steps of scale ask run in the worker (the toolkit's ask_step); the provider gets plain requests, no tools
-    assert 'scale("ask_step", { question })' in fast and 'scale("ask_step", { state: st, reply })' in fast
+    # the slider beside the question box: three stops, Fast by default, keyboard reachable (a native range input)
+    box = html[html.index('id="search-form"'):html.index('id="ownkey"')]
+    assert '<input type="range" class="gx-depth-input" id="depth-input" min="0" max="2" step="1" value="0"' in box
+    assert [m for m in re.findall(r'data-stop="(\d)" tabindex="-1">(\w+)<', box)] == [("0", "Fast"), ("1", "Thorough"), ("2", "Deep")]
+    stops = js[js.index("const DEPTH_STOPS"):js.index("const DEPTH_KEY")]
+    assert re.findall(r'id: "(\w+)", name: "(\w+)"', stops) == [("fast", "Fast"), ("thorough", "Thorough"), ("deep", "Deep")]
+    assert "at most 5" in stops and "at most 7" in stops and "Slower" in stops and "model calls" in stops
+    # each stop's tooltip, and the choice kept per reader on this device, every storage access in a try
+    dial = js[js.index("const DEPTH_KEY"):js.index("function nextDepth(")]
+    assert "input.title = " in dial and "aria-valuetext" in dial and "b.title = s.tip" in dial
+    assert "try { localStorage.setItem(DEPTH_KEY, stop.id); } catch" in dial
+    assert "try { saved = localStorage.getItem(DEPTH_KEY) || \"fast\"; } catch" in dial
+    assert dial.count("localStorage") == 2
+    # Fast and Thorough: the steps of scale ask in the worker (the toolkit's ask_step) at that depth; the provider gets
+    # plain requests, no tools
+    assert "async function askOwnKey(question, depth = depthAt().id)" in fast
+    assert 'scale("ask_step", { question, depth })' in fast and 'scale("ask_step", { state: st, reply })' in fast
     assert "plainReply(provider, model, r.messages, use)" in fast
     assert not re.search(r"skillText|OWN_TOOLS|WORKING_HERE|modelLoop", fast) and "tools" not in plain
     assert "await claude(" in plain and "await chat(provider" in plain
     # the egress gate runs before the first step and again before every request to the provider
     assert fast.index("try { check(); } catch (err) { return egressCard(") < fast.index('scale("ask_step"')
     assert fast.index("check();                                            // egress") < fast.index("await plainReply(")
-    # the card shows each plan's attempt, the answer with its citations (the records the plan returned) and the calls
-    assert "seen: new Set(out.records || [])" in fast and "out.attempts.map(" in fast and "model call" in fast
-    # Deep: the skill's tool loop, reached only when the reader asks for it
-    assert "if (deep) return askDeep(question);" in fast and "askOwnKey(q);" in js
-    assert "await modelLoop(" in deep and "OWN_TOOLS" in deep and "skillText + WORKING_HERE" in deep
+    # the card names the depth and the calls, and an absence or a failed check offers the next depth in one click
+    assert "seen: new Set(out.records || [])" in fast and "out.attempts.map(" in fast
+    assert "`${stop.name} · ${use.calls} model call" in fast and "(at most ${out.max_model_calls})" in fast
+    assert 'out.answer_kind !== "answered" || !(out.check && out.check.passes)' in fast and "nextDepth(depth, question)" in fast
+    nxt = js[js.index("function nextDepth("):js.index("async function plainReply(")]
+    assert "setDepth(i + 1); askOwnKey(question);" in nxt
     card = js[js.index("function answerCard("):js.index("// ---", js.index("function answerCard("))]
-    assert 'id="answer-deep"' in card and "{ deep: true }" in card
-    tip = js[js.index("const DEEP_TIP"):js.index("async function plainReply(")]
-    assert "Slower" in tip and "discovery, exhaustive lists and proposals" in tip
+    assert 'id="answer-next"' in card and "Try ${esc(r.next.name)}" in card and "answer-deep" not in js
+    # Deep: the skill's tool loop, gated before every request, its tools the page's own and the toolkit's graph
+    # computation once the worker's toolkit holds it
+    assert 'if (depth === "deep") return askDeep(question);' in fast and "askOwnKey(q);" in js
+    assert "await modelLoop(" in deep and "tools: await deepTools()" in deep and "skillText + WORKING_HERE" in deep
+    assert "gate: check" in deep and "`Deep · ${r.calls} model call" in deep
+    tools = js[js.index("async function deepTools("):js.index("async function askDeep(")]
+    assert 'rpc({ op: "tools" })' in tools and '"scale_graph_compute"' in tools and "[...OWN_TOOLS, ...extra]" in tools
+    assert 'if (name === "graph_compute") return scale("graph_compute", a);' in js
+    worker = (REPO / "site" / "worker.js").read_text(encoding="utf-8")
+    assert 'op === "tools"' in worker and "ScaleToolkit.schemas()" in worker
+    loop = js[js.index("async function modelLoop("):js.index("const OWN_OUTPUT")]
+    assert loop.count("out.calls += 1;") == 2
 
 
 def test_a_readers_own_key_curates_a_pdf_in_the_browser_with_the_services_tools():

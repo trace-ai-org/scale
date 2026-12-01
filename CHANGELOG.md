@@ -17,8 +17,15 @@
   `scale_ask_step`), which `ask` itself runs, and the graph explorer now answers a question with a reader's own key by
   them: the steps run in its worker, the reader's provider gets plain requests (a plan, then an answer; no tools)
   between them, the egress gate runs before each, and the card shows each plan's attempt, the cited answer with what
-  was searched and the number of calls. The skill's tool loop stays as an opt-in Deep mode on the answer card, for
-  discovery, exhaustive lists and proposals. Neither the toolkit nor the explorer needs a model package; only the
+  was searched and the number of calls. How much the loop tries is one setting, its depth (`scale.ask.DEPTHS`, kept
+  in the step state; `scale ask --depth`, `depth` on `scale_ask` and `scale_ask_step`): `fast` (the default: 8
+  evidence passages, 3 worked plans, 2 revisions; at most 5 calls) or `thorough` (16, 5, 4, and before an absence a
+  second retrieval route in code, a keyword search over the whole graph for the question's distinctive words, given
+  to the reviser and reported in what was searched; at most 7 calls). The explorer sets it with an answer-depth slider
+  beside the question box, Fast by default and remembered on the device: Fast, Thorough, and Deep, the skill's tool
+  loop for discovery, exhaustive lists and proposals, which also offers the toolkit's graph computation tool once the
+  toolkit holds one. The card says which depth answered, and an absence or a failed check offers the next depth in
+  one click. Neither the toolkit nor the explorer needs a model package; only the
   command line's default client does, imported when called.
 - **The contributors card is a table (site; no schema change).** Each contributor is a row with the user, the nodes,
   rels and props they added in columns of their own, and the score last; a row opens their sources. The card's button

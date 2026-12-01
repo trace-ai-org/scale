@@ -418,12 +418,17 @@ TOOLS: list[dict] = [
                        "what was searched. Returns the plan, every attempt, the answer (Markdown), its claims and check, "
                        "the search route (hybrid or keyword-only), the model calls and timings. Calls a model itself "
                        "(the key from the environment); a graph whose records are not public is refused unless the "
-                       "egress policy approves the endpoint. For discovery, exhaustive lists and proposals use the "
-                       "query-graph skill.",
+                       "egress policy approves the endpoint. depth: fast (default; k 8 passages, 3 worked plans, 2 "
+                       "revisions) or thorough (k 16, 5 worked plans, 4 revisions, and a second retrieval route, a "
+                       "keyword search over the whole graph, before an absence). For discovery, exhaustive lists and "
+                       "proposals use the query-graph skill (the explorer's Deep).",
         "input_schema": {"type": "object", "required": ["question"], "properties": {**_DOC,
             "question": {"type": "string"},
             "model": {"type": "string", "description": "The model id (default: claude-opus-5-5)."},
-            "max_revisions": {"type": "integer", "minimum": 0, "maximum": 5, "default": 2},
+            "depth": {"type": "string", "enum": ["fast", "thorough"], "default": "fast",
+                      "description": "How much context and room the loop takes (scale.ask.DEPTHS)."},
+            "max_revisions": {"type": "integer", "minimum": 0, "maximum": 5,
+                              "description": "Overrides the depth's revisions (fast 2, thorough 4)."},
             "format": {"type": "string", "enum": ["json", "markdown"], "description": "markdown: only the answer."}}},
     },
     {
@@ -437,7 +442,10 @@ TOOLS: list[dict] = [
                        "model and pass the state back unchanged with its reply; give the same graph at every step.",
         "input_schema": {"type": "object", "properties": {**_DOC,
             "question": {"type": "string", "description": "The question (the first step)."},
-            "max_revisions": {"type": "integer", "minimum": 0, "maximum": 5, "default": 2},
+            "depth": {"type": "string", "enum": ["fast", "thorough"], "default": "fast",
+                      "description": "The first step: how much context and room the loop takes (scale.ask.DEPTHS); kept in the state."},
+            "max_revisions": {"type": "integer", "minimum": 0, "maximum": 5,
+                              "description": "The first step: overrides the depth's revisions (fast 2, thorough 4)."},
             "state": {"type": "object", "description": "The state the last step returned."},
             "reply": {"type": "string", "description": "The model's reply to the last step's messages."}}},
     },
@@ -1388,24 +1396,25 @@ class ScaleToolkit:
         return res
 
     def _scale_ask(self, question: str, document: dict | None = None, path: str | None = None, model: str | None = None,
-                   max_revisions: int = 2, format: str = "json") -> dict:
+                   depth: str = "fast", max_revisions: int | None = None, format: str = "json") -> dict:
         from . import ask
         if (document is None) == (not path):
             raise ScaleError("give a document or a path, one of them")
         if format not in ("json", "markdown"):
             raise ScaleError(f"format is json or markdown, not {format!r}")
-        out = ask.ask(document if document is not None else path, question, model, max_revisions=max_revisions,
-                      toolkit=self)
+        out = ask.ask(document if document is not None else path, question, model, depth=depth,
+                      max_revisions=max_revisions, toolkit=self)
         return {"question": question, "markdown": out["answer"]} if format == "markdown" else out
 
     def _scale_ask_step(self, document: dict | None = None, path: str | None = None, question: str | None = None,
-                        max_revisions: int = 2, state: dict | None = None, reply: str | None = None) -> dict:
+                        depth: str = "fast", max_revisions: int | None = None, state: dict | None = None,
+                        reply: str | None = None) -> dict:
         from . import ask
         if (document is None) == (not path):
             raise ScaleError("give a document or a path, one of them")
         graph = document if document is not None else path
         if state is None:
-            return ask.prepare(graph, question or "", max_revisions=max_revisions, toolkit=self)
+            return ask.prepare(graph, question or "", depth=depth, max_revisions=max_revisions, toolkit=self)
         if not isinstance(reply, str):
             raise ScaleError("give the model's reply to the last step's messages")
         return ask.step(graph, state, reply, toolkit=self)
