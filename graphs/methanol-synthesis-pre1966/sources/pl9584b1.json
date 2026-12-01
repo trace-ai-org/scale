@@ -2638,6 +2638,6 @@
       "target": "ex:msyn/institution/societe-anonyme-compagnie-de-bethune"
     }
   ],
-  "schema_version": "0.8.2",
+  "schema_version": "0.8.4",
   "source": "ex:msyn/source/pl9584b1"
 }

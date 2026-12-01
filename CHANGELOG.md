@@ -23,6 +23,10 @@
   way through a private graph are left out of the commons, whose header is theirs. Contributed sources stay taken as in
   copyright, so no quote is kept; a person who records a public-domain source's rights restores its quotes with `scale
   evidence rehydrate`.
+- **The methanol graph pins the current schema (graphs; no schema change).** `graphs/methanol-synthesis-pre1966` is
+  moved from 0.8.2 to 0.8.4 by `scale graph upgrade --write`: only its version changes, since neither step concerns its
+  records; every record and link is unchanged and it validates with 0 errors. Both graphs in `graphs/` now pin the
+  current version.
 - **The contributors card is a table (site; no schema change).** Each contributor is a row with the user, the nodes,
   rels and props they added in columns of their own, and the score last; a row opens their sources. The card's button
   is **Add a source**, the same dialog as the toolbar's, and the dialog that sends a paper to the service reads **Add a

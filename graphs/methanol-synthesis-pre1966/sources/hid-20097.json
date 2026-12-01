@@ -3603,6 +3603,6 @@
       "target": "ex:msyn/source/hid-20097"
     }
   ],
-  "schema_version": "0.8.2",
+  "schema_version": "0.8.4",
   "source": "ex:msyn/source/hid-20097"
 }
