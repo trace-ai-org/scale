@@ -823,6 +823,35 @@ def cmd_graph_query(args):
     return ok
 
 
+def cmd_graph_compute(args):
+    """One GRAPH computation on a document's links (scale.graphcompute; docs/querying.md, Graph computations)."""
+    from . import graphcompute, pgraph
+    if args.graph:
+        raise ScaleError("scale graph compute runs on one graph; a computation across several graphs (--graph) is not "
+                         "available: run it on each graph")
+    if args.public and args.viewer:
+        raise ScaleError("give --public or --as, not both")
+    if args.date and args.viewer is None and not args.public:
+        raise ScaleError("--date is the day a viewer's embargoes are read on: give --public or --as too")
+    params = {}
+    if args.params:
+        text = Path(args.params[1:]).read_text(encoding="utf-8") if args.params.startswith("@") else args.params
+        try:
+            params = json.loads(text)
+        except ValueError:
+            raise ScaleError("--params is a JSON object (or @FILE holding one), e.g. "
+                             "'{\"sources\": [\"ex:a\"], \"scope\": [[\"HAS_INPUT\", \"forward\"]]}'") from None
+    doc = load_doc(args.file)
+    viewer = [] if args.public else args.viewer
+    prep = graphcompute.prepare(doc, _graph_spec(args, doc), viewer,
+                                pgraph.embargo_day(args.date, pgraph.embargo_today(), "--date"))
+    res = graphcompute.compute(prep, args.op, params)
+    out = graphcompute.summary(res) if args.format == "summary" else res
+    args.format = "json"
+    _emit(out, args)
+    return 0 if res["status"] in ("completed", "interrupted") else 1
+
+
 def cmd_graph_plot_data(args):
     from . import federation, plotdata
     if args.graph:
@@ -1846,6 +1875,16 @@ def build_parser() -> argparse.ArgumentParser:
     sp.set_defaults(format=None)    # one graph: the summary first; several (--graph): the full result
     sp.add_argument("--offset", type=int, help="with --format model: the first row (or group) of the page")
     sp.add_argument("--page-size", type=int, help="with --format model: rows (or groups) per page")
+    sp = add("compute", cmd_graph_compute, "run one graph computation (GRAPH, graph-runtime-sci) on a graph's links: "
+             "paths, reachability, patterns, components, dominators, flows, rankings; witnesses mapped back to the "
+             "records with their evidence", gr)
+    sp.add_argument("file", help="the graph (a document, or a folder of parts)")
+    sp.add_argument("--op", required=True, help="a GRAPH operation, e.g. shortest_path, reachability, components")
+    sp.add_argument("--params", help="the operation's parameters as a JSON object, or @FILE (GRAPH's names: sources, "
+                    "targets, scope, costs, limits, ...)")
+    sp.add_argument("--spec", help="a schema manifest (default: chosen by the document)")
+    sp.add_argument("--graph", action="append", metavar="ALIAS=FILE", help=argparse.SUPPRESS)   # refused: one graph
+    viewer_opts(sp); out_opts(sp, ("json", "summary"))
     sp = add("plot-data", cmd_graph_plot_data, "the data of a chart (docs/analyze.md): typed points as reported, by "
              "panel (never two units or contexts on one axis), with their records, evidence and what was left out; "
              "--suggest proposes charts", gr)

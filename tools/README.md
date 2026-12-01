@@ -17,7 +17,8 @@ The modules are mapped in [docs/architecture.md](../docs/architecture.md#code-ma
 
 - The distribution is `scale-catal`; the import package is `scale` (the folder `tools/`, mapped in `pyproject.toml`); the commands are `scale`
   and `scale-catal` (so that `uvx scale-catal …` works). Python ≥ 3.10; the runtime
-  dependencies are PyYAML and jsonschema.
+  dependencies are PyYAML, jsonschema and graph-runtime-sci (GRAPH, pinned to exactly one version; `scale graph
+  compute`).
 - The wheel bundles what the tools read at run time (`scale-release.yaml`,
   `core/`, `domain/`, `skills/`, the review policy and registries, `releases/`,
   `docs/implementation-status.yaml`, `AGENTS.md`) under `scale/_data`, mirroring the repository
