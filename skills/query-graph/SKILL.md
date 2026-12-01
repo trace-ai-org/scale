@@ -21,11 +21,13 @@ allowed-tools:
   - Bash(scale graph recipe:*)   # a preparation read whole: its stages and steps in order
   - Bash(scale graph plot-data:*)   # a chart's points as reported, by panel (docs/analyze.md)
   - Bash(scale graph filter:*)   # the view a reader may see, for an answer that may go to them
+  - Bash(scale graph compute:*)   # how records are linked: paths, components, dominators, rankings (GRAPH)
   - Bash(scale call describe:*)   # the same through the agent tools
   - Bash(scale call query:*)
   - Bash(scale call search:*)
   - Bash(scale call recipe:*)
   - Bash(scale call plot_data:*)
+  - Bash(scale call graph_compute:*)
   - Bash(python3 -I ${CLAUDE_SKILL_DIR}/scripts/*)   # scripts/precedents.py (a proposal's precedents) and scripts/check_quotes.py (its quotes)
   - Bash(scale gap from-query:*)   # local files; nothing filed
   # write access to the working directory only
@@ -354,6 +356,7 @@ summary`); read pages with evidence (`--format model`) only for what the answer 
 - Synthetic examples (`data_status: synthetic_example`) are not evidence about the world; use them only to test a plan, and label them.
 - An absence means absence in the queried graph, never in the literature.
 - To show a trend, a distribution or a comparison, plot it: `scale graph plot-data G SPEC` (`scale_plot_data`; `--suggest` proposes specs) gives each point as reported with its record and evidence, values of two units or contexts in separate panels, bounds as bounds and what was left out by reason (docs/analyze.md). Describe a chart from its panels, points and `left_out`, never from a picture; a count counts records, not sources or results.
+- How records are linked (a shortest chain, dominators, components, a ranking) is a graph computation: `scale graph compute` (docs/querying.md, Graph computations); a path is a connection, never a finding.
 - A record agents extracted and no person checked (its stewardship's `autonomy_level`) is a lead: say so when a
   decision of a proposal rests on one of its values (a size, a shape, a phase, a class).
 - What a proposal aims at is a hypothesis until it is measured: a nominal ratio does not prove the composition

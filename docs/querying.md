@@ -487,6 +487,50 @@ having: [{prop: sources, op: ge, value: 8}]
 order_by: [{prop: sources, desc: true}]
 ```
 
+## Graph computations
+
+A plan reads records and their values; a **graph computation** reads only how records are linked. `scale graph compute
+G --op OP [--params JSON] [--format json|summary] [--public | --as ID] [--date D]` (the agent tool
+`scale_graph_compute`, `scale call graph_compute`; `tools/graphcompute.py`) runs one operation of GRAPH
+(`graph-runtime-sci`, contract `graph-runtime/v0.2`) on a document: reachability, typed, regular, shortest, k shortest
+and bottleneck paths, patterns, Datalog, support and derivation, components, biconnectivity, dominators, critical
+paths, flows and matchings, incidence and flux modes, personalized PageRank and the rest of its operations, with
+parameters as GRAPH names them (`sources`, `targets`, `scope` as `[[LINK_TYPE, forward|reverse]]`, `costs`,
+`limits`, ...).
+
+```bash
+scale graph compute graph.json --op shortest_path --format summary --params \
+  '{"sources": ["ex:test/1"], "targets": ["ex:species/meoh"],
+    "scope": [["OF_REACTION", "forward"], ["HAS_PARTICIPANT", "forward"]],
+    "costs": {"by_relation": {"OF_REACTION": 1, "HAS_PARTICIPANT": 1}}}'
+```
+
+- **What it computes on.** Each record is a node typed by its label and the label's ancestors in the schema the
+  document pins (a type constraint on `Sample` matches a `CatalystSample`); each link is an edge of its link type,
+  and a scope on a link type also follows the link types that specialize it (`EXAMINES` follows `USES_CATALYST`,
+  `OF_REACTION` and `CHARACTERIZES`). The schema's whole vocabulary is declared, so a link type no record uses is an
+  empty, complete answer. The projection is bound to the document's `graph_sha256`, the schema version and its spec
+  digest, its access and the view, so its identity changes with any of them.
+- **What it returns.** GRAPH's result as its contract writes it (`graph`: `status` completed, interrupted,
+  unsupported, failed or stale_snapshot; the normalized request, the answer, its limitations and a reproducible
+  `result_id`), `verified` (what GRAPH's `verify_result` finds wrong with the answer against the records: nothing,
+  when it checks out) and `witnesses`: every record the answer names, with its label (or link type), name, a link's
+  ends and its evidence items (source, locator, kind, and the quote as the document holds it). An operation GRAPH does
+  not provide is its `unsupported` result, with GRAPH's message. The same document, schema, view, operation and
+  parameters give the same result.
+- **Access.** With `--public` or `--as ID` (the tool's `viewer`, `[]` for the public) the computation runs on the view
+  `scale graph filter` makes for that reader: a record the reader may not see is not in the graph, so no witness,
+  count or ranking names it or depends on it. Without one it runs on the whole document, and the result goes only
+  where the whole document may go (its `access`, as a query's).
+- **Plan `hops` or a computation?** A plan's `hops` follows chains of links while it reads values, filters and evidence
+  in one answer: use it for a question about what the sources report. A graph computation answers questions about
+  the graph's shape that a plan cannot state: the cheapest or k cheapest routes under stated costs, what every route
+  passes through (dominators), components and cut points, flows, rankings around a record, Datalog closures. Its
+  answer is a connection in the graph, never a finding: cite the witnesses' evidence, as a row's.
+- **One graph.** A computation runs on one document; it takes no `--graph` (several graphs) and refuses one.
+- **The pin.** SCALE depends on `graph-runtime-sci` at exactly one version (`pyproject.toml`), and refuses to run
+  under another: moving to a new version is a change of its own, with its tests.
+
 ## Grounding and plan diagnostics
 
 Before a plan is written, `scale graph ground <graph> "<name>"` (`scale_ground`) says what a name stands for: candidate

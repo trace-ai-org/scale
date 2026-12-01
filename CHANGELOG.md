@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Graph computations with GRAPH (tools, docs, skills; no schema change).** SCALE depends on `graph-runtime-sci` pinned to exactly 0.2.0 (a regular dependency; a new version is a deliberate change of its own, and the tools refuse another installed version), and runs its operations on a document's links: `scale graph compute G --op OP --params JSON` and the agent tool `scale_graph_compute` (`scale call graph_compute`, MCP). Records are typed by their labels and their schema ancestors and links by their link types, with the schema's `is_a` and `specializes` as GRAPH's hierarchies; the result is GRAPH's, checked by its `verify_result`, with every record the answer names mapped back to its label, name and evidence. With `--public` or `--as` it computes only on the view `scale graph filter` makes, so no witness names a record the reader may not see. It answers questions about the graph's shape a plan cannot state (cheapest and k cheapest routes, dominators, components, flows, rankings) without changing the query plans (docs/querying.md, Graph computations).
 - **catal-commons can be seeded from a kg-bundle through the graph explorer (tools, site, service, docs; no schema
   change).** A bundle can ship the scale-catal document it was made of (`scale graph export --to kg-bundle
   --with-document`: `scale/graph.json`, filtered for the bundle's audience, with `scale/rights.yaml`, within the caps,
