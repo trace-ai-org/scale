@@ -1,7 +1,7 @@
 # Answering questions from the evidence graph
 
 How an answer drawn from a scale-catal graph is found, written and checked: in the graph explorer (questions answered
-with a reader's own key, `site/explorer.js`), and for any agent that follows the query-graph skill. The principles
+with a reader's own key, `site/explorer.js`, in the `scale ask` loop or, in Deep mode, the skill's tool loop), and for any agent that follows the query-graph skill. The principles
 come from a design review that weighed what a reader needs, scientific rigor and cost against one another, and
 measured the tools' real output on the public methanol graph.
 
@@ -136,11 +136,21 @@ Every answer ends with **What was searched**: the plan as it ran and the evidenc
 summary, the answer, its claims and check, the number of model calls and the time each step took. A question costs at
 most `2 + max_revisions + 1` model calls (with the default, five).
 
-The default model is `claude-opus-5-5` through the Messages API (`--model` names another), with the key from the
-environment (`ANTHROPIC_API_KEY`, never logged; the `anthropic` package). From Python, `scale.ask.ask(graph, question,
-model)` takes any callable from messages to text. A graph whose records are not public reaches the model only when the
+**No model package is needed.** The toolkit and the explorer call no model library: `scale.ask.ask(graph, question,
+model)` takes any callable from messages to text, and the loop is also a set of model-free steps a caller drives with
+its own model (below). Only the command line's convenience client (`messages_client`, used when `scale ask` is given no
+model) needs a model package, imported when it is called and never a dependency; it uses `claude-opus-5-5` (`--model`
+names another) with the key from the environment, never logged. A graph whose records are not public reaches the model only when the
 egress policy approves the endpoint for their levels ([private-data.md](private-data.md)); otherwise it is refused
 before any model call, with the gate's message.
+
+**The steps.** `scale.ask.prepare(graph, question)` returns `{state, messages}`: the context and the plan prompt.
+Send `messages` (`[{role, content}]`, the first the system's) to the model, then give its reply to
+`scale.ask.step(graph, state, reply)` (`run_plan` at the plan stage, `finish` at the answer stage), which returns the next
+`{state, messages}` (a revision with explain's feedback, the answer prompt, or the one repair) or `{done: true, result}`
+with what `ask` returns. The state is plain JSON and the graph is given again at each step (a path is read once, through
+the toolkit's cache), so the steps can run in another process or a web worker; the agent tools expose them as
+`scale_ask_step` (`scale call ask_step`), and `ask` itself runs them, so the same replies give the same answer.
 
 **When to use the full query-graph skill instead.** `scale ask` writes one plan and reads one result: it suits a lookup,
 a list of what a plan returns, a comparison one plan can make. Discovery (what does the graph hold about X), an
@@ -150,6 +160,15 @@ a test) need the skill's procedure.
 
 ## What the explorer does with it
 
+- A question asked with the reader's own key runs the `scale ask` loop: its steps run in the page's worker
+  (`scale_ask_step` on the graph on the canvas), and between them the page sends the plan and answer prompts to the
+  reader's provider as plain requests, with no tools: two calls for a clean run, at most `2 + max_revisions + 1`. The
+  egress gate runs before the first step and before every request. The card shows each plan's attempt (status, rows),
+  the answer with its citations and **What was searched**, and the number of calls; a cited record counts as returned
+  when the plan's rows returned it.
+- **Deep** (*Ask again in Deep mode* on the answer card, off by default) runs the query-graph skill's tool loop
+  instead: the model calls the tools below itself, many turns. It is slower and costlier, and is for discovery,
+  exhaustive lists and proposals. The rest of this section is about Deep.
 - The prompt is the query-graph skill without the proposal procedure (`data/query-graph.md`, built by `scale site
   build`); a question that asks how to make a material or run a test fetches the procedure through the
   `proposal_procedure` tool (`data/query-graph-propose.md`). The answering rules above follow the skill in the prompt.

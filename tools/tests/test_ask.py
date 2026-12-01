@@ -53,6 +53,8 @@ class Stub:
     def __call__(self, messages):
         self.calls.append([dict(m) for m in messages])
         item = self.script.pop(0)
+        if getattr(item, "whole", False):           # a function of the whole conversation
+            return item(messages)
         return item(messages[-1]["content"]) if callable(item) else item
 
 
@@ -157,3 +159,72 @@ def test_the_command_says_what_the_default_model_needs(capsys):
     from scale.cli import main
     assert main(["--repo", str(REPO), "ask", str(GRAPH), "Which catalysts were tested?"]) == 2
     assert "pip install anthropic" in capsys.readouterr().err
+
+
+def _drive(first: dict, stub, next_step) -> dict:
+    """Drive the steps by hand: each reply of the stub to the last messages, until done."""
+    r = first
+    while not r.get("done"):
+        r = next_step(json.loads(json.dumps(r["state"])), stub(r["messages"]))     # the state crosses as JSON
+    return r["result"]
+
+
+def _same(a: dict, b: dict) -> None:
+    drop = ("timings",)
+    assert {k: v for k, v in a.items() if k not in drop} == {k: v for k, v in b.items() if k not in drop}
+
+
+@pytest.mark.parametrize("script", ["answered", "revised", "absence", "unanswered", "repaired"])
+def test_driving_the_steps_by_hand_gives_what_ask_gives(tk, script):
+    broken = {**PLAN, "steps": [{**PLAN["steps"][0], "edge": "USES_CATALYTS"}] + PLAN["steps"][1:]}
+    wrong = _block({"lead": "An answer.", "claims": [{"kind": "value", "record": "ex:nope", "path": "temperature",
+                                                      "value": {"value": 1}, "cite": "auto"}]})
+    def repair(messages):                      # the repair, from the rows the first answer prompt gave
+        return answer_from_rows(messages[1]["content"])
+    repair.whole = True
+    replies = {"answered": [_block(PLAN), answer_from_rows], "revised": [_block(broken), _block(PLAN), answer_from_rows],
+               "absence": [_block(NOTHING), _block(NOTHING)], "unanswered": ["no plan", "no plan", "no plan"],
+               "repaired": [_block(PLAN), wrong, repair]}[script]
+    question = "Which unobtainium catalysts were tested?" if script == "absence" else QUESTION
+    want = A.ask(str(GRAPH), question, Stub(*replies), toolkit=tk)
+    stub = Stub(*replies)
+    by_hand = _drive(A.prepare(str(GRAPH), question, toolkit=tk), lambda m: stub(m),
+                     lambda st, reply: A.step(str(GRAPH), st, reply, toolkit=tk))
+    _same(by_hand, want)
+    assert by_hand["model_calls"] == len(stub.calls) == want["model_calls"]
+    # and through the toolkit, as the explorer's worker calls it (scale_ask_step), the graph given again at each step
+    stub = Stub(*replies)
+    first = tk.call("ask_step", {"path": str(GRAPH), "question": question})
+    via_tool = _drive(first, lambda m: stub(m),
+                      lambda st, reply: tk.call("ask_step", {"path": str(GRAPH), "state": st, "reply": reply}))
+    _same(via_tool, want)
+    if script == "answered":
+        assert want["answer_kind"] == "answered" and want["check"]["passes"] and want["model_calls"] == 2
+    if script == "repaired":
+        assert want["model_calls"] == 3 and want["check"]["passes"]
+
+
+def test_a_step_needs_the_state_of_its_stage(tk):
+    first = A.prepare(str(GRAPH), QUESTION, toolkit=tk)
+    assert first["state"]["stage"] == "plan" and first["messages"][0]["content"] == A.PLAN_SYSTEM
+    with pytest.raises(ScaleError, match="stage 'answer'"):
+        A.finish(str(GRAPH), first["state"], "{}", toolkit=tk)
+    with pytest.raises(ScaleError, match="start with prepare"):
+        A.step(str(GRAPH), {"stage": "done"}, "{}", toolkit=tk)
+    assert "error" in tk.call("ask_step", {"path": str(GRAPH), "state": first["state"]})       # no reply
+    assert "ask a question" in tk.call("ask_step", {"path": str(GRAPH)})["error"]
+    # the steps never change the state they are given
+    before = json.dumps(first["state"], sort_keys=True)
+    A.run_plan(str(GRAPH), first["state"], _block(PLAN), toolkit=tk)
+    assert json.dumps(first["state"], sort_keys=True) == before
+
+
+def test_no_model_package_is_imported_by_the_steps_or_the_toolkit():
+    import subprocess
+    import sys
+    code = ("import sys, json; from scale import ask; from scale.api import ScaleToolkit; "
+            f"r = ask.prepare({str(GRAPH)!r}, 'Which catalysts were tested?', toolkit=ScaleToolkit(repo={str(REPO)!r})); "
+            "assert r['messages']; print(sorted(m for m in sys.modules if m.split('.')[0] == 'anthropic'))")
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=300)
+    assert out.returncode == 0, out.stderr
+    assert out.stdout.strip() == "[]"

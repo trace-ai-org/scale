@@ -1,6 +1,7 @@
 // SCALE in the browser: Pyodide runs the scale package (py/scale-py.zip, built by `scale site build`), so a search, a
 // query plan or a description here is the code of `scale graph search`, `scale graph query` and `scale describe`.
-// Messages: {id, op: "put", name, text} stores a graph; {id, op: "call", tool, args} runs a tool on it. Curating with a
+// Messages: {id, op: "put", name, text} stores a graph; {id, op: "call", tool, args} runs a tool on it (ask_step too: the
+// steps of `scale ask`, which the page drives with the reader's provider between them, on this worker's cached graph). Curating with a
 // reader's own key: {id, op: "curate_start", text, name, version} starts a source folder from its page texts (scale source
 // start), {id, op: "curate_call", tool, args} runs one of scale.curation_tools on it, {id, op: "curate_graph"} returns
 // the graph; {id, op: "contribution", text} the graph as it is contributed, every quote withheld. {id, op: "table", args:

@@ -498,6 +498,11 @@ query`'s executor runs it, and a plan that fails or returns no rows goes back wi
 ([answering.md](answering.md#scale-ask)). The plans it runs are ordinary plans: the result shows each one, so it can
 be rerun with `scale graph query`.
 
+The loop is also a set of model-free steps (`scale.ask.prepare` and `scale.ask.step`, the agent tool `scale_ask_step`)
+for a caller that calls its own model; the graph explorer answers a question with a reader's own key this way, the steps
+in its worker and the reader's provider called from the page between them. Neither the toolkit nor the explorer needs a
+model package; only the command line's default client does.
+
 ## Grounding and plan diagnostics
 
 Before a plan is written, `scale graph ground <graph> "<name>"` (`scale_ground`) says what a name stands for: candidate

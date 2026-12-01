@@ -37,9 +37,11 @@ with its source, its reported unit, a short verbatim quote and its uncertainty, 
 3. **Search by asking.** Without an API key, the search bar lists the evidence quotes that match. To get answers in
    words, click **Set an API key** in the toolbar, choose Anthropic, OpenAI or OpenRouter, and paste your key. The
    button turns green and names the model. You can save several keys and switch between them. Keys stay in your
-   browser and go only to their provider; use a key with a low spend limit. A question usually costs a few cents to a
-   few tens of cents. While it runs, **Answer now** stops further queries and has the model answer from the rows it
-   already has.
+   browser and go only to their provider; use a key with a low spend limit. A question is answered in a few model
+   calls (usually two): the model writes a query plan, the plan runs in your browser, and the model writes the answer
+   from the rows it returned, checked by code. **Ask again in Deep mode** on the answer has the model run the tools
+   itself over many turns: slower and costlier, for discovery, exhaustive lists and proposals; while it runs, **Answer
+   now** stops further queries and has the model answer from the rows it already has.
 4. **Ask the three kinds of question**, naming the conditions that matter. For example:
    - *Which Cu–Zn catalysts were tested at or below 300 °C, and what did they produce?*
    - *Has CO2 hydrogenation to methanol over copper been reported, and in which sources?*

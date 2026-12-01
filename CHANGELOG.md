@@ -12,7 +12,14 @@
   2 + max-revisions + 1 model calls; a graph that is not public reaches the model only with the egress policy's
   approval. The query-graph skill points to it as a fast path and keeps its full procedure for discovery, exhaustive
   lists, absences across routes and proposals. A query whose plan searches the text now says which search ran
-  (`search: hybrid` or `keyword-only`), since the keyword index used without numpy ranks quotes differently.
+  (`search: hybrid` or `keyword-only`), since the keyword index used without numpy ranks quotes differently. The loop
+  is also a set of model-free steps on a JSON state (`scale.ask.prepare`, `run_plan`, `finish`, `step`; the agent tool
+  `scale_ask_step`), which `ask` itself runs, and the graph explorer now answers a question with a reader's own key by
+  them: the steps run in its worker, the reader's provider gets plain requests (a plan, then an answer; no tools)
+  between them, the egress gate runs before each, and the card shows each plan's attempt, the cited answer with what
+  was searched and the number of calls. The skill's tool loop stays as an opt-in Deep mode on the answer card, for
+  discovery, exhaustive lists and proposals. Neither the toolkit nor the explorer needs a model package; only the
+  command line's default client does, imported when called.
 - **The contributors card is a table (site; no schema change).** Each contributor is a row with the user, the nodes,
   rels and props they added in columns of their own, and the score last; a row opens their sources. The card's button
   is **Add a source**, the same dialog as the toolbar's, and the dialog that sends a paper to the service reads **Add a

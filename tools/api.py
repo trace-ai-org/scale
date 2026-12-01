@@ -427,6 +427,21 @@ TOOLS: list[dict] = [
             "format": {"type": "string", "enum": ["json", "markdown"], "description": "markdown: only the answer."}}},
     },
     {
+        "name": "scale_ask_step",
+        "description": "One step of scale_ask's fixed loop, for a caller that calls its own model (a web page with "
+                       "the reader's key, an agent): code only, no model is called here. Without state: the question's "
+                       "context and the plan prompt ({state, messages}). With state and reply (the model's answer to "
+                       "the last messages): the plan is run, revised with scale_explain's feedback, or the answer's "
+                       "claims are rendered and checked; returns the next {state, messages}, or {done: true, result} "
+                       "with what scale_ask returns. Send messages ([{role, content}], the first the system's) to the "
+                       "model and pass the state back unchanged with its reply; give the same graph at every step.",
+        "input_schema": {"type": "object", "properties": {**_DOC,
+            "question": {"type": "string", "description": "The question (the first step)."},
+            "max_revisions": {"type": "integer", "minimum": 0, "maximum": 5, "default": 2},
+            "state": {"type": "object", "description": "The state the last step returned."},
+            "reply": {"type": "string", "description": "The model's reply to the last step's messages."}}},
+    },
+    {
         "name": "scale_migrate",
         "description": "Move a document along the schema's version steps to a newer schema version (default: the "
                        "current one); record ids are kept. Returns the migrated document, the steps and rules "
@@ -1382,6 +1397,18 @@ class ScaleToolkit:
         out = ask.ask(document if document is not None else path, question, model, max_revisions=max_revisions,
                       toolkit=self)
         return {"question": question, "markdown": out["answer"]} if format == "markdown" else out
+
+    def _scale_ask_step(self, document: dict | None = None, path: str | None = None, question: str | None = None,
+                        max_revisions: int = 2, state: dict | None = None, reply: str | None = None) -> dict:
+        from . import ask
+        if (document is None) == (not path):
+            raise ScaleError("give a document or a path, one of them")
+        graph = document if document is not None else path
+        if state is None:
+            return ask.prepare(graph, question or "", max_revisions=max_revisions, toolkit=self)
+        if not isinstance(reply, str):
+            raise ScaleError("give the model's reply to the last step's messages")
+        return ask.step(graph, state, reply, toolkit=self)
 
     def _scale_migrate(self, document: dict | None = None, path: str | None = None, domain: str | None = None,
                        to_version: str | None = None, save_as: str | None = None) -> dict:

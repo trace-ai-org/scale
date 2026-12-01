@@ -2021,12 +2021,14 @@ async function ask(question) {
 function answerCard(r, cost) {
   const cited = r.seen ? citeLinks(md(r.answer || "No answer."), r.seen) : { html: idLinks(md(r.answer || "No answer.")), checks: null };
   card("Answer", `${cited.html}
-    ${cited.checks ? checksLine(cited.checks) : ""}
+    ${cited.checks && (cited.checks.cited || !r.kind || r.kind === "answered") ? checksLine(cited.checks) : ""}
     ${r.stopped ? `<p class="gx-card-warn">Stopped early: ${esc(r.stopped)}.</p>` : ""}
     ${(r.charts || []).map((_, i) => `<section class="gx-answer-chart" data-chart="${i}"></section>`).join("")}
     ${(r.plans || []).length ? `<details><summary>How it was answered (${r.plans.length} plan${r.plans.length > 1 ? "s" : ""}, ${r.plans.reduce((n, p) => n + (p.rows || 0), 0)} rows)</summary>${r.plans.map((p, i) =>
       `<p class="gx-meta">Plan ${i + 1}: ${esc(p.status || "?")}, ${p.rows ?? 0} rows</p><pre>${esc(JSON.stringify(p.plan, null, 1))}</pre>`).join("")}</details>` : ""}
-    <p class="gx-meta">${esc(cost)}</p>`);
+    <p class="gx-meta">${esc(cost)}</p>
+    ${r.deep ? `<button type="button" class="gx-btn gx-btn-tiny" id="answer-deep" title="${esc(DEEP_TIP)}">Ask again in Deep mode</button>` : ""}`);
+  if (r.deep) $("answer-deep").onclick = () => askOwnKey(r.deep, { deep: true });
   $("card-body").querySelectorAll(".gx-cite[data-id]").forEach((a) => (a.onclick = (e) => { e.preventDefault(); goTo(a.dataset.id); }));
   // the charts the model drew (its plot tool), each point linked to its record; the full data for download
   (r.charts || []).forEach((res, i) => {
@@ -2405,8 +2407,78 @@ const OWN_OUTPUT = 32000;                                 // the most one reply 
 const tokenLine = (inTok, cacheTok, outTok) =>
   `${inTok.toLocaleString()} input (${cacheTok.toLocaleString()} read from the cache) and ${outTok.toLocaleString()} output tokens`;
 const accountLine = (r) => `${tokenLine(r.inTok, r.cacheTok, r.outTok)} on your API account`;
-// A question, by the query-graph skill, over the graph on the canvas.
-async function askOwnKey(question) {
+// A question over the graph on the canvas, in the fixed loop of `scale ask` (tools/ask.py, docs/answering.md): code in
+// this page's worker (the toolkit's ask_step) finds the context, runs the plan, revises it with explain's feedback and
+// renders and checks the answer; the reader's provider is called between the steps, a plain request with no tools: a
+// plan, then an answer (2 calls for a clean run, at most 2 + revisions + 1). No model package is needed anywhere: the
+// page calls the provider itself. Deep (askDeep) is the query-graph skill's tool loop, kept for discovery, exhaustive
+// lists and proposals; the reader opts into it from the answer card.
+const DEEP_TIP = "Ask again in Deep mode: the model runs the query-graph skill's tools itself, many turns. Slower and "
+  + "costlier; for discovery, exhaustive lists and proposals.";
+async function plainReply(provider, model, messages, use) {
+  const system = messages.filter((m) => m.role === "system").map((m) => m.content).join("\n\n");
+  const rest = messages.filter((m) => m.role !== "system").map((m) => ({ role: m.role, content: m.content }));
+  if (provider === "anthropic") {
+    const r = await claude({ model, max_tokens: OWN_OUTPUT, system, messages: rest });
+    const u = r.usage || {};
+    use.inTok += (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0);
+    use.cacheTok += u.cache_read_input_tokens || 0; use.outTok += u.output_tokens || 0;
+    if (r.stop_reason === "refusal") throw new Error("The model declined the request.");
+    return (r.content || []).filter((b) => b.type === "text").map((b) => b.text).join("\n");
+  }
+  const r = await chat(provider, { model, messages: [{ role: "system", content: system }, ...rest], [PROVIDERS[provider].limit]: OWN_OUTPUT });
+  use.inTok += r.usage?.prompt_tokens || 0; use.cacheTok += r.usage?.prompt_tokens_details?.cached_tokens || 0;
+  use.outTok += r.usage?.completion_tokens || 0;
+  const choice = r.choices?.[0] || {}, msg = choice.message || {};
+  if (msg.refusal || choice.finish_reason === "content_filter") throw new Error("The model declined the request.");
+  return typeof msg.content === "string" ? msg.content : (msg.content || []).map((c) => c.text || "").join("\n");
+}
+async function askOwnKey(question, { deep = false } = {}) {
+  if (deep) return askDeep(question);
+  leaveSchema();
+  const g = G, modelName = modelLabel(), provider = ownProvider, model = ownModel;
+  // egress: the plan prompt holds this graph's digest and evidence, the answer prompt its rows; a graph with closed
+  // records reaches the provider only once the reader approves it for their levels (checked here and before each call)
+  const levels = graphLevels(), destination = `provider:${provider}`;
+  const check = () => egressGate(levels, destination, PROVIDERS[provider].name, egressApprovals)();
+  try { check(); } catch (err) { return egressCard(err, levels, destination, () => askOwnKey(question)); }
+  const lines = [];
+  const progress = (line) => {
+    if (G !== g) return;
+    if (line) lines.push(line);
+    card("Answer", `<p class="gx-meta">Answering with ${esc(modelName)} and your API key: the model writes a query plan and then the answer; the plan runs in this browser.</p>
+      ${lines.map((l) => `<p class="gx-meta">${esc(l)}</p>`).join("")}`);
+  };
+  progress("Finding the context: evidence search, schema digest, worked plans…");
+  const use = { inTok: 0, cacheTok: 0, outTok: 0, calls: 0 };
+  try {
+    let r = await scale("ask_step", { question });
+    while (r && !r.error && !r.done) {
+      const st = r.state, n = st.attempts.length;
+      if (n) { const a = st.attempts[n - 1]; progress(`Plan ${n}: ${a.error ? `did not run (${String(a.error).slice(0, 160)})` : `${a.status}, ${a.rows} rows`}`); }
+      progress(st.stage === "plan" ? (n ? "Revising the plan with explain's feedback…" : "Writing a query plan…")
+        : st.repaired ? "The answer's check failed: repairing it…" : "Writing the answer from the returned rows…");
+      check();                                            // egress: throws before a request it may not send
+      const reply = await plainReply(provider, model, r.messages, use);
+      use.calls += 1;
+      if (G !== g) return;                                // another graph was opened meanwhile
+      r = await scale("ask_step", { state: st, reply });
+    }
+    if (!r || r.error) throw new Error((r && r.error) || "the answer step returned nothing");
+    if (G !== g) return;
+    const out = r.result;
+    answerCard({ answer: out.answer, seen: new Set(out.records || []), deep: question, kind: out.answer_kind,
+      plans: out.attempts.map((a) => ({ plan: a.plan, status: a.error ? `error: ${a.error}` : a.status, rows: a.rows })) },
+    `${use.calls} model call${use.calls === 1 ? "" : "s"} (at most ${out.max_model_calls}); ${accountLine(use)}`);
+  } catch (err) {
+    if (G === g) card("Answer", `<p class="gx-card-warn">${esc(err.message || err)}</p>
+      <button type="button" class="gx-btn gx-btn-tiny" id="answer-deep" title="${esc(DEEP_TIP)}">Ask in Deep mode</button>`);
+    const b = $("answer-deep");
+    if (b) b.onclick = () => askOwnKey(question, { deep: true });
+  }
+}
+// Deep: the query-graph skill's tool loop over the graph on the canvas (slower; discovery, exhaustive lists, proposals).
+async function askDeep(question) {
   leaveSchema();
   const g = G, modelName = modelLabel();
   // egress: the tool results are drawn from this graph; a graph with closed records reaches the provider only once the
@@ -2414,11 +2486,11 @@ async function askOwnKey(question) {
   const levels = graphLevels(), destination = `provider:${ownProvider}`;
   // the loop gates each request by the provider it actually sends to (the reader may switch keys meanwhile)
   const check = (provider = ownProvider) => egressGate(levels, `provider:${provider}`, PROVIDERS[provider].name, egressApprovals)();
-  try { check(); } catch (err) { return egressCard(err, levels, destination, () => askOwnKey(question)); }
+  try { check(); } catch (err) { return egressCard(err, levels, destination, () => askDeep(question)); }
   answerNow = false;
   const progress = (line) => {
     if (G !== g) return;
-    card("Answer", `<p class="gx-meta">Answering with ${esc(modelName)} and your API key; the query plans run in this browser.</p>${line ? `<p class="gx-meta">${esc(line)}</p>` : ""}
+    card("Answer", `<p class="gx-meta">Answering in Deep mode with ${esc(modelName)} and your API key; the query plans run in this browser.</p>${line ? `<p class="gx-meta">${esc(line)}</p>` : ""}
       <button type="button" class="gx-btn gx-btn-tiny" id="answer-now"${answerNow ? " disabled" : ""} title="Stop running plans and answer from the rows returned so far">${answerNow ? "Answering from the rows so far…" : "Answer now"}</button>`);
     const b = $("answer-now");
     if (b) b.onclick = () => { answerNow = true; b.disabled = true; b.textContent = "Answering from the rows so far…"; };

@@ -309,7 +309,7 @@ def test_the_site_publishes_the_leaderboard_with_how_it_scores(built):
 def test_a_readers_own_key_runs_unlimited_reads_the_conversation_from_the_cache_and_may_be_asked_to_answer_now():
     js = (REPO / "site" / "explorer.js").read_text(encoding="utf-8")
     loop = js[js.index("async function modelLoop("):js.index("const OWN_OUTPUT")]
-    ask = js[js.index("async function askOwnKey("):js.index("const ANSWERED_EARLY")]
+    ask = js[js.index("async function askDeep("):js.index("const ANSWERED_EARLY")]
     # one loop for every provider and task; each turn moves the cache breakpoints to the newest results
     assert "markCache(messages);\n      const r = await claude(" in loop and "cache_control: { type: \"ephemeral\" }" in loop
     assert ".slice(-2)" in js[js.index("function markCache("):js.index("function markCache(") + 400]
@@ -321,6 +321,30 @@ def test_a_readers_own_key_runs_unlimited_reads_the_conversation_from_the_cache_
     assert loop.count("if (out.stopped) results.push({ type: \"text\", text: wrapUp });") == 1
     assert "messages.push({ role: \"user\", content: wrapUp })" in loop and loop.count("!calls.length || last") == 1
     assert 'id="answer-now"' in ask and "stopNow: () => answerNow" in ask and "await modelLoop(" in ask
+
+
+def test_a_readers_own_key_asks_in_the_fixed_loop_and_deep_mode_is_opt_in():
+    js = (REPO / "site" / "explorer.js").read_text(encoding="utf-8")
+    fast = js[js.index("async function askOwnKey("):js.index("async function askDeep(")]
+    plain = js[js.index("async function plainReply("):js.index("async function askOwnKey(")]
+    deep = js[js.index("async function askDeep("):js.index("const ANSWERED_EARLY")]
+    # the steps of scale ask run in the worker (the toolkit's ask_step); the provider gets plain requests, no tools
+    assert 'scale("ask_step", { question })' in fast and 'scale("ask_step", { state: st, reply })' in fast
+    assert "plainReply(provider, model, r.messages, use)" in fast
+    assert not re.search(r"skillText|OWN_TOOLS|WORKING_HERE|modelLoop", fast) and "tools" not in plain
+    assert "await claude(" in plain and "await chat(provider" in plain
+    # the egress gate runs before the first step and again before every request to the provider
+    assert fast.index("try { check(); } catch (err) { return egressCard(") < fast.index('scale("ask_step"')
+    assert fast.index("check();                                            // egress") < fast.index("await plainReply(")
+    # the card shows each plan's attempt, the answer with its citations (the records the plan returned) and the calls
+    assert "seen: new Set(out.records || [])" in fast and "out.attempts.map(" in fast and "model call" in fast
+    # Deep: the skill's tool loop, reached only when the reader asks for it
+    assert "if (deep) return askDeep(question);" in fast and "askOwnKey(q);" in js
+    assert "await modelLoop(" in deep and "OWN_TOOLS" in deep and "skillText + WORKING_HERE" in deep
+    card = js[js.index("function answerCard("):js.index("// ---", js.index("function answerCard("))]
+    assert 'id="answer-deep"' in card and "{ deep: true }" in card
+    tip = js[js.index("const DEEP_TIP"):js.index("async function plainReply(")]
+    assert "Slower" in tip and "discovery, exhaustive lists and proposals" in tip
 
 
 def test_a_readers_own_key_curates_a_pdf_in_the_browser_with_the_services_tools():

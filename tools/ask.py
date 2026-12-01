@@ -20,9 +20,15 @@ The model never calls a tool. Code does the reading and the checking; the model 
    filled.
 
 So a question costs at most ``2 + max_revisions + 1`` model calls. ``model`` is any callable ``messages -> text`` (a list
-of ``{"role", "content"}``, the first one the system's); :func:`messages_client` is the default one. A graph whose records
-are not public reaches the model only when the egress gate approves the endpoint (:mod:`scale.egress`); otherwise
-nothing is sent and the gate's message is raised."""
+of ``{"role", "content"}``, the first one the system's). :func:`messages_client` is the command line's default, and the
+only code here that needs a model package (imported when it is called); the toolkit and the explorer need none. A
+graph whose records are not public reaches the model only when the egress gate approves the endpoint
+(:mod:`scale.egress`); otherwise nothing is sent and the gate's message is raised.
+
+The loop is also a set of model-free steps (:func:`prepare`, :func:`run_plan`, :func:`finish`, or :func:`step` for
+either of the last two) for a caller that calls its own model: the explorer page drives them in its worker (the toolkit
+tool ``scale_ask_step``) and calls the reader's provider from the browser between them. :func:`ask` runs the same
+steps, so both give the same answer for the same replies."""
 
 from __future__ import annotations
 
@@ -420,6 +426,28 @@ def compact_result(res: dict, rows: int = ROWS_SENT) -> dict:
     return out
 
 
+def _returned(res: dict) -> list[str]:
+    """The record ids a result returned (bound records, links and evidence owners of its rows, group keys): what an
+    answer may cite as returned while it was written."""
+    seen: set[str] = set()
+
+    def add(x: Any) -> None:
+        x = x.get("record") if isinstance(x, dict) else x
+        if isinstance(x, str):
+            seen.add(x.split("#")[0])
+    for r in res.get("rows") or []:
+        for b in (r.get("bound") or {}).values():
+            add(b)
+        for lk in r.get("links") or []:
+            add(lk)
+        for e in r.get("evidence") or []:
+            add(e.get("record"))
+    for g in res.get("groups") or []:
+        for v in (g.get("key") or {}).values():
+            add(v)
+    return sorted(seen)
+
+
 def _rows(res: dict) -> int:
     if res.get("result_kind") == "groups":
         return len(res.get("groups") or [])
@@ -454,14 +482,15 @@ def _feedback(loaded: _Loaded, plan: Any, error: str | None, res: dict | None) -
     return "\n".join(parts) or "(no diagnostics)"
 
 
-def _searched(plan: Any, search: dict, res: dict | None) -> str:
-    """The section saying what was searched: the plan as it ran and the evidence search."""
+def _searched(plan: Any, ctx: dict, ran: dict | None) -> str:
+    """The section saying what was searched: the plan as it ran (``ran``: its status, rows and row count) and the
+    evidence search (``ctx``: its route and how many passages it returned)."""
     lines = ["", "**What was searched.**", "", "The query plan, run by SCALE's executor"
-             + ((f" (status {res.get('status')}; {min(_rows(res), ROWS_SENT)} of {res.get('row_count')} rows shown to "
-                 "the answer writer)" if _rows(res) else f" (status {res.get('status')}; no rows)")
-                if res else " (it did not run)") + ":", "", "```json", json.dumps(plan, ensure_ascii=False, indent=1),
-             "```", "", f"The evidence search for the question (search: {search['search']}) returned "
-             f"{len(search['hits'])} passages, given to the plan writer as context."]
+             + ((f" (status {ran['status']}; {min(ran['rows'], ROWS_SENT)} of {ran['row_count']} rows shown to "
+                 "the answer writer)" if ran["rows"] else f" (status {ran['status']}; no rows)")
+                if ran else " (it did not run)") + ":", "", "```json", json.dumps(plan, ensure_ascii=False, indent=1),
+             "```", "", f"The evidence search for the question (search: {ctx['search']}) returned "
+             f"{ctx['search_hits']} passages, given to the plan writer as context."]
     return "\n".join(lines) + "\n"
 
 
@@ -506,28 +535,223 @@ def messages_client(model: str = DEFAULT_MODEL, *, max_tokens: int = 16000, effo
     return call
 
 
-# ------------------------------------------------------------------------------------------------------------- the loop
-def ask(doc_or_path: Any, question: str, model: Model | str | None = None, *, max_revisions: int = 2,
-        k: int = SEARCH_K, toolkit=None, egress=None) -> dict:
-    """Answer ``question`` from one graph (a document, a file or a folder of parts) in a fixed loop (module docstring).
-    ``model`` is a callable ``messages -> text``, or a model id for :func:`messages_client`. ``egress`` (default: the
-    model's endpoint and the policy from the environment or the graph's data repository) is checked before any model
-    call, and so is the toolkit's own gate."""
+# ------------------------------------------------------------------------------------------------------------ the steps
+# The loop as steps a caller drives with its own model (an explorer page calling the reader's provider, an agent): each
+# step is code only and takes the model's last reply. ``prepare`` returns the first messages; ``run_plan`` and
+# ``finish`` (or ``step``, which picks one by the state's stage) take the reply to those messages and return the next
+# messages, or ``done`` with the result ``ask`` returns. The state is plain JSON, so it can cross a process or a web
+# worker; the graph is given again at each step (a path is read once, through the toolkit's cache).
+def _loaded(tk, doc_or_path: Any) -> _Loaded:
+    return doc_or_path if isinstance(doc_or_path, _Loaded) else _Loaded(tk, doc_or_path)
+
+
+def _kit(toolkit):
+    if toolkit is not None:
+        return toolkit
     from .api import ScaleToolkit
-    from .egress import EgressGate
+    return ScaleToolkit()
+
+
+def _lap(state: dict, name: str, t: float) -> float:
+    now = time.perf_counter()
+    state["timings"][name] = round(state["timings"].get(name, 0.0) + now - t, 3)
+    return now
+
+
+def _check_args(question: Any, max_revisions: Any) -> None:
     if not isinstance(question, str) or not question.strip():
         raise ScaleError("ask a question")
     if isinstance(max_revisions, bool) or not isinstance(max_revisions, int) or not 0 <= max_revisions <= 5:
         raise ScaleError("max_revisions is a whole number from 0 to 5")
+
+
+def prepare(doc_or_path: Any, question: str, *, max_revisions: int = 2, k: int = SEARCH_K, toolkit=None) -> dict:
+    """Step 1, code only: the question's context (search hits, schema digest, worked plans) and the plan prompt.
+    Returns ``{"state", "messages"}``: send ``messages`` to the model and give its reply to :func:`run_plan`."""
+    _check_args(question, max_revisions)
+    t = time.perf_counter()
+    state: dict[str, Any] = {"stage": "plan", "question": question, "max_revisions": max_revisions, "timings": {},
+                             "model_calls": 0}
+    loaded = _loaded(_kit(toolkit), doc_or_path)
+    t = _lap(state, "load", t)
+    ctx = {"search": search_hits(loaded, question, k), "digest": schema_digest(loaded),
+           "worked_plans": worked_plans(loaded, question)}
+    state["context"] = {"search": ctx["search"]["search"], "search_hits": len(ctx["search"]["hits"]),
+                        "worked_plans": [w["from"] for w in ctx["worked_plans"]]}
+    state["conv"] = [{"role": "system", "content": PLAN_SYSTEM}, {"role": "user", "content": _plan_prompt(question, ctx)}]
+    state.update(attempts=[], plan=None, tried=None, ran=None)
+    _lap(state, "context", t)
+    return {"state": state, "messages": state["conv"]}
+
+
+def _expect(state: Any, stage: str) -> dict:
+    if not isinstance(state, dict) or state.get("stage") != stage:
+        have = state.get("stage") if isinstance(state, dict) else None
+        raise ScaleError(f"this step takes a state at stage {stage!r}, not {have!r}")
+    return copy.deepcopy(state)
+
+
+def run_plan(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict:
+    """Step 2, code only: read the plan in the model's ``reply`` and run it on the graph. Returns the revision prompt
+    (with ``scale graph explain``'s feedback) while revisions are left and the plan failed or returned no rows; the
+    answer prompt when it returned rows; else ``done`` with the result (an absence written by code, or unanswered)."""
+    state = _expect(state, "plan")
+    t = time.perf_counter()
+    loaded = _loaded(_kit(toolkit), doc_or_path)
+    t = _lap(state, "load", t)
+    state["model_calls"] += 1
+    state["conv"].append({"role": "assistant", "content": reply})
+    attempts, plan, question = state["attempts"], state["plan"], state["question"]
+    res, error, new, kept = None, None, None, False
+    try:
+        new = extract_json(reply)
+    except ScaleError as e:
+        error = f"{e}: write the plan as one JSON object"
+    if new is not None:
+        new.setdefault("question", question)
+        new.setdefault("evidence", True)
+        if attempts and new == plan and state["ran"] is not None:      # the same plan again: its empty result stands
+            attempts.append({"plan": new, "status": state["ran"]["status"], "rows": state["ran"]["rows"], "kept": True})
+            kept = True
+        else:
+            state["tried"] = new
+            try:
+                res = loaded.run(copy.deepcopy(new))
+            except ScaleError as e:
+                error = str(e)
+            except (KeyError, TypeError, ValueError) as e:        # a plan of a shape the executor cannot read
+                error = f"the plan cannot be read: {type(e).__name__} {e}"
+            if res is not None:                # a plan ran: its result is the answer's (a later plan that failed is listed)
+                state["plan"] = new
+                state["ran"] = {"status": res.get("status"), "rows": _rows(res), "row_count": res.get("row_count"),
+                                "access": res.get("access"), "records": _returned(res),
+                                "result": {k: v for k, v in compact_result(res, 0).items()
+                                           if k not in ("rows", "groups", "shown")}}
+    t = _lap(state, "run", t)
+    if not kept:
+        att: dict[str, Any] = {"plan": new, "status": "error" if error else res.get("status"),
+                               "rows": 0 if error else _rows(res)}
+        if error:
+            att["error"] = error
+        attempts.append(att)
+        if (error or not _rows(res)) and len(attempts) <= state["max_revisions"]:
+            fb = _feedback(loaded, new, error, None if error else res)
+            att["feedback"] = fb
+            _lap(state, "explain", t)
+            what = "could not be run" if error else f"returned no rows (status {res.get('status')})"
+            state["conv"].append({"role": "user", "content": REVISE.format(what=what, feedback=fb)})
+            return {"state": state, "messages": state["conv"]}
+    ran = state["ran"]
+    if ran is None:                                 # no plan ran: said so, nothing filled
+        md = ("No query plan written for the question ran on this graph, so it is not answered here. "
+              f"The last error: {attempts[-1].get('error') if attempts else 'none'}.\n")
+        return _done(state, "unanswered", md + _searched(state["tried"], state["context"], None), None, None)
+    if not ran["rows"]:                             # an absence: written by code, in the wording the routes allow
+        from . import answering
+        plan = state["plan"]
+        says = (f"Not found by these routes: the query plan matched no record of this graph (status "
+                f"{ran['status']}).")
+        claims = [{"kind": "absence", "wording": "not_found", "says": says,
+                   "retrieve": {"routes": [{"name": "plan", "plan": plan, "key": _root_key(plan)}],
+                                "intent": {"answer_kind": "absence"}}}]
+        lead = "The plan found no record in this graph that answers the question as asked."
+        limits = ("An absence in this graph is not an absence in the literature; the plan and the evidence search that "
+                  "ran are listed below, and a differently worded question may find records they did not.")
+        rendered = answering.render_answer(loaded.doc, claims, lead, limits, spec=loaded.spec, search=loaded.search,
+                                           graph=loaded.graph, evidence_index=loaded.index())
+        _lap(state, "check", t)
+        return _done(state, "absence", rendered["markdown"] + _searched(plan, state["context"], ran),
+                     {"lead": lead, "claims": claims, "limits": limits}, rendered.get("check"))
+    shown = compact_result(res)                     # the answer, from the returned rows only
+    state["stage"], state["repaired"] = "answer", False
+    state["answer_conv"] = [
+        {"role": "system", "content": ANSWER_SYSTEM},
+        {"role": "user", "content": f"Question: {question}\n\nThe plan that ran:\n```json\n{_dump(state['plan'])}\n```\n\n"
+                                    f"Its result (first {shown['shown']} of {_rows(res)} "
+                                    f"{shown['result_kind']}):\n```json\n{_dump(shown)}\n```"}]
+    return {"state": state, "messages": state["answer_conv"]}
+
+
+def finish(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict:
+    """Step 3, code only: render the answer's typed claims in the model's ``reply`` and check them against the graph.
+    Returns ``done`` with the result, or, once, the repair prompt listing the check's failures."""
+    from . import answering
+    state = _expect(state, "answer")
+    t = time.perf_counter()
+    loaded = _loaded(_kit(toolkit), doc_or_path)
+    t = _lap(state, "load", t)
+    state["model_calls"] += 1
+    state["answer_conv"].append({"role": "assistant", "content": reply})
+    plan = state["plan"]
+    spec, rendered, check, failures = None, None, None, []
+    try:
+        spec = extract_json(reply)
+        claims = spec.get("claims")
+        if not isinstance(claims, list) or not claims or not isinstance(spec.get("lead"), str):
+            raise ScaleError("the answer is {lead, claims (a non-empty list), limits}")
+        claims = [({**c, "plan": plan} if isinstance(c, dict) and c.get("kind") == "count"
+                   and c.get("plan") in (None, "final") else c) for c in claims]
+        spec["claims"] = claims
+        rendered = answering.render_answer(loaded.doc, claims, spec["lead"], spec.get("limits"), spec=loaded.spec,
+                                           search=loaded.search, graph=loaded.graph, evidence_index=loaded.index())
+        check = rendered.get("check")
+        if not (check and check.get("passes")):
+            failures = [f"claim {f['index']} ({f['kind']}): {'; '.join(f.get('reasons') or [])}"
+                        for f in (check or {}).get("failures") or []]
+            for k_, v in ((check or {}).get("own_words") or {}).items():
+                if v:
+                    failures.append(f"{k_.replace('_', ' ')} in the lead or limits: {_dump(v)}")
+    except ScaleError as e:
+        failures = [str(e)]
+    _lap(state, "check", t)
+    passes = bool(check and check.get("passes"))
+    if not passes and not state["repaired"]:       # at most one repair
+        state["repaired"] = True
+        state["answer_conv"].append({"role": "user", "content": REPAIR.format(failures="\n".join(f"- {x}" for x in failures))})
+        return {"state": state, "messages": state["answer_conv"]}
+    md = rendered["markdown"] if rendered else "The answer could not be written from its claims.\n"
+    if not passes:
+        md = "> The code check of this answer did not pass: read its claims against the rows before using it.\n\n" + md
+    return _done(state, "answered", md + _searched(plan, state["context"], state["ran"]), spec, check)
+
+
+def step(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict:
+    """The next step for the state's stage: :func:`run_plan` for a plan, :func:`finish` for an answer."""
+    stage = state.get("stage") if isinstance(state, dict) else None
+    if stage == "plan":
+        return run_plan(doc_or_path, state, reply, toolkit=toolkit)
+    if stage == "answer":
+        return finish(doc_or_path, state, reply, toolkit=toolkit)
+    raise ScaleError(f"no step follows a state at stage {stage!r}: start with prepare")
+
+
+def _done(state: dict, kind: str, answer: str, spec: Any, check: Any) -> dict:
+    ran = state["ran"]
+    out: dict[str, Any] = {"question": state["question"], "plan": state["plan"] if ran else state["tried"],
+                           "attempts": state["attempts"], "search": state["context"]["search"],
+                           "context": {"search_hits": state["context"]["search_hits"],
+                                       "worked_plans": state["context"]["worked_plans"]}}
+    if ran:
+        out["result"] = ran["result"]
+    out.update(answer_kind=kind, answer=answer, spec=spec, check=check, model_calls=state["model_calls"],
+               max_model_calls=2 + state["max_revisions"] + 1, timings=dict(state["timings"]),
+               access=ran["access"] if ran else None, records=ran["records"] if ran else [])
+    state["stage"] = "done"
+    return {"state": state, "done": True, "result": out}
+
+
+# ------------------------------------------------------------------------------------------------------------- the loop
+def ask(doc_or_path: Any, question: str, model: Model | str | None = None, *, max_revisions: int = 2,
+        k: int = SEARCH_K, toolkit=None, egress=None) -> dict:
+    """Answer ``question`` from one graph (a document, a file or a folder of parts) in a fixed loop (module docstring):
+    :func:`prepare`, then :func:`step` with each reply of ``model`` until done. ``model`` is a callable ``messages ->
+    text``, or a model id for :func:`messages_client` (the command line's convenience; nothing else needs a model
+    package). ``egress`` (default: the model's endpoint and the policy from the environment or the graph's data
+    repository) is checked before any model call, and so is the toolkit's own gate."""
+    from .egress import EgressGate
+    _check_args(question, max_revisions)
     t0 = time.perf_counter()
-    timings: dict[str, float] = {}
-
-    def lap(name: str, t: float) -> float:
-        now = time.perf_counter()
-        timings[name] = round(timings.get(name, 0.0) + now - t, 3)
-        return now
-
-    tk = toolkit or ScaleToolkit()
+    tk = _kit(toolkit)
     loaded = _Loaded(tk, doc_or_path)
     endpoint = getattr(model, "endpoint", None) or (DEFAULT_ENDPOINT if not callable(model) else None)
     # before anything leaves for a model: the gate of the model's own endpoint (the default client's, else
@@ -536,142 +760,21 @@ def ask(doc_or_path: Any, question: str, model: Model | str | None = None, *, ma
         gate.check(loaded.doc, "the graph asked about", loaded.where)
     if model is None or isinstance(model, str):
         model = messages_client(model or DEFAULT_MODEL)
-    t = lap("load", t0)
-
-    ctx = {"search": search_hits(loaded, question, k), "digest": schema_digest(loaded),
-           "worked_plans": worked_plans(loaded, question)}
-    t = lap("context", t)
-
-    calls = 0
-
-    def call(messages: list[dict]) -> str:
-        nonlocal calls, t
-        calls += 1
+    load = time.perf_counter() - t0
+    r = prepare(loaded, question, max_revisions=max_revisions, k=k, toolkit=tk)
+    spent = 0.0
+    while not r.get("done"):
         s = time.perf_counter()
-        out = model(messages)
-        t = lap("model", s)
-        return out
-
-    conv = [{"role": "system", "content": PLAN_SYSTEM}, {"role": "user", "content": _plan_prompt(question, ctx)}]
-    attempts: list[dict] = []
-    plan: Any = None                    # the last plan that ran, and its result
-    res: dict | None = None
-    tried: Any = None                   # the last plan written
-    for i in range(max_revisions + 1):
-        reply = call(conv)
-        conv.append({"role": "assistant", "content": reply})
-        error = None
-        try:
-            new = extract_json(reply)
-        except ScaleError as e:
-            new, error = None, f"{e}: write the plan as one JSON object"
-        if new is not None:
-            new.setdefault("question", question)
-            new.setdefault("evidence", True)
-            if attempts and new == plan and res is not None:      # the same plan again: its empty result stands
-                attempts.append({"plan": new, "status": res.get("status"), "rows": _rows(res), "kept": True})
-                break
-            tried = new
-            try:
-                res, plan = loaded.run(copy.deepcopy(new)), new
-            except ScaleError as e:
-                error = str(e)
-            except (KeyError, TypeError, ValueError) as e:        # a plan of a shape the executor cannot read
-                error = f"the plan cannot be read: {type(e).__name__} {e}"
-        t = lap("run", t)
-        att: dict[str, Any] = {"plan": new, "status": "error" if error else res.get("status"),
-                               "rows": 0 if error else _rows(res)}
-        if error:
-            att["error"] = error
-        attempts.append(att)
-        if not error and _rows(res):
-            break
-        if i == max_revisions:
-            break
-        fb = _feedback(loaded, new, error, None if error else res)
-        att["feedback"] = fb
-        t = lap("explain", t)
-        what = "could not be run" if error else f"returned no rows (status {res.get('status')})"
-        conv.append({"role": "user", "content": REVISE.format(what=what, feedback=fb)})
-
-    ran = res is not None               # a plan ran: its result is the answer's (a later plan that failed is listed)
-    out: dict[str, Any] = {"question": question, "plan": plan if ran else tried, "attempts": attempts, "search": ctx["search"]["search"],
-                           "context": {"search_hits": len(ctx["search"]["hits"]),
-                                       "worked_plans": [w["from"] for w in ctx["worked_plans"]]}}
-    if ran:
-        out["result"] = {k: v for k, v in compact_result(res, 0).items() if k not in ("rows", "groups", "shown")}
-
-    from . import answering
-    ix = loaded.index()
-    if not ran:                                     # no plan ran: said so, nothing filled
-        out["answer_kind"] = "unanswered"
-        md = ("No query plan written for the question ran on this graph, so it is not answered here. "
-              f"The last error: {attempts[-1].get('error') if attempts else 'none'}.\n")
-        out.update(answer=md + _searched(tried, ctx["search"], None), spec=None, check=None)
-    elif not _rows(res):                            # an absence: written by code, in the wording the routes allow
-        out["answer_kind"] = "absence"
-        says = (f"Not found by these routes: the query plan matched no record of this graph (status "
-                f"{res.get('status')}).")
-        claims = [{"kind": "absence", "wording": "not_found", "says": says,
-                   "retrieve": {"routes": [{"name": "plan", "plan": plan, "key": _root_key(plan)}],
-                                "intent": {"answer_kind": "absence"}}}]
-        lead = "The plan found no record in this graph that answers the question as asked."
-        limits = ("An absence in this graph is not an absence in the literature; the plan and the evidence search that "
-                  "ran are listed below, and a differently worded question may find records they did not.")
-        spec = {"lead": lead, "claims": claims, "limits": limits}
-        rendered = answering.render_answer(loaded.doc, claims, lead, limits, spec=loaded.spec, search=loaded.search,
-                                           graph=loaded.graph, evidence_index=ix)
-        out.update(answer=rendered["markdown"] + _searched(plan, ctx["search"], res), spec=spec,
-                   check=rendered.get("check"))
-    else:                                           # the answer, from the returned rows only
-        out["answer_kind"] = "answered"
-        shown = compact_result(res)
-        conv2 = [{"role": "system", "content": ANSWER_SYSTEM},
-                 {"role": "user", "content": f"Question: {question}\n\nThe plan that ran:\n```json\n{_dump(plan)}\n```\n\n"
-                                             f"Its result (first {shown['shown']} of {_rows(res)} "
-                                             f"{shown['result_kind']}):\n```json\n{_dump(shown)}\n```"}]
-        spec, rendered, check = None, None, None
-        for attempt in range(2):                    # the answer, then at most one repair
-            reply = call(conv2)
-            conv2.append({"role": "assistant", "content": reply})
-            failures: list[str] = []
-            try:
-                spec = extract_json(reply)
-                claims = spec.get("claims")
-                if not isinstance(claims, list) or not claims or not isinstance(spec.get("lead"), str):
-                    raise ScaleError("the answer is {lead, claims (a non-empty list), limits}")
-                claims = [({**c, "plan": plan} if isinstance(c, dict) and c.get("kind") == "count"
-                           and c.get("plan") in (None, "final") else c) for c in claims]
-                spec["claims"] = claims
-                rendered = answering.render_answer(loaded.doc, claims, spec["lead"], spec.get("limits"),
-                                                   spec=loaded.spec, search=loaded.search, graph=loaded.graph,
-                                                   evidence_index=ix)
-                check = rendered.get("check")
-                if check and check.get("passes"):
-                    break
-                failures = [f"claim {f['index']} ({f['kind']}): {'; '.join(f.get('reasons') or [])}"
-                            for f in (check or {}).get("failures") or []]
-                for k_, v in ((check or {}).get("own_words") or {}).items():
-                    if v:
-                        failures.append(f"{k_.replace('_', ' ')} in the lead or limits: {_dump(v)}")
-            except ScaleError as e:
-                failures = [str(e)]
-            t = lap("check", t)
-            if attempt == 0:
-                conv2.append({"role": "user", "content": REPAIR.format(failures="\n".join(f"- {x}" for x in failures))})
-        t = lap("check", t)
-        md = rendered["markdown"] if rendered else "The answer could not be written from its claims.\n"
-        if not (check and check.get("passes")):
-            md = ("> The code check of this answer did not pass: read its claims against the rows before using it.\n\n"
-                  + md)
-        out.update(answer=md + _searched(plan, ctx["search"], res), spec=spec, check=check)
-    out["model_calls"] = calls
-    out["max_model_calls"] = 2 + max_revisions + 1
+        reply = model(r["messages"])
+        spent += time.perf_counter() - s
+        r = step(loaded, r["state"], reply, toolkit=tk)
+    out = r["result"]
+    timings = out["timings"]
+    timings["load"] = round(timings.get("load", 0.0) + load, 3)
+    timings["model"] = round(spent, 3)
     timings["total"] = round(time.perf_counter() - t0, 3)
-    out["timings"] = timings
-    out["access"] = (res or {}).get("access") if ran else None
     return out
 
 
-__all__ = ["ask", "context", "messages_client", "compact_result", "extract_json", "schema_digest", "search_hits",
-           "worked_plans", "DEFAULT_MODEL"]
+__all__ = ["ask", "prepare", "run_plan", "finish", "step", "context", "messages_client", "compact_result",
+           "extract_json", "schema_digest", "search_hits", "worked_plans", "DEFAULT_MODEL"]
