@@ -133,6 +133,7 @@ def _skill_body(repo: Path, name: str) -> str:
 PROPOSE_FROM, PROPOSE_TO = "6. **Propose", "7. **Present"
 LAYOUT_FROM, LAYOUT_TO = "   **A proposal's layout", "8. **Route failures"
 ROUTE_FROM, ROUTE_TO = "8. **Route failures", "## Rules"
+FAST_FROM, FAST_TO = "## Fast path: scale ask", "## Procedure"      # a command-line route too: not the page's
 
 
 def _cut(text: str, start: str, end: str) -> tuple[str, str]:
@@ -148,6 +149,7 @@ def answering_parts(skill: str) -> tuple[str, str]:
     text, propose = _cut(skill, PROPOSE_FROM, PROPOSE_TO)
     text, layout_ = _cut(text, LAYOUT_FROM, LAYOUT_TO)
     text, _ = _cut(text, ROUTE_FROM, ROUTE_TO)
+    text, _ = _cut(text, FAST_FROM, FAST_TO)
     pointer = ("6. **Propose, when the question asks what to do** (how to make a material, how to run a test): first call "
                "the proposal_procedure tool and follow the procedure it returns.\n")
     text = text.replace("\n" + PROPOSE_TO, "\n" + pointer + PROPOSE_TO, 1)

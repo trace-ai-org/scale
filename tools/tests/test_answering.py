@@ -462,3 +462,95 @@ def test_a_sources_own_year_is_cited_to_its_bibliographic_record(doc, spec):  # 
     res = answering.check_answer(doc, spec, [c, {**c, "value": {"value": 1928}}])
     assert verdicts(res) == ["pass", "fail"]
     assert res["claims"][0]["cite"] == [{"source": S1, "locator": answering.SOURCE_RECORD}]
+
+
+# ------------------------------------------------------------------------------------------ the cited form
+LONG = "Production of methanol and other carbon compounds by the catalytic hydrogenation of the oxides of carbon"
+CITED_DOC = {"graph": {}, "nodes": [
+    {"id": "ex:c/src/patent", "label": "Source", "props": {"title": "Catalyst for synthetic-methanol production",
+                                                           "year": 1927, "doi": "10.1000/xyz.1"}},
+    {"id": "ex:c/src/long", "label": "Source", "props": {"title": LONG, "year": 1932,
+                                                         "url": "https://example.org/long"}},
+    {"id": "ex:c/src/bare", "label": "Source", "props": {"name": "A report", "published_on": "1950-02-01"}},
+    {"id": "ex:c/cat/fe", "label": "Catalyst", "props": {"name": "iron oxide"}},
+    {"id": "ex:c/cat/ni", "label": "Catalyst", "props": {"name": "nickel oxide"}}], "links": []}
+P1 = {"source": "ex:c/src/patent", "locator": "p. 1"}
+P2 = {"source": "ex:c/src/patent", "locator": "p. 2"}
+L2 = {"source": "ex:c/src/long", "locator": "p. 2"}
+B3 = {"source": "ex:c/src/bare", "locator": "Table 3"}
+
+
+def _val(rec, cite, says=None, **kw):
+    return {"kind": "value", "record": rec, "path": "activity", "value": {"status": "reported", "as_reported": "inactive"},
+            "cite": cite, **({"says": says} if says else {}), **kw}
+
+
+def test_the_cited_form_numbers_citations_by_first_use():
+    claims = [_val("ex:c/cat/fe", [L2, P1], "The 1932 source recommends avoiding iron."),
+              _val("ex:c/cat/ni", [P1, P2], "The 1927 patent says nickel oxide gave only methane."),
+              _val("ex:c/cat/fe", [B3, L2], "A report names it too.")]
+    r = answering.render_answer(CITED_DOC, claims, "Iron and nickel oxides were reported inactive.", style="cited",
+                                lead_claims=[1])
+    c = r["cited"]
+    # the lead takes claim 1's citations first, so the patent's p. 1 is [1]; then the bullets in order
+    assert c["lead"]["cites"] == [1, 2]
+    assert [p["cites"] for p in c["points"]] == [[3, 1], [1, 2], [4, 3]]
+    # the same source at two locators has two numbers; each distinct (source, locator) one
+    assert [(s["n"], s["source"], s["locator"]) for s in c["sources"]] == [
+        (1, "ex:c/src/patent", "p. 1"), (2, "ex:c/src/patent", "p. 2"), (3, "ex:c/src/long", "p. 2"),
+        (4, "ex:c/src/bare", "Table 3")]
+    md = r["markdown"]
+    assert md.startswith("Iron and nickel oxides were reported inactive. [1, 2]\n\n")
+    assert "- The 1932 source recommends avoiding iron. [3, 1]\n" in md
+    assert "\n1. Catalyst for synthetic-methanol production (1927), p. 1 [↗](https://doi.org/10.1000/xyz.1)\n" in md
+    assert "\n2. Catalyst for synthetic-methanol production (1927), p. 2 [↗](https://doi.org/10.1000/xyz.1)\n" in md
+
+
+def test_the_cited_form_links_truncates_and_dates_sources():
+    claims = [_val("ex:c/cat/fe", [L2]), _val("ex:c/cat/ni", [B3])]
+    c = answering.cited_answer(CITED_DOC, claims, "Lead.")
+    long, bare = c["sources"]
+    assert long["url"] == "https://example.org/long" and bare["url"] is None and bare["year"] == "1950"
+    assert long["title"].endswith(" …") and len(long["title"]) <= answering.TITLE_CHARS + 1
+    assert LONG.startswith(long["title"][:-2]) and not long["title"][:-2].endswith(" ")
+    md = answering.cited_markdown(c)
+    assert "2. A report (1950), Table 3\n" in md                     # no link when the source records none
+    assert c["points"][0]["text"] == "iron oxide: activity inactive."   # a claim without says: written from its value
+    assert answering.source_link({"doi": "https://doi.org/10.5/a"}) == "https://doi.org/10.5/a"
+    assert answering.source_link({"url": "javascript:alert(1)"}) is None
+
+
+def test_the_cited_form_states_the_results_counts_in_the_limits_line():
+    res = {"status": "answered", "row_count": 20, "rows": [], "excluded": [],
+           "coverage": {"excluded": {"total": 0}, "missing_context": {"total": 60}}, "missing_context": [{}] * 3}
+    c = answering.cited_answer(CITED_DOC, [_val("ex:c/cat/fe", [P1], "x.")], "Lead.",
+                               'The conditions are reported only as "normal conditions".', result=res)
+    assert c["limits"]["line"] == "answered; 20 rows returned; no candidates excluded; 60 fields missing"
+    assert c["limits"]["full"] == ('answered; 20 rows returned; no candidates excluded; 60 fields missing. The '
+                                   'conditions are reported only as "normal conditions"; an absence is an absence in '
+                                   'this graph, not in the literature.')
+    one = answering.limits_line({"status": "answered", "rows": 1, "excluded": 1, "missing": 1})
+    assert one == "answered; 1 row returned; 1 candidate excluded; 1 field missing"
+    # no result: no counts, and the reminder still
+    bare = answering.cited_answer(CITED_DOC, [_val("ex:c/cat/fe", [P1], "x.")], "Lead.")
+    assert bare["limits"]["full"] == "An absence is an absence in this graph, not in the literature."
+
+
+def test_the_cited_form_of_an_absence_and_of_points_and_own_work():
+    absent = [{"kind": "absence", "wording": "not_found", "says": "Not found by these routes.",
+               "retrieve": {"routes": []}}]
+    c = answering.cited_answer(CITED_DOC, absent, "Not found by these routes: the plan matched no record.",
+                               result={"status": "no_matching_record", "row_count": 0})
+    assert c["form"] == "absence" and c["points"] == [] and c["sources"] == [] and c["lead"]["cites"] == []
+    md = answering.cited_markdown({**c, "how": {"depth": "fast", "model_calls": 2, "plan": {"match": {}}}})
+    assert "<details open><summary>How it was answered</summary>" in md and "\n1. " not in md
+    # claims sharing a point make one bullet; an own computation is apart and labelled
+    claims = [_val("ex:c/cat/fe", [P1], "Iron oxide was inactive.", point=1),
+              _val("ex:c/cat/ni", [L2], "So was nickel oxide.", point=1),
+              {"kind": "own", "text": "Two oxides in all", "note": "counted from the rows"}]
+    c = answering.cited_answer(CITED_DOC, claims, "Lead.")
+    assert [(p["text"], p["cites"]) for p in c["points"]] == [("Iron oxide was inactive. So was nickel oxide.", [1, 2])]
+    md = answering.cited_markdown(c)
+    assert "My own computation, not the sources': Two oxides in all (counted from the rows)" in md
+    with pytest.raises(ScaleError, match="style is table or cited"):
+        answering.render_answer(CITED_DOC, claims, "Lead.", style="prose")

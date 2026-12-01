@@ -88,6 +88,17 @@ code, pre { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
   display: inline-grid; place-items: center; cursor: pointer; flex-shrink: 0; }
 .gx-search-submit:hover { background: var(--hover); }
 
+/* answer depth: a three-stop slider beside the question box (Fast, Thorough, Deep) */
+.gx-depth { display: flex; flex-direction: column; justify-content: center; gap: 1px; width: 168px; flex-shrink: 0; height: 40px; }
+.gx-depth-input { width: 100%; margin: 0; height: 16px; accent-color: var(--link-ink); background: transparent; cursor: pointer; }
+.gx-depth-input:focus-visible { outline: 2px solid var(--link-ink); outline-offset: 2px; border-radius: 4px; }
+.gx-depth-labels { display: flex; justify-content: space-between; }
+.gx-depth-stop { border: 0; background: none; padding: 0 2px; font: inherit; font-size: 11px; line-height: 14px; color: var(--muted);
+  cursor: pointer; }
+.gx-depth-stop:hover { color: var(--fg); }
+.gx-depth-stop.is-on { color: var(--fg); font-weight: 600; }
+@media (max-width: 720px) { .gx-depth { width: 132px; } }
+
 /* three columns */
 .gx-grid { flex: 1; min-height: 0; position: relative; display: grid;
   grid-template-columns: var(--rail-w, 280px) minmax(0, 1fr) var(--inspector-w, 300px); }
@@ -194,18 +205,17 @@ body[data-resizing] { cursor: col-resize; user-select: none; }
 .gx-hint { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); padding: 5px 13px; background: rgba(0, 0, 0, 0.55); color: #f6f6f6;
   border-radius: 999px; font-size: 11.5px; letter-spacing: .02em; pointer-events: none; white-space: nowrap; max-width: 94%; overflow: hidden; text-overflow: ellipsis; }
 
-/* the answer card */
-.gx-card { position: absolute; left: 16px; bottom: 56px; width: min(760px, calc(100% - 32px)); max-height: calc(100% - 140px); display: flex; flex-direction: column;
-  background: rgb(15, 18, 28); color: #f4f4f6; border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.08); z-index: 6; overflow: hidden; font-size: 12.5px; }
+/* the answer card: over the graphs panel (its width at first), never over the graph; drag its right edge to resize */
+.gx-card { position: absolute; left: 0; top: 0; bottom: 0; width: var(--card-w, var(--rail-w, 280px));
+  min-width: 240px; max-width: calc(100% - 160px); display: flex; flex-direction: column;
+  background: rgb(15, 18, 28); color: #f4f4f6; box-shadow: 4px 0 18px rgba(0, 0, 0, 0.25);
+  border-right: 1px solid rgba(255, 255, 255, 0.08); z-index: 20; overflow: hidden; font-size: 12.5px; }
 .gx-card.collapsed .gx-card-body { display: none; }
-.gx-card.collapsed { height: auto !important; }
-.gx-card.sized { max-height: none; }
-.gx-card.max { left: 16px !important; right: 16px; bottom: 56px; width: auto !important; height: calc(100% - 140px) !important; max-height: none; }
+.gx-card.collapsed { bottom: auto; }
+.gx-card.max { width: min(70%, 1100px) !important; }
 .gx-card.max .gx-card-grip { display: none; }
-/* drag the top-right corner to resize (the card is anchored at its bottom left) */
-.gx-card-grip { position: absolute; top: 0; right: 0; width: 16px; height: 16px; cursor: nesw-resize; z-index: 2;
-  background: linear-gradient(225deg, rgba(255, 255, 255, 0.35) 0 2px, transparent 2px 5px, rgba(255, 255, 255, 0.35) 5px 7px, transparent 7px); border-top-right-radius: 10px; }
+.gx-card-grip { position: absolute; top: 0; right: 0; bottom: 0; width: 7px; cursor: ew-resize; z-index: 2; touch-action: none; }
+.gx-card-grip:hover, .gx-card-grip.is-dragging { background: rgba(124, 199, 245, 0.45); }
 .gx-card-body table:not(.gx-rows) { border-collapse: collapse; width: 100%; margin: .5rem 0; font-size: 12px; display: block; overflow-x: auto; }
 .gx-card-body table:not(.gx-rows) th, .gx-card-body table:not(.gx-rows) td { border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding: 4px 8px;
   text-align: left; vertical-align: top; min-width: 7ch; }
@@ -291,7 +301,9 @@ body[data-resizing] { cursor: col-resize; user-select: none; }
   .gx-canvas { order: -1; height: 72vh; }
   .gx-actions { flex-wrap: wrap; }
   .gx-hint { display: none; }
-  .gx-card { left: 8px; right: 8px; width: auto; bottom: 8px; max-height: 72%; }
+  .gx-card { position: fixed; left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-width: none; max-height: 72%;
+    border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.08); }
+  .gx-card-grip { display: none; }
   .gx-show, #rail-collapse, #inspector-collapse, .gx-resizer { display: none !important; }
 }
 
@@ -438,6 +450,24 @@ button.gx-add-graph { width: 100%; font: inherit; color: inherit; cursor: pointe
 .gx-cite-warn { border-style: dashed; }
 .gx-cite-bad { color: #b42318; border-color: #f0b4ae; background: transparent; }
 .gx-checks-ok { color: var(--muted); }
+
+/* the cited form of an answer (scale ask): lead, bullets, Limits, numbered sources; data and how it was answered folded */
+.gx-cited-lead { font-size: 13px; line-height: 1.5; }
+.gx-cited-points { margin: .4rem 0; padding-left: 18px; line-height: 1.5; }
+.gx-cited-points li { margin: .25rem 0; }
+.gx-cnums { white-space: nowrap; color: #c9cbd3; }
+.gx-card-body a.gx-cnum { color: #7cc7f5; text-decoration: none; font-variant-numeric: tabular-nums; padding: 0 1px; border-radius: 3px; }
+.gx-card-body a.gx-cnum:hover, .gx-card-body a.gx-cnum:focus-visible { background: rgba(124, 199, 245, 0.18); }
+.gx-cited-limits, .gx-cited-own { color: #c9cbd3; line-height: 1.45; }
+.gx-cited-limits b, .gx-cited-own b { color: #f4f4f6; font-weight: 600; }
+.gx-cited-sources { margin: .5rem 0; padding-left: 22px; font-size: 12px; }
+.gx-cited-sources li { margin: 2px 0; padding: 1px 4px; border-radius: 4px; scroll-margin: 40px; }
+.gx-cited-sources li.is-hot, .gx-cited-sources li.is-picked { background: rgba(124, 199, 245, 0.16); }
+.gx-cited .gx-link-btn { display: inline; margin: 0; text-align: left; font: inherit; color: #7cc7f5; }
+.gx-cited .gx-cited-src { color: #f4f4f6; }
+.gx-card-body a.gx-cited-ext { text-decoration: none; margin-left: 2px; }
+.gx-cited-data table { font-size: 11.5px; }
+.gx-cited-second { overflow-wrap: anywhere; }
 
 /* Analyze: charts of the graph's numbers (and of a linked data file) over the canvas; the inspector stays beside it */
 .gx-analyze { position: absolute; inset: 54px 14px 14px 14px; z-index: 7; display: flex; flex-direction: column; background: var(--bg);

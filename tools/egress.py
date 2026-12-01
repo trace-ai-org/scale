@@ -10,7 +10,8 @@ sends to is named by whoever starts it (``$SCALE_EGRESS_ENDPOINT``, or the calle
 name, so it guards against accidents, not against a process that lies about where it sends.
 
 Where it is enforced: the agent tools served to a model (``scale mcp``, ``scale serve``, ``scale call``; a
-:class:`scale.api.ScaleToolkit` given a gate), the SCALE service's question loop (``service/scaleweb``) and, in the
+:class:`scale.api.ScaleToolkit` given a gate), ``scale ask`` (:mod:`scale.ask`, before its first model call), the SCALE
+service's question loop (``service/scaleweb``) and, in the
 browser, the graph explorer's own-key questions (``site/egress.js``).
 """
 

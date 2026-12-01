@@ -2533,6 +2533,7 @@ def _run(doc: dict, spec: dict, plan: dict, evidence_index=None, graph: Graph | 
         rows = own
 
     tq = plan.get("text")
+    search_route = None                 # which evidence search ran: hybrid (vectors and words) or keyword-only (no numpy)
     if tq:
         if evidence_index is None:
             raise ScaleError("a text query needs the evidence index (scale graph index)")
@@ -2562,6 +2563,7 @@ def _run(doc: dict, spec: dict, plan: dict, evidence_index=None, graph: Graph | 
                 scored.append((s, row))
         scored.sort(key=lambda x: (-x[0], x[1][root]))
         keyword_only = getattr(evidence_index, "keyword_only", False)
+        search_route = "keyword-only" if keyword_only else "hybrid"
         stages.append({"kind": "text", "rows_in": len(rows), "rows_out": len(scored), "hits": len(hits),
                        "k": tq.get("k", 500), "mode": "keyword" if keyword_only else tq.get("mode", "hybrid"),
                        **({"requested_mode": tq.get("mode", "hybrid")} if keyword_only and tq.get("mode", "hybrid") != "keyword" else {})})
@@ -3069,7 +3071,8 @@ def _run(doc: dict, spec: dict, plan: dict, evidence_index=None, graph: Graph | 
         out["comparison"] = {"mode": "scientific", "groups": groups}
     lim += _access_limitation(access, doc, as_of)
     return {**base, "status": status, "row_count": total, "rows": out_rows, "access": access, "excluded": excluded[:LISTED],
-            "missing_context": missing_ctx[:LISTED], "coverage": coverage, **out, "limitations": lim}
+            "missing_context": missing_ctx[:LISTED], "coverage": coverage, **out,
+            **({"search": search_route} if search_route else {}), "limitations": lim}
 
 
 def _comparison_limitations(groups: list[dict], total: int, reasons: Counter, in_steps: Counter, rows: list[dict]) -> list[str]:

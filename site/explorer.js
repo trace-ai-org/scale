@@ -1938,33 +1938,30 @@ $("card-max").onclick = () => {
   $("card-max").setAttribute("aria-pressed", String(on));
   $("card-max").title = on ? "Restore" : "Maximize";
 };
-// resize from the top-right corner; the size is remembered in this browser (a convenience: it works without storage)
+// the card lies over the graphs panel; drag its right edge to widen it (remembered in this browser, a convenience that
+// works without storage); a double-click on the edge gives back the panel's width
 (function cardResize() {
-  const c = $("card"), grip = $("card-grip"), KEY = "gx-card-size";
+  const c = $("card"), grip = $("card-grip"), KEY = "gx-card-w";
   try {
-    const s = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (s && s.w > 200 && s.h > 120) { c.style.width = s.w + "px"; c.style.height = s.h + "px"; c.classList.add("sized"); }
-  } catch { /* no storage: the default size */ }
+    const w = Number(localStorage.getItem(KEY));
+    if (w > 200) c.style.setProperty("--card-w", w + "px");
+  } catch { /* no storage: the panel's width */ }
   grip.addEventListener("pointerdown", (e) => {
     e.preventDefault();
-    const box = c.getBoundingClientRect(), host = c.offsetParent.getBoundingClientRect();
-    const x0 = e.clientX, y0 = e.clientY, w0 = box.width, h0 = box.height;
-    const maxW = host.right - box.left - 16, maxH = box.bottom - host.top - 16;
+    const x0 = e.clientX, w0 = c.getBoundingClientRect().width, host = c.offsetParent.getBoundingClientRect().width;
     grip.setPointerCapture(e.pointerId);
-    const move = (ev) => {
-      c.classList.add("sized");
-      c.style.width = Math.max(280, Math.min(maxW, w0 + ev.clientX - x0)) + "px";
-      c.style.height = Math.max(160, Math.min(maxH, h0 - (ev.clientY - y0))) + "px";
-    };
+    grip.classList.add("is-dragging");
+    const move = (ev) => c.style.setProperty("--card-w", Math.max(240, Math.min(host - 160, w0 + ev.clientX - x0)) + "px");
     const up = () => {
       grip.removeEventListener("pointermove", move);
-      try { localStorage.setItem(KEY, JSON.stringify({ w: c.offsetWidth, h: c.offsetHeight })); } catch { /* not kept */ }
+      grip.classList.remove("is-dragging");
+      try { localStorage.setItem(KEY, String(Math.round(c.getBoundingClientRect().width))); } catch { /* not kept */ }
     };
     grip.addEventListener("pointermove", move);
     grip.addEventListener("pointerup", up, { once: true });
   });
-  grip.addEventListener("dblclick", () => {        // back to the default size
-    c.style.width = c.style.height = ""; c.classList.remove("sized");
+  grip.addEventListener("dblclick", () => {
+    c.style.removeProperty("--card-w");
     try { localStorage.removeItem(KEY); } catch { /* nothing kept */ }
   });
 })();
@@ -2038,21 +2035,91 @@ async function ask(question) {
   } catch (err) { card("Answer", `<p class="gx-card-warn">${esc(err.message || err)}</p>`); search(question); }
 }
 // The answer, the query plans that gave its rows, and what it cost (the service's answer and the page's own alike).
+// An answer of the fixed loop (scale ask) comes as its cited structure (r.cited: lead, points, limits, numbered sources,
+// rows, how it was answered; scale.answering.cited_answer) and is drawn from it, never parsed from its Markdown.
 function answerCard(r, cost) {
+  if (r.cited) return citedCard(r, cost);
   const cited = r.seen ? citeLinks(md(r.answer || "No answer."), r.seen) : { html: idLinks(md(r.answer || "No answer.")), checks: null };
   card("Answer", `${cited.html}
-    ${cited.checks ? checksLine(cited.checks) : ""}
+    ${cited.checks && (cited.checks.cited || !r.kind || r.kind === "answered") ? checksLine(cited.checks) : ""}
     ${r.stopped ? `<p class="gx-card-warn">Stopped early: ${esc(r.stopped)}.</p>` : ""}
     ${(r.charts || []).map((_, i) => `<section class="gx-answer-chart" data-chart="${i}"></section>`).join("")}
     ${(r.plans || []).length ? `<details><summary>How it was answered (${r.plans.length} plan${r.plans.length > 1 ? "s" : ""}, ${r.plans.reduce((n, p) => n + (p.rows || 0), 0)} rows)</summary>${r.plans.map((p, i) =>
       `<p class="gx-meta">Plan ${i + 1}: ${esc(p.status || "?")}, ${p.rows ?? 0} rows</p><pre>${esc(JSON.stringify(p.plan, null, 1))}</pre>`).join("")}</details>` : ""}
-    <p class="gx-meta">${esc(cost)}</p>`);
+    <p class="gx-meta">${esc(cost)}</p>
+    ${r.next ? `<button type="button" class="gx-btn gx-btn-tiny" id="answer-next" title="${esc(r.next.tip)}">Try ${esc(r.next.name)}</button>` : ""}`);
+  if (r.next) $("answer-next").onclick = r.next.go;
   $("card-body").querySelectorAll(".gx-cite[data-id]").forEach((a) => (a.onclick = (e) => { e.preventDefault(); goTo(a.dataset.id); }));
   // the charts the model drew (its plot tool), each point linked to its record; the full data for download
   (r.charts || []).forEach((res, i) => {
     const el = $("card-body").querySelector(`[data-chart="${i}"]`);
     if (el) showResult(res, el, { dark: true, compact: true, onPick: pickGraph });
   });
+}
+
+// The cited form: a prose lead and one bullet per point, each ending with its citation numbers; the Limits line (the
+// result's counts, written by code, then the writer's limits and the absence reminder); the numbered sources (title,
+// year, locator; ↗ to the source online when it records a url or DOI); then the rows and how it was answered, folded
+// (open for an absence). A number in the text points at its source: hovering it lights the entry, clicking scrolls to
+// it; clicking an entry selects the record that cites it in the graph. Everything from the graph or the model is escaped.
+let citedSeq = 0;
+function citedNums(ns, uid) {
+  if (!ns || !ns.length) return "";
+  return ` <span class="gx-cnums">[${ns.map((n) => `<a href="#${uid}-src-${Number(n)}" class="gx-cnum" data-n="${Number(n)}" title="Source ${Number(n)}">${Number(n)}</a>`).join(", ")}]</span>`;
+}
+function citedCard(r, cost) {
+  const c = r.cited, uid = `cited${++citedSeq}`, seen = r.seen || new Set();
+  const href = (u) => (/^https?:\/\//i.test(String(u || "")) ? String(u) : "");
+  const unreturned = (c.sources || []).filter((s) => s.record && !seen.has(s.record));
+  const chk = r.check;
+  const checkLine = !chk ? "" : chk.passes
+    ? `<p class="gx-meta gx-checks-ok" title="Code checked each claim against the graph: its record, value as reported, link or count, and that each citation is evidence of a record the plan returned. It does not judge whether a sentence says what its evidence says.">Code check: ${Number(chk.summary?.pass || 0)} claim${chk.summary?.pass === 1 ? "" : "s"} pass; every citation is evidence of a record the plan returned.</p>`
+    : `<p class="gx-card-warn">The code check of this answer did not pass: read its claims against the rows before using it.</p>`;
+  const rows = c.rows && (c.rows.rows || []).length ? c.rows : null;
+  const how = c.how || {};
+  const attempts = how.attempts || [];
+  card("Answer", `<div class="gx-cited" id="${uid}">
+    <p class="gx-cited-lead">${esc(c.lead?.text || "No answer.")}${citedNums(c.lead?.cites, uid)}</p>
+    ${(c.points || []).length ? `<ul class="gx-cited-points">${c.points.map((p) => `<li>${esc(p.text)}${citedNums(p.cites, uid)}</li>`).join("")}</ul>` : ""}
+    ${(c.own || []).map((o) => `<p class="gx-cited-own"><b>My own computation, not the sources':</b> ${esc(o.text)}${o.note ? ` (${esc(o.note)})` : ""}</p>`).join("")}
+    <p class="gx-cited-limits"><b>Limits:</b> ${esc(c.limits?.full || "")}</p>
+    ${(c.sources || []).length ? `<ol class="gx-cited-sources">${c.sources.map((s) => `<li id="${uid}-src-${Number(s.n)}" value="${Number(s.n)}" data-n="${Number(s.n)}">
+      <button type="button" class="gx-link-btn gx-cited-src" data-goto="${esc(s.record || s.source)}" title="Select ${esc(s.record || s.source)} in the graph">${esc([`${s.title}${s.year ? ` (${s.year})` : ""}`, s.locator].filter(Boolean).join(", "))}</button>${
+        href(s.url) ? ` <a class="gx-cited-ext" href="${esc(href(s.url))}" target="_blank" rel="noopener noreferrer" title="Open the source online: ${esc(href(s.url))}" aria-label="Open ${esc(s.title)} online">↗</a>` : ""}</li>`).join("")}</ol>` : ""}
+    ${checkLine}
+    ${unreturned.length ? `<p class="gx-card-warn">${unreturned.length} cited record${unreturned.length > 1 ? "s were" : " was"} not returned by the plan.</p>` : ""}
+    ${rows ? `<details class="gx-cited-data"><summary>Data · ${Number(rows.row_count ?? rows.rows.length)} row${Number(rows.row_count ?? rows.rows.length) === 1 ? "" : "s"}</summary>
+      <table><thead><tr>${rows.columns.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.rows.map((row, i) =>
+        `<tr>${row.map((x, j) => `<td>${j === 0 && rows.records?.[i] ? `<button type="button" class="gx-link-btn" data-goto="${esc(rows.records[i])}">${esc(x || rows.records[i])}</button>` : esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+      ${(rows.row_count ?? 0) > rows.rows.length ? `<p class="gx-meta">The first ${rows.rows.length} of ${Number(rows.row_count)}.</p>` : ""}</details>` : ""}
+    <details class="gx-cited-how"${c.form === "absence" || c.form === "unanswered" ? " open" : ""}><summary>How it was answered</summary>
+      <p class="gx-meta">${esc([how.depth ? `Depth: ${how.depth}` : "", how.model_calls != null ? `${how.model_calls} model call${how.model_calls === 1 ? "" : "s"}${how.max_model_calls ? ` (at most ${how.max_model_calls})` : ""}` : ""].filter(Boolean).join("; "))}</p>
+      ${attempts.map((a) => `<p class="gx-meta">Plan ${Number(a.n)}: ${esc(a.error ? `did not run (${a.error})` : `${a.status}, ${a.rows ?? 0} rows${a.kept ? "; the same plan again, its result kept" : ""}`)}</p>`).join("")}
+      <p class="gx-meta">The query plan, run by SCALE's executor${how.ran ? ` (status ${esc(how.ran.status)}; ${Number(how.ran.row_count ?? how.ran.rows ?? 0)} rows)` : " (it did not run)"}:</p>
+      <pre>${esc(JSON.stringify(how.plan, null, 1))}</pre>
+      ${how.search ? `<p class="gx-meta">The evidence search for the question (search: ${esc(how.search.route)}) returned ${Number(how.search.hits || 0)} passages, given to the plan writer as context.</p>` : ""}
+      ${how.second ? `<p class="gx-meta gx-cited-second">${esc(how.second)}</p>` : ""}
+      ${attempts.length > 1 ? `<details><summary>Every plan tried (${attempts.length})</summary>${attempts.map((a) => `<p class="gx-meta">Plan ${Number(a.n)}</p><pre>${esc(JSON.stringify(a.plan, null, 1))}</pre>`).join("")}</details>` : ""}
+    </details>
+    <p class="gx-meta">${esc(cost)}</p>
+    ${r.next ? `<button type="button" class="gx-btn gx-btn-tiny" id="answer-next" title="${esc(r.next.tip)}">Try ${esc(r.next.name)}</button>` : ""}
+  </div>`);
+  const box = $(uid);
+  if (r.next) $("answer-next").onclick = r.next.go;
+  const entry = (n) => box.querySelector(`.gx-cited-sources li[data-n="${Number(n)}"]`);
+  box.querySelectorAll(".gx-cnum").forEach((a) => {
+    a.onmouseenter = () => entry(a.dataset.n)?.classList.add("is-hot");
+    a.onmouseleave = () => entry(a.dataset.n)?.classList.remove("is-hot");
+    a.onclick = (e) => {
+      e.preventDefault();
+      const li = entry(a.dataset.n);
+      if (!li) return;
+      box.querySelectorAll(".gx-cited-sources li.is-picked").forEach((x) => x.classList.remove("is-picked"));
+      li.classList.add("is-picked");
+      li.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    };
+  });
+  box.querySelectorAll("[data-goto]").forEach((b) => (b.onclick = () => { if (G && (G.byId.has(b.dataset.goto) || G.doc.links.some((l) => l.id === b.dataset.goto))) goTo(b.dataset.goto); }));
 }
 
 // ------------------------------------------------------------------------------------------ citations
@@ -2332,6 +2399,7 @@ async function ownTool(name, a, plans, charts = []) {
     }
     return proposeText;
   }
+  if (name === "graph_compute") return scale("graph_compute", a);      // offered only when the toolkit holds it
   if (name === "describe") return scale("describe", { names: a.names || [], domain: "catalysis", checklist: false });
   if (name === "ground") return scale("ground", { mention: String(a.mention || ""), ...(a.label ? { label: a.label } : {}), element: !!a.element, limit: Number(a.limit) || 12 });
   if (name === "explain") return scale("explain", { plan: a.plan });
@@ -2358,7 +2426,7 @@ async function ownTool(name, a, plans, charts = []) {
 // completions format (OpenAI, OpenRouter) the provider caches the repeated prefix itself.
 async function modelLoop({ system, tools, first, run, stop = "", wrapUp, stopNow, progress, alive, gate = () => {} }) {
   const provider = ownProvider, model = ownModel;
-  const out = { text: "", stopInput: null, stopped: "", inTok: 0, cacheTok: 0, outTok: 0 };
+  const out = { text: "", stopInput: null, stopped: "", inTok: 0, cacheTok: 0, outTok: 0, calls: 0 };
   const chatTools = tools.map((t) => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.input_schema } }));
   const messages = provider === "anthropic" ? [{ role: "user", content: first }]
     : [{ role: "system", content: system }, { role: "user", content: first }];
@@ -2370,6 +2438,7 @@ async function modelLoop({ system, tools, first, run, stop = "", wrapUp, stopNow
       gate(provider);                                       // egress: throws before a request it may not send
       markCache(messages);
       const r = await claude({ model, max_tokens: OWN_OUTPUT, system: sys, tools, messages });
+      out.calls += 1;
       if (!alive()) return null;
       const u = r.usage || {};
       out.inTok += (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0);
@@ -2383,6 +2452,7 @@ async function modelLoop({ system, tools, first, run, stop = "", wrapUp, stopNow
     } else {
       gate(provider);
       const r = await chat(provider, { model, messages, tools: chatTools, [PROVIDERS[provider].limit]: OWN_OUTPUT });
+      out.calls += 1;
       if (!alive()) return null;
       out.inTok += r.usage?.prompt_tokens || 0; out.cacheTok += r.usage?.prompt_tokens_details?.cached_tokens || 0;
       out.outTok += r.usage?.completion_tokens || 0;
@@ -2425,8 +2495,136 @@ const OWN_OUTPUT = 32000;                                 // the most one reply 
 const tokenLine = (inTok, cacheTok, outTok) =>
   `${inTok.toLocaleString()} input (${cacheTok.toLocaleString()} read from the cache) and ${outTok.toLocaleString()} output tokens`;
 const accountLine = (r) => `${tokenLine(r.inTok, r.cacheTok, r.outTok)} on your API account`;
-// A question, by the query-graph skill, over the graph on the canvas.
-async function askOwnKey(question) {
+// A question over the graph on the canvas, in the fixed loop of `scale ask` (tools/ask.py, docs/answering.md): code in
+// this page's worker (the toolkit's ask_step) finds the context, runs the plan, revises it with explain's feedback and
+// renders and checks the answer; the reader's provider is called between the steps, a plain request with no tools: a
+// plan, then an answer (2 calls for a clean run, at most 2 + revisions + 1). No model package is needed anywhere: the
+// page calls the provider itself. How much room it takes is the answer-depth slider beside the question box: Fast (the
+// default) and Thorough are depths of that loop (tools/ask.py DEPTHS, carried in its step state), Deep (askDeep) is the
+// query-graph skill's tool loop, for discovery, exhaustive lists and proposals. The reader's choice is kept on this
+// device; an absence or a failed check offers the next depth in one click.
+const DEPTH_STOPS = [
+  { id: "fast", name: "Fast", tip: "Fast (default): the model writes one query plan, the plan runs in this browser, and "
+    + "the model writes the answer, which code checks; up to 2 revisions of the plan. 2 model calls for a clean run, at most 5." },
+  { id: "thorough", name: "Thorough", tip: "Thorough: the same loop with more context (16 evidence passages, 5 worked "
+    + "plans) and up to 4 revisions, and a second search over the whole graph before an absence is reported. 2 model "
+    + "calls for a clean run, at most 7." },
+  { id: "deep", name: "Deep", tip: "Deep: the model runs the query-graph skill's tools itself, turn after turn (often 10 "
+    + "to 30 model calls). Slower and costlier; for discovery, exhaustive lists and proposals." },
+];
+const DEPTH_KEY = "scale-answer-depth";
+const depthAt = () => DEPTH_STOPS[Number($("depth-input").value)] || DEPTH_STOPS[0];
+function setDepth(i, keep = true) {
+  const stop = DEPTH_STOPS[i] || DEPTH_STOPS[0], input = $("depth-input");
+  input.value = String(DEPTH_STOPS.indexOf(stop));
+  input.title = `${stop.tip} Applies to questions answered with your API key.`;
+  input.setAttribute("aria-valuetext", `${stop.name}: ${stop.tip}`);
+  document.querySelectorAll(".gx-depth-stop").forEach((b) => {
+    const s = DEPTH_STOPS[Number(b.dataset.stop)];
+    b.classList.toggle("is-on", s === stop);
+    b.title = s.tip;
+  });
+  if (keep) try { localStorage.setItem(DEPTH_KEY, stop.id); } catch { /* not kept: the slider still works in this tab */ }
+}
+{
+  let saved = "fast";
+  try { saved = localStorage.getItem(DEPTH_KEY) || "fast"; } catch { /* storage blocked: Fast */ }
+  setDepth(Math.max(0, DEPTH_STOPS.findIndex((s) => s.id === saved)), false);
+  $("depth-input").addEventListener("input", () => setDepth(Number($("depth-input").value)));
+  document.querySelectorAll(".gx-depth-stop").forEach((b) => (b.onclick = () => { setDepth(Number(b.dataset.stop)); $("depth-input").focus(); }));
+}
+// The next depth up, offered on an answer that is an absence or failed its check: the slider moves and the question is
+// asked again.
+function nextDepth(id, question) {
+  const i = DEPTH_STOPS.findIndex((s) => s.id === id);
+  const next = DEPTH_STOPS[i + 1];
+  return next && { name: next.name, tip: next.tip, go: () => { setDepth(i + 1); askOwnKey(question); } };
+}
+async function plainReply(provider, model, messages, use) {
+  const system = messages.filter((m) => m.role === "system").map((m) => m.content).join("\n\n");
+  const rest = messages.filter((m) => m.role !== "system").map((m) => ({ role: m.role, content: m.content }));
+  if (provider === "anthropic") {
+    const r = await claude({ model, max_tokens: OWN_OUTPUT, system, messages: rest });
+    const u = r.usage || {};
+    use.inTok += (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0);
+    use.cacheTok += u.cache_read_input_tokens || 0; use.outTok += u.output_tokens || 0;
+    if (r.stop_reason === "refusal") throw new Error("The model declined the request.");
+    return (r.content || []).filter((b) => b.type === "text").map((b) => b.text).join("\n");
+  }
+  const r = await chat(provider, { model, messages: [{ role: "system", content: system }, ...rest], [PROVIDERS[provider].limit]: OWN_OUTPUT });
+  use.inTok += r.usage?.prompt_tokens || 0; use.cacheTok += r.usage?.prompt_tokens_details?.cached_tokens || 0;
+  use.outTok += r.usage?.completion_tokens || 0;
+  const choice = r.choices?.[0] || {}, msg = choice.message || {};
+  if (msg.refusal || choice.finish_reason === "content_filter") throw new Error("The model declined the request.");
+  return typeof msg.content === "string" ? msg.content : (msg.content || []).map((c) => c.text || "").join("\n");
+}
+async function askOwnKey(question, depth = depthAt().id) {
+  if (depth === "deep") return askDeep(question);
+  const stop = DEPTH_STOPS.find((s) => s.id === depth) || DEPTH_STOPS[0];
+  leaveSchema();
+  const g = G, modelName = modelLabel(), provider = ownProvider, model = ownModel;
+  // egress: the plan prompt holds this graph's digest and evidence, the answer prompt its rows; a graph with closed
+  // records reaches the provider only once the reader approves it for their levels (checked here and before each call)
+  const levels = graphLevels(), destination = `provider:${provider}`;
+  const check = () => egressGate(levels, destination, PROVIDERS[provider].name, egressApprovals)();
+  try { check(); } catch (err) { return egressCard(err, levels, destination, () => askOwnKey(question, depth)); }
+  const lines = [];
+  const progress = (line) => {
+    if (G !== g) return;
+    if (line) lines.push(line);
+    card("Answer", `<p class="gx-meta">Answering (${esc(stop.name)}) with ${esc(modelName)} and your API key: the model writes a query plan and then the answer; the plan runs in this browser.</p>
+      ${lines.map((l) => `<p class="gx-meta">${esc(l)}</p>`).join("")}`);
+  };
+  progress(`Finding the context: evidence search, schema digest, worked plans${depth === "thorough" ? " (Thorough: more of each)" : ""}…`);
+  const use = { inTok: 0, cacheTok: 0, outTok: 0, calls: 0 };
+  try {
+    let r = await scale("ask_step", { question, depth });
+    while (r && !r.error && !r.done) {
+      const st = r.state, n = st.attempts.length;
+      if (n) { const a = st.attempts[n - 1]; progress(`Plan ${n}: ${a.error ? `did not run (${String(a.error).slice(0, 160)})` : `${a.status}, ${a.rows} rows`}`); }
+      progress(st.stage === "plan" ? (n ? "Revising the plan with explain's feedback…" : "Writing a query plan…")
+        : st.repaired ? "The answer's check failed: repairing it…" : "Writing the answer from the returned rows…");
+      check();                                            // egress: throws before a request it may not send
+      const reply = await plainReply(provider, model, r.messages, use);
+      use.calls += 1;
+      if (G !== g) return;                                // another graph was opened meanwhile
+      r = await scale("ask_step", { state: st, reply });
+    }
+    if (!r || r.error) throw new Error((r && r.error) || "the answer step returned nothing");
+    if (G !== g) return;
+    const out = r.result;
+    // an absence, an unanswered question or an answer whose check failed offers the next depth in one click
+    const short = out.answer_kind !== "answered" || !(out.check && out.check.passes);
+    answerCard({ answer: out.answer, cited: out.cited, check: out.check, seen: new Set(out.records || []), kind: out.answer_kind,
+      next: short ? nextDepth(depth, question) : null,
+      plans: out.attempts.map((a) => ({ plan: a.plan, status: a.error ? `error: ${a.error}` : a.status, rows: a.rows })) },
+    `${stop.name} · ${use.calls} model call${use.calls === 1 ? "" : "s"} (at most ${out.max_model_calls}); ${accountLine(use)}`);
+  } catch (err) {
+    if (G !== g) return;
+    const next = nextDepth(depth, question);
+    card("Answer", `<p class="gx-card-warn">${esc(err.message || err)}</p>
+      ${next ? `<button type="button" class="gx-btn gx-btn-tiny" id="answer-next" title="${esc(next.tip)}">Try ${esc(next.name)}</button>` : ""}`);
+    if (next) $("answer-next").onclick = next.go;
+  }
+}
+// Deep's tools: the page's own (OWN_TOOLS), and the toolkit's graph computation (scale_graph_compute) when the worker's
+// toolkit holds it, found by asking the worker which tools it has, so Deep picks it up once it is there.
+let deepToolList = null;
+async function deepTools() {
+  if (deepToolList) return deepToolList;
+  const extra = [];
+  try {
+    const gc = (await rpc({ op: "tools" }) || []).find((t) => t.name === "scale_graph_compute");
+    if (gc) {
+      const { document: _d, path: _p, ...props } = (gc.parameters && gc.parameters.properties) || {};
+      extra.push({ name: "graph_compute", description: gc.description, input_schema: { type: "object", properties: props,
+        required: ((gc.parameters && gc.parameters.required) || []).filter((x) => x !== "document" && x !== "path") } });
+    }
+  } catch { /* the worker could not list its tools: the page's own */ }
+  return (deepToolList = [...OWN_TOOLS, ...extra]);
+}
+// Deep: the query-graph skill's tool loop over the graph on the canvas (slower; discovery, exhaustive lists, proposals).
+async function askDeep(question) {
   leaveSchema();
   const g = G, modelName = modelLabel();
   // egress: the tool results are drawn from this graph; a graph with closed records reaches the provider only once the
@@ -2434,11 +2632,11 @@ async function askOwnKey(question) {
   const levels = graphLevels(), destination = `provider:${ownProvider}`;
   // the loop gates each request by the provider it actually sends to (the reader may switch keys meanwhile)
   const check = (provider = ownProvider) => egressGate(levels, `provider:${provider}`, PROVIDERS[provider].name, egressApprovals)();
-  try { check(); } catch (err) { return egressCard(err, levels, destination, () => askOwnKey(question)); }
+  try { check(); } catch (err) { return egressCard(err, levels, destination, () => askDeep(question)); }
   answerNow = false;
   const progress = (line) => {
     if (G !== g) return;
-    card("Answer", `<p class="gx-meta">Answering with ${esc(modelName)} and your API key; the query plans run in this browser.</p>${line ? `<p class="gx-meta">${esc(line)}</p>` : ""}
+    card("Answer", `<p class="gx-meta">Answering in Deep mode with ${esc(modelName)} and your API key; the query plans run in this browser.</p>${line ? `<p class="gx-meta">${esc(line)}</p>` : ""}
       <button type="button" class="gx-btn gx-btn-tiny" id="answer-now"${answerNow ? " disabled" : ""} title="Stop running plans and answer from the rows returned so far">${answerNow ? "Answering from the rows so far…" : "Answer now"}</button>`);
     const b = $("answer-now");
     if (b) b.onclick = () => { answerNow = true; b.disabled = true; b.textContent = "Answering from the rows so far…"; };
@@ -2452,11 +2650,11 @@ async function askOwnKey(question) {
       if (!s.ok) throw new Error(`data/query-graph.md: HTTP ${s.status}`);
       skillText = await s.text();
     }
-    const r = await modelLoop({ system: skillText + WORKING_HERE, tools: OWN_TOOLS, first: question,
+    const r = await modelLoop({ system: skillText + WORKING_HERE, tools: await deepTools(), first: question,
       run, wrapUp: WRAP_UP, stopNow: () => answerNow, progress, alive: () => G === g, gate: check });
     if (!r) return;                                         // another graph was opened meanwhile
     const stopped = r.stopped === "finished early, on request" ? ANSWERED_EARLY : r.stopped;
-    answerCard({ answer: r.text, plans, stopped, seen, charts }, accountLine(r));
+    answerCard({ answer: r.text, plans, stopped, seen, charts }, `Deep · ${r.calls} model call${r.calls === 1 ? "" : "s"}; ${accountLine(r)}`);
   } catch (err) {
     if (G === g) card("Answer", `<p class="gx-card-warn">${esc(err.message || err)}</p>`);
   }
