@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **The answer lies over the graphs panel (site; no schema change).** The answer card no longer covers the graph: it is
+  laid over the left panel at the panel's width, its right edge drags it wider (remembered in the browser), a
+  double-click on that edge gives back the panel's width, and Maximize widens it over part of the graph.
 - **`scale ask`: a short answer loop on SCALE's own executor (tools, docs, skills; no schema change).** Answering through
   the query-graph skill's tool loop takes many model turns, each reading a tool's output. `scale ask GRAPH "QUESTION"`
   (`scale_ask`, `scale call ask`, the MCP tool) answers in a fixed loop instead: code builds the context (evidence hits

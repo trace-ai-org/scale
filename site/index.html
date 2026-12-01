@@ -69,6 +69,23 @@
   </header>
 
   <div class="gx-grid" id="grid">
+    <!-- the answer, over the graphs panel so that it never covers the graph -->
+    <aside class="gx-card" id="card" hidden aria-label="Answer">
+        <header class="gx-card-head">
+          <span class="gx-card-title" id="card-title">Answer</span>
+          <button class="gx-icon-btn" id="card-max" type="button" title="Maximize" aria-label="Maximize" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 V4 H9 M15 4 H20 V9 M20 15 V20 H15 M9 20 H4 V15"/></svg>
+          </button>
+          <button class="gx-icon-btn" id="card-collapse" type="button" title="Collapse" aria-label="Collapse">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg>
+          </button>
+          <button class="gx-icon-btn" id="card-close" type="button" title="Dismiss" aria-label="Dismiss">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"/></svg>
+          </button>
+        </header>
+        <div class="gx-card-body" id="card-body"></div>
+        <div class="gx-card-grip" id="card-grip" title="Drag to resize · double-click for the default width" aria-hidden="true"></div>
+      </aside>
     <aside class="gx-rail" aria-label="Graphs">
       <header class="gx-panel-head">
         <h2 class="gx-panel-title">Graphs</h2>
@@ -160,22 +177,6 @@
       <div class="gx-hint">Circle area scales with connectivity · drag nodes to rearrange · scroll to zoom · double-click a node to expand its neighbourhood</div>
 
 
-      <aside class="gx-card" id="card" hidden aria-label="Answer">
-        <header class="gx-card-head">
-          <span class="gx-card-title" id="card-title">Answer</span>
-          <button class="gx-icon-btn" id="card-max" type="button" title="Maximize" aria-label="Maximize" aria-pressed="false">
-            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 V4 H9 M15 4 H20 V9 M20 15 V20 H15 M9 20 H4 V15"/></svg>
-          </button>
-          <button class="gx-icon-btn" id="card-collapse" type="button" title="Collapse" aria-label="Collapse">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg>
-          </button>
-          <button class="gx-icon-btn" id="card-close" type="button" title="Dismiss" aria-label="Dismiss">
-            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"/></svg>
-          </button>
-        </header>
-        <div class="gx-card-body" id="card-body"></div>
-        <div class="gx-card-grip" id="card-grip" title="Drag to resize" aria-hidden="true"></div>
-      </aside>
 
       <!-- Analyze: the graph's numbers (or a linked data file's) as charts; the data comes from scale.plotdata in the worker -->
       <section class="gx-analyze" id="analyze" hidden aria-label="Analyze">

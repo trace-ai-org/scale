@@ -840,3 +840,18 @@ def test_each_pinned_schema_version_is_published_whole(built):
             assert {n["label"] for n in used["nodes"]} <= set(s["labels"])
     js = (REPO / "site/explorer.js").read_text()
     assert "data/schemas/" in js and "of ${nl} labels" in js and 'id="schema-all"' in js
+
+
+def test_the_answer_card_lies_over_the_graphs_panel_and_widens_from_its_right_edge():
+    """The answer never covers the graph: it is laid over the graphs panel, at the panel's width at first, and its right
+    edge drags it wider (remembered, with try/catch), a double-click giving back the panel's width."""
+    page, css = (REPO / "site/index.html").read_text(), (REPO / "site/explorer.css").read_text()
+    js = (REPO / "site/explorer.js").read_text()
+    grid = page[page.index('<div class="gx-grid" id="grid">'):page.index('<aside class="gx-rail"')]
+    assert 'id="card"' in grid and 'id="card-grip"' in grid                     # beside the panel, not in the canvas
+    card = css[css.index("/* the answer card"):css.index(".gx-card-body table")]
+    assert "left: 0; top: 0; bottom: 0;" in card and "var(--card-w, var(--rail-w, 280px))" in card
+    assert "cursor: ew-resize" in card
+    resize = js[js.index("(function cardResize()"):js.index("async function search(")]
+    assert '"--card-w"' in resize and 'KEY = "gx-card-w"' in resize and resize.count("try {") >= 3
+    assert 'addEventListener("dblclick"' in resize

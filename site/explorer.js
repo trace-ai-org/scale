@@ -1939,33 +1939,30 @@ $("card-max").onclick = () => {
   $("card-max").setAttribute("aria-pressed", String(on));
   $("card-max").title = on ? "Restore" : "Maximize";
 };
-// resize from the top-right corner; the size is remembered in this browser (a convenience: it works without storage)
+// the card lies over the graphs panel; drag its right edge to widen it (remembered in this browser, a convenience that
+// works without storage); a double-click on the edge gives back the panel's width
 (function cardResize() {
-  const c = $("card"), grip = $("card-grip"), KEY = "gx-card-size";
+  const c = $("card"), grip = $("card-grip"), KEY = "gx-card-w";
   try {
-    const s = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (s && s.w > 200 && s.h > 120) { c.style.width = s.w + "px"; c.style.height = s.h + "px"; c.classList.add("sized"); }
-  } catch { /* no storage: the default size */ }
+    const w = Number(localStorage.getItem(KEY));
+    if (w > 200) c.style.setProperty("--card-w", w + "px");
+  } catch { /* no storage: the panel's width */ }
   grip.addEventListener("pointerdown", (e) => {
     e.preventDefault();
-    const box = c.getBoundingClientRect(), host = c.offsetParent.getBoundingClientRect();
-    const x0 = e.clientX, y0 = e.clientY, w0 = box.width, h0 = box.height;
-    const maxW = host.right - box.left - 16, maxH = box.bottom - host.top - 16;
+    const x0 = e.clientX, w0 = c.getBoundingClientRect().width, host = c.offsetParent.getBoundingClientRect().width;
     grip.setPointerCapture(e.pointerId);
-    const move = (ev) => {
-      c.classList.add("sized");
-      c.style.width = Math.max(280, Math.min(maxW, w0 + ev.clientX - x0)) + "px";
-      c.style.height = Math.max(160, Math.min(maxH, h0 - (ev.clientY - y0))) + "px";
-    };
+    grip.classList.add("is-dragging");
+    const move = (ev) => c.style.setProperty("--card-w", Math.max(240, Math.min(host - 160, w0 + ev.clientX - x0)) + "px");
     const up = () => {
       grip.removeEventListener("pointermove", move);
-      try { localStorage.setItem(KEY, JSON.stringify({ w: c.offsetWidth, h: c.offsetHeight })); } catch { /* not kept */ }
+      grip.classList.remove("is-dragging");
+      try { localStorage.setItem(KEY, String(Math.round(c.getBoundingClientRect().width))); } catch { /* not kept */ }
     };
     grip.addEventListener("pointermove", move);
     grip.addEventListener("pointerup", up, { once: true });
   });
-  grip.addEventListener("dblclick", () => {        // back to the default size
-    c.style.width = c.style.height = ""; c.classList.remove("sized");
+  grip.addEventListener("dblclick", () => {
+    c.style.removeProperty("--card-w");
     try { localStorage.removeItem(KEY); } catch { /* nothing kept */ }
   });
 })();
