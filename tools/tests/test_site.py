@@ -421,6 +421,7 @@ def test_the_answering_prompt_leaves_the_proposal_procedure_to_a_tool(built):
     propose = (out / "data/query-graph-propose.md").read_text()
     assert "call the proposal_procedure tool" in answering and "A proposal's layout" not in answering
     assert "scale gap from-query" not in answering and "## Rules" in answering
+    assert "scale ask" not in answering and "## Procedure" in answering     # the command-line fast path is not the page's
     assert "**Propose, when the question asks what to do**" in propose and "A proposal's layout" in propose
     assert len(answering) < 0.6 * (len(answering) + len(propose))
     js = (REPO / "site/explorer.js").read_text()

@@ -408,6 +408,25 @@ TOOLS: list[dict] = [
             **_VIEW}},
     },
     {
+        "name": "scale_ask",
+        "description": "Answer a question about one graph in a fixed loop of a few model calls (scale ask): code finds "
+                       "the evidence passages closest to the question, a digest of what the graph uses of its schema "
+                       "and the closest worked plans; the model writes one query plan, SCALE's executor runs it (a plan "
+                       "that fails or returns nothing goes back with scale_explain's diagnostics, at most max_revisions "
+                       "times), and the model writes the answer from the returned rows as typed claims, rendered and "
+                       "checked by code (scale_render_answer). An empty result is answered by code as an absence, with "
+                       "what was searched. Returns the plan, every attempt, the answer (Markdown), its claims and check, "
+                       "the search route (hybrid or keyword-only), the model calls and timings. Calls a model itself "
+                       "(the key from the environment); a graph whose records are not public is refused unless the "
+                       "egress policy approves the endpoint. For discovery, exhaustive lists and proposals use the "
+                       "query-graph skill.",
+        "input_schema": {"type": "object", "required": ["question"], "properties": {**_DOC,
+            "question": {"type": "string"},
+            "model": {"type": "string", "description": "The model id (default: claude-opus-5-5)."},
+            "max_revisions": {"type": "integer", "minimum": 0, "maximum": 5, "default": 2},
+            "format": {"type": "string", "enum": ["json", "markdown"], "description": "markdown: only the answer."}}},
+    },
+    {
         "name": "scale_migrate",
         "description": "Move a document along the schema's version steps to a newer schema version (default: the "
                        "current one); record ids are kept. Returns the migrated document, the steps and rules "
@@ -1352,6 +1371,17 @@ class ScaleToolkit:
             from .modelview import pack_search
             return pack_search(res, doc)
         return res
+
+    def _scale_ask(self, question: str, document: dict | None = None, path: str | None = None, model: str | None = None,
+                   max_revisions: int = 2, format: str = "json") -> dict:
+        from . import ask
+        if (document is None) == (not path):
+            raise ScaleError("give a document or a path, one of them")
+        if format not in ("json", "markdown"):
+            raise ScaleError(f"format is json or markdown, not {format!r}")
+        out = ask.ask(document if document is not None else path, question, model, max_revisions=max_revisions,
+                      toolkit=self)
+        return {"question": question, "markdown": out["answer"]} if format == "markdown" else out
 
     def _scale_migrate(self, document: dict | None = None, path: str | None = None, domain: str | None = None,
                        to_version: str | None = None, save_as: str | None = None) -> dict:

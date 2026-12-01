@@ -47,7 +47,8 @@ readable table. Across graphs (`--graph`) it gives the whole result.
 
 Without numpy (`pip install scale-catal` without the `search` extra), the evidence index is a pure-Python keyword
 index with the same words and BM25 scores: a search in another mode runs as a keyword search and its result says so
-(`mode: keyword`, `note`). A plan may also search the evidence by words and meaning (`text: {query, vars, mode, min_score}`,
+(`mode: keyword`, `note`), and a query whose plan searches the text says which search ran (`search: hybrid` or
+`search: keyword-only`): the two rank quotes differently and may keep different rows. A plan may also search the evidence by words and meaning (`text: {query, vars, mode, min_score}`,
 which reads the evidence index saved by `scale graph index`, or builds it in memory from the document when
 none is saved beside it), ask for sources published before a date
 (`published_before`), leave out rows that rest only on second-hand evidence (`own_work_only: true`) and read embargoes on a
@@ -486,6 +487,16 @@ aggregate:
 having: [{prop: sources, op: ge, value: 8}]
 order_by: [{prop: sources, desc: true}]
 ```
+
+## scale ask
+
+`scale ask <graph> "<question>"` (`scale_ask`, `scale call ask`) answers one question in a fixed loop of a few model
+calls, on this executor: code gathers the context (an evidence search for the question, a digest of the labels,
+properties, units and links the graph uses, and the closest worked plans), the model writes one plan, `scale graph
+query`'s executor runs it, and a plan that fails or returns no rows goes back with `scale graph explain`'s diagnostics
+(at most `--max-revisions` times). The answer is written from the rows and checked by code
+([answering.md](answering.md#scale-ask)). The plans it runs are ordinary plans: the result shows each one, so it can
+be rerun with `scale graph query`.
 
 ## Grounding and plan diagnostics
 

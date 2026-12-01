@@ -1053,6 +1053,22 @@ def cmd_call(args):
     return 1 if isinstance(result, dict) and "error" in result else 0
 
 
+def cmd_ask(args):
+    """scale ask: the answer (Markdown) or the whole record of the loop (JSON). A non-public graph needs the egress
+    policy's approval for the model's endpoint (docs/private-data.md)."""
+    from . import ask
+    from .api import ScaleToolkit
+    tk = ScaleToolkit(workspace=Path.cwd(), repo=_repo(args))
+    out = ask.ask(str(Path(args.graph).resolve()), args.question, args.model, max_revisions=args.max_revisions,
+                  toolkit=tk)
+    text = out["answer"] if args.format == "markdown" else json.dumps(out, ensure_ascii=False, indent=1, default=str)
+    if args.out:
+        Path(args.out).write_text(text if text.endswith("\n") else text + "\n", encoding="utf-8")
+    else:
+        print(text)
+    return 0 if out["answer_kind"] != "unanswered" else 1
+
+
 def cmd_serve(args):
     from .http_server import serve
     serve(args.host, args.port, workspace=args.workspace)
@@ -2010,6 +2026,15 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("arguments", nargs="?", help="JSON object of arguments, or - to read from stdin")
     sp.add_argument("--workspace", help=WS_HELP)
     sp.add_argument("--compact", action="store_true", help="single-line JSON output")
+
+    sp = add("ask", cmd_ask, "answer a question about a graph in a fixed loop of a few model calls: the model writes one "
+             "plan, SCALE's executor runs it (revised with explain's diagnostics when it fails or finds nothing), and "
+             "the model writes the answer from the rows, checked by code (docs/answering.md)")
+    sp.add_argument("graph", help="a scale-catal document, or a folder of a graph kept as parts")
+    sp.add_argument("question")
+    sp.add_argument("--model", default=None, help="the model id (default: claude-opus-5-5; the key from the environment)")
+    sp.add_argument("--max-revisions", type=int, default=2, help="plan revisions after an error or an empty result")
+    sp.add_argument("--format", choices=["markdown", "json"], default="markdown"); sp.add_argument("--out")
 
     sp = add("serve", cmd_serve, "serve the agent tools over local HTTP with an OpenAPI description")
     sp.add_argument("--host", default="127.0.0.1"); sp.add_argument("--port", type=int, default=8765)

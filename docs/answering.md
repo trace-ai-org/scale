@@ -103,6 +103,51 @@ that disagree.
 - **Found by**: the routes used and what each returned.
 - **Limits**: what was left out and why, from the coverage.
 
+## scale ask
+
+`scale ask <graph> "<question>"` (`scale_ask` in the agent tools, `scale call ask`) is a short answering path with a
+fixed number of model calls, built on the same executor and the same checks. The model never calls a tool; code reads
+and checks:
+
+1. **Context, in code.** An evidence search for the question (the graph's evidence index, hybrid or keyword-only), a
+   digest of what the graph uses of its schema (each label with its count and its properties, how many records fill
+   each, the units in use and an enumeration's values; the link patterns between labels, from `scale graph stats`), and
+   the three worked plans whose questions share the most words with the question (the catalysis competency questions,
+   and for a graph kept as a folder its `queries/` and `use-cases/`), weighted by how much of what each plan names the
+   graph holds. Each is a deterministic function of the graph and the question.
+2. **One plan.** The model writes one query plan, under the rules that matter for plans: a numeric filter states its
+   unit, units and bases are kept apart, a plan that compares or ranks values takes `comparison: scientific`, and a
+   question about one result binds it with an `entries` step.
+3. **Run and revise.** SCALE's executor runs the plan (on the toolkit's cached graph). A plan that cannot run or
+   returns no rows goes back with `scale graph explain`'s diagnostics and the rows each stage kept, at most
+   `max_revisions` times (default 2); the model may send the same plan again when the empty result is the answer to the
+   question as asked. A plan is never weakened by code.
+4. **The answer, from the rows.** The model reads the first 30 rows (or groups) with their bound ids, values as reported
+   and evidence, the result's status, counts, stages, records left out, limitations and access, and writes a lead,
+   typed claims (value, relation, interpretation, count, own) and limits. `render_answer` renders and checks them as
+   `scale graph render-answer` does; a failed check goes back once with its failures. An answer whose check still fails
+   says so at its top.
+5. **Absences, in code.** A final result with no rows is answered without a model: "not found by these routes", an
+   absence claim resting on the plan that ran, and the reminder that an absence in the graph is not one in the
+   literature.
+
+Every answer ends with **What was searched**: the plan as it ran and the evidence search (`search: hybrid` or
+`keyword-only`). The result holds the plan, every attempt (its plan, status, rows, error and feedback), the result's
+summary, the answer, its claims and check, the number of model calls and the time each step took. A question costs at
+most `2 + max_revisions + 1` model calls (with the default, five).
+
+The default model is `claude-opus-5-5` through the Messages API (`--model` names another), with the key from the
+environment (`ANTHROPIC_API_KEY`, never logged; the `anthropic` package). From Python, `scale.ask.ask(graph, question,
+model)` takes any callable from messages to text. A graph whose records are not public reaches the model only when the
+egress policy approves the endpoint for their levels ([private-data.md](private-data.md)); otherwise it is refused
+before any model call, with the gate's message.
+
+**When to use the full query-graph skill instead.** `scale ask` writes one plan and reads one result: it suits a lookup,
+a list of what a plan returns, a comparison one plan can make. Discovery (what does the graph hold about X), an
+exhaustive list or an absence that must hold across several routes (`scale graph retrieve`), a question that needs
+grounding of ambiguous names, several plans or a recipe read whole, and a proposal (how to make a material, how to run
+a test) need the skill's procedure.
+
 ## What the explorer does with it
 
 - The prompt is the query-graph skill without the proposal procedure (`data/query-graph.md`, built by `scale site

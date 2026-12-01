@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **`scale ask`: a short answer loop on SCALE's own executor (tools, docs, skills; no schema change).** Answering through
+  the query-graph skill's tool loop takes many model turns, each reading a tool's output. `scale ask GRAPH "QUESTION"`
+  (`scale_ask`, `scale call ask`, the MCP tool) answers in a fixed loop instead: code builds the context (evidence hits
+  for the question, a digest of what the graph uses of its schema, the closest worked plans), the model writes one
+  plan, the executor runs it, a plan that fails or finds nothing is revised with `scale graph explain`'s diagnostics
+  (at most `--max-revisions`), and the answer is written from the rows as typed claims, rendered and checked by code,
+  with one repair; an empty result is an absence written by code with what was searched. A question costs at most
+  2 + max-revisions + 1 model calls; a graph that is not public reaches the model only with the egress policy's
+  approval. The query-graph skill points to it as a fast path and keeps its full procedure for discovery, exhaustive
+  lists, absences across routes and proposals. A query whose plan searches the text now says which search ran
+  (`search: hybrid` or `keyword-only`), since the keyword index used without numpy ranks quotes differently.
 - **The contributors card is a table (site; no schema change).** Each contributor is a row with the user, the nodes,
   rels and props they added in columns of their own, and the score last; a row opens their sources. The card's button
   is **Add a source**, the same dialog as the toolbar's, and the dialog that sends a paper to the service reads **Add a

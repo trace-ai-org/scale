@@ -117,6 +117,7 @@ Where the gate stands:
 | path | endpoint name | without approval |
 |---|---|---|
 | `scale mcp`, `scale serve`, `scale call` (the agent tools) | `$SCALE_EGRESS_ENDPOINT` (else `unknown`) | a tool that reads a document that is not all public (inline, by path, a curation folder's graph) returns `egress denied` instead of its result |
+| `scale ask`, `scale_ask` | `anthropic`, the default model's endpoint (a model given from Python names its own, else `$SCALE_EGRESS_ENDPOINT`), approved by `$SCALE_EGRESS_POLICY` or the data repository's policy; under the agent tools, the toolkit's gate too | refused before any model call, with the gate's message |
 | a `ScaleToolkit(egress=EgressGate(...))` in Python | the gate's | the same; a toolkit without a gate leaves the results to its caller |
 | the SCALE service's `/ask` (`service/scaleweb`) | `$SCALE_WEB_EGRESS_ENDPOINT` (`anthropic`), approved by `$SCALE_WEB_EGRESS_POLICY` | 403 before any model or Claude Code runs; the question loop checks again before each batch of tool results |
 | the graph explorer: a question with the reader's own key, a question to the service | the provider (`provider:anthropic`, `provider:openai`, `provider:openrouter`) or `service` | the page shows why and sends nothing; the reader may approve that destination for those levels, in this page only (a reload denies again); the gate runs before every request of the loop |
