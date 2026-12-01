@@ -408,6 +408,34 @@ TOOLS: list[dict] = [
             **_VIEW}},
     },
     {
+        "name": "scale_graph_compute",
+        "description": "Run one graph computation (GRAPH, graph-runtime-sci, pinned) on a document's links: reachability, "
+                       "typed, regular, shortest, k shortest and bottleneck paths, patterns, Datalog, support and "
+                       "derivation, components, dominators, flows, incidence, flux modes, personalized PageRank and "
+                       "the rest of GRAPH's operations (op; params as GRAPH's contract names them: sources, targets, "
+                       "scope [[link type, forward|reverse]], costs {by_relation: {...}}, limits). Each record is a node "
+                       "typed by its label and the label's schema ancestors (a type Sample matches a CatalystSample) and "
+                       "each link an edge of its link type (a scope on a link type follows the types that specialize it). "
+                       "Returns GRAPH's result (status completed, interrupted, unsupported, failed or stale_snapshot; "
+                       "the answer; a reproducible result_id), the problems verify_result finds (none when it checks "
+                       "out) and every record the answer names with its label, name and evidence. With viewer, only "
+                       "what that viewer may see is computed on (the view scale graph filter makes; [] is the public); "
+                       "otherwise the result goes only where the whole document may go (access). It reads links, never "
+                       "values: use scale_query for what the sources report. One document (graphs is not taken).",
+        "input_schema": {"type": "object", "required": ["op"], "properties": {**_DOC, **_DOMAIN,
+            "op": {"type": "string", "description": "A GRAPH operation, e.g. shortest_path, reachability, components, "
+                                                    "dominators, personalized_pagerank."},
+            "params": {"type": "object", "description": "The operation's parameters as GRAPH's contract names them "
+                                                        "(graph_runtime.normalize_request)."},
+            "viewer": {"type": "array", "items": {"type": "string"},
+                       "description": "Compute only on what this viewer may see: institution, person or project ids; "
+                                      "[] for the public."},
+            "date": {"type": "string", "description": "With viewer: the day embargoes are read on, YYYY-MM-DD (never "
+                                                      "later than today)."},
+            "format": {"type": "string", "enum": ["json", "summary"], "default": "json",
+                       "description": "summary: status, error, the answer's top-level fields and the first witnesses."}}},
+    },
+    {
         "name": "scale_migrate",
         "description": "Move a document along the schema's version steps to a newer schema version (default: the "
                        "current one); record ids are kept. Returns the migrated document, the steps and rules "
@@ -614,6 +642,7 @@ class ScaleToolkit:
         self.egress = egress
         self._specs: dict[str, tuple] = {}       # schema path -> (its source files' stat key, the schema)
         self._loaded: dict[str, dict] = {}      # documents by path, kept while their file is unchanged (_load)
+        self._projections: dict[tuple, Any] = {}   # GRAPH projections of inline documents, by digest (graph_compute)
         self._handlers: dict[str, Callable[..., dict]] = {t["name"]: getattr(self, "_" + t["name"]) for t in TOOLS}
 
     # ------------------------------------------------------------ tool schemas
@@ -1352,6 +1381,48 @@ class ScaleToolkit:
             from .modelview import pack_search
             return pack_search(res, doc)
         return res
+
+    def _scale_graph_compute(self, op: str, params: dict | None = None, document: dict | None = None,
+                             path: str | None = None, domain: str | None = None, viewer: list | None = None,
+                             date: str | None = None, format: str = "json", graphs: list | None = None) -> dict:
+        from . import graphcompute, pgraph
+        from .passages import graph_sha256
+        if graphs is not None:
+            raise ScaleError("graph_compute runs on one document (document or path); a computation across several "
+                             "graphs is not available: run it on each graph")
+        if document is not None and path:
+            raise ScaleError("give a document or a path, not both")
+        if format not in ("json", "summary"):
+            raise ScaleError(f"format is json or summary, not {format!r}")
+        if viewer is not None and not (isinstance(viewer, list) and all(isinstance(v, str) and v for v in viewer)):
+            raise ScaleError("viewer is a list of institution, person or project ids ([] for the public)")
+        if date is not None and viewer is None:
+            raise ScaleError("date is the day a viewer's embargoes are read on: give viewer too")
+        view = None if viewer is None else tuple(sorted(set(viewer)))
+        day = pgraph.embargo_day(date, pgraph.embargo_today(), "date")
+        # the projection is kept with a document loaded by path while its file is unchanged (as its query Graph), and
+        # for an inline document by its digest; either way per schema and view
+        if document is None and path:
+            hit = self._load(path)
+            doc = hit["doc"]
+            spec = self._doc_spec(doc, domain)
+            digest = hit.get("sha256") or hit.setdefault("sha256", graph_sha256(doc))  # once per loaded file
+            cache = hit.setdefault("projections", {})
+            key = (id(spec), view, day)      # the day: embargoes, and the access, are read on it
+        else:
+            doc = self._doc(document, path)
+            spec = self._doc_spec(doc, domain)
+            digest = graph_sha256(doc)
+            cache = self._projections
+            key = (digest, id(spec), view, day)
+        prep = cache.get(key)
+        if prep is None:
+            prep = graphcompute.prepare(doc, spec, None if view is None else list(view), day, digest)
+            cache[key] = prep
+            while len(cache) > 4:
+                cache.pop(next(iter(cache)))
+        res = graphcompute.compute(prep, op, params)
+        return graphcompute.summary(res) if format == "summary" else res
 
     def _scale_migrate(self, document: dict | None = None, path: str | None = None, domain: str | None = None,
                        to_version: str | None = None, save_as: str | None = None) -> dict:
