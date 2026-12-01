@@ -1,0 +1,3688 @@
+{
+ "directed": true,
+ "graph": {
+  "data_status": "research_data",
+  "description": "Research data of lab:project/my-project: records added by scale add-source (data files, publications, graphs), each with its evidence.",
+  "follows_domains": [
+   "catalysis"
+  ],
+  "graph_id": "lab:graph/graph",
+  "schema": "scale-catal",
+  "schema_version": "0.8.4",
+  "stewardship": {
+   "access": "public",
+   "contributed_by": [
+    "lab:org/my-lab"
+   ],
+   "project": "lab:project/my-project"
+  },
+  "title": "methanol-synthesis-pre1966_v1.1.0"
+ },
+ "multigraph": true,
+ "nodes": [
+  {
+   "id": "ex:msyn/source/us1921776a",
+   "label": "Source",
+   "props": {
+    "name": "Synthetic production of methanol",
+    "kind": "patent",
+    "date_basis": "granted",
+    "description": "Published 1933-08-08 (grant date printed on the patent (agrees with the USPTO issue-year table)); in scope: before the 1966-01-01 cutoff. Text: 5 pages ocr (tesseract 5.5.3 (eng, 300 dpi, 2 columns)). Text not redistributed.",
+    "identifiers": {
+     "patent": "US1921776A"
+    },
+    "licence": "US patent; not subject to copyright",
+    "origin": "curated",
+    "published_on": "1933-08-08",
+    "stewardship": {
+     "access": "public",
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "note": "bibliographic record",
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "title": "Synthetic production of methanol",
+    "url": "https://patents.google.com/patent/US1921776A",
+    "year": 1933
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/catalyst/cu-zno",
+   "label": "Catalyst",
+   "props": {
+    "name": "catalyst containing metallic copper and zinc oxide",
+    "catalyst_family": "not_reported",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:8314605be1d9911137e3e4cc1c69d4ffdfc7351b69cff8c9d8fe18d8371f5189 chars:87"
+     }
+    ],
+    "generality": "kind",
+    "note": "named only as the catalyst of the preferred methanol process; no proportions, preparation or reduction are given",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/arrangement-not-essential",
+   "label": "Claim",
+   "props": {
+    "name": "size, shape and arrangement not essential",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/9",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:06fcb2c165c465af52879644469be40b64d419d656e63ddba301a607ca6e7225 chars:87"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Neither the size, shape nor arrangement of the heat-interchanger and catalyst chamber is essential; a convenient form locates the interchanger in the lower part of the vessel with two catalyst bodies in series above it.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/bypass-advantages",
+   "label": "Claim",
+   "props": {
+    "name": "by-pass control: closer regulation, maximum yield, cheaper construction",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'aliows' is OCR of 'allows'; quote withheld: sha256:5dcd5b7c5e853f6bdc2931080055c0bacaed77c48fd22ef05c1fbe866a6f4a01 chars:151",
+      "passage": "us1921776a/p2/9",
+      "source": "ex:msyn/source/us1921776a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/1",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:9bf3a7d289b7a745cdac4846449a63fa65427fe213db12d6d6409f396a8a584e chars:42"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "By-passing the inflowing gas partly or wholly around the heat-exchanger allows closer regulation of temperature for the final catalytic operation with maximum yield, and permits less expensive construction than the internal cooling system heretofore used.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/first-portion-overheating",
+   "label": "Claim",
+   "props": {
+    "name": "first-contacted catalyst injured by overheating or poisoned by impurities",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'« on 8.' is OCR of 'on a'; 'B5' is a line number; quote withheld: sha256:c6b6baf2edbb33812dcd5ca6efa1503c743d6c6c9ec9e2f47d2a9e4d52ddb3bc chars:197",
+      "passage": "us1921776a/p2/4",
+      "source": "ex:msyn/source/us1921776a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/5",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:8c82aae5ffee135c95867fda845d1a5f2905bd846233814695a19abd9ff8001c chars:35"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/5",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:2fa0ebf09fb9992df5d6e663d78a90566127754c37c6868e640ced0a7ee78df2 chars:157"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "On a commercial scale, the portion of the catalyst first contacted by the gas, where the activity is more intense, may be injured by overheating or even poisoned by impurities in the gases; local overheating is likely even with cooling surfaces; maximum catalyst life and maximum conversion depend largely on the catalyst operating temperature.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-1",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 1",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 1",
+      "passage": "us1921776a/p3/10",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:15121d2b56eb4203298ca7033464947f93cb852bc9f3ca783f212d948f5fa119 chars:35"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 1",
+      "passage": "us1921776a/p3/11",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:e0998b4a36058ce74579f56c2c352ea9acb28002c377ad02c341870be341a164 chars:100"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "In producing methanol by passing CO and H2 over a catalyst mass at high temperatures under pressure: introducing gas in predetermined amounts to separated portions of different content of the catalyst mass while maintaining a continuous circulation therethrough.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-10",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 10",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 10",
+      "passage": "us1921776a/p4/5",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:15948c95c14d73aeff84840d3ff98481bd1c212070d6b107da124c24f105e421 chars:36"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 10",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:8efe3878523c28248ccf4a38e31fd0ebd1d13404b6302b5f71573f7f7b97d4b1 chars:138"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "As claim 9, the cooler CO-H2 mixture being introduced at a substantial uniformity of pressure.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-11",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 11",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 11",
+      "note": "claim number printed '13.' in the OCR text; by its position between claims 10 and 12 it is claim 11; quote withheld: sha256:d172fd0bdb2d0296735db9016aea9ae33e58a0e3bd314f62ed0e433f32e0e0c7 chars:37",
+      "passage": "us1921776a/p4/7",
+      "source": "ex:msyn/source/us1921776a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 11",
+      "passage": "us1921776a/p4/7",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:fac1e8ac23f55e06d17afeebedea239f9cb02f97ee60c0d26db11efab8139d68 chars:118"
+     }
+    ],
+    "inference_type": "not_stated",
+    "note": "claim number printed '13.' in the OCR text; by its position between claims 10 and 12 it is claim 11",
+    "statement": "As claim 9, introducing variable quantities of comparatively cooler CO-H2 mixture to the reacted gas flow.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-12",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 12",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 12",
+      "passage": "us1921776a/p4/8",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:0894de4dd06bdd1e1b09e26f21f7069b30e953624ee8aa8a60654e7ea8e29184 chars:37"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 12",
+      "passage": "us1921776a/p4/8",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:dda3b4845948b36a36c2e303b95a4f6d27ea128556f8b583a4ff7a087db59a2f chars:104"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "As claim 11, the variable quantities of cooler CO-H2 mixture being introduced at a substantial uniformity of pressure.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-13",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 13",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 13",
+      "passage": "us1921776a/p4/7",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:c0088ac6f59e6b0476cb92e179f735cd5daf02b6c734abe503d34038dbcf7c9f chars:36"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 13",
+      "passage": "us1921776a/p4/9",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:3fcaa1ff4751e857596cf876c90ee17d6e234031bb65e0f18179487b12fb0d56 chars:141"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "As claim 9, with a substantial uniformity of pressure during the passage of the gas mixtures successively through the spaced-apart catalyst portions.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-14",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 14",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4–5, claim 14",
+      "passage": "us1921776a/p4/10",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:b6c4a29f2149d9c281ab18b815b2583c50e2eddbbba315a4687c621d43391d1d chars:39"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 4–5, claim 14",
+      "passage": "us1921776a/p4/7",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:135bc21f9b3efc7a448cbf4a6164c64bff558c4e58831333a156e1826b277fcc chars:79"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "As claim 11, with a substantial uniformity of pressure during the passage of the gas mixtures successively through the spaced-apart catalyst portions.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-15",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 15",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5, claim 15",
+      "passage": "us1921776a/p5/1",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:20c395b64967fbe324b512f20940f07291724166236dfdb1315d955f7d5d688d chars:36"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 5, claim 15",
+      "passage": "us1921776a/p5/2",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:feeb1d43bb19ac8dced791dfe4275ed35c0a04e9f3aadd175bc6da3406d744d5 chars:97"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "As claim 9, the controllable amounts of cooler gas being brought indirectly into contact with the spaced-apart catalyst portions, with continuous circulation.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-16",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 16",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5, claim 16",
+      "note": "'comperatively' is OCR of 'comparatively'; quote withheld: sha256:696ff6cb2d34d5dce48c838f26d1710dae7ad493d625421a60748b7e55e54d54 chars:36",
+      "passage": "us1921776a/p5/3",
+      "source": "ex:msyn/source/us1921776a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 5, claim 16",
+      "passage": "us1921776a/p5/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:110fe653803723fd03f557afc21a61d0597cad9f2905882f5ea30d441b900613 chars:40"
+     }
+    ],
+    "inference_type": "not_stated",
+    "note": "'comperatively' is OCR of 'comparatively'",
+    "statement": "As claim 15, introducing variable quantities of comparatively cooler CO-H2 mixture to the reacted gas flow, the controllable amounts being brought indirectly into contact with the spaced-apart catalyst portions.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-17",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 17",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5, claim 17",
+      "note": "'8&5' is a line number; quote withheld: sha256:ae775c1a538c9db0319032f3b83464ab407572168517ecce9f514f47cf317225 chars:38",
+      "passage": "us1921776a/p5/4",
+      "source": "ex:msyn/source/us1921776a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 5, claim 17",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:1ac23594821b61050fb30e20fa17156151b2522d1fe5bea06c440621cb75981e chars:220"
+     }
+    ],
+    "inference_type": "not_stated",
+    "note": "'8&5' is a line number",
+    "statement": "Producing methanol from CO and H2 over a catalyst mass at high temperatures under pressures below 400 atmospheres by first passing the CO-H2 mixture through a separated catalyst portion, then introducing variable quantities of comparatively cooler CO-H2 mixture to the outflowing reacted gases, and passing the combined flow through another separated catalyst portion of greater content, with substantially uniform pressure throughout.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-18",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 18",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5, claim 18",
+      "note": "'4060 atmospheres' is OCR of '400 atmospheres' (as in claims 9-17); '100' is a line number; quote withheld: sha256:09cbd220c55a20d267dbee835803eeab6942fdce9106b90e95afcfad404809bd chars:149",
+      "passage": "us1921776a/p5/6",
+      "source": "ex:msyn/source/us1921776a"
+     }
+    ],
+    "inference_type": "not_stated",
+    "note": "'4060 atmospheres' is OCR of '400 atmospheres' (as in claims 9-17); '100' is a line number",
+    "statement": "As claim 17, passing preheated CO-H2 mixture through the first separated catalyst portion and then introducing cooler CO-H2 mixture to the outflowing mixture before the portion of greater content, under pressures below 400 atmospheres.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-2",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 2",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3–4, claim 2",
+      "passage": "us1921776a/p3/11",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:9b3c9803819404f99b2008a6f6124e235df84e6667c39c1f37ec883f435bc7f8 chars:36"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3–4, claim 2",
+      "passage": "us1921776a/p4/1",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:6b2d3745ff3d74f8e833d77e96546f1dc2b8005cf4e60b48e0ccf996e2af4d3e chars:39"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "As claim 1, introducing gas at a lower temperature in predetermined amounts to separated portions of different content of the catalyst mass while maintaining a continuous circulation.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-3",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 3",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 3",
+      "passage": "us1921776a/p4/1",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:5c4b71edb39b79fda6628d239c7a08b92cd884870d723418d1b26780ff34fb7c chars:35"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 3",
+      "passage": "us1921776a/p4/1",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:44c60addf4a683b4fcdf494d7eb3192522ef3e787ba64f818f87d2b2c9e3c6bb chars:101"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "As claim 1, varying the amount of inflowing gaseous mixture to separated portions of different content of the catalyst mass while maintaining a continuous circulation.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-4",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 4",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 4",
+      "passage": "us1921776a/p4/2",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:f82ce8c35fb5379541bc341b521206b604a356c9b342d507384388c5226e2203 chars:35"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 4",
+      "passage": "us1921776a/p4/2",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:5e346d9b6ffac9593ac1f97fe4b91f09e82d36d304b700b134cdb5324e36f5e0 chars:80"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "As claim 3, the inflowing gaseous mixture being at a lower temperature.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-5",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 5",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 5",
+      "passage": "us1921776a/p4/2",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:bfd3dff345751cf34ff364095c6e9bcc8e1936fb400c90a0875c52df200dd9b5 chars:35"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 5",
+      "passage": "us1921776a/p4/2",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:a95841a9d8ca825fef1ad15fee49960f70f37a3d1f9e2542e48bf649b946e211 chars:85"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "As claim 1, with a continuous circulation and a substantial uniformity of pressure during the whole of the operations.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-6",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 6",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 6",
+      "passage": "us1921776a/p4/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:6a1c6a7a760d702cd841238255bf2a39c0f3097250b61138b234b39bfbb88d13 chars:35"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 6",
+      "passage": "us1921776a/p4/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:34c25f4753afb4a7bc747215067ea506548773e3d3318083ef0b0456e83958cb chars:96"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "As claim 3, with a continuous circulation and a substantial uniformity of pressure during the whole of the operations.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-7",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 7",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 7",
+      "passage": "us1921776a/p4/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:cde57460259250348717f28d7167e263f506e5fe966c1150ef49bd55d9402bc6 chars:35"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 7",
+      "passage": "us1921776a/p4/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:d65a0d0377d0c321e7bfb39901a51aa71e1c92cc9b4c719941aba477f36b9df4 chars:125"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "As claim 1, introducing gas at variably lower temperatures in predetermined amounts to separated portions of different content of the catalyst mass.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-8",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 8",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 8",
+      "note": "'protiucing' is OCR of 'producing'; quote withheld: sha256:ac8913f9ce211cde278951570809dfe3591eeaa96b8f3c27a1e8db3ec0d457f8 chars:37",
+      "passage": "us1921776a/p4/4",
+      "source": "ex:msyn/source/us1921776a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 8",
+      "passage": "us1921776a/p4/4",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:5b6a6698aef855609ee1d85b8d71f04935c0dc1d9ae498fa2dfb9f1972d29b54 chars:89"
+     }
+    ],
+    "inference_type": "not_stated",
+    "note": "'protiucing' is OCR of 'producing'",
+    "statement": "As claim 3, the inflowing gaseous mixture being at variably lower temperatures.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-9",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 9",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 9",
+      "passage": "us1921776a/p4/4",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:a7f638157cc477fb400930c5085aee37cde34a450c700d0d421693170b31773d chars:83"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 9",
+      "passage": "us1921776a/p4/5",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:e5ebe996e1f718a7b65bae427a276d00f77af85de25f07f7aef0f225f2c29ecb chars:187"
+     }
+    ],
+    "inference_type": "not_stated",
+    "scope": "pressure below 400 atmospheres",
+    "statement": "In producing methanol from CO and H2 over a catalyst mass at high temperature under pressure below 400 atmospheres: passing the gas mixture into direct reaction contact with a portion of the catalyst, then introducing additional comparatively cooler CO-H2 mixture in controllable amounts to the reacted gas before it passes through other spaced-apart catalyst portions of variably greater content, with continuous circulation.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/preferred-process",
+   "label": "Claim",
+   "props": {
+    "name": "preferred process: 1 CO : 2 H2, 300 atm, 300-400 °C, Cu + ZnO, recirculation",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:7f0560bc5bbd8f8aa177117a7f3f27c41e3355b1f399dba284fca98014cde683 chars:191"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:8314605be1d9911137e3e4cc1c69d4ffdfc7351b69cff8c9d8fe18d8371f5189 chars:87"
+     }
+    ],
+    "inference_type": "not_stated",
+    "scope": "preferred operating conditions of the description",
+    "statement": "Methanol is made from a mixture of one part carbon monoxide and two parts hydrogen by volume, preferably passed under 300 atmospheres and at a high temperature (300 to 400 °C) over a catalyst containing metallic copper and zinc oxide, with recirculation of the uncombined gases.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/preheating-needed",
+   "label": "Claim",
+   "props": {
+    "name": "reaction heat insufficient without preheating the ingoing gas",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'60' is a line number; quote withheld: sha256:c31f3e5b113c885ae41c632856a9cab2d36321eaa6b7ff4c70082c14752a25bc chars:145",
+      "passage": "us1921776a/p2/4",
+      "source": "ex:msyn/source/us1921776a"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Under ordinary operating conditions the heat produced in the catalyst chamber is insufficient to maintain the reaction unless the ingoing gas mixture is preheated, directly or by the hot outgoing mixture through heat-exchange apparatus.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/prior-internal-cooling",
+   "label": "Claim",
+   "props": {
+    "name": "prior internal heat-transfer surfaces permit great temperature differences",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/6",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:3881019febbe68f85bac812525b99e53073405efc9865848406de374e0249799 chars:110"
+     }
+    ],
+    "inference_type": "not_stated",
+    "note": "description of prior practice",
+    "statement": "Removal of the reaction heat by heat-transfer surfaces within the catalyst mass, as heretofore practised, inevitably permits great temperature differences in isolated parts of the catalyst mass and allows no adequate temperature control for maximum conversion.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/smaller-first-portion",
+   "label": "Claim",
+   "props": {
+    "name": "smaller first catalyst portion lets the larger portion be held at the optimum",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/8",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:4e0432eb58ad7560847e0fb772c55db327228464e6b0a290e35f6ac85cbde082 chars:184"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Making the initially contacted catalyst portion smaller than the final portion lets the temperature of the larger portion be held close to the optimum, since the greater part of the reaction heat is liberated in the first chamber.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/temperature-control-decisive",
+   "label": "Claim",
+   "props": {
+    "name": "success depends on temperature control in the catalyst chamber",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:d4171f4ecdfc789f1c608332ad64b5d698daee2324a8b2b61b0745552af70387 chars:102"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "In methanol manufacture over the copper-zinc oxide catalyst, success depends almost entirely on the regulation and control of the temperatures maintained in the catalytic chamber.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/temperature-deviation",
+   "label": "Claim",
+   "props": {
+    "name": "deviation from optimum temperature lowers conversion; too low stops the reaction",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:4b1900c11d8d8cf816266a1fb104adc8c049cff6b22aa3df0c9adce2062b39a7 chars:88"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:074a6794b38f84d1f52e4167f83118bba2e91795153851bce3dbc87f1c2e6805 chars:76"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'go that' is OCR of 'so that'; '©' and 'AB' are OCR noise / a line number; quote withheld: sha256:f592c93fb13d2a240c4514f2e128961190a9b2673b3da34de65f49ba8779ed12 chars:112",
+      "passage": "us1921776a/p2/4",
+      "source": "ex:msyn/source/us1921776a"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Variation of the catalyst temperature in either direction from the optimum lowers the conversion efficiency and the yield; too low temperatures greatly decrease the activity of the catalyst, so that the reaction cannot be maintained and methanol production ceases entirely.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/zoned-temperature-control",
+   "label": "Claim",
+   "props": {
+    "name": "zoned temperature control by admitting cooler gas",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'contro]' is OCR of 'control'; quote withheld: sha256:e6a6231dafb21748abfe8035b5b11b7a5d31acb96a320753fa668fb32a17baf7 chars:95",
+      "passage": "us1921776a/p2/6",
+      "source": "ex:msyn/source/us1921776a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/7",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:b5dcb45c3609e916dfd4610a2f6d019f70797397adcfed1b49237fcfb541650b chars:146"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/7",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:764ddf946816fe7400016cba1a3437b1c22f1b929525f472c5141efbeb054d90 chars:119"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The temperature is controlled in separate sections or zones of the catalyst mass: the greater part of the reaction heat is liberated in the lesser, initially contacted portion, so the major, last-reached portion can be held close to the optimum temperature for maximum methanol conversion by admitting comparatively cool gas at various points and by by-passing the heat-exchanger.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/feed/co-2h2",
+   "label": "Feed",
+   "props": {
+    "name": "one part CO, two parts H2 by volume",
+    "description": "the gas mixture of the preferred methanol process described in the patent; unheated CO-H2 mixture containing some methanol is fed to the circulating gas",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:7f0560bc5bbd8f8aa177117a7f3f27c41e3355b1f399dba284fca98014cde683 chars:191"
+     }
+    ],
+    "generality": "kind",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/reactor/lower-catalyst-chamber-8",
+   "label": "Reactor",
+   "props": {
+    "name": "lower catalyst chamber 8 (catalyst 9, larger, final)",
+    "description": "Second catalyst bed of the two-chamber converter (ex:msyn/us1921776a/reactor/two-chamber-converter), holding the major portion of the catalyst on the perforated grate 10; cooler gas can be admitted to its upper part through pipe 27 (cock 28).",
+    "design_status": "planned",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:ea0d90319a6f8c9893cb612a071563efa1fea39b9e5a39bf323837e7dfe60c55 chars:170"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:70902f9a252ca903a968349e86da2ebb87cf45f5d50ea9ba3dbd6489814a240b chars:145"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/5",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:ddb0d806a0426786bf006173dc4f749e1606aecfc11d7099a8070449ac076379 chars:150"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/2",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:fc65bfbef8a437bb0d7cf502d93b5a2fc6c8e87d0f37ab2f7e6492faccdca5e0 chars:105"
+     }
+    ],
+    "reactor_kind": "fixed_bed",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/reactor/two-chamber-converter",
+   "label": "Reactor",
+   "props": {
+    "name": "converter with two catalyst chambers in tandem and heat-interchanger (drawing)",
+    "description": "High-pressure cylindrical vessel with the catalyst furnace in its upper part, divided by a perforated grate into a smaller upper catalyst chamber (6, catalyst 7) and a larger lower chamber (8, catalyst 9); a two-section heat-interchanger (11: 12, 13) below; by-pass pipes 20, 23, 25, 27 with cocks 21, 24, 26, 28 admit cooler gas to the interchanger or the lower chamber.",
+    "design_status": "planned",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:c8a8147f25374428ba9f72f43ee22365e0f68559c192fe5466ab487d070a5a62 chars:137"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "'erate' is OCR of 'grate'; quote withheld: sha256:601e202a8134da2969182d48859cd7c7a15b679cd41c7eda1705c878672a8457 chars:122",
+      "passage": "us1921776a/p3/3",
+      "source": "ex:msyn/source/us1921776a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:987189f9dbab28fb4b70abfeece1ee8920843c2ff4ef61dea73946f4a34ed0d4 chars:108"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:e5a02fe38794025fe93eba0ed6c903c596de79fd71249a5c12029dc2e1706ea9 chars:136"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/2",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:fc65bfbef8a437bb0d7cf502d93b5a2fc6c8e87d0f37ab2f7e6492faccdca5e0 chars:105"
+     }
+    ],
+    "note": "apparatus of the drawing; no dimensions or catalyst volumes are given",
+    "reactor_kind": "fixed_bed",
+    "specifications": {
+     "lower_chamber": {
+      "status": "present",
+      "as_reported": "the lower catalyst chamber 8 containing the major portion of the catalyst sub-~ _ stance 9",
+      "text_value": "larger, final catalyst portion"
+     },
+     "upper_chamber": {
+      "status": "present",
+      "as_reported": "the upper catalyst chamber 6 containing the catalyst substance 7",
+      "text_value": "smaller, initially contacted catalyst portion"
+     }
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/reactor/upper-catalyst-chamber-6",
+   "label": "Reactor",
+   "props": {
+    "name": "upper catalyst chamber 6 (catalyst 7, smaller, first contacted)",
+    "description": "First catalyst bed of the two-chamber converter (ex:msyn/us1921776a/reactor/two-chamber-converter), above the perforated grate 5; smaller in content than chamber 8.",
+    "design_status": "planned",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:ea0d90319a6f8c9893cb612a071563efa1fea39b9e5a39bf323837e7dfe60c55 chars:170"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:70902f9a252ca903a968349e86da2ebb87cf45f5d50ea9ba3dbd6489814a240b chars:145"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/2",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:fc65bfbef8a437bb0d7cf502d93b5a2fc6c8e87d0f37ab2f7e6492faccdca5e0 chars:105"
+     }
+    ],
+    "reactor_kind": "fixed_bed",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/species/gas-impurities",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "impurities in the gases",
+    "description": "unspecified impurities of the synthesis gas; the patent does not name them",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/5",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:8c82aae5ffee135c95867fda845d1a5f2905bd846233814695a19abd9ff8001c chars:35"
+     }
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1921776a/unit/heat-interchanger-11",
+   "label": "ProcessUnit",
+   "props": {
+    "name": "heat-interchanger 11 (sections 12 and 13 in tandem)",
+    "description": "Located below the catalyst furnace in the same vessel; two sections 12 and 13 of vertically-disposed spaced-apart pipes 16 with chamber 17 between them; the ingoing gas enters at head 18 (pipe 19, gas inlet pipe 20) and leaves at head 14 through pipe 15 to the top of catalyst chamber 6; pipes 23 (cock 24) and 25 (cock 26) let part or all of the inflowing gas by-pass one or both sections.",
+    "design_status": "planned",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:e5a02fe38794025fe93eba0ed6c903c596de79fd71249a5c12029dc2e1706ea9 chars:136"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/4",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:da8b47b5c580075067edb6d5b46c44f62e37ffdb8799676fedd4d978b453ba8a chars:124"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/4",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:93789c5622f3b4ab57595465ff2077fe94ad32f64918c95e59fa30321cb3cad4 chars:215"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/2",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:fc65bfbef8a437bb0d7cf502d93b5a2fc6c8e87d0f37ab2f7e6492faccdca5e0 chars:105"
+     }
+    ],
+    "note": "apparatus of the patent drawing; the source does not say it was built; no dimensions are given",
+    "specifications": {
+     "sections": {
+      "status": "present",
+      "as_reported": "two sections 12 and 13 also arranged in tandem",
+      "unit": "1",
+      "value": 2
+     }
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "unit_kind": "heat_exchanger"
+   }
+  },
+  {
+   "id": "ex:msyn/institution/nitrogen-engineering-corp",
+   "label": "Institution",
+   "props": {
+    "name": "Nitrogen Engineering Corp",
+    "institution_kind": "company",
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "label": "Reaction",
+   "props": {
+    "name": "Methanol synthesis from carbon monoxide",
+    "equation": "CO + 2 H2 -> CH3OH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'CH3:.0H' is OCR of CH3OH; quote withheld: sha256:c63ee2c8311f3ae6ca9ce5ada46c8293490ce7866659375b07c93f6e8cd441d5 chars:82",
+      "passage": "us1921776a/p2/2",
+      "source": "ex:msyn/source/us1921776a"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:msyn/species/ch3oh",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "methanol",
+    "formula": "CH3OH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/co",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "carbon monoxide",
+    "formula": "CO",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/cobalt",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "cobalt",
+    "formula": "Co",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/copper",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "copper",
+    "formula": "Cu",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/feoh3",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "ferric hydroxide",
+    "formula": "Fe(OH)3",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/h2",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "hydrogen",
+    "formula": "H2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/hcho",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "formaldehyde",
+    "formula": "HCHO",
+    "note": "written HCOH in the source",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/iron",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "iron",
+    "formula": "Fe",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/nickel",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "nickel",
+    "formula": "Ni",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/zno",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "zinc oxide",
+    "formula": "ZnO",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  }
+ ],
+ "links": [
+  {
+   "id": "ex:msyn/reaction/co-hydrogenation-to-methanol/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/source/us1921776a/assignee",
+   "type": "AUTHORED_BY",
+   "props": {
+    "origin": "curated",
+    "role": "assignee",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/source/us1921776a",
+   "target": "ex:msyn/institution/nitrogen-engineering-corp"
+  },
+  {
+   "id": "ex:msyn/us1921776a/catalyst/cu-zno/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/catalyst/cu-zno",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/arrangement-not-essential/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/arrangement-not-essential",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/bypass-advantages/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2",
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/bypass-advantages",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/first-portion-overheating/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/first-portion-overheating",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-1/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3, claim 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-1",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-10/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 4, claim 10"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-10",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-11/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 4, claim 11"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-11",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-12/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 4, claim 12"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-12",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-13/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 4, claim 13"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-13",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-14/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 4–5, claim 14"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-14",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-15/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 5, claim 15"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-15",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-16/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 5, claim 16"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-16",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-17/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 5, claim 17"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-17",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-18/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 5, claim 18"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-18",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-2/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3–4, claim 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-2",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-3/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 4, claim 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-3",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-4/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 4, claim 4"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-4",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-5/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 4, claim 5"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-5",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-6/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 4, claim 6"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-6",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-7/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 4, claim 7"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-7",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-8/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 4, claim 8"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-8",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/patent-claim-9/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 4, claim 9"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-9",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/preferred-process/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/preferred-process",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/preheating-needed/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/preheating-needed",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/prior-internal-cooling/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/prior-internal-cooling",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/smaller-first-portion/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/smaller-first-portion",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/temperature-control-decisive/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/temperature-control-decisive",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/temperature-deviation/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/temperature-deviation",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/claim/zoned-temperature-control/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/claim/zoned-temperature-control",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/feed/co-2h2/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/feed/co-2h2",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/1",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "not_stated",
+    "role_detail": "metallic copper",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:8314605be1d9911137e3e4cc1c69d4ffdfc7351b69cff8c9d8fe18d8371f5189 chars:87"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/catalyst/cu-zno",
+   "target": "ex:msyn/species/copper"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/10",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:7f0560bc5bbd8f8aa177117a7f3f27c41e3355b1f399dba284fca98014cde683 chars:191"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/preferred-process",
+   "target": "ex:msyn/species/ch3oh"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/11",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:d4171f4ecdfc789f1c608332ad64b5d698daee2324a8b2b61b0745552af70387 chars:102"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/temperature-control-decisive",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/12",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:d4171f4ecdfc789f1c608332ad64b5d698daee2324a8b2b61b0745552af70387 chars:102"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/temperature-control-decisive",
+   "target": "ex:msyn/us1921776a/catalyst/cu-zno"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/13",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:4b1900c11d8d8cf816266a1fb104adc8c049cff6b22aa3df0c9adce2062b39a7 chars:88"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/temperature-deviation",
+   "target": "ex:msyn/us1921776a/catalyst/cu-zno"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/14",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:4b1900c11d8d8cf816266a1fb104adc8c049cff6b22aa3df0c9adce2062b39a7 chars:88"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/temperature-deviation",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/15",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'60' is a line number; quote withheld: sha256:c31f3e5b113c885ae41c632856a9cab2d36321eaa6b7ff4c70082c14752a25bc chars:145",
+      "passage": "us1921776a/p2/4",
+      "source": "ex:msyn/source/us1921776a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/preheating-needed",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/16",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'60' is a line number; quote withheld: sha256:c31f3e5b113c885ae41c632856a9cab2d36321eaa6b7ff4c70082c14752a25bc chars:145",
+      "passage": "us1921776a/p2/4",
+      "source": "ex:msyn/source/us1921776a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/preheating-needed",
+   "target": "ex:msyn/us1921776a/reactor/two-chamber-converter"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/17",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'« on 8.' is OCR of 'on a'; 'B5' is a line number; quote withheld: sha256:c6b6baf2edbb33812dcd5ca6efa1503c743d6c6c9ec9e2f47d2a9e4d52ddb3bc chars:197",
+      "passage": "us1921776a/p2/4",
+      "source": "ex:msyn/source/us1921776a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/first-portion-overheating",
+   "target": "ex:msyn/us1921776a/catalyst/cu-zno"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/18",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'« on 8.' is OCR of 'on a'; 'B5' is a line number; quote withheld: sha256:c6b6baf2edbb33812dcd5ca6efa1503c743d6c6c9ec9e2f47d2a9e4d52ddb3bc chars:197",
+      "passage": "us1921776a/p2/4",
+      "source": "ex:msyn/source/us1921776a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/first-portion-overheating",
+   "target": "ex:msyn/us1921776a/species/gas-impurities"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/19",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/6",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:3881019febbe68f85bac812525b99e53073405efc9865848406de374e0249799 chars:110"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/prior-internal-cooling",
+   "target": "ex:msyn/us1921776a/reactor/two-chamber-converter"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/2",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:8314605be1d9911137e3e4cc1c69d4ffdfc7351b69cff8c9d8fe18d8371f5189 chars:87"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/catalyst/cu-zno",
+   "target": "ex:msyn/species/zno"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/20",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'contro]' is OCR of 'control'; quote withheld: sha256:e6a6231dafb21748abfe8035b5b11b7a5d31acb96a320753fa668fb32a17baf7 chars:95",
+      "passage": "us1921776a/p2/6",
+      "source": "ex:msyn/source/us1921776a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/zoned-temperature-control",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/21",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'contro]' is OCR of 'control'; quote withheld: sha256:e6a6231dafb21748abfe8035b5b11b7a5d31acb96a320753fa668fb32a17baf7 chars:95",
+      "passage": "us1921776a/p2/6",
+      "source": "ex:msyn/source/us1921776a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/zoned-temperature-control",
+   "target": "ex:msyn/us1921776a/reactor/two-chamber-converter"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/22",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'contro]' is OCR of 'control'; quote withheld: sha256:e6a6231dafb21748abfe8035b5b11b7a5d31acb96a320753fa668fb32a17baf7 chars:95",
+      "passage": "us1921776a/p2/6",
+      "source": "ex:msyn/source/us1921776a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/zoned-temperature-control",
+   "target": "ex:msyn/us1921776a/catalyst/cu-zno"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/23",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'aliows' is OCR of 'allows'; quote withheld: sha256:5dcd5b7c5e853f6bdc2931080055c0bacaed77c48fd22ef05c1fbe866a6f4a01 chars:151",
+      "passage": "us1921776a/p2/9",
+      "source": "ex:msyn/source/us1921776a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/bypass-advantages",
+   "target": "ex:msyn/us1921776a/reactor/two-chamber-converter"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/24",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/8",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:4e0432eb58ad7560847e0fb772c55db327228464e6b0a290e35f6ac85cbde082 chars:184"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/smaller-first-portion",
+   "target": "ex:msyn/us1921776a/reactor/two-chamber-converter"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/25",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/9",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:06fcb2c165c465af52879644469be40b64d419d656e63ddba301a607ca6e7225 chars:87"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/arrangement-not-essential",
+   "target": "ex:msyn/us1921776a/reactor/two-chamber-converter"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/26",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 1",
+      "passage": "us1921776a/p3/10",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:15121d2b56eb4203298ca7033464947f93cb852bc9f3ca783f212d948f5fa119 chars:35"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-1",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/27",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3–4, claim 2",
+      "passage": "us1921776a/p3/11",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:9b3c9803819404f99b2008a6f6124e235df84e6667c39c1f37ec883f435bc7f8 chars:36"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-2",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/28",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 3",
+      "passage": "us1921776a/p4/1",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:5c4b71edb39b79fda6628d239c7a08b92cd884870d723418d1b26780ff34fb7c chars:35"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-3",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/29",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 4",
+      "passage": "us1921776a/p4/2",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:f82ce8c35fb5379541bc341b521206b604a356c9b342d507384388c5226e2203 chars:35"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-4",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/3",
+   "type": "CATALYZES",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:7f0560bc5bbd8f8aa177117a7f3f27c41e3355b1f399dba284fca98014cde683 chars:191"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/catalyst/cu-zno",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/30",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 5",
+      "passage": "us1921776a/p4/2",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:bfd3dff345751cf34ff364095c6e9bcc8e1936fb400c90a0875c52df200dd9b5 chars:35"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-5",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/31",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 6",
+      "passage": "us1921776a/p4/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:6a1c6a7a760d702cd841238255bf2a39c0f3097250b61138b234b39bfbb88d13 chars:35"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-6",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/32",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 7",
+      "passage": "us1921776a/p4/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:cde57460259250348717f28d7167e263f506e5fe966c1150ef49bd55d9402bc6 chars:35"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-7",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/33",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 8",
+      "note": "'protiucing' is OCR of 'producing'; quote withheld: sha256:ac8913f9ce211cde278951570809dfe3591eeaa96b8f3c27a1e8db3ec0d457f8 chars:37",
+      "passage": "us1921776a/p4/4",
+      "source": "ex:msyn/source/us1921776a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-8",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/34",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 9",
+      "passage": "us1921776a/p4/4",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:a7f638157cc477fb400930c5085aee37cde34a450c700d0d421693170b31773d chars:83"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-9",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/35",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 10",
+      "passage": "us1921776a/p4/5",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:15948c95c14d73aeff84840d3ff98481bd1c212070d6b107da124c24f105e421 chars:36"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-10",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/36",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 11",
+      "note": "claim number printed '13.' in the OCR text; by its position between claims 10 and 12 it is claim 11; quote withheld: sha256:d172fd0bdb2d0296735db9016aea9ae33e58a0e3bd314f62ed0e433f32e0e0c7 chars:37",
+      "passage": "us1921776a/p4/7",
+      "source": "ex:msyn/source/us1921776a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-11",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/37",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 12",
+      "passage": "us1921776a/p4/8",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:0894de4dd06bdd1e1b09e26f21f7069b30e953624ee8aa8a60654e7ea8e29184 chars:37"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-12",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/38",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4, claim 13",
+      "passage": "us1921776a/p4/7",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:c0088ac6f59e6b0476cb92e179f735cd5daf02b6c734abe503d34038dbcf7c9f chars:36"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-13",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/39",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4–5, claim 14",
+      "passage": "us1921776a/p4/10",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:b6c4a29f2149d9c281ab18b815b2583c50e2eddbbba315a4687c621d43391d1d chars:39"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-14",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/4",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "poison",
+    "note": "continues: \"even poisoned by impurities in the gases\" (column break)",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/4",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:03d135c0129397fa40e568b3e40c9c734829a07c7fde32e0846621b8b3966c08 chars:115"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/5",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:8c82aae5ffee135c95867fda845d1a5f2905bd846233814695a19abd9ff8001c chars:35"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/catalyst/cu-zno",
+   "target": "ex:msyn/us1921776a/species/gas-impurities"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/40",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5, claim 15",
+      "passage": "us1921776a/p5/1",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:20c395b64967fbe324b512f20940f07291724166236dfdb1315d955f7d5d688d chars:36"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-15",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/41",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5, claim 16",
+      "note": "'comperatively' is OCR of 'comparatively'; quote withheld: sha256:696ff6cb2d34d5dce48c838f26d1710dae7ad493d625421a60748b7e55e54d54 chars:36",
+      "passage": "us1921776a/p5/3",
+      "source": "ex:msyn/source/us1921776a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-16",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/42",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5, claim 17",
+      "note": "'8&5' is a line number; quote withheld: sha256:ae775c1a538c9db0319032f3b83464ab407572168517ecce9f514f47cf317225 chars:38",
+      "passage": "us1921776a/p5/4",
+      "source": "ex:msyn/source/us1921776a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-17",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/43",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5, claim 18",
+      "note": "'4060 atmospheres' is OCR of '400 atmospheres' (as in claims 9-17); '100' is a line number; quote withheld: sha256:09cbd220c55a20d267dbee835803eeab6942fdce9106b90e95afcfad404809bd chars:149",
+      "passage": "us1921776a/p5/6",
+      "source": "ex:msyn/source/us1921776a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/patent-claim-18",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/5",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "fraction": {
+     "status": "present",
+     "as_reported": "one part of carbon monoxide",
+     "note": "parts by volume",
+     "unit": "1",
+     "value": 1
+    },
+    "fraction_basis": "volume",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:7f0560bc5bbd8f8aa177117a7f3f27c41e3355b1f399dba284fca98014cde683 chars:191"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/feed/co-2h2",
+   "target": "ex:msyn/species/co"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/6",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "fraction": {
+     "status": "present",
+     "as_reported": "two parts of hydrogen by volume",
+     "note": "parts by volume",
+     "unit": "1",
+     "value": 2
+    },
+    "fraction_basis": "volume",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:7f0560bc5bbd8f8aa177117a7f3f27c41e3355b1f399dba284fca98014cde683 chars:191"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/feed/co-2h2",
+   "target": "ex:msyn/species/h2"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/7",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:7f0560bc5bbd8f8aa177117a7f3f27c41e3355b1f399dba284fca98014cde683 chars:191"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/preferred-process",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/8",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:7f0560bc5bbd8f8aa177117a7f3f27c41e3355b1f399dba284fca98014cde683 chars:191"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/preferred-process",
+   "target": "ex:msyn/us1921776a/catalyst/cu-zno"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/9",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1921776a/p2/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:7f0560bc5bbd8f8aa177117a7f3f27c41e3355b1f399dba284fca98014cde683 chars:191"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/claim/preferred-process",
+   "target": "ex:msyn/us1921776a/feed/co-2h2"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/fi-1",
+   "type": "FEEDS_INTO",
+   "props": {
+    "status": "asserted",
+    "order": 1,
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "stream": "inflowing gas mixture, preheated in the interchanger (part or all may by-pass it through pipes 23 and 25), through pipe 15 to the top of chamber 6",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/4",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:3ce3980464e969ad1300a9c1a55fc0df1f29d5dd81f1b96d7219a5faece88493 chars:146"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/4",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:93789c5622f3b4ab57595465ff2077fe94ad32f64918c95e59fa30321cb3cad4 chars:215"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/unit/heat-interchanger-11",
+   "target": "ex:msyn/us1921776a/reactor/upper-catalyst-chamber-6"
+  },
+  {
+   "id": "ex:msyn/us1921776a/link/fi-2",
+   "type": "FEEDS_INTO",
+   "props": {
+    "status": "asserted",
+    "order": 2,
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "stream": "gas leaving the upper catalyst 7, with cooler inflowing gas admitted to the upper part of chamber 8 through pipe 27 (cock 28)",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/3",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:70902f9a252ca903a968349e86da2ebb87cf45f5d50ea9ba3dbd6489814a240b chars:145"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1921776a/p3/5",
+      "source": "ex:msyn/source/us1921776a",
+      "note": "quote withheld: sha256:ddb0d806a0426786bf006173dc4f749e1606aecfc11d7099a8070449ac076379 chars:150"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1921776a/reactor/upper-catalyst-chamber-6",
+   "target": "ex:msyn/us1921776a/reactor/lower-catalyst-chamber-8"
+  },
+  {
+   "id": "ex:msyn/us1921776a/reactor/lower-catalyst-chamber-8/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/reactor/lower-catalyst-chamber-8",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/reactor/two-chamber-converter/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/reactor/two-chamber-converter",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/reactor/upper-catalyst-chamber-6/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/reactor/upper-catalyst-chamber-6",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/species/gas-impurities/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/species/gas-impurities",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/us1921776a/unit/heat-interchanger-11/reported-in/us1921776a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1921776a/unit/heat-interchanger-11",
+   "target": "ex:msyn/source/us1921776a"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50582a048/link/1",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "phase": "gas",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/co"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50582a048/link/2",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 2,
+    "phase": "gas",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/h2"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50582a048/link/3",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "phase": "gas",
+    "role": "product",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/ch3oh"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.31.45/link/1",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 2,
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/h2"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.31.45/link/2",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/co"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.31.45/link/3",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "role": "product",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/ch3oh"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.37.1817/link/141",
+   "type": "PROCEEDS_VIA",
+   "props": {
+    "status": "hypothesized",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/hcho"
+  },
+  {
+   "id": "ex:msyn/us1569775a/link/29",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent requires complete exclusion of iron from the contact space, the contact mass and the gas; it does not name the effect of iron on the catalyst",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1608643a/link/34",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "poison",
+    "note": "stated with the prior literature; iron in some forms forms a volatile carbonyl compound",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1608643a/link/41",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "ferric hydroxide by itself (per se)",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/feoh3"
+  },
+  {
+   "id": "ex:msyn/us1609593a/link/30",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "poison",
+    "note": "the patent's own statement of the normal effect of iron in a methanol catalyst; its catalyst is said to avoid this",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625924a/link/14",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625924a/link/15",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1625924a/link/16",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1625927a/link/43",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625927a/link/44",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1625927a/link/45",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1625928a/link/23",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625928a/link/24",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1625928a/link/25",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1695447a/link/84",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "disputed",
+    "inhibition_kind": "poison",
+    "note": "the literature's statement; the patent shows suitably reduced nickel to be a methanol catalyst",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1738989a/link/41",
+   "type": "PROCEEDS_VIA",
+   "props": {
+    "status": "hypothesized",
+    "note": "proposed ('probably') in this patent",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/hcho"
+  },
+  {
+   "id": "ex:msyn/us1844129a/link/13",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1844129a/link/14",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1844129a/link/15",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/16",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/17",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/18",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  }
+ ]
+}

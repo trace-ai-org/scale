@@ -1,0 +1,155 @@
+{
+ "directed": true,
+ "graph": {
+  "data_status": "research_data",
+  "description": "Research data of lab:project/my-project: records added by scale add-source (data files, publications, graphs), each with its evidence.",
+  "follows_domains": [
+   "catalysis"
+  ],
+  "graph_id": "lab:graph/graph",
+  "schema": "scale-catal",
+  "schema_version": "0.8.4",
+  "stewardship": {
+   "access": "public",
+   "contributed_by": [
+    "lab:org/my-lab"
+   ],
+   "project": "lab:project/my-project"
+  },
+  "title": "methanol-synthesis-pre1966_v1.1.0"
+ },
+ "multigraph": true,
+ "nodes": [
+  {
+   "id": "ex:msyn/source/10.1246-nikkashi1898.60.166",
+   "label": "Source",
+   "props": {
+    "name": "Releasing Rate of Oxygen from Methanol Synthetic Catalyst Composed of ZnO-CrO3",
+    "kind": "article",
+    "date_basis": "published",
+    "description": "Published 1957 (publication year (bibliography)); in scope: before the 1966-01-01 cutoff. Text: 5 pages text_layer. Text not redistributed.",
+    "doi": "10.1246/nikkashi1898.60.166",
+    "licence": "no verified publisher licence; short excerpts quoted as evidence under fair use",
+    "origin": "curated",
+    "published_on": "1957",
+    "stewardship": {
+     "access": "public",
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "note": "bibliographic record",
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "title": "Releasing Rate of Oxygen from Methanol Synthetic Catalyst Composed of ZnO-CrO3",
+    "url": "https://doi.org/10.1246/nikkashi1898.60.166",
+    "venue": "The Journal of the Society of Chemical Industry Japan",
+    "year": 1957
+   }
+  },
+  {
+   "id": "ex:msyn/person/masao-kawamura",
+   "label": "Person",
+   "props": {
+    "name": "Masao Kawamura",
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/person/tsuneo-irie",
+   "label": "Person",
+   "props": {
+    "name": "Tsuneo Irie",
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/kmno4",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "potassium permanganate",
+    "formula": "KMnO4",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'KM難04' is the text layer's rendering of KMnO4; quote withheld: sha256:ee131dfe36d8658393977b497ca38e2b43168292c9de75cc4e9d430672c6e2ad chars:52",
+      "passage": "10.1246-nikkashi1898.60.166/p2/3",
+      "source": "ex:msyn/source/10.1246-nikkashi1898.60.166"
+     }
+    ]
+   }
+  }
+ ],
+ "links": [
+  {
+   "id": "ex:msyn/source/10.1246-nikkashi1898.60.166/authored-by/1",
+   "type": "AUTHORED_BY",
+   "props": {
+    "origin": "curated",
+    "position": 1,
+    "role": "author",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/source/10.1246-nikkashi1898.60.166",
+   "target": "ex:msyn/person/masao-kawamura"
+  },
+  {
+   "id": "ex:msyn/source/10.1246-nikkashi1898.60.166/authored-by/2",
+   "type": "AUTHORED_BY",
+   "props": {
+    "origin": "curated",
+    "position": 2,
+    "role": "author",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/source/10.1246-nikkashi1898.60.166",
+   "target": "ex:msyn/person/tsuneo-irie"
+  },
+  {
+   "id": "ex:msyn/species/kmno4/reported-in/10.1246-nikkashi1898.60.166",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/species/kmno4",
+   "target": "ex:msyn/source/10.1246-nikkashi1898.60.166"
+  }
+ ]
+}

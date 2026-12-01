@@ -1,0 +1,4186 @@
+{
+ "directed": true,
+ "graph": {
+  "data_status": "research_data",
+  "description": "Research data of lab:project/my-project: records added by scale add-source (data files, publications, graphs), each with its evidence.",
+  "follows_domains": [
+   "catalysis"
+  ],
+  "graph_id": "lab:graph/graph",
+  "schema": "scale-catal",
+  "schema_version": "0.8.4",
+  "stewardship": {
+   "access": "public",
+   "contributed_by": [
+    "lab:org/my-lab"
+   ],
+   "project": "lab:project/my-project"
+  },
+  "title": "methanol-synthesis-pre1966_v1.1.0"
+ },
+ "multigraph": true,
+ "nodes": [
+  {
+   "id": "ex:msyn/source/us1774432a",
+   "label": "Source",
+   "props": {
+    "name": "Catalysts for the catalytic production of methanol and other oxygenated organic &hellip;",
+    "kind": "patent",
+    "date_basis": "granted",
+    "description": "Published 1930-08-26 (grant date printed on the patent (agrees with the USPTO issue-year table)); in scope: before the 1966-01-01 cutoff. Text: 2 pages ocr (tesseract 5.5.3 (eng, 300 dpi, 2 columns)). Text not redistributed.",
+    "identifiers": {
+     "patent": "US1774432A"
+    },
+    "licence": "US patent; not subject to copyright",
+    "origin": "curated",
+    "published_on": "1930-08-26",
+    "stewardship": {
+     "access": "public",
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "note": "bibliographic record",
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "title": "Catalysts for the catalytic production of methanol and other oxygenated organic &hellip;",
+    "url": "https://patents.google.com/patent/US1774432A",
+    "year": 1930
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/catalyst/example-1",
+   "label": "Catalyst",
+   "props": {
+    "name": "Example 1: basic zinc carbonate digested with chromic acid",
+    "catalyst_family": "not_reported",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "passage": "us1774432a/p1/3",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:621dbfa7f870305be45343a1421823f59e87bb59c9a45b6f5a5ec2d607eeecbc chars:45"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "note": "'CrQ;' = 'CrO3'; quote withheld: sha256:9a95cc164fc3e99736ceb49b3537258a690a3fdfa871d88b376430c1ccdf9f37 chars:65",
+      "passage": "us1774432a/p1/3",
+      "source": "ex:msyn/source/us1774432a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "passage": "us1774432a/p1/3",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:5c4997d2fc31710aa4dccde23128e02086f6e6b1116829f3a07871bdaae28ab0 chars:76"
+     }
+    ],
+    "generality": "particular",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/catalyst/example-2",
+   "label": "Catalyst",
+   "props": {
+    "name": "Example 2: coprecipitate of zinc sulphate, soda ash and sodium bichromate",
+    "catalyst_family": "not_reported",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 2",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:928f9361836f41201eadd2db75e464c7053437aacef9eafe48b0f53c55b1139d chars:135"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 2",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:5fa9a2a96a1666db9036d720ff13524193c20ab0ed88fb1c4c3ede1bcea87490 chars:132"
+     }
+    ],
+    "generality": "particular",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/catalyst/prior-zn-cr-oxides",
+   "label": "Catalyst",
+   "props": {
+    "name": "compositions of zinc and chromium oxides (prior proposals)",
+    "catalyst_family": "mixed_oxide",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:27273ecedf6e7f909abc25b85e0b691e73344dc502d4498b6efbd5a1bd46b545 chars:117"
+     }
+    ],
+    "generality": "kind",
+    "note": "cited as previously proposed",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate",
+   "label": "Catalyst",
+   "props": {
+    "name": "zinc-chromium catalyst prepared from a zinc carbonate (preferred Zn:Cr 9:1)",
+    "catalyst_family": "not_reported",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'zine' = 'zinc'; quote withheld: sha256:c99c44f7823120139c8000656b3dff02943356abfa04f0e5cd64ea65e62dd93d chars:185",
+      "passage": "us1774432a/p1/1",
+      "source": "ex:msyn/source/us1774432a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:433fd3ec0fb3e08be3ef735bbd1f4c2a3bef7e9c200693e3f0a0a73309b01f82 chars:32"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:ae6ffd8139f776bca62caa8b575cc0193e14f0d1c716db4a191eadbdea9cd443 chars:93"
+     }
+    ],
+    "generality": "kind",
+    "properties": {
+     "zn_cr_molar_ratio_preferred": {
+      "status": "present",
+      "as_reported": "nine to one (Zn: Cr)",
+      "basis": "molecular ratio Zn:Cr",
+      "note": "preferred; 'particularly effective'",
+      "unit": "1",
+      "value": 9
+     }
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/alkali-higher-alcohols",
+   "label": "Claim",
+   "props": {
+    "name": "alkali salts + slower gas + higher temperature give higher alcohols",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/6",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:e14226d303459084701f06109b5602f3c20fa7d1faa63d6834bf054ade95f660 chars:152"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "When the catalyst contains soluble alkali salts, and the gas current is slower and the temperature somewhat higher, higher alcohols and other organic compounds are produced.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/careful-reduction",
+   "label": "Claim",
+   "props": {
+    "name": "reduce carefully, avoid overheating",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/6",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:9af9bc1402d9ed3f6184fc147bc1b873d930deb570671d64ed052345af411af1 chars:110"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The reduction of the catalyst before use should be carried out as carefully as possible with strict avoidance of overheating.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/carrier",
+   "label": "Claim",
+   "props": {
+    "name": "zinc carbonate may be precipitated on asbestos or pumice",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/3",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:55082937e932dc1c9e0dae3bddfb30cdef89b6b6e5fcbdc84f0e1ad125d2503f chars:144"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:8ac6ba7a264f6390a20ca067c0620b0edddd22b3b49f0d8f528ef5390e6bdb38 chars:45"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The zinc carbonate may also be precipitated on a carrier such as asbestos or pumice, by impregnating it with zinc sulphate solution and treating with a soluble carbonate; the carrier is then treated with chromic acid solution as before.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/chromic-acid-excess",
+   "label": "Claim",
+   "props": {
+    "name": "only about 20% of the chromic acid is fixed; the excess is necessary",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:1af388a9ebecf62fbc40aacdc0feaef0ce9d5b5ddf184d82877a544f47b8dad4 chars:40"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:50461ef653a9aca48a64405735f146f2fe5be4d85a09ae34b4bcc5eee64cf020 chars:38"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:228faf35a63c4fb696e27528952b5bd274f9de8a31d37607a1c66933c38d3f02 chars:38"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:b6126096f920fbd2538a012a9b3c8c23408947faf3fffa9b9482f2334561c60b chars:74"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The chromic acid of Example 1 is a considerable excess, since only about 20% is fixed by the zinc carbonate; the excess is necessary in this method, as smaller proportions give correspondingly smaller amounts fixed.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/chromium-range",
+   "label": "Claim",
+   "props": {
+    "name": "catalysts with more or less chromium, e.g. 2 wt%, included",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/6",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:b9cb605f4045bb8b5f1dbea707856ce4682bf80883f4d474ef45dfd03746a7d1 chars:115"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The invention also includes catalysts prepared as above containing more or less chromium, e.g. 2% by weight of the finished catalyst.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/patent-claim-1",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 1",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, claim 1",
+      "passage": "us1774432a/p1/7",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:88da563ff281991501b031911d20059e915012ef675391a4955a434600c36142 chars:35"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 1",
+      "passage": "us1774432a/p2/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:3de6f1d7847014f270f5e40dd2be46db1c3a48f076ad63a6c58c118ca536b3ae chars:158"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The process of preparing a catalyst for the production of oxygenated organic compounds, particularly methanol, from carbon monoxide and hydrogen which includes the step of heating a mixture containing a zinc carbonate and a zinc chromate to decompose the carbonate.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/patent-claim-10",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 10",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 10",
+      "passage": "us1774432a/p2/4",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:56804e013333b2e100bb39ba7f86f34e2b395e0a378e6264675681bbd7a6ecee chars:35"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 10",
+      "passage": "us1774432a/p2/4",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:48c6ff72cddd842c168fd722f3273823c2f16a41115bb95c712b80e5a63a02f8 chars:35"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 10",
+      "passage": "us1774432a/p2/4",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:d4a5f279c074507852fdaf7554e847045f9a24ffb6317de8bbbd089b9fb93e26 chars:38"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 10",
+      "passage": "us1774432a/p2/4",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:0b9de3543aacdf82800ff772d55221449d9ed982d1b6364bd4b660dbe767ced9 chars:35"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 10",
+      "note": "reads 'about nine to one'; quote withheld: sha256:8af933a401a296482ba9740e2e6a32493adc7958397dcc4c7028729c01569e3d chars:14",
+      "passage": "us1774432a/p2/4",
+      "source": "ex:msyn/source/us1774432a"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Catalyst consisting of the heated and reduced reaction product of a zinc salt, a carbonate and a salt of chromic acid in which the molecular ratio of zinc to chromium is about nine to one.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/patent-claim-11",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 11",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 11",
+      "passage": "us1774432a/p2/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:2984e0bd3246edf0d9cded2a4498625229b643e7f906e55aca7e039b091becd0 chars:33"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 11",
+      "passage": "us1774432a/p2/4",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:7657196ddf913a727c6e53a6fe88e55f5d6c691302e42e597f7cf139516610b4 chars:34"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 11",
+      "passage": "us1774432a/p2/4",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:aa857769dc921e025e2d80fb0ac63d8ba9ff9ab0748ceb63a6b923f60836f245 chars:104"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 11",
+      "passage": "us1774432a/p2/4",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:c07b120aa8e6c891e4ba8c1c04fe72bfbc4db8087c181bd661b81f4bd2421e4b chars:21"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Process of preparing a catalyst for the production of oxygenated organic compounds, particularly methanol, from carbon monoxide and hydrogen which includes the step of heating a mixture containing a zinc carbonate and a chromium compound, not chemically changed by heat, so as to decompose the zinc carbonate.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/patent-claim-2",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 2",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 2",
+      "passage": "us1774432a/p2/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:cb3f1959a4ffd3e382238e6ebbd675e3f5ca14b034091d11326357dfd4901d11 chars:75"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 2",
+      "passage": "us1774432a/p2/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:7efa79eca26ce3b22f63f76837deee1e776cb872c48b566958e9a3df91f38c85 chars:64"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The process of preparing a catalyst for the production of oxygenated organic compounds, particularly methanol, from carbon monoxide and hydrogen, which consists in heating a mixture containing a zinc carbonate and a zinc chromate to decompose the carbonate in presence of a reducing gas.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/patent-claim-3",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 3",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 3",
+      "passage": "us1774432a/p2/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:98e7263e03bd125f6e45f9e0b8bc254a1d336cc3f72ecd555414fbde4a90d874 chars:182"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 3",
+      "passage": "us1774432a/p2/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:42361db6a681e169bae7eaba3039d213917d6cc1386189f422d6d869d532e748 chars:36"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 3",
+      "passage": "us1774432a/p2/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:08645aaf1a14cf489c66f27732edb10db336986666ef6c4aec8d150699807404 chars:32"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The process of preparing a catalyst for the production of oxygenated organic compounds, particularly methanol, from carbon monoxide and hydrogen which consists in heating a mixture containing a zinc carbonate and a zinc chromate to decompose the carbonate in presence of the reaction gases.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/patent-claim-4",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 4",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 4",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:711dab057c0c9bfcad765f349e6ff196cb8eaef970fbd63a4206071fa0316560 chars:140"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 4",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:a279cea9f31301eba99e2254531ddb4f602c35194f8af94c2d4d1cfd9eff470c chars:35"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 4",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:1211eae99ec50d55e46f3df98b1953131f434a6092d04bdbb19a1b0c0fb3a4e8 chars:42"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Method of preparing a catalyst for the production of oxygenated organic compounds, particularly methanol, from carbon monoxide and hydrogen, which includes the step of causing a soluble acidic chromium compound to react with excess of a zinc carbonate.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/patent-claim-5",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 5",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 5",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:894a52f7a052bb6028ffe454949fc5986e2ac82f5e1741946c24a566fea99a2a chars:65"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 5",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:b6a8f883fb17bd604d18ddc3d8dac6899604576a9e314408efcb36e265e45ff1 chars:147"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 5",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:8f315f9035dac24b74a23c9afb3a25bad63720e57068a275c5316f2d8d4b7ca7 chars:38"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 5",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:33e70a0a08d75b1b7d5fd0b7acb0031cdb5c201a6774409cd1770a8c8ce8fa06 chars:27"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Method of preparing a catalyst for the production of oxygenated organic compounds, particularly methanol, from carbon monoxide and hydrogen, which consists in causing a soluble acidic chromium compound to react with excess of a zinc carbonate, drying the precipitate, heating it to decompose the carbonate and reducing it.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/patent-claim-6",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 6",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 6",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:b101240eaa2734ab91ac2bca1d362f7d1a38db3c1557743baf780adf55375b95 chars:137"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 6",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:03cd94083b5a247afeade2a9ed345f1fcbeb620aa30ceb6afc5342fa0051d3db chars:87"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Method of preparing a catalyst for the production of oxygenated organic compounds, particularly methanol, from carbon monoxide and hydrogen which includes the step of precipitating a soluble zinc salt with a salt of chromic acid in presence of a soluble carbonate.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/patent-claim-7",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 7",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 7",
+      "passage": "us1774432a/p2/3",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:cf39f122e3f651e581d5e6c4297b677b042794f279149079207b5982db105998 chars:64"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 7",
+      "passage": "us1774432a/p2/3",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:fca8fcdeb8609582c794a0070a500bbe181f70f43decca9b1df3130f1511737d chars:111"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 7",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:db8500ba0eba1082bfc761c3a5cd8b3a1a95a85fb89426171b636c542c8232d9 chars:17"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Method of preparing a catalyst for the production of oxygenated organic compounds, particularly methanol, from carbon monoxide and hydrogen which includes the step of precipitating a soluble zinc salt with an acid salt of chromic acid, in presence of a soluble carbonate.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/patent-claim-8",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 8",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 8",
+      "passage": "us1774432a/p2/3",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:48957f250b4b65761da965e867ea89df5bdac5f67ed5ab04c0f306f39ee36334 chars:146"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 8",
+      "passage": "us1774432a/p2/3",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:a09fdbdb7e624de11aebf1d39024a3797cb22c33228c3368556b3519522d09d0 chars:39"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Method of preparing a catalyst containing zinc and chromium in the molecular ratio of about nine to one, which includes the step of treating excess of zinc carbonate with chromic acid in slight excess over the theoretical amount.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/patent-claim-9",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 9",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 9",
+      "passage": "us1774432a/p2/3",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:2c3bc22e3677c2c884a3788facc47d131ae276366ff8d9b4912168d4889ecfb6 chars:35"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 9",
+      "passage": "us1774432a/p2/4",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:6a4f3cc4924c623daf48637bc59bac2f34ec28424759c50ffef1e3f68ab214e8 chars:66"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Catalyst consisting of the heated and reduced reaction product of a zinc salt, a carbonate and a salt of chromic acid.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/preferred-process",
+   "label": "Claim",
+   "props": {
+    "name": "preferred form: chromic acid on zinc carbonate, pellets, reduction, usual synthesis",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:173a5ebb67e88b8871357af5dba1218a22136242f2906c5321e8cf975029dbd4 chars:189"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:18cddf7d5a6d038369dd5268c14703be86bd9a361bd9d2d91f0424efe84a97de chars:132"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "In the preferred form, zinc carbonate or basic carbonate is treated with chromic acid in aqueous solution, dried and formed (e.g. pellets) for a converter where it is exposed to carbon monoxide and hydrogen; after reduction the methanol synthesis is carried on in the usual manner.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/ratio-9-1",
+   "label": "Claim",
+   "props": {
+    "name": "Zn:Cr 9:1 particularly effective",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:ae6ffd8139f776bca62caa8b575cc0193e14f0d1c716db4a191eadbdea9cd443 chars:93"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Such catalysts are particularly effective when the molecular ratio of zinc to chromium is nine to one.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/test-ratio",
+   "label": "Claim",
+   "props": {
+    "name": "composition varies; final product must be tested for the 9:1 ratio",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/6",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:ec46acc0b5f97fcc34eb78f31821ec3c969014994fa68b36b62eafa323f9aa44 chars:168"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The composition of the precipitate varies with slight changes in the preparation conditions; in making the preferred 9:1 Zn:Cr catalyst the final product must be tested and the preparation repeated if the ratio is not obtained.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/zinc-carbonate-basis",
+   "label": "Claim",
+   "props": {
+    "name": "a zinc carbonate is a very good basis for Zn-Cr catalysts",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:80de1189cd0046f21f13f4401e3b74f6d4ff0a690a568ddd1c310d823a3ad5cf chars:31"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'zine' = 'zinc'; quote withheld: sha256:c99c44f7823120139c8000656b3dff02943356abfa04f0e5cd64ea65e62dd93d chars:185",
+      "passage": "us1774432a/p1/1",
+      "source": "ex:msyn/source/us1774432a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:433fd3ec0fb3e08be3ef735bbd1f4c2a3bef7e9c200693e3f0a0a73309b01f82 chars:32"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "A very good way to prepare zinc-chromium catalysts is to use zinc carbonate or basic zinc carbonate as the basis, especially by reacting it with a soluble chromium compound.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/preparation/example-1",
+   "label": "Preparation",
+   "props": {
+    "name": "Example 1: precipitation of basic zinc carbonate with soda ash, digestion with chromic acid",
+    "duration": {
+     "status": "present",
+     "as_reported": "boiled fer 10 minutes",
+     "note": "boiling time of the carbonate precipitation",
+     "unit": "min",
+     "value": 10
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "note": "the hundreds digit of the zinc sulphate mass is illegible ('%00'); quote withheld: sha256:2652430a8f3fc2b4fe08780d5cf0af1914181a10e59f6441d12664b8af3c581a chars:102",
+      "passage": "us1774432a/p1/3",
+      "source": "ex:msyn/source/us1774432a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "passage": "us1774432a/p1/3",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:d9b5c90988d393ebfe87dbdb2a26381df677ecc0168f80fa36754176e2763b5f chars:135"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "passage": "us1774432a/p1/3",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:621dbfa7f870305be45343a1421823f59e87bb59c9a45b6f5a5ec2d607eeecbc chars:45"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "note": "'CrQ;' = 'CrO3'; quote withheld: sha256:9a95cc164fc3e99736ceb49b3537258a690a3fdfa871d88b376430c1ccdf9f37 chars:65",
+      "passage": "us1774432a/p1/3",
+      "source": "ex:msyn/source/us1774432a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "passage": "us1774432a/p1/3",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:5c4997d2fc31710aa4dccde23128e02086f6e6b1116829f3a07871bdaae28ab0 chars:76"
+     }
+    ],
+    "method": "basic zinc carbonate precipitated from zinc sulphate with soda ash, boiled, filtered, washed; digested with chromic acid solution; filtered, dried, formed into granules or pellets",
+    "procedure_status": "completed",
+    "steps": [
+     "zinc sulphate ZnSO4.7H2O (mass illegible, '%00 gms.') dissolved in 5 litres of water",
+     "a solution of 270 gms soda ash (Na2CO3) added",
+     "boiled for 10 minutes",
+     "precipitate filtered off and washed until the washings are free from sodium sulphate",
+     "moist basic zinc carbonate digested with 95 gms chromic acid (CrO3) in 9 litres of water",
+     "precipitate filtered off, dried and formed into granules or pellets"
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/preparation/example-2",
+   "label": "Preparation",
+   "props": {
+    "name": "Example 2: zinc sulphate added to soda ash + sodium bichromate, boiled",
+    "conditions": {
+     "total_solution_volume": {
+      "status": "present",
+      "as_reported": "about 9—10 litres",
+      "lower": 9,
+      "qualifier": "approximate",
+      "unit": "L",
+      "upper": 10
+     }
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 2",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:928f9361836f41201eadd2db75e464c7053437aacef9eafe48b0f53c55b1139d chars:135"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 2",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:5fa9a2a96a1666db9036d720ff13524193c20ab0ed88fb1c4c3ede1bcea87490 chars:132"
+     }
+    ],
+    "method": "zinc sulphate solution added to a solution of soda ash and sodium bichromate, boiled for several minutes, precipitate filtered, washed, dried",
+    "procedure_status": "completed",
+    "steps": [
+     "a solution of 40 gms zinc sulphate added to a solution of 15 gms soda ash and 11 gms sodium bichromate (total volume about 9-10 litres)",
+     "boiled for several minutes",
+     "precipitate filtered off, washed and dried"
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/preparation/zinc-carbonate-route",
+   "label": "Preparation",
+   "props": {
+    "name": "preferred preparation: a zinc carbonate treated with chromic acid, dried, pelleted, reduced in the converter",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:173a5ebb67e88b8871357af5dba1218a22136242f2906c5321e8cf975029dbd4 chars:189"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:18cddf7d5a6d038369dd5268c14703be86bd9a361bd9d2d91f0424efe84a97de chars:132"
+     }
+    ],
+    "method": "zinc carbonate or basic carbonate treated with aqueous chromic acid; product dried and formed (e.g. pellets); reduced in the converter in CO + H2 before synthesis",
+    "procedure_status": "proposed",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/species/basic-zinc-carbonate",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "basic zinc carbonate",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'zine' = 'zinc'; quote withheld: sha256:c99c44f7823120139c8000656b3dff02943356abfa04f0e5cd64ea65e62dd93d chars:185",
+      "passage": "us1774432a/p1/1",
+      "source": "ex:msyn/source/us1774432a"
+     }
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/species/chromium-oxide",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "chromium oxide",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:27273ecedf6e7f909abc25b85e0b691e73344dc502d4498b6efbd5a1bd46b545 chars:117"
+     }
+    ],
+    "note": "formula not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/species/soluble-alkali-salts",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "soluble alkali salts",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/6",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:e14226d303459084701f06109b5602f3c20fa7d1faa63d6834bf054ade95f660 chars:152"
+     }
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1774432a/species/zinc-sulphate",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "zinc sulphate (hydrate not stated)",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 2",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:928f9361836f41201eadd2db75e464c7053437aacef9eafe48b0f53c55b1139d chars:135"
+     }
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/institution/ici-ltd",
+   "label": "Institution",
+   "props": {
+    "name": "Ici Ltd",
+    "institution_kind": "company",
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "label": "Reaction",
+   "props": {
+    "name": "Methanol synthesis from carbon monoxide",
+    "equation": "CO + 2 H2 -> CH3OH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/ch3oh",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "methanol",
+    "formula": "CH3OH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/chromium",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "chromium",
+    "formula": "Cr",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/co",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "carbon monoxide",
+    "formula": "CO",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/cobalt",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "cobalt",
+    "formula": "Co",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/cro3",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "chromium trioxide",
+    "formula": "CrO3",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/feoh3",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "ferric hydroxide",
+    "formula": "Fe(OH)3",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/h2",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "hydrogen",
+    "formula": "H2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/h2o",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "water",
+    "formula": "H2O",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/hcho",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "formaldehyde",
+    "formula": "HCHO",
+    "note": "written HCOH in the source",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/iron",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "iron",
+    "formula": "Fe",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/na2co3",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "sodium carbonate",
+    "formula": "Na2CO3",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/na2cr2o7",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "sodium dichromate",
+    "formula": "Na2Cr2O7",
+    "note": "printed 'sodium bichromate'",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/nickel",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "nickel",
+    "formula": "Ni",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/zinc",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "zinc",
+    "formula": "Zn",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/znco3",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "zinc carbonate",
+    "formula": "ZnCO3",
+    "note": "named only as 'carbonate' of zinc",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/zncro4",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "zinc chromate (normal)",
+    "formula": "ZnCrO4",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/zno",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "zinc oxide",
+    "formula": "ZnO",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/znso47h2o",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "zinc sulfate heptahydrate",
+    "formula": "ZnSO4·7H2O",
+    "note": "printed 'ZnSO., 7H.0O' in the OCR text",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  }
+ ],
+ "links": [
+  {
+   "id": "ex:msyn/source/us1774432a/assignee",
+   "type": "AUTHORED_BY",
+   "props": {
+    "origin": "curated",
+    "role": "assignee",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/source/us1774432a",
+   "target": "ex:msyn/institution/ici-ltd"
+  },
+  {
+   "id": "ex:msyn/us1774432a/catalyst/example-1/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1, Example 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/catalyst/example-1",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/catalyst/example-2/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1, Example 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/catalyst/example-2",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/catalyst/prior-zn-cr-oxides/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/catalyst/prior-zn-cr-oxides",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/alkali-higher-alcohols/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/claim/alkali-higher-alcohols",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/careful-reduction/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/claim/careful-reduction",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/carrier/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/claim/carrier",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/chromic-acid-excess/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1, Example 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/claim/chromic-acid-excess",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/chromium-range/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/claim/chromium-range",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/patent-claim-1/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1, claim 1",
+     "p. 2, claim 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-1",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/patent-claim-10/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, claim 10"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-10",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/patent-claim-11/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, claim 11"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-11",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/patent-claim-2/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, claim 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-2",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/patent-claim-3/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, claim 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-3",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/patent-claim-4/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, claim 4"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-4",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/patent-claim-5/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, claim 5"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-5",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/patent-claim-6/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, claim 6"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-6",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/patent-claim-7/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, claim 7"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-7",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/patent-claim-8/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, claim 8"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-8",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/patent-claim-9/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, claim 9"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-9",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/preferred-process/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/claim/preferred-process",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/ratio-9-1/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/claim/ratio-9-1",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/test-ratio/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/claim/test-ratio",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/claim/zinc-carbonate-basis/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/claim/zinc-carbonate-basis",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/1",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "fraction": {
+     "status": "present",
+     "as_reported": "nine to one (Zn: Cr)",
+     "note": "molecular ratio Zn:Cr, preferred",
+     "unit": "1",
+     "value": 9
+    },
+    "fraction_basis": "mole",
+    "role": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:ae6ffd8139f776bca62caa8b575cc0193e14f0d1c716db4a191eadbdea9cd443 chars:93"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate",
+   "target": "ex:msyn/species/zinc"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/10",
+   "type": "HAS_INPUT",
+   "props": {
+    "status": "asserted",
+    "role": "material",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:173a5ebb67e88b8871357af5dba1218a22136242f2906c5321e8cf975029dbd4 chars:189"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/preparation/zinc-carbonate-route",
+   "target": "ex:msyn/us1774432a/species/basic-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/11",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "precursor",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "passage": "us1774432a/p1/3",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:621dbfa7f870305be45343a1421823f59e87bb59c9a45b6f5a5ec2d607eeecbc chars:45"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "note": "'CrQ;' = 'CrO3'; quote withheld: sha256:9a95cc164fc3e99736ceb49b3537258a690a3fdfa871d88b376430c1ccdf9f37 chars:65",
+      "passage": "us1774432a/p1/3",
+      "source": "ex:msyn/source/us1774432a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/catalyst/example-1",
+   "target": "ex:msyn/us1774432a/species/basic-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/12",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "note": "only about 20% of the chromic acid is fixed by the zinc carbonate",
+    "role": "precursor",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "note": "'CrQ;' = 'CrO3'; quote withheld: sha256:9a95cc164fc3e99736ceb49b3537258a690a3fdfa871d88b376430c1ccdf9f37 chars:65",
+      "passage": "us1774432a/p1/3",
+      "source": "ex:msyn/source/us1774432a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/catalyst/example-1",
+   "target": "ex:msyn/species/cro3"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/13",
+   "type": "HAS_OUTPUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "passage": "us1774432a/p1/3",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:5c4997d2fc31710aa4dccde23128e02086f6e6b1116829f3a07871bdaae28ab0 chars:76"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/preparation/example-1",
+   "target": "ex:msyn/us1774432a/catalyst/example-1"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/14",
+   "type": "HAS_INPUT",
+   "props": {
+    "status": "asserted",
+    "amount": {
+     "status": "present",
+     "as_reported": "%00 gms.",
+     "note": "hundreds digit illegible in the OCR text",
+     "text_value": "illegible"
+    },
+    "role": "reagent",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "note": "the hundreds digit of the zinc sulphate mass is illegible ('%00'); quote withheld: sha256:2652430a8f3fc2b4fe08780d5cf0af1914181a10e59f6441d12664b8af3c581a chars:102",
+      "passage": "us1774432a/p1/3",
+      "source": "ex:msyn/source/us1774432a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/preparation/example-1",
+   "target": "ex:msyn/species/znso47h2o"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/15",
+   "type": "HAS_INPUT",
+   "props": {
+    "status": "asserted",
+    "amount": {
+     "status": "present",
+     "as_reported": "270 gms",
+     "unit": "g",
+     "value": 270
+    },
+    "role": "reagent",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "note": "the hundreds digit of the zinc sulphate mass is illegible ('%00'); quote withheld: sha256:2652430a8f3fc2b4fe08780d5cf0af1914181a10e59f6441d12664b8af3c581a chars:102",
+      "passage": "us1774432a/p1/3",
+      "source": "ex:msyn/source/us1774432a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/preparation/example-1",
+   "target": "ex:msyn/species/na2co3"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/16",
+   "type": "HAS_INPUT",
+   "props": {
+    "status": "asserted",
+    "amount": {
+     "status": "present",
+     "as_reported": "95 gms",
+     "unit": "g",
+     "value": 95
+    },
+    "role": "reagent",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "note": "'CrQ;' = 'CrO3'; quote withheld: sha256:9a95cc164fc3e99736ceb49b3537258a690a3fdfa871d88b376430c1ccdf9f37 chars:65",
+      "passage": "us1774432a/p1/3",
+      "source": "ex:msyn/source/us1774432a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/preparation/example-1",
+   "target": "ex:msyn/species/cro3"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/17",
+   "type": "HAS_INPUT",
+   "props": {
+    "status": "asserted",
+    "amount": {
+     "status": "present",
+     "as_reported": "5 litres",
+     "note": "for the zinc sulphate; 9 litres for the chromic acid",
+     "unit": "L",
+     "value": 5
+    },
+    "role": "material",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "note": "the hundreds digit of the zinc sulphate mass is illegible ('%00'); quote withheld: sha256:2652430a8f3fc2b4fe08780d5cf0af1914181a10e59f6441d12664b8af3c581a chars:102",
+      "passage": "us1774432a/p1/3",
+      "source": "ex:msyn/source/us1774432a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "note": "'CrQ;' = 'CrO3'; quote withheld: sha256:9a95cc164fc3e99736ceb49b3537258a690a3fdfa871d88b376430c1ccdf9f37 chars:65",
+      "passage": "us1774432a/p1/3",
+      "source": "ex:msyn/source/us1774432a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/preparation/example-1",
+   "target": "ex:msyn/species/h2o"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/18",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "note": "from zinc sulphate; the composition of the precipitate is not stated",
+    "role": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 2",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:928f9361836f41201eadd2db75e464c7053437aacef9eafe48b0f53c55b1139d chars:135"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/catalyst/example-2",
+   "target": "ex:msyn/species/zinc"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/19",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "note": "from sodium bichromate; the composition of the precipitate is not stated",
+    "role": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 2",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:928f9361836f41201eadd2db75e464c7053437aacef9eafe48b0f53c55b1139d chars:135"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/catalyst/example-2",
+   "target": "ex:msyn/species/chromium"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/2",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "fraction": {
+     "status": "present",
+     "as_reported": "nine to one (Zn: Cr)",
+     "note": "molecular ratio Zn:Cr, preferred",
+     "unit": "1",
+     "value": 1
+    },
+    "fraction_basis": "mole",
+    "role": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:ae6ffd8139f776bca62caa8b575cc0193e14f0d1c716db4a191eadbdea9cd443 chars:93"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate",
+   "target": "ex:msyn/species/chromium"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/20",
+   "type": "HAS_OUTPUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 2",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:5fa9a2a96a1666db9036d720ff13524193c20ab0ed88fb1c4c3ede1bcea87490 chars:132"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/preparation/example-2",
+   "target": "ex:msyn/us1774432a/catalyst/example-2"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/21",
+   "type": "HAS_INPUT",
+   "props": {
+    "status": "asserted",
+    "amount": {
+     "status": "present",
+     "as_reported": "40 gms",
+     "unit": "g",
+     "value": 40
+    },
+    "role": "reagent",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 2",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:928f9361836f41201eadd2db75e464c7053437aacef9eafe48b0f53c55b1139d chars:135"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/preparation/example-2",
+   "target": "ex:msyn/us1774432a/species/zinc-sulphate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/22",
+   "type": "HAS_INPUT",
+   "props": {
+    "status": "asserted",
+    "amount": {
+     "status": "present",
+     "as_reported": "15 gms of soda ash",
+     "unit": "g",
+     "value": 15
+    },
+    "role": "reagent",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 2",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:928f9361836f41201eadd2db75e464c7053437aacef9eafe48b0f53c55b1139d chars:135"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/preparation/example-2",
+   "target": "ex:msyn/species/na2co3"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/23",
+   "type": "HAS_INPUT",
+   "props": {
+    "status": "asserted",
+    "amount": {
+     "status": "present",
+     "as_reported": "11 gms of sodium bichromate",
+     "unit": "g",
+     "value": 11
+    },
+    "role": "reagent",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 2",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:928f9361836f41201eadd2db75e464c7053437aacef9eafe48b0f53c55b1139d chars:135"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/preparation/example-2",
+   "target": "ex:msyn/species/na2cr2o7"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/24",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:80de1189cd0046f21f13f4401e3b74f6d4ff0a690a568ddd1c310d823a3ad5cf chars:31"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'zine' = 'zinc'; quote withheld: sha256:c99c44f7823120139c8000656b3dff02943356abfa04f0e5cd64ea65e62dd93d chars:185",
+      "passage": "us1774432a/p1/1",
+      "source": "ex:msyn/source/us1774432a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:433fd3ec0fb3e08be3ef735bbd1f4c2a3bef7e9c200693e3f0a0a73309b01f82 chars:32"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/zinc-carbonate-basis",
+   "target": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/25",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:80de1189cd0046f21f13f4401e3b74f6d4ff0a690a568ddd1c310d823a3ad5cf chars:31"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'zine' = 'zinc'; quote withheld: sha256:c99c44f7823120139c8000656b3dff02943356abfa04f0e5cd64ea65e62dd93d chars:185",
+      "passage": "us1774432a/p1/1",
+      "source": "ex:msyn/source/us1774432a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:433fd3ec0fb3e08be3ef735bbd1f4c2a3bef7e9c200693e3f0a0a73309b01f82 chars:32"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/zinc-carbonate-basis",
+   "target": "ex:msyn/us1774432a/preparation/zinc-carbonate-route"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/26",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:ae6ffd8139f776bca62caa8b575cc0193e14f0d1c716db4a191eadbdea9cd443 chars:93"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/ratio-9-1",
+   "target": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/27",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:173a5ebb67e88b8871357af5dba1218a22136242f2906c5321e8cf975029dbd4 chars:189"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:18cddf7d5a6d038369dd5268c14703be86bd9a361bd9d2d91f0424efe84a97de chars:132"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/preferred-process",
+   "target": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/28",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:173a5ebb67e88b8871357af5dba1218a22136242f2906c5321e8cf975029dbd4 chars:189"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:18cddf7d5a6d038369dd5268c14703be86bd9a361bd9d2d91f0424efe84a97de chars:132"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/preferred-process",
+   "target": "ex:msyn/us1774432a/preparation/zinc-carbonate-route"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/29",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/3",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:55082937e932dc1c9e0dae3bddfb30cdef89b6b6e5fcbdc84f0e1ad125d2503f chars:144"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:8ac6ba7a264f6390a20ca067c0620b0edddd22b3b49f0d8f528ef5390e6bdb38 chars:45"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/carrier",
+   "target": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/3",
+   "type": "CATALYZES",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:18cddf7d5a6d038369dd5268c14703be86bd9a361bd9d2d91f0424efe84a97de chars:132"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/30",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/3",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:55082937e932dc1c9e0dae3bddfb30cdef89b6b6e5fcbdc84f0e1ad125d2503f chars:144"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:8ac6ba7a264f6390a20ca067c0620b0edddd22b3b49f0d8f528ef5390e6bdb38 chars:45"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/carrier",
+   "target": "ex:msyn/us1774432a/preparation/zinc-carbonate-route"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/31",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:1af388a9ebecf62fbc40aacdc0feaef0ce9d5b5ddf184d82877a544f47b8dad4 chars:40"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:50461ef653a9aca48a64405735f146f2fe5be4d85a09ae34b4bcc5eee64cf020 chars:38"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:228faf35a63c4fb696e27528952b5bd274f9de8a31d37607a1c66933c38d3f02 chars:38"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:b6126096f920fbd2538a012a9b3c8c23408947faf3fffa9b9482f2334561c60b chars:74"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/chromic-acid-excess",
+   "target": "ex:msyn/us1774432a/catalyst/example-1"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/32",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:1af388a9ebecf62fbc40aacdc0feaef0ce9d5b5ddf184d82877a544f47b8dad4 chars:40"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:50461ef653a9aca48a64405735f146f2fe5be4d85a09ae34b4bcc5eee64cf020 chars:38"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:228faf35a63c4fb696e27528952b5bd274f9de8a31d37607a1c66933c38d3f02 chars:38"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1, Example 1",
+      "passage": "us1774432a/p1/5",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:b6126096f920fbd2538a012a9b3c8c23408947faf3fffa9b9482f2334561c60b chars:74"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/chromic-acid-excess",
+   "target": "ex:msyn/us1774432a/preparation/example-1"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/33",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/6",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:ec46acc0b5f97fcc34eb78f31821ec3c969014994fa68b36b62eafa323f9aa44 chars:168"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/test-ratio",
+   "target": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/34",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/6",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:b9cb605f4045bb8b5f1dbea707856ce4682bf80883f4d474ef45dfd03746a7d1 chars:115"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/chromium-range",
+   "target": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/35",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/6",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:9af9bc1402d9ed3f6184fc147bc1b873d930deb570671d64ed052345af411af1 chars:110"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/careful-reduction",
+   "target": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/36",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/6",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:e14226d303459084701f06109b5602f3c20fa7d1faa63d6834bf054ade95f660 chars:152"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/alkali-higher-alcohols",
+   "target": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/37",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/6",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:e14226d303459084701f06109b5602f3c20fa7d1faa63d6834bf054ade95f660 chars:152"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/alkali-higher-alcohols",
+   "target": "ex:msyn/us1774432a/species/soluble-alkali-salts"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/38",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, claim 1",
+      "passage": "us1774432a/p1/7",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:88da563ff281991501b031911d20059e915012ef675391a4955a434600c36142 chars:35"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 1",
+      "passage": "us1774432a/p2/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:3de6f1d7847014f270f5e40dd2be46db1c3a48f076ad63a6c58c118ca536b3ae chars:158"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-1",
+   "target": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/39",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, claim 1",
+      "passage": "us1774432a/p1/7",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:88da563ff281991501b031911d20059e915012ef675391a4955a434600c36142 chars:35"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 1",
+      "passage": "us1774432a/p2/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:3de6f1d7847014f270f5e40dd2be46db1c3a48f076ad63a6c58c118ca536b3ae chars:158"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-1",
+   "target": "ex:msyn/species/zncro4"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/4",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:27273ecedf6e7f909abc25b85e0b691e73344dc502d4498b6efbd5a1bd46b545 chars:117"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/catalyst/prior-zn-cr-oxides",
+   "target": "ex:msyn/species/zno"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/40",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 2",
+      "passage": "us1774432a/p2/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:cb3f1959a4ffd3e382238e6ebbd675e3f5ca14b034091d11326357dfd4901d11 chars:75"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 2",
+      "passage": "us1774432a/p2/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:7efa79eca26ce3b22f63f76837deee1e776cb872c48b566958e9a3df91f38c85 chars:64"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-2",
+   "target": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/41",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 2",
+      "passage": "us1774432a/p2/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:cb3f1959a4ffd3e382238e6ebbd675e3f5ca14b034091d11326357dfd4901d11 chars:75"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 2",
+      "passage": "us1774432a/p2/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:7efa79eca26ce3b22f63f76837deee1e776cb872c48b566958e9a3df91f38c85 chars:64"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-2",
+   "target": "ex:msyn/species/zncro4"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/42",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 3",
+      "passage": "us1774432a/p2/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:98e7263e03bd125f6e45f9e0b8bc254a1d336cc3f72ecd555414fbde4a90d874 chars:182"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 3",
+      "passage": "us1774432a/p2/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:42361db6a681e169bae7eaba3039d213917d6cc1386189f422d6d869d532e748 chars:36"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 3",
+      "passage": "us1774432a/p2/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:08645aaf1a14cf489c66f27732edb10db336986666ef6c4aec8d150699807404 chars:32"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-3",
+   "target": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/43",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 3",
+      "passage": "us1774432a/p2/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:98e7263e03bd125f6e45f9e0b8bc254a1d336cc3f72ecd555414fbde4a90d874 chars:182"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 3",
+      "passage": "us1774432a/p2/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:42361db6a681e169bae7eaba3039d213917d6cc1386189f422d6d869d532e748 chars:36"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 3",
+      "passage": "us1774432a/p2/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:08645aaf1a14cf489c66f27732edb10db336986666ef6c4aec8d150699807404 chars:32"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-3",
+   "target": "ex:msyn/species/zncro4"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/44",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 4",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:711dab057c0c9bfcad765f349e6ff196cb8eaef970fbd63a4206071fa0316560 chars:140"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 4",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:a279cea9f31301eba99e2254531ddb4f602c35194f8af94c2d4d1cfd9eff470c chars:35"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 4",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:1211eae99ec50d55e46f3df98b1953131f434a6092d04bdbb19a1b0c0fb3a4e8 chars:42"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-4",
+   "target": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/45",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 4",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:711dab057c0c9bfcad765f349e6ff196cb8eaef970fbd63a4206071fa0316560 chars:140"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 4",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:a279cea9f31301eba99e2254531ddb4f602c35194f8af94c2d4d1cfd9eff470c chars:35"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 4",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:1211eae99ec50d55e46f3df98b1953131f434a6092d04bdbb19a1b0c0fb3a4e8 chars:42"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-4",
+   "target": "ex:msyn/us1774432a/preparation/zinc-carbonate-route"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/46",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 5",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:894a52f7a052bb6028ffe454949fc5986e2ac82f5e1741946c24a566fea99a2a chars:65"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 5",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:b6a8f883fb17bd604d18ddc3d8dac6899604576a9e314408efcb36e265e45ff1 chars:147"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 5",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:8f315f9035dac24b74a23c9afb3a25bad63720e57068a275c5316f2d8d4b7ca7 chars:38"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 5",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:33e70a0a08d75b1b7d5fd0b7acb0031cdb5c201a6774409cd1770a8c8ce8fa06 chars:27"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-5",
+   "target": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/47",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 5",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:894a52f7a052bb6028ffe454949fc5986e2ac82f5e1741946c24a566fea99a2a chars:65"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 5",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:b6a8f883fb17bd604d18ddc3d8dac6899604576a9e314408efcb36e265e45ff1 chars:147"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 5",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:8f315f9035dac24b74a23c9afb3a25bad63720e57068a275c5316f2d8d4b7ca7 chars:38"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 5",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:33e70a0a08d75b1b7d5fd0b7acb0031cdb5c201a6774409cd1770a8c8ce8fa06 chars:27"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-5",
+   "target": "ex:msyn/us1774432a/preparation/zinc-carbonate-route"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/48",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 6",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:b101240eaa2734ab91ac2bca1d362f7d1a38db3c1557743baf780adf55375b95 chars:137"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 6",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:03cd94083b5a247afeade2a9ed345f1fcbeb620aa30ceb6afc5342fa0051d3db chars:87"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-6",
+   "target": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/49",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 7",
+      "passage": "us1774432a/p2/3",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:cf39f122e3f651e581d5e6c4297b677b042794f279149079207b5982db105998 chars:64"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 7",
+      "passage": "us1774432a/p2/3",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:fca8fcdeb8609582c794a0070a500bbe181f70f43decca9b1df3130f1511737d chars:111"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 7",
+      "passage": "us1774432a/p2/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:db8500ba0eba1082bfc761c3a5cd8b3a1a95a85fb89426171b636c542c8232d9 chars:17"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-7",
+   "target": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/5",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:27273ecedf6e7f909abc25b85e0b691e73344dc502d4498b6efbd5a1bd46b545 chars:117"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/catalyst/prior-zn-cr-oxides",
+   "target": "ex:msyn/us1774432a/species/chromium-oxide"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/50",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 8",
+      "passage": "us1774432a/p2/3",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:48957f250b4b65761da965e867ea89df5bdac5f67ed5ab04c0f306f39ee36334 chars:146"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 8",
+      "passage": "us1774432a/p2/3",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:a09fdbdb7e624de11aebf1d39024a3797cb22c33228c3368556b3519522d09d0 chars:39"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-8",
+   "target": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/51",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 8",
+      "passage": "us1774432a/p2/3",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:48957f250b4b65761da965e867ea89df5bdac5f67ed5ab04c0f306f39ee36334 chars:146"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 8",
+      "passage": "us1774432a/p2/3",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:a09fdbdb7e624de11aebf1d39024a3797cb22c33228c3368556b3519522d09d0 chars:39"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-8",
+   "target": "ex:msyn/us1774432a/preparation/zinc-carbonate-route"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/52",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 9",
+      "passage": "us1774432a/p2/3",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:2c3bc22e3677c2c884a3788facc47d131ae276366ff8d9b4912168d4889ecfb6 chars:35"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 9",
+      "passage": "us1774432a/p2/4",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:6a4f3cc4924c623daf48637bc59bac2f34ec28424759c50ffef1e3f68ab214e8 chars:66"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-9",
+   "target": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/53",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 10",
+      "passage": "us1774432a/p2/4",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:56804e013333b2e100bb39ba7f86f34e2b395e0a378e6264675681bbd7a6ecee chars:35"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 10",
+      "passage": "us1774432a/p2/4",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:48c6ff72cddd842c168fd722f3273823c2f16a41115bb95c712b80e5a63a02f8 chars:35"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 10",
+      "passage": "us1774432a/p2/4",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:d4a5f279c074507852fdaf7554e847045f9a24ffb6317de8bbbd089b9fb93e26 chars:38"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 10",
+      "passage": "us1774432a/p2/4",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:0b9de3543aacdf82800ff772d55221449d9ed982d1b6364bd4b660dbe767ced9 chars:35"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 10",
+      "note": "reads 'about nine to one'; quote withheld: sha256:8af933a401a296482ba9740e2e6a32493adc7958397dcc4c7028729c01569e3d chars:14",
+      "passage": "us1774432a/p2/4",
+      "source": "ex:msyn/source/us1774432a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-10",
+   "target": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/54",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 11",
+      "passage": "us1774432a/p2/1",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:2984e0bd3246edf0d9cded2a4498625229b643e7f906e55aca7e039b091becd0 chars:33"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 11",
+      "passage": "us1774432a/p2/4",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:7657196ddf913a727c6e53a6fe88e55f5d6c691302e42e597f7cf139516610b4 chars:34"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 11",
+      "passage": "us1774432a/p2/4",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:aa857769dc921e025e2d80fb0ac63d8ba9ff9ab0748ceb63a6b923f60836f245 chars:104"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 11",
+      "passage": "us1774432a/p2/4",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:c07b120aa8e6c891e4ba8c1c04fe72bfbc4db8087c181bd661b81f4bd2421e4b chars:21"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/claim/patent-claim-11",
+   "target": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/6",
+   "type": "COMPARED_WITH",
+   "props": {
+    "status": "asserted",
+    "note": "the zinc carbonate route is presented as a very good way to prepare these compositions",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'zine' = 'zinc'; quote withheld: sha256:c99c44f7823120139c8000656b3dff02943356abfa04f0e5cd64ea65e62dd93d chars:185",
+      "passage": "us1774432a/p1/1",
+      "source": "ex:msyn/source/us1774432a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate",
+   "target": "ex:msyn/us1774432a/catalyst/prior-zn-cr-oxides"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/7",
+   "type": "HAS_OUTPUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:173a5ebb67e88b8871357af5dba1218a22136242f2906c5321e8cf975029dbd4 chars:189"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/preparation/zinc-carbonate-route",
+   "target": "ex:msyn/us1774432a/catalyst/zn-cr-from-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/8",
+   "type": "HAS_INPUT",
+   "props": {
+    "status": "asserted",
+    "role": "reagent",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:173a5ebb67e88b8871357af5dba1218a22136242f2906c5321e8cf975029dbd4 chars:189"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/preparation/zinc-carbonate-route",
+   "target": "ex:msyn/species/cro3"
+  },
+  {
+   "id": "ex:msyn/us1774432a/link/9",
+   "type": "HAS_INPUT",
+   "props": {
+    "status": "asserted",
+    "role": "material",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1774432a/p1/2",
+      "source": "ex:msyn/source/us1774432a",
+      "note": "quote withheld: sha256:173a5ebb67e88b8871357af5dba1218a22136242f2906c5321e8cf975029dbd4 chars:189"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1774432a/preparation/zinc-carbonate-route",
+   "target": "ex:msyn/species/znco3"
+  },
+  {
+   "id": "ex:msyn/us1774432a/preparation/example-1/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1, Example 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/preparation/example-1",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/preparation/example-2/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1, Example 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/preparation/example-2",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/preparation/zinc-carbonate-route/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/preparation/zinc-carbonate-route",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/species/basic-zinc-carbonate/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/species/basic-zinc-carbonate",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/species/chromium-oxide/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/species/chromium-oxide",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/species/soluble-alkali-salts/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/species/soluble-alkali-salts",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/us1774432a/species/zinc-sulphate/reported-in/us1774432a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1, Example 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1774432a/species/zinc-sulphate",
+   "target": "ex:msyn/source/us1774432a"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50582a048/link/1",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "phase": "gas",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/co"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50582a048/link/2",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 2,
+    "phase": "gas",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/h2"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50582a048/link/3",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "phase": "gas",
+    "role": "product",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/ch3oh"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.31.45/link/1",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 2,
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/h2"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.31.45/link/2",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/co"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.31.45/link/3",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "role": "product",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/ch3oh"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.37.1817/link/141",
+   "type": "PROCEEDS_VIA",
+   "props": {
+    "status": "hypothesized",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/hcho"
+  },
+  {
+   "id": "ex:msyn/us1569775a/link/29",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent requires complete exclusion of iron from the contact space, the contact mass and the gas; it does not name the effect of iron on the catalyst",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1608643a/link/34",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "poison",
+    "note": "stated with the prior literature; iron in some forms forms a volatile carbonyl compound",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1608643a/link/41",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "ferric hydroxide by itself (per se)",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/feoh3"
+  },
+  {
+   "id": "ex:msyn/us1609593a/link/30",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "poison",
+    "note": "the patent's own statement of the normal effect of iron in a methanol catalyst; its catalyst is said to avoid this",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625924a/link/14",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625924a/link/15",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1625924a/link/16",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1625927a/link/43",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625927a/link/44",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1625927a/link/45",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1625928a/link/23",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625928a/link/24",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1625928a/link/25",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1695447a/link/84",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "disputed",
+    "inhibition_kind": "poison",
+    "note": "the literature's statement; the patent shows suitably reduced nickel to be a methanol catalyst",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1738989a/link/41",
+   "type": "PROCEEDS_VIA",
+   "props": {
+    "status": "hypothesized",
+    "note": "proposed ('probably') in this patent",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/hcho"
+  },
+  {
+   "id": "ex:msyn/us1844129a/link/13",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1844129a/link/14",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1844129a/link/15",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/16",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/17",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/18",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  }
+ ]
+}

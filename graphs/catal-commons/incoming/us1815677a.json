@@ -1,0 +1,4528 @@
+{
+ "directed": true,
+ "graph": {
+  "data_status": "research_data",
+  "description": "Research data of lab:project/my-project: records added by scale add-source (data files, publications, graphs), each with its evidence.",
+  "follows_domains": [
+   "catalysis"
+  ],
+  "graph_id": "lab:graph/graph",
+  "schema": "scale-catal",
+  "schema_version": "0.8.4",
+  "stewardship": {
+   "access": "public",
+   "contributed_by": [
+    "lab:org/my-lab"
+   ],
+   "project": "lab:project/my-project"
+  },
+  "title": "methanol-synthesis-pre1966_v1.1.0"
+ },
+ "multigraph": true,
+ "nodes": [
+  {
+   "id": "ex:msyn/source/us1815677a",
+   "label": "Source",
+   "props": {
+    "name": "Process for the manufacture of methanol",
+    "kind": "patent",
+    "date_basis": "granted",
+    "description": "Published 1931-07-21 (grant date printed on the patent (agrees with the USPTO issue-year table)); in scope: before the 1966-01-01 cutoff. Text: 2 pages ocr (tesseract 5.5.3 (eng, 300 dpi, 2 columns)). Text not redistributed.",
+    "identifiers": {
+     "patent": "US1815677A"
+    },
+    "licence": "US patent; not subject to copyright",
+    "origin": "curated",
+    "published_on": "1931-07-21",
+    "stewardship": {
+     "access": "public",
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "note": "bibliographic record",
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "title": "Process for the manufacture of methanol",
+    "url": "https://patents.google.com/patent/US1815677A",
+    "year": 1931
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/catalyst/artificial-coprecipitated-carbonates",
+   "label": "Catalyst",
+   "props": {
+    "name": "artificial coprecipitated carbonates of zinc with manganese, iron, calcium",
+    "catalyst_family": "other",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:375d658f977f33d5120ff41cb7b3be474bb0ce298c7fad428390628693868e0e chars:102"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:60b627b2c7a41184d2b557672e3912b625388373413f1605a86751c568c3ddfc chars:42"
+     }
+    ],
+    "generality": "kind",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/catalyst/calcined-smithsonite",
+   "label": "Catalyst",
+   "props": {
+    "name": "calcined smithsonite",
+    "catalyst_family": "other",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:990c1b5ce7b1598bfa4f921d285530e8842aade9b5d13027232e61fdd27657c1 chars:33"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:97c29c48c3a37720c8c94d7d83a3f06db70ac856573950eddfda34902ffdeafd chars:149"
+     }
+    ],
+    "generality": "kind",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/catalyst/green-smithsonite",
+   "label": "Catalyst",
+   "props": {
+    "name": "green smithsonite (ferrous carbonate isomorphous with zinc carbonate)",
+    "catalyst_family": "other",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9d5cd5f19c2dfbc4e18886c902b160ce7cfdc543301aecab4e2b74eff7a933b5 chars:71"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:3332b1d5ad67b695f90485ec538758b11c6b73a1a93d65b2466664e846e08afe chars:142"
+     }
+    ],
+    "generality": "kind",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/catalyst/ordinary-zinc-oxide",
+   "label": "Catalyst",
+   "props": {
+    "name": "ordinary zinc oxide",
+    "catalyst_family": "oxide",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:97c29c48c3a37720c8c94d7d83a3f06db70ac856573950eddfda34902ffdeafd chars:149"
+     }
+    ],
+    "generality": "kind",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/catalyst/smithsonite",
+   "label": "Catalyst",
+   "props": {
+    "name": "mineral smithsonite (natural zinc carbonate), used as found in nature",
+    "catalyst_family": "other",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:50b9a49086daef73670875dc1a034573c20bb7fe7d67878eb8620681c489ebfd chars:37"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:80f94ed2e482fd478da4afc681ceefc01224a5016d9d5d52d582c5460d2997f1 chars:55"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9b5b50c050a0077db117fe64dc8de8dc952f9fb845000eb6980cff4bdbd8ef00 chars:133"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'for- elen' = 'foreign'; 'silea' = 'silica'; quote withheld: sha256:dcb46bc8297d50006082f88df415a89e97279bc7c44df441a9e531352e78396c chars:125",
+      "passage": "us1815677a/p1/5",
+      "source": "ex:msyn/source/us1815677a"
+     }
+    ],
+    "generality": "kind",
+    "nominal_formula": "ZnCO3 (chiefly), natural mineral",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/catalyst/white-smithsonite",
+   "label": "Catalyst",
+   "props": {
+    "name": "white smithsonite (purer, concretionary)",
+    "catalyst_family": "other",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:d1d01b2f1f93d56b6720273203853026e0b0edb39aec99aac6c17506dffa6bf1 chars:115"
+     }
+    ],
+    "generality": "kind",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/catalyst/zn-cr-carbonate-or-oxide-reference",
+   "label": "Catalyst",
+   "props": {
+    "name": "carbonate or oxide of zinc and of chromium (Patart / Badische methods)",
+    "catalyst_family": "not_reported",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/7",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:832b00642d54ef2b33d34ed47370e09e74cf1befd12ace5100e5940bbf99c136 chars:143"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:7878a8f6efa607ee0621656f2d6e8ce42274541f3fdc483aa43086bd1c7e7b1f chars:107"
+     }
+    ],
+    "generality": "kind",
+    "note": "prepared according to the methods of Patart and of the Badische, as the patent states",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/catalyst/zn-or-cr-oxide-or-carbonate",
+   "label": "Catalyst",
+   "props": {
+    "name": "zinc oxide or carbonate, or chromium oxide or carbonate (comparison in the test)",
+    "catalyst_family": "not_reported",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9839252efbcd85b58e26369cb0639b7a0f554deef7a0a21736fd9e444dda04c6 chars:147"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9e8b9317ccd194aa8855d1996ee359fe544307667e94c5cb90de5c10816da095 chars:33"
+     }
+    ],
+    "generality": "kind",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/artificial-less-active",
+   "label": "Claim",
+   "props": {
+    "name": "coprecipitated artificial carbonates less active than smithsonite",
+    "claim_kind": "comparison",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:375d658f977f33d5120ff41cb7b3be474bb0ce298c7fad428390628693868e0e chars:102"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:60b627b2c7a41184d2b557672e3912b625388373413f1605a86751c568c3ddfc chars:42"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Artificial mixtures made by coprecipitating zinc carbonate with carbonates of manganese, iron, calcium etc. are less active than natural smithsonite.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/calcined-not-zno",
+   "label": "Claim",
+   "props": {
+    "name": "calcined smithsonite is not ordinary zinc oxide",
+    "claim_kind": "comparison",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:990c1b5ce7b1598bfa4f921d285530e8842aade9b5d13027232e61fdd27657c1 chars:33"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:97c29c48c3a37720c8c94d7d83a3f06db70ac856573950eddfda34902ffdeafd chars:149"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Calcined smithsonite cannot, catalytically, be considered ordinary zinc oxide, as shown by its extraordinarily high activity.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/conditions-range",
+   "label": "Claim",
+   "props": {
+    "name": "yield high above/below 400 °C; satisfactory at 340-350 °C and >100 atm",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/3",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:2a09ecd4925bd2dab590b9cf93a51363a065c64eaf79e54fb4def3acc95107ea chars:141"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The yield remains fairly high at temperatures above 400 °C or somewhat lower; it is satisfactory at 340-350 °C and at pressures slightly higher than 100 atmospheres.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/green-no-methane",
+   "label": "Claim",
+   "props": {
+    "name": "green smithsonite gives methanol without methane",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9d5cd5f19c2dfbc4e18886c902b160ce7cfdc543301aecab4e2b74eff7a933b5 chars:71"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:3332b1d5ad67b695f90485ec538758b11c6b73a1a93d65b2466664e846e08afe chars:142"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Certain grades of green smithsonite, containing ferrous carbonate isomorphous with the zinc carbonate, can be used advantageously for methanol synthesis without simultaneous formation of methane.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/natural-minerals-active",
+   "label": "Claim",
+   "props": {
+    "name": "certain minerals are very active as found in nature, without pretreatment",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/4",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:516c95524e51f8c56ac76aafa16cc2ad9bbc9cf7d7d39e9351791f03a6de5a71 chars:74"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'nunerals' = 'minerals'; 'cata- Ivtie' = 'catalytic'; quote withheld: sha256:2743ac0d30531407df7ba33cff8df2a9bcfd1d453915b506d826db73784b2005 chars:135",
+      "passage": "us1815677a/p1/5",
+      "source": "ex:msyn/source/us1815677a"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The process uses as catalysts certain minerals which possess a very intense catalytic power even as found in nature, without any preliminary treatment.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/patent-claim-1",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 1",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 1",
+      "passage": "us1815677a/p2/4",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:be64da9815849696465adfb533769a78a18e113fd76b475d502ef17366ba8dbb chars:36"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 1",
+      "passage": "us1815677a/p2/4",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:e8542ddf1aa2e35957159c81e18b8a7b9ec4f22039dcb060bd12ba918e6366b0 chars:154"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "A process for the synthetic preparation of methyl alcohol and other oxygenated organic substances, comprising subjecting a mixture of carbon monoxide ('carbonic oxid') and hydrogen to the catalytic action of mineral smithsonite.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/patent-claim-2",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 2",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:a7ca8b7e6c113e0dfb5ee6a28cffcbfc71da270c391b784596ca4ff3a44936eb chars:30"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 2",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:6656551130fd96ff46d09e0b7d75a7f2918514a4224f27c8d645738a7c816202 chars:52"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "A process according to claim 1, in which natural smithsonite is previously heated to 400-450 °C.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/patent-claim-3",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 3",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 3",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:578e47b80afdb80eca42fbc1f74358a79c3374e00e01de24151682645113426d chars:103"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 3",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:373ccd4ee1833247cbf37f2dc400c372c563dbd97f8d996336b5c698bc845368 chars:102"
+     },
+     {
+      "kind": "text",
+      "agreement": "agree",
+      "locator": "p. 2, claim 3",
+      "note": "the brief's OCR text reads '800-450°. C.'; the page image shows 300–450° C.; transcription withheld: sha256:a99800de3bdc47d2f26ac9f0033510494da89203d3e34e342473d4e9dc5c4022 chars:76",
+      "reading": "vision_ocr",
+      "region": [
+       0.54,
+       0.188,
+       0.92,
+       0.23
+      ],
+      "source": "ex:msyn/source/us1815677a"
+     }
+    ],
+    "inference_type": "not_stated",
+    "note": "temperature range corrected on re-curation 2026-09-29: the OCR text reads '800-450°. C.', the page image shows 300–450° C.",
+    "statement": "A process for the synthetic preparation of methyl alcohol, comprising subjecting a mixture of hydrogen and an oxide of carbon to the catalytic agent of mineral smithsonite at a pressure above 100 atmospheres and at a temperature of 300-450 °C.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/patent-claim-4",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 4",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 4",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:02d7ff544f6d68c81c23286416954982b1fd6f2c5fc180325751df68dc4a83a2 chars:177"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 4",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:81bd62b4b958b9cb60859f26c9f62228b227325ded38bfd387342acbd484ca47 chars:78"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "A process of synthesizing methyl alcohol which comprises passing a mixture containing hydrogen and an oxide of carbon over a layer of catalyst composed of smithsonite maintained at about 400 °C and at a pressure above 100 atmospheres, cooling the resultant gaseous mixture to form a liquid, and distilling the methyl alcohol from the liquid.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/patent-claim-5",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 5",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 5",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:5819109777e8207b52029079740198a25b90ec2af9a749870b8a07829e911bd0 chars:30"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 5",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:1c1b14b4b4362c80017abfcdb31e556ba1568242b7f626cf0995e4db27f6abcc chars:36"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 5",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:2c81ce84ddec2ca2ef5ef2f1b86db9017b5e755f281e8cf76c176e50165d63a2 chars:30"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "A process according to claim 3, in which the smithsonite has previously been heated to a temperature of 400-450 °C.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/patent-claim-6",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 6",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:5835df59ab5cd43cae659b694af5f7dc462d44fd2d86c278da871265151a566f chars:118"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "A process of synthesizing methyl alcohol from a mixture of hydrogen and the oxide of carbon wherein smithsonite is the catalyzing agent.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/preheat-optional",
+   "label": "Claim",
+   "props": {
+    "name": "smithsonite may be heated to 400-450 °C before use or used as is",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/7",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:bb35b18e9873c6463390817e50ba02ac326943b407be7fd811ff45bd56d59291 chars:105"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Smithsonite can be heated to 400-450 °C before use, or introduced just as it is into the synthesis apparatus.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/prior-catalysts-drawbacks",
+   "label": "Claim",
+   "props": {
+    "name": "prior artificial catalysts need preparation, reduction, agglomerants; some expensive",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/3",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:858ef071d2213b164c03156c947640b3d9ab34bdf921e0a0880e3b68427d6c44 chars:92"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/4",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:44a18653284a0be2df34c1aa63c70a0ab646adfe20adbf8651ff63a3caac0fc6 chars:71"
+     }
+    ],
+    "inference_type": "not_stated",
+    "note": "description of the prior art",
+    "statement": "Proposed methanol catalysts are artificial, made by wet methods with filtration, washing, drying and agglomeration; some need careful preparation or reduction before use, some are diluted by inert carriers or need agglomerants, and many are expensive (rare-metal activants such as uranium, thorium, cobalt).",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/prior-impurities",
+   "label": "Claim",
+   "props": {
+    "name": "impurities in catalysts may give methane instead of alcohols",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:a0f177213a9c728b97a16c99098982285489de3b655e27f9ec355b9efc7d6578 chars:133"
+     }
+    ],
+    "inference_type": "not_stated",
+    "note": "stated as well known",
+    "statement": "Certain impurities, even in relatively small quantity in the catalysts, may radically alter the course of the synthesis, e.g. producing methane instead of alcohols.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/purification",
+   "label": "Claim",
+   "props": {
+    "name": "condensate purified by simple distillation",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/3",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:c7364390734a943d7b9e0df2d82a2f716c7b25e2749933f9864cda7fb039cab2 chars:51"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Very highly purified methyl alcohol can be obtained from the condensate by simple distillation.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/raw-mineral-use",
+   "label": "Claim",
+   "props": {
+    "name": "raw mineral broken up and put directly in the towers; preheat near 400 °C",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9b5b50c050a0077db117fe64dc8de8dc952f9fb845000eb6980cff4bdbd8ef00 chars:133"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'for- elen' = 'foreign'; 'silea' = 'silica'; quote withheld: sha256:dcb46bc8297d50006082f88df415a89e97279bc7c44df441a9e531352e78396c chars:125",
+      "passage": "us1815677a/p1/5",
+      "source": "ex:msyn/source/us1815677a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:45712ee921304e6c499df8a34200ab20a43bd9aca26829affacedf41860f3085 chars:58"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The raw crystalline mineral, despite coloured parts and foreign matter (iron, manganese, lime, silica), can after rough breaking be put directly into the catalysing towers; preheated to close to 400 °C it is ready for the synthesis.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/slow-gas-oxygenates",
+   "label": "Claim",
+   "props": {
+    "name": "very slow gas circulation gives other oxygenated compounds",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/4",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:116ad2ecd0ae5f268608695a9477ee5301b918103286646668b8226ccf613f4d chars:40"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/4",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:b4235389220d2ab3b4a890342151ffcc84741e6ef8557bf39a02c995af1f4748 chars:74"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "When the gas mixture circulates very slowly, other valuable oxygenated organic compounds are obtained besides methyl alcohol.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/smithsonite-vs-zn-cr",
+   "label": "Claim",
+   "props": {
+    "name": "smithsonite enormously more active than Zn/Cr carbonate or oxide",
+    "claim_kind": "comparison",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/7",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:832b00642d54ef2b33d34ed47370e09e74cf1befd12ace5100e5940bbf99c136 chars:143"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:7878a8f6efa607ee0621656f2d6e8ce42274541f3fdc483aa43086bd1c7e7b1f chars:107"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/7",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:7f75ce5eb0627a5b6f2a3c7fafae680bcb3d4a3e887a49287b32f25eb6bd67a3 chars:35"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Quantitative comparisons under the same catalytic space, temperature and gas velocity show that mineral smithsonite has an enormously greater activity than carbonate or oxide of zinc and chromium made by the Patart and Badische methods, ordinarily considered one of the best catalysts.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/stability",
+   "label": "Claim",
+   "props": {
+    "name": "compact, no local overheating; activity not lessened with unpurified gases",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/3",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:99147c647d2466b644a519341ee992eae0739d39b3863050bb2ddc70497220ed chars:149"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/4",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:76e7410eb935fb3b76faaf72aa04c1fc5f273b570dbca259559903d14809ea70 chars:93"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Owing to its compactness the catalyst is not subject to localized overheating and has a peculiar stability; even after prolonged operation with unpurified gases its activity is not lessened in the slightest.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/test-result",
+   "label": "Claim",
+   "props": {
+    "name": "20% higher yield per passage than zinc or chromium oxide/carbonate",
+    "claim_kind": "comparison",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9839252efbcd85b58e26369cb0639b7a0f554deef7a0a21736fd9e444dda04c6 chars:147"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9e8b9317ccd194aa8855d1996ee359fe544307667e94c5cb90de5c10816da095 chars:33"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:98334c6abcf7713324963ef00f7614d14415d29778e03dc7e8dd9a125d79523c chars:132"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "With the ~30% CO, 7% CO2, >60% H2 gas at 260-300 atmospheres and nearly 400 °C, smithsonite gave a 20% increase in yield per passage compared with zinc oxide or carbonate or chromium oxide or carbonate; the condensate was principally methanol with very little water.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/white-active",
+   "label": "Claim",
+   "props": {
+    "name": "white smithsonite also intensely active",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:d1d01b2f1f93d56b6720273203853026e0b0edb39aec99aac6c17506dffa6bf1 chars:115"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "White smithsonite, which is purer, also possesses an intense catalytic property.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/feed/electrolytic-oxygen-steam-gas",
+   "label": "Feed",
+   "props": {
+    "name": "gas from electrolytic oxygen and steam on carbon, part of the CO2 washed out: ~30% CO, 7% CO2, >60% H2",
+    "description": "basis of the percentages not stated",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:ea5a3911fc8c0b2cf3ff6bac7203d3b6679c16c2e6cfbecb8590b7fcb0c6f148 chars:34"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:7a8b6f0ca7b02418b2ecd57b552fc6920247e36ac4b3a2ab61ad96f911e5f3ad chars:99"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:cddc5bc6044cfa8e46a62cd7b40c729afb546be569a397837a68be84beb3c18f chars:32"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'carbonic oxid' = carbon monoxide; 'carbonic anhydride' = carbon dioxide; quote withheld: sha256:92bb5343135cbb4217db42a6f7299987bf6db6aaf44176bf2680ef64e6652dc7 chars:176",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a"
+     }
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/hypothesis/iron-increases-activity",
+   "label": "Hypothesis",
+   "props": {
+    "name": "impurities, particularly iron, probably increase the activity",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:eebb66c7f6668e12c083e80b8c4a0894c5acec3fcfe97dde79dc41a83fc8a243 chars:109"
+     }
+    ],
+    "hypothesis_kind": "explanatory",
+    "hypothesis_status": "proposed",
+    "statement": "The chief impurities of smithsonite, particularly iron, are not harmful but probably increase the catalytic property.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/hypothesis/natural-solid-solutions",
+   "label": "Hypothesis",
+   "props": {
+    "name": "activity due to natural solid solutions/compounds formed over geological ages",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:27e87df3483d3fa9924e6a069278ab73c760f7f75f5f7130881744cf6b199024 chars:79"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/7",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:8b55500f8c6b1e68512c399d58d67b8c306a99ef2896c3f9aca9c68edc830f22 chars:146"
+     }
+    ],
+    "hypothesis_kind": "explanatory",
+    "hypothesis_status": "proposed",
+    "statement": "The extraordinarily high activity of (calcined) smithsonite is attributed to numerous substances intimately distributed as homogeneous solid solutions or compounds that cannot be made artificially, formed over geological ages by crystallization from very dilute solutions, probably under high temperatures and pressures.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/sample/smithsonite-test",
+   "label": "CatalystSample",
+   "props": {
+    "name": "smithsonite charge of the reported test",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9839252efbcd85b58e26369cb0639b7a0f554deef7a0a21736fd9e444dda04c6 chars:147"
+     }
+    ],
+    "note": "the grade of smithsonite and any preheating used in the test are not stated",
+    "preparation_status": "not_reported",
+    "sample_kind": "reactor_charge",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/species/lime",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "lime (foreign matter in smithsonite)",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'for- elen' = 'foreign'; 'silea' = 'silica'; quote withheld: sha256:dcb46bc8297d50006082f88df415a89e97279bc7c44df441a9e531352e78396c chars:125",
+      "passage": "us1815677a/p1/5",
+      "source": "ex:msyn/source/us1815677a"
+     }
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1815677a/test/smithsonite-gas-test",
+   "label": "CatalyticTest",
+   "props": {
+    "name": "smithsonite, ~30% CO / 7% CO2 / >60% H2 gas, 260-300 atm, ~400 °C",
+    "conditions": {
+     "catalytic_space": {
+      "status": "present",
+      "as_reported": "per liter of gross:catalytic space",
+      "note": "gross catalytic space to which the yield is referred",
+      "unit": "L",
+      "value": 1
+     }
+    },
+    "driving_forces": [
+     "thermo"
+    ],
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:ea5a3911fc8c0b2cf3ff6bac7203d3b6679c16c2e6cfbecb8590b7fcb0c6f148 chars:34"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:7a8b6f0ca7b02418b2ecd57b552fc6920247e36ac4b3a2ab61ad96f911e5f3ad chars:99"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:cddc5bc6044cfa8e46a62cd7b40c729afb546be569a397837a68be84beb3c18f chars:32"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'carbonic oxid' = carbon monoxide; 'carbonic anhydride' = carbon dioxide; quote withheld: sha256:92bb5343135cbb4217db42a6f7299987bf6db6aaf44176bf2680ef64e6652dc7 chars:176",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9839252efbcd85b58e26369cb0639b7a0f554deef7a0a21736fd9e444dda04c6 chars:147"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9e8b9317ccd194aa8855d1996ee359fe544307667e94c5cb90de5c10816da095 chars:33"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:98334c6abcf7713324963ef00f7614d14415d29778e03dc7e8dd9a125d79523c chars:132"
+     }
+    ],
+    "experiment_kind": "physical",
+    "experiment_status": "completed",
+    "flow_rate": {
+     "status": "present",
+     "as_reported": "nearly 15 cubic meters per hour",
+     "note": "'velocity of the gas'; whether it refers to one liter of gross catalytic space is not clear; the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "qualifier": "approximate",
+     "unit": "m3/h",
+     "value": 15
+    },
+    "pressure": {
+     "status": "present",
+     "as_reported": "260-300 atmospheres",
+     "lower": 260,
+     "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "atm",
+     "upper": 300
+    },
+    "results": {
+     "condensate": {
+      "status": "present",
+      "as_reported": "composed principally of methyl alcohol, and it.contains only very small amounts of water",
+      "text_value": "principally methanol, very little water"
+     },
+     "yield_increase_per_pass_vs_zn_or_cr_oxide_or_carbonate": {
+      "status": "present",
+      "as_reported": "an in- crease of 20% in the yield for each passage, per liter of gross:catalytic space",
+      "basis": "relative to zinc oxide or carbonate or chromium oxide or carbonate as catalyst",
+      "unit": "%",
+      "value": 20
+     }
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "temperature": {
+     "status": "present",
+     "as_reported": "nearly 400° C.",
+     "qualifier": "approximate",
+     "unit": "°C",
+     "value": 400
+    },
+    "temperature_measured_at": "not_reported",
+    "test_kind": "activity"
+   }
+  },
+  {
+   "id": "ex:msyn/institution/natta-giulio",
+   "label": "Institution",
+   "props": {
+    "name": "Natta Giulio",
+    "institution_kind": "company",
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "label": "Reaction",
+   "props": {
+    "name": "Methanol synthesis from carbon monoxide",
+    "equation": "CO + 2 H2 -> CH3OH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/ch3oh",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "methanol",
+    "formula": "CH3OH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/co",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "carbon monoxide",
+    "formula": "CO",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/co2",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "carbon dioxide",
+    "formula": "CO2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/cobalt",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "cobalt",
+    "formula": "Co",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/feco3",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "iron(II) carbonate",
+    "formula": "FeCO3",
+    "note": "printed 'ferrous carbonate'",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/feoh3",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "ferric hydroxide",
+    "formula": "Fe(OH)3",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/h2",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "hydrogen",
+    "formula": "H2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/hcho",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "formaldehyde",
+    "formula": "HCHO",
+    "note": "written HCOH in the source",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/iron",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "iron",
+    "formula": "Fe",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/manganese",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "manganese",
+    "formula": "Mn",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/n2",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "nitrogen",
+    "formula": "N2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/nickel",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "nickel",
+    "formula": "Ni",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/o2",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "oxygen",
+    "formula": "O2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/sio2",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "silica",
+    "formula": "SiO2",
+    "note": "printed 'silica' (OCR 'silea')",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/znco3",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "zinc carbonate",
+    "formula": "ZnCO3",
+    "note": "named only as 'carbonate' of zinc",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/zno",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "zinc oxide",
+    "formula": "ZnO",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  }
+ ],
+ "links": [
+  {
+   "id": "ex:msyn/source/us1815677a/assignee",
+   "type": "AUTHORED_BY",
+   "props": {
+    "origin": "curated",
+    "role": "assignee",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/source/us1815677a",
+   "target": "ex:msyn/institution/natta-giulio"
+  },
+  {
+   "id": "ex:msyn/us1815677a/catalyst/artificial-coprecipitated-carbonates/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/catalyst/artificial-coprecipitated-carbonates",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/catalyst/calcined-smithsonite/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/catalyst/calcined-smithsonite",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/catalyst/green-smithsonite/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/catalyst/green-smithsonite",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/catalyst/ordinary-zinc-oxide/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/catalyst/ordinary-zinc-oxide",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/catalyst/smithsonite/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/catalyst/smithsonite",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/catalyst/white-smithsonite/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/catalyst/white-smithsonite",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/catalyst/zn-cr-carbonate-or-oxide-reference/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1",
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/catalyst/zn-cr-carbonate-or-oxide-reference",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/catalyst/zn-or-cr-oxide-or-carbonate/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/catalyst/zn-or-cr-oxide-or-carbonate",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/artificial-less-active/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/claim/artificial-less-active",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/calcined-not-zno/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/claim/calcined-not-zno",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/conditions-range/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/claim/conditions-range",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/green-no-methane/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/claim/green-no-methane",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/natural-minerals-active/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/claim/natural-minerals-active",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/patent-claim-1/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, claim 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/claim/patent-claim-1",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/patent-claim-2/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, claim 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/claim/patent-claim-2",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/patent-claim-3/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, claim 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/claim/patent-claim-3",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/patent-claim-4/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, claim 4"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/claim/patent-claim-4",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/patent-claim-5/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, claim 5"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/claim/patent-claim-5",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/patent-claim-6/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, claim 6"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/claim/patent-claim-6",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/preheat-optional/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/claim/preheat-optional",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/prior-catalysts-drawbacks/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/claim/prior-catalysts-drawbacks",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/prior-impurities/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/claim/prior-impurities",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/purification/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/claim/purification",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/raw-mineral-use/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/claim/raw-mineral-use",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/slow-gas-oxygenates/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/claim/slow-gas-oxygenates",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/smithsonite-vs-zn-cr/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1",
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/claim/smithsonite-vs-zn-cr",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/stability/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/claim/stability",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/test-result/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/claim/test-result",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/claim/white-active/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/claim/white-active",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/feed/electrolytic-oxygen-steam-gas/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/feed/electrolytic-oxygen-steam-gas",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/hypothesis/iron-increases-activity/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/hypothesis/iron-increases-activity",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/hypothesis/natural-solid-solutions/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/hypothesis/natural-solid-solutions",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/1",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "fraction": {
+     "status": "present",
+     "as_reported": "chiefly of zinc carbonate",
+     "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "text_value": "chiefly"
+    },
+    "role": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:50b9a49086daef73670875dc1a034573c20bb7fe7d67878eb8620681c489ebfd chars:37"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:80f94ed2e482fd478da4afc681ceefc01224a5016d9d5d52d582c5460d2997f1 chars:55"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/catalyst/smithsonite",
+   "target": "ex:msyn/species/znco3"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/10",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "note": "smithsonite consists chiefly of zinc carbonate",
+    "role": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:80f94ed2e482fd478da4afc681ceefc01224a5016d9d5d52d582c5460d2997f1 chars:55"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:d1d01b2f1f93d56b6720273203853026e0b0edb39aec99aac6c17506dffa6bf1 chars:115"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/catalyst/white-smithsonite",
+   "target": "ex:msyn/species/znco3"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/11",
+   "type": "IDENTIFIED_AS",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:97c29c48c3a37720c8c94d7d83a3f06db70ac856573950eddfda34902ffdeafd chars:149"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/catalyst/ordinary-zinc-oxide",
+   "target": "ex:msyn/species/zno"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/12",
+   "type": "COMPARED_WITH",
+   "props": {
+    "status": "asserted",
+    "note": "calcined smithsonite is far more active than, and not equivalent to, ordinary zinc oxide",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:990c1b5ce7b1598bfa4f921d285530e8842aade9b5d13027232e61fdd27657c1 chars:33"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:97c29c48c3a37720c8c94d7d83a3f06db70ac856573950eddfda34902ffdeafd chars:149"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/catalyst/calcined-smithsonite",
+   "target": "ex:msyn/us1815677a/catalyst/ordinary-zinc-oxide"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/13",
+   "type": "COMPARED_WITH",
+   "props": {
+    "status": "asserted",
+    "note": "the artificial mixtures are less active than natural smithsonite",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:375d658f977f33d5120ff41cb7b3be474bb0ce298c7fad428390628693868e0e chars:102"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:60b627b2c7a41184d2b557672e3912b625388373413f1605a86751c568c3ddfc chars:42"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/catalyst/smithsonite",
+   "target": "ex:msyn/us1815677a/catalyst/artificial-coprecipitated-carbonates"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/14",
+   "type": "COMPARED_WITH",
+   "props": {
+    "status": "asserted",
+    "note": "with the same catalytic space, temperature and gas velocity, smithsonite has an enormously greater activity",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/7",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:832b00642d54ef2b33d34ed47370e09e74cf1befd12ace5100e5940bbf99c136 chars:143"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:7878a8f6efa607ee0621656f2d6e8ce42274541f3fdc483aa43086bd1c7e7b1f chars:107"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/catalyst/smithsonite",
+   "target": "ex:msyn/us1815677a/catalyst/zn-cr-carbonate-or-oxide-reference"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/15",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "fraction": {
+     "status": "present",
+     "as_reported": "nearly 30% of carbonic oxid",
+     "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "qualifier": "approximate",
+     "unit": "%",
+     "value": 30
+    },
+    "fraction_basis": "not_reported",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:cddc5bc6044cfa8e46a62cd7b40c729afb546be569a397837a68be84beb3c18f chars:32"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'carbonic oxid' = carbon monoxide; 'carbonic anhydride' = carbon dioxide; quote withheld: sha256:92bb5343135cbb4217db42a6f7299987bf6db6aaf44176bf2680ef64e6652dc7 chars:176",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/feed/electrolytic-oxygen-steam-gas",
+   "target": "ex:msyn/species/co"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/16",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "fraction": {
+     "status": "present",
+     "as_reported": "7% of carbonic anhydride",
+     "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "%",
+     "value": 7
+    },
+    "fraction_basis": "not_reported",
+    "role": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'carbonic oxid' = carbon monoxide; 'carbonic anhydride' = carbon dioxide; quote withheld: sha256:92bb5343135cbb4217db42a6f7299987bf6db6aaf44176bf2680ef64e6652dc7 chars:176",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/feed/electrolytic-oxygen-steam-gas",
+   "target": "ex:msyn/species/co2"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/17",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "fraction": {
+     "status": "present",
+     "as_reported": "more than 60% of hydrogen",
+     "bound": "lower",
+     "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "%",
+     "value": 60
+    },
+    "fraction_basis": "not_reported",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'carbonic oxid' = carbon monoxide; 'carbonic anhydride' = carbon dioxide; quote withheld: sha256:92bb5343135cbb4217db42a6f7299987bf6db6aaf44176bf2680ef64e6652dc7 chars:176",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/feed/electrolytic-oxygen-steam-gas",
+   "target": "ex:msyn/species/h2"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/18",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "fraction": {
+     "status": "present",
+     "as_reported": "only traces of oxygen",
+     "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "text_value": "traces"
+    },
+    "role": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'carbonic oxid' = carbon monoxide; 'carbonic anhydride' = carbon dioxide; quote withheld: sha256:92bb5343135cbb4217db42a6f7299987bf6db6aaf44176bf2680ef64e6652dc7 chars:176",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/feed/electrolytic-oxygen-steam-gas",
+   "target": "ex:msyn/species/o2"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/19",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "fraction": {
+     "status": "present",
+     "as_reported": "only traces of oxygen and nitrogen",
+     "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "text_value": "traces"
+    },
+    "role": "diluent",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'carbonic oxid' = carbon monoxide; 'carbonic anhydride' = carbon dioxide; quote withheld: sha256:92bb5343135cbb4217db42a6f7299987bf6db6aaf44176bf2680ef64e6652dc7 chars:176",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/feed/electrolytic-oxygen-steam-gas",
+   "target": "ex:msyn/species/n2"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/2",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "other",
+    "role_detail": "foreign matter (impurity) in the raw mineral",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'for- elen' = 'foreign'; 'silea' = 'silica'; quote withheld: sha256:dcb46bc8297d50006082f88df415a89e97279bc7c44df441a9e531352e78396c chars:125",
+      "passage": "us1815677a/p1/5",
+      "source": "ex:msyn/source/us1815677a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/catalyst/smithsonite",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/20",
+   "type": "HAS_FORMULATION",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9839252efbcd85b58e26369cb0639b7a0f554deef7a0a21736fd9e444dda04c6 chars:147"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:50b9a49086daef73670875dc1a034573c20bb7fe7d67878eb8620681c489ebfd chars:37"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/sample/smithsonite-test",
+   "target": "ex:msyn/us1815677a/catalyst/smithsonite"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/21",
+   "type": "USES_CATALYST",
+   "props": {
+    "status": "asserted",
+    "state": "not_reported",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9839252efbcd85b58e26369cb0639b7a0f554deef7a0a21736fd9e444dda04c6 chars:147"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/test/smithsonite-gas-test",
+   "target": "ex:msyn/us1815677a/sample/smithsonite-test"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/22",
+   "type": "FED_WITH",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:cddc5bc6044cfa8e46a62cd7b40c729afb546be569a397837a68be84beb3c18f chars:32"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'carbonic oxid' = carbon monoxide; 'carbonic anhydride' = carbon dioxide; quote withheld: sha256:92bb5343135cbb4217db42a6f7299987bf6db6aaf44176bf2680ef64e6652dc7 chars:176",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/test/smithsonite-gas-test",
+   "target": "ex:msyn/us1815677a/feed/electrolytic-oxygen-steam-gas"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/23",
+   "type": "OF_REACTION",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:98334c6abcf7713324963ef00f7614d14415d29778e03dc7e8dd9a125d79523c chars:132"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/test/smithsonite-gas-test",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/24",
+   "type": "COMPARED_WITH",
+   "props": {
+    "status": "asserted",
+    "note": "20% higher yield per passage with smithsonite",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9839252efbcd85b58e26369cb0639b7a0f554deef7a0a21736fd9e444dda04c6 chars:147"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9e8b9317ccd194aa8855d1996ee359fe544307667e94c5cb90de5c10816da095 chars:33"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/catalyst/smithsonite",
+   "target": "ex:msyn/us1815677a/catalyst/zn-or-cr-oxide-or-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/25",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/7",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:832b00642d54ef2b33d34ed47370e09e74cf1befd12ace5100e5940bbf99c136 chars:143"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:7878a8f6efa607ee0621656f2d6e8ce42274541f3fdc483aa43086bd1c7e7b1f chars:107"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/7",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:7f75ce5eb0627a5b6f2a3c7fafae680bcb3d4a3e887a49287b32f25eb6bd67a3 chars:35"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/smithsonite-vs-zn-cr",
+   "target": "ex:msyn/us1815677a/catalyst/smithsonite"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/26",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/7",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:832b00642d54ef2b33d34ed47370e09e74cf1befd12ace5100e5940bbf99c136 chars:143"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:7878a8f6efa607ee0621656f2d6e8ce42274541f3fdc483aa43086bd1c7e7b1f chars:107"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/7",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:7f75ce5eb0627a5b6f2a3c7fafae680bcb3d4a3e887a49287b32f25eb6bd67a3 chars:35"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/smithsonite-vs-zn-cr",
+   "target": "ex:msyn/us1815677a/catalyst/zn-cr-carbonate-or-oxide-reference"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/27",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9839252efbcd85b58e26369cb0639b7a0f554deef7a0a21736fd9e444dda04c6 chars:147"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9e8b9317ccd194aa8855d1996ee359fe544307667e94c5cb90de5c10816da095 chars:33"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:98334c6abcf7713324963ef00f7614d14415d29778e03dc7e8dd9a125d79523c chars:132"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/test-result",
+   "target": "ex:msyn/us1815677a/catalyst/smithsonite"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/28",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9839252efbcd85b58e26369cb0639b7a0f554deef7a0a21736fd9e444dda04c6 chars:147"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9e8b9317ccd194aa8855d1996ee359fe544307667e94c5cb90de5c10816da095 chars:33"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:98334c6abcf7713324963ef00f7614d14415d29778e03dc7e8dd9a125d79523c chars:132"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/test-result",
+   "target": "ex:msyn/us1815677a/catalyst/zn-or-cr-oxide-or-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/29",
+   "type": "CONCLUDES",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9839252efbcd85b58e26369cb0639b7a0f554deef7a0a21736fd9e444dda04c6 chars:147"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9e8b9317ccd194aa8855d1996ee359fe544307667e94c5cb90de5c10816da095 chars:33"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/test/smithsonite-gas-test",
+   "target": "ex:msyn/us1815677a/claim/test-result"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/3",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "other",
+    "role_detail": "foreign matter (impurity) in the raw mineral",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'for- elen' = 'foreign'; 'silea' = 'silica'; quote withheld: sha256:dcb46bc8297d50006082f88df415a89e97279bc7c44df441a9e531352e78396c chars:125",
+      "passage": "us1815677a/p1/5",
+      "source": "ex:msyn/source/us1815677a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/catalyst/smithsonite",
+   "target": "ex:msyn/species/manganese"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/30",
+   "type": "SUPPORTS",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9839252efbcd85b58e26369cb0639b7a0f554deef7a0a21736fd9e444dda04c6 chars:147"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9e8b9317ccd194aa8855d1996ee359fe544307667e94c5cb90de5c10816da095 chars:33"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/test/smithsonite-gas-test",
+   "target": "ex:msyn/us1815677a/claim/smithsonite-vs-zn-cr"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/31",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:a0f177213a9c728b97a16c99098982285489de3b655e27f9ec355b9efc7d6578 chars:133"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/prior-impurities",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/32",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/3",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:858ef071d2213b164c03156c947640b3d9ab34bdf921e0a0880e3b68427d6c44 chars:92"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/4",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:44a18653284a0be2df34c1aa63c70a0ab646adfe20adbf8651ff63a3caac0fc6 chars:71"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/prior-catalysts-drawbacks",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/33",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/4",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:516c95524e51f8c56ac76aafa16cc2ad9bbc9cf7d7d39e9351791f03a6de5a71 chars:74"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'nunerals' = 'minerals'; 'cata- Ivtie' = 'catalytic'; quote withheld: sha256:2743ac0d30531407df7ba33cff8df2a9bcfd1d453915b506d826db73784b2005 chars:135",
+      "passage": "us1815677a/p1/5",
+      "source": "ex:msyn/source/us1815677a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/natural-minerals-active",
+   "target": "ex:msyn/us1815677a/catalyst/smithsonite"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/34",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9b5b50c050a0077db117fe64dc8de8dc952f9fb845000eb6980cff4bdbd8ef00 chars:133"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'for- elen' = 'foreign'; 'silea' = 'silica'; quote withheld: sha256:dcb46bc8297d50006082f88df415a89e97279bc7c44df441a9e531352e78396c chars:125",
+      "passage": "us1815677a/p1/5",
+      "source": "ex:msyn/source/us1815677a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:45712ee921304e6c499df8a34200ab20a43bd9aca26829affacedf41860f3085 chars:58"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/raw-mineral-use",
+   "target": "ex:msyn/us1815677a/catalyst/smithsonite"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/35",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/7",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:bb35b18e9873c6463390817e50ba02ac326943b407be7fd811ff45bd56d59291 chars:105"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/preheat-optional",
+   "target": "ex:msyn/us1815677a/catalyst/smithsonite"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/36",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:d1d01b2f1f93d56b6720273203853026e0b0edb39aec99aac6c17506dffa6bf1 chars:115"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/white-active",
+   "target": "ex:msyn/us1815677a/catalyst/white-smithsonite"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/37",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:990c1b5ce7b1598bfa4f921d285530e8842aade9b5d13027232e61fdd27657c1 chars:33"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:97c29c48c3a37720c8c94d7d83a3f06db70ac856573950eddfda34902ffdeafd chars:149"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/calcined-not-zno",
+   "target": "ex:msyn/us1815677a/catalyst/calcined-smithsonite"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/38",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:990c1b5ce7b1598bfa4f921d285530e8842aade9b5d13027232e61fdd27657c1 chars:33"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:97c29c48c3a37720c8c94d7d83a3f06db70ac856573950eddfda34902ffdeafd chars:149"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/calcined-not-zno",
+   "target": "ex:msyn/us1815677a/catalyst/ordinary-zinc-oxide"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/39",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:375d658f977f33d5120ff41cb7b3be474bb0ce298c7fad428390628693868e0e chars:102"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:60b627b2c7a41184d2b557672e3912b625388373413f1605a86751c568c3ddfc chars:42"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/artificial-less-active",
+   "target": "ex:msyn/us1815677a/catalyst/smithsonite"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/4",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "other",
+    "role_detail": "foreign matter (impurity) in the raw mineral",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'for- elen' = 'foreign'; 'silea' = 'silica'; quote withheld: sha256:dcb46bc8297d50006082f88df415a89e97279bc7c44df441a9e531352e78396c chars:125",
+      "passage": "us1815677a/p1/5",
+      "source": "ex:msyn/source/us1815677a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/catalyst/smithsonite",
+   "target": "ex:msyn/us1815677a/species/lime"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/40",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:375d658f977f33d5120ff41cb7b3be474bb0ce298c7fad428390628693868e0e chars:102"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:60b627b2c7a41184d2b557672e3912b625388373413f1605a86751c568c3ddfc chars:42"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/artificial-less-active",
+   "target": "ex:msyn/us1815677a/catalyst/artificial-coprecipitated-carbonates"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/41",
+   "type": "ABOUT",
+   "props": {
+    "status": "hypothesized",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1815677a/p1/6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:27e87df3483d3fa9924e6a069278ab73c760f7f75f5f7130881744cf6b199024 chars:79"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/hypothesis/natural-solid-solutions",
+   "target": "ex:msyn/us1815677a/catalyst/smithsonite"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/42",
+   "type": "ABOUT",
+   "props": {
+    "status": "hypothesized",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:eebb66c7f6668e12c083e80b8c4a0894c5acec3fcfe97dde79dc41a83fc8a243 chars:109"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/hypothesis/iron-increases-activity",
+   "target": "ex:msyn/us1815677a/catalyst/smithsonite"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/43",
+   "type": "ABOUT",
+   "props": {
+    "status": "hypothesized",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:eebb66c7f6668e12c083e80b8c4a0894c5acec3fcfe97dde79dc41a83fc8a243 chars:109"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/hypothesis/iron-increases-activity",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/44",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9d5cd5f19c2dfbc4e18886c902b160ce7cfdc543301aecab4e2b74eff7a933b5 chars:71"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:3332b1d5ad67b695f90485ec538758b11c6b73a1a93d65b2466664e846e08afe chars:142"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/green-no-methane",
+   "target": "ex:msyn/us1815677a/catalyst/green-smithsonite"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/45",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/3",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:2a09ecd4925bd2dab590b9cf93a51363a065c64eaf79e54fb4def3acc95107ea chars:141"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/conditions-range",
+   "target": "ex:msyn/us1815677a/catalyst/smithsonite"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/46",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/3",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:2a09ecd4925bd2dab590b9cf93a51363a065c64eaf79e54fb4def3acc95107ea chars:141"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/conditions-range",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/47",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/3",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:99147c647d2466b644a519341ee992eae0739d39b3863050bb2ddc70497220ed chars:149"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/4",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:76e7410eb935fb3b76faaf72aa04c1fc5f273b570dbca259559903d14809ea70 chars:93"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/stability",
+   "target": "ex:msyn/us1815677a/catalyst/smithsonite"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/48",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/4",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:116ad2ecd0ae5f268608695a9477ee5301b918103286646668b8226ccf613f4d chars:40"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/4",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:b4235389220d2ab3b4a890342151ffcc84741e6ef8557bf39a02c995af1f4748 chars:74"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/slow-gas-oxygenates",
+   "target": "ex:msyn/us1815677a/catalyst/smithsonite"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/49",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/4",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:116ad2ecd0ae5f268608695a9477ee5301b918103286646668b8226ccf613f4d chars:40"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/4",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:b4235389220d2ab3b4a890342151ffcc84741e6ef8557bf39a02c995af1f4748 chars:74"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/slow-gas-oxygenates",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/5",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "other",
+    "role_detail": "foreign matter (impurity) in the raw mineral",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'for- elen' = 'foreign'; 'silea' = 'silica'; quote withheld: sha256:dcb46bc8297d50006082f88df415a89e97279bc7c44df441a9e531352e78396c chars:125",
+      "passage": "us1815677a/p1/5",
+      "source": "ex:msyn/source/us1815677a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/catalyst/smithsonite",
+   "target": "ex:msyn/species/sio2"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/50",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/3",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:c7364390734a943d7b9e0df2d82a2f716c7b25e2749933f9864cda7fb039cab2 chars:51"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/purification",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/51",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 1",
+      "passage": "us1815677a/p2/4",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:be64da9815849696465adfb533769a78a18e113fd76b475d502ef17366ba8dbb chars:36"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 1",
+      "passage": "us1815677a/p2/4",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:e8542ddf1aa2e35957159c81e18b8a7b9ec4f22039dcb060bd12ba918e6366b0 chars:154"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/patent-claim-1",
+   "target": "ex:msyn/us1815677a/catalyst/smithsonite"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/52",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 1",
+      "passage": "us1815677a/p2/4",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:be64da9815849696465adfb533769a78a18e113fd76b475d502ef17366ba8dbb chars:36"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 1",
+      "passage": "us1815677a/p2/4",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:e8542ddf1aa2e35957159c81e18b8a7b9ec4f22039dcb060bd12ba918e6366b0 chars:154"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/patent-claim-1",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/53",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:a7ca8b7e6c113e0dfb5ee6a28cffcbfc71da270c391b784596ca4ff3a44936eb chars:30"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 2",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:6656551130fd96ff46d09e0b7d75a7f2918514a4224f27c8d645738a7c816202 chars:52"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/patent-claim-2",
+   "target": "ex:msyn/us1815677a/catalyst/smithsonite"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/54",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 2",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:a7ca8b7e6c113e0dfb5ee6a28cffcbfc71da270c391b784596ca4ff3a44936eb chars:30"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 2",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:6656551130fd96ff46d09e0b7d75a7f2918514a4224f27c8d645738a7c816202 chars:52"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/patent-claim-2",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/55",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 3",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:578e47b80afdb80eca42fbc1f74358a79c3374e00e01de24151682645113426d chars:103"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 3",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:373ccd4ee1833247cbf37f2dc400c372c563dbd97f8d996336b5c698bc845368 chars:102"
+     },
+     {
+      "kind": "text",
+      "agreement": "agree",
+      "locator": "p. 2, claim 3",
+      "note": "the brief's OCR text reads '800-450°. C.'; the page image shows 300–450° C.; transcription withheld: sha256:a99800de3bdc47d2f26ac9f0033510494da89203d3e34e342473d4e9dc5c4022 chars:76",
+      "reading": "vision_ocr",
+      "region": [
+       0.54,
+       0.188,
+       0.92,
+       0.23
+      ],
+      "source": "ex:msyn/source/us1815677a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/patent-claim-3",
+   "target": "ex:msyn/us1815677a/catalyst/smithsonite"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/56",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 3",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:578e47b80afdb80eca42fbc1f74358a79c3374e00e01de24151682645113426d chars:103"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 3",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:373ccd4ee1833247cbf37f2dc400c372c563dbd97f8d996336b5c698bc845368 chars:102"
+     },
+     {
+      "kind": "text",
+      "agreement": "agree",
+      "locator": "p. 2, claim 3",
+      "note": "the brief's OCR text reads '800-450°. C.'; the page image shows 300–450° C.; transcription withheld: sha256:a99800de3bdc47d2f26ac9f0033510494da89203d3e34e342473d4e9dc5c4022 chars:76",
+      "reading": "vision_ocr",
+      "region": [
+       0.54,
+       0.188,
+       0.92,
+       0.23
+      ],
+      "source": "ex:msyn/source/us1815677a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/patent-claim-3",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/57",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 4",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:02d7ff544f6d68c81c23286416954982b1fd6f2c5fc180325751df68dc4a83a2 chars:177"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 4",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:81bd62b4b958b9cb60859f26c9f62228b227325ded38bfd387342acbd484ca47 chars:78"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/patent-claim-4",
+   "target": "ex:msyn/us1815677a/catalyst/smithsonite"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/58",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 4",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:02d7ff544f6d68c81c23286416954982b1fd6f2c5fc180325751df68dc4a83a2 chars:177"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 4",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:81bd62b4b958b9cb60859f26c9f62228b227325ded38bfd387342acbd484ca47 chars:78"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/patent-claim-4",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/59",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 5",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:5819109777e8207b52029079740198a25b90ec2af9a749870b8a07829e911bd0 chars:30"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 5",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:1c1b14b4b4362c80017abfcdb31e556ba1568242b7f626cf0995e4db27f6abcc chars:36"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 5",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:2c81ce84ddec2ca2ef5ef2f1b86db9017b5e755f281e8cf76c176e50165d63a2 chars:30"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/patent-claim-5",
+   "target": "ex:msyn/us1815677a/catalyst/smithsonite"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/6",
+   "type": "CATALYZES",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:5835df59ab5cd43cae659b694af5f7dc462d44fd2d86c278da871265151a566f chars:118"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/catalyst/smithsonite",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/60",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 5",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:5819109777e8207b52029079740198a25b90ec2af9a749870b8a07829e911bd0 chars:30"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 5",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:1c1b14b4b4362c80017abfcdb31e556ba1568242b7f626cf0995e4db27f6abcc chars:36"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 5",
+      "passage": "us1815677a/p2/5",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:2c81ce84ddec2ca2ef5ef2f1b86db9017b5e755f281e8cf76c176e50165d63a2 chars:30"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/patent-claim-5",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/61",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:5835df59ab5cd43cae659b694af5f7dc462d44fd2d86c278da871265151a566f chars:118"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/patent-claim-6",
+   "target": "ex:msyn/us1815677a/catalyst/smithsonite"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/62",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, claim 6",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:5835df59ab5cd43cae659b694af5f7dc462d44fd2d86c278da871265151a566f chars:118"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/claim/patent-claim-6",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/7",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "negated": true,
+    "note": "the chief impurities, particularly iron, are stated not to be harmful",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:eebb66c7f6668e12c083e80b8c4a0894c5acec3fcfe97dde79dc41a83fc8a243 chars:109"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/catalyst/smithsonite",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/8",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:3332b1d5ad67b695f90485ec538758b11c6b73a1a93d65b2466664e846e08afe chars:142"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/catalyst/green-smithsonite",
+   "target": "ex:msyn/species/znco3"
+  },
+  {
+   "id": "ex:msyn/us1815677a/link/9",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "not_stated",
+    "role_detail": "in isomorphous mixture with the zinc carbonate",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:9d5cd5f19c2dfbc4e18886c902b160ce7cfdc543301aecab4e2b74eff7a933b5 chars:71"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1815677a/p2/1",
+      "source": "ex:msyn/source/us1815677a",
+      "note": "quote withheld: sha256:3332b1d5ad67b695f90485ec538758b11c6b73a1a93d65b2466664e846e08afe chars:142"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1815677a/catalyst/green-smithsonite",
+   "target": "ex:msyn/species/feco3"
+  },
+  {
+   "id": "ex:msyn/us1815677a/sample/smithsonite-test/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/sample/smithsonite-test",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/species/lime/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/species/lime",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/us1815677a/test/smithsonite-gas-test/reported-in/us1815677a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1815677a/test/smithsonite-gas-test",
+   "target": "ex:msyn/source/us1815677a"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50582a048/link/1",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "phase": "gas",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/co"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50582a048/link/2",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 2,
+    "phase": "gas",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/h2"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50582a048/link/3",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "phase": "gas",
+    "role": "product",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/ch3oh"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.31.45/link/1",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 2,
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/h2"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.31.45/link/2",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/co"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.31.45/link/3",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "role": "product",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/ch3oh"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.37.1817/link/141",
+   "type": "PROCEEDS_VIA",
+   "props": {
+    "status": "hypothesized",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/hcho"
+  },
+  {
+   "id": "ex:msyn/us1569775a/link/29",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent requires complete exclusion of iron from the contact space, the contact mass and the gas; it does not name the effect of iron on the catalyst",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1608643a/link/34",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "poison",
+    "note": "stated with the prior literature; iron in some forms forms a volatile carbonyl compound",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1608643a/link/41",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "ferric hydroxide by itself (per se)",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/feoh3"
+  },
+  {
+   "id": "ex:msyn/us1609593a/link/30",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "poison",
+    "note": "the patent's own statement of the normal effect of iron in a methanol catalyst; its catalyst is said to avoid this",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625924a/link/14",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625924a/link/15",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1625924a/link/16",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1625927a/link/43",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625927a/link/44",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1625927a/link/45",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1625928a/link/23",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625928a/link/24",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1625928a/link/25",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1695447a/link/84",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "disputed",
+    "inhibition_kind": "poison",
+    "note": "the literature's statement; the patent shows suitably reduced nickel to be a methanol catalyst",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1738989a/link/41",
+   "type": "PROCEEDS_VIA",
+   "props": {
+    "status": "hypothesized",
+    "note": "proposed ('probably') in this patent",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/hcho"
+  },
+  {
+   "id": "ex:msyn/us1844129a/link/13",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1844129a/link/14",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1844129a/link/15",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/16",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/17",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/18",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  }
+ ]
+}

@@ -1,0 +1,2123 @@
+{
+ "directed": true,
+ "graph": {
+  "data_status": "research_data",
+  "description": "Research data of lab:project/my-project: records added by scale add-source (data files, publications, graphs), each with its evidence.",
+  "follows_domains": [
+   "catalysis"
+  ],
+  "graph_id": "lab:graph/graph",
+  "schema": "scale-catal",
+  "schema_version": "0.8.4",
+  "stewardship": {
+   "access": "public",
+   "contributed_by": [
+    "lab:org/my-lab"
+   ],
+   "project": "lab:project/my-project"
+  },
+  "title": "methanol-synthesis-pre1966_v1.1.0"
+ },
+ "multigraph": true,
+ "nodes": [
+  {
+   "id": "ex:msyn/source/us1996101a",
+   "label": "Source",
+   "props": {
+    "name": "Manufacture of oxygenated organic compounds",
+    "kind": "patent",
+    "date_basis": "granted",
+    "description": "Published 1935-04-02 (grant date printed on the patent (agrees with the USPTO issue-year table)); in scope: before the 1966-01-01 cutoff. Text: 3 pages text_layer. Text not redistributed.",
+    "identifiers": {
+     "patent": "US1996101A"
+    },
+    "licence": "US patent; not subject to copyright",
+    "origin": "curated",
+    "published_on": "1935-04-02",
+    "stewardship": {
+     "access": "public",
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "note": "bibliographic record",
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "title": "Manufacture of oxygenated organic compounds",
+    "url": "https://patents.google.com/patent/US1996101A",
+    "year": 1935
+   }
+  },
+  {
+   "id": "ex:msyn/us1996101a/catalyst/basic-zinc-chromate",
+   "label": "Catalyst",
+   "props": {
+    "name": "basic zinc chromate (methanol catalyst of the preliminary operation)",
+    "catalyst_family": "not_reported",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'non oxide' is the text layer of 'monoxide'; quote withheld: sha256:3c4159780d207f8974bd421ba0a4e3888d1a313ff71cb9a83360fc26ca2f55f7 chars:217",
+      "passage": "us1996101a/p2/3",
+      "source": "ex:msyn/source/us1996101a"
+     }
+    ],
+    "generality": "kind",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1996101a/catalyst/iron-cobalt-metallates",
+   "label": "Catalyst",
+   "props": {
+    "name": "iron and cobalt in the acid radicle: ferrites, ferrates, cobaltites, cobaltates",
+    "catalyst_family": "other",
+    "description": "catalysts containing iron or cobalt in the acid radicle of a salt, particularly salts of sodium, potassium, barium, calcium, magnesium and aluminium (\"metallate catalysts\")",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/2",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:ca97789a322d6e846607f10232e4f487a0cd713631ad3c972f9e5ab4ba4154e8 chars:231"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/3",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:2058870f426fcbaa4f39a411acaf125334941b544ce592cf46e14905e5460bfe chars:148"
+     }
+    ],
+    "generality": "kind",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1996101a/catalyst/zinc-oxide",
+   "label": "Catalyst",
+   "props": {
+    "name": "zinc oxide (methanol catalyst of the preliminary operation)",
+    "catalyst_family": "oxide",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'non oxide' is the text layer of 'monoxide'; quote withheld: sha256:3c4159780d207f8974bd421ba0a4e3888d1a313ff71cb9a83360fc26ca2f55f7 chars:217",
+      "passage": "us1996101a/p2/3",
+      "source": "ex:msyn/source/us1996101a"
+     }
+    ],
+    "generality": "kind",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1996101a/claim/copper-favourable",
+   "label": "Claim",
+   "props": {
+    "name": "copper, even in small proportions, favourable",
+    "claim_kind": "causal",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/5",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:f667e6bb309076f94b483d1310f88c4893466bd7fa9d172685254af3fed0f1c0 chars:159"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/6",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:df59cec658e526be460939e28354de92d086d0c22f8d51c548cd264cfc948d77 chars:64"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The catalysts or catalyst mixtures may be used in conjunction with copper, whose presence even in small proportions exercises a favourable influence on the reaction; alternatively or in addition the reaction may be carried out in copper or copper-lined vessels.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1996101a/claim/metallate-mixtures",
+   "label": "Claim",
+   "props": {
+    "name": "metallates may be combined with Zn, Mg, Ca, Al, Cr, Mo, V, Mn, W or U",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/5",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:be97ff524010a8fba34066d028bfd538285c82a35059e7f7f46a42f093fd3bac chars:158"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The metallate catalysts may be employed in admixture or association with zinc, magnesium, calcium, aluminium, chromium, molybdenum, vanadium, manganese, tungsten or uranium, or with two or more of them (e.g. zinc and vanadium, zinc and molybdenum, chromium and manganese), the other metals being present as metals, oxides or other compounds.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1996101a/claim/prior-view-fe-co",
+   "label": "Claim",
+   "props": {
+    "name": "iron and cobalt held deleterious to oxygenates (prior view)",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/1",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:b3811a450be34c05a854b06de563f96b716c06fce79171fe3d17792200796424 chars:208"
+     }
+    ],
+    "inference_type": "not_stated",
+    "note": "the view held in the art, which the patent argues against",
+    "statement": "Iron and cobalt are well known hydrogenating catalysts, but in the hydrogenation of oxides of carbon their presence, or that of their compounds, has been considered productive of hydrocarbons such as methane and deleterious to the production of oxygenated organic compounds.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1996101a/claim/reaction-chambers",
+   "label": "Claim",
+   "props": {
+    "name": "copper chambers advantageous; alloy steels usable",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1996101a/p2/4",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:119f5ec14814589bb2ff55a367dfa522c3f899ac90d8ab3e666685cc119a5d85 chars:175"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The reactions may be carried out in any suitable chamber; copper or copper-lined chambers present advantages, but steel chambers, particularly steel containing molybdenum, tungsten, manganese, cobalt, nickel or the like, may also be used.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1996101a/claim/two-stage",
+   "label": "Claim",
+   "props": {
+    "name": "methanol made in a preliminary stage over ZnO or basic zinc chromate, passed directly over the metallates",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1996101a/p2/2",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:e7fee92cbf1b33b5cb79bfcf6e147635851345e071e20c2a3a71ad58047d78e1 chars:170"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'non oxide' is the text layer of 'monoxide'; quote withheld: sha256:3c4159780d207f8974bd421ba0a4e3888d1a313ff71cb9a83360fc26ca2f55f7 chars:217",
+      "passage": "us1996101a/p2/3",
+      "source": "ex:msyn/source/us1996101a"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The methyl alcohol may be prepared in a preliminary operation continuously with its use: carbon monoxide or dioxide and hydrogen are passed over zinc oxide, basic zinc chromate or other methanol catalysts, and the resulting gases or vapours passed directly over the catalysts of the invention.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1996101a/reaction/carbon-oxide-hydrogenation-to-oxygenates",
+   "label": "Reaction",
+   "props": {
+    "name": "catalytic hydrogenation of oxides of carbon to oxygenated organic compounds",
+    "balance_status": "not_reported",
+    "description": "product slate of higher oxygenated compounds (e.g. acetaldehyde, ethyl and propyl alcohol, acetone, aliphatic acids); no equation is given",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/2",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:5085cf5b98b86f4592027ef712650dc5f631f85a0fd124569f978e7657d6cf62 chars:163"
+     }
+    ],
+    "generality": "kind",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1996101a/reaction/methanol-to-higher-oxygenates",
+   "label": "Reaction",
+   "props": {
+    "name": "conversion of methanol into higher oxygenated compounds",
+    "balance_status": "not_reported",
+    "description": "methanol, with or without CO, CO2 and/or H2, converted into ethyl alcohol, acetaldehyde, acetic acid etc.; no equation is given",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1996101a/p2/1",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:af54b9da1da70157b2b60823854956b6646834d522b75273e6b4da1151e23037 chars:153"
+     }
+    ],
+    "generality": "kind",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1996101a/reactor/copper-or-steel-chamber",
+   "label": "Reactor",
+   "props": {
+    "name": "copper, copper-lined or alloy-steel reaction chamber",
+    "description": "any suitable reaction chamber; copper or copper-lined chambers are advantageous; steel chambers, particularly steel containing Mo, W, Mn, Co, Ni, may be used",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1996101a/p2/4",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:119f5ec14814589bb2ff55a367dfa522c3f899ac90d8ab3e666685cc119a5d85 chars:175"
+     }
+    ],
+    "reactor_kind": "not_reported",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1996101a/species/basic-zinc-chromate",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "basic zinc chromate",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1996101a/p2/3",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:bc48df77a7a212b7e6df9c86ea301a5d9851d7377ea2c7485aa0038a792c1339 chars:120"
+     }
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1996101a/species/cobaltates",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "cobaltates",
+    "description": "class of salts with cobalt in the acid radicle, as named in the patent",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/3",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:2058870f426fcbaa4f39a411acaf125334941b544ce592cf46e14905e5460bfe chars:148"
+     }
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1996101a/species/cobaltites",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "cobaltites",
+    "description": "class of salts with cobalt in the acid radicle, as named in the patent",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/3",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:2058870f426fcbaa4f39a411acaf125334941b544ce592cf46e14905e5460bfe chars:148"
+     }
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1996101a/species/ferrates",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "ferrates",
+    "description": "class of salts with iron in the acid radicle, as named in the patent",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/3",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:2058870f426fcbaa4f39a411acaf125334941b544ce592cf46e14905e5460bfe chars:148"
+     }
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1996101a/species/ferrites",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "ferrites",
+    "description": "class of salts with iron in the acid radicle, as named in the patent",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/3",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:2058870f426fcbaa4f39a411acaf125334941b544ce592cf46e14905e5460bfe chars:148"
+     }
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/institution/dreyfus-henry",
+   "label": "Institution",
+   "props": {
+    "name": "Dreyfus Henry",
+    "institution_kind": "company",
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "label": "Reaction",
+   "props": {
+    "name": "Methanol synthesis from carbon monoxide",
+    "equation": "CO + 2 H2 -> CH3OH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'non oxide' is the text layer of 'monoxide'; quote withheld: sha256:3c4159780d207f8974bd421ba0a4e3888d1a313ff71cb9a83360fc26ca2f55f7 chars:217",
+      "passage": "us1996101a/p2/3",
+      "source": "ex:msyn/source/us1996101a"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:msyn/species/ch3oh",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "methanol",
+    "formula": "CH3OH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/ch4",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "methane",
+    "formula": "CH4",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/co",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "carbon monoxide",
+    "formula": "CO",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/cobalt",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "cobalt",
+    "formula": "Co",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/copper",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "copper",
+    "formula": "Cu",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/feoh3",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "ferric hydroxide",
+    "formula": "Fe(OH)3",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/h2",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "hydrogen",
+    "formula": "H2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/hcho",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "formaldehyde",
+    "formula": "HCHO",
+    "note": "written HCOH in the source",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/iron",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "iron",
+    "formula": "Fe",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/nickel",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "nickel",
+    "formula": "Ni",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/zno",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "zinc oxide",
+    "formula": "ZnO",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  }
+ ],
+ "links": [
+  {
+   "id": "ex:msyn/reaction/co-hydrogenation-to-methanol/reported-in/us1996101a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/source/us1996101a"
+  },
+  {
+   "id": "ex:msyn/source/us1996101a/assignee",
+   "type": "AUTHORED_BY",
+   "props": {
+    "origin": "curated",
+    "role": "assignee",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/source/us1996101a",
+   "target": "ex:msyn/institution/dreyfus-henry"
+  },
+  {
+   "id": "ex:msyn/us1996101a/catalyst/basic-zinc-chromate/reported-in/us1996101a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1996101a/catalyst/basic-zinc-chromate",
+   "target": "ex:msyn/source/us1996101a"
+  },
+  {
+   "id": "ex:msyn/us1996101a/catalyst/iron-cobalt-metallates/reported-in/us1996101a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1996101a/catalyst/iron-cobalt-metallates",
+   "target": "ex:msyn/source/us1996101a"
+  },
+  {
+   "id": "ex:msyn/us1996101a/catalyst/zinc-oxide/reported-in/us1996101a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1996101a/catalyst/zinc-oxide",
+   "target": "ex:msyn/source/us1996101a"
+  },
+  {
+   "id": "ex:msyn/us1996101a/claim/copper-favourable/reported-in/us1996101a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1996101a/claim/copper-favourable",
+   "target": "ex:msyn/source/us1996101a"
+  },
+  {
+   "id": "ex:msyn/us1996101a/claim/metallate-mixtures/reported-in/us1996101a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1996101a/claim/metallate-mixtures",
+   "target": "ex:msyn/source/us1996101a"
+  },
+  {
+   "id": "ex:msyn/us1996101a/claim/prior-view-fe-co/reported-in/us1996101a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1996101a/claim/prior-view-fe-co",
+   "target": "ex:msyn/source/us1996101a"
+  },
+  {
+   "id": "ex:msyn/us1996101a/claim/reaction-chambers/reported-in/us1996101a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1996101a/claim/reaction-chambers",
+   "target": "ex:msyn/source/us1996101a"
+  },
+  {
+   "id": "ex:msyn/us1996101a/claim/two-stage/reported-in/us1996101a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1996101a/claim/two-stage",
+   "target": "ex:msyn/source/us1996101a"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/1",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "not_stated",
+    "role_detail": "present in the acid radicle of a salt",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/2",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:ca97789a322d6e846607f10232e4f487a0cd713631ad3c972f9e5ab4ba4154e8 chars:231"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/catalyst/iron-cobalt-metallates",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/16",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'non oxide' is the text layer of 'monoxide'; quote withheld: sha256:3c4159780d207f8974bd421ba0a4e3888d1a313ff71cb9a83360fc26ca2f55f7 chars:217",
+      "passage": "us1996101a/p2/3",
+      "source": "ex:msyn/source/us1996101a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/catalyst/zinc-oxide",
+   "target": "ex:msyn/species/zno"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/17",
+   "type": "CATALYZES",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'non oxide' is the text layer of 'monoxide'; quote withheld: sha256:3c4159780d207f8974bd421ba0a4e3888d1a313ff71cb9a83360fc26ca2f55f7 chars:217",
+      "passage": "us1996101a/p2/3",
+      "source": "ex:msyn/source/us1996101a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/catalyst/zinc-oxide",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/18",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'non oxide' is the text layer of 'monoxide'; quote withheld: sha256:3c4159780d207f8974bd421ba0a4e3888d1a313ff71cb9a83360fc26ca2f55f7 chars:217",
+      "passage": "us1996101a/p2/3",
+      "source": "ex:msyn/source/us1996101a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/catalyst/basic-zinc-chromate",
+   "target": "ex:msyn/us1996101a/species/basic-zinc-chromate"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/19",
+   "type": "CATALYZES",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'non oxide' is the text layer of 'monoxide'; quote withheld: sha256:3c4159780d207f8974bd421ba0a4e3888d1a313ff71cb9a83360fc26ca2f55f7 chars:217",
+      "passage": "us1996101a/p2/3",
+      "source": "ex:msyn/source/us1996101a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/catalyst/basic-zinc-chromate",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/2",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "not_stated",
+    "role_detail": "present in the acid radicle of a salt",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/2",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:ca97789a322d6e846607f10232e4f487a0cd713631ad3c972f9e5ab4ba4154e8 chars:231"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/catalyst/iron-cobalt-metallates",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/3",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "not_stated",
+    "role_detail": "one of the forms in which iron or cobalt may be present",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/3",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:2058870f426fcbaa4f39a411acaf125334941b544ce592cf46e14905e5460bfe chars:148"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/catalyst/iron-cobalt-metallates",
+   "target": "ex:msyn/us1996101a/species/ferrites"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/4",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "not_stated",
+    "role_detail": "one of the forms in which iron or cobalt may be present",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/3",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:2058870f426fcbaa4f39a411acaf125334941b544ce592cf46e14905e5460bfe chars:148"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/catalyst/iron-cobalt-metallates",
+   "target": "ex:msyn/us1996101a/species/ferrates"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/48",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/1",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:b3811a450be34c05a854b06de563f96b716c06fce79171fe3d17792200796424 chars:208"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/claim/prior-view-fe-co",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/49",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/1",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:b3811a450be34c05a854b06de563f96b716c06fce79171fe3d17792200796424 chars:208"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/claim/prior-view-fe-co",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/5",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "not_stated",
+    "role_detail": "one of the forms in which iron or cobalt may be present",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/3",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:2058870f426fcbaa4f39a411acaf125334941b544ce592cf46e14905e5460bfe chars:148"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/catalyst/iron-cobalt-metallates",
+   "target": "ex:msyn/us1996101a/species/cobaltites"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/50",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/1",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:b3811a450be34c05a854b06de563f96b716c06fce79171fe3d17792200796424 chars:208"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/claim/prior-view-fe-co",
+   "target": "ex:msyn/species/ch4"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/51",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as considered in the prior art; the patent finds iron and cobalt in the acid radicle favourable to oxygenates",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/1",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:b3811a450be34c05a854b06de563f96b716c06fce79171fe3d17792200796424 chars:208"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/reaction/carbon-oxide-hydrogenation-to-oxygenates",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/52",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as considered in the prior art; the patent finds iron and cobalt in the acid radicle favourable to oxygenates",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/1",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:b3811a450be34c05a854b06de563f96b716c06fce79171fe3d17792200796424 chars:208"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/reaction/carbon-oxide-hydrogenation-to-oxygenates",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/6",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "not_stated",
+    "role_detail": "one of the forms in which iron or cobalt may be present",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/3",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:2058870f426fcbaa4f39a411acaf125334941b544ce592cf46e14905e5460bfe chars:148"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/catalyst/iron-cobalt-metallates",
+   "target": "ex:msyn/us1996101a/species/cobaltates"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/61",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/5",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:be97ff524010a8fba34066d028bfd538285c82a35059e7f7f46a42f093fd3bac chars:158"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/claim/metallate-mixtures",
+   "target": "ex:msyn/us1996101a/catalyst/iron-cobalt-metallates"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/62",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/5",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:f667e6bb309076f94b483d1310f88c4893466bd7fa9d172685254af3fed0f1c0 chars:159"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/claim/copper-favourable",
+   "target": "ex:msyn/species/copper"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/63",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/5",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:f667e6bb309076f94b483d1310f88c4893466bd7fa9d172685254af3fed0f1c0 chars:159"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/claim/copper-favourable",
+   "target": "ex:msyn/us1996101a/catalyst/iron-cobalt-metallates"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/64",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/5",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:f667e6bb309076f94b483d1310f88c4893466bd7fa9d172685254af3fed0f1c0 chars:159"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/claim/copper-favourable",
+   "target": "ex:msyn/us1996101a/reactor/copper-or-steel-chamber"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/7",
+   "type": "CATALYZES",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1996101a/p1/2",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:5085cf5b98b86f4592027ef712650dc5f631f85a0fd124569f978e7657d6cf62 chars:163"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/catalyst/iron-cobalt-metallates",
+   "target": "ex:msyn/us1996101a/reaction/carbon-oxide-hydrogenation-to-oxygenates"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/74",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1996101a/p2/2",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:e7fee92cbf1b33b5cb79bfcf6e147635851345e071e20c2a3a71ad58047d78e1 chars:170"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/claim/two-stage",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/75",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1996101a/p2/2",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:e7fee92cbf1b33b5cb79bfcf6e147635851345e071e20c2a3a71ad58047d78e1 chars:170"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/claim/two-stage",
+   "target": "ex:msyn/us1996101a/reaction/methanol-to-higher-oxygenates"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/76",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1996101a/p2/2",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:e7fee92cbf1b33b5cb79bfcf6e147635851345e071e20c2a3a71ad58047d78e1 chars:170"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/claim/two-stage",
+   "target": "ex:msyn/us1996101a/catalyst/zinc-oxide"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/77",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1996101a/p2/2",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:e7fee92cbf1b33b5cb79bfcf6e147635851345e071e20c2a3a71ad58047d78e1 chars:170"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/claim/two-stage",
+   "target": "ex:msyn/us1996101a/catalyst/basic-zinc-chromate"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/78",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1996101a/p2/2",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:e7fee92cbf1b33b5cb79bfcf6e147635851345e071e20c2a3a71ad58047d78e1 chars:170"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/claim/two-stage",
+   "target": "ex:msyn/us1996101a/catalyst/iron-cobalt-metallates"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/8",
+   "type": "CATALYZES",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1996101a/p2/1",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:e46fbd8591da1dff0bb0fd6cbd7728231a1f5c3f6c24197eb3caf783a1ec29cd chars:169"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/catalyst/iron-cobalt-metallates",
+   "target": "ex:msyn/us1996101a/reaction/methanol-to-higher-oxygenates"
+  },
+  {
+   "id": "ex:msyn/us1996101a/link/85",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1996101a/p2/4",
+      "source": "ex:msyn/source/us1996101a",
+      "note": "quote withheld: sha256:119f5ec14814589bb2ff55a367dfa522c3f899ac90d8ab3e666685cc119a5d85 chars:175"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1996101a/claim/reaction-chambers",
+   "target": "ex:msyn/us1996101a/reactor/copper-or-steel-chamber"
+  },
+  {
+   "id": "ex:msyn/us1996101a/reaction/carbon-oxide-hydrogenation-to-oxygenates/reported-in/us1996101a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1996101a/reaction/carbon-oxide-hydrogenation-to-oxygenates",
+   "target": "ex:msyn/source/us1996101a"
+  },
+  {
+   "id": "ex:msyn/us1996101a/reaction/methanol-to-higher-oxygenates/reported-in/us1996101a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1996101a/reaction/methanol-to-higher-oxygenates",
+   "target": "ex:msyn/source/us1996101a"
+  },
+  {
+   "id": "ex:msyn/us1996101a/reactor/copper-or-steel-chamber/reported-in/us1996101a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1996101a/reactor/copper-or-steel-chamber",
+   "target": "ex:msyn/source/us1996101a"
+  },
+  {
+   "id": "ex:msyn/us1996101a/species/basic-zinc-chromate/reported-in/us1996101a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1996101a/species/basic-zinc-chromate",
+   "target": "ex:msyn/source/us1996101a"
+  },
+  {
+   "id": "ex:msyn/us1996101a/species/cobaltates/reported-in/us1996101a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1996101a/species/cobaltates",
+   "target": "ex:msyn/source/us1996101a"
+  },
+  {
+   "id": "ex:msyn/us1996101a/species/cobaltites/reported-in/us1996101a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1996101a/species/cobaltites",
+   "target": "ex:msyn/source/us1996101a"
+  },
+  {
+   "id": "ex:msyn/us1996101a/species/ferrates/reported-in/us1996101a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1996101a/species/ferrates",
+   "target": "ex:msyn/source/us1996101a"
+  },
+  {
+   "id": "ex:msyn/us1996101a/species/ferrites/reported-in/us1996101a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1996101a/species/ferrites",
+   "target": "ex:msyn/source/us1996101a"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50582a048/link/1",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "phase": "gas",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/co"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50582a048/link/2",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 2,
+    "phase": "gas",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/h2"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50582a048/link/3",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "phase": "gas",
+    "role": "product",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/ch3oh"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.31.45/link/1",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 2,
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/h2"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.31.45/link/2",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/co"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.31.45/link/3",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "role": "product",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/ch3oh"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.37.1817/link/141",
+   "type": "PROCEEDS_VIA",
+   "props": {
+    "status": "hypothesized",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/hcho"
+  },
+  {
+   "id": "ex:msyn/us1569775a/link/29",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent requires complete exclusion of iron from the contact space, the contact mass and the gas; it does not name the effect of iron on the catalyst",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1608643a/link/34",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "poison",
+    "note": "stated with the prior literature; iron in some forms forms a volatile carbonyl compound",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1608643a/link/41",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "ferric hydroxide by itself (per se)",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/feoh3"
+  },
+  {
+   "id": "ex:msyn/us1609593a/link/30",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "poison",
+    "note": "the patent's own statement of the normal effect of iron in a methanol catalyst; its catalyst is said to avoid this",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625924a/link/14",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625924a/link/15",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1625924a/link/16",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1625927a/link/43",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625927a/link/44",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1625927a/link/45",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1625928a/link/23",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625928a/link/24",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1625928a/link/25",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1695447a/link/84",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "disputed",
+    "inhibition_kind": "poison",
+    "note": "the literature's statement; the patent shows suitably reduced nickel to be a methanol catalyst",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1738989a/link/41",
+   "type": "PROCEEDS_VIA",
+   "props": {
+    "status": "hypothesized",
+    "note": "proposed ('probably') in this patent",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/hcho"
+  },
+  {
+   "id": "ex:msyn/us1844129a/link/13",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1844129a/link/14",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1844129a/link/15",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/16",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/17",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/18",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  }
+ ]
+}

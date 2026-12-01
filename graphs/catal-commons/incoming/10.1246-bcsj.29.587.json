@@ -1,0 +1,240 @@
+{
+ "directed": true,
+ "graph": {
+  "data_status": "research_data",
+  "description": "Research data of lab:project/my-project: records added by scale add-source (data files, publications, graphs), each with its evidence.",
+  "follows_domains": [
+   "catalysis"
+  ],
+  "graph_id": "lab:graph/graph",
+  "schema": "scale-catal",
+  "schema_version": "0.8.4",
+  "stewardship": {
+   "access": "public",
+   "contributed_by": [
+    "lab:org/my-lab"
+   ],
+   "project": "lab:project/my-project"
+  },
+  "title": "methanol-synthesis-pre1966_v1.1.0"
+ },
+ "multigraph": true,
+ "nodes": [
+  {
+   "id": "ex:msyn/10.1246-bcsj.29.587/material/zinc-oxide-phase",
+   "label": "Material",
+   "props": {
+    "name": "zinc oxide (phase seen by X-ray)",
+    "crystallinity": "crystalline",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4",
+      "note": "quote withheld: sha256:ea74a42c060353700a1d9de3eea39a8bf54a3774904264146e8668d3451ece40 chars:42",
+      "passage": "10.1246-bcsj.29.587/p4/5",
+      "source": "ex:msyn/source/10.1246-bcsj.29.587"
+     }
+    ],
+    "formula": "ZnO",
+    "material_family": "oxide",
+    "note": "the source names the phase only as zinc oxide; no polymorph given",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/source/10.1246-bcsj.29.587",
+   "label": "Source",
+   "props": {
+    "name": "Study on Zinc Oxide-Chromium Oxide Catalyst. II. Variation of Catalytic Activity for Methanol Decomposition with Addition of Chromia and Structural Dependence of Activity",
+    "kind": "article",
+    "date_basis": "published",
+    "description": "Published 1956 (publication year (bibliography)); in scope: before the 1966-01-01 cutoff. Text: 8 pages text_layer. Text not redistributed.",
+    "doi": "10.1246/bcsj.29.587",
+    "licence": "no verified publisher licence; short excerpts quoted as evidence under fair use",
+    "origin": "curated",
+    "published_on": "1956",
+    "stewardship": {
+     "access": "public",
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "note": "bibliographic record",
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "title": "Study on Zinc Oxide-Chromium Oxide Catalyst. II. Variation of Catalytic Activity for Methanol Decomposition with Addition of Chromia and Structural Dependence of Activity",
+    "url": "https://doi.org/10.1246/bcsj.29.587",
+    "venue": "Bulletin of the Chemical Society of Japan",
+    "year": 1956
+   }
+  },
+  {
+   "id": "ex:msyn/material/zncr2o4-spinel",
+   "label": "Material",
+   "props": {
+    "name": "ZnCr2O4 spinel (zinc chromite)",
+    "crystallinity": "crystalline",
+    "formula": "ZnCr2O4",
+    "material_family": "mixed_oxide",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "structure_type": "spinel",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "note": "quote withheld: sha256:a7735bce04e89a586e1e95d3b9f810a5709425e06bf1e3a2228cea9d49f68e3a chars:67",
+      "passage": "10.1246-bcsj.29.587/p5/1",
+      "source": "ex:msyn/source/10.1246-bcsj.29.587"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:msyn/person/hiroshi-uchida",
+   "label": "Person",
+   "props": {
+    "name": "Hiroshi Uchida",
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/person/yoshisada-ogino",
+   "label": "Person",
+   "props": {
+    "name": "Yoshisada Ogino",
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/zno",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "zinc oxide",
+    "formula": "ZnO",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  }
+ ],
+ "links": [
+  {
+   "id": "ex:msyn/10.1246-bcsj.29.587/link/1",
+   "type": "IDENTIFIED_AS",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4",
+      "note": "quote withheld: sha256:ea74a42c060353700a1d9de3eea39a8bf54a3774904264146e8668d3451ece40 chars:42",
+      "passage": "10.1246-bcsj.29.587/p4/5",
+      "source": "ex:msyn/source/10.1246-bcsj.29.587"
+     }
+    ]
+   },
+   "source": "ex:msyn/10.1246-bcsj.29.587/material/zinc-oxide-phase",
+   "target": "ex:msyn/species/zno"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.29.587/material/zinc-oxide-phase/reported-in/10.1246-bcsj.29.587",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 4"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/10.1246-bcsj.29.587/material/zinc-oxide-phase",
+   "target": "ex:msyn/source/10.1246-bcsj.29.587"
+  },
+  {
+   "id": "ex:msyn/material/zncr2o4-spinel/reported-in/10.1246-bcsj.29.587",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 5"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/material/zncr2o4-spinel",
+   "target": "ex:msyn/source/10.1246-bcsj.29.587"
+  },
+  {
+   "id": "ex:msyn/source/10.1246-bcsj.29.587/authored-by/1",
+   "type": "AUTHORED_BY",
+   "props": {
+    "origin": "curated",
+    "position": 1,
+    "role": "author",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/source/10.1246-bcsj.29.587",
+   "target": "ex:msyn/person/hiroshi-uchida"
+  },
+  {
+   "id": "ex:msyn/source/10.1246-bcsj.29.587/authored-by/2",
+   "type": "AUTHORED_BY",
+   "props": {
+    "origin": "curated",
+    "position": 2,
+    "role": "author",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/source/10.1246-bcsj.29.587",
+   "target": "ex:msyn/person/yoshisada-ogino"
+  }
+ ]
+}

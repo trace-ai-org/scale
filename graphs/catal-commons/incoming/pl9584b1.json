@@ -1,0 +1,3988 @@
+{
+ "directed": true,
+ "graph": {
+  "data_status": "research_data",
+  "description": "Research data of lab:project/my-project: records added by scale add-source (data files, publications, graphs), each with its evidence.",
+  "follows_domains": [
+   "catalysis"
+  ],
+  "graph_id": "lab:graph/graph",
+  "schema": "scale-catal",
+  "schema_version": "0.8.4",
+  "stewardship": {
+   "access": "public",
+   "contributed_by": [
+    "lab:org/my-lab"
+   ],
+   "project": "lab:project/my-project"
+  },
+  "title": "methanol-synthesis-pre1966_v1.1.0"
+ },
+ "multigraph": true,
+ "nodes": [
+  {
+   "id": "ex:msyn/pl9584b1/catalyst/basic-zinc-chromate-prior-art",
+   "label": "Catalyst",
+   "props": {
+    "name": "basic zinc chromate (known catalysts)",
+    "catalyst_family": "mixed_oxide",
+    "description": "Known methanol-synthesis catalysts: oxide mixtures in which the most basic oxide predominates, e.g. basic zinc chromate, made from potassium dichromate fused with zinc oxide, or from commercial zinc oxide or zinc yellow; bound with a binder and placed on pumice, asbestos etc.",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/1",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:fa14de93660e2573cf320002a5eb20d2892e5478f4d8d3c02042d9578cc3ee0b chars:121"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/1",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:8236282d75735d2a9f3693297bc4d829802f3e4809c9cf37fb0605a8034079b5 chars:141"
+     }
+    ],
+    "generality": "kind",
+    "note": "prior art as the patent describes it",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/catalyst/example-i-zno-on-pumice",
+   "label": "Catalyst",
+   "props": {
+    "name": "Example I: ZnO on pumice",
+    "catalyst_family": "oxide",
+    "description": "Pure commercial ZnO slurried with distilled water, spread on pumice and dried; the grains carry a weakly adhering ZnO coating.",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:d0f1be11c3110a97525db70ebff51d13237c645d09949ad2827b5b1dd2b9d21d chars:61"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:60bcc57fce1e084c8ed0b73967ba269af6d57b9292bd0756d15e2a7be645b345 chars:67"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:4b02934f4904270e99f95525434a43904cbc61359b55d01e9ca16c7e3ea27d4d chars:52"
+     }
+    ],
+    "generality": "particular",
+    "nominal_formula": "ZnO/pumice",
+    "properties": {
+     "zno_mass": {
+      "status": "present",
+      "as_reported": "50 g czystego handlowego ZnO",
+      "unit": "g",
+      "value": 50
+     }
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/catalyst/example-ii-zn-formate-on-carbon",
+   "label": "Catalyst",
+   "props": {
+    "name": "Example II: zinc formate on activated carbon",
+    "catalyst_family": "other",
+    "description": "Zinc formate crystallized from aqueous solution onto red-heated activated carbon by evaporation to dryness; the carbon grains carry a thin adhering film and most of the salt is absorbed in the pores.",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:9fe9f8320bcb656de310e59048ca1db94bbe6116a2bd1bb0dc793e0f1868ab3a chars:64"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, Example II",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:e912233d89c45abc5abb65fbc236b9119577ad025cc888711cfb5f63d653bbb3 chars:139"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3, Example II",
+      "note": "'blanką' presumably 'błonką' (film); quote withheld: sha256:277d75ab1913a7b9b496ae955560f752adb59006803a1cfc530d16052326be6e chars:102",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     }
+    ],
+    "generality": "particular",
+    "properties": {
+     "activated_carbon_mass": {
+      "status": "present",
+      "as_reported": "150 g węgla aktywnego",
+      "unit": "g",
+      "value": 150
+     },
+     "zinc_formate_mass": {
+      "status": "present",
+      "as_reported": "100 g mrówczanu cynko¬ wego",
+      "unit": "g",
+      "value": 100
+     }
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/catalyst/example-iii-zn-cr-formate-on-carbon",
+   "label": "Catalyst",
+   "props": {
+    "name": "Example III: zinc formate and chromium formate on activated carbon",
+    "catalyst_family": "other",
+    "description": "Zinc and chromium formates (50 g each) crystallized from aqueous solution onto red-heated activated carbon; the grains take an olive tint and have no outer film.",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "OCR/print artefact 'cynko*' for 'cynko-' (zinc formate); 'mrówczan chromowy' = chromium formate, oxidation state not stated; quote withheld: sha256:57f5b516df50e9d97df6512f29eaa98dc2d70621136342458c71f2bd1a132295 chars:75",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3, Example III",
+      "note": "'pen wyższego roztworu*' = 'powyższego roztworu' (the above solution); quote withheld: sha256:8fa14f7501fed5e28f33bbf800648ae333df3f23f5be1397654f03a7c170f27a chars:87",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3, Example III",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:fb92e85f48e841c68866045bc1a79af6181ecb74f8f13a8b2863db31b10d1ebc chars:77"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3, Example III",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:5ea88130999e0df82e14d0f579f5f0d32a458bb96d1e510e57d410106db90ef7 chars:71"
+     }
+    ],
+    "generality": "particular",
+    "properties": {
+     "activated_carbon_mass": {
+      "status": "present",
+      "as_reported": "150 g węgla aktywnego",
+      "unit": "g",
+      "value": 150
+     },
+     "chromium_formate_mass": {
+      "status": "present",
+      "as_reported": "50 g mrówczanu chromowego",
+      "unit": "g",
+      "value": 50
+     },
+     "zinc_formate_mass": {
+      "status": "present",
+      "as_reported": "50 g mrówczanu cynko* wego",
+      "unit": "g",
+      "value": 50
+     }
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/catalyst/formates-on-porous-support",
+   "label": "Catalyst",
+   "props": {
+    "name": "formates of metals with non-reducible oxides, crystallized on a porous support (the invention)",
+    "catalyst_family": "other",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'pewtnych' = 'pewnych' (certain); quote withheld: sha256:1c2e0447013db1de5ce9e9cd0954efc9b10fa58b257b174874302b528ab2f978 chars:208",
+      "passage": "pl9584b1/p2/3",
+      "source": "ex:msyn/source/pl9584b1"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/3",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:d264da6a8ba30e622e7d09913c4061e4ef539d3f7cf8eb3e7e7c891d9b35652c chars:141"
+     }
+    ],
+    "generality": "kind",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/claim/alcohol-needs-dehydrogenation-catalysts",
+   "label": "Claim",
+   "props": {
+    "name": "alcohol synthesis needs alcohol-dehydrogenation catalysts",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "columns interleaved; the equation belongs to the other column: to obtain alcohols from CO and H2, catalysts able to dehydrogenate alcohols must be used; quote withheld: sha256:ea4b2bd0f1f1046f1d53615758e936c476b6f198741e3a3999dc9ff0774796c5 chars:117",
+      "passage": "pl9584b1/p1/2",
+      "source": "ex:msyn/source/pl9584b1"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "columns interleaved: 'ponieważ wiadomo, że ten sam katalizator użyty pod ciśnieniem i w odpowiedniej temperaturze zawsze może spowodować reakcję odwrotną'; quote withheld: sha256:82fc916d6591dd080e37da783dad39e32ef9609548b2fa0df832f4b51854321e chars:171",
+      "passage": "pl9584b1/p1/2",
+      "source": "ex:msyn/source/pl9584b1"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "To obtain alcohols from carbon monoxide and hydrogen, catalysts capable of dehydrogenating alcohols must be used, because the same catalyst used under pressure and at a suitable temperature can always bring about the reverse reaction.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/claim/formates-on-support-as-catalysts",
+   "label": "Claim",
+   "props": {
+    "name": "soluble salts, especially formates, crystallized on a support as catalysts",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'pewtnych' = 'pewnych' (certain); quote withheld: sha256:1c2e0447013db1de5ce9e9cd0954efc9b10fa58b257b174874302b528ab2f978 chars:208",
+      "passage": "pl9584b1/p2/3",
+      "source": "ex:msyn/source/pl9584b1"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/3",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:d264da6a8ba30e622e7d09913c4061e4ef539d3f7cf8eb3e7e7c891d9b35652c chars:141"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:b06289f3d34111444b793e76ae3d94f0ca7dd306dd00a97090e9cf9cf083fad7 chars:47"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Instead of the metal oxides, certain soluble salts of these metals, in particular formates, are used as catalysts for the synthesis of alcohols and of methyl alcohol in particular; the salts are crystallized from solution onto a support (charcoal or activated carbon) that serves both as absorber and to some degree as activator of the catalyst.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/claim/known-oxide-catalysts-slow",
+   "label": "Claim",
+   "props": {
+    "name": "known oxide catalysts act very slowly",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/2",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:5aa8683b8c08e58d23e429b941aa0449a3f26a458a88c7dbec5f1e936630b0ae chars:72"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/2",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:b21cfa98604e6c402e4329b08f600043cb173ea1e0ccc22783aad54c21b1a2e6 chars:72"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/1",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:83f57692b4c77178dd21ff1c3c1409961186b8f7e81cb54900ed3f5622729e95 chars:144"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The known catalysts (oxide mixtures such as basic zinc chromate, bound with a binder on pumice, asbestos etc.) act very slowly even in the best cases; this depends on the way the catalyst is obtained and on its degree of subdivision.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/claim/non-reducible-oxides-are-catalysts",
+   "label": "Claim",
+   "props": {
+    "name": "non-reducible metal oxides (Sabatier) catalyse methanol synthesis",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "pl9584b1/p1/2",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:3c6982864aa6561d7df6f6b68823c92017ef2c138951df1962d48f39ddc25d8e chars:69"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "pl9584b1/p1/2",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:054e8d20e9da31e06e0816d1bf0431f62d651b2bd37f38da578aa38dfee2b481 chars:34"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'tlenek wolfn-mowy' (continued two lines below, columns interleaved) = tlenek wolframowy (tungsten oxide); quote withheld: sha256:db015f4c8da2c1211b1663179dc614fe305a4f7e06a329a10a91833158f03b8d chars:34",
+      "passage": "pl9584b1/p1/2",
+      "source": "ex:msyn/source/pl9584b1"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "pl9584b1/p1/2",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:e08771b041e94ff4398e7967ebd8e10f9160e3ada7b8c11e6066ed1276f289c6 chars:34"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:a85ea416fdd52ec348141d1c8923127de15631497d2a27d255d35195b3a76729 chars:36"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/1",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:93e84e693378ac5ccc93f447609c1c27f0bb24499b8c4ffa4883dc5df65c0b1f chars:131"
+     }
+    ],
+    "inference_type": "not_stated",
+    "note": "cited from Sabatier; stated as well known",
+    "statement": "Catalysts for methyl alcohol synthesis are most of the non-reducible metal oxides indicated by Sabatier, e.g. uranium, tungsten, vanadium, zinc, beryllium, chromium and titanium oxides; these oxides are best mixed with one another or with metals to strengthen their catalytic action.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/claim/oxide-preparation-affects-activity",
+   "label": "Claim",
+   "props": {
+    "name": "the preparation of the oxides strongly affects their activity",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/2",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:a07a62b31ab19fee301e9bd4e5ba05b2d28dba94931c608e9d202268ce83d9f6 chars:64"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/3",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:fb73e142b1e593e12dbd3a615847c6d6716adda7e5c484c30994953affa14a77 chars:116"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The way the oxides are prepared strongly affects their activity; oxides or insoluble compounds such as zinc chromate must be carefully ground, and a porous yet pressure-resistant form is achieved only insufficiently.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/claim/patent-claim-1",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 1: catalyst from formates of metals with non-reducible oxides, crystallized on a porous support",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 1",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:f8d7418b736e7cf66a151f5515738832bed18fa64f2c91061bf36a5a09c130fb chars:195"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 1",
+      "passage": "pl9584b1/p3/2",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:6b6c70ec94dc3b52c66880e2dfb2d3932c8a9ecaa703202a65a9e79cd107e9eb chars:87"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "A catalyst for the synthesis of methyl alcohol, characterized in that it is made from formates of metals whose oxides are not reduced, used singly or mixed with one another in any ratio, the formates being deposited by crystallization from aqueous solution on a porous support.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/claim/patent-claim-2",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 2: activated carbon or charcoal as the support",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 2",
+      "passage": "pl9584b1/p3/2",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:4540ddf4900f9d6e959aeb11914e96d8991195dc201beaf16073f456361e127a chars:110"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "A catalyst according to claim 1, characterized in that activated carbon or charcoal is used as the support.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/claim/salt-proportions-arbitrary",
+   "label": "Claim",
+   "props": {
+    "name": "proportions of salt mixtures may be arbitrary; porous deposit increases activity",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:9353e3ed1aeeb31ec0fa9e03b7d3e8d08beaffaace594a7d6ea061b872e7ca90 chars:152"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:d7f5ab14cf8d9c0e1de21a70243515405924d78b828934124b0cb077f8729beb chars:136"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Unlike oxide mixtures, whose component amounts must be exactly measured, the proportions of the components in salt mixtures may be arbitrary; the salts deposit in a very finely divided state by crystallization on a very porous support, which strongly increases their catalytic activity.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/claim/salts-must-not-release-harmful-gases",
+   "label": "Claim",
+   "props": {
+    "name": "salts must not release gases harmful to the metal or oxide; formates qualify",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:d1ddf077206b4ec99b4aef763b11ca3d9d741642d9f4992aa4283ff12d6cf90a chars:170"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The salts must not decompose on heating with release of gases harmful to the remaining metal or its oxide; formates were found to meet this condition.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/feed/example-i-gas",
+   "label": "Feed",
+   "props": {
+    "name": "gas mixture of Example I (CO 8.2 %, H2 74.6 %, CH4 1.6 %, N2 15.6 %)",
+    "description": "The gas passed over the catalyst in Example I and, by reference ('w warunkach według przykładu I'), in Examples II and III. Basis of the percentages not stated.",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:1e57a98a01716726ab4b8dd9224b435a4fa3670d0180558e44b2467122ecf8bc chars:110"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:107f357cdc47f3333aea7472995cf203f6516bb0fc4c41468b74ccb9d454c8da chars:27"
+     }
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/material/activated-carbon",
+   "label": "Material",
+   "props": {
+    "name": "activated carbon (węgiel aktywny)",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:b06289f3d34111444b793e76ae3d94f0ca7dd306dd00a97090e9cf9cf083fad7 chars:47"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:874c499dfd09826476794f2f043bfded489666e101b4315ed779608dc1eb2211 chars:60"
+     }
+    ],
+    "material_family": "carbon",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/material/charcoal",
+   "label": "Material",
+   "props": {
+    "name": "charcoal (węgiel drzewny)",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:b06289f3d34111444b793e76ae3d94f0ca7dd306dd00a97090e9cf9cf083fad7 chars:47"
+     }
+    ],
+    "material_family": "carbon",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/material/pumice",
+   "label": "Material",
+   "props": {
+    "name": "pumice (pumeks)",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:f715580f6f83fd6c95da3e62b2460c0ad6f267421b52634d432d4dd287f097c1 chars:33"
+     }
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/preparation/example-i",
+   "label": "Preparation",
+   "props": {
+    "name": "ZnO slurry spread on pumice and dried at 120 °C",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:d0f1be11c3110a97525db70ebff51d13237c645d09949ad2827b5b1dd2b9d21d chars:61"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:60bcc57fce1e084c8ed0b73967ba269af6d57b9292bd0756d15e2a7be645b345 chars:67"
+     }
+    ],
+    "method": "slurry coating of pumice with ZnO, drying",
+    "procedure_status": "completed",
+    "steps": [
+     "50 g czystego handlowego ZnO traktuje się wodą destylowaną",
+     "Zawiesinę tę rozkłada się na pumeksie",
+     "następnie suszy w suszarce do 120°C"
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "temperature": {
+     "status": "present",
+     "as_reported": "do 120°C",
+     "note": "drying temperature",
+     "unit": "°C",
+     "value": 120
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/preparation/example-ii",
+   "label": "Preparation",
+   "props": {
+    "name": "impregnation of red-heated activated carbon with zinc formate solution, evaporation to dryness",
+    "conditions": {
+     "water_mass": {
+      "status": "present",
+      "as_reported": "350 g wrzącej wo¬ dy",
+      "unit": "g",
+      "value": 350
+     }
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:9fe9f8320bcb656de310e59048ca1db94bbe6116a2bd1bb0dc793e0f1868ab3a chars:64"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, Example II",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:e912233d89c45abc5abb65fbc236b9119577ad025cc888711cfb5f63d653bbb3 chars:139"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, Example II",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:a4e6df5cb4374a5de906b30cbd73ea148ff56e1ba7db99cfe1d650cb36b45bd8 chars:66"
+     }
+    ],
+    "method": "crystallization of the salt from aqueous solution onto the support by evaporation",
+    "procedure_status": "completed",
+    "steps": [
+     "100 g mrówczanu cynkowego rozpuszcza się w 350 g wrzącej wody",
+     "150 g węgla aktywnego ogrzewa się do czerwoności w zamkniętym tygielku i wprowadza się go do powyższego roztworu",
+     "następnie roztwór odparowuje się do suchości",
+     "Na ściankach zbiornika pozostają nieznaczne resztki mrówczanu cynkowego"
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/preparation/example-iii",
+   "label": "Preparation",
+   "props": {
+    "name": "impregnation of red-heated activated carbon with zinc and chromium formate solution, evaporation to dryness",
+    "conditions": {
+     "water_mass": {
+      "status": "present",
+      "as_reported": "350 g wrzącej wody",
+      "unit": "g",
+      "value": 350
+     }
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "OCR/print artefact 'cynko*' for 'cynko-' (zinc formate); 'mrówczan chromowy' = chromium formate, oxidation state not stated; quote withheld: sha256:57f5b516df50e9d97df6512f29eaa98dc2d70621136342458c71f2bd1a132295 chars:75",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3, Example III",
+      "note": "'pen wyższego roztworu*' = 'powyższego roztworu' (the above solution); quote withheld: sha256:8fa14f7501fed5e28f33bbf800648ae333df3f23f5be1397654f03a7c170f27a chars:87",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3, Example III",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:fb92e85f48e841c68866045bc1a79af6181ecb74f8f13a8b2863db31b10d1ebc chars:77"
+     }
+    ],
+    "method": "crystallization of the salts from aqueous solution onto the support by evaporation",
+    "procedure_status": "completed",
+    "steps": [
+     "50 g mrówczanu cynkowego i 50 g mrówczanu chromowego rozpuszcza się w 350 g wrzącej wody",
+     "150 g węgla aktywnego ogrzewa się do czerwoności w zamkniętym tyglu i wrzuca do powyższego roztworu",
+     "Roztwór odparowuje się do suchości",
+     "Na ściankach naczynia zostają zaledwie ślady soli"
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/sample/example-i",
+   "label": "CatalystSample",
+   "props": {
+    "name": "Example I catalyst batch",
+    "batch_identifier": "Przykład I",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:d0f1be11c3110a97525db70ebff51d13237c645d09949ad2827b5b1dd2b9d21d chars:61"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:60bcc57fce1e084c8ed0b73967ba269af6d57b9292bd0756d15e2a7be645b345 chars:67"
+     }
+    ],
+    "preparation_status": "prepared",
+    "sample_kind": "batch",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/sample/example-ii",
+   "label": "CatalystSample",
+   "props": {
+    "name": "Example II catalyst batch",
+    "batch_identifier": "Przykład II",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:9fe9f8320bcb656de310e59048ca1db94bbe6116a2bd1bb0dc793e0f1868ab3a chars:64"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, Example II",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:e912233d89c45abc5abb65fbc236b9119577ad025cc888711cfb5f63d653bbb3 chars:139"
+     }
+    ],
+    "preparation_status": "prepared",
+    "sample_kind": "batch",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/sample/example-iii",
+   "label": "CatalystSample",
+   "props": {
+    "name": "Example III catalyst batch",
+    "batch_identifier": "Przykład III",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "OCR/print artefact 'cynko*' for 'cynko-' (zinc formate); 'mrówczan chromowy' = chromium formate, oxidation state not stated; quote withheld: sha256:57f5b516df50e9d97df6512f29eaa98dc2d70621136342458c71f2bd1a132295 chars:75",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3, Example III",
+      "note": "'pen wyższego roztworu*' = 'powyższego roztworu' (the above solution); quote withheld: sha256:8fa14f7501fed5e28f33bbf800648ae333df3f23f5be1397654f03a7c170f27a chars:87",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3, Example III",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:fb92e85f48e841c68866045bc1a79af6181ecb74f8f13a8b2863db31b10d1ebc chars:77"
+     }
+    ],
+    "preparation_status": "prepared",
+    "sample_kind": "batch",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/species/chromium-formate",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "chromium formate (mrówczan chromowy)",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "OCR/print artefact 'cynko*' for 'cynko-' (zinc formate); 'mrówczan chromowy' = chromium formate, oxidation state not stated; quote withheld: sha256:57f5b516df50e9d97df6512f29eaa98dc2d70621136342458c71f2bd1a132295 chars:75",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     }
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/test/example-i",
+   "label": "CatalyticTest",
+   "props": {
+    "name": "Example I: ZnO on pumice, 300 °C, 800 kg/cm3",
+    "driving_forces": [
+     "thermo"
+    ],
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:1e57a98a01716726ab4b8dd9224b435a4fa3670d0180558e44b2467122ecf8bc chars:110"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:13c5c8800294d8a69c2f9fa1d30dce680be34caf0b7a08ce295edf04c1882d14 chars:32"
+     },
+     {
+      "kind": "text",
+      "agreement": "agree",
+      "locator": "p. 2, Example I",
+      "note": "the page image shows the unit printed with a raised 3 (kg/cm³): the misprint for a pressure unit is in the print, not an OCR error; transcription withheld: sha256:4fe5b8d3abbfcf69ad526240cdedd3d92a8c70aca9e20b75169fa4de3c876edd chars:65",
+      "reading": "vision_ocr",
+      "region": [
+       0.49,
+       0.572,
+       0.89,
+       0.609
+      ],
+      "source": "ex:msyn/source/pl9584b1"
+     }
+    ],
+    "experiment_kind": "physical",
+    "flow_rate": {
+     "status": "present",
+     "as_reported": "2000 litrów na godzinę",
+     "note": "rate of the gas mixture ('z szybkością 2000 litrów na godzinę'); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "l/h",
+     "value": 2000
+    },
+    "pressure": {
+     "status": "present",
+     "as_reported": "800 kg/cm3",
+     "note": "printed unit 'kg/cm3'; as a pressure presumably kg/cm2 (misprint), kept as printed; printed 'kg/cm3', a misprint for kg/cm2; the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "kg/cm2",
+     "value": 800
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "temperature": {
+     "status": "present",
+     "as_reported": "300°C",
+     "unit": "°C",
+     "value": 300
+    },
+    "temperature_measured_at": "not_reported",
+    "test_kind": "activity",
+    "test_label": "Przykład I",
+    "yield": {
+     "status": "present",
+     "as_reported": "Wydajność alkoholu jest nieznaczna.",
+     "note": "the source names the product only as 'alkohol'; no species is assumed (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "text_value": "nieznaczna (insignificant)",
+     "unresolved_target": "alkohol (the source names the product only as 'alcohol')"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/test/example-ii",
+   "label": "CatalyticTest",
+   "props": {
+    "name": "Example II: zinc formate on activated carbon, conditions of Example I",
+    "conditions": {
+     "conditions_as": {
+      "status": "present",
+      "as_reported": "w wa¬ runkach według przykładu I",
+      "text_value": "conditions of Example I"
+     }
+    },
+    "driving_forces": [
+     "thermo"
+    ],
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, Example II",
+      "note": "OCR/print 'zar wartości' = 'zawartości' (containing); quote withheld: sha256:4ae780131ffefd56bad7894f3e349ea219db170bec9b9deba6214de97889446b chars:117",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:1e57a98a01716726ab4b8dd9224b435a4fa3670d0180558e44b2467122ecf8bc chars:110"
+     }
+    ],
+    "experiment_kind": "physical",
+    "flow_rate": {
+     "status": "present",
+     "as_reported": "2000 litrów na godzinę",
+     "note": "rate of the gas mixture ('z szybkością 2000 litrów na godzinę'); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "l/h",
+     "value": 2000
+    },
+    "pressure": {
+     "status": "present",
+     "as_reported": "800 kg/cm3",
+     "note": "printed unit 'kg/cm3'; as a pressure presumably kg/cm2 (misprint), kept as printed; printed 'kg/cm3', a misprint for kg/cm2; the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "kg/cm2",
+     "value": 800
+    },
+    "production_rate": {
+     "status": "present",
+     "as_reported": "w ciągu godziny 70 cm3 alkoholu metylowego",
+     "note": "volume of crude methyl alcohol per hour",
+     "unit": "cm3/h",
+     "value": 70
+    },
+    "results": {
+     "water_content_of_product": {
+      "status": "present",
+      "as_reported": "o zar wartości 20% Wody",
+      "unit": "%",
+      "value": 20
+     }
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "temperature": {
+     "status": "present",
+     "as_reported": "300°C",
+     "unit": "°C",
+     "value": 300
+    },
+    "temperature_measured_at": "not_reported",
+    "test_kind": "activity",
+    "test_label": "Przykład II"
+   }
+  },
+  {
+   "id": "ex:msyn/pl9584b1/test/example-iii",
+   "label": "CatalyticTest",
+   "props": {
+    "name": "Example III: zinc and chromium formates on activated carbon, conditions of Example I",
+    "conditions": {
+     "conditions_as": {
+      "status": "present",
+      "as_reported": "w wa¬ runkach według przykładu I",
+      "text_value": "conditions of Example I"
+     }
+    },
+    "driving_forces": [
+     "thermo"
+    ],
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, Example III",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:a09f381f2fbd5826290c6699d42ff87b04d6f5453fdecfd989634311250c7140 chars:126"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:1e57a98a01716726ab4b8dd9224b435a4fa3670d0180558e44b2467122ecf8bc chars:110"
+     }
+    ],
+    "experiment_kind": "physical",
+    "flow_rate": {
+     "status": "present",
+     "as_reported": "2000 litrów na godzinę",
+     "note": "rate of the gas mixture ('z szybkością 2000 litrów na godzinę'); the source does not state the conditions this gas volume or flow is counted at (whole text read for N.T.P., S.T.P., normal or standard conditions, 0° C. and 760 mm.) (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "l/h",
+     "value": 2000
+    },
+    "pressure": {
+     "status": "present",
+     "as_reported": "800 kg/cm3",
+     "note": "printed unit 'kg/cm3'; as a pressure presumably kg/cm2 (misprint), kept as printed; printed 'kg/cm3', a misprint for kg/cm2; the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "kg/cm2",
+     "value": 800
+    },
+    "production_rate": {
+     "status": "present",
+     "as_reported": "przecięt¬ nie 146 cm3 na godzinę alkoholu metylo¬ wego",
+     "note": "average ('przeciętnie') volume of crude methyl alcohol per hour",
+     "unit": "cm3/h",
+     "value": 146
+    },
+    "results": {
+     "water_content_of_product": {
+      "status": "present",
+      "as_reported": "o zawartości 15% wody",
+      "unit": "%",
+      "value": 15
+     }
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "temperature": {
+     "status": "present",
+     "as_reported": "300°C",
+     "unit": "°C",
+     "value": 300
+    },
+    "temperature_measured_at": "not_reported",
+    "test_kind": "activity",
+    "test_label": "Przykład III"
+   }
+  },
+  {
+   "id": "ex:msyn/source/pl9584b1",
+   "label": "Source",
+   "props": {
+    "name": "Catalysts for the synthesis of methyl alcohol.",
+    "kind": "patent",
+    "date_basis": "granted",
+    "description": "Published 1928-10-10 (grant date printed on the patent (read from the page)); in scope: before the 1966-01-01 cutoff. Text: 4 pages text_layer. Text not redistributed.",
+    "identifiers": {
+     "patent": "PL9584B1"
+    },
+    "licence": "no verified licence; short excerpts quoted as evidence under fair use",
+    "origin": "curated",
+    "published_on": "1928-10-10",
+    "stewardship": {
+     "access": "public",
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "note": "bibliographic record",
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "title": "Catalysts for the synthesis of methyl alcohol.",
+    "url": "https://patents.google.com/patent/PL9584B1",
+    "year": 1928
+   }
+  },
+  {
+   "id": "ex:msyn/institution/societe-anonyme-compagnie-de-bethune",
+   "label": "Institution",
+   "props": {
+    "name": "Société Anonyme Compagnie de Béthune",
+    "institution_kind": "company",
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "label": "Reaction",
+   "props": {
+    "name": "Methanol synthesis from carbon monoxide",
+    "equation": "CO + 2 H2 -> CH3OH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/ch3oh",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "methanol",
+    "formula": "CH3OH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/ch4",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "methane",
+    "formula": "CH4",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/co",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "carbon monoxide",
+    "formula": "CO",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/cobalt",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "cobalt",
+    "formula": "Co",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/feoh3",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "ferric hydroxide",
+    "formula": "Fe(OH)3",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/h2",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "hydrogen",
+    "formula": "H2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/hcho",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "formaldehyde",
+    "formula": "HCHO",
+    "note": "written HCOH in the source",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/iron",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "iron",
+    "formula": "Fe",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/n2",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "nitrogen",
+    "formula": "N2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/nickel",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "nickel",
+    "formula": "Ni",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/znhcoo2",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "zinc formate",
+    "formula": "Zn(HCOO)2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/zno",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "zinc oxide",
+    "formula": "ZnO",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  }
+ ],
+ "links": [
+  {
+   "id": "ex:msyn/pl9584b1/catalyst/basic-zinc-chromate-prior-art/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/catalyst/basic-zinc-chromate-prior-art",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/catalyst/example-i-zno-on-pumice/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, Example I"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/catalyst/example-i-zno-on-pumice",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/catalyst/example-ii-zn-formate-on-carbon/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2",
+     "p. 2, Example II",
+     "p. 3, Example II"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/catalyst/example-ii-zn-formate-on-carbon",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/catalyst/example-iii-zn-cr-formate-on-carbon/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3",
+     "p. 3, Example III"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/catalyst/example-iii-zn-cr-formate-on-carbon",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/catalyst/formates-on-porous-support/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/catalyst/formates-on-porous-support",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/claim/alcohol-needs-dehydrogenation-catalysts/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/claim/alcohol-needs-dehydrogenation-catalysts",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/claim/formates-on-support-as-catalysts/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/claim/formates-on-support-as-catalysts",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/claim/known-oxide-catalysts-slow/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/claim/known-oxide-catalysts-slow",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/claim/non-reducible-oxides-are-catalysts/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1",
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/claim/non-reducible-oxides-are-catalysts",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/claim/oxide-preparation-affects-activity/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/claim/oxide-preparation-affects-activity",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/claim/patent-claim-1/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3, claim 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/claim/patent-claim-1",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/claim/patent-claim-2/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3, claim 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/claim/patent-claim-2",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/claim/salt-proportions-arbitrary/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/claim/salt-proportions-arbitrary",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/claim/salts-must-not-release-harmful-gases/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/claim/salts-must-not-release-harmful-gases",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/feed/example-i-gas/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/feed/example-i-gas",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/1",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "fraction": {
+     "status": "present",
+     "as_reported": "CO 8,2%",
+     "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "%",
+     "value": 8.2
+    },
+    "fraction_basis": "not_reported",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:c1a8266efae6c2b0b425b5c29cda89a58e042db89f42bd92b0b9e6e61cc6e6d5 chars:6"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/feed/example-i-gas",
+   "target": "ex:msyn/species/co"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/10",
+   "type": "PREPARED_FROM",
+   "props": {
+    "status": "asserted",
+    "role": "support",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:60bcc57fce1e084c8ed0b73967ba269af6d57b9292bd0756d15e2a7be645b345 chars:67"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/sample/example-i",
+   "target": "ex:msyn/pl9584b1/material/pumice"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/11",
+   "type": "USES_CATALYST",
+   "props": {
+    "status": "asserted",
+    "state": "as_prepared",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:6944c6bd3de1cf41f5b4c633e89613498501b6e25383eef0964e2d9b90390bbe chars:69"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/test/example-i",
+   "target": "ex:msyn/pl9584b1/sample/example-i"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/12",
+   "type": "FED_WITH",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:1e57a98a01716726ab4b8dd9224b435a4fa3670d0180558e44b2467122ecf8bc chars:110"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:107f357cdc47f3333aea7472995cf203f6516bb0fc4c41468b74ccb9d454c8da chars:27"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/test/example-i",
+   "target": "ex:msyn/pl9584b1/feed/example-i-gas"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/13",
+   "type": "OF_REACTION",
+   "props": {
+    "status": "asserted",
+    "note": "the product is described only as 'alkohol'; the patent concerns methyl alcohol synthesis",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:13c5c8800294d8a69c2f9fa1d30dce680be34caf0b7a08ce295edf04c1882d14 chars:32"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/test/example-i",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/14",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "amount": {
+     "status": "present",
+     "as_reported": "100 g",
+     "unit": "g",
+     "value": 100
+    },
+    "note": "printed as masses used: 100 g zinc formate to 150 g activated carbon",
+    "role": "active_component",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:9fe9f8320bcb656de310e59048ca1db94bbe6116a2bd1bb0dc793e0f1868ab3a chars:64"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/catalyst/example-ii-zn-formate-on-carbon",
+   "target": "ex:msyn/species/znhcoo2"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/15",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "amount": {
+     "status": "present",
+     "as_reported": "150 g",
+     "unit": "g",
+     "value": 150
+    },
+    "role": "support",
+    "role_detail": "absorber and, to some extent, activator of the catalyst (podłoże)",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example II",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:e912233d89c45abc5abb65fbc236b9119577ad025cc888711cfb5f63d653bbb3 chars:139"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/catalyst/example-ii-zn-formate-on-carbon",
+   "target": "ex:msyn/pl9584b1/material/activated-carbon"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/16",
+   "type": "HAS_FORMULATION",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, Example II",
+      "note": "'blanką' presumably 'błonką' (film); quote withheld: sha256:277d75ab1913a7b9b496ae955560f752adb59006803a1cfc530d16052326be6e chars:102",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/sample/example-ii",
+   "target": "ex:msyn/pl9584b1/catalyst/example-ii-zn-formate-on-carbon"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/17",
+   "type": "PREPARED_BY",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:9fe9f8320bcb656de310e59048ca1db94bbe6116a2bd1bb0dc793e0f1868ab3a chars:64"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, Example II",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:e912233d89c45abc5abb65fbc236b9119577ad025cc888711cfb5f63d653bbb3 chars:139"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/sample/example-ii",
+   "target": "ex:msyn/pl9584b1/preparation/example-ii"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/18",
+   "type": "PREPARED_FROM",
+   "props": {
+    "status": "asserted",
+    "amount": {
+     "status": "present",
+     "as_reported": "100 g",
+     "unit": "g",
+     "value": 100
+    },
+    "role": "precursor",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:9fe9f8320bcb656de310e59048ca1db94bbe6116a2bd1bb0dc793e0f1868ab3a chars:64"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/sample/example-ii",
+   "target": "ex:msyn/species/znhcoo2"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/19",
+   "type": "PREPARED_FROM",
+   "props": {
+    "status": "asserted",
+    "amount": {
+     "status": "present",
+     "as_reported": "150 g",
+     "unit": "g",
+     "value": 150
+    },
+    "role": "support",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example II",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:e912233d89c45abc5abb65fbc236b9119577ad025cc888711cfb5f63d653bbb3 chars:139"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/sample/example-ii",
+   "target": "ex:msyn/pl9584b1/material/activated-carbon"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/2",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "fraction": {
+     "status": "present",
+     "as_reported": "H2 74,6%",
+     "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "%",
+     "value": 74.6
+    },
+    "fraction_basis": "not_reported",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:871f59e7513d684b067598f929aa893a065e3f2d34e04cee445f2f9f041ef4c0 chars:7"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/feed/example-i-gas",
+   "target": "ex:msyn/species/h2"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/20",
+   "type": "USES_CATALYST",
+   "props": {
+    "status": "asserted",
+    "state": "as_prepared",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, Example II",
+      "note": "OCR/print 'zar wartości' = 'zawartości' (containing); quote withheld: sha256:4ae780131ffefd56bad7894f3e349ea219db170bec9b9deba6214de97889446b chars:117",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/test/example-ii",
+   "target": "ex:msyn/pl9584b1/sample/example-ii"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/21",
+   "type": "FED_WITH",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, Example II",
+      "note": "OCR/print 'zar wartości' = 'zawartości' (containing); quote withheld: sha256:4ae780131ffefd56bad7894f3e349ea219db170bec9b9deba6214de97889446b chars:117",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:107f357cdc47f3333aea7472995cf203f6516bb0fc4c41468b74ccb9d454c8da chars:27"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/test/example-ii",
+   "target": "ex:msyn/pl9584b1/feed/example-i-gas"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/22",
+   "type": "OF_REACTION",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, Example II",
+      "note": "OCR/print 'zar wartości' = 'zawartości' (containing); quote withheld: sha256:4ae780131ffefd56bad7894f3e349ea219db170bec9b9deba6214de97889446b chars:117",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/test/example-ii",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/23",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "amount": {
+     "status": "present",
+     "as_reported": "50 g",
+     "unit": "g",
+     "value": 50
+    },
+    "role": "active_component",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "OCR/print artefact 'cynko*' for 'cynko-' (zinc formate); 'mrówczan chromowy' = chromium formate, oxidation state not stated; quote withheld: sha256:57f5b516df50e9d97df6512f29eaa98dc2d70621136342458c71f2bd1a132295 chars:75",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/catalyst/example-iii-zn-cr-formate-on-carbon",
+   "target": "ex:msyn/species/znhcoo2"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/24",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "amount": {
+     "status": "present",
+     "as_reported": "50 g",
+     "unit": "g",
+     "value": 50
+    },
+    "note": "the patent does not assign distinct roles to the two formates",
+    "role": "active_component",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "OCR/print artefact 'cynko*' for 'cynko-' (zinc formate); 'mrówczan chromowy' = chromium formate, oxidation state not stated; quote withheld: sha256:57f5b516df50e9d97df6512f29eaa98dc2d70621136342458c71f2bd1a132295 chars:75",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/catalyst/example-iii-zn-cr-formate-on-carbon",
+   "target": "ex:msyn/pl9584b1/species/chromium-formate"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/25",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "amount": {
+     "status": "present",
+     "as_reported": "150 g",
+     "unit": "g",
+     "value": 150
+    },
+    "role": "support",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, Example III",
+      "note": "'pen wyższego roztworu*' = 'powyższego roztworu' (the above solution); quote withheld: sha256:8fa14f7501fed5e28f33bbf800648ae333df3f23f5be1397654f03a7c170f27a chars:87",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/catalyst/example-iii-zn-cr-formate-on-carbon",
+   "target": "ex:msyn/pl9584b1/material/activated-carbon"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/26",
+   "type": "HAS_FORMULATION",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, Example III",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:5ea88130999e0df82e14d0f579f5f0d32a458bb96d1e510e57d410106db90ef7 chars:71"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/sample/example-iii",
+   "target": "ex:msyn/pl9584b1/catalyst/example-iii-zn-cr-formate-on-carbon"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/27",
+   "type": "PREPARED_BY",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "OCR/print artefact 'cynko*' for 'cynko-' (zinc formate); 'mrówczan chromowy' = chromium formate, oxidation state not stated; quote withheld: sha256:57f5b516df50e9d97df6512f29eaa98dc2d70621136342458c71f2bd1a132295 chars:75",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3, Example III",
+      "note": "'pen wyższego roztworu*' = 'powyższego roztworu' (the above solution); quote withheld: sha256:8fa14f7501fed5e28f33bbf800648ae333df3f23f5be1397654f03a7c170f27a chars:87",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3, Example III",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:fb92e85f48e841c68866045bc1a79af6181ecb74f8f13a8b2863db31b10d1ebc chars:77"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/sample/example-iii",
+   "target": "ex:msyn/pl9584b1/preparation/example-iii"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/28",
+   "type": "PREPARED_FROM",
+   "props": {
+    "status": "asserted",
+    "amount": {
+     "status": "present",
+     "as_reported": "50 g",
+     "unit": "g",
+     "value": 50
+    },
+    "role": "precursor",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "OCR/print artefact 'cynko*' for 'cynko-' (zinc formate); 'mrówczan chromowy' = chromium formate, oxidation state not stated; quote withheld: sha256:57f5b516df50e9d97df6512f29eaa98dc2d70621136342458c71f2bd1a132295 chars:75",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/sample/example-iii",
+   "target": "ex:msyn/species/znhcoo2"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/29",
+   "type": "PREPARED_FROM",
+   "props": {
+    "status": "asserted",
+    "amount": {
+     "status": "present",
+     "as_reported": "50 g",
+     "unit": "g",
+     "value": 50
+    },
+    "role": "precursor",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "OCR/print artefact 'cynko*' for 'cynko-' (zinc formate); 'mrówczan chromowy' = chromium formate, oxidation state not stated; quote withheld: sha256:57f5b516df50e9d97df6512f29eaa98dc2d70621136342458c71f2bd1a132295 chars:75",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/sample/example-iii",
+   "target": "ex:msyn/pl9584b1/species/chromium-formate"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/3",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "fraction": {
+     "status": "present",
+     "as_reported": "CH4 1,6%",
+     "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "%",
+     "value": 1.6
+    },
+    "fraction_basis": "not_reported",
+    "note": "role assigned by the curator; the patent only lists the gas composition",
+    "role": "diluent",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:d8c6ad705a1a625ef6415333f2dfd8d6af838e754e891a7428449b1ae17af12f chars:7"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/feed/example-i-gas",
+   "target": "ex:msyn/species/ch4"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/30",
+   "type": "PREPARED_FROM",
+   "props": {
+    "status": "asserted",
+    "amount": {
+     "status": "present",
+     "as_reported": "150 g",
+     "unit": "g",
+     "value": 150
+    },
+    "role": "support",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, Example III",
+      "note": "'pen wyższego roztworu*' = 'powyższego roztworu' (the above solution); quote withheld: sha256:8fa14f7501fed5e28f33bbf800648ae333df3f23f5be1397654f03a7c170f27a chars:87",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/sample/example-iii",
+   "target": "ex:msyn/pl9584b1/material/activated-carbon"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/31",
+   "type": "USES_CATALYST",
+   "props": {
+    "status": "asserted",
+    "state": "as_prepared",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, Example III",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:a09f381f2fbd5826290c6699d42ff87b04d6f5453fdecfd989634311250c7140 chars:126"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/test/example-iii",
+   "target": "ex:msyn/pl9584b1/sample/example-iii"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/32",
+   "type": "FED_WITH",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, Example III",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:a09f381f2fbd5826290c6699d42ff87b04d6f5453fdecfd989634311250c7140 chars:126"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:107f357cdc47f3333aea7472995cf203f6516bb0fc4c41468b74ccb9d454c8da chars:27"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/test/example-iii",
+   "target": "ex:msyn/pl9584b1/feed/example-i-gas"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/33",
+   "type": "OF_REACTION",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, Example III",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:a09f381f2fbd5826290c6699d42ff87b04d6f5453fdecfd989634311250c7140 chars:126"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/test/example-iii",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/34",
+   "type": "CATALYZES",
+   "props": {
+    "status": "asserted",
+    "context": [
+     "ex:msyn/pl9584b1/test/example-ii"
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, Example II",
+      "note": "OCR/print 'zar wartości' = 'zawartości' (containing); quote withheld: sha256:4ae780131ffefd56bad7894f3e349ea219db170bec9b9deba6214de97889446b chars:117",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/catalyst/example-ii-zn-formate-on-carbon",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/35",
+   "type": "CATALYZES",
+   "props": {
+    "status": "asserted",
+    "context": [
+     "ex:msyn/pl9584b1/test/example-iii"
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, Example III",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:a09f381f2fbd5826290c6699d42ff87b04d6f5453fdecfd989634311250c7140 chars:126"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/catalyst/example-iii-zn-cr-formate-on-carbon",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/36",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "support",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:b06289f3d34111444b793e76ae3d94f0ca7dd306dd00a97090e9cf9cf083fad7 chars:47"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/catalyst/formates-on-porous-support",
+   "target": "ex:msyn/pl9584b1/material/activated-carbon"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/37",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "support",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:b06289f3d34111444b793e76ae3d94f0ca7dd306dd00a97090e9cf9cf083fad7 chars:47"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/catalyst/formates-on-porous-support",
+   "target": "ex:msyn/pl9584b1/material/charcoal"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/38",
+   "type": "CATALYZES",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'pewtnych' = 'pewnych' (certain); quote withheld: sha256:1c2e0447013db1de5ce9e9cd0954efc9b10fa58b257b174874302b528ab2f978 chars:208",
+      "passage": "pl9584b1/p2/3",
+      "source": "ex:msyn/source/pl9584b1"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/catalyst/formates-on-porous-support",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/39",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "note": "made from potassium dichromate fused in the presence of zinc oxide",
+    "role": "precursor",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/1",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:8236282d75735d2a9f3693297bc4d829802f3e4809c9cf37fb0605a8034079b5 chars:141"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/catalyst/basic-zinc-chromate-prior-art",
+   "target": "ex:msyn/species/zno"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/4",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "fraction": {
+     "status": "present",
+     "as_reported": "N2 15,6%",
+     "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "%",
+     "value": 15.6
+    },
+    "fraction_basis": "not_reported",
+    "note": "role assigned by the curator; the patent only lists the gas composition",
+    "role": "diluent",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:5cffc9de028297da49ed8f51a0173c9fe0b021cc2dc232660205ebd79ba474ff chars:7"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/feed/example-i-gas",
+   "target": "ex:msyn/species/n2"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/40",
+   "type": "CATALYZES",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/1",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:fa14de93660e2573cf320002a5eb20d2892e5478f4d8d3c02042d9578cc3ee0b chars:121"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/catalyst/basic-zinc-chromate-prior-art",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/45",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "columns interleaved; the equation belongs to the other column: to obtain alcohols from CO and H2, catalysts able to dehydrogenate alcohols must be used; quote withheld: sha256:ea4b2bd0f1f1046f1d53615758e936c476b6f198741e3a3999dc9ff0774796c5 chars:117",
+      "passage": "pl9584b1/p1/2",
+      "source": "ex:msyn/source/pl9584b1"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/claim/alcohol-needs-dehydrogenation-catalysts",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/46",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "pl9584b1/p1/2",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:3c6982864aa6561d7df6f6b68823c92017ef2c138951df1962d48f39ddc25d8e chars:69"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/claim/non-reducible-oxides-are-catalysts",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/47",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "pl9584b1/p1/2",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:3c6982864aa6561d7df6f6b68823c92017ef2c138951df1962d48f39ddc25d8e chars:69"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/claim/non-reducible-oxides-are-catalysts",
+   "target": "ex:msyn/species/zno"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/48",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/2",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:5aa8683b8c08e58d23e429b941aa0449a3f26a458a88c7dbec5f1e936630b0ae chars:72"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/claim/known-oxide-catalysts-slow",
+   "target": "ex:msyn/pl9584b1/catalyst/basic-zinc-chromate-prior-art"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/49",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/2",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:a07a62b31ab19fee301e9bd4e5ba05b2d28dba94931c608e9d202268ce83d9f6 chars:64"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/claim/oxide-preparation-affects-activity",
+   "target": "ex:msyn/pl9584b1/catalyst/basic-zinc-chromate-prior-art"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/5",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "note": "amount 50 g ZnO; the amount of pumice is not stated",
+    "role": "active_component",
+    "role_detail": "the oxide catalyst of the comparison example",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:d0f1be11c3110a97525db70ebff51d13237c645d09949ad2827b5b1dd2b9d21d chars:61"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/catalyst/example-i-zno-on-pumice",
+   "target": "ex:msyn/species/zno"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/50",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'pewtnych' = 'pewnych' (certain); quote withheld: sha256:1c2e0447013db1de5ce9e9cd0954efc9b10fa58b257b174874302b528ab2f978 chars:208",
+      "passage": "pl9584b1/p2/3",
+      "source": "ex:msyn/source/pl9584b1"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/claim/formates-on-support-as-catalysts",
+   "target": "ex:msyn/pl9584b1/catalyst/formates-on-porous-support"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/51",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'pewtnych' = 'pewnych' (certain); quote withheld: sha256:1c2e0447013db1de5ce9e9cd0954efc9b10fa58b257b174874302b528ab2f978 chars:208",
+      "passage": "pl9584b1/p2/3",
+      "source": "ex:msyn/source/pl9584b1"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/claim/formates-on-support-as-catalysts",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/52",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:9353e3ed1aeeb31ec0fa9e03b7d3e8d08beaffaace594a7d6ea061b872e7ca90 chars:152"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/claim/salt-proportions-arbitrary",
+   "target": "ex:msyn/pl9584b1/catalyst/formates-on-porous-support"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/53",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:d1ddf077206b4ec99b4aef763b11ca3d9d741642d9f4992aa4283ff12d6cf90a chars:170"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/claim/salts-must-not-release-harmful-gases",
+   "target": "ex:msyn/pl9584b1/catalyst/formates-on-porous-support"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/54",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 1",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:f8d7418b736e7cf66a151f5515738832bed18fa64f2c91061bf36a5a09c130fb chars:195"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/claim/patent-claim-1",
+   "target": "ex:msyn/pl9584b1/catalyst/formates-on-porous-support"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/55",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 2",
+      "passage": "pl9584b1/p3/2",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:4540ddf4900f9d6e959aeb11914e96d8991195dc201beaf16073f456361e127a chars:110"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/claim/patent-claim-2",
+   "target": "ex:msyn/pl9584b1/catalyst/formates-on-porous-support"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/56",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 2",
+      "passage": "pl9584b1/p3/2",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:4540ddf4900f9d6e959aeb11914e96d8991195dc201beaf16073f456361e127a chars:110"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/claim/patent-claim-2",
+   "target": "ex:msyn/pl9584b1/material/activated-carbon"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/57",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 2",
+      "passage": "pl9584b1/p3/2",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:4540ddf4900f9d6e959aeb11914e96d8991195dc201beaf16073f456361e127a chars:110"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/claim/patent-claim-2",
+   "target": "ex:msyn/pl9584b1/material/charcoal"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/58",
+   "type": "SUPPORTS",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "warrant": "the formate-on-activated-carbon example gives methyl alcohol under the conditions of Example I, where the ZnO-on-pumice catalyst of Example I gives an insignificant yield",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, Example II",
+      "note": "OCR/print 'zar wartości' = 'zawartości' (containing); quote withheld: sha256:4ae780131ffefd56bad7894f3e349ea219db170bec9b9deba6214de97889446b chars:117",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/test/example-ii",
+   "target": "ex:msyn/pl9584b1/claim/formates-on-support-as-catalysts"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/59",
+   "type": "SUPPORTS",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "warrant": "the formate-on-activated-carbon example gives methyl alcohol under the conditions of Example I, where the ZnO-on-pumice catalyst of Example I gives an insignificant yield",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, Example III",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:a09f381f2fbd5826290c6699d42ff87b04d6f5453fdecfd989634311250c7140 chars:126"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/test/example-iii",
+   "target": "ex:msyn/pl9584b1/claim/formates-on-support-as-catalysts"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/6",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "support",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:60bcc57fce1e084c8ed0b73967ba269af6d57b9292bd0756d15e2a7be645b345 chars:67"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/catalyst/example-i-zno-on-pumice",
+   "target": "ex:msyn/pl9584b1/material/pumice"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/60",
+   "type": "COMPARED_WITH",
+   "props": {
+    "status": "asserted",
+    "note": "curator's pairing of the examples run under the same conditions: Example I (ZnO on pumice) insignificant yield, Example II 70 cm3/h",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "pl9584b1/p2/5",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:13c5c8800294d8a69c2f9fa1d30dce680be34caf0b7a08ce295edf04c1882d14 chars:32"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3, Example II",
+      "note": "OCR/print 'zar wartości' = 'zawartości' (containing); quote withheld: sha256:4ae780131ffefd56bad7894f3e349ea219db170bec9b9deba6214de97889446b chars:117",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/catalyst/example-ii-zn-formate-on-carbon",
+   "target": "ex:msyn/pl9584b1/catalyst/example-i-zno-on-pumice"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/61",
+   "type": "COMPARED_WITH",
+   "props": {
+    "status": "asserted",
+    "note": "curator's pairing: Example III 146 cm3/h (15 % water) vs Example II 70 cm3/h (20 % water), same conditions",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, Example II",
+      "note": "OCR/print 'zar wartości' = 'zawartości' (containing); quote withheld: sha256:4ae780131ffefd56bad7894f3e349ea219db170bec9b9deba6214de97889446b chars:117",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3, Example III",
+      "passage": "pl9584b1/p3/1",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:a09f381f2fbd5826290c6699d42ff87b04d6f5453fdecfd989634311250c7140 chars:126"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/catalyst/example-iii-zn-cr-formate-on-carbon",
+   "target": "ex:msyn/pl9584b1/catalyst/example-ii-zn-formate-on-carbon"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/7",
+   "type": "HAS_FORMULATION",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:4b02934f4904270e99f95525434a43904cbc61359b55d01e9ca16c7e3ea27d4d chars:52"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/sample/example-i",
+   "target": "ex:msyn/pl9584b1/catalyst/example-i-zno-on-pumice"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/8",
+   "type": "PREPARED_BY",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:60bcc57fce1e084c8ed0b73967ba269af6d57b9292bd0756d15e2a7be645b345 chars:67"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/sample/example-i",
+   "target": "ex:msyn/pl9584b1/preparation/example-i"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/link/9",
+   "type": "PREPARED_FROM",
+   "props": {
+    "status": "asserted",
+    "amount": {
+     "status": "present",
+     "as_reported": "50 g",
+     "unit": "g",
+     "value": 50
+    },
+    "grade": "czystego handlowego (pure commercial)",
+    "role": "precursor",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "pl9584b1/p2/4",
+      "source": "ex:msyn/source/pl9584b1",
+      "note": "quote withheld: sha256:d0f1be11c3110a97525db70ebff51d13237c645d09949ad2827b5b1dd2b9d21d chars:61"
+     }
+    ]
+   },
+   "source": "ex:msyn/pl9584b1/sample/example-i",
+   "target": "ex:msyn/species/zno"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/material/activated-carbon/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/material/activated-carbon",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/material/charcoal/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/material/charcoal",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/material/pumice/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/material/pumice",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/preparation/example-i/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, Example I"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/preparation/example-i",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/preparation/example-ii/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2",
+     "p. 2, Example II"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/preparation/example-ii",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/preparation/example-iii/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3",
+     "p. 3, Example III"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/preparation/example-iii",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/sample/example-i/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, Example I"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/sample/example-i",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/sample/example-ii/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2",
+     "p. 2, Example II"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/sample/example-ii",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/sample/example-iii/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3",
+     "p. 3, Example III"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/sample/example-iii",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/species/chromium-formate/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/species/chromium-formate",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/test/example-i/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2",
+     "p. 2, Example I"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/test/example-i",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/test/example-ii/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2",
+     "p. 3, Example II"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/test/example-ii",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/pl9584b1/test/example-iii/reported-in/pl9584b1",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2",
+     "p. 3, Example III"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/pl9584b1/test/example-iii",
+   "target": "ex:msyn/source/pl9584b1"
+  },
+  {
+   "id": "ex:msyn/source/pl9584b1/assignee",
+   "type": "AUTHORED_BY",
+   "props": {
+    "origin": "curated",
+    "role": "assignee",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/source/pl9584b1",
+   "target": "ex:msyn/institution/societe-anonyme-compagnie-de-bethune"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50582a048/link/1",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "phase": "gas",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/co"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50582a048/link/2",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 2,
+    "phase": "gas",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/h2"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50582a048/link/3",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "phase": "gas",
+    "role": "product",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/ch3oh"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.31.45/link/1",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 2,
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/h2"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.31.45/link/2",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/co"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.31.45/link/3",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "role": "product",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/ch3oh"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.37.1817/link/141",
+   "type": "PROCEEDS_VIA",
+   "props": {
+    "status": "hypothesized",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/hcho"
+  },
+  {
+   "id": "ex:msyn/us1569775a/link/29",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent requires complete exclusion of iron from the contact space, the contact mass and the gas; it does not name the effect of iron on the catalyst",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1608643a/link/34",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "poison",
+    "note": "stated with the prior literature; iron in some forms forms a volatile carbonyl compound",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1608643a/link/41",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "ferric hydroxide by itself (per se)",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/feoh3"
+  },
+  {
+   "id": "ex:msyn/us1609593a/link/30",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "poison",
+    "note": "the patent's own statement of the normal effect of iron in a methanol catalyst; its catalyst is said to avoid this",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625924a/link/14",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625924a/link/15",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1625924a/link/16",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1625927a/link/43",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625927a/link/44",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1625927a/link/45",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1625928a/link/23",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625928a/link/24",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1625928a/link/25",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1695447a/link/84",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "disputed",
+    "inhibition_kind": "poison",
+    "note": "the literature's statement; the patent shows suitably reduced nickel to be a methanol catalyst",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1738989a/link/41",
+   "type": "PROCEEDS_VIA",
+   "props": {
+    "status": "hypothesized",
+    "note": "proposed ('probably') in this patent",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/hcho"
+  },
+  {
+   "id": "ex:msyn/us1844129a/link/13",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1844129a/link/14",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1844129a/link/15",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/16",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/17",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/18",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  }
+ ]
+}

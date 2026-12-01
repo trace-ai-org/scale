@@ -1,0 +1,572 @@
+{
+ "directed": true,
+ "graph": {
+  "data_status": "research_data",
+  "description": "Research data of lab:project/my-project: records added by scale add-source (data files, publications, graphs), each with its evidence.",
+  "follows_domains": [
+   "catalysis"
+  ],
+  "graph_id": "lab:graph/graph",
+  "schema": "scale-catal",
+  "schema_version": "0.8.4",
+  "stewardship": {
+   "access": "public",
+   "contributed_by": [
+    "lab:org/my-lab"
+   ],
+   "project": "lab:project/my-project"
+  },
+  "title": "methanol-synthesis-pre1966_v1.1.0"
+ },
+ "multigraph": true,
+ "nodes": [
+  {
+   "id": "ex:msyn/source/10.1246-nikkashi1921.64.423",
+   "label": "Source",
+   "props": {
+    "name": "Studies on the Zinc Catalyst. I",
+    "kind": "article",
+    "date_basis": "published",
+    "description": "Published 1943 (publication year (bibliography)); in scope: before the 1966-01-01 cutoff. Text: 8 pages text_layer. Text not redistributed.",
+    "doi": "10.1246/nikkashi1921.64.423",
+    "licence": "no verified publisher licence; short excerpts quoted as evidence under fair use",
+    "origin": "curated",
+    "published_on": "1943",
+    "stewardship": {
+     "access": "public",
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "note": "bibliographic record",
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "title": "Studies on the Zinc Catalyst. I",
+    "url": "https://doi.org/10.1246/nikkashi1921.64.423",
+    "venue": "NIPPON KAGAKU KAISHI",
+    "year": 1943
+   }
+  },
+  {
+   "id": "ex:msyn/person/akira-tomita",
+   "label": "Person",
+   "props": {
+    "name": "Akira Tomita",
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/reaction/co-methanation",
+   "label": "Reaction",
+   "props": {
+    "name": "Methanation of carbon monoxide",
+    "equation": "CO + 3 H2 -> CH4 + H2O",
+    "note": "the patent names only \"methanation\" as an undesirable side reaction; no equation is printed",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, equation (5)",
+      "note": "quote withheld: sha256:82e4729fa943bf4d90ef6de3ea2fb5c20a17a70937c950cfde9e83b489661672 chars:17",
+      "passage": "10.1246-nikkashi1921.64.423/p3/2",
+      "source": "ex:msyn/source/10.1246-nikkashi1921.64.423"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:msyn/reaction/dimethyl-ether-formation",
+   "label": "Reaction",
+   "props": {
+    "name": "Dimethyl ether formation from methanol",
+    "equation": "2 CH3OH -> CH3OCH3 + H2O",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, equation (4)",
+      "note": "quote withheld: sha256:46ebd760e71028cab7faf45bf273438e4730358d068f5eaeb7d83bdcfe498b98 chars:21",
+      "passage": "10.1246-nikkashi1921.64.423/p3/2",
+      "source": "ex:msyn/source/10.1246-nikkashi1921.64.423"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:msyn/reaction/methanol-decomposition",
+   "label": "Reaction",
+   "props": {
+    "name": "Methanol decomposition",
+    "equation": "CH3OH -> CO + 2 H2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, equation (1)",
+      "note": "quote withheld: sha256:df7628fad9f5b270a84b19ac64daf9a555af99f7fe420614dfbc8e5bda6042bf chars:15",
+      "passage": "10.1246-nikkashi1921.64.423/p3/2",
+      "source": "ex:msyn/source/10.1246-nikkashi1921.64.423"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:msyn/reaction/methanol-dehydrogenation-to-formaldehyde",
+   "label": "Reaction",
+   "props": {
+    "name": "Methanol dehydrogenation to formaldehyde",
+    "equation": "CH3OH -> HCHO + H2",
+    "note": "printed as 'CH3OK→H2+HCHO' (equation (3)); see gaps",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, equation (3)",
+      "note": "quote withheld: sha256:468e166ff3e0b0ceba9d2d631cc04f91fb8f45e015fbafd5f07d3c88b81c9614 chars:16",
+      "passage": "10.1246-nikkashi1921.64.423/p3/2",
+      "source": "ex:msyn/source/10.1246-nikkashi1921.64.423"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:msyn/reaction/water-gas-shift",
+   "label": "Reaction",
+   "props": {
+    "name": "Water-gas shift",
+    "equation": "CO + H2O -> CO2 + H2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, equation (6)",
+      "note": "quote withheld: sha256:7bde6dbb504be4b72b442effa618f75f26040599f0df3f40d67e54d3ffa4f1fc chars:16",
+      "passage": "10.1246-nikkashi1921.64.423/p3/2",
+      "source": "ex:msyn/source/10.1246-nikkashi1921.64.423"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:msyn/species/ch3och3",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "dimethyl ether",
+    "formula": "CH3OCH3",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/ch3oh",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "methanol",
+    "formula": "CH3OH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/co2",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "carbon dioxide",
+    "formula": "CO2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/h2o",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "water",
+    "formula": "H2O",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/hcho",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "formaldehyde",
+    "formula": "HCHO",
+    "note": "written HCOH in the source",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/hcooh",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "formic acid",
+    "formula": "HCOOH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/koh",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "potassium hydroxide",
+    "formula": "KOH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, 觸媒製法",
+      "note": "quote withheld: sha256:a1db45264693b472ae8eadde2462e2dfedee7dba8c392f8f5e4fe1addff4b218 chars:65",
+      "passage": "10.1246-nikkashi1921.64.423/p3/1",
+      "source": "ex:msyn/source/10.1246-nikkashi1921.64.423"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:msyn/species/znoh2",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "zinc hydroxide",
+    "formula": "Zn(OH)2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, 觸媒製法",
+      "note": "quote withheld: sha256:1804dd93931211a06d951425254401347e0d682d9a9bb7b557e67ad3b9aeb062 chars:59",
+      "passage": "10.1246-nikkashi1921.64.423/p2/1",
+      "source": "ex:msyn/source/10.1246-nikkashi1921.64.423"
+     }
+    ]
+   }
+  }
+ ],
+ "links": [
+  {
+   "id": "ex:msyn/reaction/co-methanation/reported-in/10.1246-nikkashi1921.64.423",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3, equation (5)"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-methanation",
+   "target": "ex:msyn/source/10.1246-nikkashi1921.64.423"
+  },
+  {
+   "id": "ex:msyn/reaction/dimethyl-ether-formation/reported-in/10.1246-nikkashi1921.64.423",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3, equation (4)"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/dimethyl-ether-formation",
+   "target": "ex:msyn/source/10.1246-nikkashi1921.64.423"
+  },
+  {
+   "id": "ex:msyn/reaction/methanol-decomposition/reported-in/10.1246-nikkashi1921.64.423",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3, equation (1)"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/methanol-decomposition",
+   "target": "ex:msyn/source/10.1246-nikkashi1921.64.423"
+  },
+  {
+   "id": "ex:msyn/reaction/methanol-dehydrogenation-to-formaldehyde/reported-in/10.1246-nikkashi1921.64.423",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3, equation (3)"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/methanol-dehydrogenation-to-formaldehyde",
+   "target": "ex:msyn/source/10.1246-nikkashi1921.64.423"
+  },
+  {
+   "id": "ex:msyn/reaction/water-gas-shift/reported-in/10.1246-nikkashi1921.64.423",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3, equation (6)"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/water-gas-shift",
+   "target": "ex:msyn/source/10.1246-nikkashi1921.64.423"
+  },
+  {
+   "id": "ex:msyn/source/10.1246-nikkashi1921.64.423/authored-by/1",
+   "type": "AUTHORED_BY",
+   "props": {
+    "origin": "curated",
+    "position": 1,
+    "role": "author",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/source/10.1246-nikkashi1921.64.423",
+   "target": "ex:msyn/person/akira-tomita"
+  },
+  {
+   "id": "ex:msyn/species/koh/reported-in/10.1246-nikkashi1921.64.423",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3, 觸媒製法"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/species/koh",
+   "target": "ex:msyn/source/10.1246-nikkashi1921.64.423"
+  },
+  {
+   "id": "ex:msyn/species/znoh2/reported-in/10.1246-nikkashi1921.64.423",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, 觸媒製法"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/species/znoh2",
+   "target": "ex:msyn/source/10.1246-nikkashi1921.64.423"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50242a022/link/1",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 2,
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/dimethyl-ether-formation",
+   "target": "ex:msyn/species/ch3oh"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50242a022/link/2",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "role": "product",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/dimethyl-ether-formation",
+   "target": "ex:msyn/species/ch3och3"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50242a022/link/3",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "role": "product",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/dimethyl-ether-formation",
+   "target": "ex:msyn/species/h2o"
+  },
+  {
+   "id": "ex:msyn/10.1021-ja01228a032/link/246",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/dimethyl-ether-formation",
+   "target": "ex:msyn/species/co2"
+  },
+  {
+   "id": "ex:msyn/10.1098-rspa.1923.0036/link/128",
+   "type": "PROCEEDS_VIA",
+   "props": {
+    "status": "hypothesized",
+    "note": "formic acid as transient intermediate over nickel, by analogy with the authors' earlier work on copper",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/water-gas-shift",
+   "target": "ex:msyn/species/hcooh"
+  },
+  {
+   "id": "ex:msyn/10.1246-nikkashi1898.54.367/link/82",
+   "type": "PROCEEDS_VIA",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/methanol-decomposition",
+   "target": "ex:msyn/species/hcho"
+  },
+  {
+   "id": "ex:msyn/hid-20091/link/406",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "hypothesized",
+    "inhibition_kind": "poison",
+    "note": "proposed for the reduced copper powder catalyst",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/methanol-decomposition",
+   "target": "ex:msyn/species/h2o"
+  }
+ ]
+}

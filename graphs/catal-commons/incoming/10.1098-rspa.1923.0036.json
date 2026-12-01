@@ -1,0 +1,532 @@
+{
+ "directed": true,
+ "graph": {
+  "data_status": "research_data",
+  "description": "Research data of lab:project/my-project: records added by scale add-source (data files, publications, graphs), each with its evidence.",
+  "follows_domains": [
+   "catalysis"
+  ],
+  "graph_id": "lab:graph/graph",
+  "schema": "scale-catal",
+  "schema_version": "0.8.4",
+  "stewardship": {
+   "access": "public",
+   "contributed_by": [
+    "lab:org/my-lab"
+   ],
+   "project": "lab:project/my-project"
+  },
+  "title": "methanol-synthesis-pre1966_v1.1.0"
+ },
+ "multigraph": true,
+ "nodes": [
+  {
+   "id": "ex:msyn/10.1098-rspa.1923.0036/characterization/water-soluble-products",
+   "label": "Characterization",
+   "props": {
+    "name": "search for formaldehyde, methyl formate and methyl alcohol in the exit gas",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "passage": "10.1098-rspa.1923.0036/p5/2",
+      "source": "ex:msyn/source/10.1098-rspa.1923.0036",
+      "note": "quote withheld: sha256:3576a20df5ca3e72a51578b61040e6ed49db09e4082dd4f8bb42657c697d72e4 chars:130"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "passage": "10.1098-rspa.1923.0036/p5/2",
+      "source": "ex:msyn/source/10.1098-rspa.1923.0036",
+      "note": "quote withheld: sha256:bfa134ff612b14d108bfb42f6b079546bd8a23e2d0dc70a517337f1a751e047a chars:96"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "passage": "10.1098-rspa.1923.0036/p5/2",
+      "source": "ex:msyn/source/10.1098-rspa.1923.0036",
+      "note": "quote withheld: sha256:6a29e3357eb6e37aed51a6016a56908029e7c6cac06e9469488bbb9e2d8a6cef chars:126"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "passage": "10.1098-rspa.1923.0036/p5/3",
+      "source": "ex:msyn/source/10.1098-rspa.1923.0036",
+      "note": "quote withheld: sha256:1d56801a57e55ef951ca16f8a356dae1d292ce8b4eeea65e17fac6debbd8ab79 chars:101"
+     }
+    ],
+    "experiment_kind": "physical",
+    "note": "examination of the gases emerging from the nickel catalyst; the conclusion drawn is that no formaldehyde, methyl formate or methyl alcohol is present",
+    "results": {
+     "formaldehyde": {
+      "status": "present",
+      "as_reported": "in no instance was the iodoform test responded to",
+      "text_value": "iodoform test not responded to"
+     },
+     "low_boiling_liquid": {
+      "status": "present",
+      "as_reported": "revealed no trace of any liquid boiling below 100° C. (methyl formate or methyl alcohol)",
+      "text_value": "no liquid boiling below 100 °C (methyl formate or methyl alcohol)"
+     },
+     "reducing_action": {
+      "status": "present",
+      "as_reported": "The solution exerts some slight reducing action on ammoniacal silver nitrate and on mercuric chloride",
+      "text_value": "slight reducing action on ammoniacal silver nitrate and mercuric chloride; answers to tests of formic acid"
+     }
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "technique": "exit gas scrubbed through water; iodoform test; fractionation through an 8-pear Young-Thomas column"
+   }
+  },
+  {
+   "id": "ex:msyn/10.1098-rspa.1923.0036/reaction/co-h2-to-co2-ch4",
+   "label": "Reaction",
+   "props": {
+    "name": "2CO + 2H2 = CO2 + CH4",
+    "description": "The action the authors report for equal volumes of CO and H2 over nickel below 300 °C.",
+    "equation": "2 CO + 2 H2 -> CO2 + CH4",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "10.1098-rspa.1923.0036/p3/3",
+      "source": "ex:msyn/source/10.1098-rspa.1923.0036",
+      "note": "quote withheld: sha256:2928d2d268607673a09241e49d697614ef8bb482d1296eca03110b6e19a59879 chars:89"
+     }
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/source/10.1098-rspa.1923.0036",
+   "label": "Source",
+   "props": {
+    "name": "A study of catalytic actions at solid surfaces. X. -The interaction of carbon monoxide and hydrogen as conditioned by nickel at relatively low temperatures. -A practical synthesis of methane",
+    "kind": "article",
+    "date_basis": "published",
+    "description": "Published 1923 (publication year (bibliography)); in scope: before the 1966-01-01 cutoff. Text: 10 pages text_layer. Text not redistributed.",
+    "doi": "10.1098/rspa.1923.0036",
+    "licence": "no verified publisher licence; short excerpts quoted as evidence under fair use",
+    "origin": "curated",
+    "published_on": "1923",
+    "stewardship": {
+     "access": "public",
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "note": "bibliographic record",
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "title": "A study of catalytic actions at solid surfaces. X. -The interaction of carbon monoxide and hydrogen as conditioned by nickel at relatively low temperatures. -A practical synthesis of methane",
+    "url": "https://doi.org/10.1098/rspa.1923.0036",
+    "venue": "Proceedings of the Royal Society of London Series A Containing Papers of a Mathematical and Physical Character",
+    "year": 1923
+   }
+  },
+  {
+   "id": "ex:msyn/person/edward-frankland-armstrong",
+   "label": "Person",
+   "props": {
+    "name": "Edward Frankland Armstrong",
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/person/t-p-hilditch",
+   "label": "Person",
+   "props": {
+    "name": "T. P. Hilditch",
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/reaction/co-methanation",
+   "label": "Reaction",
+   "props": {
+    "name": "Methanation of carbon monoxide",
+    "equation": "CO + 3 H2 -> CH4 + H2O",
+    "note": "the patent names only \"methanation\" as an undesirable side reaction; no equation is printed",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/reaction/water-gas-shift",
+   "label": "Reaction",
+   "props": {
+    "name": "Water-gas shift",
+    "equation": "CO + H2O -> CO2 + H2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/ch4",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "methane",
+    "formula": "CH4",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/co",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "carbon monoxide",
+    "formula": "CO",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/co2",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "carbon dioxide",
+    "formula": "CO2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/h2",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "hydrogen",
+    "formula": "H2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/hcooh",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "formic acid",
+    "formula": "HCOOH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  }
+ ],
+ "links": [
+  {
+   "id": "ex:msyn/10.1098-rspa.1923.0036/characterization/water-soluble-products/reported-in/10.1098-rspa.1923.0036",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 5"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/10.1098-rspa.1923.0036/characterization/water-soluble-products",
+   "target": "ex:msyn/source/10.1098-rspa.1923.0036"
+  },
+  {
+   "id": "ex:msyn/10.1098-rspa.1923.0036/link/1",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "10.1098-rspa.1923.0036/p3/3",
+      "source": "ex:msyn/source/10.1098-rspa.1923.0036",
+      "note": "quote withheld: sha256:2928d2d268607673a09241e49d697614ef8bb482d1296eca03110b6e19a59879 chars:89"
+     }
+    ]
+   },
+   "source": "ex:msyn/10.1098-rspa.1923.0036/reaction/co-h2-to-co2-ch4",
+   "target": "ex:msyn/species/co"
+  },
+  {
+   "id": "ex:msyn/10.1098-rspa.1923.0036/link/124",
+   "type": "EXAMINES",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "passage": "10.1098-rspa.1923.0036/p5/2",
+      "source": "ex:msyn/source/10.1098-rspa.1923.0036",
+      "note": "quote withheld: sha256:93e5bbe3eeb18bcfec157cacde3790619f94245be1b08ffd1e28a0624207bd86 chars:97"
+     }
+    ]
+   },
+   "source": "ex:msyn/10.1098-rspa.1923.0036/characterization/water-soluble-products",
+   "target": "ex:msyn/10.1098-rspa.1923.0036/reaction/co-h2-to-co2-ch4"
+  },
+  {
+   "id": "ex:msyn/10.1098-rspa.1923.0036/link/126",
+   "type": "PROCEEDS_VIA",
+   "props": {
+    "status": "hypothesized",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4",
+      "passage": "10.1098-rspa.1923.0036/p4/3",
+      "source": "ex:msyn/source/10.1098-rspa.1923.0036",
+      "note": "quote withheld: sha256:ccddac807884f9c68dc9f6908eb73b1c01d91b9994cf984bad4cad5188c3ee9e chars:17"
+     }
+    ]
+   },
+   "source": "ex:msyn/10.1098-rspa.1923.0036/reaction/co-h2-to-co2-ch4",
+   "target": "ex:msyn/reaction/water-gas-shift"
+  },
+  {
+   "id": "ex:msyn/10.1098-rspa.1923.0036/link/127",
+   "type": "PROCEEDS_VIA",
+   "props": {
+    "status": "hypothesized",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4",
+      "passage": "10.1098-rspa.1923.0036/p4/3",
+      "source": "ex:msyn/source/10.1098-rspa.1923.0036",
+      "note": "quote withheld: sha256:c69f08fa8770e2433e5050869d8943b2df8c8fd7a35bc4e18d702bc154edd2fd chars:23"
+     }
+    ]
+   },
+   "source": "ex:msyn/10.1098-rspa.1923.0036/reaction/co-h2-to-co2-ch4",
+   "target": "ex:msyn/reaction/co-methanation"
+  },
+  {
+   "id": "ex:msyn/10.1098-rspa.1923.0036/link/2",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "10.1098-rspa.1923.0036/p3/3",
+      "source": "ex:msyn/source/10.1098-rspa.1923.0036",
+      "note": "quote withheld: sha256:2928d2d268607673a09241e49d697614ef8bb482d1296eca03110b6e19a59879 chars:89"
+     }
+    ]
+   },
+   "source": "ex:msyn/10.1098-rspa.1923.0036/reaction/co-h2-to-co2-ch4",
+   "target": "ex:msyn/species/h2"
+  },
+  {
+   "id": "ex:msyn/10.1098-rspa.1923.0036/link/3",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "role": "product",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "10.1098-rspa.1923.0036/p3/3",
+      "source": "ex:msyn/source/10.1098-rspa.1923.0036",
+      "note": "quote withheld: sha256:2928d2d268607673a09241e49d697614ef8bb482d1296eca03110b6e19a59879 chars:89"
+     }
+    ]
+   },
+   "source": "ex:msyn/10.1098-rspa.1923.0036/reaction/co-h2-to-co2-ch4",
+   "target": "ex:msyn/species/co2"
+  },
+  {
+   "id": "ex:msyn/10.1098-rspa.1923.0036/link/4",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "role": "product",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "10.1098-rspa.1923.0036/p3/3",
+      "source": "ex:msyn/source/10.1098-rspa.1923.0036",
+      "note": "quote withheld: sha256:2928d2d268607673a09241e49d697614ef8bb482d1296eca03110b6e19a59879 chars:89"
+     }
+    ]
+   },
+   "source": "ex:msyn/10.1098-rspa.1923.0036/reaction/co-h2-to-co2-ch4",
+   "target": "ex:msyn/species/ch4"
+  },
+  {
+   "id": "ex:msyn/10.1098-rspa.1923.0036/reaction/co-h2-to-co2-ch4/reported-in/10.1098-rspa.1923.0036",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/10.1098-rspa.1923.0036/reaction/co-h2-to-co2-ch4",
+   "target": "ex:msyn/source/10.1098-rspa.1923.0036"
+  },
+  {
+   "id": "ex:msyn/source/10.1098-rspa.1923.0036/authored-by/1",
+   "type": "AUTHORED_BY",
+   "props": {
+    "origin": "curated",
+    "position": 1,
+    "role": "author",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/source/10.1098-rspa.1923.0036",
+   "target": "ex:msyn/person/edward-frankland-armstrong"
+  },
+  {
+   "id": "ex:msyn/source/10.1098-rspa.1923.0036/authored-by/2",
+   "type": "AUTHORED_BY",
+   "props": {
+    "origin": "curated",
+    "position": 2,
+    "role": "author",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/source/10.1098-rspa.1923.0036",
+   "target": "ex:msyn/person/t-p-hilditch"
+  },
+  {
+   "id": "ex:msyn/10.1098-rspa.1923.0036/link/128",
+   "type": "PROCEEDS_VIA",
+   "props": {
+    "status": "hypothesized",
+    "note": "formic acid as transient intermediate over nickel, by analogy with the authors' earlier work on copper",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:msyn/source/10.1098-rspa.1923.0036",
+      "note": "quote withheld: sha256:36200f9a4feeb75aeabe155b9e75bf3fa58c87bde71c2ce42da32f96db730395 chars:25"
+     }
+    ]
+   },
+   "source": "ex:msyn/reaction/water-gas-shift",
+   "target": "ex:msyn/species/hcooh"
+  }
+ ]
+}

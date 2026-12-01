@@ -1,0 +1,376 @@
+{
+ "directed": true,
+ "graph": {
+  "data_status": "research_data",
+  "description": "Research data of lab:project/my-project: records added by scale add-source (data files, publications, graphs), each with its evidence.",
+  "follows_domains": [
+   "catalysis"
+  ],
+  "graph_id": "lab:graph/graph",
+  "schema": "scale-catal",
+  "schema_version": "0.8.4",
+  "stewardship": {
+   "access": "public",
+   "contributed_by": [
+    "lab:org/my-lab"
+   ],
+   "project": "lab:project/my-project"
+  },
+  "title": "methanol-synthesis-pre1966_v1.1.0"
+ },
+ "multigraph": true,
+ "nodes": [
+  {
+   "id": "ex:msyn/10.1021-ja01629a058/claim/copper-gasket-dissolved",
+   "label": "Claim",
+   "props": {
+    "name": "0.1 to 0.2 g of the copper gasket dissolved and deposited as metallic copper",
+    "claim_kind": "finding",
+    "claim_status": "supported",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "quote withheld: sha256:bff961297f21ba711e9ecc0d7e045fb99191e8418e4ac140c47a06f331a7b76f chars:105",
+      "source": "ex:msyn/source/10.1021-ja01629a058"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "quote withheld: sha256:907e16f8284cf47ae9684ad4992e051755689640a885c18826d7dd8d09efc096 chars:105",
+      "passage": "10.1021-ja01629a058/p2/1",
+      "source": "ex:msyn/source/10.1021-ja01629a058"
+     }
+    ],
+    "inference_type": "observational",
+    "statement": "In each oxo reaction 0.1 to 0.2 g of the copper gasket dissolved and deposited as metallic copper in the top of the autoclave; some of the oxo reactions went more slowly.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/10.1021-ja01629a058/claim/possible-acetic-acid-artifact",
+   "label": "Claim",
+   "props": {
+    "name": "oxidation of the n-propyl alcohol may have yielded some acetic acid",
+    "claim_kind": "data_quality",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "quote withheld: sha256:b6a28d29b04038b499315f884c8729e19778306c546c81c93b5e9f63e1772b2d chars:99",
+      "passage": "10.1021-ja01629a058/p2/4",
+      "source": "ex:msyn/source/10.1021-ja01629a058"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "quote withheld: sha256:57a9b94004b6eb4fe92c8cbdb556ecbd4bbd9cc3337c853312bb4b9eb7a4e6eb chars:96",
+      "passage": "10.1021-ja01629a058/p2/4",
+      "source": "ex:msyn/source/10.1021-ja01629a058"
+     }
+    ],
+    "inference_type": "theoretical",
+    "statement": "The oxidation of the n-propyl alcohol may have yielded some acetic acid as well as propionic acid; if not removed in recrystallization, activity of its acid carbon would appear as activity of the 1-carbon of the propyl alcohol, while its methyl carbon would be discarded and not affect the results.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/source/10.1021-ja01629a058",
+   "label": "Source",
+   "props": {
+    "name": "The Reaction of Labeled Methanol with Carbon Monoxide and Hydrogen",
+    "kind": "article",
+    "date_basis": "published",
+    "description": "Published 1955 (publication year (bibliography)); in scope: before the 1966-01-01 cutoff. Text: 2 pages text_layer. Text not redistributed.",
+    "doi": "10.1021/ja01629a058",
+    "licence": "no verified publisher licence; short excerpts quoted as evidence under fair use",
+    "origin": "curated",
+    "published_on": "1955",
+    "stewardship": {
+     "access": "public",
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "note": "bibliographic record",
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "title": "The Reaction of Labeled Methanol with Carbon Monoxide and Hydrogen",
+    "url": "https://doi.org/10.1021/ja01629a058",
+    "venue": "Journal of the American Chemical Society",
+    "year": 1955
+   }
+  },
+  {
+   "id": "ex:msyn/person/g-r-burns",
+   "label": "Person",
+   "props": {
+    "name": "G. R. BURNS",
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/c2h4",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "ethylene",
+    "formula": "C2H4",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "quote withheld: sha256:71c91aab7f415d4a574c701489099f76591c04802c5077801a00a1bd8ca51a38 chars:166",
+      "passage": "10.1021-ja01629a058/p2/6",
+      "source": "ex:msyn/source/10.1021-ja01629a058"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:msyn/species/c3h7oh",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "n-propanol",
+    "formula": "C3H7OH",
+    "note": "'normal propanol' in the source",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "quote withheld: sha256:30f934d1615ddc784f7ddadb065ffe3ed92207d014c7d2fd2d4caf10d75836ad chars:83",
+      "passage": "10.1021-ja01629a058/p2/3",
+      "source": "ex:msyn/source/10.1021-ja01629a058"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:msyn/species/ch3cooh",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "acetic acid",
+    "formula": "CH3COOH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "quote withheld: sha256:f6ca3aeb5591a786017e787977311e09baedf7179591a149ef3231d43c9cd511 chars:83",
+      "passage": "10.1021-ja01629a058/p2/6",
+      "source": "ex:msyn/source/10.1021-ja01629a058"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:msyn/species/copper",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "copper",
+    "formula": "Cu",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  }
+ ],
+ "links": [
+  {
+   "id": "ex:msyn/10.1021-ja01629a058/claim/copper-gasket-dissolved/reported-in/10.1021-ja01629a058",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/10.1021-ja01629a058/claim/copper-gasket-dissolved",
+   "target": "ex:msyn/source/10.1021-ja01629a058"
+  },
+  {
+   "id": "ex:msyn/10.1021-ja01629a058/claim/possible-acetic-acid-artifact/reported-in/10.1021-ja01629a058",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/10.1021-ja01629a058/claim/possible-acetic-acid-artifact",
+   "target": "ex:msyn/source/10.1021-ja01629a058"
+  },
+  {
+   "id": "ex:msyn/10.1021-ja01629a058/link/50",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "quote withheld: sha256:b6a28d29b04038b499315f884c8729e19778306c546c81c93b5e9f63e1772b2d chars:99",
+      "passage": "10.1021-ja01629a058/p2/4",
+      "source": "ex:msyn/source/10.1021-ja01629a058"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "quote withheld: sha256:57a9b94004b6eb4fe92c8cbdb556ecbd4bbd9cc3337c853312bb4b9eb7a4e6eb chars:96",
+      "passage": "10.1021-ja01629a058/p2/4",
+      "source": "ex:msyn/source/10.1021-ja01629a058"
+     }
+    ]
+   },
+   "source": "ex:msyn/10.1021-ja01629a058/claim/possible-acetic-acid-artifact",
+   "target": "ex:msyn/species/c3h7oh"
+  },
+  {
+   "id": "ex:msyn/10.1021-ja01629a058/link/51",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "quote withheld: sha256:bff961297f21ba711e9ecc0d7e045fb99191e8418e4ac140c47a06f331a7b76f chars:105",
+      "source": "ex:msyn/source/10.1021-ja01629a058"
+     }
+    ]
+   },
+   "source": "ex:msyn/10.1021-ja01629a058/claim/copper-gasket-dissolved",
+   "target": "ex:msyn/species/copper"
+  },
+  {
+   "id": "ex:msyn/source/10.1021-ja01629a058/authored-by/1",
+   "type": "AUTHORED_BY",
+   "props": {
+    "origin": "curated",
+    "position": 1,
+    "role": "author",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/source/10.1021-ja01629a058",
+   "target": "ex:msyn/person/g-r-burns"
+  },
+  {
+   "id": "ex:msyn/species/c2h4/reported-in/10.1021-ja01629a058",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/species/c2h4",
+   "target": "ex:msyn/source/10.1021-ja01629a058"
+  },
+  {
+   "id": "ex:msyn/species/c3h7oh/reported-in/10.1021-ja01629a058",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/species/c3h7oh",
+   "target": "ex:msyn/source/10.1021-ja01629a058"
+  },
+  {
+   "id": "ex:msyn/species/ch3cooh/reported-in/10.1021-ja01629a058",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/species/ch3cooh",
+   "target": "ex:msyn/source/10.1021-ja01629a058"
+  }
+ ]
+}

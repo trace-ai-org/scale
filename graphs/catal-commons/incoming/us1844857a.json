@@ -1,0 +1,4603 @@
+{
+ "directed": true,
+ "graph": {
+  "data_status": "research_data",
+  "description": "Research data of lab:project/my-project: records added by scale add-source (data files, publications, graphs), each with its evidence.",
+  "follows_domains": [
+   "catalysis"
+  ],
+  "graph_id": "lab:graph/graph",
+  "schema": "scale-catal",
+  "schema_version": "0.8.4",
+  "stewardship": {
+   "access": "public",
+   "contributed_by": [
+    "lab:org/my-lab"
+   ],
+   "project": "lab:project/my-project"
+  },
+  "title": "methanol-synthesis-pre1966_v1.1.0"
+ },
+ "multigraph": true,
+ "nodes": [
+  {
+   "id": "ex:msyn/source/us1844857a",
+   "label": "Source",
+   "props": {
+    "name": "Catalyst for the production of methanol and other carbon compounds and process &hellip;",
+    "kind": "patent",
+    "date_basis": "granted",
+    "description": "Published 1932-02-09 (grant date printed on the patent (agrees with the USPTO issue-year table)); in scope: before the 1966-01-01 cutoff. Text: 3 pages ocr (tesseract 5.5.3 (eng, 300 dpi, 2 columns)). Text not redistributed.",
+    "identifiers": {
+     "patent": "US1844857A"
+    },
+    "licence": "US patent; not subject to copyright",
+    "origin": "curated",
+    "published_on": "1932-02-09",
+    "stewardship": {
+     "access": "public",
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "note": "bibliographic record",
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "title": "Catalyst for the production of methanol and other carbon compounds and process &hellip;",
+    "url": "https://patents.google.com/patent/US1844857A",
+    "year": 1932
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/analysis/equilibrium-300c-200atm",
+   "label": "Analysis",
+   "props": {
+    "name": "equilibrium methanol at 300 °C and 200 atm (Nernst heat theorem)",
+    "analysis_kind": "equilibrium",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "preceded by 'By means of calculations based on the Nernst heat' and the line number '30'; quote withheld: sha256:f60d80ba833e7bc1cdec23b06be9bfd386d827b99b8c00df3a32855832159370 chars:132",
+      "passage": "us1844857a/p1/2",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "continues 'pressure, for example, 45% methanol formation is possible'; quote withheld: sha256:8fc38c17f045a6c79f281c04c34fa10604283a334ec1493ca5e69d43c6f34b41 chars:25",
+      "passage": "us1844857a/p1/3",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1844857a/p1/3",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:c4931d4cd1301825d5a52203ed3e4946ebfe64ec705900a5d0423d821c5fb68f chars:51"
+     }
+    ],
+    "method": "calculations based on the Nernst heat theorem",
+    "pressure": {
+     "status": "present",
+     "as_reported": "200 atmospheres",
+     "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "atm",
+     "value": 200
+    },
+    "results": {
+     "equilibrium_methanol": {
+      "status": "present",
+      "as_reported": "45% methanol forma- tion is possible",
+      "unit": "%",
+      "value": 45
+     }
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "temperature": {
+     "status": "present",
+     "as_reported": "300° C.",
+     "unit": "°C",
+     "value": 300
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/analysis/equilibrium-near-atmospheric",
+   "label": "Analysis",
+   "props": {
+    "name": "equilibrium methanol near atmospheric pressure (Nernst heat theorem)",
+    "analysis_kind": "equilibrium",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "preceded by 'By means of calculations based on the Nernst heat' and the line number '30'; quote withheld: sha256:f60d80ba833e7bc1cdec23b06be9bfd386d827b99b8c00df3a32855832159370 chars:132",
+      "passage": "us1844857a/p1/2",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "continues after the line number '35' (printed '85'): '0.1% methanol can be formed'; quote withheld: sha256:40e303368e722d9dab002bfd7ff8a428598ed4de3427497b517fd2de316943d7 chars:35",
+      "passage": "us1844857a/p1/2",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1844857a/p1/3",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:e669d94305551f2c9e2dd0ce4b337c9b8da4dc2115a9cff2c0d7a31fd3ac05ce chars:24"
+     }
+    ],
+    "method": "calculations based on the Nernst heat theorem",
+    "pressure": {
+     "status": "present",
+     "as_reported": "at pressures near atmos- pheric",
+     "note": "printed as near atmospheric pressure; recorded as 1 atm; the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "qualifier": "approximate",
+     "unit": "atm",
+     "value": 1
+    },
+    "results": {
+     "equilibrium_methanol": {
+      "status": "present",
+      "as_reported": "less than 0.1% methanol can be formed",
+      "bound": "upper",
+      "unit": "%",
+      "value": 0.1
+     }
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "temperature": {
+     "status": "present",
+     "as_reported": "at any temperature above 250° C.",
+     "bound": "lower",
+     "unit": "°C",
+     "value": 250
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/catalyst/example-1",
+   "label": "Catalyst",
+   "props": {
+    "name": "Example I: fused copper oxide 8-9 parts (as Cu) + manganese oxide 1-2 parts (as Mn), reduced",
+    "catalyst_family": "mixed_oxide",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "us1844857a/p2/2",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:043012d411c9dafd1d7b8f70a15c38565489125e940f18e9eba634a553e95090 chars:179"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "note": "'2590—850° C.' is an OCR misreading of the reduction temperature interval; quote withheld: sha256:2a43b2ce0c5a99b1b7215f6a7b85c59fce08de0296fe1f99d40f16a72e83e465 chars:143",
+      "passage": "us1844857a/p2/2",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ],
+    "generality": "particular",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/catalyst/fused-cu-mn-oxide",
+   "label": "Catalyst",
+   "props": {
+    "name": "reduction product of fused copper oxide and manganese oxide (claims 6, 7)",
+    "catalyst_family": "mixed_oxide",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 6",
+      "passage": "us1844857a/p3/5",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:e6c161db002f64536af774d0371e1a9c6f923fca8e107d38eaef9dd24aca2474 chars:35"
+     }
+    ],
+    "generality": "kind",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/catalyst/fused-cu-oxide-catalytic-oxide",
+   "label": "Catalyst",
+   "props": {
+    "name": "reduced fused mixture of copper oxide and catalytic oxide(s) (generic)",
+    "catalyst_family": "mixed_oxide",
+    "description": "pure copper oxide melted with one or more catalytic oxides, cooled, broken into fragments and reduced in hydrogen: a metal oxide admixed with metallic copper",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:32a4e58aa3836ee97de9716b57c4708f1d259107cfed90b7239290e1809d19dd chars:141"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:bb1f3c563b84cd23b3e2ce13315b68a11a3a7f44321250aecfc5c90f15729a19 chars:160"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:eca8869c33e6c6134447f001a8e4cf5baa28dc37f58a5060daea9a9f81b152d0 chars:104"
+     }
+    ],
+    "generality": "kind",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/catalyst/fused-heat-conducting-metal",
+   "label": "Catalyst",
+   "props": {
+    "name": "catalytic oxide intimately associated with a good heat-conducting metal (claims 1, 2, 4, 5, 8)",
+    "catalyst_family": "mixed_oxide",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 1",
+      "passage": "us1844857a/p3/3",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:044314ad062c2f7f5722dbedd5353619d7065ef8b679c61a0aaa4af20425634e chars:40"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 1",
+      "passage": "us1844857a/p3/3",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:6757132335e9858a98dfc3d7f027704ffb2a9bef55da28078a16f639e1cd1942 chars:37"
+     }
+    ],
+    "generality": "kind",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/catalyst/precipitated-cr-cu-oxide",
+   "label": "Catalyst",
+   "props": {
+    "name": "co-precipitated chromium oxide and copper oxide reduced in hydrogen (prior art)",
+    "catalyst_family": "mixed_oxide",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "continues 'simultaneously and the oxide mixture reduced in hydrogen. None of these methods, however, has yielded satisfactory results.'; quote withheld: sha256:7e5d33d745032ddf61faaf185abef7307fcb39036c167f066b96e3c3bceed70a chars:58",
+      "passage": "us1844857a/p1/5",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ],
+    "generality": "kind",
+    "note": "prior art described by the patent",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/catalyst-and-conditions-needed",
+   "label": "Claim",
+   "props": {
+    "name": "equilibrium is not sufficient: catalysts and exact conditions are needed",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "line number '45' printed '5 eonditions' precedes; quote withheld: sha256:6b427445557cee83e7e3733742014d53e8ce6e2c5bad9731b35964432a8a1c66 chars:119",
+      "passage": "us1844857a/p1/3",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "continues 'tectable amounts of methanol are formed'; quote withheld: sha256:518b8345a7250886ef3980b819f457f8f653fb21a5d48b735ca9acf47830a301 chars:68",
+      "passage": "us1844857a/p1/4",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "continues 'changing the operating conditions different products may be obtained'; quote withheld: sha256:e75e7cdea7acd8dcb9dd7bfcbd36cbfa7cc00990beb5b3ce27486b2afdebd34c chars:33",
+      "passage": "us1844857a/p1/4",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Methanol formation from carbon monoxide and hydrogen proceeds with extreme slowness, so suitable catalyzers are needed; and CO and H2 may form other products, even with the same catalyzer under changed conditions, so both catalyzer and operating conditions must be carefully selected for a single product.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/copper-lining",
+   "label": "Claim",
+   "props": {
+    "name": "protect steel surfaces with copper against carbon deposition and carbonyl formation",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:01ef2755316c928d6205b032e79e13cadbfe2e24bc99d09394c18a18597ca51e chars:60"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "part of 'wherever there is danger of carbon deposition or of carbonyl formation the pressure resisting apparatus ought to be suitably protected from contact with the compressed carbon monoxide'; quote withheld: sha256:a70b91127c4677a73f61e2eb1511b68af4806caa2e3c864af26d7d431cefe3b5 chars:17",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:28dc1853b45e4c7de838fba2426f3508104e863cb6f453f8691134909e72b492 chars:102"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Wherever there is danger of carbon deposition or carbonyl formation the pressure apparatus should be protected from contact with compressed carbon monoxide; copper, which does not readily react with carbon monoxide, is an efficient protector for the steel surfaces.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/equilibrium-t-p",
+   "label": "Claim",
+   "props": {
+    "name": "equilibrium methanol rises with falling temperature and rising pressure",
+    "claim_kind": "conclusion",
+    "claim_status": "supported",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1844857a/p1/2",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:7d0a0a62ba431899392c2ae88d956799f685a5e6817b49cc03a64b0f3cd07076 chars:109"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1844857a/p1/2",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:db718b18db40812677d81e03207e0733e272a8281181dc5020299607cbb42771 chars:102"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "preceded by 'By means of calculations based on the Nernst heat' and the line number '30'; quote withheld: sha256:f60d80ba833e7bc1cdec23b06be9bfd386d827b99b8c00df3a32855832159370 chars:132",
+      "passage": "us1844857a/p1/2",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ],
+    "inference_type": "theoretical",
+    "statement": "Because the reaction liberates heat, equilibrium methanol increases as the temperature decreases; because it involves a decrease in volume, it increases with pressure: near atmospheric pressure it is exceedingly small (less than 0.1% above 250° C.) but it increases rapidly with pressure (45% possible at 300° C. and 200 atmospheres).",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/exclude-impurities",
+   "label": "Claim",
+   "props": {
+    "name": "exclude sulfur, phosphorus compounds and iron carbonyl from water gas",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "continues '(line 30) ally present. These impurities should be carefully excluded if the best results are to be obtained.'; quote withheld: sha256:f2bd06918fc68f5cb60925020d9005f976f3af3b922968d29eaca1fbd4fd31a2 chars:71",
+      "passage": "us1844857a/p3/2",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1844857a/p3/2",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:3f0b5c1f60fe74650244881910d8139266aad25b127e7803fc3030fd51056e0c chars:49"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1844857a/p3/2",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:2c70eb4f4c4951636106e7a37c6f95667fb83baa8a8595a1029e0f0ab110e0ee chars:96"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Water gas made from steam and incandescent coke usually contains sulfur and phosphorus compounds and traces of iron carbonyl, which should be carefully excluded for the best results.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/fused-method",
+   "label": "Claim",
+   "props": {
+    "name": "melting copper oxide with catalytic oxides, then reducing, gives hard, porous, reactive granules",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:bb1f3c563b84cd23b3e2ce13315b68a11a3a7f44321250aecfc5c90f15729a19 chars:160"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:eca8869c33e6c6134447f001a8e4cf5baa28dc37f58a5060daea9a9f81b152d0 chars:104"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:32a4e58aa3836ee97de9716b57c4708f1d259107cfed90b7239290e1809d19dd chars:141"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Melting pure copper oxide with one or more catalytic oxides, cooling, breaking into fragments and reducing in hydrogen gives a metal oxide admixed with metallic copper; the granules are hard, coherent, highly porous and very reactive at relatively low temperatures.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/iron-carbonyl-harm",
+   "label": "Claim",
+   "props": {
+    "name": "iron carbonyl from steel deposits iron on the catalyst, unfavorable to methanol",
+    "claim_kind": "causal",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "continues 'in the gas mixture and eventually comes into contact with the catalyst'; quote withheld: sha256:4c139a80ac604c138ad876a5c59dc267ff1824f73793174c44cdda12ee5af02b chars:41",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:5065b6229dc9ebc9a589f1b0b90e0d123857617bd13683c4de5781fb73fe7dae chars:88"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:68cee28c7022b6b79c97604731410828d7b1262798220ceb1876a91d121304c7 chars:85"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Iron carbonyl formed from carbon monoxide and the steel apparatus collects in the gas and decomposes at the temperature of the active catalyst, depositing iron, an ingredient unfavorable to methanol formation.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/other-heat-conducting-metals",
+   "label": "Claim",
+   "props": {
+    "name": "reducible oxides of iron, cobalt, nickel may replace copper (esp. for other products)",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "continues 'ample, iron, cobalt, or nickel, etc., (particularly in the synthesis of carbon compounds other than methanol) may be melted together with one or more catalytic oxides'; quote withheld: sha256:3ca6685270d636921a4aab614ce112c85a6c7eecd1ca1324e81cd319603b2bd2 chars:71",
+      "passage": "us1844857a/p2/5",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/5",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:0f4bdc3eef20b35b86cdbd4b121434cf5fbcd9257b510e5b60052b8348151ba6 chars:77"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Readily reducible oxides of good heat-conducting metals other than copper, e.g. iron, cobalt or nickel, may be melted with one or more catalytic oxides, particularly for carbon compounds other than methanol; such catalysts are within the invention.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/patent-claim-1",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 1",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 1",
+      "passage": "us1844857a/p3/2",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:3469eb7e307923bca303e6f976be6f747981798885c0c64135388e1ece679d9b chars:75"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Claim 1: process of making a catalyst for combining hydrogen with carbon monoxide: melting together an oxide of titanium, chromium, manganese, zinc or molybdenum with a readily reducible oxide of a good heat-conducting metal, cooling, granulating and reducing with hydrogen at an elevated temperature, forming a catalytic oxide intimately associated with a good heat-conducting metal.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/patent-claim-2",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 2",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 2",
+      "note": "claim 2 is printed '9.'; quote withheld: sha256:5a65a5d0bdfda0b4c6a4abc38893d0b85eaf52fd19a44108ad5b116494a5e33b chars:89",
+      "passage": "us1844857a/p3/3",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Claim 2: process of making such a catalyst by melting together an oxide of a metal of atomic weight between 48 and 55 with a readily reducible oxide of a good heat-conducting metal, solidifying and reducing with hydrogen.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/patent-claim-3",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 3",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 3",
+      "note": "claim 3 is printed '8.'; quote withheld: sha256:10941d22379a5f3507e2b95c19136ccf2e8af321be46cd162c4ac220657f836c chars:77",
+      "passage": "us1844857a/p3/4",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Claim 3: process of making such a catalyst by melting together a catalytic metallic oxide and copper oxide, cooling, subdividing and reducing the copper oxide to metallic copper.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/patent-claim-4",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 4",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 4",
+      "passage": "us1844857a/p3/4",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:bbf2ff9c3fd543d4a8290562fecf248d48a3d33eb1fa125f4d0f7c4f1362023f chars:110"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Claim 4: a catalyst comprising a catalytic oxide intimately associated with a good heat-conducting metal, obtained by fusing the oxide with the oxide of the metal and reducing the subdivided solidified mixture in hydrogen at high temperature.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/patent-claim-5",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 5",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 5",
+      "passage": "us1844857a/p3/5",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:885ddcb3bce41242a10050d445f43f39c7706c27c47f5251f21eb5e8688156b5 chars:99"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Claim 5: a catalyst comprising an oxide of titanium, chromium, manganese, zinc or molybdenum intimately associated with a good heat-conducting metal, obtained by fusing the oxides together and reducing in hydrogen.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/patent-claim-6",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 6",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 6",
+      "passage": "us1844857a/p3/5",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:4065864df8826f2ea928266fdc7bb6507d212b9dea17943d3da682b7429af490 chars:87"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Claim 6: a catalyst being the reduction product of a fused mixture of copper oxide and an oxide of manganese.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/patent-claim-7",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 7",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 7",
+      "passage": "us1844857a/p3/6",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:3155de1d8ed199056a849d2d84a3d11f19d74fcf8822045c9750adaeb7acc38c chars:49"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Claim 7: the catalyst of copper oxide and manganese oxide obtained by reducing the solidified subdivided mixture in hydrogen at about 250 to 350° C.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/patent-claim-8",
+   "label": "Claim",
+   "props": {
+    "name": "patent claim 8",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 8",
+      "passage": "us1844857a/p3/6",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:4ec4baecf9287ac0dbdc5a9d47bdaf03598aba8d79a18ce8436b3354fe25d39c chars:66"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Claim 8: a catalytic body comprising the reduction product of a fused mixture of copper oxide and a metal oxide capable of accelerating the combination of hydrogen with carbon monoxide.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/pressure-range",
+   "label": "Claim",
+   "props": {
+    "name": "practical yields from 20 atm; 200-300 atm preferred; up to 1000 atm",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/6",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:306c6ea4bf7542aa119eced222a282592038aebd3151bbb8ad05f03cfd65e12e chars:102"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "preceded by '|' (I); 'preter' = prefer; quote withheld: sha256:27340675468ab4c960c81c08c9835c86d5d87540a57ab8b4c7e47bd120abd05e chars:67",
+      "passage": "us1844857a/p2/6",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/6",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:51f8fa963fe1bcd7838307db6dd93d55a79874e388f75e9369e5a3e5aa9ad7c2 chars:79"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "With a suitable catalyst practical methanol yields are obtained at pressures as low as 20 atmospheres, better at higher pressures; the preferred range is 200-300 atmospheres, though synthesis succeeds up to 1,000 atmospheres.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/prior-art-shortcomings",
+   "label": "Claim",
+   "props": {
+    "name": "prior copper-containing catalysts unsatisfactory",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "continues 'simultaneously and the oxide mixture reduced in hydrogen. None of these methods, however, has yielded satisfactory results.'; quote withheld: sha256:7e5d33d745032ddf61faaf185abef7307fcb39036c167f066b96e3c3bceed70a chars:58",
+      "passage": "us1844857a/p1/5",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1844857a/p1/5",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:8599b67f234b6c1a86ad2fe9cedad823b40045dbd491f2826a646e372f56ebbb chars:86"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1844857a/p1/6",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:7224b7ad83410ea5d886acdd85f2f3f55a8b84e8a393eb1bc630e6880d3bbd92 chars:108"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "continues 'duction of methanol'; quote withheld: sha256:508dba3d516d1f71bc12944235e2d8393df32f99bf8a6c29bdbde7db5d60cb4f chars:57",
+      "passage": "us1844857a/p1/6",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ],
+    "inference_type": "not_stated",
+    "note": "the patent's account of prior art, partly citing U.S. Patents 1,201,850 and 1,271,013 and German Patent 295,202",
+    "statement": "Prior catalysts (oxides of chromium, titanium, molybdenum, zinc, manganese; with copper turnings, wool, gauze or reduced copper oxide; co-precipitated chromium and copper oxides reduced in hydrogen) did not give satisfactory results: the precipitated mixture crumbles to powder, supports such as asbestos dilute the catalyst, and copper catalysts were not reactive at the low temperatures favorable to methanol.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/recycle",
+   "label": "Claim",
+   "props": {
+    "name": "unreacted gas is recycled after separating the product",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/7",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:d74b30ad8e556f3be430deab3df643b2518da37de64a3807aa42587179c4c9dd chars:100"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Where the reaction is only partially completed, the product must be separated from the reacting gases and the uncombined gases brought again into contact with the catalyst.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/selectivity",
+   "label": "Claim",
+   "props": {
+    "name": "greater selectivity; methanol principal product under regulated pressure and temperature",
+    "claim_kind": "finding",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'carson' = carbon; quote withheld: sha256:973ffe3b13f78d86ddf35977e0eac6e928a16e11754eb52a9d2fc33de356fcf6 chars:104",
+      "passage": "us1844857a/p2/2",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "OCR of 'under a pressure of 250-?00 atmospheres'; the upper number is doubtful; quote withheld: sha256:9b803917b2de9c75bb8dc2cc8a25fb80209b80730c1921b16610827bca06d90f chars:67",
+      "passage": "us1844857a/p2/3",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "continues 'product obtained will be methanol'; '800' is doubtful OCR; quote withheld: sha256:94258b5d7e64a723c5d9213a2844a7ed8df01912da8d9e662cf6ad67ae829b20 chars:35",
+      "passage": "us1844857a/p2/3",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/3",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:585f329c016529bfaa7c944847cda7827b84360c2accba7543938de5a202beb8 chars:30"
+     }
+    ],
+    "inference_type": "not_stated",
+    "note": "OCR of both ranges is doubtful; see gaps",
+    "statement": "The catalysts permit greater selectivity than heretofore; by regulating pressure and catalyst temperature the reaction can be largely confined to methanol: with CO and H2 at a pressure printed '250-800' atmospheres over the catalysts heated to a temperature printed '275-800° C.', the principal product is methanol.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/hypothesis/copper-dissipates-heat",
+   "label": "Hypothesis",
+   "props": {
+    "name": "copper may act by dissipating the heat of reaction",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "continues 'of a catalyst for the methanol synthesis to its ability to dissipate heat as rapidly as it is liberated'; quote withheld: sha256:66311e1c0a5c5775a9a3fa0ad31cc9bf4f66777932c74fad63d210b06b2fab44 chars:79",
+      "passage": "us1844857a/p2/4",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/5",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:41711989d51812d9274405b249e16721957220071fb4d1a48765c9623d97e777 chars:50"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "continues 'this theory would be obtained when the copper was brought into very intimate contact with the catalytic material used'; quote withheld: sha256:948bb8d88386b1b69050bcec88070dee0275cfb57ee9b894fbd25a81b1c0171f chars:25",
+      "passage": "us1844857a/p2/5",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/5",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:d93572782f3733eedce9da5c0ec993b589d64c0414871b6248becbb717bb7ff6 chars:65"
+     }
+    ],
+    "hypothesis_kind": "mechanistic",
+    "hypothesis_status": "proposed",
+    "statement": "Copper, an excellent conductor of heat, may owe its beneficial action in methanol catalysts to its ability to dissipate heat as rapidly as it is liberated; by this theory the best results come from very intimate contact of copper with the catalytic material, as achieved by the fusion method.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/hypothesis/narrow-catalyst-temperature",
+   "label": "Hypothesis",
+   "props": {
+    "name": "real catalyst temperature must be confined to a narrow range for selectivity",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "garbled OCR of 'it has probably been difficult to confine the real temperature of the catalyst (as distinguished from the apparent temperature as indicated by the temperature of the reacting gases)'; quote withheld: sha256:1662402c5c41174382bfe505918ec5f4e4b60976e7c6f514c6f32388c94d29ae chars:30",
+      "passage": "us1844857a/p2/4",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/4",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:e91e0bd2911ac3c34de3dbef988b9e275938c89cc4e0d57e11f5a522756957a2 chars:39"
+     }
+    ],
+    "hypothesis_kind": "explanatory",
+    "hypothesis_status": "proposed",
+    "note": "this passage is heavily garbled in the OCR; statement read from the legible fragments",
+    "statement": "The real catalyst temperature (as distinguished from the apparent temperature of the reacting gases) probably must be confined within a rather narrow range for selectivity, which has been difficult because of the heat evolved.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/material/asbestos",
+   "label": "Material",
+   "props": {
+    "name": "asbestos (support, prior art)",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1844857a/p1/6",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:7224b7ad83410ea5d886acdd85f2f3f55a8b84e8a393eb1bc630e6880d3bbd92 chars:108"
+     }
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/preparation/example-1",
+   "label": "Preparation",
+   "props": {
+    "name": "slow fusion under electric arc or oxy-hydrogen torch",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "us1844857a/p2/2",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:043012d411c9dafd1d7b8f70a15c38565489125e940f18e9eba634a553e95090 chars:179"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "note": "'2590—850° C.' is an OCR misreading of the reduction temperature interval; quote withheld: sha256:2a43b2ce0c5a99b1b7215f6a7b85c59fce08de0296fe1f99d40f16a72e83e465 chars:143",
+      "passage": "us1844857a/p2/2",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ],
+    "method": "fusion under an electric arc or an oxy-hydrogen torch",
+    "steps": [
+     "a mixture of 8-9 parts copper oxide (as metallic copper) and 1-2 parts manganese oxide (as metallic manganese) is slowly fused under an electric arc or an oxy-hydrogen torch",
+     "the fused mass is allowed to cool, crushed and screened to size"
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/reaction/iron-carbonyl-formation",
+   "label": "Reaction",
+   "props": {
+    "name": "formation of iron carbonyl from carbon monoxide and the iron of steel",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "continues 'in the gas mixture and eventually comes into contact with the catalyst'; quote withheld: sha256:4c139a80ac604c138ad876a5c59dc267ff1824f73793174c44cdda12ee5af02b chars:41",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ],
+    "generality": "kind",
+    "note": "the printed equation is garbled by OCR ('5U0+Fe-sFe(CO);'); cited from a British patent to Mond",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/sample/example-1",
+   "label": "CatalystSample",
+   "props": {
+    "name": "Example I crushed and screened fused catalyst",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "note": "'2590—850° C.' is an OCR misreading of the reduction temperature interval; quote withheld: sha256:2a43b2ce0c5a99b1b7215f6a7b85c59fce08de0296fe1f99d40f16a72e83e465 chars:143",
+      "passage": "us1844857a/p2/2",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ],
+    "preparation_status": "prepared",
+    "sample_kind": "granules",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/species/catalytic-oxide",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "catalytic oxide (oxide of titanium, chromium, manganese, zinc or molybdenum)",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:bb1f3c563b84cd23b3e2ce13315b68a11a3a7f44321250aecfc5c90f15729a19 chars:160"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 1",
+      "passage": "us1844857a/p3/2",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:0f2b2c0b5f46393a62794a93b1599323c5489890c2ae51a50bb2150ef1920c48 chars:34"
+     }
+    ],
+    "generality": "kind",
+    "species_kind": "other",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/species/copper-oxide",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "copper oxide",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:bb1f3c563b84cd23b3e2ce13315b68a11a3a7f44321250aecfc5c90f15729a19 chars:160"
+     }
+    ],
+    "note": "oxidation state not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/species/iron-carbonyl",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "iron carbonyl",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "continues 'in the gas mixture and eventually comes into contact with the catalyst'; quote withheld: sha256:4c139a80ac604c138ad876a5c59dc267ff1824f73793174c44cdda12ee5af02b chars:41",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "continues '(line 30) ally present. These impurities should be carefully excluded if the best results are to be obtained.'; quote withheld: sha256:f2bd06918fc68f5cb60925020d9005f976f3af3b922968d29eaca1fbd4fd31a2 chars:71",
+      "passage": "us1844857a/p3/2",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ],
+    "note": "printed formula garbled (Fe(CO)?)",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/species/manganese-oxide",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "manganese oxide",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "us1844857a/p2/2",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:043012d411c9dafd1d7b8f70a15c38565489125e940f18e9eba634a553e95090 chars:179"
+     }
+    ],
+    "note": "oxidation state not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/species/phosphorus-compounds",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "phosphorus compounds",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "continues '(line 30) ally present. These impurities should be carefully excluded if the best results are to be obtained.'; quote withheld: sha256:f2bd06918fc68f5cb60925020d9005f976f3af3b922968d29eaca1fbd4fd31a2 chars:71",
+      "passage": "us1844857a/p3/2",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ],
+    "generality": "kind",
+    "species_kind": "other",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/species/reducible-oxide-of-heat-conducting-metal",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "readily reducible oxide of a good heat-conducting metal",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 1",
+      "passage": "us1844857a/p3/3",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:6757132335e9858a98dfc3d7f027704ffb2a9bef55da28078a16f639e1cd1942 chars:37"
+     }
+    ],
+    "generality": "kind",
+    "species_kind": "other",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/species/sulfur-compounds",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "sulfur compounds",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "continues '(line 30) ally present. These impurities should be carefully excluded if the best results are to be obtained.'; quote withheld: sha256:f2bd06918fc68f5cb60925020d9005f976f3af3b922968d29eaca1fbd4fd31a2 chars:71",
+      "passage": "us1844857a/p3/2",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ],
+    "generality": "kind",
+    "species_kind": "other",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1844857a/treatment/example-1",
+   "label": "Treatment",
+   "props": {
+    "name": "reduction in hydrogen at ordinary pressure",
+    "atmosphere": "hydrogen",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "note": "'2590—850° C.' is an OCR misreading of the reduction temperature interval; quote withheld: sha256:2a43b2ce0c5a99b1b7215f6a7b85c59fce08de0296fe1f99d40f16a72e83e465 chars:143",
+      "passage": "us1844857a/p2/2",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ],
+    "note": "temperature interval printed '2590—850° C.' (illegible OCR); claim 7 gives about 250 and 350° C. for the Cu-Mn catalyst",
+    "pressure": {
+     "status": "present",
+     "as_reported": "at ordinary pressures",
+     "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "text_value": "ordinary"
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "treatment_kind": "reduction"
+   }
+  },
+  {
+   "id": "ex:msyn/institution/du-pont",
+   "label": "Institution",
+   "props": {
+    "name": "Du Pont",
+    "institution_kind": "company",
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "label": "Reaction",
+   "props": {
+    "name": "Methanol synthesis from carbon monoxide",
+    "equation": "CO + 2 H2 -> CH3OH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "OCR of CO + 2H2 = CH3OH; the patent cites French Patent No. 540,548 to Patart for this route; quote withheld: sha256:e95d7e50e0d2443398f1b7110592187cc0fc3efc0613ea20183ed70acf451207 chars:13",
+      "passage": "us1844857a/p1/2",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:msyn/species/carbon",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "carbon",
+    "formula": "C",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/ch3oh",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "methanol",
+    "formula": "CH3OH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/co",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "carbon monoxide",
+    "formula": "CO",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/cobalt",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "cobalt",
+    "formula": "Co",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/copper",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "copper",
+    "formula": "Cu",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/feoh3",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "ferric hydroxide",
+    "formula": "Fe(OH)3",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/h2",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "hydrogen",
+    "formula": "H2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/hcho",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "formaldehyde",
+    "formula": "HCHO",
+    "note": "written HCOH in the source",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/iron",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "iron",
+    "formula": "Fe",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/nickel",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "nickel",
+    "formula": "Ni",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  }
+ ],
+ "links": [
+  {
+   "id": "ex:msyn/reaction/co-hydrogenation-to-methanol/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/source/us1844857a/assignee",
+   "type": "AUTHORED_BY",
+   "props": {
+    "origin": "curated",
+    "role": "assignee",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/source/us1844857a",
+   "target": "ex:msyn/institution/du-pont"
+  },
+  {
+   "id": "ex:msyn/us1844857a/analysis/equilibrium-300c-200atm/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/analysis/equilibrium-300c-200atm",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/analysis/equilibrium-near-atmospheric/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/analysis/equilibrium-near-atmospheric",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/catalyst/example-1/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, Example I"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/catalyst/example-1",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/catalyst/fused-cu-mn-oxide/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3, claim 6"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/catalyst/fused-cu-mn-oxide",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/catalyst/fused-cu-oxide-catalytic-oxide/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/catalyst/fused-cu-oxide-catalytic-oxide",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/catalyst/fused-heat-conducting-metal/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3, claim 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/catalyst/fused-heat-conducting-metal",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/catalyst/precipitated-cr-cu-oxide/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/catalyst/precipitated-cr-cu-oxide",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/catalyst-and-conditions-needed/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/claim/catalyst-and-conditions-needed",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/copper-lining/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/claim/copper-lining",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/equilibrium-t-p/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/claim/equilibrium-t-p",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/exclude-impurities/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/claim/exclude-impurities",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/fused-method/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/claim/fused-method",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/iron-carbonyl-harm/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/claim/iron-carbonyl-harm",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/other-heat-conducting-metals/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/claim/other-heat-conducting-metals",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/patent-claim-1/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3, claim 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-1",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/patent-claim-2/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3, claim 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-2",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/patent-claim-3/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3, claim 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-3",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/patent-claim-4/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3, claim 4"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-4",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/patent-claim-5/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3, claim 5"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-5",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/patent-claim-6/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3, claim 6"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-6",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/patent-claim-7/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3, claim 7"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-7",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/patent-claim-8/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3, claim 8"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-8",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/pressure-range/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/claim/pressure-range",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/prior-art-shortcomings/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/claim/prior-art-shortcomings",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/recycle/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/claim/recycle",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/claim/selectivity/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/claim/selectivity",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/hypothesis/copper-dissipates-heat/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/hypothesis/copper-dissipates-heat",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/hypothesis/narrow-catalyst-temperature/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/hypothesis/narrow-catalyst-temperature",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/1",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "precursor",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:bb1f3c563b84cd23b3e2ce13315b68a11a3a7f44321250aecfc5c90f15729a19 chars:160"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/catalyst/fused-cu-oxide-catalytic-oxide",
+   "target": "ex:msyn/us1844857a/species/copper-oxide"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/10",
+   "type": "PRODUCES",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "continues 'product obtained will be methanol'; '800' is doubtful OCR; quote withheld: sha256:94258b5d7e64a723c5d9213a2844a7ed8df01912da8d9e662cf6ad67ae829b20 chars:35",
+      "passage": "us1844857a/p2/3",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/3",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:585f329c016529bfaa7c944847cda7827b84360c2accba7543938de5a202beb8 chars:30"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/catalyst/fused-cu-oxide-catalytic-oxide",
+   "target": "ex:msyn/species/ch3oh"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/11",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "iron carbonyl decomposes on the active catalyst and deposits iron",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:5065b6229dc9ebc9a589f1b0b90e0d123857617bd13683c4de5781fb73fe7dae chars:88"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:68cee28c7022b6b79c97604731410828d7b1262798220ceb1876a91d121304c7 chars:85"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/catalyst/fused-cu-oxide-catalytic-oxide",
+   "target": "ex:msyn/us1844857a/species/iron-carbonyl"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/12",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:5065b6229dc9ebc9a589f1b0b90e0d123857617bd13683c4de5781fb73fe7dae chars:88"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:68cee28c7022b6b79c97604731410828d7b1262798220ceb1876a91d121304c7 chars:85"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/catalyst/fused-cu-oxide-catalytic-oxide",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/13",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "impurities of water gas to be carefully excluded for best results",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "continues '(line 30) ally present. These impurities should be carefully excluded if the best results are to be obtained.'; quote withheld: sha256:f2bd06918fc68f5cb60925020d9005f976f3af3b922968d29eaca1fbd4fd31a2 chars:71",
+      "passage": "us1844857a/p3/2",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1844857a/p3/2",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:3f0b5c1f60fe74650244881910d8139266aad25b127e7803fc3030fd51056e0c chars:49"
+     }
+    ]
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/us1844857a/species/sulfur-compounds"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/14",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "impurities of water gas to be carefully excluded for best results",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "continues '(line 30) ally present. These impurities should be carefully excluded if the best results are to be obtained.'; quote withheld: sha256:f2bd06918fc68f5cb60925020d9005f976f3af3b922968d29eaca1fbd4fd31a2 chars:71",
+      "passage": "us1844857a/p3/2",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1844857a/p3/2",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:3f0b5c1f60fe74650244881910d8139266aad25b127e7803fc3030fd51056e0c chars:49"
+     }
+    ]
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/us1844857a/species/phosphorus-compounds"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/15",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "continues '(line 30) ally present. These impurities should be carefully excluded if the best results are to be obtained.'; quote withheld: sha256:f2bd06918fc68f5cb60925020d9005f976f3af3b922968d29eaca1fbd4fd31a2 chars:71",
+      "passage": "us1844857a/p3/2",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1844857a/p3/2",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:3f0b5c1f60fe74650244881910d8139266aad25b127e7803fc3030fd51056e0c chars:49"
+     }
+    ]
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/us1844857a/species/iron-carbonyl"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/19",
+   "type": "OF_REACTION",
+   "props": {
+    "status": "asserted",
+    "role": "equilibrium computed",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1844857a/p1/3",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:e669d94305551f2c9e2dd0ce4b337c9b8da4dc2115a9cff2c0d7a31fd3ac05ce chars:24"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/analysis/equilibrium-near-atmospheric",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/2",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "precursor",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:bb1f3c563b84cd23b3e2ce13315b68a11a3a7f44321250aecfc5c90f15729a19 chars:160"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/catalyst/fused-cu-oxide-catalytic-oxide",
+   "target": "ex:msyn/us1844857a/species/catalytic-oxide"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/20",
+   "type": "OF_REACTION",
+   "props": {
+    "status": "asserted",
+    "role": "equilibrium computed",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1844857a/p1/3",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:c4931d4cd1301825d5a52203ed3e4946ebfe64ec705900a5d0423d821c5fb68f chars:51"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/analysis/equilibrium-300c-200atm",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/21",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1844857a/p1/2",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:7d0a0a62ba431899392c2ae88d956799f685a5e6817b49cc03a64b0f3cd07076 chars:109"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/equilibrium-t-p",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/22",
+   "type": "CONCLUDES",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "preceded by 'By means of calculations based on the Nernst heat' and the line number '30'; quote withheld: sha256:f60d80ba833e7bc1cdec23b06be9bfd386d827b99b8c00df3a32855832159370 chars:132",
+      "passage": "us1844857a/p1/2",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/analysis/equilibrium-near-atmospheric",
+   "target": "ex:msyn/us1844857a/claim/equilibrium-t-p"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/23",
+   "type": "CONCLUDES",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1844857a/p1/3",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:c4931d4cd1301825d5a52203ed3e4946ebfe64ec705900a5d0423d821c5fb68f chars:51"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/analysis/equilibrium-300c-200atm",
+   "target": "ex:msyn/us1844857a/claim/equilibrium-t-p"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/24",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "line number '45' printed '5 eonditions' precedes; quote withheld: sha256:6b427445557cee83e7e3733742014d53e8ce6e2c5bad9731b35964432a8a1c66 chars:119",
+      "passage": "us1844857a/p1/3",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/catalyst-and-conditions-needed",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/25",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "continues 'simultaneously and the oxide mixture reduced in hydrogen. None of these methods, however, has yielded satisfactory results.'; quote withheld: sha256:7e5d33d745032ddf61faaf185abef7307fcb39036c167f066b96e3c3bceed70a chars:58",
+      "passage": "us1844857a/p1/5",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/prior-art-shortcomings",
+   "target": "ex:msyn/us1844857a/catalyst/precipitated-cr-cu-oxide"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/26",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "continues 'simultaneously and the oxide mixture reduced in hydrogen. None of these methods, however, has yielded satisfactory results.'; quote withheld: sha256:7e5d33d745032ddf61faaf185abef7307fcb39036c167f066b96e3c3bceed70a chars:58",
+      "passage": "us1844857a/p1/5",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/prior-art-shortcomings",
+   "target": "ex:msyn/us1844857a/material/asbestos"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/27",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:bb1f3c563b84cd23b3e2ce13315b68a11a3a7f44321250aecfc5c90f15729a19 chars:160"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/fused-method",
+   "target": "ex:msyn/us1844857a/catalyst/fused-cu-oxide-catalytic-oxide"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/28",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'carson' = carbon; quote withheld: sha256:973ffe3b13f78d86ddf35977e0eac6e928a16e11754eb52a9d2fc33de356fcf6 chars:104",
+      "passage": "us1844857a/p2/2",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/selectivity",
+   "target": "ex:msyn/us1844857a/catalyst/fused-cu-oxide-catalytic-oxide"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/29",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'carson' = carbon; quote withheld: sha256:973ffe3b13f78d86ddf35977e0eac6e928a16e11754eb52a9d2fc33de356fcf6 chars:104",
+      "passage": "us1844857a/p2/2",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/selectivity",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/3",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "not_stated",
+    "role_detail": "metallic copper admixed with the metal oxide after reduction",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:32a4e58aa3836ee97de9716b57c4708f1d259107cfed90b7239290e1809d19dd chars:141"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/catalyst/fused-cu-oxide-catalytic-oxide",
+   "target": "ex:msyn/species/copper"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/30",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "continues 'ample, iron, cobalt, or nickel, etc., (particularly in the synthesis of carbon compounds other than methanol) may be melted together with one or more catalytic oxides'; quote withheld: sha256:3ca6685270d636921a4aab614ce112c85a6c7eecd1ca1324e81cd319603b2bd2 chars:71",
+      "passage": "us1844857a/p2/5",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/other-heat-conducting-metals",
+   "target": "ex:msyn/us1844857a/catalyst/fused-heat-conducting-metal"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/31",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "continues 'ample, iron, cobalt, or nickel, etc., (particularly in the synthesis of carbon compounds other than methanol) may be melted together with one or more catalytic oxides'; quote withheld: sha256:3ca6685270d636921a4aab614ce112c85a6c7eecd1ca1324e81cd319603b2bd2 chars:71",
+      "passage": "us1844857a/p2/5",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/other-heat-conducting-metals",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/32",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "continues 'ample, iron, cobalt, or nickel, etc., (particularly in the synthesis of carbon compounds other than methanol) may be melted together with one or more catalytic oxides'; quote withheld: sha256:3ca6685270d636921a4aab614ce112c85a6c7eecd1ca1324e81cd319603b2bd2 chars:71",
+      "passage": "us1844857a/p2/5",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/other-heat-conducting-metals",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/33",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "continues 'ample, iron, cobalt, or nickel, etc., (particularly in the synthesis of carbon compounds other than methanol) may be melted together with one or more catalytic oxides'; quote withheld: sha256:3ca6685270d636921a4aab614ce112c85a6c7eecd1ca1324e81cd319603b2bd2 chars:71",
+      "passage": "us1844857a/p2/5",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/other-heat-conducting-metals",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/34",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/6",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:306c6ea4bf7542aa119eced222a282592038aebd3151bbb8ad05f03cfd65e12e chars:102"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/pressure-range",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/35",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/6",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:306c6ea4bf7542aa119eced222a282592038aebd3151bbb8ad05f03cfd65e12e chars:102"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/pressure-range",
+   "target": "ex:msyn/us1844857a/catalyst/fused-cu-oxide-catalytic-oxide"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/36",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/7",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:d74b30ad8e556f3be430deab3df643b2518da37de64a3807aa42587179c4c9dd chars:100"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/recycle",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/37",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "continues 'in the gas mixture and eventually comes into contact with the catalyst'; quote withheld: sha256:4c139a80ac604c138ad876a5c59dc267ff1824f73793174c44cdda12ee5af02b chars:41",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/iron-carbonyl-harm",
+   "target": "ex:msyn/us1844857a/species/iron-carbonyl"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/38",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "continues 'in the gas mixture and eventually comes into contact with the catalyst'; quote withheld: sha256:4c139a80ac604c138ad876a5c59dc267ff1824f73793174c44cdda12ee5af02b chars:41",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/iron-carbonyl-harm",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/39",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "continues 'in the gas mixture and eventually comes into contact with the catalyst'; quote withheld: sha256:4c139a80ac604c138ad876a5c59dc267ff1824f73793174c44cdda12ee5af02b chars:41",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/iron-carbonyl-harm",
+   "target": "ex:msyn/us1844857a/catalyst/fused-cu-oxide-catalytic-oxide"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/4",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 1",
+      "passage": "us1844857a/p3/3",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:044314ad062c2f7f5722dbedd5353619d7065ef8b679c61a0aaa4af20425634e chars:40"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/catalyst/fused-heat-conducting-metal",
+   "target": "ex:msyn/us1844857a/species/catalytic-oxide"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/40",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "continues 'in the gas mixture and eventually comes into contact with the catalyst'; quote withheld: sha256:4c139a80ac604c138ad876a5c59dc267ff1824f73793174c44cdda12ee5af02b chars:41",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/iron-carbonyl-harm",
+   "target": "ex:msyn/us1844857a/reaction/iron-carbonyl-formation"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/41",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:01ef2755316c928d6205b032e79e13cadbfe2e24bc99d09394c18a18597ca51e chars:60"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/copper-lining",
+   "target": "ex:msyn/species/copper"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/42",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:01ef2755316c928d6205b032e79e13cadbfe2e24bc99d09394c18a18597ca51e chars:60"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/copper-lining",
+   "target": "ex:msyn/species/carbon"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/43",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:01ef2755316c928d6205b032e79e13cadbfe2e24bc99d09394c18a18597ca51e chars:60"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/copper-lining",
+   "target": "ex:msyn/us1844857a/species/iron-carbonyl"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/44",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "continues '(line 30) ally present. These impurities should be carefully excluded if the best results are to be obtained.'; quote withheld: sha256:f2bd06918fc68f5cb60925020d9005f976f3af3b922968d29eaca1fbd4fd31a2 chars:71",
+      "passage": "us1844857a/p3/2",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/exclude-impurities",
+   "target": "ex:msyn/us1844857a/species/sulfur-compounds"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/45",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "continues '(line 30) ally present. These impurities should be carefully excluded if the best results are to be obtained.'; quote withheld: sha256:f2bd06918fc68f5cb60925020d9005f976f3af3b922968d29eaca1fbd4fd31a2 chars:71",
+      "passage": "us1844857a/p3/2",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/exclude-impurities",
+   "target": "ex:msyn/us1844857a/species/phosphorus-compounds"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/46",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "continues '(line 30) ally present. These impurities should be carefully excluded if the best results are to be obtained.'; quote withheld: sha256:f2bd06918fc68f5cb60925020d9005f976f3af3b922968d29eaca1fbd4fd31a2 chars:71",
+      "passage": "us1844857a/p3/2",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/exclude-impurities",
+   "target": "ex:msyn/us1844857a/species/iron-carbonyl"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/5",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "precursor",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 1",
+      "passage": "us1844857a/p3/3",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:6757132335e9858a98dfc3d7f027704ffb2a9bef55da28078a16f639e1cd1942 chars:37"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/catalyst/fused-heat-conducting-metal",
+   "target": "ex:msyn/us1844857a/species/reducible-oxide-of-heat-conducting-metal"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/51",
+   "type": "ABOUT",
+   "props": {
+    "status": "hypothesized",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "continues 'of a catalyst for the methanol synthesis to its ability to dissipate heat as rapidly as it is liberated'; quote withheld: sha256:66311e1c0a5c5775a9a3fa0ad31cc9bf4f66777932c74fad63d210b06b2fab44 chars:79",
+      "passage": "us1844857a/p2/4",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/hypothesis/copper-dissipates-heat",
+   "target": "ex:msyn/species/copper"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/52",
+   "type": "ABOUT",
+   "props": {
+    "status": "hypothesized",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/5",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:d93572782f3733eedce9da5c0ec993b589d64c0414871b6248becbb717bb7ff6 chars:65"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/hypothesis/copper-dissipates-heat",
+   "target": "ex:msyn/us1844857a/catalyst/fused-cu-oxide-catalytic-oxide"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/53",
+   "type": "ABOUT",
+   "props": {
+    "status": "hypothesized",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/4",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:e91e0bd2911ac3c34de3dbef988b9e275938c89cc4e0d57e11f5a522756957a2 chars:39"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/hypothesis/narrow-catalyst-temperature",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/54",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "fraction": {
+     "status": "present",
+     "as_reported": "8-9 parts",
+     "basis": "calculated as metallic copper",
+     "lower": 8,
+     "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "1",
+     "upper": 9
+    },
+    "fraction_basis": "not_reported",
+    "role": "precursor",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "us1844857a/p2/2",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:043012d411c9dafd1d7b8f70a15c38565489125e940f18e9eba634a553e95090 chars:179"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/catalyst/example-1",
+   "target": "ex:msyn/us1844857a/species/copper-oxide"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/55",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "fraction": {
+     "status": "present",
+     "as_reported": "1-2 parts",
+     "basis": "calculated as metallic manganese",
+     "lower": 1,
+     "note": "the sentence that prints this value does not say by weight, by volume, molar or atomic (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "1",
+     "upper": 2
+    },
+    "fraction_basis": "not_reported",
+    "role": "precursor",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "us1844857a/p2/2",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:043012d411c9dafd1d7b8f70a15c38565489125e940f18e9eba634a553e95090 chars:179"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/catalyst/example-1",
+   "target": "ex:msyn/us1844857a/species/manganese-oxide"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/56",
+   "type": "HAS_FORMULATION",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "us1844857a/p2/2",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:043012d411c9dafd1d7b8f70a15c38565489125e940f18e9eba634a553e95090 chars:179"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/sample/example-1",
+   "target": "ex:msyn/us1844857a/catalyst/example-1"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/57",
+   "type": "PREPARED_BY",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "us1844857a/p2/2",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:043012d411c9dafd1d7b8f70a15c38565489125e940f18e9eba634a553e95090 chars:179"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/sample/example-1",
+   "target": "ex:msyn/us1844857a/preparation/example-1"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/58",
+   "type": "PREPARED_FROM",
+   "props": {
+    "status": "asserted",
+    "amount": {
+     "status": "present",
+     "as_reported": "8-9 parts",
+     "basis": "calculated as metallic copper",
+     "lower": 8,
+     "unit": "1",
+     "upper": 9
+    },
+    "role": "precursor",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "us1844857a/p2/2",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:043012d411c9dafd1d7b8f70a15c38565489125e940f18e9eba634a553e95090 chars:179"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/sample/example-1",
+   "target": "ex:msyn/us1844857a/species/copper-oxide"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/59",
+   "type": "PREPARED_FROM",
+   "props": {
+    "status": "asserted",
+    "amount": {
+     "status": "present",
+     "as_reported": "1-2 parts",
+     "basis": "calculated as metallic manganese",
+     "lower": 1,
+     "unit": "1",
+     "upper": 2
+    },
+    "role": "precursor",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "passage": "us1844857a/p2/2",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:043012d411c9dafd1d7b8f70a15c38565489125e940f18e9eba634a553e95090 chars:179"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/sample/example-1",
+   "target": "ex:msyn/us1844857a/species/manganese-oxide"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/6",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "precursor",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 6",
+      "passage": "us1844857a/p3/5",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:e6c161db002f64536af774d0371e1a9c6f923fca8e107d38eaef9dd24aca2474 chars:35"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/catalyst/fused-cu-mn-oxide",
+   "target": "ex:msyn/us1844857a/species/copper-oxide"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/60",
+   "type": "TREATED_BY",
+   "props": {
+    "status": "asserted",
+    "order": 1,
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2, Example I",
+      "note": "'2590—850° C.' is an OCR misreading of the reduction temperature interval; quote withheld: sha256:2a43b2ce0c5a99b1b7215f6a7b85c59fce08de0296fe1f99d40f16a72e83e465 chars:143",
+      "passage": "us1844857a/p2/2",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/sample/example-1",
+   "target": "ex:msyn/us1844857a/treatment/example-1"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/61",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 1",
+      "passage": "us1844857a/p3/2",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:3469eb7e307923bca303e6f976be6f747981798885c0c64135388e1ece679d9b chars:75"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-1",
+   "target": "ex:msyn/us1844857a/catalyst/fused-heat-conducting-metal"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/62",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 1",
+      "passage": "us1844857a/p3/2",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:3469eb7e307923bca303e6f976be6f747981798885c0c64135388e1ece679d9b chars:75"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-1",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/63",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 2",
+      "note": "claim 2 is printed '9.'; quote withheld: sha256:5a65a5d0bdfda0b4c6a4abc38893d0b85eaf52fd19a44108ad5b116494a5e33b chars:89",
+      "passage": "us1844857a/p3/3",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-2",
+   "target": "ex:msyn/us1844857a/catalyst/fused-heat-conducting-metal"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/64",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 2",
+      "note": "claim 2 is printed '9.'; quote withheld: sha256:5a65a5d0bdfda0b4c6a4abc38893d0b85eaf52fd19a44108ad5b116494a5e33b chars:89",
+      "passage": "us1844857a/p3/3",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-2",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/65",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 3",
+      "note": "claim 3 is printed '8.'; quote withheld: sha256:10941d22379a5f3507e2b95c19136ccf2e8af321be46cd162c4ac220657f836c chars:77",
+      "passage": "us1844857a/p3/4",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-3",
+   "target": "ex:msyn/us1844857a/catalyst/fused-cu-oxide-catalytic-oxide"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/66",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 3",
+      "note": "claim 3 is printed '8.'; quote withheld: sha256:10941d22379a5f3507e2b95c19136ccf2e8af321be46cd162c4ac220657f836c chars:77",
+      "passage": "us1844857a/p3/4",
+      "source": "ex:msyn/source/us1844857a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-3",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/67",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 4",
+      "passage": "us1844857a/p3/4",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:bbf2ff9c3fd543d4a8290562fecf248d48a3d33eb1fa125f4d0f7c4f1362023f chars:110"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-4",
+   "target": "ex:msyn/us1844857a/catalyst/fused-heat-conducting-metal"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/68",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 4",
+      "passage": "us1844857a/p3/4",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:bbf2ff9c3fd543d4a8290562fecf248d48a3d33eb1fa125f4d0f7c4f1362023f chars:110"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-4",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/69",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 5",
+      "passage": "us1844857a/p3/5",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:885ddcb3bce41242a10050d445f43f39c7706c27c47f5251f21eb5e8688156b5 chars:99"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-5",
+   "target": "ex:msyn/us1844857a/catalyst/fused-heat-conducting-metal"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/7",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "precursor",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 7",
+      "passage": "us1844857a/p3/6",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:20a34fe9eb3b72147e80b542b7af2eab5c21af6f026626a53f262ed46116015b chars:68"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/catalyst/fused-cu-mn-oxide",
+   "target": "ex:msyn/us1844857a/species/manganese-oxide"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/70",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 5",
+      "passage": "us1844857a/p3/5",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:885ddcb3bce41242a10050d445f43f39c7706c27c47f5251f21eb5e8688156b5 chars:99"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-5",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/71",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 6",
+      "passage": "us1844857a/p3/5",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:4065864df8826f2ea928266fdc7bb6507d212b9dea17943d3da682b7429af490 chars:87"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-6",
+   "target": "ex:msyn/us1844857a/catalyst/fused-cu-mn-oxide"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/72",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 6",
+      "passage": "us1844857a/p3/5",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:4065864df8826f2ea928266fdc7bb6507d212b9dea17943d3da682b7429af490 chars:87"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-6",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/73",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 7",
+      "passage": "us1844857a/p3/6",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:3155de1d8ed199056a849d2d84a3d11f19d74fcf8822045c9750adaeb7acc38c chars:49"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-7",
+   "target": "ex:msyn/us1844857a/catalyst/fused-cu-mn-oxide"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/74",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 7",
+      "passage": "us1844857a/p3/6",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:3155de1d8ed199056a849d2d84a3d11f19d74fcf8822045c9750adaeb7acc38c chars:49"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-7",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/75",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 8",
+      "passage": "us1844857a/p3/6",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:4ec4baecf9287ac0dbdc5a9d47bdaf03598aba8d79a18ce8436b3354fe25d39c chars:66"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-8",
+   "target": "ex:msyn/us1844857a/catalyst/fused-cu-oxide-catalytic-oxide"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/76",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, claim 8",
+      "passage": "us1844857a/p3/6",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:4ec4baecf9287ac0dbdc5a9d47bdaf03598aba8d79a18ce8436b3354fe25d39c chars:66"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/claim/patent-claim-8",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/8",
+   "type": "COMPARED_WITH",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "continues 'duction of methanol'; quote withheld: sha256:508dba3d516d1f71bc12944235e2d8393df32f99bf8a6c29bdbde7db5d60cb4f chars:57",
+      "passage": "us1844857a/p1/6",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:eca8869c33e6c6134447f001a8e4cf5baa28dc37f58a5060daea9a9f81b152d0 chars:104"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/catalyst/fused-cu-oxide-catalytic-oxide",
+   "target": "ex:msyn/us1844857a/catalyst/precipitated-cr-cu-oxide"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/9",
+   "type": "CATALYZES",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1844857a/p2/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:32a4e58aa3836ee97de9716b57c4708f1d259107cfed90b7239290e1809d19dd chars:141"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1844857a/catalyst/fused-cu-oxide-catalytic-oxide",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1844857a/material/asbestos/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/material/asbestos",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/preparation/example-1/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, Example I"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/preparation/example-1",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/reaction/iron-carbonyl-formation/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/reaction/iron-carbonyl-formation",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/sample/example-1/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, Example I"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/sample/example-1",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/species/catalytic-oxide/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2",
+     "p. 3, claim 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/species/catalytic-oxide",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/species/copper-oxide/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/species/copper-oxide",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/species/iron-carbonyl/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/species/iron-carbonyl",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/species/manganese-oxide/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, Example I"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/species/manganese-oxide",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/species/phosphorus-compounds/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/species/phosphorus-compounds",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/species/reducible-oxide-of-heat-conducting-metal/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3, claim 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/species/reducible-oxide-of-heat-conducting-metal",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/species/sulfur-compounds/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/species/sulfur-compounds",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/us1844857a/treatment/example-1/reported-in/us1844857a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2, Example I"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1844857a/treatment/example-1",
+   "target": "ex:msyn/source/us1844857a"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50582a048/link/1",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "phase": "gas",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/co"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50582a048/link/2",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 2,
+    "phase": "gas",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/h2"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50582a048/link/3",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "phase": "gas",
+    "role": "product",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/ch3oh"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.31.45/link/1",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 2,
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/h2"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.31.45/link/2",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/co"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.31.45/link/3",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "role": "product",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/ch3oh"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.37.1817/link/141",
+   "type": "PROCEEDS_VIA",
+   "props": {
+    "status": "hypothesized",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/hcho"
+  },
+  {
+   "id": "ex:msyn/us1569775a/link/29",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent requires complete exclusion of iron from the contact space, the contact mass and the gas; it does not name the effect of iron on the catalyst",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1608643a/link/34",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "poison",
+    "note": "stated with the prior literature; iron in some forms forms a volatile carbonyl compound",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1608643a/link/41",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "ferric hydroxide by itself (per se)",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/feoh3"
+  },
+  {
+   "id": "ex:msyn/us1609593a/link/30",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "poison",
+    "note": "the patent's own statement of the normal effect of iron in a methanol catalyst; its catalyst is said to avoid this",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625924a/link/14",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625924a/link/15",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1625924a/link/16",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1625927a/link/43",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625927a/link/44",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1625927a/link/45",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1625928a/link/23",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625928a/link/24",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1625928a/link/25",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1695447a/link/84",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "disputed",
+    "inhibition_kind": "poison",
+    "note": "the literature's statement; the patent shows suitably reduced nickel to be a methanol catalyst",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1738989a/link/41",
+   "type": "PROCEEDS_VIA",
+   "props": {
+    "status": "hypothesized",
+    "note": "proposed ('probably') in this patent",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/hcho"
+  },
+  {
+   "id": "ex:msyn/us1844129a/link/13",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1844129a/link/14",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1844129a/link/15",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/16",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:68cee28c7022b6b79c97604731410828d7b1262798220ceb1876a91d121304c7 chars:85"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "continues '(line 10) by French Patents Nos. 355,820 and 356,471) to bring about the complete reduction of carbon monoxide to methane'; quote withheld: sha256:20f0a45051b2622b0d62b32c33e9fb08c8fed6bd5555d08be0601db14efadf84 chars:54",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:870b9de08eb0717192f213e3be3183f6b054622172c4449926864a50f678ed25 chars:58"
+     }
+    ]
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/17",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:68cee28c7022b6b79c97604731410828d7b1262798220ceb1876a91d121304c7 chars:85"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "continues '(line 10) by French Patents Nos. 355,820 and 356,471) to bring about the complete reduction of carbon monoxide to methane'; quote withheld: sha256:20f0a45051b2622b0d62b32c33e9fb08c8fed6bd5555d08be0601db14efadf84 chars:54",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:870b9de08eb0717192f213e3be3183f6b054622172c4449926864a50f678ed25 chars:58"
+     }
+    ]
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/18",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:68cee28c7022b6b79c97604731410828d7b1262798220ceb1876a91d121304c7 chars:85"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "continues '(line 10) by French Patents Nos. 355,820 and 356,471) to bring about the complete reduction of carbon monoxide to methane'; quote withheld: sha256:20f0a45051b2622b0d62b32c33e9fb08c8fed6bd5555d08be0601db14efadf84 chars:54",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1844857a/p3/1",
+      "source": "ex:msyn/source/us1844857a",
+      "note": "quote withheld: sha256:870b9de08eb0717192f213e3be3183f6b054622172c4449926864a50f678ed25 chars:58"
+     }
+    ]
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  }
+ ]
+}

@@ -1,0 +1,5160 @@
+{
+ "directed": true,
+ "graph": {
+  "data_status": "research_data",
+  "description": "Research data of lab:project/my-project: records added by scale add-source (data files, publications, graphs), each with its evidence.",
+  "follows_domains": [
+   "catalysis"
+  ],
+  "graph_id": "lab:graph/graph",
+  "schema": "scale-catal",
+  "schema_version": "0.8.4",
+  "stewardship": {
+   "access": "public",
+   "contributed_by": [
+    "lab:org/my-lab"
+   ],
+   "project": "lab:project/my-project"
+  },
+  "title": "methanol-synthesis-pre1966_v1.1.0"
+ },
+ "multigraph": true,
+ "nodes": [
+  {
+   "id": "ex:msyn/source/us1908696a",
+   "label": "Source",
+   "props": {
+    "name": "Catalyst for methanol manufacture and method of producing same",
+    "kind": "patent",
+    "date_basis": "granted",
+    "description": "Published 1933-05-16 (grant date printed on the patent (agrees with the USPTO issue-year table)); in scope: before the 1966-01-01 cutoff. Text: 3 pages ocr (tesseract 5.5.3 (eng, 300 dpi, 2 columns)). Text not redistributed.",
+    "identifiers": {
+     "patent": "US1908696A"
+    },
+    "licence": "US patent; not subject to copyright",
+    "origin": "curated",
+    "published_on": "1933-05-16",
+    "stewardship": {
+     "access": "public",
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "note": "bibliographic record",
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "title": "Catalyst for methanol manufacture and method of producing same",
+    "url": "https://patents.google.com/patent/US1908696A",
+    "year": 1933
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/catalyst/zn-cu-naoh",
+   "label": "Catalyst",
+   "props": {
+    "name": "Zn-Cu catalyst precipitated with sodium hydroxide",
+    "catalyst_family": "mixed_oxide",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'owever' = 'However'; quote withheld: sha256:05763c1c0c456ec3fd84b58d86eb111b783ca29733cbc4c0bc447de7e6c33fcb chars:71",
+      "passage": "us1908696a/p2/5",
+      "source": "ex:msyn/source/us1908696a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:3264197774ec95f0b4db5b446b0901e1906e64d5063e55fc79318fd0ffdf12b5 chars:126"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:e7b14ef5b4aeccdceacb0501b6daa716e062b1735ab89c4821f99de4a04cf4fe chars:193"
+     }
+    ],
+    "generality": "particular",
+    "note": "precipitated from the same zinc-copper nitrate solution as the preferred catalyst",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/catalyst/zn-cu-nh4oh",
+   "label": "Catalyst",
+   "props": {
+    "name": "Zn-Cu catalyst precipitated with ammonium hydroxide",
+    "catalyst_family": "mixed_oxide",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/7",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:027e79ab3cafb271e3c45b9332bb74e2e63d750bb6637884be1c63e981a32e7c chars:133"
+     }
+    ],
+    "generality": "kind",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/catalyst/zn5-cu1-carbonate",
+   "label": "Catalyst",
+   "props": {
+    "name": "Zn 5 : Cu 1 (by weight), carbonate-precipitated and reduced (preferred method)",
+    "catalyst_family": "mixed_oxide",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'‘ive' = 'Five'; '60' is a line number; quote withheld: sha256:cad67d5665a5ae758bac9063fb3682a20a5815d898f3b671efedc914462addb0 chars:218",
+      "passage": "us1908696a/p1/5",
+      "source": "ex:msyn/source/us1908696a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1908696a/p1/5",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:612b45d9bb4d1486bad54a1e0770b22dab9d236db63c7c52d8c4d27a5de7756e chars:179"
+     }
+    ],
+    "generality": "particular",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/catalyst/zno-cu-kind",
+   "label": "Catalyst",
+   "props": {
+    "name": "zinc oxide - free copper catalyst, Zn:Cu at least 2:1 atomic",
+    "catalyst_family": "mixed_oxide",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1908696a/p3/1",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:b05b9c48fcd1a494c1c79aa47e97283a18f0e586b015cab7ff339bbd3b309b38 chars:140"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/3",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:64dfbfd7311d353f7c00929d2d5c864a52f434a903cc4c09eeaa43a91f334e68 chars:249"
+     }
+    ],
+    "generality": "kind",
+    "properties": {
+     "zn_cu_atomic_ratio_min": {
+      "status": "present",
+      "as_reported": "at least two atoms of zinc to one atom of copper",
+      "bound": "lower",
+      "note": "claim 4; preferably at least four to one",
+      "unit": "1",
+      "value": 2
+     },
+     "zn_cu_atomic_ratio_preferred_min": {
+      "status": "present",
+      "as_reported": "at least four to one",
+      "bound": "lower",
+      "unit": "1",
+      "value": 4
+     }
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/active-at-200c",
+   "label": "Claim",
+   "props": {
+    "name": "catalyst active from 200 °C",
+    "claim_kind": "finding",
+    "claim_status": "supported",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'go' = 'so'; 'pewnds per 16 59. in.' = 'pounds per sq. in.' (16 is a line number); quote withheld: sha256:14dd0401c7de27f3018180df7bb47eeb782894f372cf3e4c44346c48f34a6043 chars:157",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ],
+    "inference_type": "interventional",
+    "statement": "The catalyst is so active that it produces methanol in appreciable quantities at temperatures as low as 200° C. at 2600 pounds per sq. in. with about 2:1 hydrogen to carbon monoxide.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/avoid-sulphur-halides",
+   "label": "Claim",
+   "props": {
+    "name": "avoid sulphur and halides",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/7",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:42e05a9ab2b7ed3361dbe43d3665ef7fb08b00c4a8129ea2c14f326ac5609258 chars:172"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/8",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:dbcfd8cd235e9c936b154ad9b1279efc97f09081575daed99e58427d04e4a22d chars:188"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Impurities with a deleterious effect must be avoided, in particular sulphur and the halides; the catalysts described are halide-free, simply and cheaply produced and retain their catalytic qualities for a long time.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/copper-activity-vs-life",
+   "label": "Claim",
+   "props": {
+    "name": "more copper: more activity, shorter life",
+    "claim_kind": "comparison",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/8",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:e4fcef149dc6a6fc236f527f90d97c9222400e716b842471423ea0e8a1557570 chars:206"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/9",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:4c0c36603674e88123b73e3445faf0f89bc073925f168be6f8c4e200ceb2c2d3 chars:88"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Lessening the zinc and increasing the copper raises activity: 4:1, 3:1, 2:1 and 1:1 ratios give larger yields at lower temperatures than a 5:1 ratio; but the higher the copper percentage the shorter the life or stability, so a high zinc atomic per cent is desirable even at some loss in activity.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/large-excess-zinc",
+   "label": "Claim",
+   "props": {
+    "name": "large excess of zinc; Zn:Cu at least 4:1 preferred",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/3",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:64dfbfd7311d353f7c00929d2d5c864a52f434a903cc4c09eeaa43a91f334e68 chars:249"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The composition can be varied widely, but a large excess of zinc is important: preferably the zinc to copper atomic ratio is at least four to one; it may be reduced to two to one or lower with less satisfactory results.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/operating-conditions",
+   "label": "Claim",
+   "props": {
+    "name": "high pressure, moderately high temperature",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "continues on p. 2; quote withheld: sha256:d8aa887f80a3e721d4eaaa475f55f2dadd10acefb06d8c5105cbeaa3341d9941 chars:31",
+      "passage": "us1908696a/p1/7",
+      "source": "ex:msyn/source/us1908696a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/1",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:e9780ebce5fbedf2abfacd573e47b79a7ccb0b93db5e2daeadd2fcf746383c2b chars:173"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The ranges of speed, temperature and pressure known in the art are suitable; high pressures are preferred, while the temperatures need be only moderately high.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/patent-claim-1",
+   "label": "Claim",
+   "props": {
+    "name": "claim 1: reducing Cu and Zn carbonates (Zn:Cu at least 2:1) in heated reducing gas",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1908696a/p3/1",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:03ffc1ccafe89ffbc0e1890edfcb0583046090e9840384cbc96c291d2df06d98 chars:181"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1908696a/p3/1",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:437019c69fa1cbb9da0dae723b11a0214389a1c6fd71a5ce69799520a196bf84 chars:113"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Method of producing a stable highly active copper zinc oxide catalyst: reducing copper carbonate admixed with zinc carbonate, at least two atoms of zinc to one of copper, in a heated reducing gas, giving zinc oxide and stable purplish free copper.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/patent-claim-2",
+   "label": "Claim",
+   "props": {
+    "name": "claim 2: at least four atoms of zinc per copper",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "'9.' = '2.'; quote withheld: sha256:3497da46739f8874ff68d206e2bdfa244858b98003ad5edbbc557b4e3527ba68 chars:98",
+      "passage": "us1908696a/p3/1",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The method of claim 1 with zinc in the proportion of at least four atoms to one of copper.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/patent-claim-3",
+   "label": "Claim",
+   "props": {
+    "name": "claim 3: freshly prepared carbonates",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1908696a/p3/1",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:5f0815656a2276048f7b719cd523cfdf24a3ac66689f080723c2a36cd320dfa2 chars:68"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The method of claim 1 in which the carbonates are freshly prepared.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/patent-claim-4",
+   "label": "Claim",
+   "props": {
+    "name": "claim 4: zinc oxide and purplish free copper, Zn:Cu at least 2:1",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1908696a/p3/1",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:b05b9c48fcd1a494c1c79aa47e97283a18f0e586b015cab7ff339bbd3b309b38 chars:140"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "A stable highly active copper zinc oxide catalyst comprising zinc oxide and purplish free copper, at least two atoms of zinc to one atom of copper.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/patent-claim-5",
+   "label": "Claim",
+   "props": {
+    "name": "claim 5: at least four atoms of zinc per copper",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1908696a/p3/1",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:ab86dfed6ceca47ba66ecaef753004fa47993e1c543f447f554c38b2a832a615 chars:88"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The catalyst of claim 4 with at least four atoms of zinc to each atom of copper.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/patent-claim-6",
+   "label": "Claim",
+   "props": {
+    "name": "claim 6: form from reduction of carbonates in heated reducing gas",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1908696a/p3/2",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:eb5c07604cc3e750287da2d716b2130d053ce1f07d1c9a35607ae32916233075 chars:132"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The catalyst of claim 4 in the form resulting from the reduction of zinc and copper carbonates in a heated reducing gas.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/precipitant-effect",
+   "label": "Claim",
+   "props": {
+    "name": "alkali carbonate best; NaOH reasonably active; NH4OH decidedly less active",
+    "claim_kind": "comparison",
+    "claim_status": "supported",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/5",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:b2809f7dca328bed1170b792aed0237ef898ecf451c6585461b5087848bd6c14 chars:105"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'owever' = 'However'; quote withheld: sha256:05763c1c0c456ec3fd84b58d86eb111b783ca29733cbc4c0bc447de7e6c33fcb chars:71",
+      "passage": "us1908696a/p2/5",
+      "source": "ex:msyn/source/us1908696a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/7",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:027e79ab3cafb271e3c45b9332bb74e2e63d750bb6637884be1c63e981a32e7c chars:133"
+     }
+    ],
+    "inference_type": "interventional",
+    "statement": "The best results are obtained by precipitating with an alkali metal carbonate; precipitation with sodium or potassium hydroxide gives a reasonably active catalyst, with ammonium hydroxide a decidedly less active one.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/precipitation-reasons",
+   "label": "Claim",
+   "props": {
+    "name": "precipitation for purity and form; joint precipitation perhaps not essential",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/4",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:e78fc8c1f96fc39fec74ce9d9ddae42981206f649c772eea7815a0f4cba9de03 chars:185"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/4",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:6b5cf77237a362a2cbb6e4ed0c9fa7eaf93fb8055fcb51d274a1f4943ff964ba chars:134"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "The initial compounds are made by precipitation from solutions to insure purity and the desired form of the catalyst; joint precipitation gives an intimately commingled mixture but is perhaps not absolutely essential.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/treated-structure",
+   "label": "Claim",
+   "props": {
+    "name": "treated zinc oxide well structured; copper stable in air",
+    "claim_kind": "structure_property",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1908696a/p1/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:76265b084b8134d8fb9193b0674cd6d051e6db6542865c088c4b3ffc88dc0bdd chars:109"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'deteriovate' = 'deteriorate'; quote withheld: sha256:f5e612a718895ea5c44ffc42e212643ea963f0f29dad5f3214cf433a45ba4f5f chars:71",
+      "passage": "us1908696a/p1/7",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "After the treatment the zinc oxide has a physical structure well adapted to the purpose of the catalyst, and the copper produced does not deteriorate if exposed to air.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/zno-cu-effective",
+   "label": "Claim",
+   "props": {
+    "name": "zinc oxide - copper mixtures as highly effective contact body",
+    "claim_kind": "generalization",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1908696a/p1/4",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:b4829dfa0caf6af59f7a9b1fc2e1b1f8c9cc43827ad77a1c9e499161cc60503d chars:114"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1908696a/p1/3",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:51e847780d5538451f4e825d712879edc9160f0df4658b412cab424e34f258ea chars:139"
+     }
+    ],
+    "inference_type": "not_stated",
+    "statement": "Mixtures of zinc oxide and copper can be prepared in a state giving a highly effective contact body for the reaction of carbon oxides and hydrogen; the physical condition as well as the composition of the materials is a most important factor.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/feed/h2-carbon-oxide-2-1",
+   "label": "Feed",
+   "props": {
+    "name": "H2 2 parts : carbon oxide 1 part by volume",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'pla in:' = 'placed in a'; quote withheld: sha256:cdf8f55cbfb3190d383ea6aa7e7ec995f3795bc976db1ce80b08d5ebf8fc0737 chars:195",
+      "passage": "us1908696a/p2/3",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ],
+    "generality": "particular",
+    "ratios": {
+     "h2_carbon_oxide_ratio": {
+      "status": "present",
+      "as_reported": "two parts by volume of hydrogen and one of carbon oxide",
+      "basis": "volume",
+      "unit": "1",
+      "value": 2
+     }
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/feed/h2-co-2-1",
+   "label": "Feed",
+   "props": {
+    "name": "H2 2 parts : CO 1 part by volume",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:d002cfd90ee441152f32dc22c204106350b5ca84ff7aef2e888a6ce330859f91 chars:190"
+     }
+    ],
+    "generality": "particular",
+    "ratios": {
+     "h2_co_ratio": {
+      "status": "present",
+      "as_reported": "two parts by volume of hydrogen % and one of CO",
+      "basis": "volume",
+      "unit": "1",
+      "value": 2
+     }
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/feed/h2-co-2-1-approx",
+   "label": "Feed",
+   "props": {
+    "name": "H2:CO approximately 2:1 by volume",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'parte' = 'parts', 'hydregen' = 'hydrogen'; quote withheld: sha256:1553139609e230d98382e227de486a4dbb6e74f782a29b70b22f5f88ed6f9bca chars:96",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ],
+    "generality": "particular",
+    "ratios": {
+     "h2_co_ratio": {
+      "status": "present",
+      "as_reported": "ap- _ proximately two. parte: of hydregen to one _ part of carbon monoxide by volume",
+      "basis": "volume",
+      "qualifier": "approximate",
+      "unit": "1",
+      "value": 2
+     }
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/hypothesis/purple-copper-active",
+   "label": "Hypothesis",
+   "props": {
+    "name": "purple colour marks very active copper",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1908696a/p1/7",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:8cb5f2be2ff1e0cbd1e6f894f37f4e16f5257594608ad946380b8a47bd334b7e chars:176"
+     }
+    ],
+    "hypothesis_kind": "descriptive",
+    "hypothesis_status": "proposed",
+    "statement": "The deep purple or dark reddish purple colour of the copper particles after the treatment is apparently characteristic of a very active condition of the copper for catalysis.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/hypothesis/reduction-effect",
+   "label": "Hypothesis",
+   "props": {
+    "name": "reduction gives fine copper dispersed in zinc oxide",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1908696a/p1/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:83ae38e67c815c73d8f80f2a18dd49bc70192bb7d8405b7e3ac4fb4f241aaf46 chars:213"
+     }
+    ],
+    "hypothesis_kind": "mechanistic",
+    "hypothesis_status": "proposed",
+    "statement": "The reducing treatment probably decomposes the carbonates (or reduces them to oxides) and reduces the copper oxide to metallic copper, present as very fine particles dispersed throughout the zinc oxide.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/preparation/carbonate-coprecipitation",
+   "label": "Preparation",
+   "props": {
+    "name": "co-precipitation of zinc and copper carbonates with sodium carbonate",
+    "conditions": {
+     "metal_concentration": {
+      "status": "present",
+      "as_reported": "approximately 15 60 grams of the total metal per liter",
+      "note": "'60' is a line number",
+      "qualifier": "approximate",
+      "unit": "g/L",
+      "value": 15
+     }
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'‘ive' = 'Five'; '60' is a line number; quote withheld: sha256:cad67d5665a5ae758bac9063fb3682a20a5815d898f3b671efedc914462addb0 chars:218",
+      "passage": "us1908696a/p1/5",
+      "source": "ex:msyn/source/us1908696a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1908696a/p1/5",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:612b45d9bb4d1486bad54a1e0770b22dab9d236db63c7c52d8c4d27a5de7756e chars:179"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'oranules' = 'granules'; quote withheld: sha256:008d62b4f4457a1500912d644a9516e0e519a46006ca9724e463e770a3e5d0d8 chars:119",
+      "passage": "us1908696a/p1/5",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ],
+    "method": "co-precipitation of zinc and copper carbonates from the nitrate solution with saturated sodium carbonate; washing, filtering, pressing, drying, granulating",
+    "procedure_status": "completed",
+    "steps": [
+     "five parts by weight of zinc and one part by weight of copper (or chemical equivalents) are converted into nitrates and dissolved in water to about 15 grams of total metal per liter",
+     "the solution is treated at room temperature or higher with a saturated solution of sodium carbonate, precipitating the zinc and copper carbonates together",
+     "the precipitate is washed free of nitrates, filtered, pressed in a hydraulic press, dried and broken into granules"
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/preparation/naoh-precipitation",
+   "label": "Preparation",
+   "props": {
+    "name": "precipitation with sodium hydroxide",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:3264197774ec95f0b4db5b446b0901e1906e64d5063e55fc79318fd0ffdf12b5 chars:126"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:e7b14ef5b4aeccdceacb0501b6daa716e062b1735ab89c4821f99de4a04cf4fe chars:193"
+     }
+    ],
+    "method": "precipitation of zinc and copper compounds from the nitrate solution with sodium hydroxide; washing, drying, granulating",
+    "procedure_status": "completed",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/preparation/nh4oh-precipitation",
+   "label": "Preparation",
+   "props": {
+    "name": "precipitation with ammonium hydroxide",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/7",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:027e79ab3cafb271e3c45b9332bb74e2e63d750bb6637884be1c63e981a32e7c chars:133"
+     }
+    ],
+    "method": "precipitation of the metals from the solution of soluble salts with ammonium hydroxide",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/reactor/copper-lined-steel-bomb",
+   "label": "Reactor",
+   "props": {
+    "name": "copper-lined steel bomb",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'pla in:' = 'placed in a'; quote withheld: sha256:cdf8f55cbfb3190d383ea6aa7e7ec995f3795bc976db1ce80b08d5ebf8fc0737 chars:195",
+      "passage": "us1908696a/p2/3",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ],
+    "note": "gas flows through at a stated space velocity",
+    "reactor_kind": "flow",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/sample/zn-cu-naoh",
+   "label": "CatalystSample",
+   "props": {
+    "name": "granules of the NaOH-precipitated catalyst",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:e7b14ef5b4aeccdceacb0501b6daa716e062b1735ab89c4821f99de4a04cf4fe chars:193"
+     }
+    ],
+    "preparation_status": "prepared",
+    "sample_kind": "granules",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/sample/zn-cu-nh4oh",
+   "label": "CatalystSample",
+   "props": {
+    "name": "NH4OH-precipitated catalyst",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/7",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:027e79ab3cafb271e3c45b9332bb74e2e63d750bb6637884be1c63e981a32e7c chars:133"
+     }
+    ],
+    "preparation_status": "not_reported",
+    "sample_kind": "batch",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/sample/zn5-cu1-carbonate",
+   "label": "CatalystSample",
+   "props": {
+    "name": "granules of the preferred Zn-Cu catalyst",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'oranules' = 'granules'; quote withheld: sha256:008d62b4f4457a1500912d644a9516e0e519a46006ca9724e463e770a3e5d0d8 chars:119",
+      "passage": "us1908696a/p1/5",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ],
+    "preparation_status": "prepared",
+    "sample_kind": "granules",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/species/halides",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "the halides (class)",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/7",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:42e05a9ab2b7ed3361dbe43d3665ef7fb08b00c4a8129ea2c14f326ac5609258 chars:172"
+     }
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/test/200c",
+   "label": "CatalyticTest",
+   "props": {
+    "name": "preferred catalyst at 200 °C, 2600 lb/sq in",
+    "driving_forces": [
+     "thermo"
+    ],
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'go' = 'so'; 'pewnds per 16 59. in.' = 'pounds per sq. in.' (16 is a line number); quote withheld: sha256:14dd0401c7de27f3018180df7bb47eeb782894f372cf3e4c44346c48f34a6043 chars:157",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'parte' = 'parts', 'hydregen' = 'hydrogen'; quote withheld: sha256:1553139609e230d98382e227de486a4dbb6e74f782a29b70b22f5f88ed6f9bca chars:96",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a"
+     },
+     {
+      "kind": "text",
+      "agreement": "agree",
+      "locator": "p. 2, col. 1, lines 9-12",
+      "reading": "vision_ocr",
+      "region": [
+       0.17,
+       0.198,
+       0.56,
+       0.227
+      ],
+      "source": "ex:msyn/source/us1908696a",
+      "note": "transcription withheld: sha256:0c1fbee89befc11397102d3eaf7b37e353830d180be69cccc0731500126e83ac chars:70"
+     }
+    ],
+    "experiment_kind": "physical",
+    "experiment_status": "completed",
+    "note": "methanol produced in appreciable quantities; no figure given",
+    "pressure": {
+     "status": "present",
+     "as_reported": "2600 pounds per sq. in.",
+     "note": "read from the page image (OCR 'pewnds per 16 59. in.'); re-curation 2026-09-29; the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "lb/in2",
+     "value": 2600
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "temperature": {
+     "status": "present",
+     "as_reported": "as low as 200° C.",
+     "unit": "°C",
+     "value": 200
+    },
+    "temperature_measured_at": "not_reported",
+    "test_kind": "activity"
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/test/250c-sv10000",
+   "label": "CatalyticTest",
+   "props": {
+    "name": "preferred catalyst at 250 °C, space velocity approx. 10,000",
+    "conversion": {
+     "status": "present",
+     "as_reported": "about 60% of the car- bon monoxide is.converted to methanol",
+     "basis": "carbon monoxide to methanol",
+     "note": "target co: the species this conversion counts, as its basis names it (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "qualifier": "approximate",
+     "target": "ex:msyn/species/co",
+     "unit": "%",
+     "value": 60
+    },
+    "driving_forces": [
+     "thermo"
+    ],
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:6c1c019366b0eb0f7c8dafc71e25027fbcd71c0dbc244b3cf59a0c5edbfd846c chars:142"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'go' = 'so'; 'pewnds per 16 59. in.' = 'pounds per sq. in.' (16 is a line number); quote withheld: sha256:14dd0401c7de27f3018180df7bb47eeb782894f372cf3e4c44346c48f34a6043 chars:157",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'parte' = 'parts', 'hydregen' = 'hydrogen'; quote withheld: sha256:1553139609e230d98382e227de486a4dbb6e74f782a29b70b22f5f88ed6f9bca chars:96",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a"
+     },
+     {
+      "kind": "text",
+      "agreement": "agree",
+      "locator": "p. 2, col. 1, lines 9-12",
+      "reading": "vision_ocr",
+      "region": [
+       0.17,
+       0.198,
+       0.56,
+       0.227
+      ],
+      "source": "ex:msyn/source/us1908696a",
+      "note": "transcription withheld: sha256:0c1fbee89befc11397102d3eaf7b37e353830d180be69cccc0731500126e83ac chars:70"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "the source's definition of its space velocity; quote withheld: sha256:2f89a8d200199d8bd2b7af79e47b1522464cb24052e07f8068d9ee3e6c4c7f79 chars:98",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ],
+    "experiment_kind": "physical",
+    "experiment_status": "completed",
+    "pressure": {
+     "status": "present",
+     "as_reported": "2600 pounds per sq. in.",
+     "note": "'under the conditions just stated'; read from the page image (OCR 'pewnds per 16 59. in.'); the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "lb/in2",
+     "value": 2600
+    },
+    "space_velocity": {
+     "status": "present",
+     "as_reported": "approximately 10,000",
+     "basis": "gas hourly space velocity: volumes of gas measured at standard conditions entering per hour per volume of catalyst, as the source defines it",
+     "note": "no unit printed here; space velocity basis and gas reference from the source's definition on p. 2 (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "qualifier": "approximate",
+     "unit": "not stated",
+     "value": 10000
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "temperature": {
+     "status": "present",
+     "as_reported": "250° C.",
+     "unit": "°C",
+     "value": 250
+    },
+    "temperature_measured_at": "not_reported",
+    "test_kind": "activity"
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/test/250c-sv100600",
+   "label": "CatalyticTest",
+   "props": {
+    "name": "preferred catalyst at about 250 °C, space velocity approx. 100,000",
+    "driving_forces": [
+     "thermo"
+    ],
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'gais' = 'gals'; '*0' is a line number; quote withheld: sha256:1a58f926a9da671f7eaf1b019595797b42d4e4d1a71993bc5a5365ce656d4398 chars:188",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'parte' = 'parts', 'hydregen' = 'hydrogen'; quote withheld: sha256:1553139609e230d98382e227de486a4dbb6e74f782a29b70b22f5f88ed6f9bca chars:96",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a"
+     },
+     {
+      "kind": "text",
+      "agreement": "partial",
+      "locator": "p. 2, col. 1, line 17",
+      "reading": "vision_ocr",
+      "region": [
+       0.17,
+       0.294,
+       0.56,
+       0.307
+      ],
+      "source": "ex:msyn/source/us1908696a",
+      "note": "transcription withheld: sha256:23c9af0df41424234884ca2652ca38e0b1be78205f28b9f4042fd00af4332d52 chars:39; second_reading withheld: sha256:73e432511e80930bbfda839a7271898752af83bf181bb8c78019839dc0a58b55 chars:362"
+     },
+     {
+      "kind": "text",
+      "agreement": "agree",
+      "locator": "p. 2, col. 1, lines 18-23",
+      "reading": "vision_ocr",
+      "region": [
+       0.17,
+       0.305,
+       0.56,
+       0.372
+      ],
+      "source": "ex:msyn/source/us1908696a",
+      "note": "transcription withheld: sha256:88b010bbacfa68ec6945b9538395140e03a973cdf8541ad666949e07ad5e392f chars:157"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "the source's definition of its space velocity; quote withheld: sha256:2f89a8d200199d8bd2b7af79e47b1522464cb24052e07f8068d9ee3e6c4c7f79 chars:98",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ],
+    "experiment_kind": "physical",
+    "experiment_status": "completed",
+    "pressure": {
+     "status": "present",
+     "as_reported": "2600 pounds per sq. in. pressure",
+     "note": "unit read from the page image (cut off in OCR text); the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "lb/in2",
+     "value": 2600
+    },
+    "space_time_yield": {
+     "status": "present",
+     "as_reported": "about 2270 gals. of methanol per 24 hrs. per cu. ft. of catalyst space",
+     "basis": "methanol",
+     "note": "as_reported from the page image; value 2270 confirmed",
+     "qualifier": "approximate",
+     "unit": "gal/(24 h·ft3 catalyst space)",
+     "value": 2270
+    },
+    "space_velocity": {
+     "status": "present",
+     "as_reported": "approximately 10?,?00",
+     "basis": "gas hourly space velocity: volumes of gas measured at standard conditions entering per hour per volume of catalyst, as the source defines it",
+     "note": "the third and fourth digits are over-inked (each 0 or 6): the first reading had 100,000, an independent second reading could not decide, and the OCR text has 100,600 or 106,600; no number is recorded; space velocity basis and gas reference from the source's definition on p. 2 (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "text_value": "approximately 10?,?00"
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "temperature": {
+     "status": "present",
+     "as_reported": "about:250° C.",
+     "qualifier": "approximate",
+     "unit": "°C",
+     "value": 250
+    },
+    "temperature_measured_at": "not_reported",
+    "test_kind": "activity"
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/test/300c-sv31700",
+   "label": "CatalyticTest",
+   "props": {
+    "name": "preferred catalyst in copper-lined bomb, 300°, SV 31,700",
+    "conversion": {
+     "status": "present",
+     "as_reported": "about 33.7% - of the CO to methanol",
+     "basis": "CO to methanol",
+     "note": "target co: the species this conversion counts, as its basis names it (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "qualifier": "approximate",
+     "target": "ex:msyn/species/co",
+     "unit": "%",
+     "value": 33.7
+    },
+    "driving_forces": [
+     "thermo"
+    ],
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'pla in:' = 'placed in a'; quote withheld: sha256:cdf8f55cbfb3190d383ea6aa7e7ec995f3795bc976db1ce80b08d5ebf8fc0737 chars:195",
+      "passage": "us1908696a/p2/3",
+      "source": "ex:msyn/source/us1908696a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/3",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:355ad3e157dc7c63aecb837808e3c59c3d77a70a4b1a7345282721b86691faff chars:153"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/3",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:9193e0855607c524b8a371d6430697b91e873c2e4d2c1226ccc3ae7c96900874 chars:83"
+     },
+     {
+      "kind": "text",
+      "agreement": "agree",
+      "locator": "p. 2, col. 1, lines 28-31",
+      "reading": "vision_ocr",
+      "region": [
+       0.17,
+       0.425,
+       0.56,
+       0.475
+      ],
+      "source": "ex:msyn/source/us1908696a",
+      "note": "transcription withheld: sha256:53e6e4dc58b0505de9171b819280ff26b4c577630852e6602ddaef757fc1b7e2 chars:147"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "the source's definition of its space velocity; quote withheld: sha256:2f89a8d200199d8bd2b7af79e47b1522464cb24052e07f8068d9ee3e6c4c7f79 chars:98",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ],
+    "experiment_kind": "physical",
+    "experiment_status": "completed",
+    "pressure": {
+     "status": "present",
+     "as_reported": "2600 pounds per sq. in.",
+     "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "lb/in2",
+     "value": 2600
+    },
+    "space_time_yield": {
+     "status": "present",
+     "as_reported": "1054 gallons per 24 hours, per cubic foot of catalyst space",
+     "basis": "methanol (S. T. Y.)",
+     "unit": "gal/(24 h·ft3 catalyst space)",
+     "value": 1054
+    },
+    "space_velocity": {
+     "status": "present",
+     "as_reported": "31,700 (‘volumes of gas measured at standard conditions entering per hour per volume of catalyst)",
+     "basis": "gas hourly space velocity: volumes of gas measured at standard conditions entering per hour per volume of catalyst, as the source defines it",
+     "note": "gas volumes at standard conditions; space velocity basis and gas reference from the source's definition on p. 2 (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "vol/(h·vol catalyst)",
+     "value": 31700
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "temperature": {
+     "status": "present",
+     "as_reported": "300° C.",
+     "note": "the page image shows '300° C.' ('C.' begins the next line, dropped by OCR); earlier note said printed without 'C.'",
+     "unit": "°C",
+     "value": 300
+    },
+    "temperature_measured_at": "not_reported",
+    "test_kind": "activity"
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/test/naoh-300c-sv25000",
+   "label": "CatalyticTest",
+   "props": {
+    "name": "NaOH-precipitated catalyst in copper-lined bomb, 300 °C, SV 25,000",
+    "conversion": {
+     "status": "present",
+     "as_reported": "about: 13 per cent of the CO is.converted to metii-. _ anol in one pass",
+     "basis": "CO to methanol, one pass",
+     "note": "target co: the species this conversion counts, as its basis names it (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "qualifier": "approximate",
+     "target": "ex:msyn/species/co",
+     "unit": "%",
+     "value": 13
+    },
+    "driving_forces": [
+     "thermo"
+    ],
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:d002cfd90ee441152f32dc22c204106350b5ca84ff7aef2e888a6ce330859f91 chars:190"
+     },
+     {
+      "kind": "text",
+      "agreement": "agree",
+      "locator": "p. 2, col. 2, lines 81-87",
+      "reading": "vision_ocr",
+      "region": [
+       0.55,
+       0.29,
+       0.95,
+       0.37
+      ],
+      "source": "ex:msyn/source/us1908696a",
+      "note": "transcription withheld: sha256:6639224a836cdb1a429fe6068ad0b61c85b679d97f09cff20cd77963dea2905b chars:251"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "the source's definition of its space velocity; quote withheld: sha256:2f89a8d200199d8bd2b7af79e47b1522464cb24052e07f8068d9ee3e6c4c7f79 chars:98",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ],
+    "experiment_kind": "physical",
+    "experiment_status": "completed",
+    "pressure": {
+     "status": "present",
+     "as_reported": "2600 pounds: per sq. in.",
+     "note": "the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "lb/in2",
+     "value": 2600
+    },
+    "space_time_yield": {
+     "status": "present",
+     "as_reported": "313 gallons of methanol per twenty four hours per cubic foot of catalyst space",
+     "basis": "methanol",
+     "note": "corrected from 813 (OCR text layer misread) to 313 as printed on the page image; OCR of the region also reads 313",
+     "unit": "gal/(24 h·ft3 catalyst space)",
+     "value": 313
+    },
+    "space_velocity": {
+     "status": "present",
+     "as_reported": "25,000",
+     "basis": "gas hourly space velocity: volumes of gas measured at standard conditions entering per hour per volume of catalyst, as the source defines it",
+     "note": "no unit printed here; space velocity basis and gas reference from the source's definition on p. 2 (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "not stated",
+     "value": 25000
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "temperature": {
+     "status": "present",
+     "as_reported": "300° C",
+     "unit": "°C",
+     "value": 300
+    },
+    "temperature_measured_at": "not_reported",
+    "test_kind": "activity"
+   }
+  },
+  {
+   "id": "ex:msyn/us1908696a/treatment/reduction",
+   "label": "Treatment",
+   "props": {
+    "name": "reduction in H2, CO or mixtures at atmospheric pressure, 150 then 300 °C, 8-12 h",
+    "atmosphere": "hydrogen, carbon monoxide, or mixtures of them",
+    "conditions": {
+     "final_temperature": {
+      "status": "present",
+      "as_reported": "raising the temperature to 300° C.",
+      "note": "preferred",
+      "unit": "°C",
+      "value": 300
+     },
+     "initial_temperature": {
+      "status": "present",
+      "as_reported": "heating at 150° C. for a time",
+      "note": "preferred",
+      "unit": "°C",
+      "value": 150
+     }
+    },
+    "duration": {
+     "status": "present",
+     "as_reported": "8 to 12 hours",
+     "lower": 8,
+     "note": "found very satisfactory; may extend over several hours",
+     "unit": "h",
+     "upper": 12
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1908696a/p1/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:da1297346f3f06f592de243f19b821b8f7053e2a15d744b0cebc9cf95eb0d5e1 chars:143"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1908696a/p1/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:ff512ab7a0933e6377fe436bbcb4a9ee898a785f71c7d33b67c3d6981c4052db chars:213"
+     }
+    ],
+    "pressure": {
+     "status": "present",
+     "as_reported": "at atmospheric pressure",
+     "note": "printed 'atmospheric pressure'; the source does not say whether this pressure is gauge or absolute (whole text read for gauge, gage, absolute, psig, psia) (re-read for scale-catal 0.8.2, 2026-11-20)",
+     "unit": "atm",
+     "value": 1
+    },
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "temperature": {
+     "status": "present",
+     "as_reported": "from 100° C. to 450° C.",
+     "lower": 100,
+     "note": "range; preferably 150° C. then raised to 300° C.",
+     "unit": "°C",
+     "upper": 450
+    },
+    "treatment_kind": "reduction"
+   }
+  },
+  {
+   "id": "ex:msyn/institution/karpen-bros-s",
+   "label": "Institution",
+   "props": {
+    "name": "Karpen & Bros S",
+    "institution_kind": "company",
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "label": "Reaction",
+   "props": {
+    "name": "Methanol synthesis from carbon monoxide",
+    "equation": "CO + 2 H2 -> CH3OH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:b396221394217d77f3f551313dbc0ee046dda7340f5cd6605d95f48b87b7134c chars:49"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:msyn/species/ch3oh",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "methanol",
+    "formula": "CH3OH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/co",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "carbon monoxide",
+    "formula": "CO",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/cobalt",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "cobalt",
+    "formula": "Co",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/copper",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "copper",
+    "formula": "Cu",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/cuno32",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "copper(II) nitrate",
+    "formula": "Cu(NO3)2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/feoh3",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "ferric hydroxide",
+    "formula": "Fe(OH)3",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/h2",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "hydrogen",
+    "formula": "H2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/hcho",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "formaldehyde",
+    "formula": "HCHO",
+    "note": "written HCOH in the source",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/iron",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "iron",
+    "formula": "Fe",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/na2co3",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "sodium carbonate",
+    "formula": "Na2CO3",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/naoh",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "sodium hydroxide",
+    "formula": "NaOH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/nh4oh",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "ammonium hydroxide",
+    "formula": "NH4OH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/nickel",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "nickel",
+    "formula": "Ni",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/sulfur",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "sulfur",
+    "formula": "S",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/zinc",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "zinc",
+    "formula": "Zn",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/znno32",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "zinc nitrate",
+    "formula": "Zn(NO3)2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/zno",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "zinc oxide",
+    "formula": "ZnO",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  }
+ ],
+ "links": [
+  {
+   "id": "ex:msyn/reaction/co-hydrogenation-to-methanol/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/source/us1908696a/assignee",
+   "type": "AUTHORED_BY",
+   "props": {
+    "origin": "curated",
+    "role": "assignee",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/source/us1908696a",
+   "target": "ex:msyn/institution/karpen-bros-s"
+  },
+  {
+   "id": "ex:msyn/us1908696a/catalyst/zn-cu-naoh/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/catalyst/zn-cu-naoh",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/catalyst/zn-cu-nh4oh/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/catalyst/zn-cu-nh4oh",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/catalyst/zn5-cu1-carbonate/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/catalyst/zn5-cu1-carbonate",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/catalyst/zno-cu-kind/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2",
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/catalyst/zno-cu-kind",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/active-at-200c/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/claim/active-at-200c",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/avoid-sulphur-halides/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/claim/avoid-sulphur-halides",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/copper-activity-vs-life/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/claim/copper-activity-vs-life",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/large-excess-zinc/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/claim/large-excess-zinc",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/operating-conditions/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1",
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/claim/operating-conditions",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/patent-claim-1/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/claim/patent-claim-1",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/patent-claim-2/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/claim/patent-claim-2",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/patent-claim-3/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/claim/patent-claim-3",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/patent-claim-4/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/claim/patent-claim-4",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/patent-claim-5/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/claim/patent-claim-5",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/patent-claim-6/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/claim/patent-claim-6",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/precipitant-effect/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/claim/precipitant-effect",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/precipitation-reasons/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/claim/precipitation-reasons",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/treated-structure/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/claim/treated-structure",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/claim/zno-cu-effective/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/claim/zno-cu-effective",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/feed/h2-carbon-oxide-2-1/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/feed/h2-carbon-oxide-2-1",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/feed/h2-co-2-1-approx/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/feed/h2-co-2-1-approx",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/feed/h2-co-2-1/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/feed/h2-co-2-1",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/hypothesis/purple-copper-active/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/hypothesis/purple-copper-active",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/hypothesis/reduction-effect/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/hypothesis/reduction-effect",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/1",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "fraction": {
+     "status": "present",
+     "as_reported": "‘ive parts by weight of zinc",
+     "note": "'‘ive' = 'Five'; or the chemical equivalent",
+     "unit": "parts by weight",
+     "value": 5
+    },
+    "fraction_basis": "mass",
+    "role": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'‘ive' = 'Five'; '60' is a line number; quote withheld: sha256:cad67d5665a5ae758bac9063fb3682a20a5815d898f3b671efedc914462addb0 chars:218",
+      "passage": "us1908696a/p1/5",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/catalyst/zn5-cu1-carbonate",
+   "target": "ex:msyn/species/zinc"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/10",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:3264197774ec95f0b4db5b446b0901e1906e64d5063e55fc79318fd0ffdf12b5 chars:126"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/catalyst/zn-cu-naoh",
+   "target": "ex:msyn/species/copper"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/11",
+   "type": "HAS_FORMULATION",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:e7b14ef5b4aeccdceacb0501b6daa716e062b1735ab89c4821f99de4a04cf4fe chars:193"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/sample/zn-cu-naoh",
+   "target": "ex:msyn/us1908696a/catalyst/zn-cu-naoh"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/12",
+   "type": "PREPARED_BY",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:e7b14ef5b4aeccdceacb0501b6daa716e062b1735ab89c4821f99de4a04cf4fe chars:193"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/sample/zn-cu-naoh",
+   "target": "ex:msyn/us1908696a/preparation/naoh-precipitation"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/13",
+   "type": "PREPARED_FROM",
+   "props": {
+    "status": "asserted",
+    "role": "precipitant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:e7b14ef5b4aeccdceacb0501b6daa716e062b1735ab89c4821f99de4a04cf4fe chars:193"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/sample/zn-cu-naoh",
+   "target": "ex:msyn/species/naoh"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/14",
+   "type": "PREPARED_FROM",
+   "props": {
+    "status": "asserted",
+    "role": "precursor (nitrate solution)",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:3264197774ec95f0b4db5b446b0901e1906e64d5063e55fc79318fd0ffdf12b5 chars:126"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/sample/zn-cu-naoh",
+   "target": "ex:msyn/species/znno32"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/15",
+   "type": "PREPARED_FROM",
+   "props": {
+    "status": "asserted",
+    "role": "precursor (nitrate solution)",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:3264197774ec95f0b4db5b446b0901e1906e64d5063e55fc79318fd0ffdf12b5 chars:126"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/sample/zn-cu-naoh",
+   "target": "ex:msyn/species/cuno32"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/16",
+   "type": "TREATED_BY",
+   "props": {
+    "status": "asserted",
+    "order": 1,
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:e7b14ef5b4aeccdceacb0501b6daa716e062b1735ab89c4821f99de4a04cf4fe chars:193"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/sample/zn-cu-naoh",
+   "target": "ex:msyn/us1908696a/treatment/reduction"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/17",
+   "type": "COMPARED_WITH",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/5",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:b2809f7dca328bed1170b792aed0237ef898ecf451c6585461b5087848bd6c14 chars:105"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'owever' = 'However'; quote withheld: sha256:05763c1c0c456ec3fd84b58d86eb111b783ca29733cbc4c0bc447de7e6c33fcb chars:71",
+      "passage": "us1908696a/p2/5",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/catalyst/zn-cu-naoh",
+   "target": "ex:msyn/us1908696a/catalyst/zn5-cu1-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/18",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "note": "'the metals'",
+    "role": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/7",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:027e79ab3cafb271e3c45b9332bb74e2e63d750bb6637884be1c63e981a32e7c chars:133"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/catalyst/zn-cu-nh4oh",
+   "target": "ex:msyn/species/zinc"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/19",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "note": "'the metals'",
+    "role": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/7",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:027e79ab3cafb271e3c45b9332bb74e2e63d750bb6637884be1c63e981a32e7c chars:133"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/catalyst/zn-cu-nh4oh",
+   "target": "ex:msyn/species/copper"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/2",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "fraction": {
+     "status": "present",
+     "as_reported": "one part . by weight of copper",
+     "unit": "parts by weight",
+     "value": 1
+    },
+    "fraction_basis": "mass",
+    "role": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'‘ive' = 'Five'; '60' is a line number; quote withheld: sha256:cad67d5665a5ae758bac9063fb3682a20a5815d898f3b671efedc914462addb0 chars:218",
+      "passage": "us1908696a/p1/5",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/catalyst/zn5-cu1-carbonate",
+   "target": "ex:msyn/species/copper"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/20",
+   "type": "HAS_FORMULATION",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/7",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:027e79ab3cafb271e3c45b9332bb74e2e63d750bb6637884be1c63e981a32e7c chars:133"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/sample/zn-cu-nh4oh",
+   "target": "ex:msyn/us1908696a/catalyst/zn-cu-nh4oh"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/21",
+   "type": "PREPARED_BY",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/7",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:027e79ab3cafb271e3c45b9332bb74e2e63d750bb6637884be1c63e981a32e7c chars:133"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/sample/zn-cu-nh4oh",
+   "target": "ex:msyn/us1908696a/preparation/nh4oh-precipitation"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/22",
+   "type": "PREPARED_FROM",
+   "props": {
+    "status": "asserted",
+    "role": "precipitant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/7",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:027e79ab3cafb271e3c45b9332bb74e2e63d750bb6637884be1c63e981a32e7c chars:133"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/sample/zn-cu-nh4oh",
+   "target": "ex:msyn/species/nh4oh"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/23",
+   "type": "COMPARED_WITH",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/7",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:027e79ab3cafb271e3c45b9332bb74e2e63d750bb6637884be1c63e981a32e7c chars:133"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/catalyst/zn-cu-nh4oh",
+   "target": "ex:msyn/us1908696a/catalyst/zn5-cu1-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/24",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1908696a/p3/1",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:b05b9c48fcd1a494c1c79aa47e97283a18f0e586b015cab7ff339bbd3b309b38 chars:140"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/catalyst/zno-cu-kind",
+   "target": "ex:msyn/species/zno"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/25",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "not_stated",
+    "role_detail": "purplish free copper",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1908696a/p3/1",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:b05b9c48fcd1a494c1c79aa47e97283a18f0e586b015cab7ff339bbd3b309b38 chars:140"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/catalyst/zno-cu-kind",
+   "target": "ex:msyn/species/copper"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/26",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'parte' = 'parts', 'hydregen' = 'hydrogen'; quote withheld: sha256:1553139609e230d98382e227de486a4dbb6e74f782a29b70b22f5f88ed6f9bca chars:96",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/feed/h2-co-2-1-approx",
+   "target": "ex:msyn/species/h2"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/27",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'parte' = 'parts', 'hydregen' = 'hydrogen'; quote withheld: sha256:1553139609e230d98382e227de486a4dbb6e74f782a29b70b22f5f88ed6f9bca chars:96",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/feed/h2-co-2-1-approx",
+   "target": "ex:msyn/species/co"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/28",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'pla in:' = 'placed in a'; quote withheld: sha256:cdf8f55cbfb3190d383ea6aa7e7ec995f3795bc976db1ce80b08d5ebf8fc0737 chars:195",
+      "passage": "us1908696a/p2/3",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/feed/h2-carbon-oxide-2-1",
+   "target": "ex:msyn/species/h2"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/29",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "note": "printed 'carbon oxide'; the conversion is reported of 'the CO'",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'pla in:' = 'placed in a'; quote withheld: sha256:cdf8f55cbfb3190d383ea6aa7e7ec995f3795bc976db1ce80b08d5ebf8fc0737 chars:195",
+      "passage": "us1908696a/p2/3",
+      "source": "ex:msyn/source/us1908696a"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/3",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:9193e0855607c524b8a371d6430697b91e873c2e4d2c1226ccc3ae7c96900874 chars:83"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/feed/h2-carbon-oxide-2-1",
+   "target": "ex:msyn/species/co"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/3",
+   "type": "HAS_FORMULATION",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'‘ive' = 'Five'; '60' is a line number; quote withheld: sha256:cad67d5665a5ae758bac9063fb3682a20a5815d898f3b671efedc914462addb0 chars:218",
+      "passage": "us1908696a/p1/5",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/sample/zn5-cu1-carbonate",
+   "target": "ex:msyn/us1908696a/catalyst/zn5-cu1-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/30",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:d002cfd90ee441152f32dc22c204106350b5ca84ff7aef2e888a6ce330859f91 chars:190"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/feed/h2-co-2-1",
+   "target": "ex:msyn/species/h2"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/31",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:d002cfd90ee441152f32dc22c204106350b5ca84ff7aef2e888a6ce330859f91 chars:190"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/feed/h2-co-2-1",
+   "target": "ex:msyn/species/co"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/32",
+   "type": "USES_CATALYST",
+   "props": {
+    "status": "asserted",
+    "note": "the catalyst 'produced as described above' (after the reducing treatment)",
+    "state": "reduced",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:274bfe030b5650ba29501a0def6d28fe45f7e72806fd6912cfd688273f272afa chars:43"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/200c",
+   "target": "ex:msyn/us1908696a/sample/zn5-cu1-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/33",
+   "type": "FED_WITH",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'parte' = 'parts', 'hydregen' = 'hydrogen'; quote withheld: sha256:1553139609e230d98382e227de486a4dbb6e74f782a29b70b22f5f88ed6f9bca chars:96",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/200c",
+   "target": "ex:msyn/us1908696a/feed/h2-co-2-1-approx"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/34",
+   "type": "OF_REACTION",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:6c1c019366b0eb0f7c8dafc71e25027fbcd71c0dbc244b3cf59a0c5edbfd846c chars:142"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/200c",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/35",
+   "type": "USES_CATALYST",
+   "props": {
+    "status": "asserted",
+    "note": "the catalyst 'produced as described above' (after the reducing treatment)",
+    "state": "reduced",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:274bfe030b5650ba29501a0def6d28fe45f7e72806fd6912cfd688273f272afa chars:43"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/250c-sv10000",
+   "target": "ex:msyn/us1908696a/sample/zn5-cu1-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/36",
+   "type": "FED_WITH",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:6c1c019366b0eb0f7c8dafc71e25027fbcd71c0dbc244b3cf59a0c5edbfd846c chars:142"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/250c-sv10000",
+   "target": "ex:msyn/us1908696a/feed/h2-co-2-1-approx"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/37",
+   "type": "OF_REACTION",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:6c1c019366b0eb0f7c8dafc71e25027fbcd71c0dbc244b3cf59a0c5edbfd846c chars:142"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/250c-sv10000",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/38",
+   "type": "USES_CATALYST",
+   "props": {
+    "status": "asserted",
+    "note": "the catalyst 'produced as described above' (after the reducing treatment)",
+    "state": "reduced",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:274bfe030b5650ba29501a0def6d28fe45f7e72806fd6912cfd688273f272afa chars:43"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/250c-sv100600",
+   "target": "ex:msyn/us1908696a/sample/zn5-cu1-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/39",
+   "type": "FED_WITH",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'gais' = 'gals'; '*0' is a line number; quote withheld: sha256:1a58f926a9da671f7eaf1b019595797b42d4e4d1a71993bc5a5365ce656d4398 chars:188",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/250c-sv100600",
+   "target": "ex:msyn/us1908696a/feed/h2-co-2-1-approx"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/4",
+   "type": "PREPARED_BY",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1908696a/p1/5",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:612b45d9bb4d1486bad54a1e0770b22dab9d236db63c7c52d8c4d27a5de7756e chars:179"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/sample/zn5-cu1-carbonate",
+   "target": "ex:msyn/us1908696a/preparation/carbonate-coprecipitation"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/40",
+   "type": "OF_REACTION",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:6c1c019366b0eb0f7c8dafc71e25027fbcd71c0dbc244b3cf59a0c5edbfd846c chars:142"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/250c-sv100600",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/41",
+   "type": "USES_CATALYST",
+   "props": {
+    "status": "asserted",
+    "note": "the catalyst 'produced as described above' (after the reducing treatment)",
+    "state": "reduced",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'pla in:' = 'placed in a'; quote withheld: sha256:cdf8f55cbfb3190d383ea6aa7e7ec995f3795bc976db1ce80b08d5ebf8fc0737 chars:195",
+      "passage": "us1908696a/p2/3",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/300c-sv31700",
+   "target": "ex:msyn/us1908696a/sample/zn5-cu1-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/42",
+   "type": "FED_WITH",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'pla in:' = 'placed in a'; quote withheld: sha256:cdf8f55cbfb3190d383ea6aa7e7ec995f3795bc976db1ce80b08d5ebf8fc0737 chars:195",
+      "passage": "us1908696a/p2/3",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/300c-sv31700",
+   "target": "ex:msyn/us1908696a/feed/h2-carbon-oxide-2-1"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/43",
+   "type": "OF_REACTION",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/3",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:9193e0855607c524b8a371d6430697b91e873c2e4d2c1226ccc3ae7c96900874 chars:83"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/300c-sv31700",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/44",
+   "type": "IN_REACTOR",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'pla in:' = 'placed in a'; quote withheld: sha256:cdf8f55cbfb3190d383ea6aa7e7ec995f3795bc976db1ce80b08d5ebf8fc0737 chars:195",
+      "passage": "us1908696a/p2/3",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/300c-sv31700",
+   "target": "ex:msyn/us1908696a/reactor/copper-lined-steel-bomb"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/45",
+   "type": "USES_CATALYST",
+   "props": {
+    "status": "asserted",
+    "state": "reduced",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:d002cfd90ee441152f32dc22c204106350b5ca84ff7aef2e888a6ce330859f91 chars:190"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/naoh-300c-sv25000",
+   "target": "ex:msyn/us1908696a/sample/zn-cu-naoh"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/46",
+   "type": "FED_WITH",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:d002cfd90ee441152f32dc22c204106350b5ca84ff7aef2e888a6ce330859f91 chars:190"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/naoh-300c-sv25000",
+   "target": "ex:msyn/us1908696a/feed/h2-co-2-1"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/47",
+   "type": "OF_REACTION",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:bc3ec66be4645ec8f248cf95f63c135d602eb8dd5aaa8917863e8534912d2014 chars:194"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/naoh-300c-sv25000",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/48",
+   "type": "IN_REACTOR",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:d002cfd90ee441152f32dc22c204106350b5ca84ff7aef2e888a6ce330859f91 chars:190"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/naoh-300c-sv25000",
+   "target": "ex:msyn/us1908696a/reactor/copper-lined-steel-bomb"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/49",
+   "type": "CATALYZES",
+   "props": {
+    "status": "asserted",
+    "context": [
+     "ex:msyn/us1908696a/test/200c",
+     "ex:msyn/us1908696a/test/250c-sv10000",
+     "ex:msyn/us1908696a/test/250c-sv100600",
+     "ex:msyn/us1908696a/test/300c-sv31700"
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:6c1c019366b0eb0f7c8dafc71e25027fbcd71c0dbc244b3cf59a0c5edbfd846c chars:142"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/catalyst/zn5-cu1-carbonate",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/5",
+   "type": "PREPARED_FROM",
+   "props": {
+    "status": "asserted",
+    "role": "precursor (zinc converted into nitrate)",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'‘ive' = 'Five'; '60' is a line number; quote withheld: sha256:cad67d5665a5ae758bac9063fb3682a20a5815d898f3b671efedc914462addb0 chars:218",
+      "passage": "us1908696a/p1/5",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/sample/zn5-cu1-carbonate",
+   "target": "ex:msyn/species/znno32"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/50",
+   "type": "CATALYZES",
+   "props": {
+    "status": "asserted",
+    "context": [
+     "ex:msyn/us1908696a/test/naoh-300c-sv25000"
+    ],
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:bc3ec66be4645ec8f248cf95f63c135d602eb8dd5aaa8917863e8534912d2014 chars:194"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/catalyst/zn-cu-naoh",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/51",
+   "type": "ABOUT",
+   "props": {
+    "status": "hypothesized",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1908696a/p1/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:83ae38e67c815c73d8f80f2a18dd49bc70192bb7d8405b7e3ac4fb4f241aaf46 chars:213"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/hypothesis/reduction-effect",
+   "target": "ex:msyn/us1908696a/treatment/reduction"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/52",
+   "type": "ABOUT",
+   "props": {
+    "status": "hypothesized",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1908696a/p1/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:83ae38e67c815c73d8f80f2a18dd49bc70192bb7d8405b7e3ac4fb4f241aaf46 chars:213"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/hypothesis/reduction-effect",
+   "target": "ex:msyn/us1908696a/catalyst/zn5-cu1-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/53",
+   "type": "ABOUT",
+   "props": {
+    "status": "hypothesized",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1908696a/p1/7",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:8cb5f2be2ff1e0cbd1e6f894f37f4e16f5257594608ad946380b8a47bd334b7e chars:176"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/hypothesis/purple-copper-active",
+   "target": "ex:msyn/species/copper"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/54",
+   "type": "ABOUT",
+   "props": {
+    "status": "hypothesized",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1908696a/p1/7",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:8cb5f2be2ff1e0cbd1e6f894f37f4e16f5257594608ad946380b8a47bd334b7e chars:176"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/hypothesis/purple-copper-active",
+   "target": "ex:msyn/us1908696a/catalyst/zn5-cu1-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/55",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1908696a/p1/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:76265b084b8134d8fb9193b0674cd6d051e6db6542865c088c4b3ffc88dc0bdd chars:109"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/treated-structure",
+   "target": "ex:msyn/us1908696a/catalyst/zn5-cu1-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/56",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1908696a/p1/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:76265b084b8134d8fb9193b0674cd6d051e6db6542865c088c4b3ffc88dc0bdd chars:109"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/treated-structure",
+   "target": "ex:msyn/us1908696a/treatment/reduction"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/57",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1908696a/p1/4",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:b4829dfa0caf6af59f7a9b1fc2e1b1f8c9cc43827ad77a1c9e499161cc60503d chars:114"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/zno-cu-effective",
+   "target": "ex:msyn/us1908696a/catalyst/zno-cu-kind"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/58",
+   "type": "CONCLUDES",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'go' = 'so'; 'pewnds per 16 59. in.' = 'pounds per sq. in.' (16 is a line number); quote withheld: sha256:14dd0401c7de27f3018180df7bb47eeb782894f372cf3e4c44346c48f34a6043 chars:157",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/200c",
+   "target": "ex:msyn/us1908696a/claim/active-at-200c"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/59",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'go' = 'so'; 'pewnds per 16 59. in.' = 'pounds per sq. in.' (16 is a line number); quote withheld: sha256:14dd0401c7de27f3018180df7bb47eeb782894f372cf3e4c44346c48f34a6043 chars:157",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/active-at-200c",
+   "target": "ex:msyn/us1908696a/catalyst/zn5-cu1-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/6",
+   "type": "PREPARED_FROM",
+   "props": {
+    "status": "asserted",
+    "role": "precursor (copper converted into nitrate)",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "note": "'‘ive' = 'Five'; '60' is a line number; quote withheld: sha256:cad67d5665a5ae758bac9063fb3682a20a5815d898f3b671efedc914462addb0 chars:218",
+      "passage": "us1908696a/p1/5",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/sample/zn5-cu1-carbonate",
+   "target": "ex:msyn/species/cuno32"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/60",
+   "type": "SUPPORTS",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:6c1c019366b0eb0f7c8dafc71e25027fbcd71c0dbc244b3cf59a0c5edbfd846c chars:142"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/250c-sv10000",
+   "target": "ex:msyn/us1908696a/claim/active-at-200c"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/61",
+   "type": "SUPPORTS",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'gais' = 'gals'; '*0' is a line number; quote withheld: sha256:1a58f926a9da671f7eaf1b019595797b42d4e4d1a71993bc5a5365ce656d4398 chars:188",
+      "passage": "us1908696a/p2/2",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/250c-sv100600",
+   "target": "ex:msyn/us1908696a/claim/active-at-200c"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/62",
+   "type": "SUPPORTS",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/3",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:9193e0855607c524b8a371d6430697b91e873c2e4d2c1226ccc3ae7c96900874 chars:83"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/300c-sv31700",
+   "target": "ex:msyn/us1908696a/claim/active-at-200c"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/63",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/1",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:e9780ebce5fbedf2abfacd573e47b79a7ccb0b93db5e2daeadd2fcf746383c2b chars:173"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/operating-conditions",
+   "target": "ex:msyn/reaction/co-hydrogenation-to-methanol"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/64",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/3",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:64dfbfd7311d353f7c00929d2d5c864a52f434a903cc4c09eeaa43a91f334e68 chars:249"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/large-excess-zinc",
+   "target": "ex:msyn/us1908696a/catalyst/zno-cu-kind"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/65",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/8",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:e4fcef149dc6a6fc236f527f90d97c9222400e716b842471423ea0e8a1557570 chars:206"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/copper-activity-vs-life",
+   "target": "ex:msyn/us1908696a/catalyst/zno-cu-kind"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/66",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/8",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:e4fcef149dc6a6fc236f527f90d97c9222400e716b842471423ea0e8a1557570 chars:206"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/copper-activity-vs-life",
+   "target": "ex:msyn/us1908696a/catalyst/zn5-cu1-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/67",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/4",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:e78fc8c1f96fc39fec74ce9d9ddae42981206f649c772eea7815a0f4cba9de03 chars:185"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/precipitation-reasons",
+   "target": "ex:msyn/us1908696a/preparation/carbonate-coprecipitation"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/68",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/5",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:b2809f7dca328bed1170b792aed0237ef898ecf451c6585461b5087848bd6c14 chars:105"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/precipitant-effect",
+   "target": "ex:msyn/us1908696a/catalyst/zn5-cu1-carbonate"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/69",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "'owever' = 'However'; quote withheld: sha256:05763c1c0c456ec3fd84b58d86eb111b783ca29733cbc4c0bc447de7e6c33fcb chars:71",
+      "passage": "us1908696a/p2/5",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/precipitant-effect",
+   "target": "ex:msyn/us1908696a/catalyst/zn-cu-naoh"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/7",
+   "type": "PREPARED_FROM",
+   "props": {
+    "status": "asserted",
+    "role": "precipitant (saturated solution)",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1908696a/p1/5",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:612b45d9bb4d1486bad54a1e0770b22dab9d236db63c7c52d8c4d27a5de7756e chars:179"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/sample/zn5-cu1-carbonate",
+   "target": "ex:msyn/species/na2co3"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/70",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/7",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:027e79ab3cafb271e3c45b9332bb74e2e63d750bb6637884be1c63e981a32e7c chars:133"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/precipitant-effect",
+   "target": "ex:msyn/us1908696a/catalyst/zn-cu-nh4oh"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/71",
+   "type": "SUPPORTS",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:bc3ec66be4645ec8f248cf95f63c135d602eb8dd5aaa8917863e8534912d2014 chars:194"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/naoh-300c-sv25000",
+   "target": "ex:msyn/us1908696a/claim/precipitant-effect"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/72",
+   "type": "SUPPORTS",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/3",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:9193e0855607c524b8a371d6430697b91e873c2e4d2c1226ccc3ae7c96900874 chars:83"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/test/300c-sv31700",
+   "target": "ex:msyn/us1908696a/claim/precipitant-effect"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/73",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/7",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:42e05a9ab2b7ed3361dbe43d3665ef7fb08b00c4a8129ea2c14f326ac5609258 chars:172"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/avoid-sulphur-halides",
+   "target": "ex:msyn/species/sulfur"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/74",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/7",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:42e05a9ab2b7ed3361dbe43d3665ef7fb08b00c4a8129ea2c14f326ac5609258 chars:172"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/avoid-sulphur-halides",
+   "target": "ex:msyn/us1908696a/species/halides"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/75",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/7",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:42e05a9ab2b7ed3361dbe43d3665ef7fb08b00c4a8129ea2c14f326ac5609258 chars:172"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/avoid-sulphur-halides",
+   "target": "ex:msyn/us1908696a/catalyst/zno-cu-kind"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/76",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'impurities or contaminating substances which may have a deleterious effect'",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/7",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:42e05a9ab2b7ed3361dbe43d3665ef7fb08b00c4a8129ea2c14f326ac5609258 chars:172"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/catalyst/zno-cu-kind",
+   "target": "ex:msyn/species/sulfur"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/77",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'impurities or contaminating substances which may have a deleterious effect'",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/7",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:42e05a9ab2b7ed3361dbe43d3665ef7fb08b00c4a8129ea2c14f326ac5609258 chars:172"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/catalyst/zno-cu-kind",
+   "target": "ex:msyn/us1908696a/species/halides"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/78",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1908696a/p3/1",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:03ffc1ccafe89ffbc0e1890edfcb0583046090e9840384cbc96c291d2df06d98 chars:181"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/patent-claim-1",
+   "target": "ex:msyn/us1908696a/catalyst/zno-cu-kind"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/79",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1908696a/p3/1",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:437019c69fa1cbb9da0dae723b11a0214389a1c6fd71a5ce69799520a196bf84 chars:113"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/patent-claim-1",
+   "target": "ex:msyn/us1908696a/treatment/reduction"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/8",
+   "type": "TREATED_BY",
+   "props": {
+    "status": "asserted",
+    "order": 1,
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1",
+      "passage": "us1908696a/p1/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:da1297346f3f06f592de243f19b821b8f7053e2a15d744b0cebc9cf95eb0d5e1 chars:143"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/sample/zn5-cu1-carbonate",
+   "target": "ex:msyn/us1908696a/treatment/reduction"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/80",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "'9.' = '2.'; quote withheld: sha256:3497da46739f8874ff68d206e2bdfa244858b98003ad5edbbc557b4e3527ba68 chars:98",
+      "passage": "us1908696a/p3/1",
+      "source": "ex:msyn/source/us1908696a"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/patent-claim-2",
+   "target": "ex:msyn/us1908696a/catalyst/zno-cu-kind"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/81",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1908696a/p3/1",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:5f0815656a2276048f7b719cd523cfdf24a3ac66689f080723c2a36cd320dfa2 chars:68"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/patent-claim-3",
+   "target": "ex:msyn/us1908696a/catalyst/zno-cu-kind"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/82",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1908696a/p3/1",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:5f0815656a2276048f7b719cd523cfdf24a3ac66689f080723c2a36cd320dfa2 chars:68"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/patent-claim-3",
+   "target": "ex:msyn/us1908696a/treatment/reduction"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/83",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1908696a/p3/1",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:b05b9c48fcd1a494c1c79aa47e97283a18f0e586b015cab7ff339bbd3b309b38 chars:140"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/patent-claim-4",
+   "target": "ex:msyn/us1908696a/catalyst/zno-cu-kind"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/84",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1908696a/p3/1",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:ab86dfed6ceca47ba66ecaef753004fa47993e1c543f447f554c38b2a832a615 chars:88"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/patent-claim-5",
+   "target": "ex:msyn/us1908696a/catalyst/zno-cu-kind"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/85",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1908696a/p3/2",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:eb5c07604cc3e750287da2d716b2130d053ce1f07d1c9a35607ae32916233075 chars:132"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/patent-claim-6",
+   "target": "ex:msyn/us1908696a/catalyst/zno-cu-kind"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/86",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "passage": "us1908696a/p3/2",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:eb5c07604cc3e750287da2d716b2130d053ce1f07d1c9a35607ae32916233075 chars:132"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/claim/patent-claim-6",
+   "target": "ex:msyn/us1908696a/treatment/reduction"
+  },
+  {
+   "id": "ex:msyn/us1908696a/link/9",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "status": "asserted",
+    "role": "not_stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "passage": "us1908696a/p2/6",
+      "source": "ex:msyn/source/us1908696a",
+      "note": "quote withheld: sha256:3264197774ec95f0b4db5b446b0901e1906e64d5063e55fc79318fd0ffdf12b5 chars:126"
+     }
+    ]
+   },
+   "source": "ex:msyn/us1908696a/catalyst/zn-cu-naoh",
+   "target": "ex:msyn/species/zinc"
+  },
+  {
+   "id": "ex:msyn/us1908696a/preparation/carbonate-coprecipitation/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/preparation/carbonate-coprecipitation",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/preparation/naoh-precipitation/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/preparation/naoh-precipitation",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/preparation/nh4oh-precipitation/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/preparation/nh4oh-precipitation",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/reactor/copper-lined-steel-bomb/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/reactor/copper-lined-steel-bomb",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/sample/zn-cu-naoh/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/sample/zn-cu-naoh",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/sample/zn-cu-nh4oh/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/sample/zn-cu-nh4oh",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/sample/zn5-cu1-carbonate/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/sample/zn5-cu1-carbonate",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/species/halides/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/species/halides",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/test/200c/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2",
+     "p. 2, col. 1, lines 9-12"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/test/200c",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/test/250c-sv10000/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2",
+     "p. 2, col. 1, lines 9-12"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/test/250c-sv10000",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/test/250c-sv100600/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2",
+     "p. 2, col. 1, line 17",
+     "p. 2, col. 1, lines 18-23"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/test/250c-sv100600",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/test/300c-sv31700/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2",
+     "p. 2, col. 1, lines 28-31"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/test/300c-sv31700",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/test/naoh-300c-sv25000/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2",
+     "p. 2, col. 2, lines 81-87"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/test/naoh-300c-sv25000",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/us1908696a/treatment/reduction/reported-in/us1908696a",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/us1908696a/treatment/reduction",
+   "target": "ex:msyn/source/us1908696a"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50582a048/link/1",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "phase": "gas",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/co"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50582a048/link/2",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 2,
+    "phase": "gas",
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/h2"
+  },
+  {
+   "id": "ex:msyn/10.1021-ie50582a048/link/3",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "phase": "gas",
+    "role": "product",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/ch3oh"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.31.45/link/1",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 2,
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/h2"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.31.45/link/2",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "role": "reactant",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/co"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.31.45/link/3",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "status": "asserted",
+    "coefficient": 1,
+    "role": "product",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/ch3oh"
+  },
+  {
+   "id": "ex:msyn/10.1246-bcsj.37.1817/link/141",
+   "type": "PROCEEDS_VIA",
+   "props": {
+    "status": "hypothesized",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/hcho"
+  },
+  {
+   "id": "ex:msyn/us1569775a/link/29",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent requires complete exclusion of iron from the contact space, the contact mass and the gas; it does not name the effect of iron on the catalyst",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1608643a/link/34",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "poison",
+    "note": "stated with the prior literature; iron in some forms forms a volatile carbonyl compound",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1608643a/link/41",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "ferric hydroxide by itself (per se)",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/feoh3"
+  },
+  {
+   "id": "ex:msyn/us1609593a/link/30",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "poison",
+    "note": "the patent's own statement of the normal effect of iron in a methanol catalyst; its catalyst is said to avoid this",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625924a/link/14",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625924a/link/15",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1625924a/link/16",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art under normal conditions; the patent states these metals serve advantageously in its halide-containing catalysts",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1625927a/link/43",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625927a/link/44",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1625927a/link/45",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "as described in the prior art; in the patent's catalysts these metals serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1625928a/link/23",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1625928a/link/24",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1625928a/link/25",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "'normally deleterious' to the methanol reaction; in the halide catalysts they are said to serve advantageously",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1695447a/link/84",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "disputed",
+    "inhibition_kind": "poison",
+    "note": "the literature's statement; the patent shows suitably reduced nickel to be a methanol catalyst",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1738989a/link/41",
+   "type": "PROCEEDS_VIA",
+   "props": {
+    "status": "hypothesized",
+    "note": "proposed ('probably') in this patent",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/hcho"
+  },
+  {
+   "id": "ex:msyn/us1844129a/link/13",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1844129a/link/14",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  },
+  {
+   "id": "ex:msyn/us1844129a/link/15",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "the patent recommends avoiding iron-group metals in the catalyst and the gases; the kind of harm is not stated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/16",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/iron"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/17",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/cobalt"
+  },
+  {
+   "id": "ex:msyn/us1844857a/link/18",
+   "type": "INHIBITED_BY",
+   "props": {
+    "status": "asserted",
+    "inhibition_kind": "not_stated",
+    "note": "these metals bring about complete reduction of CO to methane, as stated by the patent citing French Patents 355,820 and 356,471",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/reaction/co-hydrogenation-to-methanol",
+   "target": "ex:msyn/species/nickel"
+  }
+ ]
+}

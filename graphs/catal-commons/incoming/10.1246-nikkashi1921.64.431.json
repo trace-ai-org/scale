@@ -1,0 +1,655 @@
+{
+ "directed": true,
+ "graph": {
+  "data_status": "research_data",
+  "description": "Research data of lab:project/my-project: records added by scale add-source (data files, publications, graphs), each with its evidence.",
+  "follows_domains": [
+   "catalysis"
+  ],
+  "graph_id": "lab:graph/graph",
+  "schema": "scale-catal",
+  "schema_version": "0.8.4",
+  "stewardship": {
+   "access": "public",
+   "contributed_by": [
+    "lab:org/my-lab"
+   ],
+   "project": "lab:project/my-project"
+  },
+  "title": "methanol-synthesis-pre1966_v1.1.0"
+ },
+ "multigraph": true,
+ "nodes": [
+  {
+   "id": "ex:msyn/10.1246-nikkashi1921.64.431/hypothesis/boiling-to-basic-carbonate",
+   "label": "Hypothesis",
+   "props": {
+    "name": "bicarbonate and carbonate catalysts alike because normal carbonate turns into basic carbonate on boiling",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "note": "quote withheld: sha256:e49b9937a168cb82779414e5f110e46a46108d35f94a87bfc5372be193e90a5e chars:123",
+      "passage": "10.1246-nikkashi1921.64.431/p5/1",
+      "source": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+     }
+    ],
+    "hypothesis_kind": "explanatory",
+    "hypothesis_status": "proposed",
+    "note": "that the normal carbonate readily turns into basic carbonate on boiling is cited from the literature (ref. 11); the precipitate compositions are given with literature references (refs. 9, 10)",
+    "statement": "The near-equal activity of catalysts precipitated with alkali bicarbonates and carbonates can be interpreted as due to the normal carbonate being converted to basic carbonate by the boiling after precipitation, so that both have the same catalyst precursor form.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/10.1246-nikkashi1921.64.431/hypothesis/no-ammine-complex",
+   "label": "Hypothesis",
+   "props": {
+    "name": "basic zinc carbonate does not form the ammine complex",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 7",
+      "note": "quote withheld: sha256:408ae045204cfdbf488570673a68a916afbbf1342c91cfdd710254c2e0ba75ec chars:75",
+      "passage": "10.1246-nikkashi1921.64.431/p7/1",
+      "source": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+     }
+    ],
+    "hypothesis_kind": "explanatory",
+    "hypothesis_status": "proposed",
+    "note": "the author states there is not yet experimental ground to confirm it",
+    "statement": "Probably, unlike zinc hydroxide, basic zinc carbonate does not form a complex ion such as [Zn(NH3)4]++ when dissolved in concentrated ammonia solution.",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/10.1246-nikkashi1921.64.431/species/basic-zinc-carbonate",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "basic zinc carbonate (鹽基性炭酸鹽)",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "note": "quote withheld: sha256:1b70e4f39d44d1a2b5c3f7084aed58a838b57a40945413c599cd37463cbfcfe2 chars:50",
+      "passage": "10.1246-nikkashi1921.64.431/p5/1",
+      "source": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+     }
+    ],
+    "formula": "ZnCO3.Zn(OH)2",
+    "note": "the source gives the form ZnCO3.Zn(OH)2 and notes (footnote 10) that many basic carbonates are known",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/source/10.1246-nikkashi1921.64.431",
+   "label": "Source",
+   "props": {
+    "name": "Studies on the Zinc Catalyst. II",
+    "kind": "article",
+    "date_basis": "published",
+    "description": "Published 1943 (publication year (bibliography)); in scope: before the 1966-01-01 cutoff. Text: 7 pages text_layer. Text not redistributed.",
+    "doi": "10.1246/nikkashi1921.64.431",
+    "licence": "no verified publisher licence; short excerpts quoted as evidence under fair use",
+    "origin": "curated",
+    "published_on": "1943",
+    "stewardship": {
+     "access": "public",
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "note": "bibliographic record",
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "title": "Studies on the Zinc Catalyst. II",
+    "url": "https://doi.org/10.1246/nikkashi1921.64.431",
+    "venue": "NIPPON KAGAKU KAISHI",
+    "year": 1943
+   }
+  },
+  {
+   "id": "ex:msyn/person/akira-tomita",
+   "label": "Person",
+   "props": {
+    "name": "Akira Tomita",
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   }
+  },
+  {
+   "id": "ex:msyn/species/k2co3",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "potassium carbonate",
+    "formula": "K2CO3",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "quote withheld: sha256:8b1ca869bb6e47982f847eb1b449e3054767e983f1616ebcc870bfdbf3b701ce chars:65",
+      "passage": "10.1246-nikkashi1921.64.431/p3/1",
+      "source": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:msyn/species/koh",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "potassium hydroxide",
+    "formula": "KOH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "quote withheld: sha256:8b1ca869bb6e47982f847eb1b449e3054767e983f1616ebcc870bfdbf3b701ce chars:65",
+      "passage": "10.1246-nikkashi1921.64.431/p3/1",
+      "source": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:msyn/species/na2co3",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "sodium carbonate",
+    "formula": "Na2CO3",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "quote withheld: sha256:8b1ca869bb6e47982f847eb1b449e3054767e983f1616ebcc870bfdbf3b701ce chars:65",
+      "passage": "10.1246-nikkashi1921.64.431/p3/1",
+      "source": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:msyn/species/naoh",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "sodium hydroxide",
+    "formula": "NaOH",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "quote withheld: sha256:8b1ca869bb6e47982f847eb1b449e3054767e983f1616ebcc870bfdbf3b701ce chars:65",
+      "passage": "10.1246-nikkashi1921.64.431/p3/1",
+      "source": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:msyn/species/nh42co3",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "ammonium carbonate",
+    "formula": "(NH4)2CO3",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "note": "quote withheld: sha256:8b1ca869bb6e47982f847eb1b449e3054767e983f1616ebcc870bfdbf3b701ce chars:65",
+      "passage": "10.1246-nikkashi1921.64.431/p3/1",
+      "source": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:msyn/species/zncl2",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "zinc chloride",
+    "formula": "ZnCl2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "quote withheld: sha256:000028cf0df4353a6ea75b777b9d673d869b351d47c7e453e806dc343c13fedf chars:44",
+      "passage": "10.1246-nikkashi1921.64.431/p2/2",
+      "source": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:msyn/species/znco3",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "zinc carbonate",
+    "formula": "ZnCO3",
+    "note": "named only as 'carbonate' of zinc",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "note": "quote withheld: sha256:6336f91885db30c7e9ef07a38690a6698bf2766c5e9e78fca803bc9194e1542c chars:40",
+      "passage": "10.1246-nikkashi1921.64.431/p5/1",
+      "source": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:msyn/species/znoh2",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "zinc hydroxide",
+    "formula": "Zn(OH)2",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "note": "quote withheld: sha256:5ac49ac2293b5efe3c3eaf6f0f56c7b3a1a895d22eef5346b6d84ce41f158a0b chars:40",
+      "passage": "10.1246-nikkashi1921.64.431/p5/1",
+      "source": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:msyn/species/znso4",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "zinc sulfate",
+    "formula": "ZnSO4",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "note": "quote withheld: sha256:000028cf0df4353a6ea75b777b9d673d869b351d47c7e453e806dc343c13fedf chars:44",
+      "passage": "10.1246-nikkashi1921.64.431/p2/2",
+      "source": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+     }
+    ]
+   }
+  }
+ ],
+ "links": [
+  {
+   "id": "ex:msyn/10.1246-nikkashi1921.64.431/hypothesis/boiling-to-basic-carbonate/reported-in/10.1246-nikkashi1921.64.431",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 5"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/10.1246-nikkashi1921.64.431/hypothesis/boiling-to-basic-carbonate",
+   "target": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+  },
+  {
+   "id": "ex:msyn/10.1246-nikkashi1921.64.431/hypothesis/no-ammine-complex/reported-in/10.1246-nikkashi1921.64.431",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 7"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/10.1246-nikkashi1921.64.431/hypothesis/no-ammine-complex",
+   "target": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+  },
+  {
+   "id": "ex:msyn/10.1246-nikkashi1921.64.431/link/298",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "note": "quote withheld: sha256:1b70e4f39d44d1a2b5c3f7084aed58a838b57a40945413c599cd37463cbfcfe2 chars:50",
+      "passage": "10.1246-nikkashi1921.64.431/p5/1",
+      "source": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+     }
+    ]
+   },
+   "source": "ex:msyn/10.1246-nikkashi1921.64.431/hypothesis/boiling-to-basic-carbonate",
+   "target": "ex:msyn/10.1246-nikkashi1921.64.431/species/basic-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/10.1246-nikkashi1921.64.431/link/312",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 7",
+      "note": "quote withheld: sha256:0e4b31b79cab2ee1d195dd0da1fd49e861fc21fd6b72ea4146d77366f6162751 chars:21",
+      "passage": "10.1246-nikkashi1921.64.431/p7/1",
+      "source": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+     }
+    ]
+   },
+   "source": "ex:msyn/10.1246-nikkashi1921.64.431/hypothesis/no-ammine-complex",
+   "target": "ex:msyn/10.1246-nikkashi1921.64.431/species/basic-zinc-carbonate"
+  },
+  {
+   "id": "ex:msyn/10.1246-nikkashi1921.64.431/link/416",
+   "type": "ABOUT",
+   "props": {
+    "status": "asserted",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "note": "quote withheld: sha256:6336f91885db30c7e9ef07a38690a6698bf2766c5e9e78fca803bc9194e1542c chars:40",
+      "passage": "10.1246-nikkashi1921.64.431/p5/1",
+      "source": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+     }
+    ]
+   },
+   "source": "ex:msyn/10.1246-nikkashi1921.64.431/hypothesis/boiling-to-basic-carbonate",
+   "target": "ex:msyn/species/znco3"
+  },
+  {
+   "id": "ex:msyn/10.1246-nikkashi1921.64.431/species/basic-zinc-carbonate/reported-in/10.1246-nikkashi1921.64.431",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 5"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/10.1246-nikkashi1921.64.431/species/basic-zinc-carbonate",
+   "target": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+  },
+  {
+   "id": "ex:msyn/source/10.1246-nikkashi1921.64.431/authored-by/1",
+   "type": "AUTHORED_BY",
+   "props": {
+    "origin": "curated",
+    "position": 1,
+    "role": "author",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/source/10.1246-nikkashi1921.64.431",
+   "target": "ex:msyn/person/akira-tomita"
+  },
+  {
+   "id": "ex:msyn/species/k2co3/reported-in/10.1246-nikkashi1921.64.431",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/species/k2co3",
+   "target": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+  },
+  {
+   "id": "ex:msyn/species/koh/reported-in/10.1246-nikkashi1921.64.431",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/species/koh",
+   "target": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+  },
+  {
+   "id": "ex:msyn/species/na2co3/reported-in/10.1246-nikkashi1921.64.431",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/species/na2co3",
+   "target": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+  },
+  {
+   "id": "ex:msyn/species/naoh/reported-in/10.1246-nikkashi1921.64.431",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/species/naoh",
+   "target": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+  },
+  {
+   "id": "ex:msyn/species/nh42co3/reported-in/10.1246-nikkashi1921.64.431",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/species/nh42co3",
+   "target": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+  },
+  {
+   "id": "ex:msyn/species/zncl2/reported-in/10.1246-nikkashi1921.64.431",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/species/zncl2",
+   "target": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+  },
+  {
+   "id": "ex:msyn/species/znco3/reported-in/10.1246-nikkashi1921.64.431",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 5"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/species/znco3",
+   "target": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+  },
+  {
+   "id": "ex:msyn/species/znoh2/reported-in/10.1246-nikkashi1921.64.431",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 5"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/species/znoh2",
+   "target": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+  },
+  {
+   "id": "ex:msyn/species/znso4/reported-in/10.1246-nikkashi1921.64.431",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated",
+    "stewardship": {
+     "contributed_by": [
+      "scale:org/scale-researchers"
+     ],
+     "project": "scale:project/methanol-synthesis-pre1966"
+    }
+   },
+   "source": "ex:msyn/species/znso4",
+   "target": "ex:msyn/source/10.1246-nikkashi1921.64.431"
+  }
+ ]
+}
