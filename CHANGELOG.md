@@ -5,6 +5,9 @@
 - **Every graph's details have the same lines (site; no schema change).** A graph made with Add a source no longer
   shows a Saved row or a contribution link on its Visibility line: its row keeps the Unsaved dot until it is
   downloaded and the Catal-Commons link to its pull request once contributed.
+- **The commons tests start from an empty commons, whatever it holds (tests; no schema change).** The tests that fold a
+  source into catal-commons emptied a copy of it of its sources but kept its shared records, whose evidence cites those
+  sources; they now drop the shared records of contributed sources too, so they pass once the commons holds sources.
 - **The answer lies over the graphs panel (site; no schema change).** The answer card no longer covers the graph: it is
   laid over the left panel at the panel's width, its right edge drags it wider (remembered in the browser), a
   double-click on that edge gives back the panel's width, and Maximize widens it over part of the graph.
