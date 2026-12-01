@@ -8,6 +8,10 @@
   every file failed the intake ("stewardship.project: reference … does not resolve"). `scale graph contribute` now
   drops those copies from each record's own stewardship, as it already drops the header's; the record keeps its
   access and embargo, and the result counts the records changed (`record_stewardship_dropped`).
+- **The contributors card is a table (site; no schema change).** Each contributor is a row with the user, the nodes,
+  rels and props they added in columns of their own, and the score last; a row opens their sources. The card's button
+  is **Add a source**, the same dialog as the toolbar's, and the dialog that sends a paper to the service reads **Add a
+  source** with an **Add** button, as does the service's publication page.
 - **Every graph in graphs/ has one layout (graphs, docs; no schema change).** Each folder holds its parts directly
   (`header.json`, `shared.json`, `sources/`), `README.md`, `rights.yaml`, `stewardship.yaml`, `contributors.yaml`,
   `questions.yaml` and `literature/`, with `queries/` and `use-cases/` where it has them; only catal-commons takes
