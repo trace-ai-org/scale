@@ -53,6 +53,12 @@ def folder(tmp_path):
     d = tmp_path / "catal-commons"
     shutil.copytree(REPO / "graphs" / "catal-commons", d)
     shutil.rmtree(d / "sources", ignore_errors=True)
+    s = d / "shared.json"                         # the shared records of contributed sources go with them
+    sh = json.loads(s.read_text(encoding="utf-8"))
+    sh["nodes"] = [n for n in sh["nodes"] if not n["id"].startswith("scale:commons/")]
+    keep = {n["id"] for n in sh["nodes"]}
+    sh["links"] = [lk for lk in sh["links"] if lk["source"] in keep and lk["target"] in keep]
+    write_canonical(s, sh)
     (d / "contributors.yaml").unlink(missing_ok=True)
     text = (d / "rights.yaml").read_text(encoding="utf-8")
     (d / "rights.yaml").write_text(text[: text.index("\nsources:") + 1] + "sources: {}\n", encoding="utf-8")
