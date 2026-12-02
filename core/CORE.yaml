@@ -43,6 +43,16 @@ maintainers:
       since: '2026-10-11'
       roles:
         - maintainer
+    - name: Cong Liu
+      github: lcfromnowon
+      since: '2026-12-02'
+      roles:
+        - maintainer
+    - name: Sutanay Choudhury
+      github: sutanay
+      since: '2026-12-02'
+      roles:
+        - maintainer
 review_areas:
   - kernel
 examples:

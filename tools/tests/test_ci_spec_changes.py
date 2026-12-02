@@ -14,7 +14,7 @@ from scale.cli import main
 
 FIXTURE_CODEOWNERS = Path(__file__).parent / "fixtures/codeowners/CODEOWNERS"
 CAT = "@example-org/catalysis-maintainers"           # a synthetic team named by a DOMAIN.yaml
-EVERY_REVIEWER = {"@hlxin", "@mutianyou2013", "@diazr04"}   # the repository's CODEOWNERS: every reviewer
+EVERY_REVIEWER = {"@hlxin", "@mutianyou2013", "@diazr04", "@lcfromnowon", "@sutanay"}   # the repository's CODEOWNERS: every reviewer
 ENV = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.org", "GIT_COMMITTER_NAME": "t",
        "GIT_COMMITTER_EMAIL": "t@example.org", "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull}
 

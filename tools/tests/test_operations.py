@@ -46,7 +46,7 @@ def test_the_repository_policy_has_three_reviewers_and_no_placeholder():
     from scale.policy import load_policy, placeholders, reviewers
     pol = load_policy(REPO)
     assert pol["approvals"]["required"] == 1 and pol["reviewers"]["team"] == "@hlxin"
-    assert [m["github"] for m in reviewers(pol)] == ["hlxin", "mutianyou2013", "diazr04"]
+    assert [m["github"] for m in reviewers(pol)] == ["hlxin", "mutianyou2013", "diazr04", "lcfromnowon", "sutanay"]
     assert placeholders(pol) == []
 
 
@@ -57,9 +57,10 @@ def test_every_reviewer_is_asked_and_one_approval_withdraws_the_other_requests(t
     from scale import codeowners
     from scale.domains import Problems, _reviewers_routed
     rules = codeowners.load(REPO)
-    assert all({"@hlxin", "@mutianyou2013", "@diazr04"} <= set(r.owners) for r in rules)
+    assert all({"@hlxin", "@mutianyou2013", "@diazr04", "@lcfromnowon", "@sutanay"} <= set(r.owners) for r in rules)
     pb = Problems()
-    _reviewers_routed(REPO, codeowners.parse("*  @hlxin @diazr04\n/domain/  @hlxin @mutianyou2013 @diazr04\n"), pb)
+    _reviewers_routed(REPO, codeowners.parse("*  @hlxin @diazr04 @lcfromnowon @sutanay\n"
+                                           "/domain/  @hlxin @mutianyou2013 @diazr04 @lcfromnowon @sutanay\n"), pb)
     assert [e["message"] for e in pb.errors] == ["line 1 (*) does not name the reviewer @mutianyou2013 of "
                                          "governance/review-policy.yaml: GitHub would not ask them to review"]
     wf = REPO / ".github/workflows/reviewers.yml"

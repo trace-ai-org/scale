@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Two more reviewers join (governance; no schema change).** Cong Liu (`@lcfromnowon`) and Sutanay Choudhury
+  (`@sutanay`) join as reviewers and as maintainers of the core and the catalysis domain; CODEOWNERS names them on
+  every line, so GitHub asks them to review every pull request with the others, and any one approval is enough.
 - **Five questions to try on every graph (site; no schema change).** The list under the empty question box offered
   only a graph's own `questions.yaml`, so catal-commons and private graphs offered none. It now shows five at most: the
   graph's own first, then questions made from its records (`site/questions.js`: its most tested reaction, the species

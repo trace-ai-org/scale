@@ -82,6 +82,10 @@ def test_the_build_carries_core_kernel_domain_and_skills_with_the_one_version(tm
                                  {"name": "Tianyou Mou", "github": "mutianyou2013", "roles": ["maintainer"],
                                   "scopes": ["core", "catalysis"]},
                                  {"name": "Raul Diaz", "github": "diazr04", "roles": ["maintainer"],
+                                  "scopes": ["core", "catalysis"]},
+                                 {"name": "Cong Liu", "github": "lcfromnowon", "roles": ["maintainer"],
+                                  "scopes": ["core", "catalysis"]},
+                                 {"name": "Sutanay Choudhury", "github": "sutanay", "roles": ["maintainer"],
                                   "scopes": ["core", "catalysis"]}]
     assert m["excluded_domains"] == []
     assert m["source"] == {"repository": "https://github.com/trace-ai-org/scale", "tag": "v0.1.0"}

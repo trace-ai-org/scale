@@ -36,6 +36,12 @@ reviewers:
     - name: Raul Diaz
       github: diazr04
       since: '2026-10-11'
+    - name: Cong Liu
+      github: lcfromnowon
+      since: '2026-12-02'
+    - name: Sutanay Choudhury
+      github: sutanay
+      since: '2026-12-02'
 
 # What a pull request needs before it merges. The latest review of each reviewer counts (GitHub's review state); a
 # reviewer whose latest review requests changes blocks until they approve or their review is dismissed.
