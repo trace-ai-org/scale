@@ -11,7 +11,7 @@ from scale.util import load_yaml
 
 FIXTURE = Path(__file__).parent / "fixtures/codeowners/CODEOWNERS"
 REVIEWERS = "@hlxin"                     # the review policy's reviewer group: the owner
-EVERY_REVIEWER = {"@hlxin", "@mutianyou2013", "@diazr04"}   # every reviewer of the review policy, asked on every path
+EVERY_REVIEWER = {"@hlxin", "@mutianyou2013", "@diazr04", "@lcfromnowon", "@sutanay"}   # every reviewer of the review policy, asked on every path
 
 
 @pytest.fixture(scope="module")
