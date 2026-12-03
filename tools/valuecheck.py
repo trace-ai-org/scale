@@ -16,12 +16,20 @@ Each value gets one outcome: ``ok``; ``flag`` (a check failed: a person must loo
 is written in words, its quotes are withheld under the copyright cap, or the record cites no text), which a person
 also checks when the review sheet lists it. The checks never change a record. They are deterministic and read only
 the document, so CI and an agent get the same answer (``scale review values``).
+
+These outcomes are machine validation only: a value and its quote copied together from the wrong table column pass
+them. Scientific review is a separate, human step (``scientific_review`` below): a value is ``reviewed`` only when a
+person's check file records the original's row, column and comparison basis and the value they read there, and it
+equals the recorded value. No tool reads the original; a machine ``ok`` only makes a value eligible for that check.
 """
 
 from __future__ import annotations
 
+import fnmatch
+import json
 import math
 import re
+from pathlib import Path
 from typing import Any, Iterator
 
 from .sourcetext import numbers_in, values_in
@@ -237,3 +245,111 @@ def review_sheet(result: dict, title: str = "Value review sheet", all_values: bo
                        f"{_cell(r['as_reported'], 40)} | {_cell(r['locator'], 20)} | {_cell(r['quote'])} | {_cell(why, 80)} |")
         out.append("")
     return "\n".join(out)
+
+
+# --- scientific review: a person's independent check of key values against the original ----------------------------
+
+CHECK_FIELDS = ("reviewer", "checked_on", "row", "column", "basis", "read_value")
+_AGENT = re.compile(r"claude|agent|\bbot\b|\[bot\]|gpt|llm|assistant|\bai\b|copilot|gemini", re.IGNORECASE)
+
+
+def load_checks(path: str | Path) -> list[dict]:
+    """The reviewer's check entries from a JSON or YAML file: a list, or an object with a ``checks`` list."""
+    text = Path(path).read_text(encoding="utf-8")
+    data = json.loads(text) if str(path).endswith(".json") else __import__("yaml").safe_load(text)
+    items = data.get("checks") if isinstance(data, dict) else data
+    if not isinstance(items, list) or not all(isinstance(e, dict) for e in items):
+        raise ValueError("a checks file is a list of entries (or an object with a 'checks' list of entries)")
+    return items
+
+
+def _blank(x: Any) -> bool:
+    return x is None or (isinstance(x, str) and not x.strip())
+
+
+def _read_number(x: Any) -> float | None:
+    if isinstance(x, bool):
+        return None
+    if isinstance(x, (int, float)):
+        return float(x)
+    try:
+        return float(str(x).strip().replace("−", "-"))
+    except ValueError:
+        return None
+
+
+def _judge(row: dict, entries: list[dict]) -> tuple[str, str]:
+    if row["outcome"] == "flag":
+        return "held", "machine validation flagged this value: fix the record first (" + "; ".join(row["problems"]) + ")"
+    if not entries:
+        return "held", "no independent check: a reviewer reads the original's row, column and basis and records them"
+    if len(entries) > 1:
+        return "held", f"{len(entries)} check entries for this value: keep one"
+    e = entries[0]
+    missing = [f for f in CHECK_FIELDS if _blank(e.get(f))]
+    if missing:
+        return "held", "check incomplete: " + ", ".join(missing) + " empty"
+    if _AGENT.search(str(e["reviewer"])):
+        return "held", f"reviewer {e['reviewer']!r} is not a person: an agent never counts as the reviewer"
+    got = _read_number(e["read_value"])
+    if got is None:
+        return "held", f"read_value {e['read_value']!r} is not a single number"
+    diffs = []
+    if not _close(got, float(row["value"])):
+        diffs.append(f"the reviewer read {e['read_value']} in the original (row {e['row']!r}, column {e['column']!r}, "
+                     f"basis {e['basis']!r}); the record has {row['value']}")
+    if not _blank(e.get("unit")) and not _blank(row["unit"]) and str(e["unit"]).strip() != str(row["unit"]).strip():
+        diffs.append(f"the reviewer read unit {e['unit']!r}; the record has {row['unit']!r}")
+    if diffs:
+        return "rejected", "; ".join(diffs)
+    return "reviewed", f"{e['reviewer']} on {e['checked_on']}: row {e['row']!r}, column {e['column']!r}, basis {e['basis']!r}"
+
+
+def scientific_review(result: dict, checks: list[dict] | None = None, key: list[str] | None = None) -> dict:
+    """Scientific-review status of the key values (every value, or those whose path matches a ``key`` pattern such
+    as ``results.*``): ``reviewed`` (a person's complete check agrees with the record), ``rejected`` (it disagrees)
+    or ``held`` (no check, an incomplete one, or the machine flagged the value). ``ok`` is never ``reviewed``."""
+    by: dict[tuple, list[dict]] = {}
+    for e in checks or []:
+        by.setdefault((e.get("record"), e.get("path")), []).append(e)
+    rows, used = [], set()
+    for r in result["rows"]:
+        if key and not any(fnmatch.fnmatchcase(r["path"], k) for k in key):
+            continue
+        k = (r["record"], r["path"])
+        used.add(k)
+        status, why = _judge(r, by.get(k, []))
+        rows.append({"record": r["record"], "name": r["name"], "path": r["path"], "value": r["value"], "unit": r["unit"],
+                     "machine_validation": r["outcome"], "scientific_review": status, "why": why})
+    counts = {s: sum(x["scientific_review"] == s for x in rows) for s in ("reviewed", "held", "rejected")}
+    return {"key_values": len(rows), "counts": counts, "rows": rows,
+            "unmatched_checks": [{"record": a, "path": b} for (a, b) in by if (a, b) not in used]}
+
+
+def checks_template(sci: dict) -> dict:
+    """A check file with one blank entry per key value, for the reviewer to fill in (never filled by a tool)."""
+    return {"checks": [{"record": r["record"], "path": r["path"], "recorded_value": r["value"], "unit": r["unit"],
+                        "reviewer": "", "checked_on": "", "row": "", "column": "", "basis": "", "read_value": "",
+                        "note": ""} for r in sci["rows"]]}
+
+
+def scientific_sheet(sci: dict) -> str:
+    """Markdown for the scientific-review part of the sheet: what the reviewer fills in for every key value."""
+    c = sci["counts"]
+    out = ["# Scientific review (separate from machine validation)", "",
+           "Machine validation checks a value against the quotes of its own record only. A machine `ok` makes a value "
+           "**eligible** for review, never reviewed. Open the original, find the value yourself, and record its row, "
+           "column and comparison basis (model, variant, condition) and the number you read, in the checks file "
+           "(`scale review values --template`).", "",
+           f"{sci['key_values']} key values: **{c['reviewed']} reviewed**, {c['held']} held, {c['rejected']} rejected.", "",
+           "| record | property | recorded | machine validation | scientific review | row | column | basis | read value |",
+           "|---|---|---|---|---|---|---|---|---|"]
+    order = {"rejected": 0, "held": 1, "reviewed": 2}
+    for r in sorted(sci["rows"], key=lambda r: (order[r["scientific_review"]], r["record"], r["path"])):
+        fill = "" if r["scientific_review"] == "reviewed" else "_to fill in_"
+        rec = f"{r['value']} {r['unit'] or ''}"
+        out.append(f"| {_cell(r['name'] or r['record'], 40)} | {r['path']} | {_cell(rec, 20)} | "
+                   f"{r['machine_validation']} | **{r['scientific_review']}**: {_cell(r['why'], 110)} | {fill} | {fill} | {fill} | {fill} |")
+    for u in sci["unmatched_checks"]:
+        out.append(f"\nCheck entry matches no key value: {u['record']} {u['path']}")
+    return "\n".join(out) + "\n"

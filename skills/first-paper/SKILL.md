@@ -81,6 +81,7 @@ is not.
 ```bash
 scale source check <folder> --derive-links                                    # until 0 errors
 scale review values <folder>/<slug>.graph.json --out <folder>/review-values.md
+# machine validation only; the reviewer checks key values in the original: add --template, then --checks <file> --strict
 ```
 
 For every flagged value: re-read the source; fix the record (most often: cite the sentence that states a condition

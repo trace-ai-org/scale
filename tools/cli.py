@@ -1033,8 +1033,20 @@ def cmd_review_values(args):
     title = f"Value review sheet: {((doc.get('graph') or {}).get('title')) or Path(args.graph).name}"
     summary = {k: v for k, v in res.items() if k != "rows"}
     data = {**summary, "rows": res["rows"] if args.all else [r for r in res["rows"] if r["outcome"] != "ok"]}
-    _emit(data, args, review_sheet(res, title, all_values=args.all))
-    if args.strict and res["counts"]["flag"]:
+    sci = None
+    if args.checks or args.key or args.template:
+        from .valuecheck import checks_template, load_checks, scientific_review, scientific_sheet
+        try:
+            checks = load_checks(args.checks) if args.checks else []
+        except (OSError, ValueError) as e:
+            raise SystemExit(f"cannot read --checks: {e}")
+        sci = scientific_review(res, checks, args.key)
+        data = {**data, "scientific_review": sci}
+        if args.template:
+            Path(args.template).write_text(to_json(checks_template(sci)) + "\n", encoding="utf-8")
+    sheet = review_sheet(res, title, all_values=args.all) + ("\n" + scientific_sheet(sci) if sci else "")
+    _emit(data, args, sheet)
+    if args.strict and (res["counts"]["flag"] or (sci and sci["counts"]["reviewed"] != sci["key_values"])):
         raise SystemExit(1)
 
 
@@ -2034,7 +2046,14 @@ def build_parser() -> argparse.ArgumentParser:
                                            "quotes, and write a review sheet: flagged values first", rv)
     sp.add_argument("graph"); sp.add_argument("--all", action="store_true", help="list every value, not only the "
                                                                                  "flagged and unverifiable ones")
-    sp.add_argument("--strict", action="store_true", help="exit 1 when a value is flagged"); out_opts(sp, ("markdown", "json"))
+    sp.add_argument("--strict", action="store_true", help="exit 1 when a value is flagged (with --checks/--key: or a "
+                                                          "key value is not scientifically reviewed)")
+    sp.add_argument("--checks", help="a reviewer's checks (JSON or YAML): scientific review of the key values, reported "
+                                     "apart from machine validation")
+    sp.add_argument("--key", action="append", help="property path pattern of the key values (e.g. 'results.*'; "
+                                                   "repeatable; default: every value)")
+    sp.add_argument("--template", help="write a blank checks file with one entry per key value here")
+    out_opts(sp, ("markdown", "json"))
 
     sp = add("trace-ai", cmd_trace_ai, "the TRACE-AI checklist read on a document's records: what they support, the gaps, "
                                        "and what a person checks in the source (docs/trace-ai.md)")
