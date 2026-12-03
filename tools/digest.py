@@ -7,8 +7,13 @@ The digest reads only documents and is deterministic. Its three answers are the 
 2. **has this been done?**: each catalyst (by its elements, O and H left out) and reaction of the paper looked up in
    the graphs SCALE holds, with the earliest source that reports the same pair. "Not found" means not in those
    graphs, never "new to the literature";
-3. **negative results**: tests that failed, outcomes reported as zero, as an upper bound or below a detection limit,
-   and claims the source marks as disputed or refuted.
+3. **negative results**: catalytic tests that failed, outcomes reported as zero, as an upper bound or below a
+   detection limit, and claims the source marks as disputed or refuted; and, apart under `non_catalytic_results`,
+   what the same paper records outside catalytic tests: an Experiment, Analysis or Computation that failed or was
+   aborted (with the record's own reason), and before/after comparisons within one such record (`results` keys that
+   differ only by a `_pretrained`/`_finetuned` suffix, both present, same unit), listed as recorded with the record's
+   note word for word and the direction "not stated" (the digest never infers one, never calls a simulation's 0.00
+   inactive or a measured zero, and does not check the values: the review sheet does).
 
 Then the authors' claims and any hypotheses, kept apart, and the quality summary: validation and the value check
 (tools/valuecheck.py) with the flagged values a person must look at first.
@@ -17,6 +22,7 @@ Then the authors' claims and any hypotheses, kept apart, and the quality summary
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -149,6 +155,48 @@ def _negative(t: dict, names: dict | None = None) -> list[str]:
     return why
 
 
+NON_CATALYTIC = ("Experiment", "Analysis", "Computation")
+PAIR_SUFFIXES = ("_pretrained", "_finetuned")
+
+
+def _sources_of(out: dict, nodes: dict, n: dict) -> list[str]:
+    srcs = [e["target"] for e in out.get(n["id"], []) if e.get("type") == "REPORTED_IN"]
+    srcs += [ev.get("source") for ev in _props(n).get("evidence") or [] if isinstance(ev, dict)]
+    return sorted({s for s in srcs if s})
+
+
+def _non_catalytic(doc: dict) -> list[dict]:
+    """Failed or aborted runs, and before/after pairs, of the records that are not catalytic tests (listed as recorded)."""
+    nodes, out, _ = _index(doc)
+    rows = []
+    for n in nodes.values():
+        if n.get("label") not in NON_CATALYTIC:
+            continue
+        p, name, srcs = _props(n), _props(n).get("name") or n["id"], _sources_of(out, nodes, n)
+        if p.get("experiment_status") in ("failed", "aborted"):
+            rows.append({"record": n["id"], "label": n["label"], "name": name, "status": p["experiment_status"],
+                         "reason": p.get("status_reason") or "reason not recorded", "sources": srcs})
+        res = p.get("results")
+        if not isinstance(res, dict):
+            continue
+        ref = [_props(t).get("name") or t["id"] for t in _follow(out, nodes, n["id"], "HAS_INPUT") if t.get("label") == "Computation"]
+        ref += [_props(t).get("name") or t["id"] for t in _follow(out, nodes, n["id"], "EVALUATES")]
+        for k in sorted(res):
+            if not k.endswith(PAIR_SUFFIXES[0]):
+                continue
+            base = k[: -len(PAIR_SUFFIXES[0])]
+            a, b = res[k], res.get(base + PAIR_SUFFIXES[1])
+            if not (isinstance(a, dict) and isinstance(b, dict) and a.get("status") == b.get("status") == "present"):
+                continue
+            if a.get("unit") != b.get("unit") or a.get("value") is None or b.get("value") is None:
+                continue
+            rows.append({"record": n["id"], "label": n["label"], "name": name, "pair": base, "before": a["value"],
+                         "after": b["value"], "unit": unicodedata.normalize("NFC", a["unit"]) if a.get("unit") else None,
+                         "as_reported": f"{a.get('as_reported', a['value'])} -> {b.get('as_reported', b['value'])}",
+                         "direction": "not stated", "note": p.get("note"), "reference": ref, "sources": srcs})
+    return rows
+
+
 def _reference(paths: list[Path]) -> dict:
     """(elements, reaction) -> the tests that report it in the reference graphs, with their source years."""
     ref = defaultdict(list)
@@ -215,6 +263,7 @@ def digest(doc: dict, references: list[Path], validation: dict | None = None) ->
     return {"title": (doc.get("graph") or {}).get("title"), "counts": dict(sorted(count.items())),
             "links": len(doc.get("links") or []), "references": [Path(p).name for p in references],
             "conditions_and_outcomes": q1, "has_this_been_done": q2, "negative_results": q3,
+            "non_catalytic_results": _non_catalytic(doc),
             "disputed_or_refuted_claims": q3_claims, "claims": claims, "hypotheses": hyps,
             "validation": validation, "values": {k: v for k, v in vals.items() if k != "rows"},
             "flagged_values": [{k: r[k] for k in ("name", "path", "value", "unit", "as_reported", "locator", "problems")}
@@ -261,14 +310,32 @@ def render(d: dict, limit: int = 40) -> str:
     out.append("")
 
     out += ["## 3. Negative and null results", ""]
+    nc = d.get("non_catalytic_results") or []
     if d["negative_results"] or d["disputed_or_refuted_claims"]:
         for r in d["negative_results"][:limit]:
             out.append(f"- **{_cell(r['catalyst'], 60)}**, {_cell(r['test'], 60)}: {'; '.join(r['why'])}")
         for s in d["disputed_or_refuted_claims"]:
             out.append(f"- claim disputed or refuted: {_cell(s, 160)}")
-    else:
-        out.append("None recorded. If the paper or SI reports failed or inactive runs, they belong here: ask the agent "
-                   "to record them as tests with their conditions.")
+    if nc:
+        if d["negative_results"] or d["disputed_or_refuted_claims"]:
+            out.append("")
+        out += ["### Failed runs and before/after comparisons outside catalytic tests", "",
+                "Listed as recorded. A 0.00 from a simulation is reported at printed precision. The "
+                "direction of a change is the authors' to state; it is not inferred here.", ""]
+        for r in nc[:limit]:
+            srcs = ", ".join(r["sources"]) or "no source"
+            if r.get("status"):
+                out.append(f"- **{_cell(r['name'], 80)}** ({r['label']}): {r['status']}; {r['reason']} [{srcs}]")
+            else:
+                ref = f"; reference: {', '.join(r['reference'])}" if r["reference"] else ""
+                note = f" Record's note: {r['note']}" if r.get("note") else ""
+                out.append(f"- **{_cell(r['name'], 80)}**, {r['pair']} (pretrained -> finetuned): {r['before']} -> "
+                           f"{r['after']} {r['unit'] or ''}".rstrip() + f" (as reported {r['as_reported']}); direction "
+                           f"{r['direction']}{ref} [{srcs}].{note}")
+    if not (d["negative_results"] or d["disputed_or_refuted_claims"] or nc):
+        out.append("None recorded among the catalytic tests (CatalyticTest) and the experiments, analyses and "
+                   "computations (Experiment, Analysis, Computation) examined. If the paper or SI reports failed runs, "
+                   "they belong here: ask the agent to record them with their conditions.")
     out.append("")
 
     out += ["## The authors' claims (kept apart from the measurements)", ""]

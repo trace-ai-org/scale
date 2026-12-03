@@ -12,3 +12,7 @@ fixtures:
   reason: the synthetic laboratory files of the built-in-mapping example (a CO2RR workbook, a thermal test, kinetics,
     DFT energies and a characterization summary, all values invented for docs/data.md), one per mapping template of
     domain/data-mappings, matched by `scale data match` and compiled by `scale data add`
+- paths:
+  - tools/tests/fixtures/digest-non-catalytic/published-cells.csv
+  reason: four printed table cells (the numbers a published table prints, each with its locator; no quoted text) that the
+    digest tests' fixture README gives as the check for the clean graph's values
