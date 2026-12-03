@@ -851,7 +851,9 @@ A full result repeats itself: each row carries every evidence item whole, with i
 peer review, the same passage once per record and link that cites it, and every id spells the graph's prefix. A
 model that reads the result pays for each repetition. `scale_query` and `scale_search` (the toolkit, `scale call`,
 HTTP and MCP) take `view: "model"` to return the same answer with each repetition written once
-(`tools/modelview.py`). The default stays the full result.
+(`tools/modelview.py`). A tool call that names no view (MCP, HTTP, `scale call`) on one graph gets the model view;
+`view: "full"` returns the full result, and `ScaleToolkit(...)` in Python keeps `full` as its default unless built with `compact=True`.
+A call across graphs has no model view yet and returns the full result.
 
 ```json
 {"view": {"name": "model", "of": "query", "version": 1, "legend": "…"},
