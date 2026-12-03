@@ -8,7 +8,6 @@ Plain text files (`*.json.txt`), so that no tool globbing `*.json` or `*.graph.j
 - `uq.clean.graph.json.txt`: a derived representative curation of Bilbrey et al., npj Computational Materials
   (doi 10.1038/s41524-026-02051-8, CC BY 4.0), Table 1, alkaline Na-O2* row: pretrained vs fine-tuned Wasserstein
   distances (Å) of MACE and UMA against AIMD.
-- `published-cells.csv`: the published cells the clean graph is keyed against.
 
 Source attribution: both papers are cited, never redistributed; the derived records are CC-BY-4.0 (REUSE.toml).
 
