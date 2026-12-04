@@ -32,6 +32,7 @@ import hashlib
 import json
 import math
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 from typing import Callable
@@ -264,17 +265,23 @@ def locate(quote: str, passages: list[dict]) -> dict | None:
 MODES = ("hybrid", "vector", "keyword", "rrf")
 RRF_K = 60            # reciprocal rank fusion: an item scores 1 / (RRF_K + its rank) in each ranking it is in
 RRF_DEPTH = 1000      # how deep each ranking is read for rrf (at least twice the hits asked for)
-BLOCK = 65536         # rows of the vectors converted at a time for the cosine, bounding its working memory
-CACHE_BYTES = 2 << 30  # vectors up to this size (as float32) are converted once and kept for the next queries
+BLOCK = 8192 if sys.platform == "emscripten" else 65536   # rows of the vectors converted at a time for the cosine
+# vectors up to this size (as float32) are converted once and kept for the next queries; in a browser page (Pyodide,
+# WebAssembly: 2 GiB for everything) only a small index's are, a large one's converted a block at a time each query
+# (the same scores: the sums are exact either way)
+CACHE_BYTES = (64 << 20) if sys.platform == "emscripten" else 2 << 30
 TERMS_MAGIC = b"SCALE-TERMS-1\n"
 
 
 def _terms(items: list[dict], formulas: bool = True):
     """The BM25 statistics of ``items`` as an inverted index: the words in sorted order, and for each word the items
     that hold it (in item order) with their counts (``indptr`` delimits each word's run), and each item's length."""
+    from array import array
     np = _np()
     first: dict[str, int] = {}
-    words, rows, counts = [], [], []
+    # one entry for each word of each item: kept as machine integers, not a Python object each (a large document's
+    # evidence holds millions)
+    words, rows, counts = array("q"), array("i"), array("i")
     lengths = np.zeros(len(items), dtype=np.int64)
     for i, it in enumerate(items):
         c = Counter(tokens(it["text"], formulas))
@@ -295,6 +302,9 @@ def _terms(items: list[dict], formulas: bool = True):
     # are vocabulary positions, so the cast changes nothing on a 64-bit machine
     np.cumsum(np.bincount(term.astype(np.intp), minlength=len(vocab)), out=indptr[1:])
     return vocab, indptr, rows_a[order], np.asarray(counts, dtype=np.int32)[order], lengths
+
+
+BUILD_BLOCK = 4096    # evidence items embedded, and vector norms computed, at a time when an index is built
 
 
 class Index:
@@ -322,8 +332,8 @@ class Index:
         n = len(items)
         self.avg = (int(self.lengths.sum()) / n) if n else 0.0
         self.norms = np.ones(n)
-        for lo in range(0, n, BLOCK):
-            self.norms[lo:lo + BLOCK] = np.linalg.norm(vectors[lo:lo + BLOCK].astype(np.float64), axis=1)
+        for lo in range(0, n, BUILD_BLOCK):        # row by row, a few MB of float64 at a time
+            self.norms[lo:lo + BUILD_BLOCK] = np.linalg.norm(vectors[lo:lo + BUILD_BLOCK].astype(np.float64), axis=1)
         self.norms[self.norms == 0] = 1.0
         self._id_rank = None
         self._converted = None                      # the vectors as float32, kept after a first cosine when they fit
@@ -331,7 +341,20 @@ class Index:
     @classmethod
     def build(cls, items: list[dict], embedder=DEFAULT_EMBEDDER, graph_sha256: str | None = None) -> "Index":
         emb = get_embedder(embedder) if isinstance(embedder, str) else embedder
-        vec = quantize(emb.encode([i["text"] for i in items])) if items else _np().zeros((0, getattr(emb, "dim", 1)), dtype="int8")
+        if not items:
+            vec = _np().zeros((0, getattr(emb, "dim", 1)), dtype="int8")
+        elif isinstance(emb, HashEmbedder):
+            # each row is its text's alone (encoded and quantized row by row), so the rows are made a block at a
+            # time: the float64 matrix of a large document's evidence (8 bytes for each of 512 numbers an item)
+            # never exists whole, only its int8 form
+            vec = None
+            for lo in range(0, len(items), BUILD_BLOCK):
+                part = quantize(emb.encode([i["text"] for i in items[lo:lo + BUILD_BLOCK]]))
+                if vec is None:
+                    vec = _np().empty((len(items), part.shape[1]), dtype=part.dtype)
+                vec[lo:lo + len(part)] = part
+        else:
+            vec = quantize(emb.encode([i["text"] for i in items]))
         return cls(items, vec, emb.id, graph_sha256)
 
     def save(self, stem: Path) -> None:
@@ -639,8 +662,27 @@ def _read_terms(stem: Path, items_raw: bytes, count: int, formulas: bool = False
 
 
 def graph_sha256(doc: dict) -> str:
-    """The digest of a document as a query result names it (``graph_sha256``) and an index records it."""
-    return hashlib.sha256(json.dumps(doc, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    """The digest of a document as a query result names it (``graph_sha256``) and an index records it: the sha256 of
+    ``json.dumps(doc, sort_keys=True, ensure_ascii=False)`` in UTF-8, hashed a top-level value (and an element of a
+    top-level array) at a time, so that a large document is never one text (the same digest, with far less memory)."""
+    h = hashlib.sha256()
+    if not isinstance(doc, dict) or not all(type(k) is str for k in doc):
+        h.update(json.dumps(doc, sort_keys=True, ensure_ascii=False).encode())
+        return h.hexdigest()
+    dumps = json.JSONEncoder(sort_keys=True, ensure_ascii=False).encode
+    h.update(b"{")
+    for i, k in enumerate(sorted(doc)):
+        h.update((", " if i else "").encode() + dumps(k).encode() + b": ")
+        v = doc[k]
+        if type(v) is list:                   # "[a, b, ...]": its elements a few hundred at a time
+            h.update(b"[")
+            for j in range(0, len(v), 256):
+                h.update((b", " if j else b"") + dumps(v[j:j + 256])[1:-1].encode())
+            h.update(b"]")
+        else:
+            h.update(dumps(v).encode())
+    h.update(b"}")
+    return h.hexdigest()
 
 
 def load_for(stem: Path, doc: dict) -> Index:

@@ -3,7 +3,9 @@
 // Messages: {id, op: "tools"} lists the toolkit's tools (scale.api schemas), so the page can tell which it holds;
 // {id, op: "put", name, text} stores a graph; {id, op: "open", name}, {id, op: "append", name, bytes} and {id, op:
 // "close", name, sha256} store one a piece of bytes at a time (a bundle's document, never one text in the page), its
-// sha256 checked here once whole; {id, op: "call", tool, args} runs a tool on it (ask_step too: the
+// sha256 checked here once whole; {id, op: "load", name} reads it into SCALE and runs a first query on it
+// (ScaleToolkit.prepare: {nodes, links} or {error, reason}, the file dropped when SCALE cannot hold it), so that the page
+// says it is answered only once it is; {id, op: "call", tool, args} runs a tool on it (ask_step too: the
 // steps of `scale ask`, which the page drives with the reader's provider between them, on this worker's cached graph). Curating with a
 // reader's own key: {id, op: "curate_start", text, name, version} starts a source folder from its page texts (scale source
 // start), {id, op: "curate_call", tool, args} runs one of scale.curation_tools on it, {id, op: "curate_graph"} returns
@@ -72,6 +74,15 @@ def file_sha256(name):                       # a stored graph's digest, read a M
             h.update(b)
     return h.hexdigest()
 
+def load_document(name):                     # a stored graph read by SCALE and queried once: whether it answers here
+    r = _kit.prepare(name)                   # (scale.api ScaleToolkit.prepare); one it cannot hold is dropped
+    if r.get("error"):
+        try:
+            (Path("/work") / name).unlink()
+        except OSError:
+            pass
+    return json.dumps(r, default=str)
+
 def tool_schemas():                          # the toolkit's tools, so the page can tell which it holds
     return json.dumps(ScaleToolkit.schemas(), default=str)
 
@@ -108,6 +119,7 @@ def lab_call(fn, args_json):                 # a private graph made in this page
 `);
   call = py.globals.get("scale_call");
   self.toolSchemas = py.globals.get("tool_schemas");
+  self.loadDocument = py.globals.get("load_document");
   self.lab = py.globals.get("lab_call");
   self.plotTable = py.globals.get("plot_table");
   self.curate = { start: py.globals.get("curate_start"), call: py.globals.get("curate_call"), graph: py.globals.get("curate_graph"),
@@ -140,6 +152,8 @@ onmessage = async (e) => {
         throw new Error(`${e.data.name} is not the document bundle.json names (its sha256 differs)`);
       }
       postMessage({ id, ok: true, result: { sha256: got } });
+    } else if (op === "load") {
+      postMessage({ id, ok: true, result: JSON.parse(self.loadDocument(e.data.name)) });
     } else if (op === "call") {
       postMessage({ id, ok: true, result: JSON.parse(call(e.data.tool, JSON.stringify(e.data.args || {}))) });
     } else if (op === "tools") {

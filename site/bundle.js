@@ -12,6 +12,36 @@
 
 export const WHOLE_RECORDS = 60000;    // a larger graph is drawn a window at a time
 
+// The largest scale-catal document SCALE in a browser page reads and answers over, in bytes, measured (docs/kg-bundle-
+// format.md, "How large a document the page answers over"): SCALE runs in Pyodide, whose WebAssembly memory stops at
+// 2 GiB, and a document takes about 1.5 to 1.6 bytes of that memory for each of its bytes once read and queried, more
+// once a model's first question builds its evidence index. A larger document is not loaded: the page says so at once
+// instead of failing on the first question.
+export const DOCUMENT_MAX_BYTES = 600e6;
+export const documentFits = (size) => Number.isFinite(size) && size >= 0 && size <= DOCUMENT_MAX_BYTES;
+
+// A failure of SCALE in the page for want of memory (Python's MemoryError, numpy's, WebAssembly's own), told from the
+// worker's error text.
+export const outOfMemory = (text) => /MemoryError|out of memory|Cannot enlarge memory|Aborted\(OOM\)|"reason": ?"memory"/i.test(String(text || ""));
+
+// What the page says when SCALE does not answer over a document here (reason "too_large": known before it is loaded;
+// "memory": SCALE ran out of memory reading or querying it; anything else: it could not read it): why, that its
+// questions are not answered here, and how to have them answered over the whole document, by SCALE on the reader's
+// machine. `local` is where the page will offer answering through a SCALE the reader runs (`scale serve`, the page
+// sending it the query plans): none yet, so it is "".
+export function notAnsweredHere({ size = 0, reason = "", error = "", what = "the bundle's document" } = {}, local = "") {
+  const mb = (n) => Math.round(n / 1e6).toLocaleString("en");
+  const of = size ? ` (${mb(size)} MB)` : "";
+  const why = reason === "too_large" ? `${cap(what)}${of} is larger than SCALE in a browser page answers over (${mb(DOCUMENT_MAX_BYTES)} MB, measured)`
+    : reason === "memory" ? `SCALE in this page ran out of memory reading or querying ${what}${of}`
+    : `SCALE could not read ${what}${error ? ` (${error})` : ""}`;
+  const file = what === "the bundle's document" ? "scale/graph.json" : "graph.json";
+  return `${why}, so its questions are not answered here${what === "the bundle's document" ? ": the windows and the search read the bundle's own graph" : ""}. `
+    + `To have them answered over the whole document, run SCALE on your machine${what === "the bundle's document" ? " with the bundle unzipped" : ""}: `
+    + `uvx scale-catal ask ${file} "your question" (or scale graph query ${file} plan.json).${local ? ` ${local}` : ""}`;
+}
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
 // Read a stream to its end, a chunk at a time.
 async function* chunksOf(stream) {
   const r = stream.getReader();
