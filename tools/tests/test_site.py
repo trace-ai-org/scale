@@ -62,36 +62,54 @@ def test_every_example_question_finds_evidence(built):
 
 
 QUESTIONS_JS = (REPO / "site/questions.js").as_uri()
+BUNDLE_JS = (REPO / "site/bundle.js").as_uri()
 ELECTRO = REPO / "tools/tests/fixtures/explorer-questions/co2rr-electro.json"
 
 
-def made_questions(node, paths):
-    """site/questions.js run on each graph file: its made questions (twice, to see they are the same) and the rows
-    each question shows when asked with no model."""
-    script = (f"import {{ makeQuestions, answerRows }} from {json.dumps(QUESTIONS_JS)};\n"
-              "import { readFileSync } from 'node:fs';\n"
-              f"const out = {json.dumps([str(p) for p in paths])}.map((p) => {{\n"
-              "  const d = JSON.parse(readFileSync(p, 'utf8')), qs = makeQuestions(d);\n"
-              "  return { qs, again: makeQuestions(d), rows: qs.map((q) => answerRows(d, q)) }; });\n"
-              "console.log(JSON.stringify(out));")
-    run = subprocess.run([node, "--input-type=module", "-e", script], capture_output=True, text=True, timeout=300)
+def node_or_skip():
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    return node
+
+
+def run_node(node, script, timeout=300):
+    run = subprocess.run([node, "--input-type=module", "-e", script], capture_output=True, text=True, timeout=timeout)
     assert run.returncode == 0, run.stderr
     return json.loads(run.stdout)
 
 
-def assert_answerable(doc, made, where):
-    """Each made question names records of this graph, as it names them, and carries the records that answer it, all
-    of this graph; asked, it shows each of them, and each test with every value the question asks about."""
-    ids = {n["id"] for n in doc["nodes"]}
+def made_questions(node, paths):
+    """site/questions.js run on each graph file: its made questions, twice, to see they are the same."""
+    return run_node(node, f"import {{ makeQuestions }} from {json.dumps(QUESTIONS_JS)};\n"
+                          "import { readFileSync } from 'node:fs';\n"
+                          f"console.log(JSON.stringify({json.dumps([str(p) for p in paths])}.map((p) => {{\n"
+                          "  const d = JSON.parse(readFileSync(p, 'utf8'));\n"
+                          "  return { qs: makeQuestions(d), again: makeQuestions(d) }; })));")
+
+
+def run_plans(doc_path, qs, tmp_path):
+    """Each question's plan run by SCALE's query tool on the document, as the page's worker runs it (the same toolkit)."""
+    from scale.api import ScaleToolkit
+    work = tmp_path / f"work-{abs(hash(str(doc_path)))}"
+    work.mkdir(exist_ok=True)
+    shutil.copy(doc_path, work / "g.json")
+    kit = ScaleToolkit(workspace=str(work))
+    return [kit.call("query", {"path": "g.json", "plan": q["plan"], "view": "summary"}) for q in qs]
+
+
+def offered(doc, qs, results, where):
+    """Each made question names records of this graph as the graph names them, and its plan runs; the questions the
+    page offers are those whose plan returns rows (verifyQuestions), returned here."""
     names = {n["props"].get("name") for n in doc["nodes"]}
-    for q, rows in zip(made["qs"], made["rows"]):
-        assert q["made"] and q["question"].endswith("?") and q["names"], (where, q)
+    out = []
+    for q, r in zip(qs, results, strict=True):
+        assert q["made"] and q["question"].endswith("?") and q["names"] and "records" not in q, (where, q)
         assert all(n.lower() in q["question"].lower() and n in names for n in q["names"]), (where, q)   # named from its records
-        assert q["records"] and set(q["records"]) <= ids, (where, q)                          # never an empty answer
-        assert [r["id"] for r in rows] == q["records"], (where, q["question"])
-        for r in rows:
-            if r["label"] == "CatalyticTest" and q["show"]:
-                assert len(r["values"]) == len(q["show"]) and r["catalyst"], (where, q["question"], r)
+        assert not r.get("error") and r.get("status"), (where, q["question"], r.get("error"))           # a plan that runs
+        if r["status"] == "answered" and r["returned"]["matched"] > 0:
+            out.append(q)
+    return out
 
 
 def public_example_documents():
@@ -103,44 +121,52 @@ def public_example_documents():
     return out
 
 
-def test_every_graph_offers_its_own_questions_first_then_ones_made_from_its_records(built):
+def test_every_graph_offers_its_own_questions_first_then_made_ones_its_plans_verify(built, tmp_path):
     """The explorer offers up to five questions for every graph (site/questions.js): the graph's own (questions.yaml)
-    first, then ones made from its records, no model called, the same each time. Fewer true questions rather than five
-    generic ones: each made question names records of that graph and is offered only when records answer it."""
-    node = shutil.which("node")
-    if not node:
-        pytest.skip("node is not installed")
+    first, then ones made from its records, each offered only once its query plan, run by SCALE in the page, returns
+    rows (verifyQuestions); no model is called and the same graph gives the same questions."""
+    node = node_or_skip()
     out, _ = built
     js = (REPO / "site/explorer.js").read_text(encoding="utf-8")
-    assert 'import { questionsFor, answerRows } from "./questions.js";' in js and "questions.js" in site.PAGES
+    assert 'import { questionsFor, verifyQuestions } from "./questions.js";' in js and "questions.js" in site.PAGES
+    # the plans run in the page's worker, by the query tool the model's plans run on
+    assert 'verifyQuestions(g.doc, (plan) => rpc({ op: "call", tool: "query", args: { plan, view: "summary", path: file } }))' in js
     for e in json.loads((out / "data/graphs.json").read_text())["graphs"]:
-        doc = json.loads((out / e["path"]).read_text())
+        path = out / e["path"]
+        doc = json.loads(path.read_text())
         if not doc["nodes"]:
             continue
-        script = (f"import {{ questionsFor, answerRows }} from {json.dumps(QUESTIONS_JS)};\n"
+        made = made_questions(node, [path])[0]
+        results = run_plans(path, made["qs"], tmp_path)
+        verified_here = offered(doc, made["qs"], results, e["id"])
+        assert verified_here, e["id"]
+        # the page's verification keeps exactly the questions whose plan returns rows (one is made to return none here)
+        answers = [{"status": r["status"], "returned": r["returned"]} for r in results]
+        if answers:
+            answers[0] = {"status": "no_matching_record", "returned": {"matched": 0}}
+        script = (f"import {{ questionsFor, verifyQuestions }} from {json.dumps(QUESTIONS_JS)};\n"
                   "import { readFileSync } from 'node:fs';\n"
                   f"const e = JSON.parse(readFileSync({json.dumps(str(out / 'data/graphs.json'))}, 'utf8')).graphs"
                   f".find((g) => g.id === {json.dumps(e['id'])});\n"
-                  f"const d = JSON.parse(readFileSync({json.dumps(str(out / e['path']))}, 'utf8')), qs = questionsFor(e, d);\n"
-                  "console.log(JSON.stringify([qs, questionsFor(e, d), qs.filter((q) => q.made).map((q) => answerRows(d, q))]));")
-        run = subprocess.run([node, "--input-type=module", "-e", script], capture_output=True, text=True, timeout=120)
-        assert run.returncode == 0, run.stderr
-        qs, again, rows = json.loads(run.stdout)
-        assert qs == again and 1 <= len(qs) <= 5, (e["id"], qs)                 # the same each time, five at most
+                  f"const d = JSON.parse(readFileSync({json.dumps(str(path))}, 'utf8')), answers = {json.dumps(answers)};\n"
+                  "let i = 0;\n"
+                  "const verified = await verifyQuestions(d, async () => answers[i++]);\n"
+                  "console.log(JSON.stringify([questionsFor(e, verified), questionsFor(e, verified), verified.map((q) => q.question)]));")
+        qs, again, verified = run_node(node, script, 120)
+        assert verified == [q["question"] for q in verified_here if q is not made["qs"][0]]   # none without rows
+        assert qs == again and 1 <= len(qs) <= 5, (e["id"], qs)                # the same each time, five at most
         assert len({q["question"] for q in qs}) == len(qs) and all(q["question"].endswith("?") for q in qs)
         own = [q["question"] for q in e.get("questions") or []][:5]
         assert [q["question"] for q in qs[: len(own)]] == own                     # the graph's own first
-        assert_answerable(doc, {"qs": [q for q in qs if q.get("made")], "rows": rows}, e["id"])
+        assert all(q["question"] in verified for q in qs[len(own):])
 
 
-def test_made_questions_are_each_graphs_own_and_never_empty(tmp_path):
+def test_made_questions_are_each_graphs_own_and_verified_by_their_plans(tmp_path):
     """Questions are made from what each graph holds: its reaction, the driving force of its tests and the properties
-    they carry values for. An electrochemical graph is asked about potentials and Faradaic efficiencies, never about
-    temperatures and pressures it does not record; a thermal graph about what its tests state; a graph whose tests
-    carry no values gets no question about them."""
-    node = shutil.which("node")
-    if not node:
-        pytest.skip("node is not installed")
+    they carry values for, and each one's plan returns rows on that graph. An electrochemical graph is asked about
+    potentials and Faradaic efficiencies, never about temperatures and pressures it does not record; a thermal graph
+    about what its tests state; a graph whose tests carry no values gets no question about them."""
+    node = node_or_skip()
     methanol = tmp_path / "methanol.json"
     methanol.write_text(json.dumps(gp.build_folder(REPO / "graphs/methanol-synthesis-pre1966")))
     bare = json.loads(ELECTRO.read_text())                     # the electro fixture with its tests' values taken away
@@ -150,10 +176,14 @@ def test_made_questions_are_each_graphs_own_and_never_empty(tmp_path):
     (tmp_path / "bare.json").write_text(json.dumps(bare))
     paths = [methanol, ELECTRO, tmp_path / "bare.json", *public_example_documents()]
     got = dict(zip(paths, made_questions(node, paths)))
+    asked = {}
     for p, made in got.items():
         assert made["qs"] == made["again"], p                          # the same graph, the same questions
-        assert_answerable(json.loads(p.read_text()), made, p.name)
-    asked = {p: [q["question"] for q in got[p]["qs"]] for p in paths}
+        asked[p] = [q["question"] for q in offered(json.loads(p.read_text()), made["qs"], run_plans(p, made["qs"], tmp_path), p.name)]
+    # a question made from records whose plan finds no row is not offered: the ZnCr2O4 test rests on a retracted source
+    retracted = next(p for p in paths if p.name == "retracted-source.json")
+    zncr = "What conversions did ZnCr2O4 give for CO + 2 H2 -> CH3OH, and at what temperatures?"
+    assert zncr in [q["question"] for q in got[retracted]["qs"]] and zncr not in asked[retracted]
     # each graph its own: the methanol graph, the electro fixture and the thermal example share no question
     trio = [methanol, ELECTRO, REPO / "domain/examples/scale-catal/example.json"]
     assert all(asked[p] for p in trio)
@@ -166,9 +196,8 @@ def test_made_questions_are_each_graphs_own_and_never_empty(tmp_path):
                           "potentials and current densities, and with what Faradaic efficiencies?")
     assert any("Ag nanoparticles" in q for q in electro) and any("0.1 M KHCO3" in q for q in electro)
     assert not any(re.search(r"temperature|pressure", q, re.I) for q in electro)
-    rows = got[ELECTRO]["rows"][0]
-    assert [r["values"] for r in rows if r["id"].endswith("/ag-m06")] == [
-        [["electrode potential", "-0.6 V vs RHE"], ["current density", "-5.2 mA/cm2"], ["faradaic efficiency", "88 % (CO)"]]]
+    plan = got[ELECTRO]["qs"][0]["plan"]          # the plan that verified it asks for the values the question names
+    assert {f["prop"] for f in plan["match"]["where"]} == {"electrode_potential", "current_density", "faradaic_efficiency"}
     # the thermal graph is asked about the conditions its tests state, never about Faradaic efficiencies
     assert any(re.search(r"temperatures|pressures", q) for q in asked[methanol])
     assert not any("Faradaic" in q for q in asked[methanol])
@@ -176,11 +205,25 @@ def test_made_questions_are_each_graphs_own_and_never_empty(tmp_path):
     assert not any("tested" in q or " give " in q for q in asked[tmp_path / "bare.json"])
 
 
-def bundle_zip(src, tmp_path, name):
+def test_an_offered_question_takes_the_route_a_typed_one_takes():
+    """A click on an offered question puts it in the box and submits the form: the same route as a typed question (the
+    reader's model writes a plan, the plan runs, the model answers from the rows), with no answer of its own."""
+    js = (REPO / "site/explorer.js").read_text(encoding="utf-8")
+    assert "showRecords" not in js and "answerRows" not in js and "modelAnswers" not in js
+    click = js[js.index("function showExamples()"):js.index("function exampleKeys(")]
+    assert '$("search-input").value = qs[Number(b.dataset.i)].question;' in click and '$("search-form").requestSubmit();' in click
+    submit = js[js.index('$("search-form").onsubmit = (e) => {'):js.index('$("labels-btn").onclick')]
+    assert "made" not in submit and "examplesOf" not in submit       # nothing tells an offered question from a typed one
+    assert ("if (G.entry.noDocument) search(q);\n  else if (ownKey && G.loaded) askOwnKey(q);\n"
+            "  else if (SERVICE && token && !G.entry.windowed) ask(q); else search(q);") in submit
+    assert "export function answerRows" not in (REPO / "site/questions.js").read_text(encoding="utf-8")
+
+
+def bundle_zip(src, tmp_path, name, *extra):
     """A kg-bundle of a public graph (scale graph export --to kg-bundle), zipped with its folder at the top."""
     folder = tmp_path / name
     assert main(["graph", "export", str(src), "--to", "kg-bundle", "--public", "--bundle-id", name, "--out", str(folder),
-                 "--created", "2026-12-01T00:00:00Z"]) == 0
+                 "--created", "2026-12-01T00:00:00Z", *extra]) == 0
     z = tmp_path / f"{name}.zip"
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as f:
         for p in sorted(folder.rglob("*")):
@@ -189,43 +232,56 @@ def bundle_zip(src, tmp_path, name):
     return z
 
 
-def test_an_offered_question_in_a_bundle_window_shows_the_records_that_answer_it(tmp_path):
-    """A bundle drawn a window at a time is not loaded into SCALE in the page, so the question box searches it for
-    every word, which a sentence never matches. A made question is made from the window the explorer holds (the
-    bundle's names: Publication as Source, a value kept as text in <property>_as_reported, a list read back from its
-    text) and, asked there, shows the records it was made from instead of searching."""
+def test_a_bundle_window_is_answered_over_the_document_it_ships(tmp_path):
+    """A bundle too large to draw at once is drawn a window at a time from its own graph; the scale-catal document it
+    ships (--with-document) is loaded into the page's SCALE worker a few MB at a time, never as one text, its sha256
+    checked there, so the model path runs over the whole bundle (G.loaded on every window, its file the document's) and
+    the made questions are verified on it. A bundle without its document is searched, and the card says why no model was
+    asked and how to export it with its document; it gets no made questions."""
     js = (REPO / "site/explorer.js").read_text(encoding="utf-8")
-    assert "if (made && !modelAnswers()) return showRecords(made);" in js
-    assert "const modelAnswers = () => (ownKey && G.loaded) || (SERVICE && token && !G.entry.windowed);" in js
-    node = shutil.which("node")
-    if not node:
-        pytest.skip("node is not installed")
-    zips = [bundle_zip(REPO / "graphs/methanol-synthesis-pre1966", tmp_path, "methanol"), bundle_zip(ELECTRO, tmp_path, "co2rr")]
-    script = (f"import {{ readBundle }} from {json.dumps((REPO / 'site/bundle.js').as_uri())};\n"
-              f"import {{ makeQuestions, answerRows }} from {json.dumps(QUESTIONS_JS)};\n"
-              "import { readFileSync } from 'node:fs';\n"
-              "const out = [];\n"
-              f"for (const [z, whole, width] of {json.dumps([[str(zips[0]), 1000, 3000], [str(zips[1]), 5, 10]])}) {{\n"
-              "  const buf = readFileSync(z);\n"
-              "  const file = { name: 'b.zip', arrayBuffer: async () => buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.length) };\n"
-              "  const b = await readBundle(file, () => {}, { whole });\n"
-              "  const d = b.view(null, 0, width).doc, qs = makeQuestions(d);\n"
-              "  out.push({ doc: d, made: { qs, again: makeQuestions(d), rows: qs.map((q) => answerRows(d, q)) },\n"
-              "    search: qs.length ? b.search(qs[0].question, 5).length : -1 }); }\n"
-              "console.log(JSON.stringify(out));")
-    run = subprocess.run([node, "--input-type=module", "-e", script], capture_output=True, text=True, timeout=300)
-    assert run.returncode == 0, run.stderr
-    meth, co2rr = json.loads(run.stdout)
-    for w, where in ((meth, "methanol window"), (co2rr, "co2rr window")):
-        assert w["doc"]["graph"]["window"] and w["made"]["qs"] and w["made"]["qs"] == w["made"]["again"], where
-        assert_answerable(w["doc"], w["made"], where)
-        assert w["search"] == 0, where              # the word search finds nothing for the sentence: why it is not used
-    asked = [q["question"] for q in co2rr["made"]["qs"]]
-    assert "electrode potentials" in asked[0] and "Faradaic efficiencies" in asked[0]
-    assert not any(re.search(r"temperature|pressure", q, re.I) for q in asked)
-    # the bundle's text values are shown as the source reported them
-    assert ["electrode potential", "-0.6 V vs RHE"] in co2rr["made"]["rows"][0][0]["values"]
-    assert any("tested for methanol synthesis" in q["question"] for q in meth["made"]["qs"])
+    worker = (REPO / "site/worker.js").read_text(encoding="utf-8")
+    assert "if (b.document) loadDocument(bundle);" in js
+    assert 'await rpc({ op: "open", name: file });' in js and 'rpc({ op: "append", name: file, bytes })' in js
+    assert 'await rpc({ op: "close", name: file, sha256: d.sha256 });' in js
+    assert "Object.assign(G, { file: bd.loaded.file, loaded: true, closedLevels: bd.loaded.levels });" in js
+    assert 'op === "append"' in worker and "def file_sha256(name):" in worker and "its sha256 differs" in worker
+    assert "if (!g.loaded || g.entry.noDocument || madeQuestions.has(g.doc)) return;" in js
+    assert "noDocument: true" in js and "--to kg-bundle --with-document" in js
+    node = node_or_skip()
+    graph = REPO / "graphs/methanol-synthesis-pre1966"
+    with_doc = bundle_zip(graph, tmp_path, "methanol-doc", "--with-document")
+    without = bundle_zip(ELECTRO, tmp_path, "co2rr")
+    script = (f"import {{ readBundle, streamDocument }} from {json.dumps(BUNDLE_JS)};\n"
+              f"import {{ makeQuestions }} from {json.dumps(QUESTIONS_JS)};\n"
+              f"import {{ closedLevels }} from {json.dumps((REPO / 'site/egress.js').as_uri())};\n"
+              "import { readFileSync, writeFileSync } from 'node:fs';\n"
+              "const open = async (z, whole) => { const buf = readFileSync(z);\n"
+              "  return readBundle({ name: 'b.zip', arrayBuffer: async () => buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.length) }, () => {}, { whole }); };\n"
+              f"const b = await open({json.dumps(str(with_doc))}, 1000), w = b.view(null, 0, 3000);\n"
+              "const pieces = [];\n"
+              "const r = await streamDocument(b.document, async (bytes) => { pieces.push(bytes.length);\n"
+              "  writeFileSync(" + json.dumps(str(tmp_path / "streamed.json")) + ", bytes, { flag: 'a' }); }, () => {}, 1 << 20);\n"
+              "const tested = w.doc.nodes.find((n) => n.label === 'CatalyticTest');\n"
+              f"const n = await open({json.dumps(str(without))}, 5);\n"
+              "console.log(JSON.stringify({ document: { ...b.document, bytes: undefined }, pieces, nodes: r.nodes, links: r.links,\n"
+              "  levels: closedLevels(r.access), window: w.doc.graph.window, qs: makeQuestions(w.doc),\n"
+              "  cited: [tested.props.scale_id, b.bundleIdOf(tested.props.scale_id), tested.id],\n"
+              "  without: n.document, withoutWindow: !!n.view }));")
+    got = run_node(node, script)
+    manifest = json.loads((tmp_path / "methanol-doc/bundle.json").read_text())["scale_document"]
+    streamed = (tmp_path / "streamed.json").read_bytes()
+    # the document, read from the zip a piece at a time (1 MB here), is the one bundle.json names, byte for byte
+    assert got["document"]["name"] == "scale/graph.json" and got["document"]["sha256"] == manifest["sha256"]
+    assert hashlib.sha256(streamed).hexdigest() == manifest["sha256"] and len(got["pieces"]) > 1
+    assert max(got["pieces"]) <= (1 << 20) + (1 << 17)
+    doc = json.loads(streamed)
+    assert (got["nodes"], got["links"]) == (len(doc["nodes"]), len(doc["links"])) and got["levels"] == []
+    # a window's record is found again from the id SCALE's answers cite (its scale_id)
+    assert got["cited"][1] == got["cited"][2] and got["window"]["total"] > got["window"]["records"]
+    # the questions made from a window are verified on the whole document, the file the model's plans run on
+    assert offered(doc, got["qs"], run_plans(tmp_path / "streamed.json", got["qs"], tmp_path), "methanol window") == got["qs"]
+    # a bundle without its document: drawn and searched, never answered (noDocument), and the card says how to export it
+    assert got["without"] is None and got["withoutWindow"]
 
 
 def test_the_package_is_the_wheels(built):
@@ -291,7 +347,7 @@ def test_the_explorer_opens_a_knowledge_graph_bundle_zip(tmp_path):
     js = (REPO / "site/explorer.js").read_text()
     # the file button takes a bundle's zip as well as a graph file, and reads it with the page's bundle reader
     assert 'accept=".json,application/json,.zip,application/zip"' in page and "Open a graph or bundle" in page
-    assert 'import { readBundle, readBundleDocument } from "./bundle.js";' in js and "bundle.js" in site.PAGES
+    assert 'import { readBundle, readBundleDocument, streamDocument } from "./bundle.js";' in js and "bundle.js" in site.PAGES
     node = shutil.which("node")
     if not node:
         pytest.skip("node is not installed")
@@ -693,7 +749,8 @@ def test_citations_become_links_and_the_page_checks_their_references(tmp_path):
     harness.write_text("""
 global.esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 global.idLinks = (h) => h;
-const src = {id: "ex:t/source/s", label: "Source", props: {title: "A study of copper catalysts", year: 1928, kind: "patent"}};
+global.drawnId = (id) => id; global.known = (id) => G.byId.has(id);     // a graph opened whole: its own ids
+const src ={id: "ex:t/source/s", label: "Source", props: {title: "A study of copper catalysts", year: 1928, kind: "patent"}};
 const rec = {id: "ex:t/test/1", label: "CatalyticTest", props: {name: "run 1", evidence: [
   {source: "ex:t/source/s", locator: "p. 3", quote: "sensitive to poison-"},
   {source: "ex:t/source/s", locator: "p. 3", quote: "ing by carbonyl at 400\\u00b0 C. | and later"}]}};

@@ -2,15 +2,17 @@
 
 ## Unreleased
 
-- **Questions to try are made from the graph's own records and answer when asked (site; no schema change).** The made
-  questions were templates that checked only that a label existed, so every graph got the same ones, and a thermal
-  question (temperatures and pressures) was offered for electrochemical tests; asked in a bundle drawn a window at a
-  time, or with no model, a question went to a word search that a sentence never matches. Each made question now names
-  records of the graph (its most tested reaction, the driving force of those tests, the condition and outcome properties
-  they carry values for, a catalyst, an electrolyte, a poison, a component), carries the records that answer it, and is
-  offered only when that set is not empty, in a scale-catal document and in a bundle's window alike; asked where no
-  model reads the whole graph, it shows those records with their values as reported. A question typed into a bundle's
-  window says why it was searched rather than sent to the model.
+- **Questions to try are made from the graph's records, verified by a query plan, and answered by the model (site; no
+  schema change).** The made questions were templates gated on a label existing, so graphs got the same ones and a
+  thermal question was offered for electrochemical tests; a bundle drawn a window at a time never reached the model,
+  since its window was not loaded into SCALE, and a question went to a word search a sentence never matches. Each made
+  question now names records of the graph (its most tested reaction, the driving force of those tests, the condition and
+  outcome properties they carry values for, a catalyst, an electrolyte, a poison, a component) and carries a query plan
+  that the page runs before offering it, offering it only when the plan returns rows; the plan only verifies it. Asked,
+  an offered question goes the way a typed one goes: the reader's model writes its own plan, runs it and answers from
+  the rows. A bundle that ships its scale-catal document (`--with-document`) is answered over that document, which is
+  loaded into the page's SCALE worker a few MB at a time with its digest checked; one without it is searched, and the
+  card says why no model was asked and how to export it with its document.
 - **Two more reviewers join (governance; no schema change).** Cong Liu (`@lcfromnowon`) and Sutanay Choudhury
   (`@sutanay`) join as reviewers and as maintainers of the core and the catalysis domain; CODEOWNERS names them on
   every line, so GitHub asks them to review every pull request with the others, and any one approval is enough.

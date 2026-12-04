@@ -46,16 +46,17 @@ async function unzip(file) {
     const local = v.getUint32(p + 42, true), name = utf8.decode(u8.subarray(p + 46, p + 46 + nlen));
     p += 46 + nlen + xlen + clen;
     if (name.endsWith("/")) continue;
-    const chunks = async () => {                     // the file's text, a piece at a time as it is decompressed
+    const open = async () => {                       // the file's bytes, as they are decompressed
       if (flags & 1) throw new Error(`${name}: encrypted`);
       if (method !== 0 && method !== 8) throw new Error(`${name}: compressed in a way this page cannot read (method ${method})`);
       const h = await at(local, local + 30);
       const start = local + 30 + h.getUint16(26, true) + h.getUint16(28, true);
-      let s = blob.slice(start, start + csize).stream();
-      if (method === 8) s = s.pipeThrough(new DecompressionStream("deflate-raw"));
-      return chunksOf(s.pipeThrough(new TextDecoderStream()));
+      const s = blob.slice(start, start + csize).stream();
+      return method === 8 ? s.pipeThrough(new DecompressionStream("deflate-raw")) : s;
     };
-    files.set(name, { size, chunks, text: async () => { const t = []; for await (const c of await chunks()) t.push(c); return t.join(""); } });
+    const chunks = async () => chunksOf((await open()).pipeThrough(new TextDecoderStream()));   // its text, a piece at a time
+    files.set(name, { size, chunks, bytes: async () => chunksOf(await open()),
+      text: async () => { const t = []; for await (const c of await chunks()) t.push(c); return t.join(""); } });
   }
   return files;
 }
@@ -180,10 +181,47 @@ export async function readBundleDocument(file) {
   return { text, rights: r ? await r.text() : "", manifest, name: d.file };
 }
 
+// The scale-catal document a bundle ships, as readBundle names it ({ name, sha256, size, bytes }), handed to `put` a
+// few MB of bytes at a time as it is decompressed, never as one text in the page: the page's SCALE worker writes the
+// pieces to its file and checks the digest there. As it passes, each record is read alone and only what the egress
+// check reads of it is kept (its stewardship), so the page can tell who the document's records may be sent to.
+// Returns { access (a document of the header and each record's stewardship, for egress.closedLevels), nodes, links,
+// bytes }.
+export async function streamDocument(d, put, say = () => {}, piece = 4 << 20) {
+  const dec = new TextDecoder();
+  let batch = [], size = 0, sent = 0;
+  const flush = async () => {
+    if (!size) return;
+    const buf = new Uint8Array(size);
+    let at = 0;
+    for (const c of batch) { buf.set(c, at); at += c.length; }
+    batch = []; size = 0;
+    await put(buf);
+    sent += buf.length;
+    say(`Loading the bundle's document into SCALE… ${Math.round(sent / 1e6).toLocaleString()} of ${Math.round(d.size / 1e6).toLocaleString()} MB`);
+  };
+  async function* text() {
+    for await (const c of await d.bytes()) {
+      batch.push(c); size += c.length;
+      yield dec.decode(c, { stream: true });
+      if (size >= piece) await flush();
+    }
+    await flush();
+    const tail = dec.decode();
+    if (tail) yield tail;
+  }
+  const nodes = [], links = [];
+  const keep = (x) => { const p = x?.props; return { props: p && typeof p === "object" && !Array.isArray(p) ? { stewardship: p.stewardship } : p ?? null }; };
+  const top = await scanGraph(text(), (key, x) => (key === "nodes" ? nodes : links).push(keep(x)));
+  return { access: { graph: top.graph, nodes, links }, nodes: nodes.length, links: links.length, bytes: sent };
+}
+
 // The bundle in a zip file, for the explorer: { title, version, doc } (doc: nodes and links, a scale-catal document's
 // shape), or, for a graph of more than WHOLE_RECORDS records, the whole graph to draw around one source at a time:
 // { title, version, records, sources (each { title, year, records }), years, start, view(centre, from, width),
-// around(centre, width), startOf(year), search(query, k), sourceOf(id), mainOf(year) }.
+// around(centre, width), startOf(year), search(query, k), sourceOf(id), mainOf(year) }. Both also carry `document`, the
+// scale-catal document the bundle ships ({ name, sha256, size, schema_version, bytes() }: streamDocument loads it), or
+// null, and bundleIdOf(scaleId), a record's id in the bundle from its scale-catal id (what SCALE's answers cite).
 export async function readBundle(file, say = () => {}, { whole = WHOLE_RECORDS } = {}) {
   const files = await unzip(file);
   const names = [...files.keys()].filter((n) => !n.startsWith("__MACOSX/"));
@@ -194,6 +232,12 @@ export async function readBundle(file, say = () => {}, { whole = WHOLE_RECORDS }
   const graphName = dir + (manifest.graph_file || "kg/graph.json");
   const entry = files.get(graphName);
   if (!entry) throw new Error(`the bundle has no ${graphName}`);
+  // the scale-catal document it ships (--with-document), the lossless graph SCALE answers over, or null
+  const d = manifest.scale_document, inside = (p) => typeof p === "string" && !p.startsWith("/") && !p.split("/").includes("..");
+  const docEntry = d && inside(d.file) ? files.get(dir + d.file) : null;
+  const document = docEntry ? { name: d.file, sha256: typeof d.sha256 === "string" ? d.sha256 : "", size: docEntry.size,
+    schema_version: d.schema_version || "", bytes: docEntry.bytes } : null;
+  const scaleIds = new Map();                       // a record's scale-catal id (scale_id) -> its id in the bundle
   const mb = (n) => `${Math.round(n / 1e6).toLocaleString()} MB`;
   let told = 0;                                     // the progress is told a few times a second, not for every piece
   const progress = (n) => { const now = Date.now(); if (now - told > 250) { told = now; say(`Reading the bundle… ${mb(n)} of ${mb(entry.size)}`); } };
@@ -209,6 +253,7 @@ export async function readBundle(file, say = () => {}, { whole = WHOLE_RECORDS }
       const i = at(x.id);
       labels[i] = named.get(x.label) || (named.set(x.label, x.label), x.label);
       if (x.label === "Publication") pubs.set(i, { title: String(x.props?.title || x.id), year: Number.parseInt(x.props?.year, 10) || null });
+      if (typeof x.props?.scale_id === "string") scaleIds.set(x.props.scale_id, x.id);
       nodeText[i] = texts.put(text);
     } else { ends.push(at(x.source), at(x.target)); reported.push(x.type === "REPORTED_IN" ? 1 : 0); linkText.push(texts.put(text)); }
     if (kept) { kept[key].push(x); if (labels.length > whole) kept = null; }
@@ -225,12 +270,13 @@ export async function readBundle(file, say = () => {}, { whole = WHOLE_RECORDS }
       links: links.map((e) => ({ id: e.id, source: e.source, target: e.target, type: e.type, props: props(e.props, sourceOf) })),
     };
   };
+  const bundleIdOf = (id) => scaleIds.get(id) || null;
   if (kept) {
     if (!kept.nodes.length && !kept.links.length) throw new Error(`${graphName} has no nodes and links`);
-    return { title, version: manifest.version, doc: toDoc(kept.nodes, kept.links) };
+    return { title, version: manifest.version, document, bundleIdOf, doc: toDoc(kept.nodes, kept.links) };
   }
   say("Indexing the bundle…");
-  return { title, version: manifest.version,
+  return { title, version: manifest.version, document, bundleIdOf,
     ...wholeGraph({ labels, ends, reported, pubs, index, texts, nodeText, linkText, toDoc }) };
 }
 
