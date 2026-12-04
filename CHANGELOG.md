@@ -12,6 +12,11 @@
   origins named with `--allow-origin`, runs only the explorer's reading tools on the documents it serves, refuses a
   request addressed to a host name that is not loopback, and reports the document's access levels for the page's egress
   gate.
+- **Pull requests open with what changes for a scientist and how to check it (agent instructions; no schema
+  change).** A reviewer asked to learn from a pull request's first paragraph what changes for a scientist using SCALE
+  and how to check it. `AGENTS.md` now says how agents write that paragraph (a review sub-agent drafts it from the diff
+  and the test results; the bottom line first, one before-and-after example, the change responsible, what the tests
+  verified and one way to check), and the systems engineer of `@scale-agents` opens its Summary with it.
 - **Questions to try are made from the graph's records, verified by a query plan, and answered by the model (site; no
   schema change).** The made questions were templates gated on a label existing, so graphs got the same ones and a
   thermal question was offered for electrochemical tests; a bundle drawn a window at a time never reached the model,
