@@ -8,6 +8,22 @@
   or Computation that failed or was aborted (with the record's reason) and `_pretrained`/`_finetuned` pairs within one
   such record, as recorded, with the direction "not stated"; section 3 shows them under a sub-heading and its "None
   recorded" names the record types examined. JSON consumers see one new key.
+- **Pull requests open with what changes for a scientist and how to check it (agent instructions; no schema
+  change).** A reviewer asked to learn from a pull request's first paragraph what changes for a scientist using SCALE
+  and how to check it. `AGENTS.md` now says how agents write that paragraph (a review sub-agent drafts it from the diff
+  and the test results; the bottom line first, one before-and-after example, the change responsible, what the tests
+  verified and one way to check), and the systems engineer of `@scale-agents` opens its Summary with it.
+- **Questions to try are made from the graph's records, verified by a query plan, and answered by the model (site; no
+  schema change).** The made questions were templates gated on a label existing, so graphs got the same ones and a
+  thermal question was offered for electrochemical tests; a bundle drawn a window at a time never reached the model,
+  since its window was not loaded into SCALE, and a question went to a word search a sentence never matches. Each made
+  question now names records of the graph (its most tested reaction, the driving force of those tests, the condition and
+  outcome properties they carry values for, a catalyst, an electrolyte, a poison, a component) and carries a query plan
+  that the page runs before offering it, offering it only when the plan returns rows; the plan only verifies it. Asked,
+  an offered question goes the way a typed one goes: the reader's model writes its own plan, runs it and answers from
+  the rows. A bundle that ships its scale-catal document (`--with-document`) is answered over that document, which is
+  loaded into the page's SCALE worker a few MB at a time with its digest checked; one without it is searched, and the
+  card says why no model was asked and how to export it with its document.
 - **Two more reviewers join (governance; no schema change).** Cong Liu (`@lcfromnowon`) and Sutanay Choudhury
   (`@sutanay`) join as reviewers and as maintainers of the core and the catalysis domain; CODEOWNERS names them on
   every line, so GitHub asks them to review every pull request with the others, and any one approval is enough.

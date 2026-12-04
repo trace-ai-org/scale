@@ -83,6 +83,17 @@ record at a time, so a graph larger than the browser holds as one text still ope
 drawn a window at a time, as many records as the reader sets, its sources by year or around a source; the windows one
 after the other cover the whole graph, and its search covers every record.
 
+**Asking it questions.** A bundle is answered over the scale-catal document it ships (`--with-document`), never over
+the format's graph, a display form SCALE's query plans do not read soundly (values in one unit per property, some kept
+only as text, ids of its own). A small bundle opens as its document. A windowed one is drawn from its own graph while
+its document is loaded into the page's SCALE worker a few MB at a time as the zip is read, never as one text in the page,
+its sha256 checked by the worker against `bundle.json`; from then on a question, typed or offered, goes to the reader's
+model over the whole document, as it does for a graph opened whole, and an answer's citations (scale-catal ids, the
+bundle's `scale_id`) open their records, drawn around their source when outside the window. A bundle without its
+document is drawn and searched only: the card says no model was asked and how to export the bundle with its document.
+SCALE in the browser (Pyodide, a 32-bit WebAssembly heap of at most 4 GB) holds the document parsed, which takes
+several times its size in memory, so a document of a few hundred MB is about the most a page can answer over.
+
 The mapping from scale-catal to the bundle (ids, units, evidence, statements, access) is described in the module
 docstring of `tools/kgbundle.py`, and the export skill (`skills/export-graph/SKILL.md`) says when to choose
 a bundle over the native document.
