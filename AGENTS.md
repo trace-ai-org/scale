@@ -85,6 +85,17 @@ scale-catal@0.4.0 …` a pinned one. In a checkout of this repository run `uv ru
   `test` jobs; `--fast` skips the tests; `scale fmt` fixes formatting, [docs/style.md](docs/style.md)) and fix what
   it reports, and open a pull request under your own identity that says what it answers, what it changed, what it
   did not do and why. Humans do not run these commands; you do. Never approve or merge.
+- **Writing a pull request for human review.** Its first paragraph tells a reviewer what changes for a scientist
+  using SCALE and how to check it. Have a review sub-agent read the diff and the test results and draft that
+  paragraph (at high effort when a claim rests on tracing scientific results, units or citations). Lead with the
+  bottom line: where you can, one concrete example of what a user saw before, what they should see now and why the
+  difference matters; name the code change responsible and why it was needed; say what the tests verified and give
+  one practical way to check the result. For example: "A chemist who clicked a suggested question got a list of
+  records to piece the answer from; with a model connected, it now gets a direct answer with citations, as a typed
+  question does. Tests cover question submission and data loading; a browser check is pending. On the methanol
+  graph, click a suggested question, type the same one, and check that both answers cite records that support
+  them." Before posting, reread it as a colleague reviewing the change: cut stock chatbot phrases and replace vague
+  claims with details the reviewer can verify. The rest says what changed, what it did not do and why.
 - Read [docs/architecture.md](docs/architecture.md), [docs/implementation-status.md](docs/implementation-status.md)
   and [domain/README.md](domain/README.md) first. Update `docs/implementation-status.yaml` when a
   capability changes. Keep tools deterministic. Code is in `tools/`, skills in
@@ -137,7 +148,8 @@ the other roles' [.github/scale-agents/roles/](.github/scale-agents/roles/); in 
 - Never edit `releases/`, frozen versions or `.github/workflows/` by hand. `governance/` and the rest of `.github/`
   may change when the change needs it, listed under **Governance changes** in the pull request.
 - Work on an `agent/…` branch, run `scale check --fast` (and `scale schema check` for a schema change), and open a
-  pull request, ready for review, that says what it answers; push requested fixes to the same branch; never
+  pull request, ready for review, that says what it answers, its first paragraph written for human review (above);
+  push requested fixes to the same branch; never
   approve or merge. A person approves it, and it merges once the checks pass.
 - To find gaps in a corpus, curate a sample with the curate-corpus skill (short capped quotes, open-access
   sources only) and open one pull request from the gap themes.
