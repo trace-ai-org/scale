@@ -106,10 +106,10 @@ def _access(doc: dict) -> dict:
     return {"graph": {"stewardship": g.get("stewardship")}, "nodes": recs, "links": []}
 
 
-def serve_documents(toolkit: ScaleToolkit, files) -> dict[str, dict]:
+def serve_documents(toolkit: ScaleToolkit, files, warm: bool = True) -> dict[str, dict]:
     """The documents ``--graph`` names, by the name a page gives in ``path``: each loaded once into ``toolkit`` (kept
-    there while its file is unchanged), with its sha256 and what the page shows of it. A kg-bundle zip serves the
-    scale-catal document it ships."""
+    there while its file is unchanged) and its evidence indexed (``warm``), with its sha256 and what the page shows of
+    it. A kg-bundle zip serves the scale-catal document it ships."""
     from .util import ScaleError
     served: dict[str, dict] = {}
     for f in files:
@@ -128,8 +128,11 @@ def serve_documents(toolkit: ScaleToolkit, files) -> dict[str, dict]:
         while name in served:
             i += 1
             name = f"{p.stem}-{i}{p.suffix}"
+        if warm:                                 # the evidence index the first search would build, built now
+            print("scale serve: indexing its evidence…", file=sys.stderr)
+            toolkit.call("search", {"path": str(p), "query": "catalyst", "k": 1})
         g = doc.get("graph") if isinstance(doc.get("graph"), dict) else {}
-        served[name] = {"path": str(p), "name": name, "sha256": sha, "bytes": p.stat().st_size,
+        served[name] ={"path": str(p), "name": name, "sha256": sha, "bytes": p.stat().st_size,
                         "schema_version": g.get("schema_version"), "nodes": len(doc["nodes"]),
                         "links": len(doc.get("links") or []), "access": _access(doc)}
     return served

@@ -102,7 +102,8 @@ uvx scale-catal serve --graph my-graph_v1.0.0.zip         # or a scale-catal doc
 ```
 
 `scale serve --graph` extracts the document a bundle ships (into the working directory's `.cache/served/`, checked
-against the sha256 `bundle.json` names), loads it once natively and prints its sha256. The page then draws windows from
+against the sha256 `bundle.json` names), loads it once natively, indexes its evidence (so the first search is not
+the slow one) and prints its sha256. The page then draws windows from
 the bundle as before, loads nothing into its worker, and sends every tool call on the document (each question's plans,
 the checks of the questions it offers, statistics, Analyze) to the server at `http://127.0.0.1:<port>`: the same tools
 with the same arguments, giving the same results as the worker, over the whole document. The page uses a server only
