@@ -8,7 +8,7 @@
 import { readBundle, readBundleDocument } from "./bundle.js";
 import { closedLevels, gate as egressGate, approve as egressApprove } from "./egress.js";
 import { addSource, labs, unsaved } from "./addsource.js";
-import { questionsFor } from "./questions.js";
+import { questionsFor, answerRows } from "./questions.js";
 import { draw as drawChart, specFrom, choices, csvHeader, sha256Hex, digestCheck, splitFacets, targetOf, shown as shownValue } from "./analyze.js";
 const $ =(id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1170,8 +1170,10 @@ async function searchBundle(q) {
       <div class="gx-quote">“${esc(trunc(h.text, 260))}”</div>
       <div class="gx-meta">${esc(h.label)}: ${esc(trunc(h.name, 60))} · ${esc(trunc(h.sourceTitle, 80))}${h.year ? ` (${h.year})` : ""}${
         G.byId.has(h.record) ? "" : " · <i>not drawn yet: a click draws around it</i>"}</div></div>`).join("")
-    : `<p>Nothing in the ${bundle.b.records.toLocaleString()} records matches “${esc(q)}”.</p>`)
-    + `<p class="gx-meta">Searched every record of the bundle (${ms.toLocaleString()} ms).</p>`);
+    : `<p>Nothing in the ${bundle.b.records.toLocaleString()} records matches “${esc(q)}”: a record matches when its text holds
+      every word searched for. Search for a few words (a catalyst, a product, a property), or pick a question under the box.</p>`)
+    + `<p class="gx-meta">Searched every record of the bundle for every word (${ms.toLocaleString()} ms).${ownKey || (SERVICE && token)
+      ? " A bundle drawn a window at a time is not loaded into SCALE in this page, so a question typed here is searched, not sent to the model; the questions offered under the box show the records that answer them." : ""}</p>`);
   $("card-body").querySelectorAll(".gx-hit").forEach((el) => (el.onclick = () => {
     const id = el.dataset.id, s = el.dataset.source;
     if (G.byId.has(id)) goTo(id); else if (s !== "") drawWindow({ centre: Number(s), from: 0, focus: id });
@@ -3245,14 +3247,40 @@ function renderFileBuilder(body, id) {
 }
 
 // ------------------------------------------------------------------------------------------ example questions
-// Five questions to try, shown under the empty question box so a reader sees what the graph answers well: the graph's
-// own (graphs/<id>/questions.yaml, carried by the site build) first, then ones made from its records (questions.js),
-// so every graph, a private one included, has a list. A click asks it.
+// Up to five questions to try, shown under the empty question box so a reader sees what the graph answers well: the
+// graph's own (graphs/<id>/questions.yaml, carried by the site build) first, then ones made from its records
+// (questions.js), each naming records of this graph and carrying the records that answer it. A click asks it: a model
+// answers it where the question box has one for the graph opened whole; elsewhere (no model, or a bundle drawn a window
+// at a time, which is not loaded into SCALE here) a made question shows its records (showRecords), never a word search
+// that a sentence cannot match.
 const madeQuestions = new WeakMap();          // per graph document: made once, the same each time
 function examplesOf() {
   const doc = (G.base || G).doc;
   if (!madeQuestions.has(doc)) madeQuestions.set(doc, questionsFor(G.entry, doc));
   return madeQuestions.get(doc);
+}
+// whether the question box sends a question to a model that reads the whole graph
+const modelAnswers = () => (ownKey && G.loaded) || (SERVICE && token && !G.entry.windowed);
+// A made question's records, found in this graph with no model: each with its catalyst and reaction, the values the
+// question asks about as reported, and its first quote; a click goes to the record.
+function showRecords(q) {
+  leaveSchema();
+  const rows = answerRows((G.base || G).doc, q), MAX = 60;
+  S.match = new Set(rows.map((r) => r.id));
+  const missing = [...S.match].filter((id) => !S.nodes.some((n) => n.id === id));
+  if (missing.length) { missing.forEach((id) => S.extra.add(id)); draw(); } else markMatches();
+  const shown = S.nodes.filter((n) => S.match.has(n.id));
+  if (shown.length) setTimeout(() => { S.viewMoved = true; fit(false, shown); }, missing.length ? 900 : 0);
+  const windowed = G.entry.windowed && bundle?.drawn;
+  card(`Matching records · ${rows.length}`, `<p class="gx-meta">${esc(q.question)}</p>` + rows.slice(0, MAX).map((r) => `<div class="gx-hit" data-id="${esc(r.id)}">
+      <div class="gx-meta">${esc(r.label)}: ${esc(trunc(r.name, 90))}${r.catalyst ? ` · catalyst ${esc(trunc(r.catalyst, 60))}` : ""}${r.reaction ? ` · ${esc(trunc(r.reaction, 60))}` : ""}</div>
+      ${r.values.length ? `<div>${r.values.map(([k, v]) => `${esc(k)}: <b>${esc(trunc(v, 120))}</b>`).join(" · ")}</div>` : ""}
+      ${r.quote ? `<div class="gx-quote">“${esc(trunc(r.quote, 260))}”${r.locator ? ` <span class="gx-subtle">(${esc(r.locator)})</span>` : ""}</div>` : ""}</div>`).join("")
+    + (rows.length > MAX ? `<p class="gx-meta">… and ${rows.length - MAX} more, marked on the graph.</p>` : "")
+    + `<p class="gx-meta">The records ${windowed ? "drawn in this window" : "of this graph"} that this question was made from, values as
+      reported, found in this browser with no model${windowed ? "; other windows of the bundle may hold more" : ""}.${
+      ownKey || (SERVICE && token) ? "" : " To have it answered in words, use your own API key."}</p>`);
+  $("card-body").querySelectorAll(".gx-hit").forEach((el) => (el.onclick = () => goTo(el.dataset.id)));
 }
 function showExamples() {
   const box = $("examples"), qs = G ? examplesOf() : [];
@@ -3296,7 +3324,9 @@ $("search-form").onsubmit = (e) => {
   e.preventDefault();
   const q = $("search-input").value.trim();
   if (!q || !G) return;
-  if (ownKey && G.loaded) askOwnKey(q);                 // a bundle drawn a window at a time is searched, not asked
+  const made = examplesOf().find((x) => x.records && x.question === q);   // an offered question no model will read:
+  if (made && !modelAnswers()) return showRecords(made);                   // the records it was made from
+  if (ownKey && G.loaded) askOwnKey(q);               // a bundle drawn a window at a time is searched, not asked
   else if (SERVICE && token) ask(q); else search(q);
 };
 $("labels-btn").onclick = () => { S.linkLabels = linkLabelsShown() ? "off" : "on"; draw(); };
