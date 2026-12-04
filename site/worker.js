@@ -1,7 +1,9 @@
 // SCALE in the browser: Pyodide runs the scale package (py/scale-py.zip, built by `scale site build`), so a search, a
 // query plan or a description here is the code of `scale graph search`, `scale graph query` and `scale describe`.
 // Messages: {id, op: "tools"} lists the toolkit's tools (scale.api schemas), so the page can tell which it holds;
-// {id, op: "put", name, text} stores a graph; {id, op: "call", tool, args} runs a tool on it (ask_step too: the
+// {id, op: "put", name, text} stores a graph; {id, op: "open", name}, {id, op: "append", name, bytes} and {id, op:
+// "close", name, sha256} store one a piece of bytes at a time (a bundle's document, never one text in the page), its
+// sha256 checked here once whole; {id, op: "call", tool, args} runs a tool on it (ask_step too: the
 // steps of `scale ask`, which the page drives with the reader's provider between them, on this worker's cached graph). Curating with a
 // reader's own key: {id, op: "curate_start", text, name, version} starts a source folder from its page texts (scale source
 // start), {id, op: "curate_call", tool, args} runs one of scale.curation_tools on it, {id, op: "curate_graph"} returns
@@ -62,6 +64,14 @@ def contribution(text):                      # the graph as it is contributed: o
 def scale_call(tool, args_json):             # every tool, stats included, through the toolkit (scale.api)
     return json.dumps(_kit.call(tool, json.loads(args_json)), default=str)
 
+def file_sha256(name):                       # a stored graph's digest, read a MB at a time
+    import hashlib
+    h = hashlib.sha256()
+    with open(Path("/work") / name, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
 def tool_schemas():                          # the toolkit's tools, so the page can tell which it holds
     return json.dumps(ScaleToolkit.schemas(), default=str)
 
@@ -114,6 +124,22 @@ onmessage = async (e) => {
     if (op === "put") {
       self.py.FS.writeFile("/work/" + e.data.name, e.data.text);
       postMessage({ id, ok: true });
+    } else if (op === "open") {
+      (self.streams ||= new Map()).set(e.data.name, self.py.FS.open("/work/" + e.data.name, "w"));
+      postMessage({ id, ok: true });
+    } else if (op === "append") {
+      const b = e.data.bytes;
+      self.py.FS.write(self.streams.get(e.data.name), b, 0, b.length);
+      postMessage({ id, ok: true });
+    } else if (op === "close") {
+      self.py.FS.close(self.streams.get(e.data.name));
+      self.streams.delete(e.data.name);
+      const got = self.py.globals.get("file_sha256")(e.data.name);
+      if (e.data.sha256 && got !== e.data.sha256) {
+        self.py.FS.unlink("/work/" + e.data.name);
+        throw new Error(`${e.data.name} is not the document bundle.json names (its sha256 differs)`);
+      }
+      postMessage({ id, ok: true, result: { sha256: got } });
     } else if (op === "call") {
       postMessage({ id, ok: true, result: JSON.parse(call(e.data.tool, JSON.stringify(e.data.args || {}))) });
     } else if (op === "tools") {
