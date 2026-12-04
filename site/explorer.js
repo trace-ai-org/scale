@@ -5,10 +5,10 @@
 // its own budget. A reader may instead give their own API key (Anthropic, OpenAI or OpenRouter): the page then calls that
 // provider's API itself (the key goes nowhere else) and runs the model's query plans here, by the same skill. Curating needs the service.
 // Search, query plans and descriptions run SCALE's own code in a worker (worker.js).
-import { readBundle, readBundleDocument } from "./bundle.js";
+import { readBundle, readBundleDocument, streamDocument } from "./bundle.js";
 import { closedLevels, gate as egressGate, approve as egressApprove } from "./egress.js";
 import { addSource, labs, unsaved } from "./addsource.js";
-import { questionsFor } from "./questions.js";
+import { questionsFor, verifyQuestions } from "./questions.js";
 import { draw as drawChart, specFrom, choices, csvHeader, sha256Hex, digestCheck, splitFacets, targetOf, shown as shownValue } from "./analyze.js";
 const $ =(id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1012,8 +1012,16 @@ async function openGraphFile(f) {
         status("Reading the bundle…");
         const b = await readBundle(f, status);
         const id = `bundle-${base.replace(/\W+/g, "-")}`, title = b.version ? `${b.title} (v${b.version})` : b.title;
-        if (b.view) { bundle = { b, id, title, width: DRAW_DEFAULT, centre: null, from: 0 }; await drawWindow({ centre: null, from: 0 }); }
-        else await openOwn({ id, title, from: "" }, JSON.stringify(b.doc), null, b.doc);
+        // A bundle is answered over the scale-catal document it ships (--with-document): a large one is drawn a window
+        // at a time from its own graph while its document is loaded into SCALE here, a piece at a time (loadDocument);
+        // a small one opens as its document. One that ships none is shown and searched, never answered by a model:
+        // its graph is a display form SCALE's plans do not read (noDocument).
+        if (b.view) {
+          bundle = { b, id, title, width: DRAW_DEFAULT, centre: null, from: 0, loaded: null, loading: !!b.document };
+          await drawWindow({ centre: null, from: 0 });
+          if (b.document) loadDocument(bundle);
+        } else if (b.document) await openOwn({ id, title, from: "" }, (await readBundleDocument(f)).text);
+        else await openOwn({ id, title, from: "", noDocument: true }, JSON.stringify(b.doc), null, b.doc);
       } else await openOwn({ id: `file-${base.replace(/\W+/g, "-")}`, title: base, from: "" }, await f.text());
     } catch (err) { status(ready()); alert(`Not a graph or a graph bundle: ${err.message}`); }
 }
@@ -1113,16 +1121,45 @@ function details() {
 // an order (by year, the oldest first; or around a source, those most like it first) and as many records as the
 // reader sets (the width). The arrows step from one window to the next, so that the windows cover the whole graph; a
 // double-click on a record, or a search match not drawn, draws around its source; a year jumps in the order by year.
-let bundle = null;                                 // { b, id, title, width, centre, from, drawn }
+// The window is a display of the bundle's own graph; questions, search and answers read the bundle's scale-catal document
+// once it is loaded into SCALE here (bundle.loaded: its file and access levels), whichever window is drawn.
+let bundle = null;                                 // { b, id, title, width, centre, from, drawn, loaded, loading }
 async function drawWindow({ centre = bundle.centre, from = 0, focus = null } = {}) {
   const { b } = bundle;
   status(centre == null ? `Drawing records from ${from.toLocaleString()} on…` : `Drawing around “${trunc(b.sources[centre].title, 60)}”…`);
   await new Promise((r) => setTimeout(r, 30));       // the status shows before the work
   const w = b.view(centre, from, bundle.width);
   Object.assign(bundle, { centre, from: w.from, drawn: w });
-  await openOwn({ id: bundle.id, title: bundle.title, from: "", windowed: true }, null, null, w.doc);
+  await openOwn({ id: bundle.id, title: bundle.title, from: "", windowed: true, ...(b.document ? {} : { noDocument: true }) }, null, null, w.doc);
+  holdDocument(bundle);
   status(`Records ${w.from.toLocaleString()}–${w.to.toLocaleString()} of ${w.total.toLocaleString()} drawn. Search covers them all.`);
   if (focus && G.byId.has(focus)) goTo(focus);
+}
+// the window on screen reads the bundle's loaded document: SCALE's tools run on its file, the egress gate reads its levels
+function holdDocument(bd) {
+  if (!bd.loaded || bundle !== bd || G?.entry.id !== bd.id || !G.entry.windowed) return;
+  Object.assign(G, { file: bd.loaded.file, loaded: true, closedLevels: bd.loaded.levels });
+  verifyExamples(G);
+}
+// The bundle's scale-catal document, into the page's SCALE worker a few MB at a time as the zip is read (never one text
+// here), its sha256 checked by the worker, each record's access kept for the egress gate.
+async function loadDocument(bd) {
+  const d = bd.b.document, file = `${bd.id}.scale.json`, t0 = performance.now();
+  try {
+    await rpc({ op: "open", name: file });
+    const r = await streamDocument(d, (bytes) => rpc({ op: "append", name: file, bytes }), (t) => { if (bundle === bd) status(t); });
+    await rpc({ op: "close", name: file, sha256: d.sha256 });
+    bd.loaded = { file, levels: closedLevels(r.access), records: r.nodes + r.links };
+    holdDocument(bd);
+    if (bundle === bd) {
+      renderGraphs();
+      status(`The bundle's document (${bd.loaded.records.toLocaleString()} records, ${Math.round(r.bytes / 1e6).toLocaleString()} MB) is loaded into SCALE here in ${
+        ((performance.now() - t0) / 1000).toFixed(1)} s: questions are answered over the whole bundle.`);
+    }
+  } catch (err) {
+    bd.failed = err.message || String(err);
+    if (bundle === bd) status(`SCALE could not load the bundle's document, so questions are searched, not answered: ${bd.failed}`);
+  } finally { bd.loading = false; }
 }
 function windowRows(e) {
   if (!e.windowed || bundle?.id !== e.id || !bundle.drawn) return [];
@@ -1155,6 +1192,21 @@ function wireWindow() {
   $("window-centre")?.addEventListener("click", (ev) => { ev.preventDefault(); goTo(w.source); });
   $("window-by-year")?.addEventListener("click", (ev) => { ev.preventDefault(); drawWindow({ centre: null, from: 0 }); });
 }
+// Why a reader who has a model (their own key, or the service) sees search matches and not an answer, said above them,
+// or "" when a model answers. A bundle without its document is never answered: its graph is a display form (values in
+// one unit per property, some kept only as text, ids of its own) that SCALE's query plans do not read.
+function noModelNote() {
+  if (!G || !(ownKey || (SERVICE && token))) return "";
+  const say = (t) => `<p class="gx-card-warn">${t}</p>`;
+  if (G.entry.noDocument) return say(`No model was asked: this bundle ships no scale-catal document, only the format's display
+    graph, which SCALE's query plans do not read soundly, so these are search matches. To have its questions answered, export
+    it with its document: <code>scale graph export GRAPH --to kg-bundle --with-document --out DIR --bundle-id ID</code>, and open
+    that bundle.`);
+  if (G.entry.windowed && bundle?.loading) return say("No model was asked yet: the bundle's document is still loading into SCALE here (the status line says how far). Ask again once it has loaded.");
+  if (G.entry.windowed && bundle?.failed) return say(`No model was asked: the bundle's document could not be loaded into SCALE here (${esc(bundle.failed)}).`);
+  if (G.entry.windowed && G.loaded && !ownKey) return say("The service answers a graph opened whole; a bundle drawn a window at a time is answered in this page, with your own API key.");
+  return "";
+}
 // The bundle is searched whole: a record not drawn is drawn around its own source when chosen.
 async function searchBundle(q) {
   leaveSchema();
@@ -1166,12 +1218,13 @@ async function searchBundle(q) {
   if (missing.length) { missing.forEach((id) => S.extra.add(id)); draw(); } else markMatches();
   const shown = S.nodes.filter((n) => S.match.has(n.id));
   if (shown.length) setTimeout(() => { S.viewMoved = true; fit(false, shown); }, 300);
-  card(`Matching records · ${hits.length}${hits.length === 50 ? "+" : ""}`, (hits.length ? hits.map((h) => `<div class="gx-hit" data-id="${esc(h.record)}" data-source="${h.source ?? ""}">
+  card(`Matching records · ${hits.length}${hits.length === 50 ? "+" : ""}`, noModelNote() + (hits.length ? hits.map((h) => `<div class="gx-hit" data-id="${esc(h.record)}" data-source="${h.source ?? ""}">
       <div class="gx-quote">“${esc(trunc(h.text, 260))}”</div>
       <div class="gx-meta">${esc(h.label)}: ${esc(trunc(h.name, 60))} · ${esc(trunc(h.sourceTitle, 80))}${h.year ? ` (${h.year})` : ""}${
         G.byId.has(h.record) ? "" : " · <i>not drawn yet: a click draws around it</i>"}</div></div>`).join("")
-    : `<p>Nothing in the ${bundle.b.records.toLocaleString()} records matches “${esc(q)}”.</p>`)
-    + `<p class="gx-meta">Searched every record of the bundle (${ms.toLocaleString()} ms).</p>`);
+    : `<p>Nothing in the ${bundle.b.records.toLocaleString()} records matches “${esc(q)}”: a record matches when its text holds
+      every word searched for. Search for a few words (a catalyst, a product, a property).</p>`)
+    + `<p class="gx-meta">Searched every record of the bundle for every word (${ms.toLocaleString()} ms).</p>`);
   $("card-body").querySelectorAll(".gx-hit").forEach((el) => (el.onclick = () => {
     const id = el.dataset.id, s = el.dataset.source;
     if (G.byId.has(id)) goTo(id); else if (s !== "") drawWindow({ centre: Number(s), from: 0, focus: id });
@@ -1486,7 +1539,7 @@ async function openGraph(entry, text, doc = null) {
   if (!text) return;                                // a bundle drawn around a source: the bundle searches itself
   sha256(text).then((h) => { if (G && G.entry === entry) { G.sha = h; renderGraphs(); } });
   syncAnalyze();
-  await rpc({ op: "put", name: G.file, text }).then(() => { g.loaded = true; syncAnalyze(); })
+  await rpc({ op: "put", name: G.file, text }).then(() => { g.loaded = true; syncAnalyze(); verifyExamples(g); })
     .catch((err) => status(`SCALE could not load the graph: ${err.message}`));
   if (G !== g) return;
   status(ready());
@@ -1534,8 +1587,10 @@ function value(v) {
   if (parts.length && parts.every(([, x]) => x && typeof x === "object" && "status" in x)) return parts.map(([k, x]) => `${esc(k.replace(/_/g, " "))}: ${value(x)}`).join("; ");
   return `<code>${esc(JSON.stringify(v))}</code>`;
 }
+// a record of the graph on screen, or of the bundle's document whose window is drawn (goTo draws around it)
+const known = (id) => !!G && (G.byId.has(id) || !!(G.entry.windowed && bundle?.b.bundleIdOf?.(id)));
 const idLinks = (html) => html.replace(/((?:ex|scale|[a-z][a-z0-9-]*):[A-Za-z0-9_.\/#-]+)/g,
-  (m, id) => (G && G.byId.has(id) ? `<a href="#" data-id="${esc(id)}">${esc(id)}</a>` : m));
+  (m, id) => (known(id) ? `<a href="#" data-id="${esc(id)}">${esc(id)}</a>` : m));
 const wireIds = (root) => root.querySelectorAll("a[data-id]").forEach((a) => (a.onclick = (e) => { e.preventDefault(); goTo(a.dataset.id); }));
 
 // ------------------------------------------------------------------------------------------ what is drawn
@@ -1847,8 +1902,17 @@ function select(id) {
   $("locate").disabled = false;
   showDetails(G.byId.get(id));
 }
-// a node not on the canvas (a source, a node of another label) is brought onto it
+// A record's id in the graph on screen: a bundle's window names the records of the bundle's document (which SCALE's
+// search and answers cite) by its own ids, kept in each record's scale_id.
+const drawnId = (id) => (G?.byId.has(id) ? id : (G?.entry.windowed && bundle?.b.bundleIdOf?.(id)) || id);
+// a node not on the canvas (a source, a node of another label) is brought onto it; a bundle's record not in the window
+// is drawn around its source
 function goTo(id) {
+  id = drawnId(id);
+  if (!G.byId.has(id) && G.entry.windowed && bundle?.drawn) {
+    const s = bundle.b.sourceOf?.(id);
+    if (s != null) { drawWindow({ centre: s, from: 0, focus: id }); return; }
+  }
   if (!G.byId.has(id)) { const l = G.doc.links.find((e) => e.id === id); if (l) showDetails(l); return; }
   if (!S.nodes.some((n) => n.id === id)) { S.hidden.delete(id); S.extra.add(id); draw(); }
   select(id);
@@ -1968,21 +2032,21 @@ $("card-max").onclick = () => {
 })();
 
 async function search(q) {
-  if (G?.entry.windowed && bundle?.drawn) return searchBundle(q);
+  if (G?.entry.windowed && bundle?.drawn && !G.loaded) return searchBundle(q);   // no document loaded: its own search
   leaveSchema();
   card("Matching evidence", `<p class="gx-meta">Searching…</p>`);
   try {
     const r = await scale("search", { query: q, k: 25 });
     if (r.error) throw new Error(r.error);
     const hits = r.hits || [];
-    S.match = new Set(hits.flatMap((h) => [h.record, ...(h.also || []).map((a) => a.record)]));
+    S.match = new Set(hits.flatMap((h) => [h.record, ...(h.also || []).map((a) => a.record)]).map(drawnId));
     const missing = [...S.match].filter((id) => G.byId.has(id) && !S.nodes.some((n) => n.id === id));
     if (missing.length) { missing.forEach((id) => S.extra.add(id)); draw(); } else markMatches();
     const shown = S.nodes.filter((n) => S.match.has(n.id));               // the view goes to what matched
     if (shown.length) setTimeout(() => { S.viewMoved = true; fit(false, shown); }, missing.length ? 900 : 0);
-    card(`Matching evidence · ${hits.length}`, (hits.length ? hits.map((h) => `<div class="gx-hit" data-id="${esc(h.record)}">
+    card(`Matching evidence · ${hits.length}`, noModelNote() + (hits.length ? hits.map((h) => `<div class="gx-hit" data-id="${esc(h.record)}">
         <div class="gx-quote">“${esc(h.text)}”</div>
-        <div class="gx-meta">${esc(h.label || "")}: ${esc(h.record_name || h.record)}${h.also?.length ? ` <span title="${esc(h.also.slice(0, 20).map((a) => `${a.label || ""}: ${a.record_name || a.record}`).join("\n") + (h.also.length > 20 ? `\n… and ${h.also.length - 20} more` : ""))}">and ${h.also.length} more citing it</span>` : ""} · ${esc(name(G.byId.get(h.source)))}${h.source_year ? ` (${esc(h.source_year)})` : ""}, ${esc(h.locator || "")} · ${Number(h.score || 0).toFixed(3)}</div></div>`).join("")
+        <div class="gx-meta">${esc(h.label || "")}: ${esc(h.record_name || h.record)}${h.also?.length ? ` <span title="${esc(h.also.slice(0, 20).map((a) => `${a.label || ""}: ${a.record_name || a.record}`).join("\n") + (h.also.length > 20 ? `\n… and ${h.also.length - 20} more` : ""))}">and ${h.also.length} more citing it</span>` : ""} · ${esc(G.byId.has(drawnId(h.source)) ? name(G.byId.get(drawnId(h.source))) : h.source)}${h.source_year ? ` (${esc(h.source_year)})` : ""}, ${esc(h.locator || "")} · ${Number(h.score || 0).toFixed(3)}</div></div>`).join("")
       : `<p>No evidence matches “${esc(q)}”.</p>`) + (!ownKey && !(SERVICE && token) ? `<p class="gx-meta">These are the quotes that
         match, found in this browser. ${SERVICE ? `<a href="#" role="button" data-signin="search">Sign in with GitHub</a> to have
         questions answered in words (free, no API key), or <a href="#" role="button" data-ownkey="search">use your own API
@@ -2120,7 +2184,7 @@ function citedCard(r, cost) {
       li.scrollIntoView({ block: "nearest", behavior: "smooth" });
     };
   });
-  box.querySelectorAll("[data-goto]").forEach((b) => (b.onclick = () => { if (G && (G.byId.has(b.dataset.goto) || G.doc.links.some((l) => l.id === b.dataset.goto))) goTo(b.dataset.goto); }));
+  box.querySelectorAll("[data-goto]").forEach((b) => (b.onclick = () => { if (G && (known(b.dataset.goto) || G.doc.links.some((l) => l.id === b.dataset.goto))) goTo(b.dataset.goto); }));
 }
 
 // ------------------------------------------------------------------------------------------ citations
@@ -2142,7 +2206,7 @@ function returnedIds(res, seen) {                         // the records a tool 
     if (typeof x !== "string") return;
     if (x.startsWith("~")) x = pre + x.slice(1);
     x = x.split("#")[0];
-    if (G.byId.has(x)) seen.add(x);
+    if (known(x)) seen.add(x);
   };
   for (const r of res.rows || []) {
     for (const b of Object.values(r.bound || {})) add(b);
@@ -2195,7 +2259,11 @@ function citeLinks(html, seen) {
     return parts.map(([, id0, locator]) => {
       const id = id0.startsWith("~") && idPrefix ? idPrefix + id0.slice(1) : id0;
       checks.cited += 1;
-      const rec = G?.byId.get(id);
+      const rec = G?.byId.get(drawnId(id));
+      if (!rec && known(id)) {                     // a bundle's record not in the window drawn: linked, not checked here
+        if (!seen.has(id)) checks.unreturned.push(id);
+        return `<a href="#" class="gx-cite" data-id="${esc(id)}" title="${esc(`${id}\nnot in the window drawn: a click draws around it`)}">${esc(id)}</a>`;
+      }
       if (!rec) { checks.unknown.push(id); return `<span class="gx-cite gx-cite-bad" title="No record ${esc(id)} in this graph">${esc(id)} ?</span>`; }
       if (!seen.has(id)) checks.unreturned.push(id);
       const { ev, src } = sourceOf(rec, locator);
@@ -3245,14 +3313,23 @@ function renderFileBuilder(body, id) {
 }
 
 // ------------------------------------------------------------------------------------------ example questions
-// Five questions to try, shown under the empty question box so a reader sees what the graph answers well: the graph's
-// own (graphs/<id>/questions.yaml, carried by the site build) first, then ones made from its records (questions.js),
-// so every graph, a private one included, has a list. A click asks it.
-const madeQuestions = new WeakMap();          // per graph document: made once, the same each time
+// Up to five questions to try, shown under the empty question box so a reader sees what the graph answers well: the
+// graph's own (graphs/<id>/questions.yaml, carried by the site build) first, then ones made from its records
+// (questions.js), each naming records of this graph. A made question is offered only once its query plan, run here by
+// SCALE on the graph (or on a bundle's document), returns rows; a bundle without its document gets none, since no model
+// answers over it. A click asks it as if it were typed: the same route, the same model, plan and answer.
+const madeQuestions = new WeakMap();          // per graph document: the made questions its plans verified
 function examplesOf() {
-  const doc = (G.base || G).doc;
-  if (!madeQuestions.has(doc)) madeQuestions.set(doc, questionsFor(G.entry, doc));
-  return madeQuestions.get(doc);
+  const B = G.base || G;
+  return questionsFor(B.entry, madeQuestions.get(B.doc) || []);
+}
+async function verifyExamples(g) {
+  if (!g.loaded || g.entry.noDocument || madeQuestions.has(g.doc)) return;
+  madeQuestions.set(g.doc, []);                // verified once per document, the same each time
+  const file = g.file;
+  const verified = await verifyQuestions(g.doc, (plan) => rpc({ op: "call", tool: "query", args: { plan, view: "summary", path: file } }));
+  madeQuestions.set(g.doc, verified);
+  if (G === g && document.activeElement === $("search-input")) showExamples();
 }
 function showExamples() {
   const box = $("examples"), qs = G ? examplesOf() : [];
@@ -3296,8 +3373,12 @@ $("search-form").onsubmit = (e) => {
   e.preventDefault();
   const q = $("search-input").value.trim();
   if (!q || !G) return;
-  if (ownKey && G.loaded) askOwnKey(q);                 // a bundle drawn a window at a time is searched, not asked
-  else if (SERVICE && token) ask(q); else search(q);
+  // typed or offered, a question takes one route: the reader's own model over the graph SCALE holds here (a bundle's
+  // document included), else the service over a graph opened whole, else the search; a bundle without its document is
+  // searched and the card says why no model was asked
+  if (G.entry.noDocument) search(q);
+  else if (ownKey && G.loaded) askOwnKey(q);
+  else if (SERVICE && token && !G.entry.windowed) ask(q); else search(q);
 };
 $("labels-btn").onclick = () => { S.linkLabels = linkLabelsShown() ? "off" : "on"; draw(); };
 $("unhide-btn").onclick = () => { S.hidden.clear(); draw(); };

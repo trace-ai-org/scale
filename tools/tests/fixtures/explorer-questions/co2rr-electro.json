@@ -1,0 +1,833 @@
+{
+  "nodes": [
+    {
+      "id": "ex:co2rr-electro/source/paper",
+      "label": "Source",
+      "props": {
+        "name": "Invented paper",
+        "kind": "article",
+        "origin": "synthetic",
+        "title": "CO2 electroreduction to CO on silver and gold electrodes (invented)",
+        "year": 2026
+      }
+    },
+    {
+      "id": "ex:co2rr-electro/species/co2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "CO2",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Methods",
+            "quote": "CO2 was reduced",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "formula": "CO2",
+        "origin": "synthetic"
+      }
+    },
+    {
+      "id": "ex:co2rr-electro/species/co",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "CO",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Methods",
+            "quote": "CO was the main product",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "formula": "CO",
+        "origin": "synthetic"
+      }
+    },
+    {
+      "id": "ex:co2rr-electro/species/khco3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "KHCO3",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Methods",
+            "quote": "0.1 M KHCO3",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "formula": "KHCO3",
+        "origin": "synthetic"
+      }
+    },
+    {
+      "id": "ex:co2rr-electro/reaction/co2rr-co",
+      "label": "Reaction",
+      "props": {
+        "name": "CO2 reduction to CO",
+        "direction": "forward",
+        "equation": "CO2 + 2 H+ + 2 e- -> CO + H2O",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Methods",
+            "quote": "CO2 reduction to CO",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "origin": "synthetic"
+      }
+    },
+    {
+      "id": "ex:co2rr-electro/electrolyte/khco3",
+      "label": "Electrolyte",
+      "props": {
+        "name": "0.1 M KHCO3",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Methods",
+            "quote": "CO2-saturated 0.1 M KHCO3",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "origin": "synthetic"
+      }
+    },
+    {
+      "id": "ex:co2rr-electro/species/ag",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "Ag",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Methods",
+            "quote": "Ag nanoparticles electrodes",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "formula": "Ag",
+        "origin": "synthetic"
+      }
+    },
+    {
+      "id": "ex:co2rr-electro/catalyst/ag",
+      "label": "Catalyst",
+      "props": {
+        "name": "Ag nanoparticles",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Methods",
+            "quote": "Ag nanoparticles electrodes",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "nominal_formula": "Ag",
+        "origin": "synthetic"
+      }
+    },
+    {
+      "id": "ex:co2rr-electro/sample/ag",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Ag nanoparticles, batch 1",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Methods",
+            "quote": "Ag nanoparticles electrodes",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "origin": "synthetic",
+        "sample_kind": "electrode"
+      }
+    },
+    {
+      "id": "ex:co2rr-electro/species/au",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "Au",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Methods",
+            "quote": "Au foil electrodes",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "formula": "Au",
+        "origin": "synthetic"
+      }
+    },
+    {
+      "id": "ex:co2rr-electro/catalyst/au",
+      "label": "Catalyst",
+      "props": {
+        "name": "Au foil",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Methods",
+            "quote": "Au foil electrodes",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "nominal_formula": "Au",
+        "origin": "synthetic"
+      }
+    },
+    {
+      "id": "ex:co2rr-electro/sample/au",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Au foil, batch 1",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Methods",
+            "quote": "Au foil electrodes",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "origin": "synthetic",
+        "sample_kind": "electrode"
+      }
+    },
+    {
+      "id": "ex:co2rr-electro/test/ag-m06",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "Ag nanoparticles at -0.6 V vs RHE",
+        "control_mode": "potentiostatic",
+        "current_density": {
+          "status": "present",
+          "basis": "geometric area",
+          "unit": "mA/cm2",
+          "value": -5.2
+        },
+        "current_normalization": "geometric_area",
+        "driving_forces": [
+          "electro"
+        ],
+        "electrode_potential": {
+          "status": "present",
+          "as_reported": "-0.6 V vs RHE",
+          "unit": "V",
+          "value": -0.6
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Figure 2",
+            "quote": "at -0.6 V vs RHE the Faradaic efficiency to CO was 88%",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "experiment_kind": "physical",
+        "faradaic_efficiency": [
+          {
+            "status": "present",
+            "target": "ex:co2rr-electro/species/co",
+            "unit": "%",
+            "value": 88
+          }
+        ],
+        "interpretations": [
+          "system_performance"
+        ],
+        "origin": "synthetic",
+        "pressure": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "reference_scale": "rhe",
+        "temperature": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "test_kind": "activity"
+      }
+    },
+    {
+      "id": "ex:co2rr-electro/test/ag-m08",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "Ag nanoparticles at -0.8 V vs RHE",
+        "control_mode": "potentiostatic",
+        "current_density": {
+          "status": "present",
+          "basis": "geometric area",
+          "unit": "mA/cm2",
+          "value": -12.0
+        },
+        "current_normalization": "geometric_area",
+        "driving_forces": [
+          "electro"
+        ],
+        "electrode_potential": {
+          "status": "present",
+          "as_reported": "-0.8 V vs RHE",
+          "unit": "V",
+          "value": -0.8
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Figure 2",
+            "quote": "at -0.8 V vs RHE the Faradaic efficiency to CO was 95%",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "experiment_kind": "physical",
+        "faradaic_efficiency": [
+          {
+            "status": "present",
+            "target": "ex:co2rr-electro/species/co",
+            "unit": "%",
+            "value": 95
+          }
+        ],
+        "interpretations": [
+          "system_performance"
+        ],
+        "origin": "synthetic",
+        "pressure": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "reference_scale": "rhe",
+        "temperature": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "test_kind": "activity"
+      }
+    },
+    {
+      "id": "ex:co2rr-electro/test/au-m05",
+      "label": "CatalyticTest",
+      "props": {
+        "name": "Au foil at -0.5 V vs RHE",
+        "control_mode": "potentiostatic",
+        "current_density": {
+          "status": "present",
+          "basis": "geometric area",
+          "unit": "mA/cm2",
+          "value": -3.1
+        },
+        "current_normalization": "geometric_area",
+        "driving_forces": [
+          "electro"
+        ],
+        "electrode_potential": {
+          "status": "present",
+          "as_reported": "-0.5 V vs RHE",
+          "unit": "V",
+          "value": -0.5
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Figure 2",
+            "quote": "at -0.5 V vs RHE the Faradaic efficiency to CO was 81%",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "experiment_kind": "physical",
+        "faradaic_efficiency": [
+          {
+            "status": "present",
+            "target": "ex:co2rr-electro/species/co",
+            "unit": "%",
+            "value": 81
+          }
+        ],
+        "interpretations": [
+          "system_performance"
+        ],
+        "origin": "synthetic",
+        "pressure": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "reference_scale": "rhe",
+        "temperature": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "test_kind": "activity"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "ex:co2rr-electro/species/co2/reported-in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "Methods"
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/species/co2",
+      "target": "ex:co2rr-electro/source/paper"
+    },
+    {
+      "id": "ex:co2rr-electro/species/co/reported-in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "Methods"
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/species/co",
+      "target": "ex:co2rr-electro/source/paper"
+    },
+    {
+      "id": "ex:co2rr-electro/species/khco3/reported-in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "Methods"
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/species/khco3",
+      "target": "ex:co2rr-electro/source/paper"
+    },
+    {
+      "id": "ex:co2rr-electro/reaction/co2rr-co/reported-in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "Methods"
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/reaction/co2rr-co",
+      "target": "ex:co2rr-electro/source/paper"
+    },
+    {
+      "id": "ex:co2rr-electro/reaction/co2rr-co/has_participant/species/co2",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "coefficient": 1,
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Methods",
+            "quote": "CO2 reduction to CO",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "origin": "synthetic",
+        "role": "reactant"
+      },
+      "source": "ex:co2rr-electro/reaction/co2rr-co",
+      "target": "ex:co2rr-electro/species/co2"
+    },
+    {
+      "id": "ex:co2rr-electro/reaction/co2rr-co/has_participant/species/co",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "coefficient": 1,
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Methods",
+            "quote": "CO2 reduction to CO",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "origin": "synthetic",
+        "role": "product"
+      },
+      "source": "ex:co2rr-electro/reaction/co2rr-co",
+      "target": "ex:co2rr-electro/species/co"
+    },
+    {
+      "id": "ex:co2rr-electro/electrolyte/khco3/reported-in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "Methods"
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/electrolyte/khco3",
+      "target": "ex:co2rr-electro/source/paper"
+    },
+    {
+      "id": "ex:co2rr-electro/electrolyte/khco3/has_component/species/khco3",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "concentration": {
+          "status": "present",
+          "unit": "mol/L",
+          "value": 0.1
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Methods",
+            "quote": "CO2-saturated 0.1 M KHCO3",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/electrolyte/khco3",
+      "target": "ex:co2rr-electro/species/khco3"
+    },
+    {
+      "id": "ex:co2rr-electro/species/ag/reported-in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "Methods"
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/species/ag",
+      "target": "ex:co2rr-electro/source/paper"
+    },
+    {
+      "id": "ex:co2rr-electro/catalyst/ag/reported-in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "Methods"
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/catalyst/ag",
+      "target": "ex:co2rr-electro/source/paper"
+    },
+    {
+      "id": "ex:co2rr-electro/sample/ag/reported-in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "Methods"
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/sample/ag",
+      "target": "ex:co2rr-electro/source/paper"
+    },
+    {
+      "id": "ex:co2rr-electro/sample/ag/has_formulation/catalyst/ag",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Methods",
+            "quote": "Ag nanoparticles electrodes",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/sample/ag",
+      "target": "ex:co2rr-electro/catalyst/ag"
+    },
+    {
+      "id": "ex:co2rr-electro/catalyst/ag/has_component/species/ag",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Methods",
+            "quote": "Ag nanoparticles electrodes",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/catalyst/ag",
+      "target": "ex:co2rr-electro/species/ag"
+    },
+    {
+      "id": "ex:co2rr-electro/species/au/reported-in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "Methods"
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/species/au",
+      "target": "ex:co2rr-electro/source/paper"
+    },
+    {
+      "id": "ex:co2rr-electro/catalyst/au/reported-in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "Methods"
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/catalyst/au",
+      "target": "ex:co2rr-electro/source/paper"
+    },
+    {
+      "id": "ex:co2rr-electro/sample/au/reported-in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "Methods"
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/sample/au",
+      "target": "ex:co2rr-electro/source/paper"
+    },
+    {
+      "id": "ex:co2rr-electro/sample/au/has_formulation/catalyst/au",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Methods",
+            "quote": "Au foil electrodes",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/sample/au",
+      "target": "ex:co2rr-electro/catalyst/au"
+    },
+    {
+      "id": "ex:co2rr-electro/catalyst/au/has_component/species/au",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Methods",
+            "quote": "Au foil electrodes",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/catalyst/au",
+      "target": "ex:co2rr-electro/species/au"
+    },
+    {
+      "id": "ex:co2rr-electro/test/ag-m06/reported-in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "Figure 2"
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/test/ag-m06",
+      "target": "ex:co2rr-electro/source/paper"
+    },
+    {
+      "id": "ex:co2rr-electro/test/ag-m06/uses_catalyst/sample/ag",
+      "type": "USES_CATALYST",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Figure 2",
+            "quote": "at -0.6 V vs RHE the Faradaic efficiency to CO was 88%",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/test/ag-m06",
+      "target": "ex:co2rr-electro/sample/ag"
+    },
+    {
+      "id": "ex:co2rr-electro/test/ag-m06/of_reaction/reaction/co2rr-co",
+      "type": "OF_REACTION",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Figure 2",
+            "quote": "at -0.6 V vs RHE the Faradaic efficiency to CO was 88%",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/test/ag-m06",
+      "target": "ex:co2rr-electro/reaction/co2rr-co"
+    },
+    {
+      "id": "ex:co2rr-electro/test/ag-m06/in_electrolyte/electrolyte/khco3",
+      "type": "IN_ELECTROLYTE",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Methods",
+            "quote": "CO2-saturated 0.1 M KHCO3",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/test/ag-m06",
+      "target": "ex:co2rr-electro/electrolyte/khco3"
+    },
+    {
+      "id": "ex:co2rr-electro/test/ag-m08/reported-in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "Figure 2"
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/test/ag-m08",
+      "target": "ex:co2rr-electro/source/paper"
+    },
+    {
+      "id": "ex:co2rr-electro/test/ag-m08/uses_catalyst/sample/ag",
+      "type": "USES_CATALYST",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Figure 2",
+            "quote": "at -0.8 V vs RHE the Faradaic efficiency to CO was 95%",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/test/ag-m08",
+      "target": "ex:co2rr-electro/sample/ag"
+    },
+    {
+      "id": "ex:co2rr-electro/test/ag-m08/of_reaction/reaction/co2rr-co",
+      "type": "OF_REACTION",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Figure 2",
+            "quote": "at -0.8 V vs RHE the Faradaic efficiency to CO was 95%",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/test/ag-m08",
+      "target": "ex:co2rr-electro/reaction/co2rr-co"
+    },
+    {
+      "id": "ex:co2rr-electro/test/ag-m08/in_electrolyte/electrolyte/khco3",
+      "type": "IN_ELECTROLYTE",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Methods",
+            "quote": "CO2-saturated 0.1 M KHCO3",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/test/ag-m08",
+      "target": "ex:co2rr-electro/electrolyte/khco3"
+    },
+    {
+      "id": "ex:co2rr-electro/test/au-m05/reported-in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "Figure 2"
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/test/au-m05",
+      "target": "ex:co2rr-electro/source/paper"
+    },
+    {
+      "id": "ex:co2rr-electro/test/au-m05/uses_catalyst/sample/au",
+      "type": "USES_CATALYST",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Figure 2",
+            "quote": "at -0.5 V vs RHE the Faradaic efficiency to CO was 81%",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/test/au-m05",
+      "target": "ex:co2rr-electro/sample/au"
+    },
+    {
+      "id": "ex:co2rr-electro/test/au-m05/of_reaction/reaction/co2rr-co",
+      "type": "OF_REACTION",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Figure 2",
+            "quote": "at -0.5 V vs RHE the Faradaic efficiency to CO was 81%",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/test/au-m05",
+      "target": "ex:co2rr-electro/reaction/co2rr-co"
+    },
+    {
+      "id": "ex:co2rr-electro/test/au-m05/in_electrolyte/electrolyte/khco3",
+      "type": "IN_ELECTROLYTE",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "Methods",
+            "quote": "CO2-saturated 0.1 M KHCO3",
+            "source": "ex:co2rr-electro/source/paper"
+          }
+        ],
+        "origin": "synthetic"
+      },
+      "source": "ex:co2rr-electro/test/au-m05",
+      "target": "ex:co2rr-electro/electrolyte/khco3"
+    }
+  ],
+  "directed": true,
+  "graph": {
+    "data_status": "synthetic_example",
+    "follows_domains": [
+      "catalysis"
+    ],
+    "graph_id": "ex:co2rr-electro/graph",
+    "schema": "scale-catal",
+    "schema_version": "0.8.4",
+    "stewardship": {
+      "access": "public"
+    },
+    "title": "CO2 electroreduction to CO on Ag and Au (synthetic)"
+  },
+  "multigraph": true
+}
