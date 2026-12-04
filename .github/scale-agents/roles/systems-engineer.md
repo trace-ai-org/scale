@@ -23,7 +23,8 @@ to package (the version, the migration assessment, the record of the change, the
 - **The pull request.** Only when the branch's head is the commit the evidence verifier passed (`git rev-parse HEAD`
   against its report); a later change goes back to the verifier first. Push the `agent/…` branch
   (`git push origin agent/…`) and open the pull request, ready for review (`gh pr create`), or push to the existing
-  one. Its description is the change set, in this order: **Summary** ("Answers #n", the use case in two sentences),
+  one. Its description is the change set, in this order: **Summary** ("Answers #n", then a first paragraph written as `AGENTS.md`'s "Writing a pull request for human
+  review" says: what changes for a scientist using SCALE and how to check it),
   **Proposed patch** (what changed, file by file), **Evidence record** (from the data scientist), **Test cases and
   expected outcomes** (from the protocol compiler: requirement, procedure, expected and observed outcome),
   **Migration assessment** (above, with the summary `scale schema check` prints: the effect on existing records and
