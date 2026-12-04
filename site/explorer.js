@@ -9,6 +9,7 @@ import { readBundle, readBundleDocument, streamDocument } from "./bundle.js";
 import { closedLevels, gate as egressGate, approve as egressApprove } from "./egress.js";
 import { addSource, labs, unsaved } from "./addsource.js";
 import { questionsFor, verifyQuestions } from "./questions.js";
+import { LocalScale, renderMenu as localMenu } from "./localscale.js";
 import { draw as drawChart, specFrom, choices, csvHeader, sha256Hex, digestCheck, splitFacets, targetOf, shown as shownValue } from "./analyze.js";
 const $ =(id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -53,7 +54,10 @@ worker.onmessage = (e) => {
   pending.delete(m.id);
   m.ok ? p.resolve(m.result) : p.reject(new Error(m.error));
 };
-const rpc = (msg) => new Promise((resolve, reject) => { const id = ++seq; pending.set(id, { resolve, reject }); worker.postMessage({ id, ...msg }); });
+const toWorker = (msg) => new Promise((resolve, reject) => { const id = ++seq; pending.set(id, { resolve, reject }); worker.postMessage({ id, ...msg }); });
+// SCALE on the reader's computer (localscale.js), when connected: a tool call on a document it serves goes there
+const local = new LocalScale({ storage: (() => { try { return localStorage; } catch { return null; } })() });
+const rpc = (msg) => local.route(msg, toWorker);
 const scale = (tool, args) => rpc({ op: "call", tool, args: { ...args, ...(tool === "describe" ? {} : { path: G.file }) } });
 const status = (t) => { $("status").textContent = t; };
 const ready = () => "Search, queries and answers run in this browser.";
@@ -1144,6 +1148,7 @@ function holdDocument(bd) {
 // The bundle's scale-catal document, into the page's SCALE worker a few MB at a time as the zip is read (never one text
 // here), its sha256 checked by the worker, each record's access kept for the egress gate.
 async function loadDocument(bd) {
+  if (await localDocument(bd)) return;
   const d = bd.b.document, file = `${bd.id}.scale.json`, t0 = performance.now();
   try {
     await rpc({ op: "open", name: file });
@@ -1160,6 +1165,57 @@ async function loadDocument(bd) {
     bd.failed = err.message || String(err);
     if (bundle === bd) status(`SCALE could not load the bundle's document, so questions are searched, not answered: ${bd.failed}`);
   } finally { bd.loading = false; }
+}
+// SCALE on the reader's computer (localscale.js), when connected and serving the bundle's document (its sha256 the one
+// bundle.json names): the document is not loaded here, and every tool call on it runs there. A server serving another
+// document is refused, said, and nothing is loaded here either; one that does not answer leaves the page to load it.
+async function localDocument(bd) {
+  if (!local.base) return false;
+  const file = `${bd.id}.scale.json`;
+  try {
+    await local.connect(local.base);                // what it serves now
+    const s = local.serving(bd.b.document.sha256);
+    local.bind(file, s);
+    Object.assign(bd, { loaded: { file, levels: closedLevels(s.access), records: s.nodes + s.links, local: local.base }, loading: false, failed: "" });
+    holdDocument(bd);
+    if (bundle === bd) { renderGraphs(); status(localReady(s)); }
+    return true;
+  } catch (err) {
+    if (!err.mismatch) { if (bundle === bd) status(err.message); return false; }
+    Object.assign(bd, { failed: err.message, loading: false });
+    if (bundle === bd) status(err.message);
+    return true;
+  }
+}
+// A graph opened whole: answered there when the server serves this very file (its sha256), else in this browser.
+async function localGraph(g, text) {
+  if (!local.base) return false;
+  const h = g.sha || await sha256(text);
+  g.sha = h;
+  try {
+    await local.connect(local.base);
+    const s = local.serving(h);
+    local.bind(g.file, s);
+    g.loaded = true; g.local = true;
+    if (G === g) { renderGraphs(); syncAnalyze(); status(localReady(s)); }
+    verifyExamples(g);
+    return true;
+  } catch (err) {
+    status(`${err.message} It is loaded into SCALE in this browser instead.`);
+    return false;
+  }
+}
+const localReady = (s) => `Questions are answered by SCALE on this computer (${local.base}) over the whole document (${(s.nodes + s.links).toLocaleString()} records).`;
+// Connected, disconnected or reconnected (the menu): the open graph is bound to the server, or back to this browser.
+function localChanged() {
+  if (bundle && G?.entry.id === bundle.id && bundle.b.document) {
+    if (local.base) localDocument(bundle);
+    else if (bundle.loaded?.local) { Object.assign(bundle, { loaded: null, loading: true, failed: "" }); G.loaded = false; loadDocument(bundle); }
+  } else if (G && G.doc && !G.entry.windowed && G.entry.id !== bundle?.id) {
+    const g = G, text = JSON.stringify(g.doc);
+    if (local.base) localGraph(g, g.sha ? "" : text);
+    else if (g.local) { g.local = false; g.loaded = false; rpc({ op: "put", name: g.file, text }).then(() => { g.loaded = true; status(ready()); }); }
+  }
 }
 function windowRows(e) {
   if (!e.windowed || bundle?.id !== e.id || !bundle.drawn) return [];
@@ -1203,7 +1259,7 @@ function noModelNote() {
     it with its document: <code>scale graph export GRAPH --to kg-bundle --with-document --out DIR --bundle-id ID</code>, and open
     that bundle.`);
   if (G.entry.windowed && bundle?.loading) return say("No model was asked yet: the bundle's document is still loading into SCALE here (the status line says how far). Ask again once it has loaded.");
-  if (G.entry.windowed && bundle?.failed) return say(`No model was asked: the bundle's document could not be loaded into SCALE here (${esc(bundle.failed)}).`);
+  if (G.entry.windowed && bundle?.failed) return say(`No model was asked: the bundle's document could not be loaded into SCALE here (${esc(bundle.failed)}). ${LOCAL_OFFER}`);
   if (G.entry.windowed && G.loaded && !ownKey) return say("The service answers a graph opened whole; a bundle drawn a window at a time is answered in this page, with your own API key.");
   return "";
 }
@@ -1537,6 +1593,7 @@ async function openGraph(entry, text, doc = null) {
   draw();
   const g = G;
   if (!text) return;                                // a bundle drawn around a source: the bundle searches itself
+  if (await localGraph(g, text)) return;            // answered by SCALE on the reader's computer
   sha256(text).then((h) => { if (G && G.entry === entry) { G.sha = h; renderGraphs(); } });
   syncAnalyze();
   await rpc({ op: "put", name: G.file, text }).then(() => { g.loaded = true; syncAnalyze(); verifyExamples(g); })
@@ -3382,7 +3439,7 @@ $("search-form").onsubmit = (e) => {
 };
 $("labels-btn").onclick = () => { S.linkLabels = linkLabelsShown() ? "off" : "on"; draw(); };
 $("unhide-btn").onclick = () => { S.hidden.clear(); draw(); };
-const menus = [[$("layout-btn"), $("layout-menu")], [$("export-btn"), $("export-menu")], [$("account-btn"), $("account-menu")], [$("ownkey-btn"), $("ownkey-menu")]];
+const menus = [[$("layout-btn"), $("layout-menu")], [$("export-btn"), $("export-menu")], [$("account-btn"), $("account-menu")], [$("ownkey-btn"), $("ownkey-menu")], [$("local-btn"), $("local-menu")]];
 for (const [btn, box] of menus) btn.onclick = (e) => { e.stopPropagation(); for (const [, b] of menus) if (b !== box) b.hidden = true; box.hidden = !box.hidden; btn.setAttribute("aria-expanded", String(!box.hidden)); };
 document.addEventListener("click", () => { for (const [, b] of menus) b.hidden = true; });
 $("account-btn").onclick = (e) => {
@@ -3399,6 +3456,23 @@ $("ownkey-btn").onclick = (e) => {
 };
 $("ownkey-menu").onclick = (e) => e.stopPropagation();
 renderOwnKey();
+// Local SCALE (localscale.js): the menu beside the key; a saved address is reconnected on load
+const LOCAL_OFFER = "Too large for this browser? Run SCALE on your computer and connect to it (Local SCALE, at the top): it answers over the whole document.";
+function renderLocal() {
+  $("local-label").textContent = local.base ? `Local SCALE: ${local.base.replace(/^https?:\/\//, "")}` : "Local SCALE";
+  $("local-btn").classList.toggle("gx-ownkey-btn-set", !!local.base);
+}
+const localEnv = { esc, changed: () => { renderLocal(); localChanged(); } };
+$("local-btn").onclick = (e) => {
+  e.stopPropagation();
+  for (const [, b] of menus) if (b !== $("local-menu")) b.hidden = true;
+  const box = $("local-menu");
+  if (box.hidden) { localMenu(box, local, localEnv); box.hidden = false; $("local-btn").setAttribute("aria-expanded", "true"); $("local-url").focus(); }
+  else { box.hidden = true; $("local-btn").setAttribute("aria-expanded", "false"); }
+};
+$("local-menu").onclick = (e) => e.stopPropagation();
+if (local.saved) local.connect(local.saved).then(localEnv.changed, () => renderLocal());
+renderLocal();
 $("layout-menu").querySelectorAll("[data-layout]").forEach((b) => (b.onclick = () => {
   S.layout = b.dataset.layout;
   $("layout-label").textContent = { force: "Force", hierarchical: "Hierarchical", radial: "Radial" }[S.layout];

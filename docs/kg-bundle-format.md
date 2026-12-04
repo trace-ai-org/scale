@@ -94,6 +94,32 @@ document is drawn and searched only: the card says no model was asked and how to
 SCALE in the browser (Pyodide, a 32-bit WebAssembly heap of at most 4 GB) holds the document parsed, which takes
 several times its size in memory, so a document of a few hundred MB is about the most a page can answer over.
 
+**Local SCALE, for a document too large for the browser.** The reader runs SCALE on their own computer with the
+bundle (or the document itself) and connects the page to it with *Local SCALE*, beside the API key:
+
+```bash
+uvx scale-catal serve --graph my-graph_v1.0.0.zip         # or a scale-catal document; --graph repeats; --port 8765
+```
+
+`scale serve --graph` extracts the document a bundle ships (into the working directory's `.cache/served/`, checked
+against the sha256 `bundle.json` names), loads it once natively and prints its sha256. The page then draws windows from
+the bundle as before, loads nothing into its worker, and sends every tool call on the document (each question's plans,
+the checks of the questions it offers, statistics, Analyze) to the server at `http://127.0.0.1:<port>`: the same tools
+with the same arguments, giving the same results as the worker, over the whole document. The page uses a server only
+for the document it opened: the server's sha256 must be the one `bundle.json` states (for a graph opened whole, the
+file's own); a server serving another document is refused, and the page says which it serves. The page keeps its
+egress gate: what it sends to a model is gated by the access levels of the document's header and records, which the
+server reports. Only addresses on the reader's computer are accepted (`127.0.0.1`, `localhost`, `[::1]`).
+
+The server answers a browser page only from the published explorer, a page on the computer's own loopback (a site
+built with `scale site build` and served locally) or an origin named with `--allow-origin` (CORS for that origin
+alone, never `*`, no credentials); such a page may run only the explorer's reading tools, and only on the documents
+served with `--graph`, by name; and a server on the loopback answers only requests addressed to `127.0.0.1` or
+`localhost`, so that no web page reaches it through a name of its own. Requests that do not come from a browser page
+are answered as `scale serve` always answers them, under its egress gate (docs/private-data.md). A browser may ask the
+reader once whether the page may reach a service on their computer; Safari does not let a secure page call
+`http://127.0.0.1`, so use Chrome, Edge or Firefox, or serve the built site locally.
+
 The mapping from scale-catal to the bundle (ids, units, evidence, statements, access) is described in the module
 docstring of `tools/kgbundle.py`, and the export skill (`skills/export-graph/SKILL.md`) says when to choose
 a bundle over the native document.

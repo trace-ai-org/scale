@@ -59,6 +59,13 @@
       </button>
       <div class="gx-menu gx-menu-right gx-account-menu gx-ownkey-menu" id="ownkey-menu" role="dialog" aria-label="Your API key" hidden></div>
     </div>
+    <!-- Local SCALE (localscale.js): SCALE on the reader's own computer (scale serve --graph FILE) answers over a document too large for this browser -->
+    <div class="gx-menu-wrap gx-ownkey" id="local">
+      <button class="gx-account-btn" id="local-btn" type="button" aria-haspopup="dialog" aria-expanded="false" title="Answer over a graph too large for this browser with SCALE on your own computer">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20 H16 M12 16 V20"/></svg><span id="local-label">Local SCALE</span>
+      </button>
+      <div class="gx-menu gx-menu-right gx-account-menu gx-ownkey-menu" id="local-menu" role="dialog" aria-label="SCALE on this computer" hidden></div>
+    </div>
     <!-- GitHub sign-in, through the service: a button signed out, the reader's avatar and a menu signed in -->
     <div class="gx-menu-wrap gx-account" id="account">
       <button class="gx-account-btn" id="account-btn" type="button" aria-haspopup="menu" aria-expanded="false">
