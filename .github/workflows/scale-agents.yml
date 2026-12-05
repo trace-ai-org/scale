@@ -92,6 +92,14 @@ jobs:
             git show "origin/main:$role" > ~/.claude/agents/"$(basename "$role")"
           done
           test -s ~/.claude/CLAUDE.md && ls ~/.claude/agents/
+      - name: Install Claude Code 2.1.336
+        # pinned: 2.1.337 refused the agents' `uv run` (the tools and the checks) and some `git push`es although the
+        # allowed tools permit them, so runs ended blocked; raise the pin once a newer version runs a test event cleanly
+        id: claude-code
+        run: |
+          npm install -g @anthropic-ai/claude-code@2.1.336
+          echo "path=$(command -v claude)" >> "$GITHUB_OUTPUT"
+          claude --version
       - name: Read the event's thread for the agents, as data, before they start
         # the agents read it from this file, so a run never depends on their shell being allowed `scale thread`
         # (Claude Code 2.1.337 refused it under the bare Bash allowance); only the number reaches the shell
@@ -125,6 +133,7 @@ jobs:
             Event: ${{ github.event_name }}. Issue or pull request: #${{ github.event.issue.number || github.event.pull_request.number || inputs.issue }}.
             Comment id: ${{ github.event.comment.id }}. Review id: ${{ github.event.review.id }}.
             Manual request (empty unless a person ran the workflow by hand): ${{ inputs.prompt }}
+          path_to_claude_code_executable: ${{ steps.claude-code.outputs.path }}
           branch_prefix: agent/
           # GitHub credits a commit by the id in its noreply email: the action's default (41898282) is github-actions[bot],
           # 209825114 is claude[bot], the Claude GitHub App that opens the agents' pull requests
