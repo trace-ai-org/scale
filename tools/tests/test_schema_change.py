@@ -70,7 +70,7 @@ def test_a_breaking_change_raises_the_second_number_and_needs_a_rule(repo):
     with pytest.raises(ScaleError, match="bump once per change"):
         bump(repo, "main")
     res = check(repo, "main")
-    assert not res["ok"] and any("STEP_RULES" in p for p in res["problems"]) and any("CHANGELOG" in p for p in res["problems"])
+    assert not res["ok"] and any("STEP_RULES" in p for p in res["problems"]) and any("changelog" in p for p in res["problems"])
     assert "**Schema change: breaking**" in summary(res) and "- removed (" in summary(res)
 
 
@@ -96,8 +96,8 @@ def test_check_finds_an_unraised_version_and_an_edited_frozen_copy(repo, capsys)
     assert main(["--repo", str(repo), "schema", "check", "--base", "main"]) == 1
     capsys.readouterr()
     bump(repo, "main")
-    changelog = repo / "CHANGELOG.md"
-    changelog.write_text(changelog.read_text().replace("## Unreleased\n", "## Unreleased\n\n- A note (test).\n", 1))
+    (repo / "changelog.d").mkdir()
+    (repo / "changelog.d/agent-a-note.md").write_text("- A note (test).\n")       # a fragment is the changelog entry
     assert check(repo, "main")["ok"]
     assert main(["--repo", str(repo), "schema", "check", "--base", "main"]) == 0
     frozen = repo / f"domain/graph/frozen/v{HEAD_VERSION}/catalysis.yaml"

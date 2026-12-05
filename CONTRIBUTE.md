@@ -83,6 +83,10 @@ Work in this order and stop where I say stop.
 4. Check. Run `SCALE source check <folder> --derive-links` until it reports zero errors.
    Then run `SCALE review values <folder>/<slug>.graph.json --out <folder>/review-values.md`.
    For every FLAGGED value, re-read the source and either fix the record or explain in one line why it is right.
+   This is machine validation: it cannot see a value copied with its quote from the wrong table column. For the key
+   results the reviewer checks the original independently: `--template` writes a checks file; the reviewer fills in
+   the row, column, comparison basis and the value read there, and `--checks <file> --strict` reports each key value
+   `reviewed`, `rejected` or `held`.
    Then run `SCALE source digest <folder> --out <folder>/digest.md`.
 5. STOP. Show me digest.md (what was tested and under which conditions, whether SCALE already reports the same
    catalysts and reactions - "not found" means not in SCALE's graphs, not new - and the negative results), the

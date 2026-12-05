@@ -5,10 +5,11 @@
 // its own budget. A reader may instead give their own API key (Anthropic, OpenAI or OpenRouter): the page then calls that
 // provider's API itself (the key goes nowhere else) and runs the model's query plans here, by the same skill. Curating needs the service.
 // Search, query plans and descriptions run SCALE's own code in a worker (worker.js).
-import { readBundle, readBundleDocument, streamDocument } from "./bundle.js";
+import { readBundle, readBundleDocument, streamDocument, documentFits, notAnsweredHere, outOfMemory } from "./bundle.js";
 import { closedLevels, gate as egressGate, approve as egressApprove } from "./egress.js";
 import { addSource, labs, unsaved } from "./addsource.js";
 import { questionsFor, verifyQuestions } from "./questions.js";
+import { LocalScale, renderMenu as localMenu } from "./localscale.js";
 import { draw as drawChart, specFrom, choices, csvHeader, sha256Hex, digestCheck, splitFacets, targetOf, shown as shownValue } from "./analyze.js";
 const $ =(id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -53,7 +54,10 @@ worker.onmessage = (e) => {
   pending.delete(m.id);
   m.ok ? p.resolve(m.result) : p.reject(new Error(m.error));
 };
-const rpc = (msg) => new Promise((resolve, reject) => { const id = ++seq; pending.set(id, { resolve, reject }); worker.postMessage({ id, ...msg }); });
+const toWorker = (msg) => new Promise((resolve, reject) => { const id = ++seq; pending.set(id, { resolve, reject }); worker.postMessage({ id, ...msg }); });
+// SCALE on the reader's computer (localscale.js), when connected: a tool call on a document it serves goes there
+const local = new LocalScale({ storage: (() => { try { return localStorage; } catch { return null; } })() });
+const rpc = (msg) => local.route(msg, toWorker);
 const scale = (tool, args) => rpc({ op: "call", tool, args: { ...args, ...(tool === "describe" ? {} : { path: G.file }) } });
 const status = (t) => { $("status").textContent = t; };
 const ready = () => "Search, queries and answers run in this browser.";
@@ -1020,6 +1024,10 @@ async function openGraphFile(f) {
           bundle = { b, id, title, width: DRAW_DEFAULT, centre: null, from: 0, loaded: null, loading: !!b.document };
           await drawWindow({ centre: null, from: 0 });
           if (b.document) loadDocument(bundle);
+        } else if (b.document && !documentFits(b.document.size)) {   // drawn from its own graph, never answered here
+          const notAnswered = notAnsweredHere({ size: b.document.size, reason: "too_large" }, localScale());
+          await openOwn({ id, title, from: "", noDocument: true, notAnswered }, null, null, b.doc);
+          status(notAnswered);
         } else if (b.document) await openOwn({ id, title, from: "" }, (await readBundleDocument(f)).text);
         else await openOwn({ id, title, from: "", noDocument: true }, JSON.stringify(b.doc), null, b.doc);
       } else await openOwn({ id: `file-${base.replace(/\W+/g, "-")}`, title: base, from: "" }, await f.text());
@@ -1142,25 +1150,90 @@ function holdDocument(bd) {
   verifyExamples(G);
 }
 // The bundle's scale-catal document, into the page's SCALE worker a few MB at a time as the zip is read (never one text
-// here), its sha256 checked by the worker, each record's access kept for the egress gate.
+// here), its sha256 checked by the worker, each record's access kept for the egress gate; then read by SCALE and queried
+// once (the worker's load: ScaleToolkit.prepare), and only then said to be answered here. A document larger than the
+// page holds (documentFits, a measured limit) is not loaded; one SCALE cannot read or hold here is dropped. Either way
+// the status says so plainly, no question is offered and the reader is told how to have its questions answered.
 async function loadDocument(bd) {
+  if (await localDocument(bd)) return;
   const d = bd.b.document, file = `${bd.id}.scale.json`, t0 = performance.now();
+  const fail = (why) => {
+    bd.failed = notAnsweredHere({ size: d.size, ...why }, localScale(bd));
+    if (bundle === bd) { renderGraphs(); status(bd.failed); }
+  };
+  if (!documentFits(d.size)) { bd.loading = false; return fail({ reason: "too_large" }); }
   try {
     await rpc({ op: "open", name: file });
     const r = await streamDocument(d, (bytes) => rpc({ op: "append", name: file, bytes }), (t) => { if (bundle === bd) status(t); });
     await rpc({ op: "close", name: file, sha256: d.sha256 });
+    if (bundle === bd) status(`Reading the bundle's document (${Math.round(r.bytes / 1e6).toLocaleString()} MB) into SCALE here…`);
+    const held = await rpc({ op: "load", name: file });
+    if (held.error) return fail({ reason: held.reason, error: held.error });
     bd.loaded = { file, levels: closedLevels(r.access), records: r.nodes + r.links };
     holdDocument(bd);
     if (bundle === bd) {
       renderGraphs();
-      status(`The bundle's document (${bd.loaded.records.toLocaleString()} records, ${Math.round(r.bytes / 1e6).toLocaleString()} MB) is loaded into SCALE here in ${
+      status(`The bundle's document (${bd.loaded.records.toLocaleString()} records, ${Math.round(r.bytes / 1e6).toLocaleString()} MB) is read by SCALE here in ${
         ((performance.now() - t0) / 1000).toFixed(1)} s: questions are answered over the whole bundle.`);
     }
   } catch (err) {
-    bd.failed = err.message || String(err);
-    if (bundle === bd) status(`SCALE could not load the bundle's document, so questions are searched, not answered: ${bd.failed}`);
+    fail({ reason: outOfMemory(err.message) ? "memory" : "", error: err.message || String(err) });
   } finally { bd.loading = false; }
 }
+// SCALE on the reader's computer (localscale.js), when connected and serving the bundle's document (its sha256 the one
+// bundle.json names): the document is not loaded here, and every tool call on it runs there. A server serving another
+// document is refused, said, and nothing is loaded here either; one that does not answer leaves the page to load it.
+async function localDocument(bd) {
+  if (!local.base) return false;
+  const file = `${bd.id}.scale.json`;
+  try {
+    await local.connect(local.base);                // what it serves now
+    const s = local.serving(bd.b.document.sha256);
+    local.bind(file, s);
+    Object.assign(bd, { loaded: { file, levels: closedLevels(s.access), records: s.nodes + s.links, local: local.base }, loading: false, failed: "" });
+    holdDocument(bd);
+    if (bundle === bd) { renderGraphs(); status(localReady(s)); }
+    return true;
+  } catch (err) {
+    if (!err.mismatch) { if (bundle === bd) status(err.message); return false; }
+    Object.assign(bd, { failed: err.message, loading: false });
+    if (bundle === bd) status(err.message);
+    return true;
+  }
+}
+// A graph opened whole: answered there when the server serves this very file (its sha256), else in this browser.
+async function localGraph(g, text) {
+  if (!local.base) return false;
+  const h = g.sha || await sha256(text);
+  g.sha = h;
+  try {
+    await local.connect(local.base);
+    const s = local.serving(h);
+    local.bind(g.file, s);
+    g.loaded = true; g.local = true;
+    if (G === g) { renderGraphs(); syncAnalyze(); status(localReady(s)); }
+    verifyExamples(g);
+    return true;
+  } catch (err) {
+    status(`${err.message} It is loaded into SCALE in this browser instead.`);
+    return false;
+  }
+}
+const localReady = (s) => `Questions are answered by SCALE on this computer (${local.base}) over the whole document (${(s.nodes + s.links).toLocaleString()} records).`;
+// Connected, disconnected or reconnected (the menu): the open graph is bound to the server, or back to this browser.
+function localChanged() {
+  if (bundle && G?.entry.id === bundle.id && bundle.b.document) {
+    if (local.base) localDocument(bundle);
+    else if (bundle.loaded?.local) { Object.assign(bundle, { loaded: null, loading: true, failed: "" }); G.loaded = false; loadDocument(bundle); }
+  } else if (G && G.doc && !G.entry.windowed && G.entry.id !== bundle?.id) {
+    const g = G, text = JSON.stringify(g.doc);
+    if (local.base) localGraph(g, g.sha ? "" : text);
+    else if (g.local) { g.local = false; g.loaded = false; rpc({ op: "put", name: g.file, text }).then(() => { g.loaded = true; status(ready()); }); }
+  }
+}
+// Where the page offers to answer a document it cannot hold: through SCALE on the reader's computer (Local SCALE,
+// localscale.js), unless the page is already connected to one.
+function localScale(_bd) { return local.base ? "" : LOCAL_OFFER; }
 function windowRows(e) {
   if (!e.windowed || bundle?.id !== e.id || !bundle.drawn) return [];
   const { b, drawn: w, width } = bundle, span = w.years ? ` · ${w.years[0] === w.years[1] ? w.years[0] : `${w.years[0]}–${w.years[1]}`}` : "";
@@ -1198,12 +1271,14 @@ function wireWindow() {
 function noModelNote() {
   if (!G || !(ownKey || (SERVICE && token))) return "";
   const say = (t) => `<p class="gx-card-warn">${t}</p>`;
+  if (G.entry.notAnswered) return say(`No model was asked. ${esc(G.entry.notAnswered)}`);
   if (G.entry.noDocument) return say(`No model was asked: this bundle ships no scale-catal document, only the format's display
     graph, which SCALE's query plans do not read soundly, so these are search matches. To have its questions answered, export
     it with its document: <code>scale graph export GRAPH --to kg-bundle --with-document --out DIR --bundle-id ID</code>, and open
     that bundle.`);
   if (G.entry.windowed && bundle?.loading) return say("No model was asked yet: the bundle's document is still loading into SCALE here (the status line says how far). Ask again once it has loaded.");
-  if (G.entry.windowed && bundle?.failed) return say(`No model was asked: the bundle's document could not be loaded into SCALE here (${esc(bundle.failed)}).`);
+  if (G.entry.windowed && bundle?.failed) return say(`No model was asked. ${esc(bundle.failed)}`);
+  if (G.failed) return say(`No model was asked. ${esc(G.failed)}`);
   if (G.entry.windowed && G.loaded && !ownKey) return say("The service answers a graph opened whole; a bundle drawn a window at a time is answered in this page, with your own API key.");
   return "";
 }
@@ -1537,11 +1612,19 @@ async function openGraph(entry, text, doc = null) {
   draw();
   const g = G;
   if (!text) return;                                // a bundle drawn around a source: the bundle searches itself
+  if (await localGraph(g, text)) return;            // answered by SCALE on the reader's computer
   sha256(text).then((h) => { if (G && G.entry === entry) { G.sha = h; renderGraphs(); } });
   syncAnalyze();
-  await rpc({ op: "put", name: G.file, text }).then(() => { g.loaded = true; syncAnalyze(); verifyExamples(g); })
-    .catch((err) => status(`SCALE could not load the graph: ${err.message}`));
-  if (G !== g) return;
+  // stored, then read by SCALE and queried once (the worker's load): only then is it answered here; one SCALE cannot
+  // read or hold is said so, and no question is offered for it
+  const cannot = (why) => { g.failed = notAnsweredHere({ what: "this graph", ...why }, localScale()); if (G === g) status(g.failed); };
+  await rpc({ op: "put", name: G.file, text }).then(() => rpc({ op: "load", name: g.file }))
+    .then((held) => {
+      if (held.error) return cannot({ reason: held.reason, error: held.error });
+      g.loaded = true; syncAnalyze(); verifyExamples(g);
+    })
+    .catch((err) => cannot({ reason: outOfMemory(err.message) ? "memory" : "", error: err.message }));
+  if (G !== g || g.failed) return;
   status(ready());
   if (!$("analyze").hidden) renderAnalyze();       // Analyze, open, reads the graph now loaded
   warm(g);
@@ -2670,6 +2753,7 @@ async function askOwnKey(question, depth = depthAt().id) {
     `${stop.name} · ${use.calls} model call${use.calls === 1 ? "" : "s"} (at most ${out.max_model_calls}); ${accountLine(use)}`);
   } catch (err) {
     if (G !== g) return;
+    if (outOfMemory(err.message)) return card("Answer", `<p class="gx-card-warn">${esc(answerOutOfMemory())}</p>`);
     const next = nextDepth(depth, question);
     card("Answer", `<p class="gx-card-warn">${esc(err.message || err)}</p>
       ${next ? `<button type="button" class="gx-btn gx-btn-tiny" id="answer-next" title="${esc(next.tip)}">Try ${esc(next.name)}</button>` : ""}`);
@@ -2725,8 +2809,13 @@ async function askDeep(question) {
     const stopped = r.stopped === "finished early, on request" ? ANSWERED_EARLY : r.stopped;
     answerCard({ answer: r.text, plans, stopped, seen, charts }, `Deep · ${r.calls} model call${r.calls === 1 ? "" : "s"}; ${accountLine(r)}`);
   } catch (err) {
-    if (G === g) card("Answer", `<p class="gx-card-warn">${esc(err.message || err)}</p>`);
+    if (G === g) card("Answer", `<p class="gx-card-warn">${esc(outOfMemory(err.message) ? answerOutOfMemory() : err.message || err)}</p>`);
   }
+}
+// An answer SCALE in the page ran out of memory for (its evidence index, a plan's rows): said plainly, with how to
+// have the question answered over the whole document, never the worker's traceback.
+function answerOutOfMemory() {
+  return notAnsweredHere({ reason: "memory", what: G?.entry.windowed ? "the bundle's document" : "this graph" }, localScale(bundle));
 }
 const ANSWERED_EARLY = "you asked for the answer before the model had finished; it answered from the rows returned so far";
 function renderOwnKey() {
@@ -3321,13 +3410,29 @@ function renderFileBuilder(body, id) {
 const madeQuestions = new WeakMap();          // per graph document: the made questions its plans verified
 function examplesOf() {
   const B = G.base || G;
+  if (B.failed || B.entry.notAnswered || (B.entry.windowed && bundle?.failed)) return [];   // SCALE does not answer it here: nothing to try
   return questionsFor(B.entry, madeQuestions.get(B.doc) || []);
 }
 async function verifyExamples(g) {
   if (!g.loaded || g.entry.noDocument || madeQuestions.has(g.doc)) return;
   madeQuestions.set(g.doc, []);                // verified once per document, the same each time
   const file = g.file;
-  const verified = await verifyQuestions(g.doc, (plan) => rpc({ op: "call", tool: "query", args: { plan, view: "summary", path: file } }));
+  let verified;
+  try {
+    // a plan the worker fails on is that question's error (left out); SCALE out of memory is the graph's (thrown on)
+    verified = await verifyQuestions(g.doc, (plan) => rpc({ op: "call", tool: "query", args: { plan, view: "summary", path: file } })
+      .catch((err) => { if (outOfMemory(err.message)) throw err; return { error: err.message }; }));
+  } catch (err) {                              // SCALE could not run the plans: none is offered, and the page says why
+    const why = { reason: outOfMemory(err.message) ? "memory" : "", error: err.message || String(err) };
+    if (g.entry.windowed && bundle?.loaded?.file === file) {
+      bundle.failed = notAnsweredHere({ size: bundle.b.document?.size, ...why }, localScale(bundle));
+      bundle.loaded = null;
+    }
+    g.failed = g.entry.windowed && bundle?.failed ? bundle.failed : notAnsweredHere({ what: "this graph", ...why }, localScale());
+    g.loaded = false;
+    if (G === g) { renderGraphs(); status(g.failed); }
+    return;
+  }
   madeQuestions.set(g.doc, verified);
   if (G === g && document.activeElement === $("search-input")) showExamples();
 }
@@ -3382,7 +3487,7 @@ $("search-form").onsubmit = (e) => {
 };
 $("labels-btn").onclick = () => { S.linkLabels = linkLabelsShown() ? "off" : "on"; draw(); };
 $("unhide-btn").onclick = () => { S.hidden.clear(); draw(); };
-const menus = [[$("layout-btn"), $("layout-menu")], [$("export-btn"), $("export-menu")], [$("account-btn"), $("account-menu")], [$("ownkey-btn"), $("ownkey-menu")]];
+const menus = [[$("layout-btn"), $("layout-menu")], [$("export-btn"), $("export-menu")], [$("account-btn"), $("account-menu")], [$("ownkey-btn"), $("ownkey-menu")], [$("local-btn"), $("local-menu")]];
 for (const [btn, box] of menus) btn.onclick = (e) => { e.stopPropagation(); for (const [, b] of menus) if (b !== box) b.hidden = true; box.hidden = !box.hidden; btn.setAttribute("aria-expanded", String(!box.hidden)); };
 document.addEventListener("click", () => { for (const [, b] of menus) b.hidden = true; });
 $("account-btn").onclick = (e) => {
@@ -3399,6 +3504,23 @@ $("ownkey-btn").onclick = (e) => {
 };
 $("ownkey-menu").onclick = (e) => e.stopPropagation();
 renderOwnKey();
+// Local SCALE (localscale.js): the menu beside the key; a saved address is reconnected on load
+const LOCAL_OFFER = "Too large for this browser? Run SCALE on your computer and connect to it (Local SCALE, at the top): it answers over the whole document.";
+function renderLocal() {
+  $("local-label").textContent = local.base ? `Local SCALE: ${local.base.replace(/^https?:\/\//, "")}` : "Local SCALE";
+  $("local-btn").classList.toggle("gx-ownkey-btn-set", !!local.base);
+}
+const localEnv = { esc, changed: () => { renderLocal(); localChanged(); } };
+$("local-btn").onclick = (e) => {
+  e.stopPropagation();
+  for (const [, b] of menus) if (b !== $("local-menu")) b.hidden = true;
+  const box = $("local-menu");
+  if (box.hidden) { localMenu(box, local, localEnv); box.hidden = false; $("local-btn").setAttribute("aria-expanded", "true"); $("local-url").focus(); }
+  else { box.hidden = true; $("local-btn").setAttribute("aria-expanded", "false"); }
+};
+$("local-menu").onclick = (e) => e.stopPropagation();
+if (local.saved) local.connect(local.saved).then(localEnv.changed, () => renderLocal());
+renderLocal();
 $("layout-menu").querySelectorAll("[data-layout]").forEach((b) => (b.onclick = () => {
   S.layout = b.dataset.layout;
   $("layout-label").textContent = { force: "Force", hierarchical: "Hierarchical", radial: "Radial" }[S.layout];

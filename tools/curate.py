@@ -49,7 +49,7 @@ from pathlib import Path
 from typing import Callable
 
 from . import __version__, layout, pgraph, rights
-from .util import ScaleError, dump_yaml, find_repo_root, load_doc, write_canonical
+from .util import ScaleError, dump_yaml, find_repo_root, load_doc, load_yaml, write_canonical
 
 CROSSREF = "https://api.crossref.org/works/"
 UNPAYWALL = "https://api.unpaywall.org/v2/"
@@ -237,7 +237,6 @@ def start(out: Path, doi: str | None = None, pdf: Path | None = None, text: Path
         refuse_framework(out, "a curation folder of project data")
     if policy_file is not None:
         from .audience import audience_problems, parse_policy
-        from .util import load_yaml
         probe = {"graph": {"stewardship": header_st}, "nodes": [], "links": []}
         problems = audience_problems(probe, out.name, parse_policy(load_yaml(policy_file), str(policy_file))["readers"])
         if problems:
@@ -420,7 +419,8 @@ def finish(d: Path, public: bool = False, bundle: bool = False, title: str | Non
         bdir = d / "bundle" / f"{bid}_v1.0.0"
         if bdir.exists():
             shutil.rmtree(bdir)
-        m = kgbundle.export(doc, spec, bdir, bid, "1.0.0", title=title)
+        # the bundle ships the scale-catal document too (queries read it, not the format's display graph)
+        m = kgbundle.export(doc, spec, bdir, bid, "1.0.0", title=title, document=load_yaml(d / "rights.yaml") or {})
         kgbundle.seal(bdir)
         out["bundle"] = {"folder": str(bdir.relative_to(d)), "title": m["topic"], "counts": m["counts"]}
     return out

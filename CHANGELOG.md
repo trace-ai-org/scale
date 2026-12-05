@@ -2,12 +2,13 @@
 
 ## Unreleased
 
-- **Queries and searches over MCP, HTTP and `scale call` answer in the compact model view by default (tools; no
-  schema change).** A call on one graph that names no `view` now returns the model view (each evidence item and source
-  once, rows in pages) instead of the full result, which repeated them for every row; `view: "full"` still returns the
-  full result and expanding the model view restores it exactly. A call across graphs and the Python `ScaleToolkit`
-  default (`compact=False`) are unchanged. A test on the methanol example's 58-row query fixture measures characters,
-  not tokens.
+- **Every kg-bundle ships its scale-catal document; a query reads a link without props (tools; no schema change).**
+  A bundle made without `--with-document` carried only the format's display graph (values in one unit, intervals and
+  notes left out, ids of its own), which SCALE's query plans do not read soundly, so the graph explorer could not answer
+  over it. `scale graph export --to kg-bundle` and `scale source finish --bundle` now always ship the document under
+  `scale/` with the rights of the sources it quotes; quotes beyond a source's cap stop the export (cap them first), never
+  a bundle without its document, and `--with-document` is kept for scripts and changes nothing. A query plan with
+  evidence stopped on a link that leaves out `props`, which validation accepts; it is now read as empty.
 - **Pull requests open with what changes for a scientist and how to check it (agent instructions; no schema
   change).** A reviewer asked to learn from a pull request's first paragraph what changes for a scientist using SCALE
   and how to check it. `AGENTS.md` now says how agents write that paragraph (a review sub-agent drafts it from the diff

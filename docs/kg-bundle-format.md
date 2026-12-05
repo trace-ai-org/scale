@@ -16,7 +16,7 @@ lossless original; a bundle is an export of it.
 ├── kg/
 │   ├── schema.json    the bundle schema: node and edge types, typed properties, `extends` naming scale-catal
 │   └── graph.json     the graph, node-link JSON
-└── scale/             with --with-document only: the scale-catal document, lossless, for SCALE
+└── scale/             the scale-catal document, lossless, which SCALE queries and answers read
     ├── graph.json     the document the bundle is made of, as the bundle's audience sees it (canonical JSON)
     └── rights.yaml    the rights of the sources it quotes
 ```
@@ -83,7 +83,7 @@ record at a time, so a graph larger than the browser holds as one text still ope
 drawn a window at a time, as many records as the reader sets, its sources by year or around a source; the windows one
 after the other cover the whole graph, and its search covers every record.
 
-**Asking it questions.** A bundle is answered over the scale-catal document it ships (`--with-document`), never over
+**Asking it questions.** A bundle is answered over the scale-catal document it ships, never over
 the format's graph, a display form SCALE's query plans do not read soundly (values in one unit per property, some kept
 only as text, ids of its own). A small bundle opens as its document. A windowed one is drawn from its own graph while
 its document is loaded into the page's SCALE worker a few MB at a time as the zip is read, never as one text in the page,
@@ -91,8 +91,51 @@ its sha256 checked by the worker against `bundle.json`; from then on a question,
 model over the whole document, as it does for a graph opened whole, and an answer's citations (scale-catal ids, the
 bundle's `scale_id`) open their records, drawn around their source when outside the window. A bundle without its
 document is drawn and searched only: the card says no model was asked and how to export the bundle with its document.
-SCALE in the browser (Pyodide, a 32-bit WebAssembly heap of at most 4 GB) holds the document parsed, which takes
-several times its size in memory, so a document of a few hundred MB is about the most a page can answer over.
+The page says a document is answered over only once SCALE has read it and run a first query on it (the worker's
+`load`, `ScaleToolkit.prepare`), never once its bytes are stored; a document it cannot read or hold is dropped, and the
+status line and any answer card say so, offer no question and tell the reader to ask on their own machine
+(`uvx scale-catal ask scale/graph.json "…"`, or `scale graph query`).
+
+**How large a document the page answers over.** SCALE in the browser runs in Pyodide, whose WebAssembly memory stops at
+2 GiB for everything. A document is read a few MB at a time and parsed an element at a time, its recurring keys and
+short strings kept once (`scale.util.load_json`), its digest hashed a piece at a time and its evidence index built a
+block at a time, so neither its whole text nor its whole float matrix ever exists; every query result is byte for byte
+what the whole-text reading gave (`tools/tests/test_lean_loading.py`). Measured in headless Chromium (Pyodide 0.26),
+reading a document and answering a first query takes about 1.5 to 1.6 bytes of that memory for each byte of the
+document, and a model's first question, which builds the evidence index, about 2.4 to 3 bytes (before, a document of
+about 150 MB already failed: its text, four bytes a character once it holds one character beyond the Basic Multilingual
+Plane, did not fit beside its bytes and its parsed records). Synthetic documents (a public graph tiled, about half of it evidence) read and queried up to 1,278 MB (2,023 MiB) and
+failed at 1,433 MB, with a plain error; with the evidence index they answered at 400 MB (1,209 MiB) and 585 MB
+(1,519 MiB) and ran out at 785 MB. The page therefore loads a document of at most **600 MB** (`DOCUMENT_MAX_BYTES` in `site/bundle.js`); a larger
+one is not loaded, and the status says it is larger than the page answers over. The first evidence search of a large
+document takes a minute or more in the page (its index is built then).
+
+**Local SCALE, for a document too large for the browser.** The reader runs SCALE on their own computer with the
+bundle (or the document itself) and connects the page to it with *Local SCALE*, beside the API key:
+
+```bash
+uvx scale-catal serve --graph my-graph_v1.0.0.zip         # or a scale-catal document; --graph repeats; --port 8765
+```
+
+`scale serve --graph` extracts the document a bundle ships (into the working directory's `.cache/served/`, checked
+against the sha256 `bundle.json` names), loads it once natively, indexes its evidence (so the first search is not
+the slow one) and prints its sha256. The page then draws windows from
+the bundle as before, loads nothing into its worker, and sends every tool call on the document (each question's plans,
+the checks of the questions it offers, statistics, Analyze) to the server at `http://127.0.0.1:<port>`: the same tools
+with the same arguments, giving the same results as the worker, over the whole document. The page uses a server only
+for the document it opened: the server's sha256 must be the one `bundle.json` states (for a graph opened whole, the
+file's own); a server serving another document is refused, and the page says which it serves. The page keeps its
+egress gate: what it sends to a model is gated by the access levels of the document's header and records, which the
+server reports. Only addresses on the reader's computer are accepted (`127.0.0.1`, `localhost`, `[::1]`).
+
+The server answers a browser page only from the published explorer, a page on the computer's own loopback (a site
+built with `scale site build` and served locally) or an origin named with `--allow-origin` (CORS for that origin
+alone, never `*`, no credentials); such a page may run only the explorer's reading tools, and only on the documents
+served with `--graph`, by name; and a server on the loopback answers only requests addressed to `127.0.0.1` or
+`localhost`, so that no web page reaches it through a name of its own. Requests that do not come from a browser page
+are answered as `scale serve` always answers them, under its egress gate (docs/private-data.md). A browser may ask the
+reader once whether the page may reach a service on their computer; Safari does not let a secure page call
+`http://127.0.0.1`, so use Chrome, Edge or Firefox, or serve the built site locally.
 
 The mapping from scale-catal to the bundle (ids, units, evidence, statements, access) is described in the module
 docstring of `tools/kgbundle.py`, and the export skill (`skills/export-graph/SKILL.md`) says when to choose
@@ -101,11 +144,12 @@ a bundle over the native document.
 ## A bundle that carries its scale-catal document
 
 The format's graph is a display form: values are converted to one unit per property, intervals, notes and passages are
-left out, and ids are the bundle's own. A SCALE reader that must keep everything (a private graph, catal-commons)
-needs the document itself, so `--with-document` ships it beside the format's graph:
+left out, and ids are the bundle's own. Queries and answers, and a SCALE reader that must keep everything (a private
+graph, catal-commons), need the document itself, so every bundle ships it beside the format's graph (`--with-document`,
+which earlier exports needed, is kept for scripts and changes nothing):
 
 ```bash
-scale graph export G --to kg-bundle --public --with-document --out DIR --bundle-id ID --version 1.0.0
+scale graph export G --to kg-bundle --public --out DIR --bundle-id ID --version 1.0.0
 ```
 
 `scale/graph.json` is the scale-catal document the bundle was made of, filtered for the bundle's audience (as the
@@ -129,4 +173,4 @@ rehydrate`).
 
 | bundle | version | graph | edges | notes |
 |---|---|---|---:|---|
-| — | — | — | — | None is kept in the repository. The full methanol graph is `graphs/methanol-synthesis-pre1966/`, with no quoted text of a source in copyright. `scale graph export graphs/methanol-synthesis-pre1966 --to kg-bundle --public --with-document --bundle-id methanol-synthesis-pre1966 --out methanol-synthesis-pre1966_v1.0.0` makes one of it that seeds catal-commons through the graph explorer (above), zipped with the folder at its top. |
+| — | — | — | — | None is kept in the repository. The full methanol graph is `graphs/methanol-synthesis-pre1966/`, with no quoted text of a source in copyright. `scale graph export graphs/methanol-synthesis-pre1966 --to kg-bundle --public --bundle-id methanol-synthesis-pre1966 --out methanol-synthesis-pre1966_v1.0.0` makes one of it that seeds catal-commons through the graph explorer (above), zipped with the folder at its top. |
