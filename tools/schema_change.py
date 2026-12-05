@@ -21,7 +21,7 @@ is checked here, against the base the pull request merges into (``origin/main`` 
   version's digest;
 * **documents written for the change pin it.** A fixture or example document the branch adds pins the new version,
   not the base;
-* **a CHANGELOG line.**
+* **a changelog entry** (a fragment under ``changelog.d/``).
 
 ``scale schema bump`` writes the frozen copy, the versions, the step, the digest row and the new documents' pins; the
 rest is the change itself.
@@ -473,7 +473,7 @@ def bump(repo: Path, base: str = DEFAULT_BASE, note: str | None = None) -> dict:
             "frozen": [p.relative_to(repo).as_posix() for p in (frozen_kernel, frozen_man, frozen_dir)],
             "step": f"{ver} -> {new}", "repinned": repinned,
             "next": ("register the rewrite rule in tools/pgraph_migrate.py STEP_RULES (a breaking change), "
-                     if c["tier"] == 3 else "") + "add tests for what was added, and a CHANGELOG line"}
+                     if c["tier"] == 3 else "") + "add tests for what was added, and a changelog fragment"}
 
 
 # ------------------------------------------------------------------------------------------ check
@@ -581,9 +581,25 @@ def check(repo: Path, base: str = DEFAULT_BASE) -> dict:
     for rel in _documents_pinning(repo, added_documents(repo, c["merge_base"]), ver):
         problems.append(f"{rel} is added by this change but pins {ver}; documents written for it pin "
                         f"{c['head_version']}")
-    if (repo / "CHANGELOG.md").read_bytes() == _git(repo, "show", f"{c['merge_base']}:CHANGELOG.md"):
-        problems.append("the schema changes but CHANGELOG.md does not (add a line under Unreleased)")
+    if not _changelog_entry(repo, c["merge_base"]):
+        problems.append("the schema changes but no changelog entry says so (add a fragment under changelog.d/, "
+                        "changelog.d/README.md)")
     return {**c, "problems": problems, "follow_ups": stale_bundles(repo, c["head_version"]), "ok": not problems}
+
+
+def _changelog_entry(repo: Path, base: str) -> bool:
+    """Whether the branch adds a changelog entry: a fragment under changelog.d/ new or changed since ``base``, or an
+    edit to CHANGELOG.md itself (a release's preparation, or a branch from before the fragments)."""
+    from . import changelog
+    if (repo / changelog.CHANGELOG).read_bytes() != _git(repo, "show", f"{base}:{changelog.CHANGELOG}"):
+        return True
+    for p in changelog.fragments(repo):
+        try:
+            if p.read_bytes() != _git(repo, "show", f"{base}:{changelog.FOLDER}/{p.name}"):
+                return True
+        except ScaleError:                                       # not in the base: a new fragment
+            return True
+    return False
 
 
 BUNDLE_ROOTS = ("examples", "domain/examples", "core/examples")

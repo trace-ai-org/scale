@@ -2018,7 +2018,7 @@ def _run(doc: dict, spec: dict, plan: dict, evidence_index=None, graph: Graph | 
         """The evidence a pattern's match adds to its row, as a row would cite it: the links it followed, the records it
         bound (shared kinds aside) without the items only entries it did not bind cite, and the items the entries it
         bound cite."""
-        items = [(lid, ev) for lid in w["_links"][len(outer["_links"]):] for ev in link_by_id[lid]["props"].get("evidence") or []]
+        items = [(lid, ev) for lid in w["_links"][len(outer["_links"]):] for ev in (link_by_id[lid].get("props") or {}).get("evidence") or []]
         new_entries = {k: e for k, e in w["_entries"].items() if k not in outer["_entries"] and w.get(k) is not None}
         for var, nid in w.items():
             if var.startswith("_") or var in new_entries or not isinstance(nid, str) or outer.get(var) == nid:
@@ -2468,7 +2468,7 @@ def _run(doc: dict, spec: dict, plan: dict, evidence_index=None, graph: Graph | 
         if "_ev" not in row:
             out = cited(row)
             for lid in row["_links"]:
-                for i, ev in enumerate(link_by_id[lid]["props"].get("evidence") or []):
+                for i, ev in enumerate((link_by_id[lid].get("props") or {}).get("evidence") or []):
                     out.append({"var": link_by_id[lid]["type"], "record": lid, "evidence": i, **ev, "source_year": g.year.get(ev.get("source"))})
             row["_ev"] = [labelled(x) for x in out]
         return row["_ev"]

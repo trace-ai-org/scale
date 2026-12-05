@@ -18,9 +18,9 @@ allowed-tools:
   - Bash(scale graph migrate:*)
   - Bash(scale domains cq:*)   # the competency questions
   - Bash(scale check:*)   # --fast
-  # write access to the schema files, fixtures, examples, tests and CHANGELOG; never to releases/ or by hand to frozen schema versions
+  # write access to the schema files, fixtures, examples, tests and changelog.d/; never to releases/ or by hand to frozen schema versions
 outputs:
-  - "one pull request: the schema edit, a fixture that uses what is added (and a counterexample), the frozen base version, the raised version, the migration step (and rule, if breaking), a CHANGELOG line"
+  - "one pull request: the schema edit, a fixture that uses what is added (and a counterexample), the frozen base version, the raised version, the migration step (and rule, if breaking), a changelog fragment"
 validation:
   - "`scale schema check --base origin/main` and `scale check --fast` pass"
   - Fixtures include at least one counterexample that fails for a stated reason
@@ -70,7 +70,7 @@ other: it edits the schema files directly, and CI checks that it carries what it
    README.md's table (the base marked frozen) and pins the fixture documents the branch adds to the new version.
    Run it once, after the edit. A breaking change also needs its rewrite rule
    (`STEP_RULES[<base version>]`), so that `scale kg update` can move documents.
-6. **Check.** Add a line under `## Unreleased` in `CHANGELOG.md`, then run `scale schema check --base origin/main`
+6. **Check.** Add the changelog entry as a fragment, `changelog.d/<branch>.md` ([changelog.d/README.md](../../changelog.d/README.md)), then run `scale schema check --base origin/main`
    and `scale check --fast` until both pass.
 7. **Open the pull request** (an agent opens it under its own GitHub identity, never a person's). Its description
    names the gaps or request it answers, the themes and their decisions, the existing concepts considered, the

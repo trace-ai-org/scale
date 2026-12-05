@@ -37,8 +37,9 @@ Part affected (the catalysis domain or the science kernel):
 - [ ] `uv run --extra dev scale check` passes (or `scale check` in your environment)
 - [ ] `scale ci spec-changes --base origin/main` passes
 - [ ] A schema change raises the version with `scale schema bump --base origin/main` (breaking: the second number; additive: the third) and passes `scale schema check --base origin/main`
-- [ ] Schema changes: `maturity: provisional` for new concepts, a fixture and a counterexample, a migration rule if breaking, the competency questions that change updated, the existing concepts considered, a CHANGELOG line
+- [ ] Schema changes: `maturity: provisional` for new concepts, a fixture and a counterexample, a migration rule if breaking, the competency questions that change updated, the existing concepts considered, a changelog fragment
 - [ ] New behaviour has tests; `docs/implementation-status.yaml` is updated
+- [ ] The changelog entry is a fragment of its own under `changelog.d/`, not an edit to `CHANGELOG.md`
 - [ ] Curated evidence uses short excerpts only, within the copyright cap of the folder's `rights.yaml`; every committed document states `access: public` (project data not cleared for publication is never committed)
 - [ ] No file inside an existing release directory (`releases/<id>/`) is modified, deleted or added, and no existing frozen file under `core/graph/frozen/` or `domain/graph/frozen/` is modified or deleted (`scale schema bump` only adds them)
 

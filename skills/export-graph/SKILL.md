@@ -72,9 +72,10 @@ lost.
      `tools/kgbundle.py` lists them). A platform names the imported graph after the bundle's title:
      give it with `--title` (a short name, at most 40 characters), or let it default to the graph's
      `title` when that is short; a longer title is cut to its leading words, and the export says so.
-   - **kg-bundle with its document** — add `--with-document` when a SCALE reader receives it too (the graph
-     explorer's *Add a source*, and from there catal-commons): the bundle then ships the scale-catal document under
-     `scale/` with the rights of the sources it quotes, lossless and within the caps (docs/kg-bundle-format.md).
+   - **Every kg-bundle carries its document** — the bundle ships the scale-catal document under `scale/` with the
+     rights of the sources it quotes, lossless and within the caps (docs/kg-bundle-format.md), which queries, answers
+     and the graph explorer's *Add a source* read. Quotes beyond a source's cap stop the export: cap them first
+     (`scale evidence cap`), never ship a bundle without its document. `--with-document` is kept and changes nothing.
 5. **Ship texts only under a stated licence:** `--text <publication id>=<file>:<licence>` for a source
    whose licence allows redistribution (a US patent, an open licence), never a text you may only quote.
 6. **Seal and link the release.** The export writes SHA256SUMS. A later release names its predecessor

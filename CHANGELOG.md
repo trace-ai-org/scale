@@ -2,14 +2,13 @@
 
 ## Unreleased
 
-- **A person's check of key values against the original, apart from machine validation (tools; no schema change).**
-  `scale review values` checks a value only against the quotes of its own record, so a value and quote copied together
-  from the wrong table column pass. `--checks FILE` (a reviewer's entries: record, property path, reviewer, date, the
-  original's row, column and comparison basis, the value read there), `--key PATTERN` (which values are key) and
-  `--template FILE` (a blank checks file) add a separate scientific-review report: a value is `reviewed` only when a
-  complete check by a person agrees with the record, `rejected` when it disagrees, `held` otherwise (no check, an
-  incomplete one, or a machine flag); a machine `ok` only makes a value eligible. With `--strict`, any key value not
-  reviewed exits 1. Without these options nothing changes.
+- **Every kg-bundle ships its scale-catal document; a query reads a link without props (tools; no schema change).**
+  A bundle made without `--with-document` carried only the format's display graph (values in one unit, intervals and
+  notes left out, ids of its own), which SCALE's query plans do not read soundly, so the graph explorer could not answer
+  over it. `scale graph export --to kg-bundle` and `scale source finish --bundle` now always ship the document under
+  `scale/` with the rights of the sources it quotes; quotes beyond a source's cap stop the export (cap them first), never
+  a bundle without its document, and `--with-document` is kept for scripts and changes nothing. A query plan with
+  evidence stopped on a link that leaves out `props`, which validation accepts; it is now read as empty.
 - **Pull requests open with what changes for a scientist and how to check it (agent instructions; no schema
   change).** A reviewer asked to learn from a pull request's first paragraph what changes for a scientist using SCALE
   and how to check it. `AGENTS.md` now says how agents write that paragraph (a review sub-agent drafts it from the diff

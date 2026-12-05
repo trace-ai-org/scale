@@ -899,6 +899,34 @@ class ScaleToolkit:
                 self._loaded.pop(next(iter(self._loaded)))
         return hit
 
+    # The plan prepare runs: the least a query does (the schema, the query Graph, the digest, the access and the sources'
+    # statuses every answer reads), on any document.
+    PREPARE_PLAN = {"match": {"label": "Source", "as": "source"}, "return": ["source.title"], "limit": 1}
+
+    def prepare(self, path: str, domain: str | None = None) -> dict:
+        """Read the document at ``path`` and run a first query on it, as the first question would, so that a caller
+        (the explorer's page) knows at once whether SCALE holds it and can answer over it: ``{nodes, links,
+        schema_version}``; one that cannot be read, or not with the memory at hand, is ``{error, reason}`` (reason
+        ``memory`` or ``unreadable``) and is not kept."""
+        import gc
+        p = str(self._path(path).resolve())
+        try:
+            hit = self._load(path)
+            doc = hit["doc"]
+            if not isinstance(doc, dict) or not isinstance(doc.get("nodes"), list) or not isinstance(doc.get("links"), list):
+                raise ScaleError("not a scale-catal document (node-link JSON with nodes and links)")
+            self._run_query(dict(self.PREPARE_PLAN), None, path, domain)
+            return {"nodes": len(doc["nodes"]), "links": len(doc["links"]),
+                    "schema_version": (doc.get("graph") or {}).get("schema_version")}
+        except MemoryError:
+            hit = doc = None
+            self._loaded.pop(p, None)
+            gc.collect()
+            return {"error": "the document is too large for the memory SCALE has here", "reason": "memory"}
+        except (ScaleError, OSError, ValueError, KeyError, TypeError) as exc:
+            self._loaded.pop(p, None)
+            return {"error": str(exc) or type(exc).__name__, "reason": "unreadable"}
+
     def _manifest(self, domain: str | None, doc: dict | None = None) -> Path:
         """The schema manifest: the catalysis domain's (by its name, or by default), or the kernel alone for ``core``."""
         from . import pgraph

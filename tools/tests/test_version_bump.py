@@ -103,7 +103,7 @@ def test_a_version_bump_keeps_the_tests_green(tmp_path):
     assert out["version"] == to and out["step"] == f"{HEAD_VERSION} -> {to}"
     res = check(repo, "main")
     assert {p.split(" is added")[0] for p in res["problems"] if "is added" in p} == {"node BumpProbe"}
-    assert any("CHANGELOG" in p for p in res["problems"])
+    assert any("changelog" in p for p in res["problems"])
     _fixture(repo, to)
     changelog = repo / "CHANGELOG.md"
     changelog.write_text(changelog.read_text().replace("## Unreleased\n", "## Unreleased\n\n- Synthetic probe (test).\n", 1))
