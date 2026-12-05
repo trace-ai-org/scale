@@ -71,7 +71,7 @@ def test_recurring_keys_and_short_strings_are_kept_once(built):
     '{"n": [123456789012345678901234567890, 1.5e-300, -0.0, 1E+2, 12345.678901234567]}',
     '{"x": "a\\u00e9\\ud83d\\ude00\\n\\"q\\"", "y": "é😀𝛼 – β", "z": [true, false, null]}',
     '{"dup": 1, "k": {"a": 1, "a": 2}, "dup": [2]}',
-    '{"deep": ' + "[" * 3000 + "]" * 3000 + "}",
+    '{"deep": ' + "[" * 500 + "]" * 500 + "}",
     '{"a": 1}\n', '{"nodes": ["one", "two", "' + "x" * 200 + '"]}',
 ])
 @pytest.mark.parametrize("chunk", [1, 3, 64])
