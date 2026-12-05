@@ -958,6 +958,25 @@ def cmd_release_list(args):
     _emit(out, args)
 
 
+def cmd_changelog_show(args):
+    """The unreleased entries: the fragments under changelog.d/, newest first, then CHANGELOG.md's ## Unreleased."""
+    from . import changelog
+    repo = _repo(args)
+    bad = changelog.check(repo)
+    print(changelog.unreleased(repo), end="")
+    for p in bad:
+        print(f"problem: {p}", file=sys.stderr)
+    return 1 if bad else 0
+
+
+def cmd_changelog_collect(args):
+    """Move the fragments under ## Unreleased in CHANGELOG.md and delete them (a step of preparing a release)."""
+    from . import changelog
+    res = changelog.collect(_repo(args), dry_run=args.dry_run)
+    _emit(res, args)
+    return 0 if res["ok"] else 1
+
+
 def cmd_release_build(args):
     from .releases import build_release
     dest = build_release(_repo(args), args.version, Path(args.out_root) if args.out_root else None,
@@ -2023,6 +2042,14 @@ def build_parser() -> argparse.ArgumentParser:
                     help="build under a version other than scale-release.yaml's `release` (renumbering on purpose)")
     sp = add("verify", cmd_release_verify, "verify the digests of every release, or of one", rel)
     sp.add_argument("target", nargs="?"); out_opts(sp)
+
+    chl = sub.add_parser("changelog", help="the unreleased changelog entries (fragments under changelog.d/)"
+                         ).add_subparsers(dest="sub", required=True)
+    add("show", cmd_changelog_show, "print the unreleased entries: the fragments, newest first, then ## Unreleased", chl)
+    sp = add("collect", cmd_changelog_collect,
+             "move the fragments under ## Unreleased in CHANGELOG.md and delete them (preparing a release)", chl)
+    sp.add_argument("--dry-run", action="store_true", help="say what would move, change nothing")
+    out_opts(sp)
 
     rv = sub.add_parser("review", help="human checks of curated records").add_subparsers(dest="sub", required=True)
     sp = add("sample", cmd_review_sample, "draw a reproducible sample of records for a Tier 1 human check", rv)

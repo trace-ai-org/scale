@@ -17,7 +17,8 @@ to package (the version, the migration assessment, the record of the change, the
   changed, narrowed or removed; the effect on existing records (`uv run scale kg update --data examples --dry-run`
   and `--data domain/examples --dry-run`: how many documents move, are refused or kept) and on the competency
   questions (`uv run scale domains cq`).
-- **The record of the change.** A CHANGELOG line under `## Unreleased`; `docs/implementation-status.yaml` updated when a
+- **The record of the change.** A changelog entry in a fragment of its own, `changelog.d/<branch>.md`, never an edit to
+  `CHANGELOG.md` ([changelog.d/README.md](../../../changelog.d/README.md)); `docs/implementation-status.yaml` updated when a
   capability changes (then `uv run scale status --format markdown > docs/implementation-status.md`); `uv run scale fmt`.
 - **The checks.** `uv run --extra dev scale check --fast` passes.
 - **The pull request.** Only when the branch's head is the commit the evidence verifier passed (`git rev-parse HEAD`
