@@ -1113,7 +1113,8 @@ def cmd_call(args):
         print(to_json({"error": "arguments must be a JSON object"}))
         return 1
     from .egress import EgressGate
-    tk = ScaleToolkit(workspace=args.workspace, repo=getattr(args, "repo", None), egress=EgressGate.from_env())
+    tk = ScaleToolkit(workspace=args.workspace, repo=getattr(args, "repo", None), egress=EgressGate.from_env(),
+                       compact=True)
     result = tk.call(args.tool, arguments)
     print(json.dumps(result, ensure_ascii=False, indent=None if args.compact else 2, default=str))
     return 1 if isinstance(result, dict) and "error" in result else 0

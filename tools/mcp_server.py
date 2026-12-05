@@ -26,7 +26,7 @@ INSTRUCTIONS = (
 
 class MCPServer:
     def __init__(self, toolkit: ScaleToolkit | None = None):
-        self.toolkit = toolkit or ScaleToolkit()
+        self.toolkit = toolkit or ScaleToolkit(compact=True)
 
     # ------------------------------------------------------------ dispatch
     def handle(self, msg: Any) -> dict | None:
@@ -117,4 +117,4 @@ class _RPCError(Exception):
 
 def main(workspace: str | None = None) -> None:
     from .egress import EgressGate
-    MCPServer(ScaleToolkit(workspace=workspace, egress=EgressGate.from_env())).serve()
+    MCPServer(ScaleToolkit(workspace=workspace, egress=EgressGate.from_env(), compact=True)).serve()

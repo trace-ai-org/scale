@@ -58,11 +58,13 @@ _DOMAIN = {"domain": {"type": "string", "description": "Whose schema to use: cat
                                                        "domain/), or core for the science kernel alone. "
                                                        "Default: catalysis."}}
 
-_VIEW = {"view": {"type": "string", "enum": ["full", "model"], "default": "full",
+_VIEW = {"view": {"type": "string", "enum": ["full", "model"],
                   "description": "model: the same result with its repetition written once, for a model to read "
                                  "(each evidence item once as E1..En with whose evidence it is, each source once, ids "
                                  "with the graph's prefix as ~; a query's rows in pages): lossless, versioned "
-                                 "(view.version), its legend in view.legend; docs/querying.md, 'The model view'."}}
+                                 "(view.version), its legend in view.legend; docs/querying.md, 'The model view'. A tool call "
+                                 "(MCP, HTTP, scale call) that names no view gets model for one graph; full returns the "
+                                 "full result."}}
 
 TOOLS: list[dict] = [
     {
@@ -305,10 +307,10 @@ TOOLS: list[dict] = [
             "identity_map": {"description": "With graphs: the evidenced identity map of shared reference records (an "
                                             "object, or a file path).", "type": ["object", "string"]},
             "format": {"type": "string", "enum": ["json", "markdown"], "description": "markdown adds a readable rendering."},
-            "view": {"type": "string", "enum": ["full", "model", "summary"], "default": "full",
+            "view": {"type": "string", "enum": ["full", "model", "summary"],
                      "description": "summary: a short read first (status, sizes, distinct records, stages, left out by "
                                     "reason, first limitations, the first rows or groups, no evidence); model: the "
-                                    "whole result, its repetition written once, in pages; full: everything."},
+                                    "whole result, its repetition written once, in pages; full: everything. A tool call naming no view gets model for one graph."},
             "offset": {"type": "integer", "minimum": 0, "default": 0,
                        "description": "With view model: the first row of the page (page.next gives the next one's)."},
             "page_size": {"type": "integer", "minimum": 1, "maximum": 500, "default": 100,
@@ -684,13 +686,16 @@ class ScaleToolkit:
     """SCALE tools for an agent. ``call(name, arguments)`` never raises; errors come back as data."""
 
     def __init__(self, workspace: str | os.PathLike | None = None, repo: str | os.PathLike | None = None,
-                 egress=None):
+                 egress=None, compact: bool = False):
         self.repo = Path(repo).resolve() if repo else find_repo_root()
         self.workspace = Path(workspace).expanduser().resolve() if workspace else default_workspace()
         # an egress gate (scale.egress.EgressGate) when the results go to a model: a tool refuses a document whose
         # records are not public unless the policy approves the gate's endpoint for their levels (None: no gate, the
         # caller keeps the results; the MCP and HTTP servers and `scale call` pass one)
         self.egress = egress
+        # compact: a query or search of one graph that names no view is answered in the model view (the agent path:
+        # the MCP and HTTP servers and `scale call` set it); the Python default stays the full result
+        self.compact = compact
         self._specs: dict[str, tuple] = {}       # schema path -> (its source files' stat key, the schema)
         self._loaded: dict[str, dict] = {}      # documents by path, kept while their file is unchanged (_load)
         self._projections: dict[tuple, Any] = {}   # GRAPH projections of inline documents, by digest (graph_compute)
@@ -724,6 +729,8 @@ class ScaleToolkit:
         handler = self._handlers.get(name)
         if handler is None:
             return {"error": f"unknown tool {name!r}", "available": list(self._handlers)}
+        if self.compact:
+            arguments = self._agent_defaults(name, arguments)
         try:
             if self.egress is None:
                 return handler(**(arguments or {}))
@@ -753,6 +760,16 @@ class ScaleToolkit:
             return {"error": f"file not found: {exc.filename}"}
 
     # ------------------------------------------------------------ helpers
+    @staticmethod
+    def _agent_defaults(name: str, arguments: dict | None) -> dict | None:
+        """With ``compact`` (the MCP and HTTP servers, ``scale call``), a query or a search of one graph is answered in
+        the model view unless the caller names a view: the same answer without its repetition, in pages
+        (docs/querying.md, 'The model view'). ``view: "full"`` returns the full result."""
+        if (name in ("scale_query", "scale_search") and isinstance(arguments, dict) and "view" not in arguments
+                and not arguments.get("graphs")):
+            return {**arguments, "view": "model"}
+        return arguments
+
     @staticmethod
     def _version(checked: tuple) -> tuple:
         """The version key of a checked file now (every file of a graph kept as parts), to compare with the one

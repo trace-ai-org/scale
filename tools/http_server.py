@@ -292,7 +292,7 @@ def make_handler(toolkit: ScaleToolkit, base_url: str, *, documents: dict | None
 
 def serve(host: str = "127.0.0.1", port: int = 8765, workspace: str | None = None, graphs=(), origins=()) -> None:
     from .egress import EgressGate
-    toolkit = ScaleToolkit(workspace=workspace, egress=EgressGate.from_env())
+    toolkit = ScaleToolkit(workspace=workspace, egress=EgressGate.from_env(), compact=True)
     page_toolkit = ScaleToolkit(workspace=workspace)
     documents = serve_documents(page_toolkit, graphs)
     base = f"http://{host}:{port}"

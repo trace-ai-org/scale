@@ -1,0 +1,28 @@
+{
+  "evidence": true,
+  "match": {
+    "label": "CatalyticTest",
+    "as": "test"
+  },
+  "return": [
+    "test.name",
+    "sample.name",
+    "test.temperature",
+    "test.pressure"
+  ],
+  "steps": [
+    {
+      "as": "sample",
+      "edge": "USES_CATALYST",
+      "from": "test",
+      "to": "CatalystSample",
+      "where": [
+        {
+          "op": "contains",
+          "prop": "name",
+          "value": "chrom"
+        }
+      ]
+    }
+  ]
+}
