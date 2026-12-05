@@ -100,7 +100,9 @@ In a checkout of the repository the digest looks the paper up in every graph in 
 Present, in this order and briefly:
 
 1. **What the paper became**: the counts, and the digest's three sections in a few lines each, quoting its tables
-   rather than paraphrasing numbers. Say plainly that "not found" in section 2 means not in SCALE's graphs, not new.
+   rather than paraphrasing numbers. Section 3 also lists, under its own sub-heading, failed or aborted
+   computational runs and before/after comparisons as recorded: never call a simulation's 0.00 inactive or a measured
+   zero, and give no direction the record does not state. Say plainly that "not found" in section 2 means not in SCALE's graphs, not new.
 2. **How to see it**: the [graph explorer](https://trace-ai-org.github.io/scale/) opens `<folder>/<slug>.graph.json`
    (*open a graph file*); every node shows its quote.
 3. **Their job**: open `review-values.md`, check the flagged and unverifiable values against the paper, read every

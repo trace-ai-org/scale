@@ -57,3 +57,11 @@ path = "tools/tests/fixtures/upgrade/**"
 precedence = "override"
 SPDX-FileCopyrightText = "2026 SCALE contributors"
 SPDX-License-Identifier = "CC-BY-4.0"
+
+# 6. Fixtures of the digest's non-catalytic results: derived curations of two open-access papers (attribution in the
+#    folder's README), curated records, CC-BY-4.0; the tests stay MIT.
+[[annotations]]
+path = "tools/tests/fixtures/digest-non-catalytic/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 SCALE contributors"
+SPDX-License-Identifier = "CC-BY-4.0"

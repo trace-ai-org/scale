@@ -1,0 +1,1498 @@
+{
+  "nodes": [
+    {
+      "id": "ex:pub/source/chem",
+      "label": "Source",
+      "props": {
+        "name": "ChemReasoner (ICML 2024)",
+        "kind": "article",
+        "origin": "curated",
+        "peer_reviewed": true,
+        "retrieved_from": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/sprueill24a/sprueill24a.pdf",
+        "retrieved_on": "2026-12-01",
+        "text_sha256": "d2800f6ffa5b49eb3d7c59191012e37b559ad713a58cbab260b143407c33c4d3",
+        "text_version": "version_of_record",
+        "title": "CHEMREASONER: Heuristic Search over a Large Language Model’s Knowledge Space using Quantum-Chemical Feedback",
+        "url": "https://proceedings.mlr.press/v235/sprueill24a.html",
+        "venue": "ICML; PMLR 235:46351–46374",
+        "year": 2024
+      }
+    },
+    {
+      "id": "scale:org/scale-researchers",
+      "label": "Institution",
+      "props": {
+        "name": "SCALE researchers",
+        "institution_kind": "other",
+        "note": "the researchers who curate and maintain SCALE's public graphs; no institution or person is named",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "ex:pub/project/chem",
+      "label": "Project",
+      "props": {
+        "name": "ChemReasoner paper curation",
+        "note": "Curating one source, ex:pub/source/chem.",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "ex:pub/chemreasoner/software",
+      "label": "Software",
+      "props": {
+        "name": "ChemReasoner",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1, code availability, note 1",
+            "note": "quote withheld: sha256:e5f2f5914eba995cc2f6d41cf0ae541e4f0a675ddbb40403faf4d755b4465c84 chars:36",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "origin": "curated",
+        "repository": "https://github.com/pnnl/chemreasoner",
+        "software_kind": "agent"
+      }
+    },
+    {
+      "id": "ex:pub/chemreasoner/model/gemnet",
+      "label": "Model",
+      "props": {
+        "name": "GemNet-dT",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 7, System Implementation",
+            "note": "quote withheld: sha256:0fb628cd40491f63c29035f358fb1dc874fe65fb31a43510824b1c87a98bd44a chars:8",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "model_kind": "atomistic graph neural network",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "ex:pub/chemreasoner/question/reward",
+      "label": "Question",
+      "props": {
+        "name": "Does feedback improve search?",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6, RQ1",
+            "note": "quote withheld: sha256:b462ea7ec0502e4afe22ec538f04d27b9c0cd496ae2d93c21f4a0e5c62300bcb chars:38",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "origin": "curated",
+        "statement": "How much does adding computational chemical feedback improve catalyst-search rewards relative to LLM-only reasoning?"
+      }
+    },
+    {
+      "id": "ex:pub/chemreasoner/run/cot",
+      "label": "Experiment",
+      "props": {
+        "name": "Chain-of-Thought catalyst-search benchmark",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 7, Table 1, Chain-of-Thought row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each",
+            "note": "quote withheld: sha256:78eaa6386b487022baed7a149a0285243815b9d66b65aaf739f8440aae15ca67 chars:38",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 7, Table 1 caption",
+            "note": "quote withheld: sha256:22e44fb223f071b44d0aeb4eb78570d01c37d752da1535ec55ccc60783a02430 chars:51",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_opencatalyst_gpt4",
+            "kind": "table",
+            "locator": "p. 7, Table 1, Chain-of-Thought row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell opencatalyst_gpt4",
+            "note": "quote withheld: sha256:347effe255a4e184f77baf14637aa83fb2db1f9d66b4eb1940937f626894de15 chars:4",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_opencatalyst_gpt35",
+            "kind": "table",
+            "locator": "p. 7, Table 1, Chain-of-Thought row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell opencatalyst_gpt35",
+            "note": "quote withheld: sha256:1778e31697721442d6b9689bc1f79420e64cd03d54c0f3da80105dc6be2c6fdf chars:4",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_biofuels_gpt4",
+            "kind": "table",
+            "locator": "p. 7, Table 1, Chain-of-Thought row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell biofuels_gpt4",
+            "note": "quote withheld: sha256:8d462ff60df21c97563fee16ebd528c53d2a64061d36ecc9d5a026cff446c779 chars:4",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_biofuels_gpt35",
+            "kind": "table",
+            "locator": "p. 7, Table 1, Chain-of-Thought row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell biofuels_gpt35",
+            "note": "quote withheld: sha256:5a7dbdfa59dc40460c5aa3b7debcd15ef75c3442ab5000cfa5be6bd16531a745 chars:4",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_co2_conversion_gpt4",
+            "kind": "table",
+            "locator": "p. 7, Table 1, Chain-of-Thought row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell co2_conversion_gpt4",
+            "note": "quote withheld: sha256:6669743c77ff5bb876bc7aa9cd5d54b997bee0bd5b6e1f86a1516feb574b0ff6 chars:4",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_co2_conversion_gpt35",
+            "kind": "table",
+            "locator": "p. 7, Table 1, Chain-of-Thought row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell co2_conversion_gpt35",
+            "note": "quote withheld: sha256:7fb14de5048de343cfee21a32861e8ea59a4aeb9b93735e0bd463c73fa3c4af2 chars:4",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "experiment_kind": "computational",
+        "experiment_status": "completed",
+        "goal": "benchmark",
+        "note": "Reward is a computational proxy, not measured yield, selectivity, or catalytic activity. Columns compare within the same benchmark.",
+        "origin": "curated",
+        "result_values": [
+          {
+            "id": "opencatalyst_gpt4",
+            "status": "present",
+            "as_reported": "0.37",
+            "basis": "Best-candidate reward for opencatalyst gpt4; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_opencatalyst_gpt4"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": 0.37,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          },
+          {
+            "id": "opencatalyst_gpt35",
+            "status": "present",
+            "as_reported": "0.66",
+            "basis": "Best-candidate reward for opencatalyst gpt35; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_opencatalyst_gpt35"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": 0.66,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          },
+          {
+            "id": "biofuels_gpt4",
+            "status": "present",
+            "as_reported": "2.08",
+            "basis": "Best-candidate reward for biofuels gpt4; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_biofuels_gpt4"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": 2.08,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          },
+          {
+            "id": "biofuels_gpt35",
+            "status": "present",
+            "as_reported": "2.10",
+            "basis": "Best-candidate reward for biofuels gpt35; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_biofuels_gpt35"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": 2.1,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          },
+          {
+            "id": "co2_conversion_gpt4",
+            "status": "present",
+            "as_reported": "-0.62",
+            "basis": "Best-candidate reward for co2 conversion gpt4; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_co2_conversion_gpt4"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": -0.62,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          },
+          {
+            "id": "co2_conversion_gpt35",
+            "status": "present",
+            "as_reported": "-0.54",
+            "basis": "Best-candidate reward for co2 conversion gpt35; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_co2_conversion_gpt35"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": -0.54,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:pub/chemreasoner/run/sc",
+      "label": "Experiment",
+      "props": {
+        "name": "Self Consistency catalyst-search benchmark",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 7, Table 1, Self Consistency row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each",
+            "note": "quote withheld: sha256:9d980ac8e14099116aeee3b3c36b9348cc06f7871ebc1f92ad3b2ccdcb9698bc chars:39",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 7, Table 1 caption",
+            "note": "quote withheld: sha256:22e44fb223f071b44d0aeb4eb78570d01c37d752da1535ec55ccc60783a02430 chars:51",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_opencatalyst_gpt4",
+            "kind": "table",
+            "locator": "p. 7, Table 1, Self Consistency row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell opencatalyst_gpt4",
+            "note": "quote withheld: sha256:99d03fc3771fe6848d675339fc49eeb1cb8d99a12e6358173336b99a2ec530ea chars:4",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_opencatalyst_gpt35",
+            "kind": "table",
+            "locator": "p. 7, Table 1, Self Consistency row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell opencatalyst_gpt35",
+            "note": "quote withheld: sha256:342a441fd887344f92f3a0721cf4823f08939d247af7a611798b73d3b53a58b3 chars:4",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_biofuels_gpt4",
+            "kind": "table",
+            "locator": "p. 7, Table 1, Self Consistency row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell biofuels_gpt4",
+            "note": "quote withheld: sha256:8d462ff60df21c97563fee16ebd528c53d2a64061d36ecc9d5a026cff446c779 chars:4",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_biofuels_gpt35",
+            "kind": "table",
+            "locator": "p. 7, Table 1, Self Consistency row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell biofuels_gpt35",
+            "note": "quote withheld: sha256:f487eb5226f64295c10fa7fcd3aba777dd763d2a0d2e58d9e2e43cf5f3023d0c chars:4",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_co2_conversion_gpt4",
+            "kind": "table",
+            "locator": "p. 7, Table 1, Self Consistency row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell co2_conversion_gpt4",
+            "note": "quote withheld: sha256:7fb14de5048de343cfee21a32861e8ea59a4aeb9b93735e0bd463c73fa3c4af2 chars:4",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_co2_conversion_gpt35",
+            "kind": "table",
+            "locator": "p. 7, Table 1, Self Consistency row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell co2_conversion_gpt35",
+            "note": "quote withheld: sha256:9c9e5b4a9207b3c014ac5ebe6b6ff68d0fcef40c4c92d575950cfa6d89e7a928 chars:4",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "experiment_kind": "computational",
+        "experiment_status": "completed",
+        "goal": "benchmark",
+        "note": "Reward is a computational proxy, not measured yield, selectivity, or catalytic activity. Columns compare within the same benchmark.",
+        "origin": "curated",
+        "result_values": [
+          {
+            "id": "opencatalyst_gpt4",
+            "status": "present",
+            "as_reported": "0.73",
+            "basis": "Best-candidate reward for opencatalyst gpt4; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_opencatalyst_gpt4"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": 0.73,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          },
+          {
+            "id": "opencatalyst_gpt35",
+            "status": "present",
+            "as_reported": "0.76",
+            "basis": "Best-candidate reward for opencatalyst gpt35; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_opencatalyst_gpt35"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": 0.76,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          },
+          {
+            "id": "biofuels_gpt4",
+            "status": "present",
+            "as_reported": "2.08",
+            "basis": "Best-candidate reward for biofuels gpt4; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_biofuels_gpt4"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": 2.08,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          },
+          {
+            "id": "biofuels_gpt35",
+            "status": "present",
+            "as_reported": "2.12",
+            "basis": "Best-candidate reward for biofuels gpt35; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_biofuels_gpt35"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": 2.12,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          },
+          {
+            "id": "co2_conversion_gpt4",
+            "status": "present",
+            "as_reported": "-0.54",
+            "basis": "Best-candidate reward for co2 conversion gpt4; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_co2_conversion_gpt4"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": -0.54,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          },
+          {
+            "id": "co2_conversion_gpt35",
+            "status": "present",
+            "as_reported": "-0.36",
+            "basis": "Best-candidate reward for co2 conversion gpt35; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_co2_conversion_gpt35"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": -0.36,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:pub/chemreasoner/run/expert",
+      "label": "Experiment",
+      "props": {
+        "name": "CHEMREASONER-Expert catalyst-search benchmark",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 7, Table 1, CHEMREASONER-Expert row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each",
+            "note": "quote withheld: sha256:f6604a431c89b4af0471f32809b9e3cd7b7fade7987cf85365c39a01c9bf3a3b chars:42",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 7, Table 1 caption",
+            "note": "quote withheld: sha256:22e44fb223f071b44d0aeb4eb78570d01c37d752da1535ec55ccc60783a02430 chars:51",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_opencatalyst_gpt4",
+            "kind": "table",
+            "locator": "p. 7, Table 1, CHEMREASONER-Expert row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell opencatalyst_gpt4",
+            "note": "quote withheld: sha256:88a03a6d6995b4e473496e8a5ae5f27601c969c3303009a518c30d7d4029dd2a chars:4",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_opencatalyst_gpt35",
+            "kind": "table",
+            "locator": "p. 7, Table 1, CHEMREASONER-Expert row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell opencatalyst_gpt35",
+            "note": "quote withheld: sha256:6e6020606de3e3357cb6daa73101ff131ec00e8c6b1349811b522564f79f8f99 chars:4",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_biofuels_gpt4",
+            "kind": "table",
+            "locator": "p. 7, Table 1, CHEMREASONER-Expert row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell biofuels_gpt4",
+            "note": "quote withheld: sha256:ec2bb902368079355b2fdba07ded8a6dc96aad06f621412d1e746bd9539ae889 chars:4",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_biofuels_gpt35",
+            "kind": "table",
+            "locator": "p. 7, Table 1, CHEMREASONER-Expert row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell biofuels_gpt35",
+            "note": "quote withheld: sha256:9e19e557b3701743b969b25b2a3fdd26f2e09cac711d21936751ff9c3495b6ae chars:4",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_co2_conversion_gpt4",
+            "kind": "table",
+            "locator": "p. 7, Table 1, CHEMREASONER-Expert row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell co2_conversion_gpt4",
+            "note": "quote withheld: sha256:bffb16d6fe1445f051b3cff3025340011b817b391ffc04dcd77d1452efa10c25 chars:4",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_co2_conversion_gpt35",
+            "kind": "table",
+            "locator": "p. 7, Table 1, CHEMREASONER-Expert row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell co2_conversion_gpt35",
+            "note": "quote withheld: sha256:5ee92f21d3c61bf71992119e116c4770aafb5a14f78c0516037dd41f8f6746f8 chars:4",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "experiment_kind": "computational",
+        "experiment_status": "completed",
+        "goal": "benchmark",
+        "note": "Reward is a computational proxy, not measured yield, selectivity, or catalytic activity. Columns compare within the same benchmark.",
+        "origin": "curated",
+        "result_values": [
+          {
+            "id": "opencatalyst_gpt4",
+            "status": "present",
+            "as_reported": "1.90",
+            "basis": "Best-candidate reward for opencatalyst gpt4; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_opencatalyst_gpt4"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": 1.9,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          },
+          {
+            "id": "opencatalyst_gpt35",
+            "status": "present",
+            "as_reported": "2.11",
+            "basis": "Best-candidate reward for opencatalyst gpt35; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_opencatalyst_gpt35"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": 2.11,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          },
+          {
+            "id": "biofuels_gpt4",
+            "status": "present",
+            "as_reported": "3.90",
+            "basis": "Best-candidate reward for biofuels gpt4; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_biofuels_gpt4"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": 3.9,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          },
+          {
+            "id": "biofuels_gpt35",
+            "status": "present",
+            "as_reported": "3.79",
+            "basis": "Best-candidate reward for biofuels gpt35; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_biofuels_gpt35"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": 3.79,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          },
+          {
+            "id": "co2_conversion_gpt4",
+            "status": "present",
+            "as_reported": "0.45",
+            "basis": "Best-candidate reward for co2 conversion gpt4; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_co2_conversion_gpt4"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": 0.45,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          },
+          {
+            "id": "co2_conversion_gpt35",
+            "status": "present",
+            "as_reported": "0.78",
+            "basis": "Best-candidate reward for co2 conversion gpt35; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_co2_conversion_gpt35"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": 0.78,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:pub/chemreasoner/run/planner",
+      "label": "Experiment",
+      "props": {
+        "name": "CHEMREASONER-Planner catalyst-search benchmark",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 7, Table 1, CHEMREASONER-Planner row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each",
+            "note": "quote withheld: sha256:d720b716efbadeb5889b5a2d53e270026c552d4b732c928e7a24d9e96f741c10 chars:43",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 7, Table 1 caption",
+            "note": "quote withheld: sha256:22e44fb223f071b44d0aeb4eb78570d01c37d752da1535ec55ccc60783a02430 chars:51",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_opencatalyst_gpt4",
+            "kind": "table",
+            "locator": "p. 7, Table 1, CHEMREASONER-Planner row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell opencatalyst_gpt4",
+            "note": "quote withheld: sha256:23559dcbb23f07d3354dcc626ccc60aa563a41d7b5853e2bf760d4a6c95250e2 chars:4",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_opencatalyst_gpt35",
+            "kind": "table",
+            "locator": "p. 7, Table 1, CHEMREASONER-Planner row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell opencatalyst_gpt35",
+            "note": "quote withheld: sha256:c42cb519f5437323e08b5bf4579f4ecfb62947d38407313ad99cfbcf74435ac1 chars:4",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_biofuels_gpt4",
+            "kind": "table",
+            "locator": "p. 7, Table 1, CHEMREASONER-Planner row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell biofuels_gpt4",
+            "note": "quote withheld: sha256:61189e415afd30927159fc90f39546489ff3f93fb0a54bccd8068711c56677fb chars:4",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_biofuels_gpt35",
+            "kind": "table",
+            "locator": "p. 7, Table 1, CHEMREASONER-Planner row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell biofuels_gpt35",
+            "note": "quote withheld: sha256:1a9d6e6e6ce73ab1cc14ece61b9bc5e5013f601170c0e37bc439d2f0b8079d4d chars:4",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_co2_conversion_gpt4",
+            "kind": "table",
+            "locator": "p. 7, Table 1, CHEMREASONER-Planner row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell co2_conversion_gpt4",
+            "note": "quote withheld: sha256:312b95ee5a344d2f7a16ad817ff70788980da6e30b9bb04b651d53847abd476f chars:4",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_co2_conversion_gpt35",
+            "kind": "table",
+            "locator": "p. 7, Table 1, CHEMREASONER-Planner row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell co2_conversion_gpt35",
+            "note": "quote withheld: sha256:6fef2f7f2c1f9cefeccbf2e2d35740d7f3bbd64e0d907b1b8c46b717f5ef0b3c chars:4",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "experiment_kind": "computational",
+        "experiment_status": "completed",
+        "goal": "benchmark",
+        "note": "Reward is a computational proxy, not measured yield, selectivity, or catalytic activity. Columns compare within the same benchmark.",
+        "origin": "curated",
+        "result_values": [
+          {
+            "id": "opencatalyst_gpt4",
+            "status": "present",
+            "as_reported": "2.36",
+            "basis": "Best-candidate reward for opencatalyst gpt4; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_opencatalyst_gpt4"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": 2.36,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          },
+          {
+            "id": "opencatalyst_gpt35",
+            "status": "present",
+            "as_reported": "2.16",
+            "basis": "Best-candidate reward for opencatalyst gpt35; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_opencatalyst_gpt35"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": 2.16,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          },
+          {
+            "id": "biofuels_gpt4",
+            "status": "present",
+            "as_reported": "4.15",
+            "basis": "Best-candidate reward for biofuels gpt4; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_biofuels_gpt4"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": 4.15,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          },
+          {
+            "id": "biofuels_gpt35",
+            "status": "present",
+            "as_reported": "3.29",
+            "basis": "Best-candidate reward for biofuels gpt35; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_biofuels_gpt35"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": 3.29,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          },
+          {
+            "id": "co2_conversion_gpt4",
+            "status": "present",
+            "as_reported": "0.01",
+            "basis": "Best-candidate reward for co2 conversion gpt4; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_co2_conversion_gpt4"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": 0.01,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          },
+          {
+            "id": "co2_conversion_gpt35",
+            "status": "present",
+            "as_reported": "0.49",
+            "basis": "Best-candidate reward for co2 conversion gpt35; larger is better within this benchmark. Table 1 does not print a unit.",
+            "evidence_ids": [
+              "cell_co2_conversion_gpt35"
+            ],
+            "origin": "predicted",
+            "unit": "not stated",
+            "value": 0.49,
+            "variable": "ex:pub/chemreasoner/variable/reward"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:pub/chemreasoner/run/llama2",
+      "label": "Experiment",
+      "props": {
+        "name": "Llama 2 benchmark not evaluable",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 7, System Implementation",
+            "note": "quote withheld: sha256:26afd229204bb259fd7934985308bfbeca3112be298e3b4967a5b3ee9c374958 chars:30",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "experiment_kind": "computational",
+        "experiment_status": "aborted",
+        "goal": "benchmark",
+        "origin": "curated",
+        "status_reason": "The authors did not complete evaluation: instruction following was insufficient for this domain. This is a model/workflow limitation, not an inactive catalyst."
+      }
+    },
+    {
+      "id": "ex:pub/chemreasoner/hypothesis/gpt4",
+      "label": "Hypothesis",
+      "props": {
+        "name": "GPT-4 candidate: Pd",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 17, Table 2, rank 1; GPT-4, Expert and Planner columns",
+            "note": "quote withheld: sha256:08a8b69fc826072678f04bc688b0d917c0c3efe696f4f9871f45a84ceee98870 chars:11",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "hypothesis_kind": "descriptive",
+        "hypothesis_status": "proposed",
+        "origin": "curated",
+        "scope": "Model-generated proposal reported by the paper. No experimental validation or novelty is asserted by this record.",
+        "statement": "GPT-4 ranked Pd first as a candidate for the CO₂-to-methanol benchmark."
+      }
+    },
+    {
+      "id": "ex:pub/chemreasoner/hypothesis/expert",
+      "label": "Hypothesis",
+      "props": {
+        "name": "Expert candidate: Cu-Zn",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 17, Table 2, rank 1; GPT-4, Expert and Planner columns",
+            "note": "quote withheld: sha256:08a8b69fc826072678f04bc688b0d917c0c3efe696f4f9871f45a84ceee98870 chars:11",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "hypothesis_kind": "descriptive",
+        "hypothesis_status": "proposed",
+        "origin": "curated",
+        "scope": "Model-generated proposal reported by the paper. No experimental validation or novelty is asserted by this record.",
+        "statement": "Expert ranked Cu-Zn first as a candidate for the CO₂-to-methanol benchmark."
+      }
+    },
+    {
+      "id": "ex:pub/chemreasoner/hypothesis/planner",
+      "label": "Hypothesis",
+      "props": {
+        "name": "Planner candidate: Pd-Au",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 17, Table 2, rank 1; GPT-4, Expert and Planner columns",
+            "note": "quote withheld: sha256:08a8b69fc826072678f04bc688b0d917c0c3efe696f4f9871f45a84ceee98870 chars:11",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "hypothesis_kind": "descriptive",
+        "hypothesis_status": "proposed",
+        "origin": "curated",
+        "scope": "Model-generated proposal reported by the paper. No experimental validation or novelty is asserted by this record.",
+        "statement": "Planner ranked Pd-Au first as a candidate for the CO₂-to-methanol benchmark."
+      }
+    },
+    {
+      "id": "ex:pub/chemreasoner/hypothesis/reward",
+      "label": "Hypothesis",
+      "props": {
+        "name": "Complex reward as possible explanation",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 7, §5.1",
+            "note": "quote withheld: sha256:4c926b878fdd0ef2a435607f0e5457fbf9937fbe4e96871e771a7a57e2401851 chars:48",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "hypothesis_kind": "explanatory",
+        "hypothesis_status": "proposed",
+        "origin": "curated",
+        "scope": "Author explanation, not a measured or causally established result.",
+        "statement": "The paper suggests complexity of the reward function may help explain the Expert variant’s relative performance on the CO₂-conversion benchmark."
+      }
+    },
+    {
+      "id": "ex:pub/chemreasoner/comparison/cuzn/gnn",
+      "label": "Computation",
+      "props": {
+        "name": "CuZn / CO₂ adsorption energy (GNN)",
+        "computation_kind": "machine_learned",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 18, Table 3, CuZn, methanol pathway, CO2 row, GNN and DFT columns",
+            "note": "quote withheld: sha256:5f5627b7773c5fcd1827d325981e83d13f7e5a562f9d2d198bb8007e409d9f04 chars:25",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 18, Table 3, column header",
+            "note": "quote withheld: sha256:1e2ef420c9e90e34c3943f80552c5352351903d511d3d3bd7d7ca124b00c4c4d chars:20",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_adsorption_energy",
+            "kind": "table",
+            "locator": "p. 18, Table 3, CuZn, methanol pathway, CO2 row, GNN and DFT columns; cell GNN",
+            "note": "quote withheld: sha256:cd60ff0cfcb2c0362003bf93463eaaf066f568c83d065ef240c851cac44902bc chars:5",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "experiment_kind": "computational",
+        "experiment_status": "completed",
+        "goal": "compute",
+        "note": "Table 3 computes adsorption energy; it is not a reported measurement of activity.",
+        "origin": "curated",
+        "result_values": [
+          {
+            "id": "adsorption_energy",
+            "status": "present",
+            "as_reported": "0.384",
+            "basis": "CO₂ adsorbed on the named surface in the methanol pathway.",
+            "evidence_ids": [
+              "cell_adsorption_energy"
+            ],
+            "origin": "predicted",
+            "unit": "eV",
+            "value": 0.384,
+            "variable": "ex:pub/chemreasoner/variable/adsorption-energy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:pub/chemreasoner/comparison/cuzn/dft",
+      "label": "Computation",
+      "props": {
+        "name": "CuZn / CO₂ adsorption energy (DFT)",
+        "computation_kind": "electronic_structure",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 18, Table 3, CuZn, methanol pathway, CO2 row, GNN and DFT columns",
+            "note": "quote withheld: sha256:5f5627b7773c5fcd1827d325981e83d13f7e5a562f9d2d198bb8007e409d9f04 chars:25",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 18, Table 3, column header",
+            "note": "quote withheld: sha256:1e2ef420c9e90e34c3943f80552c5352351903d511d3d3bd7d7ca124b00c4c4d chars:20",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_adsorption_energy",
+            "kind": "table",
+            "locator": "p. 18, Table 3, CuZn, methanol pathway, CO2 row, GNN and DFT columns; cell DFT",
+            "note": "quote withheld: sha256:c5cb9c11a1ec78ee1ef56a4c8d29e709e4d0b46d4b7b48c7973e1a8656681836 chars:5",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "experiment_kind": "computational",
+        "experiment_status": "completed",
+        "goal": "compute",
+        "note": "Table 3 computes adsorption energy; it is not a reported measurement of activity.",
+        "origin": "curated",
+        "result_values": [
+          {
+            "id": "adsorption_energy",
+            "status": "present",
+            "as_reported": "−0.066",
+            "basis": "CO₂ adsorbed on the named surface in the methanol pathway.",
+            "evidence_ids": [
+              "cell_adsorption_energy"
+            ],
+            "origin": "computed",
+            "produced_by": "ex:pub/chemreasoner/comparison/cuzn/dft",
+            "unit": "eV",
+            "value": -0.066,
+            "variable": "ex:pub/chemreasoner/variable/adsorption-energy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:pub/chemreasoner/comparison/cualzn/gnn",
+      "label": "Computation",
+      "props": {
+        "name": "CuAlZn / CO₂ adsorption energy (GNN)",
+        "computation_kind": "machine_learned",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 18, Table 3, CuAlZn, methanol pathway, CO2 row, GNN and DFT columns",
+            "note": "quote withheld: sha256:b0bc970d77a9c042963e211a2b0058c07bb1ce1425959b786c835657d5918f35 chars:27",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 18, Table 3, column header",
+            "note": "quote withheld: sha256:1e2ef420c9e90e34c3943f80552c5352351903d511d3d3bd7d7ca124b00c4c4d chars:20",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_adsorption_energy",
+            "kind": "table",
+            "locator": "p. 18, Table 3, CuAlZn, methanol pathway, CO2 row, GNN and DFT columns; cell GNN",
+            "note": "quote withheld: sha256:87e3640c3329a8208b1c6b91d39c1ff444ef08291429e53a3aa6cc0119ce0155 chars:5",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "experiment_kind": "computational",
+        "experiment_status": "completed",
+        "goal": "compute",
+        "note": "Table 3 computes adsorption energy; it is not a reported measurement of activity.",
+        "origin": "curated",
+        "result_values": [
+          {
+            "id": "adsorption_energy",
+            "status": "present",
+            "as_reported": "0.265",
+            "basis": "CO₂ adsorbed on the named surface in the methanol pathway.",
+            "evidence_ids": [
+              "cell_adsorption_energy"
+            ],
+            "origin": "predicted",
+            "unit": "eV",
+            "value": 0.265,
+            "variable": "ex:pub/chemreasoner/variable/adsorption-energy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:pub/chemreasoner/comparison/cualzn/dft",
+      "label": "Computation",
+      "props": {
+        "name": "CuAlZn / CO₂ adsorption energy (DFT)",
+        "computation_kind": "electronic_structure",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 18, Table 3, CuAlZn, methanol pathway, CO2 row, GNN and DFT columns",
+            "note": "quote withheld: sha256:b0bc970d77a9c042963e211a2b0058c07bb1ce1425959b786c835657d5918f35 chars:27",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "kind": "table",
+            "locator": "p. 18, Table 3, column header",
+            "note": "quote withheld: sha256:1e2ef420c9e90e34c3943f80552c5352351903d511d3d3bd7d7ca124b00c4c4d chars:20",
+            "source": "ex:pub/source/chem"
+          },
+          {
+            "id": "cell_adsorption_energy",
+            "kind": "table",
+            "locator": "p. 18, Table 3, CuAlZn, methanol pathway, CO2 row, GNN and DFT columns; cell DFT",
+            "note": "quote withheld: sha256:9123ed6a8c93a805e22804c8a07bf16671510e49dc70e5a3350539650075ed3b chars:5",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "experiment_kind": "computational",
+        "experiment_status": "completed",
+        "goal": "compute",
+        "note": "Table 3 computes adsorption energy; it is not a reported measurement of activity.",
+        "origin": "curated",
+        "result_values": [
+          {
+            "id": "adsorption_energy",
+            "status": "present",
+            "as_reported": "6.816",
+            "basis": "CO₂ adsorbed on the named surface in the methanol pathway.",
+            "evidence_ids": [
+              "cell_adsorption_energy"
+            ],
+            "origin": "computed",
+            "produced_by": "ex:pub/chemreasoner/comparison/cualzn/dft",
+            "unit": "eV",
+            "value": 6.816,
+            "variable": "ex:pub/chemreasoner/variable/adsorption-energy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:pub/chemreasoner/claim/scope",
+      "label": "Claim",
+      "props": {
+        "name": "Benchmark, not discovery evidence",
+        "claim_kind": "conclusion",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "pp. 9–10, Impact Statement",
+            "note": "quote withheld: sha256:a865bb628c12445c1b823ae6f2424f3f6982d3eb6a11e2adf4257051e4461183 chars:50",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "inference_type": "computational",
+        "origin": "curated",
+        "statement": "The authors present the work as an evaluation of an AI workflow for scientific discovery, not as proof of a new catalyst."
+      }
+    },
+    {
+      "id": "ex:pub/chemreasoner/variable/reward",
+      "label": "Variable",
+      "props": {
+        "name": "Best-candidate screening reward",
+        "definition": "Computational screening objective in Table 1; its basis varies by benchmark and no physical unit is assigned in the table.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 7, Table 1 caption",
+            "note": "quote withheld: sha256:22e44fb223f071b44d0aeb4eb78570d01c37d752da1535ec55ccc60783a02430 chars:51",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "origin": "curated",
+        "quantity_kind": "best_candidate_screening_reward",
+        "scale": "quantitative"
+      }
+    },
+    {
+      "id": "ex:pub/chemreasoner/variable/adsorption-energy",
+      "label": "Variable",
+      "props": {
+        "name": "Adsorption energy",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 18, Table 3, column header",
+            "note": "quote withheld: sha256:1e2ef420c9e90e34c3943f80552c5352351903d511d3d3bd7d7ca124b00c4c4d chars:20",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "origin": "curated",
+        "quantity_kind": "adsorption_energy",
+        "scale": "quantitative",
+        "unit": "eV"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "ex:pub/project/chem/participant/scale-researchers",
+      "type": "PARTICIPATES_IN",
+      "props": {
+        "origin": "curated",
+        "role": "data_provider"
+      },
+      "source": "scale:org/scale-researchers",
+      "target": "ex:pub/project/chem"
+    },
+    {
+      "id": "ex:pub/chemreasoner/edge/expert-method",
+      "type": "EVALUATES",
+      "props": {
+        "evaluation_kind": "benchmark",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 7, Table 1, CHEMREASONER-Expert row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each",
+            "note": "quote withheld: sha256:f6604a431c89b4af0471f32809b9e3cd7b7fade7987cf85365c39a01c9bf3a3b chars:42",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/run/expert",
+      "target": "ex:pub/chemreasoner/software"
+    },
+    {
+      "id": "ex:pub/chemreasoner/edge/expert-reward",
+      "type": "USES_MODEL",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 7, Table 1 caption",
+            "note": "quote withheld: sha256:22e44fb223f071b44d0aeb4eb78570d01c37d752da1535ec55ccc60783a02430 chars:51",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/run/expert",
+      "target": "ex:pub/chemreasoner/model/gemnet"
+    },
+    {
+      "id": "ex:pub/chemreasoner/edge/planner-method",
+      "type": "EVALUATES",
+      "props": {
+        "evaluation_kind": "benchmark",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 7, Table 1, CHEMREASONER-Planner row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each",
+            "note": "quote withheld: sha256:d720b716efbadeb5889b5a2d53e270026c552d4b732c928e7a24d9e96f741c10 chars:43",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/run/planner",
+      "target": "ex:pub/chemreasoner/software"
+    },
+    {
+      "id": "ex:pub/chemreasoner/edge/planner-reward",
+      "type": "USES_MODEL",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 7, Table 1 caption",
+            "note": "quote withheld: sha256:22e44fb223f071b44d0aeb4eb78570d01c37d752da1535ec55ccc60783a02430 chars:51",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/run/planner",
+      "target": "ex:pub/chemreasoner/model/gemnet"
+    },
+    {
+      "id": "ex:pub/chemreasoner/edge/cuzn-gnn",
+      "type": "USES_MODEL",
+      "props": {
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 18, Table 3, CuZn, methanol pathway, CO2 row, GNN and DFT columns",
+            "note": "quote withheld: sha256:5f5627b7773c5fcd1827d325981e83d13f7e5a562f9d2d198bb8007e409d9f04 chars:25",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/comparison/cuzn/gnn",
+      "target": "ex:pub/chemreasoner/model/gemnet"
+    },
+    {
+      "id": "ex:pub/chemreasoner/edge/cuzn-compare",
+      "type": "EVALUATES",
+      "props": {
+        "criterion": "Comparison of reported adsorption energies for the same reported surface/adsorbate pair; paper does not give an acceptance threshold here.",
+        "evaluation_kind": "benchmark",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 18, Table 3, CuZn, methanol pathway, CO2 row, GNN and DFT columns",
+            "note": "quote withheld: sha256:5f5627b7773c5fcd1827d325981e83d13f7e5a562f9d2d198bb8007e409d9f04 chars:25",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/comparison/cuzn/dft",
+      "target": "ex:pub/chemreasoner/comparison/cuzn/gnn"
+    },
+    {
+      "id": "ex:pub/chemreasoner/edge/cualzn-gnn",
+      "type": "USES_MODEL",
+      "props": {
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 18, Table 3, CuAlZn, methanol pathway, CO2 row, GNN and DFT columns",
+            "note": "quote withheld: sha256:b0bc970d77a9c042963e211a2b0058c07bb1ce1425959b786c835657d5918f35 chars:27",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/comparison/cualzn/gnn",
+      "target": "ex:pub/chemreasoner/model/gemnet"
+    },
+    {
+      "id": "ex:pub/chemreasoner/edge/cualzn-compare",
+      "type": "EVALUATES",
+      "props": {
+        "criterion": "Comparison of reported adsorption energies for the same reported surface/adsorbate pair; paper does not give an acceptance threshold here.",
+        "evaluation_kind": "benchmark",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 18, Table 3, CuAlZn, methanol pathway, CO2 row, GNN and DFT columns",
+            "note": "quote withheld: sha256:b0bc970d77a9c042963e211a2b0058c07bb1ce1425959b786c835657d5918f35 chars:27",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/comparison/cualzn/dft",
+      "target": "ex:pub/chemreasoner/comparison/cualzn/gnn"
+    },
+    {
+      "id": "ex:pub/chemreasoner/edge/scope-about",
+      "type": "ABOUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "pp. 9–10, Impact Statement",
+            "note": "quote withheld: sha256:a865bb628c12445c1b823ae6f2424f3f6982d3eb6a11e2adf4257051e4461183 chars:50",
+            "source": "ex:pub/source/chem"
+          }
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/claim/scope",
+      "target": "ex:pub/chemreasoner/software"
+    },
+    {
+      "id": "ex:pub/chemreasoner/claim/scope/reported-in/chem",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "pp. 9–10, Impact Statement"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/claim/scope",
+      "target": "ex:pub/source/chem"
+    },
+    {
+      "id": "ex:pub/chemreasoner/comparison/cualzn/dft/reported-in/chem",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 18, Table 3, CuAlZn, methanol pathway, CO2 row, GNN and DFT columns",
+          "p. 18, Table 3, CuAlZn, methanol pathway, CO2 row, GNN and DFT columns; cell DFT",
+          "p. 18, Table 3, column header"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/comparison/cualzn/dft",
+      "target": "ex:pub/source/chem"
+    },
+    {
+      "id": "ex:pub/chemreasoner/comparison/cualzn/gnn/reported-in/chem",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 18, Table 3, CuAlZn, methanol pathway, CO2 row, GNN and DFT columns",
+          "p. 18, Table 3, CuAlZn, methanol pathway, CO2 row, GNN and DFT columns; cell GNN",
+          "p. 18, Table 3, column header"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/comparison/cualzn/gnn",
+      "target": "ex:pub/source/chem"
+    },
+    {
+      "id": "ex:pub/chemreasoner/comparison/cuzn/dft/reported-in/chem",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 18, Table 3, CuZn, methanol pathway, CO2 row, GNN and DFT columns",
+          "p. 18, Table 3, CuZn, methanol pathway, CO2 row, GNN and DFT columns; cell DFT",
+          "p. 18, Table 3, column header"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/comparison/cuzn/dft",
+      "target": "ex:pub/source/chem"
+    },
+    {
+      "id": "ex:pub/chemreasoner/comparison/cuzn/gnn/reported-in/chem",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 18, Table 3, CuZn, methanol pathway, CO2 row, GNN and DFT columns",
+          "p. 18, Table 3, CuZn, methanol pathway, CO2 row, GNN and DFT columns; cell GNN",
+          "p. 18, Table 3, column header"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/comparison/cuzn/gnn",
+      "target": "ex:pub/source/chem"
+    },
+    {
+      "id": "ex:pub/chemreasoner/hypothesis/expert/reported-in/chem",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 17, Table 2, rank 1; GPT-4, Expert and Planner columns"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/hypothesis/expert",
+      "target": "ex:pub/source/chem"
+    },
+    {
+      "id": "ex:pub/chemreasoner/hypothesis/gpt4/reported-in/chem",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 17, Table 2, rank 1; GPT-4, Expert and Planner columns"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/hypothesis/gpt4",
+      "target": "ex:pub/source/chem"
+    },
+    {
+      "id": "ex:pub/chemreasoner/hypothesis/planner/reported-in/chem",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 17, Table 2, rank 1; GPT-4, Expert and Planner columns"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/hypothesis/planner",
+      "target": "ex:pub/source/chem"
+    },
+    {
+      "id": "ex:pub/chemreasoner/hypothesis/reward/reported-in/chem",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 7, §5.1"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/hypothesis/reward",
+      "target": "ex:pub/source/chem"
+    },
+    {
+      "id": "ex:pub/chemreasoner/model/gemnet/reported-in/chem",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 7, System Implementation"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/model/gemnet",
+      "target": "ex:pub/source/chem"
+    },
+    {
+      "id": "ex:pub/chemreasoner/question/reward/reported-in/chem",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6, RQ1"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/question/reward",
+      "target": "ex:pub/source/chem"
+    },
+    {
+      "id": "ex:pub/chemreasoner/run/cot/reported-in/chem",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 7, Table 1 caption",
+          "p. 7, Table 1, Chain-of-Thought row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each",
+          "p. 7, Table 1, Chain-of-Thought row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell biofuels_gpt35",
+          "p. 7, Table 1, Chain-of-Thought row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell biofuels_gpt4",
+          "p. 7, Table 1, Chain-of-Thought row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell co2_conversion_gpt35",
+          "p. 7, Table 1, Chain-of-Thought row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell co2_conversion_gpt4",
+          "p. 7, Table 1, Chain-of-Thought row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell opencatalyst_gpt35",
+          "p. 7, Table 1, Chain-of-Thought row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell opencatalyst_gpt4"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/run/cot",
+      "target": "ex:pub/source/chem"
+    },
+    {
+      "id": "ex:pub/chemreasoner/run/expert/reported-in/chem",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 7, Table 1 caption",
+          "p. 7, Table 1, CHEMREASONER-Expert row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each",
+          "p. 7, Table 1, CHEMREASONER-Expert row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell biofuels_gpt35",
+          "p. 7, Table 1, CHEMREASONER-Expert row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell biofuels_gpt4",
+          "p. 7, Table 1, CHEMREASONER-Expert row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell co2_conversion_gpt35",
+          "p. 7, Table 1, CHEMREASONER-Expert row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell co2_conversion_gpt4",
+          "p. 7, Table 1, CHEMREASONER-Expert row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell opencatalyst_gpt35",
+          "p. 7, Table 1, CHEMREASONER-Expert row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell opencatalyst_gpt4"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/run/expert",
+      "target": "ex:pub/source/chem"
+    },
+    {
+      "id": "ex:pub/chemreasoner/run/llama2/reported-in/chem",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 7, System Implementation"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/run/llama2",
+      "target": "ex:pub/source/chem"
+    },
+    {
+      "id": "ex:pub/chemreasoner/run/planner/reported-in/chem",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 7, Table 1 caption",
+          "p. 7, Table 1, CHEMREASONER-Planner row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each",
+          "p. 7, Table 1, CHEMREASONER-Planner row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell biofuels_gpt35",
+          "p. 7, Table 1, CHEMREASONER-Planner row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell biofuels_gpt4",
+          "p. 7, Table 1, CHEMREASONER-Planner row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell co2_conversion_gpt35",
+          "p. 7, Table 1, CHEMREASONER-Planner row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell co2_conversion_gpt4",
+          "p. 7, Table 1, CHEMREASONER-Planner row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell opencatalyst_gpt35",
+          "p. 7, Table 1, CHEMREASONER-Planner row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell opencatalyst_gpt4"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/run/planner",
+      "target": "ex:pub/source/chem"
+    },
+    {
+      "id": "ex:pub/chemreasoner/run/sc/reported-in/chem",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 7, Table 1 caption",
+          "p. 7, Table 1, Self Consistency row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each",
+          "p. 7, Table 1, Self Consistency row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell biofuels_gpt35",
+          "p. 7, Table 1, Self Consistency row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell biofuels_gpt4",
+          "p. 7, Table 1, Self Consistency row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell co2_conversion_gpt35",
+          "p. 7, Table 1, Self Consistency row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell co2_conversion_gpt4",
+          "p. 7, Table 1, Self Consistency row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell opencatalyst_gpt35",
+          "p. 7, Table 1, Self Consistency row; columns OpenCatalyst, BioFuels, CO2-Conversion, GPT-4 then GPT-3.5 for each; cell opencatalyst_gpt4"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/run/sc",
+      "target": "ex:pub/source/chem"
+    },
+    {
+      "id": "ex:pub/chemreasoner/software/reported-in/chem",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1, code availability, note 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/software",
+      "target": "ex:pub/source/chem"
+    },
+    {
+      "id": "ex:pub/chemreasoner/variable/adsorption-energy/reported-in/chem",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 18, Table 3, column header"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/variable/adsorption-energy",
+      "target": "ex:pub/source/chem"
+    },
+    {
+      "id": "ex:pub/chemreasoner/variable/reward/reported-in/chem",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 7, Table 1 caption"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/chemreasoner/variable/reward",
+      "target": "ex:pub/source/chem"
+    }
+  ],
+  "directed": true,
+  "graph": {
+    "data_status": "research_data",
+    "description": "Representative curation of the refereed ICML paper: complete Table 1 reward matrix; selected Table 2 proposals and Table 3 paired values; method and limits. No wet-lab measurements or claim of novel catalysts. Human review pending.",
+    "follows_domains": [
+      "catalysis"
+    ],
+    "graph_id": "ex:pub/graph/chem",
+    "schema": "scale-catal",
+    "schema_version": "0.8.4",
+    "stewardship": {
+      "access": "public",
+      "autonomy_level": "A4",
+      "contributed_by": [
+        "scale:org/scale-researchers"
+      ],
+      "note": "Contribution requested by GitHub user sutanay; AI curated; no human review recorded.",
+      "project": "ex:pub/project/chem"
+    },
+    "title": "ChemReasoner (ICML 2024)"
+  },
+  "multigraph": true
+}
