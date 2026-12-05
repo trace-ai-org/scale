@@ -16,7 +16,7 @@ lossless original; a bundle is an export of it.
 ├── kg/
 │   ├── schema.json    the bundle schema: node and edge types, typed properties, `extends` naming scale-catal
 │   └── graph.json     the graph, node-link JSON
-└── scale/             with --with-document only: the scale-catal document, lossless, for SCALE
+└── scale/             the scale-catal document, lossless, which SCALE queries and answers read
     ├── graph.json     the document the bundle is made of, as the bundle's audience sees it (canonical JSON)
     └── rights.yaml    the rights of the sources it quotes
 ```
@@ -83,7 +83,7 @@ record at a time, so a graph larger than the browser holds as one text still ope
 drawn a window at a time, as many records as the reader sets, its sources by year or around a source; the windows one
 after the other cover the whole graph, and its search covers every record.
 
-**Asking it questions.** A bundle is answered over the scale-catal document it ships (`--with-document`), never over
+**Asking it questions.** A bundle is answered over the scale-catal document it ships, never over
 the format's graph, a display form SCALE's query plans do not read soundly (values in one unit per property, some kept
 only as text, ids of its own). A small bundle opens as its document. A windowed one is drawn from its own graph while
 its document is loaded into the page's SCALE worker a few MB at a time as the zip is read, never as one text in the page,
@@ -128,11 +128,12 @@ a bundle over the native document.
 ## A bundle that carries its scale-catal document
 
 The format's graph is a display form: values are converted to one unit per property, intervals, notes and passages are
-left out, and ids are the bundle's own. A SCALE reader that must keep everything (a private graph, catal-commons)
-needs the document itself, so `--with-document` ships it beside the format's graph:
+left out, and ids are the bundle's own. Queries and answers, and a SCALE reader that must keep everything (a private
+graph, catal-commons), need the document itself, so every bundle ships it beside the format's graph (`--with-document`,
+which earlier exports needed, is kept for scripts and changes nothing):
 
 ```bash
-scale graph export G --to kg-bundle --public --with-document --out DIR --bundle-id ID --version 1.0.0
+scale graph export G --to kg-bundle --public --out DIR --bundle-id ID --version 1.0.0
 ```
 
 `scale/graph.json` is the scale-catal document the bundle was made of, filtered for the bundle's audience (as the
@@ -156,4 +157,4 @@ rehydrate`).
 
 | bundle | version | graph | edges | notes |
 |---|---|---|---:|---|
-| — | — | — | — | None is kept in the repository. The full methanol graph is `graphs/methanol-synthesis-pre1966/`, with no quoted text of a source in copyright. `scale graph export graphs/methanol-synthesis-pre1966 --to kg-bundle --public --with-document --bundle-id methanol-synthesis-pre1966 --out methanol-synthesis-pre1966_v1.0.0` makes one of it that seeds catal-commons through the graph explorer (above), zipped with the folder at its top. |
+| — | — | — | — | None is kept in the repository. The full methanol graph is `graphs/methanol-synthesis-pre1966/`, with no quoted text of a source in copyright. `scale graph export graphs/methanol-synthesis-pre1966 --to kg-bundle --public --bundle-id methanol-synthesis-pre1966 --out methanol-synthesis-pre1966_v1.0.0` makes one of it that seeds catal-commons through the graph explorer (above), zipped with the folder at its top. |
