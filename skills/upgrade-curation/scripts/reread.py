@@ -84,9 +84,21 @@ def parse_json(text):
     return json.loads(t[i:j + 1])
 
 
-def page_of(loc):
-    m = re.match(r"\s*p+\.\s*(S?\d+)", loc or "")
-    return m.group(1) if m else None
+def page_of(loc, pages=None):
+    """The text page a locator points to: "p. 5, Table 2" or "[page 5]" -> "5". With the page texts, a locator in
+    the journal's own page numbers ("p. 2931, Table 1") goes to the page that prints that table or figure."""
+    m = re.match(r"\s*(?:p+\.|\[?page)\s*(S?\d+)", loc or "", re.I)
+    pg = m.group(1) if m else None
+    if pages is None or pg in pages:
+        return pg
+    t = re.search(r"\b(Table|Fig(?:ure)?\.?|Scheme)\s*(S?\d+)", loc or "", re.I)
+    if t:
+        word = "Fig" if t.group(1).lower().startswith("fig") else t.group(1)
+        pat = re.compile(rf"^\s*{word}\w*\.?\s*{t.group(2)}\b", re.I | re.M)
+        on = [p for p, text in pages.items() if pat.search(text)]
+        if on:
+            return on[0]
+    return pg
 
 
 def main():
@@ -148,7 +160,7 @@ def main():
         for p in it.get("could_add", []) + [x for x in it.get("asks", []) if isinstance(x, str)]:
             L = desc["labels"].get(n["label"], {})
             contracts[f"{n['label']}.{p}"] = str((L.get("properties") or {}).get(p, ""))[:700]
-        pg_ = {page_of(l) for l in it.get("locators", [])}
+        pg_ = {page_of(l, pages) for l in it.get("locators", [])}
         for p in it.get("could_add", []) + [x for x in it.get("asks", []) if isinstance(x, str)]:
             g_ = prop_groups.setdefault(p, {"records": [], "pages": set()})
             g_["records"].append(it["record"])
@@ -172,13 +184,13 @@ def main():
     for n in doc["nodes"]:
         um = [u for u in (n.get("props") or {}).get("unmodeled") or [] if relevant(u)]
         if um:
-            pg_ = {page_of(e.get("locator")) for e in (n.get("props") or {}).get("evidence") or []}
+            pg_ = {page_of(e.get("locator"), pages) for e in (n.get("props") or {}).get("evidence") or []}
             items.append({"record": n["id"], "label": n["label"], "unmodeled_notes": um, "_pages": pg_})
             cite_pages |= pg_
         if n["label"] == "Variable":
             k = (n.get("props") or {}).get("quantity_kind")
             if not k or k not in kinds:
-                pg_ = {page_of(e.get("locator")) for e in (n.get("props") or {}).get("evidence") or []}
+                pg_ = {page_of(e.get("locator"), pages) for e in (n.get("props") or {}).get("evidence") or []}
                 items.append({"record": n["id"], "label": "Variable", "quantity_kind_now": k,
                               "task": "give a declared quantity_kind", "_pages": pg_})
                 cite_pages |= pg_
@@ -219,7 +231,7 @@ def main():
             for p in ps:
                 holds_rv = {L for L, d_ in desc["labels"].items() if "result_values" in (d_.get("properties") or {})}
                 cand = [n["id"] for n in doc["nodes"] if n["label"] in holds_rv
-                        and any(page_of(e.get("locator")) == p for e in (n.get("props") or {}).get("evidence") or [])][:12]
+                        and any(page_of(e.get("locator"), pages) == p for e in (n.get("props") or {}).get("evidence") or [])][:12]
                 items.append({"record": f"page:{p}", "label": "page", "find_values_of_kinds": [k],
                               "candidate_records": cand, "_pages": {p}})
 
@@ -497,6 +509,32 @@ def main():
     def is_list_prop(rec, prop):
         n_ = nodes.get(rec) or {}
         return prop in LIST_PROPS or str(contracts.get(f"{n_.get('label')}.{prop}", "")).startswith("list[")
+    def scalar_of(rec, prop, value):
+        """A property that holds one plain value (enum, integer, number, string, boolean), not a value object:
+        (the value to write, None) or (None, why it cannot be written); (None, None) when the property takes value objects."""
+        n_ = nodes.get(rec) or {}
+        c_ = str(contracts.get(f"{n_.get('label')}.{prop}", "")).strip()
+        m_ = re.match(r"(enum\[([^\]]*)\]|integer|number|string|boolean)(?![\w[])", c_)
+        if not m_:
+            return None, None
+        x = value
+        if isinstance(x, dict):
+            x = next((x[k] for k in ("text_value", "value", "boolean_value") if x.get(k) not in (None, "")), None)
+        if m_.group(2) is not None:
+            opts = m_.group(2).split("|")
+            x = str(x or "").strip().lower().replace(" ", "_")
+            return (x, None) if x in opts and x != "not_reported" else (None, f"not one of {opts}")
+        if m_.group(1) == "integer":
+            try:
+                xf = float(x)
+            except (TypeError, ValueError):
+                return None, "not an integer"
+            return (int(xf), None) if xf == int(xf) else (None, "not an integer")
+        if m_.group(1) == "number":
+            return (x, None) if isinstance(x, (int, float)) and not isinstance(x, bool) else (None, "not a number")
+        if m_.group(1) == "boolean":
+            return (x, None) if isinstance(x, bool) else (None, "not true or false")
+        return (str(x), None) if x not in (None, "") else (None, "empty")
     ops_ = []
     for o in ans.get("ops", []):
         if o.get("op") in ("set_value", "add_value") and is_list_prop(o.get("record"), o.get("property")):
@@ -523,6 +561,14 @@ def main():
           if op.get("op") == "add_value" and op.get("property") not in LIST_PROPS and op.get("property") not in new_props:
               refused.append((op, "out of scope: add_value only to result_values or a list property this upgrade added"))
               continue
+          scalar, why_s = (scalar_of(op.get("record"), op.get("property"), op.get("value"))
+                           if op.get("op") == "set_value" else (None, None))
+          if why_s:
+              refused.append((op, f"{op.get('property')}: {why_s}"))
+              continue
+          if scalar is not None:     # one plain value: the quote is still checked against the page, then by the checker
+              op["value"] = {"value": scalar} if not isinstance(op.get("value"), dict) else op["value"]
+              op["scalar"] = scalar
           if op.get("op") in ("set_value", "add_value") and not isinstance(op.get("value"), dict):
               refused.append((op, "value is not one value object"))
               continue
@@ -562,7 +608,7 @@ def main():
                   refused.append((op, "quote is OCR noise"))
                   continue
               unit_ = str((op.get("value") or {}).get("unit") or "").strip()
-              why_ = unit_refusal(contracts.get(f"{n['label']}.{op.get('property')}", ""), op.get("property"), unit_,
+              why_ = None if "scalar" in op else unit_refusal(contracts.get(f"{n['label']}.{op.get('property')}", ""), op.get("property"), unit_,
                                   q + " " + str((op.get("value") or {}).get("as_reported") or ""))
               if why_:
                   refused.append((op, why_))
@@ -587,6 +633,16 @@ def main():
               while f"r{k}" in ids:
                   k += 1
               ev.append({"id": f"r{k}", "source": src, "locator": f"p. {pg}", "kind": "text", "quote": q})
+              if "scalar" in op:      # a plain value cites no evidence item (as curated graphs hold it); its quote
+                  ev.pop()             # was checked on the page and goes to the checker
+                  props[op["property"]] = op["value"] = op["scalar"]
+                  errs = errors_of(n["id"])
+                  if errs:
+                      n["props"] = json.loads(snapshot)
+                      refused.append((op, "validation: " + errs[0].get("message", "")[:150]))
+                  else:
+                      applied.append(op)
+                  continue
               v = {"status": "present", **(op.get("value") or {}), "evidence_ids": [f"r{k}"]}
               if v.get("qualifier") and v["qualifier"] not in ("exact", "approximate"):
                   v["qualifier"] = "approximate" if re.search(r"about|approx|~|circa|around", str(v["qualifier"]), re.I) else None
@@ -657,7 +713,8 @@ def main():
                   continue
               props["quantity_kind"] = op["quantity_kind"]
           elif op.get("op") == "resolve_note" and not any(o.get("record") == op.get("record") and o.get("op") in
-                                                        ("set_value", "add_value", "set_kind") for o in applied):
+                                                        ("set_value", "add_value", "set_kind") and "scalar" not in o
+                                                        for o in applied):   # a plain field holds no note's content
               refused.append((op, "nothing recorded on this record in this run: the note stays"))
               continue
           elif op.get("op") == "resolve_note":
@@ -732,8 +789,8 @@ def main():
     final = pgraph.validate(doc, spec, texts)
     log.update({"seconds": round(time.time() - t0, 1), "applied": applied, "refused": [[o, w] for o, w in refused],
                 "not_stated": ans.get("not_stated", []), "errors": len(final.errors),
-                "tokens_in": sum(c["prompt_tokens"] for c in log["calls"]),
-                "tokens_out": sum(c["completion_tokens"] for c in log["calls"])})
+                "tokens_in": sum(c.get("prompt_tokens", 0) for c in log["calls"]),
+                "tokens_out": sum(c.get("completion_tokens", 0) for c in log["calls"])})
     (folder / "work" / "reread_log.json").write_text(json.dumps(log, indent=1, ensure_ascii=False))
     print(json.dumps({k: log[k] for k in ("items", "pages", "tokens_in", "tokens_out", "seconds", "errors")}
                      | {"applied": len(applied), "refused": len(refused), "not_stated": len(log["not_stated"])}))

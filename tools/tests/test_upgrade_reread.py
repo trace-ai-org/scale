@@ -46,6 +46,14 @@ def test_a_locator_gives_its_page():
     assert reread.page_of("Figure 3") is None
 
 
+def test_a_locator_in_journal_page_numbers_goes_to_the_page_that_prints_its_table():
+    pages = {"1": "Title and abstract", "7": "text\nTable 1. Faradaic efficiencies\nrow", "8": "Table 2. Cells"}
+    assert reread.page_of("p. 2931, Table 1, row 1", pages) == "7"
+    assert reread.page_of("p. 2932, Table 2", pages) == "8"
+    assert reread.page_of("[page 7]", pages) == "7"
+    assert reread.page_of("p. 2931", pages) == "2931"
+
+
 def test_the_script_needs_an_endpoint_and_both_models():
     r = subprocess.run([sys.executable, str(SCRIPT), "--help"], capture_output=True, text=True)
     assert r.returncode == 0
