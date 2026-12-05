@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Every kg-bundle ships its scale-catal document; a query reads a link without props (tools; no schema change).**
+  A bundle made without `--with-document` carried only the format's display graph (values in one unit, intervals and
+  notes left out, ids of its own), which SCALE's query plans do not read soundly, so the graph explorer could not answer
+  over it. `scale graph export --to kg-bundle` and `scale source finish --bundle` now always ship the document under
+  `scale/` with the rights of the sources it quotes; quotes beyond a source's cap stop the export (cap them first), never
+  a bundle without its document, and `--with-document` is kept for scripts and changes nothing. A query plan with
+  evidence stopped on a link that leaves out `props`, which validation accepts; it is now read as empty.
 - **Pull requests open with what changes for a scientist and how to check it (agent instructions; no schema
   change).** A reviewer asked to learn from a pull request's first paragraph what changes for a scientist using SCALE
   and how to check it. `AGENTS.md` now says how agents write that paragraph (a review sub-agent drafts it from the diff

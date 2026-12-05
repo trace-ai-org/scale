@@ -636,10 +636,11 @@ def test_the_validator_warns_on_implausible_percentages_and_counts_second_hand_e
     assert not [m for m in msgs if m.startswith("results.carbon_balance:")]
 
 
-def test_a_bundle_ships_its_scale_catal_document_with_its_rights_only_when_asked_and_within_the_caps(tmp_path, capsys):
-    """--with-document: the scale-catal document the bundle is made of (as its audience sees it) goes under scale/ with
-    the rights of the sources it quotes, named and digested in bundle.json and sealed; quotes beyond a source's cap stop
-    the export before anything is written; an export without it leaves no earlier document behind."""
+def test_every_bundle_ships_its_scale_catal_document_with_its_rights_within_the_caps(tmp_path, capsys):
+    """Every kg-bundle ships the scale-catal document it is made of (as its audience sees it) under scale/ with the rights
+    of the sources it quotes, named and digested in bundle.json and sealed, so queries read the full graph losslessly;
+    --with-document changes nothing; quotes beyond a source's cap stop the export before anything is written, never a
+    bundle without its document."""
     import hashlib
     import shutil
     from scale import graphparts
@@ -651,8 +652,9 @@ def test_a_bundle_ships_its_scale_catal_document_with_its_rights_only_when_asked
     (g / "seed.json").write_text(dump_canonical(doc), encoding="utf-8")
     shutil.copy(pub / "rights.yaml", g / "rights.yaml")
     out = tmp_path / "b"
-    args = ["graph", "export", str(g / "seed.json"), "--to", "kg-bundle", "--public", "--out", str(out), "--bundle-id", "seed"]
-    assert main([*args, "--with-document"]) == 0
+    args = ["graph", "export", str(g / "seed.json"), "--to", "kg-bundle", "--public", "--out", str(out), "--bundle-id", "seed",
+            "--created", "2026-12-01T00:00:00Z"]
+    assert main(args) == 0
     d = json.loads((out / "bundle.json").read_text())["scale_document"]
     body = (out / "scale/graph.json").read_bytes()
     shipped = json.loads(body)                     # every record as the graph holds it; the header says whom it is for
@@ -663,14 +665,13 @@ def test_a_bundle_ships_its_scale_catal_document_with_its_rights_only_when_asked
     assert set(kept["sources"]) == {"ex:msyn/source/10.1002-ange.19270400603", "ex:msyn/source/10.1246-bcsj.29.587"}
     assert kept["limits"] == {"quote_chars": 0, "source_chars": 0}
     assert "scale/graph.json" in (out / "SHA256SUMS").read_text() and "scale/rights.yaml" in (out / "SHA256SUMS").read_text()
+    first = {p.relative_to(out): p.read_bytes() for p in out.rglob("*") if p.is_file()}
+    assert main([*args, "--with-document"]) == 0                    # the flag, kept for scripts, changes nothing
+    assert {p.relative_to(out): p.read_bytes() for p in out.rglob("*") if p.is_file()} == first
     # the public-domain source's quotes, in full, are beyond the cap of a source in copyright: nothing is written
     text = (g / "rights.yaml").read_text().replace("    class: public_domain", "    class: in_copyright")
     (g / "rights.yaml").write_text(text)
     before = {p: p.read_bytes() for p in out.rglob("*") if p.is_file()}
-    assert main([*args, "--with-document"]) != 0
+    assert main(args) != 0
     assert "not within the caps" in capsys.readouterr().err
     assert {p: p.read_bytes() for p in out.rglob("*") if p.is_file()} == before
-    # without --with-document the earlier export's document goes
-    assert main(args) == 0
-    assert not (out / "scale").exists() and "scale_document" not in json.loads((out / "bundle.json").read_text())
-    assert "scale/" not in (out / "SHA256SUMS").read_text()
