@@ -12,3 +12,7 @@ fixtures:
   reason: the synthetic laboratory files of the built-in-mapping example (a CO2RR workbook, a thermal test, kinetics,
     DFT energies and a characterization summary, all values invented for docs/data.md), one per mapping template of
     domain/data-mappings, matched by `scale data match` and compiled by `scale data add`
+- paths:
+  - tools/tests/fixtures/review-quality/published-cells.csv
+  reason: four printed cells (numbers and a unit) of Table 1 of Bilbrey et al., doi:10.1038/s41524-026-02051-8 (CC BY 4.0),
+    the oracle of the tests of the scientific review of key values (tools/tests/test_review_quality.py)

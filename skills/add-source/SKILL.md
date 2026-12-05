@@ -124,7 +124,7 @@ The status is `STARTED` and the folder holds `BRIEF.md`, the page texts and the 
    recording what the source reports, each record with its evidence; `scale graph describe <Label> --domain
    catalysis` for what to record.
 2. `scale source check <folder> --derive-links` until it reports no error (quotes stay within the copyright cap).
-3. `scale review values <graph> --out <folder>/review-values.md`, and the person checks it.
+3. `scale review values <graph> --out <folder>/review-values.md`, and the person checks it. Add `--checks <file> --key 'results.*'` (`--template` writes a blank one) to hold each key value until a person has read it in the original.
 4. `scale add-source --finish <folder> --into <DOC>`: the graph's records are added with their ids, the Source's rights
    entry goes to the data repository's `rights.yaml`, and the result must validate.
 

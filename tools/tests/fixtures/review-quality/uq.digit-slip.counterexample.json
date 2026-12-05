@@ -1,0 +1,1392 @@
+{
+  "nodes": [
+    {
+      "id": "ex:pub/source/10.1038-s41524-026-02051-8",
+      "label": "Source",
+      "props": {
+        "name": "Assessing universal MLIP robustness with per-atom uncertainty for simulations of solid-liquid interfaces",
+        "kind": "article",
+        "doi": "10.1038/s41524-026-02051-8",
+        "licence": "CC-BY-4.0",
+        "origin": "curated",
+        "peer_reviewed": true,
+        "retrieved_from": "https://www.nature.com/articles/s41524-026-02051-8.pdf",
+        "retrieved_on": "2026-12-01",
+        "text_sha256": "323418534ecf02a5caa3a4f5f28fead554b72ab1ceb43bd526331cca91e3e715",
+        "text_version": "version_of_record",
+        "title": "Assessing universal MLIP robustness with per-atom uncertainty for simulations of solid-liquid interfaces",
+        "url": "https://doi.org/10.1038/s41524-026-02051-8",
+        "venue": "npj Computational Materials",
+        "year": 2026
+      }
+    },
+    {
+      "id": "scale:org/scale-researchers",
+      "label": "Institution",
+      "props": {
+        "name": "SCALE researchers",
+        "institution_kind": "other",
+        "note": "the researchers who curate and maintain SCALE's public graphs; no institution or person is named",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "ex:pub/project/10.1038-s41524-026-02051-8",
+      "label": "Project",
+      "props": {
+        "name": "Study of Assessing universal MLIP robustness with per-atom uncertainty for simulations of solid-liquid interfaces",
+        "note": "Curating one source, ex:pub/source/10.1038-s41524-026-02051-8.",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/system",
+      "label": "ObjectOfStudy",
+      "props": {
+        "name": "Au(100)–O₂*–H₂O/NaOH model interface",
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 5, Methods > AIMD simulations",
+            "quote": "explicit Na+/OH−",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "generality": "particular",
+        "object_kind": "system",
+        "origin": "reported",
+        "scope": "Adsorbed O₂ on Au(100) with explicit water and Na⁺/OH⁻; simulated alkaline case, not a reactor or measured catalytic test."
+      }
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/neutral",
+      "label": "ObjectOfStudy",
+      "props": {
+        "name": "Au(100)–O₂*–H₂O model interface",
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 5, Methods > AIMD simulations",
+            "quote": "neutral (pH 7) solution model",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "generality": "particular",
+        "object_kind": "system",
+        "origin": "reported",
+        "scope": "Adsorbed O₂ on Au(100) with explicit water; no NaOH."
+      }
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/aimd",
+      "label": "Computation",
+      "props": {
+        "name": "AIMD computational reference",
+        "computation_kind": "electronic_structure",
+        "dispersion": {
+          "status": "present",
+          "as_reported": "DFT-D3",
+          "text_value": "DFT-D3"
+        },
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 5, Methods > AIMD simulations",
+            "quote": "the Perdew-Burke-Ernzerhof (PBE) exchange-correlation",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "experiment_kind": "computational",
+        "level_of_theory": {
+          "status": "present",
+          "as_reported": "PBE",
+          "text_value": "PBE"
+        },
+        "method": "Periodic DFT in CP2K; Nosé–Hoover chain thermostat",
+        "origin": "reported",
+        "solvation": "explicit",
+        "task": "Generate atomistic reference trajectories for both model interfaces"
+      }
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/software",
+      "label": "Software",
+      "props": {
+        "name": "PNNL UQ-MLIP (formerly SNAP)",
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 6, Code availability",
+            "quote": "github.com/pnnl/SNAP.",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "note": "The Code availability section cites pnnl/SNAP, and that URL redirects to pnnl/UQ-MLIP. The repository README independently lists this DOI. No claim that specific simulation results were reproduced.",
+        "origin": "reported",
+        "repository": "https://github.com/pnnl/UQ-MLIP",
+        "software_kind": "library"
+      }
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/mace",
+      "label": "Model",
+      "props": {
+        "name": "MACE universal machine-learning interatomic potential",
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "table",
+            "locator": "p. 3, Table 1, model columns",
+            "quote": "MACEPT\nMACEFT",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "model_kind": "machine-learning interatomic potential",
+        "origin": "reported",
+        "validity_domain": "Two Au(100)–O₂* solid–liquid model interfaces in the reported benchmark; no general validity inferred."
+      }
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-alkaline",
+      "label": "Analysis",
+      "props": {
+        "name": "MACE RDF benchmark, alkaline interface",
+        "analysis_kind": "statistical",
+        "evaluation_basis": "numerical",
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "table",
+            "locator": "p. 3, Table 1, title",
+            "quote": "Wasserstein distances (Å) between partial RDFs from MLMD vs AIMD",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "ausub",
+            "kind": "table",
+            "locator": "p. 3, Table 1, alkaline system, subsurface Au–Au row and MACE PT/FT columns",
+            "quote": "0.20\n0.13\n0.22\n0.16\n0.24\n0.03",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "na_o2",
+            "kind": "table",
+            "locator": "p. 3, Table 1, alkaline system, Na–adsorbed O₂* row and MACE PT/FT columns",
+            "quote": "0.00\n1.40\n0.00\n0.50",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "na_adsorbed_o2_finetuned_cell",
+            "kind": "table",
+            "locator": "p. 3, Table 1, alkaline, Na–O₂* row, MACE FT column",
+            "note": "Cell visually checked against the rendered table; the exact column association is a manual check.",
+            "quote": "1.40",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "na_adsorbed_o2_pretrained_cell",
+            "kind": "table",
+            "locator": "p. 3, Table 1, alkaline, Na–O₂* row, MACE PT column",
+            "note": "Cell visually checked against the rendered table; the exact column association is a manual check.",
+            "quote": "0.00",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "subsurface_au_au_finetuned_cell",
+            "kind": "table",
+            "locator": "p. 3, Table 1, alkaline, subsurface Au–Au row, MACE FT column",
+            "note": "Cell visually checked against the rendered table; the exact column association is a manual check.",
+            "quote": "0.03",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "subsurface_au_au_pretrained_cell",
+            "kind": "table",
+            "locator": "p. 3, Table 1, alkaline, subsurface Au–Au row, MACE PT column",
+            "note": "Cell visually checked against the rendered table; the exact column association is a manual check.",
+            "quote": "0.24",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "experiment_kind": "computational",
+        "experiment_status": "completed",
+        "goal": "benchmark",
+        "method": "Wasserstein distance between corresponding partial radial distribution functions (RDFs) from MLMD and AIMD; pretrained and finetuned columns, same modeled system.",
+        "note": "Smaller RDF distance means better agreement with AIMD for that atom pair. A reported 0.00 is a distribution comparison at printed precision; it is not a measured zero concentration or catalytic inactivity.",
+        "origin": "reported",
+        "results": {
+          "na_adsorbed_o2_finetuned": {
+            "status": "present",
+            "as_reported": "1.40",
+            "evidence_ids": [
+              "na_adsorbed_o2_finetuned_cell"
+            ],
+            "unit": "Å",
+            "value": 14
+          },
+          "na_adsorbed_o2_pretrained": {
+            "status": "present",
+            "as_reported": "0.00",
+            "evidence_ids": [
+              "na_adsorbed_o2_pretrained_cell"
+            ],
+            "unit": "Å",
+            "value": 0.0
+          },
+          "subsurface_au_au_finetuned": {
+            "status": "present",
+            "as_reported": "0.03",
+            "evidence_ids": [
+              "subsurface_au_au_finetuned_cell"
+            ],
+            "unit": "Å",
+            "value": 0.03
+          },
+          "subsurface_au_au_pretrained": {
+            "status": "present",
+            "as_reported": "0.24",
+            "evidence_ids": [
+              "subsurface_au_au_pretrained_cell"
+            ],
+            "unit": "Å",
+            "value": 0.24
+          }
+        }
+      }
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-neutral",
+      "label": "Analysis",
+      "props": {
+        "name": "MACE RDF benchmark, neutral interface",
+        "analysis_kind": "statistical",
+        "evaluation_basis": "numerical",
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "table",
+            "locator": "p. 3, Table 1, title",
+            "quote": "Wasserstein distances (Å) between partial RDFs from MLMD vs AIMD",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "au_o2_neutral",
+            "kind": "table",
+            "locator": "p. 3, Table 1, neutral system, Au–adsorbed O₂* row and MACE PT/FT columns",
+            "quote": "0.05\n0.08\n0.13\n0.22",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "au_adsorbed_o2_finetuned_cell",
+            "kind": "table",
+            "locator": "p. 3, Table 1, neutral, Au–O₂* row, MACE FT column",
+            "note": "Cell visually checked against the rendered table; the exact column association is a manual check.",
+            "quote": "0.08",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "au_adsorbed_o2_pretrained_cell",
+            "kind": "table",
+            "locator": "p. 3, Table 1, neutral, Au–O₂* row, MACE PT column",
+            "note": "Cell visually checked against the rendered table; the exact column association is a manual check.",
+            "quote": "0.05",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "experiment_kind": "computational",
+        "experiment_status": "completed",
+        "goal": "benchmark",
+        "method": "Wasserstein distance between corresponding partial RDFs in MLMD and AIMD; neutral water model only.",
+        "origin": "reported",
+        "results": {
+          "au_adsorbed_o2_finetuned": {
+            "status": "present",
+            "as_reported": "0.08",
+            "evidence_ids": [
+              "au_adsorbed_o2_finetuned_cell"
+            ],
+            "unit": "Å",
+            "value": 0.08
+          },
+          "au_adsorbed_o2_pretrained": {
+            "status": "present",
+            "as_reported": "0.05",
+            "evidence_ids": [
+              "au_adsorbed_o2_pretrained_cell"
+            ],
+            "unit": "Å",
+            "value": 0.05
+          }
+        }
+      }
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/uma",
+      "label": "Model",
+      "props": {
+        "name": "UMA universal machine-learning interatomic potential",
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "table",
+            "locator": "p. 3, Table 1, model columns",
+            "quote": "UMAPT\nUMAFT",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "model_kind": "machine-learning interatomic potential",
+        "origin": "reported",
+        "validity_domain": "Two Au(100)–O₂* solid–liquid model interfaces in the reported benchmark; no general validity inferred."
+      }
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-alkaline",
+      "label": "Analysis",
+      "props": {
+        "name": "UMA RDF benchmark, alkaline interface",
+        "analysis_kind": "statistical",
+        "evaluation_basis": "numerical",
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "table",
+            "locator": "p. 3, Table 1, title",
+            "quote": "Wasserstein distances (Å) between partial RDFs from MLMD vs AIMD",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "ausub",
+            "kind": "table",
+            "locator": "p. 3, Table 1, alkaline system, subsurface Au–Au row and UMA PT/FT columns",
+            "quote": "0.24\n0.03\n0.22\n0.11",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "na_o2",
+            "kind": "table",
+            "locator": "p. 3, Table 1, alkaline system, Na–adsorbed O₂* row and UMA PT/FT columns",
+            "quote": "0.00\n1.40\n0.00\n0.50",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "na_adsorbed_o2_finetuned_cell",
+            "kind": "table",
+            "locator": "p. 3, Table 1, alkaline, Na–O₂* row, UMA FT column",
+            "note": "Cell visually checked against the rendered table; the exact column association is a manual check.",
+            "quote": "0.50",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "na_adsorbed_o2_pretrained_cell",
+            "kind": "table",
+            "locator": "p. 3, Table 1, alkaline, Na–O₂* row, UMA PT column",
+            "note": "Cell visually checked against the rendered table; the exact column association is a manual check.",
+            "quote": "0.00",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "subsurface_au_au_finetuned_cell",
+            "kind": "table",
+            "locator": "p. 3, Table 1, alkaline, subsurface Au–Au row, UMA FT column",
+            "note": "Cell visually checked against the rendered table; the exact column association is a manual check.",
+            "quote": "0.11",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "subsurface_au_au_pretrained_cell",
+            "kind": "table",
+            "locator": "p. 3, Table 1, alkaline, subsurface Au–Au row, UMA PT column",
+            "note": "Cell visually checked against the rendered table; the exact column association is a manual check.",
+            "quote": "0.22",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "experiment_kind": "computational",
+        "experiment_status": "completed",
+        "goal": "benchmark",
+        "method": "Wasserstein distance between corresponding partial radial distribution functions (RDFs) from MLMD and AIMD; pretrained and finetuned columns, same modeled system.",
+        "note": "Smaller RDF distance means better agreement with AIMD for that atom pair. A reported 0.00 is a distribution comparison at printed precision; it is not a measured zero concentration or catalytic inactivity.",
+        "origin": "reported",
+        "results": {
+          "na_adsorbed_o2_finetuned": {
+            "status": "present",
+            "as_reported": "0.50",
+            "evidence_ids": [
+              "na_adsorbed_o2_finetuned_cell"
+            ],
+            "unit": "Å",
+            "value": 0.5
+          },
+          "na_adsorbed_o2_pretrained": {
+            "status": "present",
+            "as_reported": "0.00",
+            "evidence_ids": [
+              "na_adsorbed_o2_pretrained_cell"
+            ],
+            "unit": "Å",
+            "value": 0.0
+          },
+          "subsurface_au_au_finetuned": {
+            "status": "present",
+            "as_reported": "0.11",
+            "evidence_ids": [
+              "subsurface_au_au_finetuned_cell"
+            ],
+            "unit": "Å",
+            "value": 0.11
+          },
+          "subsurface_au_au_pretrained": {
+            "status": "present",
+            "as_reported": "0.22",
+            "evidence_ids": [
+              "subsurface_au_au_pretrained_cell"
+            ],
+            "unit": "Å",
+            "value": 0.22
+          }
+        }
+      }
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-neutral",
+      "label": "Analysis",
+      "props": {
+        "name": "UMA RDF benchmark, neutral interface",
+        "analysis_kind": "statistical",
+        "evaluation_basis": "numerical",
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "table",
+            "locator": "p. 3, Table 1, title",
+            "quote": "Wasserstein distances (Å) between partial RDFs from MLMD vs AIMD",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "au_o2_neutral",
+            "kind": "table",
+            "locator": "p. 3, Table 1, neutral system, Au–adsorbed O₂* row and UMA PT/FT columns",
+            "quote": "0.05\n0.08\n0.13\n0.22",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "au_adsorbed_o2_finetuned_cell",
+            "kind": "table",
+            "locator": "p. 3, Table 1, neutral, Au–O₂* row, UMA FT column",
+            "note": "Cell visually checked against the rendered table; the exact column association is a manual check.",
+            "quote": "0.22",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "au_adsorbed_o2_pretrained_cell",
+            "kind": "table",
+            "locator": "p. 3, Table 1, neutral, Au–O₂* row, UMA PT column",
+            "note": "Cell visually checked against the rendered table; the exact column association is a manual check.",
+            "quote": "0.13",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "experiment_kind": "computational",
+        "experiment_status": "completed",
+        "goal": "benchmark",
+        "method": "Wasserstein distance between corresponding partial RDFs in MLMD and AIMD; neutral water model only.",
+        "origin": "reported",
+        "results": {
+          "au_adsorbed_o2_finetuned": {
+            "status": "present",
+            "as_reported": "0.22",
+            "evidence_ids": [
+              "au_adsorbed_o2_finetuned_cell"
+            ],
+            "unit": "Å",
+            "value": 0.22
+          },
+          "au_adsorbed_o2_pretrained": {
+            "status": "present",
+            "as_reported": "0.13",
+            "evidence_ids": [
+              "au_adsorbed_o2_pretrained_cell"
+            ],
+            "unit": "Å",
+            "value": 0.13
+          }
+        }
+      }
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/sodium-uq",
+      "label": "Analysis",
+      "props": {
+        "name": "MACE modeled per-atom sodium uncertainty",
+        "analysis_kind": "statistical",
+        "evaluation_basis": "numerical",
+        "evidence": [
+          {
+            "id": "gbm",
+            "kind": "text",
+            "locator": "p. 3, Per-atom uncertainty quantification",
+            "quote": "training a quantile GBM on per-atom embeddings from MACE",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "means",
+            "kind": "text",
+            "locator": "p. 4, Relative uncertainty, sodium paragraph",
+            "quote": "0.19 to 0.23 after ﬁnetuning on Au-O2*-H2O/NaOH.",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "experiment_kind": "computational",
+        "experiment_status": "completed",
+        "goal": "investigate",
+        "method": "Post-training gradient boosting quantile regression on MACE embeddings; intervals are for the model’s latent atomwise energy contributions; mean relative uncertainty is dimensionless.",
+        "origin": "reported",
+        "results": {
+          "mean_relative_uncertainty_na_finetuned": {
+            "status": "present",
+            "as_reported": "0.23",
+            "evidence_ids": [
+              "means"
+            ],
+            "note": "Dimensionless by definition; unit not printed.",
+            "unit": "1",
+            "value": 0.23
+          },
+          "mean_relative_uncertainty_na_pretrained": {
+            "status": "present",
+            "as_reported": "0.19",
+            "evidence_ids": [
+              "means"
+            ],
+            "note": "Dimensionless by definition; unit not printed.",
+            "unit": "1",
+            "value": 0.19
+          }
+        },
+        "unmodeled": [
+          "Atomic pair, RDF distance and model-stage context are kept in named fields and locators rather than first-class queryable dimensions of these result entries. Latent MLIP atom-energy interval is not an uncertainty on a measured physical energy or a calibrated proxy for its error."
+        ]
+      }
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/latent-target",
+      "label": "Claim",
+      "props": {
+        "name": "Latent target is not physical atom-energy truth",
+        "claim_kind": "finding",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 3, Per-atom uncertainty quantification",
+            "quote": "the MLIP, rather than a physical property.",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "inference_type": "computational",
+        "origin": "reported",
+        "scope": "MACE quantile-GBM diagnostic for the benchmarked interfaces.",
+        "statement": "The diagnosed per-atom energy is a hidden model contribution to total energy, not a separately physical observable; the fitted quantile interval therefore probes robustness of a learned representation and is not a measured atomwise error."
+      }
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/shell",
+      "label": "Analysis",
+      "props": {
+        "name": "Na–adsorbed O₂* first-shell comparison",
+        "analysis_kind": "statistical",
+        "evaluation_basis": "numerical",
+        "evidence": [
+          {
+            "id": "table",
+            "kind": "table",
+            "locator": "p. 3, Table 2, Na–adsorbed O₂* distance and coordination for AIMD and fine-tuned models",
+            "quote": "2.88\n1.4\nUMAPT\n2.53\n5.3\n–\n–\nUMAFT\n2.61\n5.5\n3.16\n0.2",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "absent",
+            "kind": "text",
+            "locator": "p. 3, Table 2 discussion",
+            "quote": "O2* was not\nobserved in the ﬁrst solvation shell",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "mace_finetuned_na_adsorbed_o2_coordination_cell",
+            "kind": "table",
+            "locator": "p. 3, Table 2, alkaline, Na–O₂*, MACE FT row, coordination column",
+            "note": "Cell visually checked against the rendered table; the exact column association is a manual check.",
+            "quote": "1.4",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "mace_finetuned_na_adsorbed_o2_distance_cell",
+            "kind": "table",
+            "locator": "p. 3, Table 2, alkaline, Na–O₂*, MACE FT row, distance column",
+            "note": "Cell visually checked against the rendered table; the exact column association is a manual check.",
+            "quote": "2.88",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "uma_finetuned_na_adsorbed_o2_coordination_cell",
+            "kind": "table",
+            "locator": "p. 3, Table 2, alkaline, Na–O₂*, UMA FT row, coordination column",
+            "note": "Cell visually checked against the rendered table; the exact column association is a manual check.",
+            "quote": "0.2",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          },
+          {
+            "id": "uma_finetuned_na_adsorbed_o2_distance_cell",
+            "kind": "table",
+            "locator": "p. 3, Table 2, alkaline, Na–O₂*, UMA FT row, distance column",
+            "note": "Cell visually checked against the rendered table; the exact column association is a manual check.",
+            "quote": "3.16",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "experiment_kind": "computational",
+        "experiment_status": "completed",
+        "goal": "benchmark",
+        "method": "First solvation shell (up to 3.4 Å) of sodium in alkaline-interface trajectories, reported against AIMD.",
+        "origin": "reported",
+        "results": {
+          "aimd_na_adsorbed_o2_distance": {
+            "status": "not_applicable",
+            "evidence_ids": [
+              "absent"
+            ],
+            "note": "Dash in Table 2: no O₂* found in the first shell in that trajectory; not zero distance."
+          },
+          "mace_finetuned_na_adsorbed_o2_coordination": {
+            "status": "present",
+            "as_reported": "1.4",
+            "evidence_ids": [
+              "mace_finetuned_na_adsorbed_o2_coordination_cell"
+            ],
+            "note": "Mean coordination number, dimensionless; unit not printed.",
+            "unit": "1",
+            "value": 1.4
+          },
+          "mace_finetuned_na_adsorbed_o2_distance": {
+            "status": "present",
+            "as_reported": "2.88",
+            "evidence_ids": [
+              "mace_finetuned_na_adsorbed_o2_distance_cell"
+            ],
+            "unit": "Å",
+            "value": 2.88
+          },
+          "uma_finetuned_na_adsorbed_o2_coordination": {
+            "status": "present",
+            "as_reported": "0.2",
+            "evidence_ids": [
+              "uma_finetuned_na_adsorbed_o2_coordination_cell"
+            ],
+            "note": "Mean coordination number, dimensionless; unit not printed.",
+            "unit": "1",
+            "value": 0.2
+          },
+          "uma_finetuned_na_adsorbed_o2_distance": {
+            "status": "present",
+            "as_reported": "3.16",
+            "evidence_ids": [
+              "uma_finetuned_na_adsorbed_o2_distance_cell"
+            ],
+            "unit": "Å",
+            "value": 3.16
+          }
+        }
+      }
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/localised-outcome",
+      "label": "Claim",
+      "props": {
+        "name": "Fine-tuning gains are nonuniform",
+        "claim_kind": "comparison",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 4, Discussion",
+            "quote": "highly localized,\natom-speciﬁc improvements in model performance rather than uniform\ngains.",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "inference_type": "computational",
+        "origin": "reported",
+        "scope": "AIMD versus MACE and UMA for modeled Au(100)–O₂*–H₂O/NaOH. No claim about catalytic activity or independent experimental validation.",
+        "statement": "Fine-tuning improved several bulk-like structural comparisons but worsened sodium near adsorbed oxygen in both potentials under the reported alkaline setup."
+      }
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/domain-shift",
+      "label": "Claim",
+      "props": {
+        "name": "Domain shift as a proposed explanation",
+        "claim_kind": "causal",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 4, Discussion of domain shift",
+            "quote": "the addition of\nthese environments during ﬁnetuning represents a “domain shift”.",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "inference_type": "computational",
+        "origin": "reported",
+        "scope": "Interpretation about the tested training distributions and interfacial sodium.",
+        "statement": "The authors propose a mismatch between ionic-solid environments in pretraining and solvated Na⁺ in fine-tuning as an explanation for worsening local sodium behavior. This is their interpretation, not a separate measured mechanism."
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "ex:pub/project/10.1038-s41524-026-02051-8/participant/scale-researchers",
+      "type": "PARTICIPATES_IN",
+      "props": {
+        "origin": "curated",
+        "role": "data_provider"
+      },
+      "source": "scale:org/scale-researchers",
+      "target": "ex:pub/project/10.1038-s41524-026-02051-8"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/aimd-alkaline",
+      "type": "EXAMINES",
+      "props": {
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 5, Methods > AIMD simulations",
+            "quote": "explicit Na+/OH−",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/aimd",
+      "target": "ex:pub/uq/10.1038-s41524-026-02051-8/system"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/aimd-neutral",
+      "type": "EXAMINES",
+      "props": {
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 5, Methods > AIMD simulations",
+            "quote": "neutral (pH 7) solution model",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/aimd",
+      "target": "ex:pub/uq/10.1038-s41524-026-02051-8/neutral"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-alkaline-examines",
+      "type": "EXAMINES",
+      "props": {
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "table",
+            "locator": "p. 3, Table 1, alkaline system, Na–adsorbed O₂* row",
+            "quote": "Na-O2*",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-alkaline",
+      "target": "ex:pub/uq/10.1038-s41524-026-02051-8/system"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-alkaline-eval",
+      "type": "EVALUATES",
+      "props": {
+        "evaluation_kind": "benchmark",
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "table",
+            "locator": "p. 3, Table 1, title",
+            "quote": "Wasserstein distances (Å) between partial RDFs from MLMD vs AIMD",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-alkaline",
+      "target": "ex:pub/uq/10.1038-s41524-026-02051-8/mace"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-alkaline-reference",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "table",
+            "locator": "p. 3, Table 1, title",
+            "quote": "Wasserstein distances (Å) between partial RDFs from MLMD vs AIMD",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "origin": "reported",
+        "role": "reference_standard"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-alkaline",
+      "target": "ex:pub/uq/10.1038-s41524-026-02051-8/aimd"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-neutral-examines",
+      "type": "EXAMINES",
+      "props": {
+        "evidence": [
+          {
+            "id": "au_o2_neutral",
+            "kind": "table",
+            "locator": "p. 3, Table 1, neutral system, Au–adsorbed O₂* row and MACE PT/FT columns",
+            "quote": "0.05\n0.08\n0.13\n0.22",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-neutral",
+      "target": "ex:pub/uq/10.1038-s41524-026-02051-8/neutral"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-neutral-eval",
+      "type": "EVALUATES",
+      "props": {
+        "evaluation_kind": "benchmark",
+        "evidence": [
+          {
+            "id": "au_o2_neutral",
+            "kind": "table",
+            "locator": "p. 3, Table 1, neutral system, Au–adsorbed O₂* row and MACE PT/FT columns",
+            "quote": "0.05\n0.08\n0.13\n0.22",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-neutral",
+      "target": "ex:pub/uq/10.1038-s41524-026-02051-8/mace"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-neutral-reference",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "table",
+            "locator": "p. 3, Table 1, title",
+            "quote": "Wasserstein distances (Å) between partial RDFs from MLMD vs AIMD",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "origin": "reported",
+        "role": "reference_standard"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-neutral",
+      "target": "ex:pub/uq/10.1038-s41524-026-02051-8/aimd"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-alkaline-examines",
+      "type": "EXAMINES",
+      "props": {
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "table",
+            "locator": "p. 3, Table 1, alkaline system, Na–adsorbed O₂* row",
+            "quote": "Na-O2*",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-alkaline",
+      "target": "ex:pub/uq/10.1038-s41524-026-02051-8/system"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-alkaline-eval",
+      "type": "EVALUATES",
+      "props": {
+        "evaluation_kind": "benchmark",
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "table",
+            "locator": "p. 3, Table 1, title",
+            "quote": "Wasserstein distances (Å) between partial RDFs from MLMD vs AIMD",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-alkaline",
+      "target": "ex:pub/uq/10.1038-s41524-026-02051-8/uma"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-alkaline-reference",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "table",
+            "locator": "p. 3, Table 1, title",
+            "quote": "Wasserstein distances (Å) between partial RDFs from MLMD vs AIMD",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "origin": "reported",
+        "role": "reference_standard"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-alkaline",
+      "target": "ex:pub/uq/10.1038-s41524-026-02051-8/aimd"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-neutral-examines",
+      "type": "EXAMINES",
+      "props": {
+        "evidence": [
+          {
+            "id": "au_o2_neutral",
+            "kind": "table",
+            "locator": "p. 3, Table 1, neutral system, Au–adsorbed O₂* row and UMA PT/FT columns",
+            "quote": "0.05\n0.08\n0.13\n0.22",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-neutral",
+      "target": "ex:pub/uq/10.1038-s41524-026-02051-8/neutral"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-neutral-eval",
+      "type": "EVALUATES",
+      "props": {
+        "evaluation_kind": "benchmark",
+        "evidence": [
+          {
+            "id": "au_o2_neutral",
+            "kind": "table",
+            "locator": "p. 3, Table 1, neutral system, Au–adsorbed O₂* row and UMA PT/FT columns",
+            "quote": "0.05\n0.08\n0.13\n0.22",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-neutral",
+      "target": "ex:pub/uq/10.1038-s41524-026-02051-8/uma"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-neutral-reference",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "table",
+            "locator": "p. 3, Table 1, title",
+            "quote": "Wasserstein distances (Å) between partial RDFs from MLMD vs AIMD",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "origin": "reported",
+        "role": "reference_standard"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-neutral",
+      "target": "ex:pub/uq/10.1038-s41524-026-02051-8/aimd"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/uq-examines",
+      "type": "EXAMINES",
+      "props": {
+        "evidence": [
+          {
+            "id": "means",
+            "kind": "text",
+            "locator": "p. 4, Relative uncertainty, sodium paragraph",
+            "quote": "0.19 to 0.23 after ﬁnetuning on Au-O2*-H2O/NaOH.",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/sodium-uq",
+      "target": "ex:pub/uq/10.1038-s41524-026-02051-8/system"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/uq-model",
+      "type": "USES_MODEL",
+      "props": {
+        "evidence": [
+          {
+            "id": "gbm",
+            "kind": "text",
+            "locator": "p. 3, Per-atom uncertainty quantification",
+            "quote": "training a quantile GBM on per-atom embeddings from MACE",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/sodium-uq",
+      "target": "ex:pub/uq/10.1038-s41524-026-02051-8/mace"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/latent-target-uq",
+      "type": "ABOUT",
+      "props": {
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 3, Per-atom uncertainty quantification",
+            "quote": "the MLIP, rather than a physical property.",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/latent-target",
+      "target": "ex:pub/uq/10.1038-s41524-026-02051-8/sodium-uq"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/shell-reference",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "id": "absent",
+            "kind": "text",
+            "locator": "p. 3, Table 2 discussion",
+            "quote": "observed in the ﬁrst solvation shell of any of the sodium atoms",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "origin": "reported",
+        "role": "reference_standard"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/shell",
+      "target": "ex:pub/uq/10.1038-s41524-026-02051-8/aimd"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/shell-examines",
+      "type": "EXAMINES",
+      "props": {
+        "evidence": [
+          {
+            "id": "table",
+            "kind": "table",
+            "locator": "p. 3, Table 2, Na–adsorbed O₂* distance and coordination for AIMD and fine-tuned models",
+            "quote": "2.88\n1.4\nUMAPT\n2.53\n5.3\n–\n–\nUMAFT\n2.61\n5.5\n3.16\n0.2",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/shell",
+      "target": "ex:pub/uq/10.1038-s41524-026-02051-8/system"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/localised-mace",
+      "type": "ABOUT",
+      "props": {
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 4, Discussion",
+            "quote": "highly localized,\natom-speciﬁc improvements in model performance rather than uniform\ngains.",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/localised-outcome",
+      "target": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-alkaline"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/localised-uma",
+      "type": "ABOUT",
+      "props": {
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 4, Discussion",
+            "quote": "highly localized,\natom-speciﬁc improvements in model performance rather than uniform\ngains.",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/localised-outcome",
+      "target": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-alkaline"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/domain-shift-uq",
+      "type": "ABOUT",
+      "props": {
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 4, Discussion of domain shift",
+            "quote": "the addition of\nthese environments during ﬁnetuning represents a “domain shift”.",
+            "source": "ex:pub/source/10.1038-s41524-026-02051-8"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/domain-shift",
+      "target": "ex:pub/uq/10.1038-s41524-026-02051-8/sodium-uq"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/aimd/reported-in/10.1038-s41524-026-02051-8",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 5, Methods > AIMD simulations"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/aimd",
+      "target": "ex:pub/source/10.1038-s41524-026-02051-8"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/domain-shift/reported-in/10.1038-s41524-026-02051-8",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4, Discussion of domain shift"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/domain-shift",
+      "target": "ex:pub/source/10.1038-s41524-026-02051-8"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/latent-target/reported-in/10.1038-s41524-026-02051-8",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, Per-atom uncertainty quantification"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/latent-target",
+      "target": "ex:pub/source/10.1038-s41524-026-02051-8"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/localised-outcome/reported-in/10.1038-s41524-026-02051-8",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4, Discussion"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/localised-outcome",
+      "target": "ex:pub/source/10.1038-s41524-026-02051-8"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/mace/reported-in/10.1038-s41524-026-02051-8",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, Table 1, model columns"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/mace",
+      "target": "ex:pub/source/10.1038-s41524-026-02051-8"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-alkaline/reported-in/10.1038-s41524-026-02051-8",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, Table 1, alkaline system, Na–adsorbed O₂* row and MACE PT/FT columns",
+          "p. 3, Table 1, alkaline system, subsurface Au–Au row and MACE PT/FT columns",
+          "p. 3, Table 1, alkaline, Na–O₂* row, MACE FT column",
+          "p. 3, Table 1, alkaline, Na–O₂* row, MACE PT column",
+          "p. 3, Table 1, alkaline, subsurface Au–Au row, MACE FT column",
+          "p. 3, Table 1, alkaline, subsurface Au–Au row, MACE PT column",
+          "p. 3, Table 1, title"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-alkaline",
+      "target": "ex:pub/source/10.1038-s41524-026-02051-8"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-neutral/reported-in/10.1038-s41524-026-02051-8",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, Table 1, neutral system, Au–adsorbed O₂* row and MACE PT/FT columns",
+          "p. 3, Table 1, neutral, Au–O₂* row, MACE FT column",
+          "p. 3, Table 1, neutral, Au–O₂* row, MACE PT column",
+          "p. 3, Table 1, title"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-neutral",
+      "target": "ex:pub/source/10.1038-s41524-026-02051-8"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/neutral/reported-in/10.1038-s41524-026-02051-8",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 5, Methods > AIMD simulations"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/neutral",
+      "target": "ex:pub/source/10.1038-s41524-026-02051-8"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/shell/reported-in/10.1038-s41524-026-02051-8",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, Table 2 discussion",
+          "p. 3, Table 2, Na–adsorbed O₂* distance and coordination for AIMD and fine-tuned models",
+          "p. 3, Table 2, alkaline, Na–O₂*, MACE FT row, coordination column",
+          "p. 3, Table 2, alkaline, Na–O₂*, MACE FT row, distance column",
+          "p. 3, Table 2, alkaline, Na–O₂*, UMA FT row, coordination column",
+          "p. 3, Table 2, alkaline, Na–O₂*, UMA FT row, distance column"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/shell",
+      "target": "ex:pub/source/10.1038-s41524-026-02051-8"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/sodium-uq/reported-in/10.1038-s41524-026-02051-8",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, Per-atom uncertainty quantification",
+          "p. 4, Relative uncertainty, sodium paragraph"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/sodium-uq",
+      "target": "ex:pub/source/10.1038-s41524-026-02051-8"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/software/reported-in/10.1038-s41524-026-02051-8",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6, Code availability"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/software",
+      "target": "ex:pub/source/10.1038-s41524-026-02051-8"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/system/reported-in/10.1038-s41524-026-02051-8",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 5, Methods > AIMD simulations"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/system",
+      "target": "ex:pub/source/10.1038-s41524-026-02051-8"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/uma/reported-in/10.1038-s41524-026-02051-8",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, Table 1, model columns"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/uma",
+      "target": "ex:pub/source/10.1038-s41524-026-02051-8"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-alkaline/reported-in/10.1038-s41524-026-02051-8",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, Table 1, alkaline system, Na–adsorbed O₂* row and UMA PT/FT columns",
+          "p. 3, Table 1, alkaline system, subsurface Au–Au row and UMA PT/FT columns",
+          "p. 3, Table 1, alkaline, Na–O₂* row, UMA FT column",
+          "p. 3, Table 1, alkaline, Na–O₂* row, UMA PT column",
+          "p. 3, Table 1, alkaline, subsurface Au–Au row, UMA FT column",
+          "p. 3, Table 1, alkaline, subsurface Au–Au row, UMA PT column",
+          "p. 3, Table 1, title"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-alkaline",
+      "target": "ex:pub/source/10.1038-s41524-026-02051-8"
+    },
+    {
+      "id": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-neutral/reported-in/10.1038-s41524-026-02051-8",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3, Table 1, neutral system, Au–adsorbed O₂* row and UMA PT/FT columns",
+          "p. 3, Table 1, neutral, Au–O₂* row, UMA FT column",
+          "p. 3, Table 1, neutral, Au–O₂* row, UMA PT column",
+          "p. 3, Table 1, title"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-neutral",
+      "target": "ex:pub/source/10.1038-s41524-026-02051-8"
+    }
+  ],
+  "directed": true,
+  "graph": {
+    "data_status": "research_data",
+    "description": "INTENTIONALLY WRONG TEST FIXTURE. Do not ingest or cite this graph.",
+    "follows_domains": [
+      "catalysis"
+    ],
+    "graph_id": "ex:pub/graph/10.1038-s41524-026-02051-8",
+    "schema": "scale-catal",
+    "schema_version": "0.8.4",
+    "stewardship": {
+      "access": "public",
+      "contributed_by": [
+        "scale:org/scale-researchers"
+      ],
+      "project": "ex:pub/project/10.1038-s41524-026-02051-8"
+    },
+    "title": "Interfacial MLIP uncertainty"
+  },
+  "multigraph": true
+}

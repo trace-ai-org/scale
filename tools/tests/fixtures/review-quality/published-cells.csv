@@ -1,0 +1,5 @@
+record_suffix,property,printed,unit,locator
+mace-alkaline,na_adsorbed_o2_pretrained,0.00,Å,"p. 3; Table 1; alkaline Na–O₂* row; MACE PT"
+mace-alkaline,na_adsorbed_o2_finetuned,1.40,Å,"p. 3; Table 1; alkaline Na–O₂* row; MACE FT"
+uma-alkaline,na_adsorbed_o2_pretrained,0.00,Å,"p. 3; Table 1; alkaline Na–O₂* row; UMA PT"
+uma-alkaline,na_adsorbed_o2_finetuned,0.50,Å,"p. 3; Table 1; alkaline Na–O₂* row; UMA FT"

@@ -1,0 +1,202 @@
+{
+  "checks": [
+    {
+      "basis": "as printed in the paper's table, model and variant as in the column",
+      "checked_on": "2026-12-03",
+      "column": "p. 3, Table 1, alkaline, Na–O₂* row, MACE FT column",
+      "path": "results.na_adsorbed_o2_finetuned",
+      "read_value": "1.40",
+      "record": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-alkaline",
+      "reviewer": "Dr. Test Reviewer",
+      "row": "p. 3, Table 1, alkaline, Na–O₂* row, MACE FT column",
+      "unit": "Å"
+    },
+    {
+      "basis": "as printed in the paper's table, model and variant as in the column",
+      "checked_on": "2026-12-03",
+      "column": "p. 3, Table 1, alkaline, Na–O₂* row, MACE PT column",
+      "path": "results.na_adsorbed_o2_pretrained",
+      "read_value": "0.00",
+      "record": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-alkaline",
+      "reviewer": "Dr. Test Reviewer",
+      "row": "p. 3, Table 1, alkaline, Na–O₂* row, MACE PT column",
+      "unit": "Å"
+    },
+    {
+      "basis": "as printed in the paper's table, model and variant as in the column",
+      "checked_on": "2026-12-03",
+      "column": "p. 3, Table 1, alkaline, subsurface Au–Au row, MACE FT column",
+      "path": "results.subsurface_au_au_finetuned",
+      "read_value": "0.03",
+      "record": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-alkaline",
+      "reviewer": "Dr. Test Reviewer",
+      "row": "p. 3, Table 1, alkaline, subsurface Au–Au row, MACE FT column",
+      "unit": "Å"
+    },
+    {
+      "basis": "as printed in the paper's table, model and variant as in the column",
+      "checked_on": "2026-12-03",
+      "column": "p. 3, Table 1, alkaline, subsurface Au–Au row, MACE PT column",
+      "path": "results.subsurface_au_au_pretrained",
+      "read_value": "0.24",
+      "record": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-alkaline",
+      "reviewer": "Dr. Test Reviewer",
+      "row": "p. 3, Table 1, alkaline, subsurface Au–Au row, MACE PT column",
+      "unit": "Å"
+    },
+    {
+      "basis": "as printed in the paper's table, model and variant as in the column",
+      "checked_on": "2026-12-03",
+      "column": "p. 3, Table 1, neutral, Au–O₂* row, MACE FT column",
+      "path": "results.au_adsorbed_o2_finetuned",
+      "read_value": "0.08",
+      "record": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-neutral",
+      "reviewer": "Dr. Test Reviewer",
+      "row": "p. 3, Table 1, neutral, Au–O₂* row, MACE FT column",
+      "unit": "Å"
+    },
+    {
+      "basis": "as printed in the paper's table, model and variant as in the column",
+      "checked_on": "2026-12-03",
+      "column": "p. 3, Table 1, neutral, Au–O₂* row, MACE PT column",
+      "path": "results.au_adsorbed_o2_pretrained",
+      "read_value": "0.05",
+      "record": "ex:pub/uq/10.1038-s41524-026-02051-8/mace-neutral",
+      "reviewer": "Dr. Test Reviewer",
+      "row": "p. 3, Table 1, neutral, Au–O₂* row, MACE PT column",
+      "unit": "Å"
+    },
+    {
+      "basis": "as printed in the paper's table, model and variant as in the column",
+      "checked_on": "2026-12-03",
+      "column": "p. 3, Table 1, alkaline, Na–O₂* row, UMA FT column",
+      "path": "results.na_adsorbed_o2_finetuned",
+      "read_value": "0.50",
+      "record": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-alkaline",
+      "reviewer": "Dr. Test Reviewer",
+      "row": "p. 3, Table 1, alkaline, Na–O₂* row, UMA FT column",
+      "unit": "Å"
+    },
+    {
+      "basis": "as printed in the paper's table, model and variant as in the column",
+      "checked_on": "2026-12-03",
+      "column": "p. 3, Table 1, alkaline, Na–O₂* row, UMA PT column",
+      "path": "results.na_adsorbed_o2_pretrained",
+      "read_value": "0.00",
+      "record": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-alkaline",
+      "reviewer": "Dr. Test Reviewer",
+      "row": "p. 3, Table 1, alkaline, Na–O₂* row, UMA PT column",
+      "unit": "Å"
+    },
+    {
+      "basis": "as printed in the paper's table, model and variant as in the column",
+      "checked_on": "2026-12-03",
+      "column": "p. 3, Table 1, alkaline, subsurface Au–Au row, UMA FT column",
+      "path": "results.subsurface_au_au_finetuned",
+      "read_value": "0.11",
+      "record": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-alkaline",
+      "reviewer": "Dr. Test Reviewer",
+      "row": "p. 3, Table 1, alkaline, subsurface Au–Au row, UMA FT column",
+      "unit": "Å"
+    },
+    {
+      "basis": "as printed in the paper's table, model and variant as in the column",
+      "checked_on": "2026-12-03",
+      "column": "p. 3, Table 1, alkaline, subsurface Au–Au row, UMA PT column",
+      "path": "results.subsurface_au_au_pretrained",
+      "read_value": "0.22",
+      "record": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-alkaline",
+      "reviewer": "Dr. Test Reviewer",
+      "row": "p. 3, Table 1, alkaline, subsurface Au–Au row, UMA PT column",
+      "unit": "Å"
+    },
+    {
+      "basis": "as printed in the paper's table, model and variant as in the column",
+      "checked_on": "2026-12-03",
+      "column": "p. 3, Table 1, neutral, Au–O₂* row, UMA FT column",
+      "path": "results.au_adsorbed_o2_finetuned",
+      "read_value": "0.22",
+      "record": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-neutral",
+      "reviewer": "Dr. Test Reviewer",
+      "row": "p. 3, Table 1, neutral, Au–O₂* row, UMA FT column",
+      "unit": "Å"
+    },
+    {
+      "basis": "as printed in the paper's table, model and variant as in the column",
+      "checked_on": "2026-12-03",
+      "column": "p. 3, Table 1, neutral, Au–O₂* row, UMA PT column",
+      "path": "results.au_adsorbed_o2_pretrained",
+      "read_value": "0.13",
+      "record": "ex:pub/uq/10.1038-s41524-026-02051-8/uma-neutral",
+      "reviewer": "Dr. Test Reviewer",
+      "row": "p. 3, Table 1, neutral, Au–O₂* row, UMA PT column",
+      "unit": "Å"
+    },
+    {
+      "basis": "as printed in the paper's table, model and variant as in the column",
+      "checked_on": "2026-12-03",
+      "column": "p. 4, Relative uncertainty, sodium paragraph",
+      "path": "results.mean_relative_uncertainty_na_finetuned",
+      "read_value": "0.23",
+      "record": "ex:pub/uq/10.1038-s41524-026-02051-8/sodium-uq",
+      "reviewer": "Dr. Test Reviewer",
+      "row": "p. 4, Relative uncertainty, sodium paragraph",
+      "unit": "1"
+    },
+    {
+      "basis": "as printed in the paper's table, model and variant as in the column",
+      "checked_on": "2026-12-03",
+      "column": "p. 4, Relative uncertainty, sodium paragraph",
+      "path": "results.mean_relative_uncertainty_na_pretrained",
+      "read_value": "0.19",
+      "record": "ex:pub/uq/10.1038-s41524-026-02051-8/sodium-uq",
+      "reviewer": "Dr. Test Reviewer",
+      "row": "p. 4, Relative uncertainty, sodium paragraph",
+      "unit": "1"
+    },
+    {
+      "basis": "as printed in the paper's table, model and variant as in the column",
+      "checked_on": "2026-12-03",
+      "column": "p. 3, Table 2, alkaline, Na–O₂*, MACE FT row, coordination column",
+      "path": "results.mace_finetuned_na_adsorbed_o2_coordination",
+      "read_value": "1.4",
+      "record": "ex:pub/uq/10.1038-s41524-026-02051-8/shell",
+      "reviewer": "Dr. Test Reviewer",
+      "row": "p. 3, Table 2, alkaline, Na–O₂*, MACE FT row, coordination column",
+      "unit": "1"
+    },
+    {
+      "basis": "as printed in the paper's table, model and variant as in the column",
+      "checked_on": "2026-12-03",
+      "column": "p. 3, Table 2, alkaline, Na–O₂*, MACE FT row, distance column",
+      "path": "results.mace_finetuned_na_adsorbed_o2_distance",
+      "read_value": "2.88",
+      "record": "ex:pub/uq/10.1038-s41524-026-02051-8/shell",
+      "reviewer": "Dr. Test Reviewer",
+      "row": "p. 3, Table 2, alkaline, Na–O₂*, MACE FT row, distance column",
+      "unit": "Å"
+    },
+    {
+      "basis": "as printed in the paper's table, model and variant as in the column",
+      "checked_on": "2026-12-03",
+      "column": "p. 3, Table 2, alkaline, Na–O₂*, UMA FT row, coordination column",
+      "path": "results.uma_finetuned_na_adsorbed_o2_coordination",
+      "read_value": "0.2",
+      "record": "ex:pub/uq/10.1038-s41524-026-02051-8/shell",
+      "reviewer": "Dr. Test Reviewer",
+      "row": "p. 3, Table 2, alkaline, Na–O₂*, UMA FT row, coordination column",
+      "unit": "1"
+    },
+    {
+      "basis": "as printed in the paper's table, model and variant as in the column",
+      "checked_on": "2026-12-03",
+      "column": "p. 3, Table 2, alkaline, Na–O₂*, UMA FT row, distance column",
+      "path": "results.uma_finetuned_na_adsorbed_o2_distance",
+      "read_value": "3.16",
+      "record": "ex:pub/uq/10.1038-s41524-026-02051-8/shell",
+      "reviewer": "Dr. Test Reviewer",
+      "row": "p. 3, Table 2, alkaline, Na–O₂*, UMA FT row, distance column",
+      "unit": "Å"
+    }
+  ]
+}
