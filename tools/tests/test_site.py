@@ -308,7 +308,7 @@ def test_a_document_scale_cannot_hold_in_the_page_is_said_so_and_never_claimed_a
     assert load.index('rpc({ op: "close"') < load.index('const held = await rpc({ op: "load", name: file });') \
         < load.index("if (held.error) return fail(") < load.index("bd.loaded = {") < load.index("answered over the whole bundle")
     assert js.count("answered over the whole bundle") == 1 and "notAnsweredHere(" in load
-    assert "function localScale(_bd) { return \"\"; }" in js          # the hook the local-SCALE option will fill
+    assert "function localScale(_bd) { return local.base ? \"\" : LOCAL_OFFER; }" in js   # offers Local SCALE unless connected
     # a graph opened whole: stored, read and queried by SCALE, and only then loaded
     put = js[js.index('await rpc({ op: "put", name: G.file, text })'):]
     assert put.index('rpc({ op: "load", name: g.file })') < put.index("g.loaded = true;") < put.index("if (G !== g || g.failed) return;")
