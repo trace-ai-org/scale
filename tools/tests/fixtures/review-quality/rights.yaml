@@ -1,0 +1,7 @@
+# Rights of the source behind the review-quality fixtures (Bilbrey et al., doi 10.1038/s41524-026-02051-8): open
+# access, CC BY 4.0; the fixtures quote only table cells (numbers) from Table 1.
+sources:
+  ex:pub/source/10.1038-s41524-026-02051-8:
+    class: open
+    licence: CC BY 4.0
+    basis: open-access article, doi 10.1038/s41524-026-02051-8, licensed CC BY 4.0

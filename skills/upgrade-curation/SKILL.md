@@ -105,7 +105,7 @@ verbatim quote and locator for anything new. Change nothing outside the item's f
 
 ```bash
 scale graph validate <graph> --source-text <id>=<texts>     # 0 errors
-scale review values <graph> --out review-values.md          # nothing flagged that the re-reading added
+scale review values <graph> --out review-values.md          # nothing flagged that the re-reading added; --checks/--key/--template hold key values until a person has read them in the original
 scale graph upgrade <graph-before> --to <version> --report-dir <dir>   # optional: the worklist again, to show what is left
 ```
 
