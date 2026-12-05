@@ -142,10 +142,9 @@ def test_who_may_start_the_agents_and_what_workflows_may_write():
     assert job["steps"].index(read) < job["steps"].index(action) and "uv run scale thread \"$NUMBER\"" in read["run"]
     assert "${{" not in read["run"] and "~/scale-thread.md" in action["with"]["prompt"]
     assert "Bash(uv run:*)" in args
-    # Claude Code is pinned to a version that runs the agents' commands, installed before the action
-    pin = next(s for s in job["steps"] if s.get("id") == "claude-code")
-    assert "@anthropic-ai/claude-code@2.1.336" in pin["run"] and job["steps"].index(pin) < job["steps"].index(action)
-    assert action["with"]["path_to_claude_code_executable"] == "${{ steps.claude-code.outputs.path }}"
+    # the agents may run the tools and tests on their own pull requests; forks still never run
+    assert action["with"]["restrict_untrusted_prs"] == "false" and "allow_fork_prs" not in action["with"]
+    assert "path_to_claude_code_executable" not in action["with"]
     assert "Follow .claude/CLAUDE.md" not in wf.read_text()
     assert "OUTCOME: blocked" in (REPO / ".github/scale-agents/instructions.md").read_text()
     assert not (REPO / ".github/workflows/scale-agent.yml").exists()
