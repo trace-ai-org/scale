@@ -137,6 +137,11 @@ def test_who_may_start_the_agents_and_what_workflows_may_write():
     assert "git show origin/main:.github/scale-agents/instructions.md > ~/.claude/CLAUDE.md" in install["run"]
     assert "~/.claude/agents/" in install["run"] and " .claude/" not in install["run"]
     assert "uv run scale thread" in action["with"]["prompt"] and "OUTCOME: blocked" in action["with"]["prompt"]
+    # the thread is read for the agents before they start, into a file they read, and their shell may run the tools
+    read = next(s for s in job["steps"] if "~/scale-thread.md" in s.get("run", ""))
+    assert job["steps"].index(read) < job["steps"].index(action) and "uv run scale thread \"$NUMBER\"" in read["run"]
+    assert "${{" not in read["run"] and "~/scale-thread.md" in action["with"]["prompt"]
+    assert "Bash(uv run:*)" in args
     assert "Follow .claude/CLAUDE.md" not in wf.read_text()
     assert "OUTCOME: blocked" in (REPO / ".github/scale-agents/instructions.md").read_text()
     assert not (REPO / ".github/workflows/scale-agent.yml").exists()
