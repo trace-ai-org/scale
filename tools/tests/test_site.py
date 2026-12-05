@@ -219,11 +219,20 @@ def test_an_offered_question_takes_the_route_a_typed_one_takes():
     assert "export function answerRows" not in (REPO / "site/questions.js").read_text(encoding="utf-8")
 
 
-def bundle_zip(src, tmp_path, name, *extra):
-    """A kg-bundle of a public graph (scale graph export --to kg-bundle), zipped with its folder at the top."""
+def bundle_zip(src, tmp_path, name, *extra, document=True):
+    """A kg-bundle of a public graph (scale graph export --to kg-bundle), zipped with its folder at the top; with
+    document=False, as an earlier export made it: no scale-catal document (scale/, bundle.json's scale_document), resealed."""
+    import shutil
+    from scale import kgbundle
     folder = tmp_path / name
     assert main(["graph", "export", str(src), "--to", "kg-bundle", "--public", "--bundle-id", name, "--out", str(folder),
                  "--created", "2026-12-01T00:00:00Z", *extra]) == 0
+    if not document:
+        shutil.rmtree(folder / "scale")
+        m = json.loads((folder / "bundle.json").read_text(encoding="utf-8"))
+        del m["scale_document"]
+        (folder / "bundle.json").write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        kgbundle.seal(folder)
     z = tmp_path / f"{name}.zip"
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as f:
         for p in sorted(folder.rglob("*")):
@@ -250,7 +259,7 @@ def test_a_bundle_window_is_answered_over_the_document_it_ships(tmp_path):
     node = node_or_skip()
     graph = REPO / "graphs/methanol-synthesis-pre1966"
     with_doc = bundle_zip(graph, tmp_path, "methanol-doc", "--with-document")
-    without = bundle_zip(ELECTRO, tmp_path, "co2rr")
+    without = bundle_zip(ELECTRO, tmp_path, "co2rr", document=False)
     script = (f"import {{ readBundle, streamDocument }} from {json.dumps(BUNDLE_JS)};\n"
               f"import {{ makeQuestions }} from {json.dumps(QUESTIONS_JS)};\n"
               f"import {{ closedLevels }} from {json.dumps((REPO / 'site/egress.js').as_uri())};\n"
