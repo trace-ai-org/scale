@@ -91,8 +91,24 @@ its sha256 checked by the worker against `bundle.json`; from then on a question,
 model over the whole document, as it does for a graph opened whole, and an answer's citations (scale-catal ids, the
 bundle's `scale_id`) open their records, drawn around their source when outside the window. A bundle without its
 document is drawn and searched only: the card says no model was asked and how to export the bundle with its document.
-SCALE in the browser (Pyodide, a 32-bit WebAssembly heap of at most 4 GB) holds the document parsed, which takes
-several times its size in memory, so a document of a few hundred MB is about the most a page can answer over.
+The page says a document is answered over only once SCALE has read it and run a first query on it (the worker's
+`load`, `ScaleToolkit.prepare`), never once its bytes are stored; a document it cannot read or hold is dropped, and the
+status line and any answer card say so, offer no question and tell the reader to ask on their own machine
+(`uvx scale-catal ask scale/graph.json "…"`, or `scale graph query`).
+
+**How large a document the page answers over.** SCALE in the browser runs in Pyodide, whose WebAssembly memory stops at
+2 GiB for everything. A document is read a few MB at a time and parsed an element at a time, its recurring keys and
+short strings kept once (`scale.util.load_json`), its digest hashed a piece at a time and its evidence index built a
+block at a time, so neither its whole text nor its whole float matrix ever exists; every query result is byte for byte
+what the whole-text reading gave (`tools/tests/test_lean_loading.py`). Measured in headless Chromium (Pyodide 0.26),
+reading a document and answering a first query takes about 1.5 to 1.6 bytes of that memory for each byte of the
+document, and a model's first question, which builds the evidence index, about 2.4 to 3 bytes (before, a document of
+about 150 MB already failed: its text, four bytes a character once it holds one character beyond the Basic Multilingual
+Plane, did not fit beside its bytes and its parsed records). Synthetic documents (a public graph tiled, about half of it evidence) read and queried up to 1,278 MB (2,023 MiB) and
+failed at 1,433 MB, with a plain error; with the evidence index they answered at 400 MB (1,209 MiB) and 585 MB
+(1,519 MiB) and ran out at 785 MB. The page therefore loads a document of at most **600 MB** (`DOCUMENT_MAX_BYTES` in `site/bundle.js`); a larger
+one is not loaded, and the status says it is larger than the page answers over. The first evidence search of a large
+document takes a minute or more in the page (its index is built then).
 
 **Local SCALE, for a document too large for the browser.** The reader runs SCALE on their own computer with the
 bundle (or the document itself) and connects the page to it with *Local SCALE*, beside the API key:

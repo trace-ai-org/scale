@@ -264,12 +264,13 @@ export function questionsFor(entry, verified = []) {
 }
 
 // The made questions of a graph that its plans verify, run by `query` (the page's SCALE worker, or any runner of the
-// plan language), in order and one at a time.
+// plan language), in order and one at a time. A plan that returns no row, or an error of its own ({error}), leaves its
+// question out; a runner that fails (it throws: SCALE could not read or hold the graph) is no verdict on any question,
+// so it is thrown on to the caller, which offers none and says why, never an empty list that looks like a verdict.
 export async function verifyQuestions(doc, query) {
   const out = [];
   for (const q of makeQuestions(doc)) {
-    let r = null;
-    try { r = await query(q.plan); } catch { r = null; }
+    const r = await query(q.plan);
     if (answers(r)) out.push(q);
   }
   return out;
