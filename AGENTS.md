@@ -85,6 +85,10 @@ scale-catal@0.4.0 …` a pinned one. In a checkout of this repository run `uv ru
   `test` jobs; `--fast` skips the tests; `scale fmt` fixes formatting, [docs/style.md](docs/style.md)) and fix what
   it reports, and open a pull request under your own identity that says what it answers, what it changed, what it
   did not do and why. Humans do not run these commands; you do. Never approve or merge.
+- **The changelog entry goes in a fragment of its own**, `changelog.d/<branch>.md` (the branch name with `/` as
+  `-`), never in `CHANGELOG.md`: every pull request edited the top of `## Unreleased`, so any two open ones conflicted
+  there, and the push that resolved it dismissed the approval. A release's preparation moves the fragments into
+  `CHANGELOG.md` (`scale changelog collect`; [changelog.d/README.md](changelog.d/README.md)).
 - **Writing a pull request for human review.** Its first paragraph tells a reviewer what changes for a scientist
   using SCALE and how to check it. Have a review sub-agent read the diff and the test results and draft that
   paragraph (at high effort when a claim rests on tracing scientific results, units or citations). Lead with the
@@ -107,7 +111,7 @@ scale-catal@0.4.0 …` a pinned one. In a checkout of this repository run `uv ru
   `uv run scale schema bump --base origin/main` once (it freezes the base version, raises the one version,
   registers the migration step, records the spec digest in README.md and pins the documents the branch adds: a breaking change raises the second number, 0.1.0 -> 0.2.0, an additive change
   the third, 0.1.0 -> 0.1.1), add the migration rule for a breaking change (`STEP_RULES` in
-  `tools/pgraph_migrate.py`), update the competency questions whose answers change, add a CHANGELOG line,
+  `tools/pgraph_migrate.py`), update the competency questions whose answers change, add a changelog fragment,
   and run `uv run scale schema check --base origin/main` until it passes. The kernel and the catalysis file never
   carry a version of their own.
 - Never edit a release (`releases/<id>/`) or an existing frozen schema version (`core/graph/frozen/`,

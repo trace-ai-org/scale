@@ -23,6 +23,7 @@ Every command below runs the same way with `uvx scale-catal …` (no install) or
 | agent tools (JSON in, JSON out) | `scale call [tool] ['<json>']`, `scale mcp`, `scale serve` ([integrate.md](integrate.md)), `scale tools [--format jsonschema\|openapi\|mcp]` (the tool definitions) |
 | install the skills into an agent | `scale skills install TARGET [--release R] [--force]` (each skill's whole folder: its SKILL.md and the files it points to, such as `references/`) |
 | gaps → GitHub issues | `scale gap list DIR`, `scale gap issue GAP.json [--submit]`, `scale gap from-query RESULT.json --out-dir DIR` (from a `scale graph query --format json` result; each gap carries the result's `access`, and `scale gap issue` warns on, and `--submit` refuses, a gap whose access is not public or not stated, which reads as institution: a gap written by hand states `access.level: public` to be filed) |
+| the unreleased changelog entries; move them into `CHANGELOG.md` at a release | `scale changelog show`, `scale changelog collect [--dry-run]` (the fragments under `changelog.d/`, [changelog.d/README.md](../changelog.d/README.md)) |
 | list / build / verify releases | `scale release list\|build\|verify` (none is built yet; a build: `scale release build vX.Y.Z [--date YYYY-MM-DD]`, below) |
 | the science kernel and the catalysis domain | `scale domains list [--format json]`, `scale domains check [NAMES] [--json] [--no-examples]`, `scale domains cq [NAMES] [--json]` (the competency questions; below) |
 | what a pull request may change, what a schema change must carry, who reviews it | `scale ci spec-changes --base REF [--head REF] [--json]` (below) |
@@ -154,7 +155,7 @@ before, and writes into a repository checkout only.
 every file stating the new version; the migration step, and for a breaking change its rule (`STEP_RULES[<base>]`);
 every label and edge type the change adds used in a valid fixture or example document; the new version's spec
 digest in README.md's table and the base marked frozen there; no document the branch adds pinning the base; and a
-changed `CHANGELOG.md`. It reads the steps from the repository's own `pgraph_migrate.py`. `--comment FILE` writes the
+changelog entry (a fragment under `changelog.d/` added or changed, or `CHANGELOG.md` itself). It reads the steps from the repository's own `pgraph_migrate.py`. `--comment FILE` writes the
 reviewer's summary (Markdown); `--json` prints the whole result. `scale ci spec-changes` runs it when the
 specification changes.
 

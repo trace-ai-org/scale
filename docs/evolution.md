@@ -52,7 +52,7 @@ a comment, a corpus run)     their own) or anyone   scale schema bump · check  
    and pins the fixture and example documents the branch adds to the new version. A breaking change also adds its rewrite rule (`STEP_RULES[<base version>]`).
 4. **Check.** `scale schema check --base origin/main` asks for all of it: the version raised by the rule, the
    frozen copy equal to the base (by spec digest), every file stating the new version, the migration step (and
-   rule, if breaking), a valid fixture or example that uses what is added, and a CHANGELOG line. CI's
+   rule, if breaking), a valid fixture or example that uses what is added, and a changelog entry (a fragment under `changelog.d/`). CI's
    `specification-changes` job runs it on every pull request that changes the schema (`scale ci spec-changes`)
    and writes its summary (the kind of change and what it adds, loosens, changes, narrows or removes) as the job
    summary for the reviewer.
