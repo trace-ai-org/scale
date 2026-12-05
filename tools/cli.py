@@ -1110,7 +1110,7 @@ def cmd_ask(args):
 
 def cmd_serve(args):
     from .http_server import serve
-    serve(args.host, args.port, workspace=args.workspace)
+    serve(args.host, args.port, workspace=args.workspace, graphs=args.graph or (), origins=args.allow_origin or ())
 
 
 def cmd_tools(args):
@@ -2097,6 +2097,12 @@ def build_parser() -> argparse.ArgumentParser:
     sp = add("serve", cmd_serve, "serve the agent tools over local HTTP with an OpenAPI description")
     sp.add_argument("--host", default="127.0.0.1"); sp.add_argument("--port", type=int, default=8765)
     sp.add_argument("--workspace", help=WS_HELP)
+    sp.add_argument("--graph", action="append", metavar="FILE",
+                    help="serve this scale-catal document, or the one a kg-bundle zip ships, to the graph explorer "
+                         "(Local SCALE: its tool calls run here, over the whole document); repeatable")
+    sp.add_argument("--allow-origin", action="append", metavar="ORIGIN",
+                    help="a web page allowed to call this server besides the published explorer and pages on this "
+                         "machine's loopback (e.g. https://example.org); repeatable")
 
     sp = add("mcp", cmd_mcp, "serve the agent tools and skills over MCP (stdio)")
     sp.add_argument("--workspace", help=WS_HELP)

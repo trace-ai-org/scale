@@ -130,7 +130,7 @@ def test_every_graph_offers_its_own_questions_first_then_made_ones_its_plans_ver
     js = (REPO / "site/explorer.js").read_text(encoding="utf-8")
     assert 'import { questionsFor, verifyQuestions } from "./questions.js";' in js and "questions.js" in site.PAGES
     # the plans run in the page's worker, by the query tool the model's plans run on
-    assert 'verifyQuestions(g.doc, (plan) => rpc({ op: "call", tool: "query", args: { plan, view: "summary", path: file } }))' in js
+    assert 'verifyQuestions(g.doc, (plan) => rpc({ op: "call", tool: "query", args: { plan, view: "summary", path: file } })' in js
     for e in json.loads((out / "data/graphs.json").read_text())["graphs"]:
         path = out / e["path"]
         doc = json.loads(path.read_text())
@@ -293,6 +293,71 @@ def test_a_bundle_window_is_answered_over_the_document_it_ships(tmp_path):
     assert got["without"] is None and got["withoutWindow"]
 
 
+def test_a_document_scale_cannot_hold_in_the_page_is_said_so_and_never_claimed_answered():
+    """A bundle's document is said to be answered over only once SCALE in the page has read it and run a first query on
+    it (the worker's load: ScaleToolkit.prepare), never once its bytes are stored. One larger than the measured limit
+    (DOCUMENT_MAX_BYTES, stated in docs/kg-bundle-format.md) is not loaded; one SCALE runs out of memory for, or cannot
+    read, is dropped. Either way the status and any answer card say so in plain words and how to have its questions
+    answered (SCALE on the reader's machine), no question is offered, and a runner that fails is no verdict on the made
+    questions (verifyQuestions throws it on, never an empty list)."""
+    js = (REPO / "site/explorer.js").read_text(encoding="utf-8")
+    worker = (REPO / "site/worker.js").read_text(encoding="utf-8")
+    load = js[js.index("async function loadDocument(bd) {"):js.index("function windowRows(e) {")]
+    # the size decision comes first; the claim only after the worker's load returned no error
+    assert load.index("if (!documentFits(d.size))") < load.index('rpc({ op: "open", name: file })')
+    assert load.index('rpc({ op: "close"') < load.index('const held = await rpc({ op: "load", name: file });') \
+        < load.index("if (held.error) return fail(") < load.index("bd.loaded = {") < load.index("answered over the whole bundle")
+    assert js.count("answered over the whole bundle") == 1 and "notAnsweredHere(" in load
+    assert "function localScale(_bd) { return local.base ? \"\" : LOCAL_OFFER; }" in js   # offers Local SCALE unless connected
+    # a graph opened whole: stored, read and queried by SCALE, and only then loaded
+    put = js[js.index('await rpc({ op: "put", name: G.file, text })'):]
+    assert put.index('rpc({ op: "load", name: g.file })') < put.index("g.loaded = true;") < put.index("if (G !== g || g.failed) return;")
+    # questions: none for a graph SCALE does not answer here; a failed runner says why instead of offering nothing silently
+    assert "if (B.failed || B.entry.notAnswered || (B.entry.windowed && bundle?.failed)) return [];" in js
+    # a bundle small enough to draw whole whose document is too large: drawn from its own graph, never read as one text
+    opened = js[js.index("async function openGraphFile(f) {"):js.index("const DOWNLOAD_ICON")]
+    assert opened.index("b.document && !documentFits(b.document.size)") < opened.index("readBundleDocument(f)")
+    assert "noDocument: true, notAnswered }" in opened and "No model was asked. ${esc(G.entry.notAnswered)}" in js
+    verify = js[js.index("async function verifyExamples(g) {"):js.index("function showExamples() {")]
+    assert "} catch (err) {" in verify and "g.loaded = false;" in verify and "status(g.failed)" in verify
+    assert ".catch((err) => { if (outOfMemory(err.message)) throw err; return { error: err.message }; })" in verify
+    assert "No model was asked. ${esc(bundle.failed)}" in js and "answerOutOfMemory()" in js
+    # the worker's load: the toolkit's prepare, the file dropped when SCALE cannot hold it
+    assert 'op === "load"' in worker and "r = _kit.prepare(name)" in worker and '(Path("/work") / name).unlink()' in worker
+    node = node_or_skip()
+    script = (f"import {{ DOCUMENT_MAX_BYTES, documentFits, notAnsweredHere, outOfMemory }} from {json.dumps(BUNDLE_JS)};\n"
+              f"import {{ verifyQuestions }} from {json.dumps(QUESTIONS_JS)};\n"
+              "import { readFileSync } from 'node:fs';\n"
+              f"const doc = JSON.parse(readFileSync({json.dumps(str(ELECTRO))}, 'utf8'));\n"
+              "let thrown = null;\n"
+              "try { await verifyQuestions(doc, async () => { throw new Error('PythonError: MemoryError'); }); } catch (e) { thrown = e.message; }\n"
+              "const errors = await verifyQuestions(doc, async () => ({ error: 'a plan of the wrong shape' }));\n"
+              "console.log(JSON.stringify({ max: DOCUMENT_MAX_BYTES,\n"
+              "  fits: [documentFits(DOCUMENT_MAX_BYTES), documentFits(DOCUMENT_MAX_BYTES + 1), documentFits(NaN), documentFits(undefined), documentFits(1)],\n"
+              "  large: notAnsweredHere({ size: 1433e6, reason: 'too_large' }), memory: notAnsweredHere({ size: 327e6, reason: 'memory' }),\n"
+              "  other: notAnsweredHere({ reason: 'unreadable', error: 'not a scale-catal document' }),\n"
+              "  graph: notAnsweredHere({ reason: 'memory', what: 'this graph' }), hooked: notAnsweredHere({ reason: 'memory' }, 'Or answer it with SCALE on this machine.'),\n"
+              "  oom: ['Traceback ...\\nMemoryError\\n', 'numpy.core._exceptions._ArrayMemoryError: Unable to allocate 1.01 GiB',\n"
+              "        'RangeError: Aborted(OOM)', 'a plan of the wrong shape', '', '{\"error\": \"x\", \"reason\": \"memory\"}'].map(outOfMemory),\n"
+              "  thrown, errors: errors.length }));")
+    got = run_node(node, script)
+    assert got["fits"] == [True, False, False, False, True]
+    assert got["large"].startswith(f"The bundle's document (1,433 MB) is larger than SCALE in a browser page answers over "
+                                   f"({round(got['max'] / 1e6):,} MB, measured), so its questions are not answered here")
+    assert got["memory"].startswith("SCALE in this page ran out of memory reading or querying the bundle's document (327 MB), "
+                                    "so its questions are not answered here: the windows and the search read the bundle's own graph.")
+    assert got["other"].startswith("SCALE could not read the bundle's document (not a scale-catal document), so its questions")
+    for m in (got["large"], got["memory"], got["other"]):
+        assert 'uvx scale-catal ask scale/graph.json "your question"' in m and "answered over the whole bundle" not in m
+    assert 'uvx scale-catal ask graph.json "your question"' in got["graph"] and "windows" not in got["graph"]
+    assert got["hooked"].endswith(" Or answer it with SCALE on this machine.")
+    assert got["oom"] == [True, True, True, False, False, True]
+    assert got["thrown"] == "PythonError: MemoryError" and got["errors"] == 0
+    # the limit the page applies is the one the documentation states, measured
+    doc = (REPO / "docs/kg-bundle-format.md").read_text(encoding="utf-8")
+    assert f"**{round(got['max'] / 1e6):,} MB**" in doc
+
+
 def test_the_package_is_the_wheels(built):
     out, res = built
     with zipfile.ZipFile(out / site.PACKAGE_ZIP) as z:
@@ -356,7 +421,8 @@ def test_the_explorer_opens_a_knowledge_graph_bundle_zip(tmp_path):
     js = (REPO / "site/explorer.js").read_text()
     # the file button takes a bundle's zip as well as a graph file, and reads it with the page's bundle reader
     assert 'accept=".json,application/json,.zip,application/zip"' in page and "Open a graph or bundle" in page
-    assert 'import { readBundle, readBundleDocument, streamDocument } from "./bundle.js";' in js and "bundle.js" in site.PAGES
+    assert 'import { readBundle, readBundleDocument, streamDocument, documentFits, notAnsweredHere, outOfMemory } from "./bundle.js";' in js \
+        and "bundle.js" in site.PAGES
     node = shutil.which("node")
     if not node:
         pytest.skip("node is not installed")

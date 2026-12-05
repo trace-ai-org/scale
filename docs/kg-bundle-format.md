@@ -91,8 +91,51 @@ its sha256 checked by the worker against `bundle.json`; from then on a question,
 model over the whole document, as it does for a graph opened whole, and an answer's citations (scale-catal ids, the
 bundle's `scale_id`) open their records, drawn around their source when outside the window. A bundle without its
 document is drawn and searched only: the card says no model was asked and how to export the bundle with its document.
-SCALE in the browser (Pyodide, a 32-bit WebAssembly heap of at most 4 GB) holds the document parsed, which takes
-several times its size in memory, so a document of a few hundred MB is about the most a page can answer over.
+The page says a document is answered over only once SCALE has read it and run a first query on it (the worker's
+`load`, `ScaleToolkit.prepare`), never once its bytes are stored; a document it cannot read or hold is dropped, and the
+status line and any answer card say so, offer no question and tell the reader to ask on their own machine
+(`uvx scale-catal ask scale/graph.json "…"`, or `scale graph query`).
+
+**How large a document the page answers over.** SCALE in the browser runs in Pyodide, whose WebAssembly memory stops at
+2 GiB for everything. A document is read a few MB at a time and parsed an element at a time, its recurring keys and
+short strings kept once (`scale.util.load_json`), its digest hashed a piece at a time and its evidence index built a
+block at a time, so neither its whole text nor its whole float matrix ever exists; every query result is byte for byte
+what the whole-text reading gave (`tools/tests/test_lean_loading.py`). Measured in headless Chromium (Pyodide 0.26),
+reading a document and answering a first query takes about 1.5 to 1.6 bytes of that memory for each byte of the
+document, and a model's first question, which builds the evidence index, about 2.4 to 3 bytes (before, a document of
+about 150 MB already failed: its text, four bytes a character once it holds one character beyond the Basic Multilingual
+Plane, did not fit beside its bytes and its parsed records). Synthetic documents (a public graph tiled, about half of it evidence) read and queried up to 1,278 MB (2,023 MiB) and
+failed at 1,433 MB, with a plain error; with the evidence index they answered at 400 MB (1,209 MiB) and 585 MB
+(1,519 MiB) and ran out at 785 MB. The page therefore loads a document of at most **600 MB** (`DOCUMENT_MAX_BYTES` in `site/bundle.js`); a larger
+one is not loaded, and the status says it is larger than the page answers over. The first evidence search of a large
+document takes a minute or more in the page (its index is built then).
+
+**Local SCALE, for a document too large for the browser.** The reader runs SCALE on their own computer with the
+bundle (or the document itself) and connects the page to it with *Local SCALE*, beside the API key:
+
+```bash
+uvx scale-catal serve --graph my-graph_v1.0.0.zip         # or a scale-catal document; --graph repeats; --port 8765
+```
+
+`scale serve --graph` extracts the document a bundle ships (into the working directory's `.cache/served/`, checked
+against the sha256 `bundle.json` names), loads it once natively, indexes its evidence (so the first search is not
+the slow one) and prints its sha256. The page then draws windows from
+the bundle as before, loads nothing into its worker, and sends every tool call on the document (each question's plans,
+the checks of the questions it offers, statistics, Analyze) to the server at `http://127.0.0.1:<port>`: the same tools
+with the same arguments, giving the same results as the worker, over the whole document. The page uses a server only
+for the document it opened: the server's sha256 must be the one `bundle.json` states (for a graph opened whole, the
+file's own); a server serving another document is refused, and the page says which it serves. The page keeps its
+egress gate: what it sends to a model is gated by the access levels of the document's header and records, which the
+server reports. Only addresses on the reader's computer are accepted (`127.0.0.1`, `localhost`, `[::1]`).
+
+The server answers a browser page only from the published explorer, a page on the computer's own loopback (a site
+built with `scale site build` and served locally) or an origin named with `--allow-origin` (CORS for that origin
+alone, never `*`, no credentials); such a page may run only the explorer's reading tools, and only on the documents
+served with `--graph`, by name; and a server on the loopback answers only requests addressed to `127.0.0.1` or
+`localhost`, so that no web page reaches it through a name of its own. Requests that do not come from a browser page
+are answered as `scale serve` always answers them, under its egress gate (docs/private-data.md). A browser may ask the
+reader once whether the page may reach a service on their computer; Safari does not let a secure page call
+`http://127.0.0.1`, so use Chrome, Edge or Firefox, or serve the built site locally.
 
 The mapping from scale-catal to the bundle (ids, units, evidence, statements, access) is described in the module
 docstring of `tools/kgbundle.py`, and the export skill (`skills/export-graph/SKILL.md`) says when to choose
