@@ -1617,3 +1617,17 @@ def test_an_evidence_index_is_built_from_the_document_when_none_is_saved(tmp_pat
     next(e for e in rec["props"]["evidence"] if e.get("quote"))["quote"] = "a quote the saved index does not hold"
     with pytest.raises(ScaleError, match="was built from another document"):
         index_for(tmp_path / "doc.evidence", other)
+
+
+def test_a_link_without_props_is_read_as_one_with_none(doc, spec):
+    """A link may leave out props (validation accepts it): a plan with evidence that walks it answers as it does when
+    the link carries empty props, never stopping on the missing key."""
+    with_empty = copy.deepcopy(doc)
+    for lk in with_empty["links"]:
+        lk["props"] = {}
+    without = copy.deepcopy(with_empty)
+    for lk in without["links"]:
+        del lk["props"]
+    res = pgraph_query.run(without, spec, CU_PLAN)
+    assert res["row_count"] > 0
+    assert res["rows"] == pgraph_query.run(with_empty, spec, CU_PLAN)["rows"]

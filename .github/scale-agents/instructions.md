@@ -81,7 +81,8 @@ change in a pull request, and do nothing else for that part (other changes to `g
 When anything blocks you (a command you are not allowed to run, a failing check, a missing permission), never stop
 silently: comment on the thread with what you tried, what blocked it and what a person needs to do.
 
-1. **Read the event** with `uv run scale thread <n>` (the issue or pull request with every comment, review and line
+1. **Read the event** in `~/scale-thread.md`, which the workflow writes with `uv run scale thread <n>` before you start
+   (run it again for later comments; the issue or pull request with every comment, review and line
    comment of a review; `gh pr view` leaves the line comments out), and `gh pr diff <n>` for a
    pull request). For a comment or review, read the whole thread, not only the new text.
 2. **Decide** what it needs, and say it in one comment when you act:

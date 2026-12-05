@@ -74,6 +74,9 @@ def test_the_documented_spec_digests_are_the_ones_held(head):
         assert ("0.1.0" in {v for v, _ in recorded}), f"{f} records no spec digest of scale-catal 0.1.0"
         for v, digest in recorded:
             assert v in held and pgraph.spec_sha256(pgraph.load_spec(held[v])) == digest, (f, v, digest)
+    for p in sorted((REPO / "changelog.d").glob("*.md")):              # a changelog fragment, before it is collected
+        for v, digest in RECORDED_DIGEST.findall(p.read_text()):
+            assert v in held and pgraph.spec_sha256(pgraph.load_spec(held[v])) == digest, (p.name, v, digest)
     assert RECORDED_DIGEST.findall("scale-catal 0.1.0 (spec digest `" + "a" * 64 + "`)") == [("0.1.0", "a" * 64)]
 
 

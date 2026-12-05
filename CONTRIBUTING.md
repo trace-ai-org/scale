@@ -88,7 +88,7 @@ These rules hold for every pull request; the agents know them from [AGENTS.md](A
   cites evidence, quotes stay within the copyright cap in the folder's `rights.yaml`
   ([docs/curation.md](docs/curation.md)), and committed documents state `access: public`.
 - **A schema change** follows `skills/evolve-schema/SKILL.md`: additions rather than deletions, new concepts
-  marked provisional, a passing and a failing test example, and a CHANGELOG line. Catalysis terms stay out of the
+  marked provisional, a passing and a failing test example, and a changelog fragment (`changelog.d/`). Catalysis terms stay out of the
   kernel.
 - **A competency question** is a file `domain/competency/cq-NN-*.yaml`: the question, the public documents it runs
   on, a query plan and the expected answer ([docs/querying.md](docs/querying.md)).

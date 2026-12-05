@@ -22,7 +22,7 @@ SPDX-License-Identifier = "MIT"
 [[annotations]]
 path = [
   "core/**", "domain/**", "examples/**", "graphs/**", "docs/**", "governance/**", "skills/**",
-  "README.md", "CONTRIBUTING.md", "PRINCIPLES.md", "CHANGELOG.md", "AGENTS.md", "CODE_OF_CONDUCT.md", "NOTICE",
+  "README.md", "CONTRIBUTING.md", "PRINCIPLES.md", "CHANGELOG.md", "changelog.d/**", "AGENTS.md", "CODE_OF_CONDUCT.md", "NOTICE",
   "CITATION.cff", "scale-release.yaml", "releases/v*/**",
 ]
 precedence = "override"

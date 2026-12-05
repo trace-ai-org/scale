@@ -387,11 +387,12 @@ def cmd_graph_export(args):
         bid = args.bundle_id or (doc["graph"].get("graph_id") or "scale-catal").split(":")[-1].replace("/", "-")
         lineage = _bundle_lineage(args)
         unshipped: list[str] = []
-        document = None
-        if args.with_document:           # the scale-catal document too, with the rights of the sources it quotes
-            from . import rights
-            rf = rights.rights_file(args.file)
-            document = (load_yaml(rf) or {}) if rf else {"sources": {}}
+        # every bundle ships the scale-catal document it is made of, with the rights of the sources it quotes: queries
+        # and answers read the full graph losslessly, never the format's display graph; quotes beyond a source's cap stop
+        # the export (cap them first, scale evidence cap), never a bundle without its document
+        from . import rights
+        rf = rights.rights_file(args.file)
+        document = (load_yaml(rf) or {}) if rf else {"sources": {}}
         m = kgbundle.export(doc, spec, Path(args.out), bid, lineage.pop("version"), texts or None, created=args.created,
                           access=access, keep_less_open=args.keep_less_open, unshipped=unshipped, title=args.title,
                           document=document, **lineage)
@@ -957,6 +958,25 @@ def cmd_release_list(args):
     _emit(out, args)
 
 
+def cmd_changelog_show(args):
+    """The unreleased entries: the fragments under changelog.d/, newest first, then CHANGELOG.md's ## Unreleased."""
+    from . import changelog
+    repo = _repo(args)
+    bad = changelog.check(repo)
+    print(changelog.unreleased(repo), end="")
+    for p in bad:
+        print(f"problem: {p}", file=sys.stderr)
+    return 1 if bad else 0
+
+
+def cmd_changelog_collect(args):
+    """Move the fragments under ## Unreleased in CHANGELOG.md and delete them (a step of preparing a release)."""
+    from . import changelog
+    res = changelog.collect(_repo(args), dry_run=args.dry_run)
+    _emit(res, args)
+    return 0 if res["ok"] else 1
+
+
 def cmd_release_build(args):
     from .releases import build_release
     dest = build_release(_repo(args), args.version, Path(args.out_root) if args.out_root else None,
@@ -1109,7 +1129,7 @@ def cmd_ask(args):
 
 def cmd_serve(args):
     from .http_server import serve
-    serve(args.host, args.port, workspace=args.workspace)
+    serve(args.host, args.port, workspace=args.workspace, graphs=args.graph or (), origins=args.allow_origin or ())
 
 
 def cmd_tools(args):
@@ -1827,9 +1847,9 @@ def build_parser() -> argparse.ArgumentParser:
                     "does, it fills bundle.json's corpus block")
     sp.add_argument("--title", help="kg-bundle: the bundle's title, which a host shows as the graph's name (default: the "
                     "graph's title when it has at most 40 characters, else its leading words)")
-    sp.add_argument("--with-document", action="store_true", help="kg-bundle: ship the scale-catal document too (scale/graph.json, "
-                    "as the bundle's audience sees it, with scale/rights.yaml), lossless, which SCALE's graph explorer merges "
-                    "into a private graph (Add a source); its quotes must be within their sources' caps")
+    sp.add_argument("--with-document", action="store_true", help="kg-bundle: kept for scripts; every kg-bundle ships its "
+                    "scale-catal document (scale/graph.json, as the bundle's audience sees it, with scale/rights.yaml), "
+                    "lossless, which queries and answers read; its quotes must be within their sources' caps")
     sp = add("describe", cmd_graph_describe, "labels and edge types with their properties (what a curator may use)", gr)
     sp.add_argument("names", nargs="*", help="labels or edge types (default: all)"); sp.add_argument("--domain", dest="profile", help="whose checklist to show (catalysis): its items and `when` cases next to each label")
     sp.add_argument("--spec"); out_opts(sp)
@@ -2023,6 +2043,14 @@ def build_parser() -> argparse.ArgumentParser:
     sp = add("verify", cmd_release_verify, "verify the digests of every release, or of one", rel)
     sp.add_argument("target", nargs="?"); out_opts(sp)
 
+    chl = sub.add_parser("changelog", help="the unreleased changelog entries (fragments under changelog.d/)"
+                         ).add_subparsers(dest="sub", required=True)
+    add("show", cmd_changelog_show, "print the unreleased entries: the fragments, newest first, then ## Unreleased", chl)
+    sp = add("collect", cmd_changelog_collect,
+             "move the fragments under ## Unreleased in CHANGELOG.md and delete them (preparing a release)", chl)
+    sp.add_argument("--dry-run", action="store_true", help="say what would move, change nothing")
+    out_opts(sp)
+
     rv = sub.add_parser("review", help="human checks of curated records").add_subparsers(dest="sub", required=True)
     sp = add("sample", cmd_review_sample, "draw a reproducible sample of records for a Tier 1 human check", rv)
     sp.add_argument("graph"); sp.add_argument("--fraction", type=float); sp.add_argument("--seed", type=int, default=0)
@@ -2096,6 +2124,12 @@ def build_parser() -> argparse.ArgumentParser:
     sp = add("serve", cmd_serve, "serve the agent tools over local HTTP with an OpenAPI description")
     sp.add_argument("--host", default="127.0.0.1"); sp.add_argument("--port", type=int, default=8765)
     sp.add_argument("--workspace", help=WS_HELP)
+    sp.add_argument("--graph", action="append", metavar="FILE",
+                    help="serve this scale-catal document, or the one a kg-bundle zip ships, to the graph explorer "
+                         "(Local SCALE: its tool calls run here, over the whole document); repeatable")
+    sp.add_argument("--allow-origin", action="append", metavar="ORIGIN",
+                    help="a web page allowed to call this server besides the published explorer and pages on this "
+                         "machine's loopback (e.g. https://example.org); repeatable")
 
     sp = add("mcp", cmd_mcp, "serve the agent tools and skills over MCP (stdio)")
     sp.add_argument("--workspace", help=WS_HELP)
