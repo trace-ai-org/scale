@@ -101,6 +101,28 @@ above.
 Follow the curate-corpus rules for every value: as printed, with `as_reported`, the unit the source printed, a
 verbatim quote and locator for anything new. Change nothing outside the item's fields; keep every id.
 
+**On a model behind an API (optional).** `scripts/reread.py` does this step for one source folder with a curator
+model and a checker model on an OpenAI-compatible endpoint, reading only the pages the items cite:
+
+```bash
+scale graph upgrade <graph> --to <version> --report-dir <folder> --enrich <Label.property> … --write-to <folder>/up.graph.json
+python3 skills/upgrade-curation/scripts/reread.py <folder> --upgraded up.graph.json --report <upgrade-….json> \
+    --out reread.graph.json --api-base-url <url> --model <curator> --checker <checker> [--api-key-name llm_api_key]
+```
+
+`<folder>` holds the source's page texts in `work/texts`. Its work items are the report's worklist (one call per
+property the records could now hold, with its contract), the records' `unmodeled` notes the new version may hold,
+Variables without a declared kind, and the pages that print a value of a newly declared kind. Code, not the model,
+decides what is written: a value only with a quote found verbatim on its page, never over an existing value, only
+the new properties and values of the new kinds, every change validated and undone if it fails; the checker model
+then confirms each value against its quote. A unit that cannot fit (a unit on a dimensionless property, a
+stoichiometric ratio given as a utilization) is refused; a unit with the prefix p, which OCR often makes of the
+micro sign, and pages whose text is OCR noise are left to a reader of the page images, listed in
+`work/figure_candidates.json` with the figure and table captions a model call picked as showing the new kinds.
+Every refusal and the tokens and time of each call are in `work/reread_log.json`; `--reuse-ops` applies the saved
+answers again without calling the curator. Read the figure candidates from the page images (curate-corpus) and hand
+over as below.
+
 ## 4. Check and hand over
 
 ```bash
