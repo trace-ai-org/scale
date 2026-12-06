@@ -62,3 +62,36 @@ def test_the_script_needs_an_endpoint_and_both_models():
     r = subprocess.run([sys.executable, str(SCRIPT), "x", "--upgraded", "u.json", "--report", "r.json"],
                        capture_output=True, text=True)
     assert r.returncode != 0 and "--api-base-url" in r.stderr
+
+
+def test_a_split_exponent_is_joined():
+    assert reread.flat_text("a Tafel slope of 72 mV\ndec− 1 here") == "a Tafel slope of 72 mV dec−1 here"
+
+
+def test_a_number_at_one_end_of_a_printed_range_becomes_the_range():
+    assert reread.as_range({"value": 5, "unit": "um"}, "a carbon top layer of 5–7 um") == \
+        {"unit": "um", "lower": 5.0, "upper": 7.0}
+    assert reread.as_range({"value": 6, "unit": "um"}, "a layer of 5–7 um") == {"value": 6, "unit": "um"}
+    assert reread.as_range({"lower": 5, "upper": 7}, "5-7 um") == {"lower": 5, "upper": 7}
+
+
+def test_value_hits_list_numbers_whose_unit_fits_an_added_kind_and_the_graph_lacks():
+    dims = {"cm-1": "wavenumber", "mV dec-1": "slope", "mV": "potential"}
+    read_unit = lambda u: dims.get(u.replace("−", "-"))  # noqa: E731
+    wanted = {"wavenumber": {"kind wavenumber"}, "slope": {"kind tafel_slope"}}
+    pages = {"3": "Bands at 1540 cm−1 and 2050 cm−1; Tafel slope 72 mV dec− 1 at −0.9 V; onset 300 mV.",
+             "4": "Contact angle of 140 ° on the GDE."}
+    hits = reread.number_unit_hits(pages, read_unit, wanted, held={(2050.0, ("u", "cm-1"))},
+                                   tokens={"°": {"kind contact_angle"}})
+    got = {(h["page"], tuple(h["nums"]), h["unit"]) for h in hits}
+    assert ("3", (1540.0,), "cm−1") in got and ("3", (72.0,), "mV dec−1") in got and ("4", (140.0,), "°") in got
+    assert not any(h["nums"] == [2050.0] or h["nums"] == [300.0] for h in hits)
+
+
+def test_a_value_counts_as_held_only_in_the_same_unit():
+    assert reread.unit_key("mV dec−1") == reread.unit_key("mV/dec") == "mvdec-1"
+    assert reread.unit_key("kHz") != reread.unit_key("Hz")
+    read_unit = lambda u: "frequency" if u.lower().endswith("hz") else None  # noqa: E731
+    hits = reread.number_unit_hits({"4": "EIS from 1 kHz to 0.1 Hz."}, read_unit, {"frequency": {"kind frequency"}},
+                                   held={(1.0, ("u", "hz"))})
+    assert [(h["nums"], h["unit"]) for h in hits] == [([1.0], "kHz"), ([0.1], "Hz")]
