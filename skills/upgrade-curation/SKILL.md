@@ -112,10 +112,15 @@ python3 skills/upgrade-curation/scripts/reread.py <folder> --upgraded up.graph.j
 
 `<folder>` holds the source's page texts in `work/texts`. Its work items are the report's worklist (one call per
 property the records could now hold, with its contract), the records' `unmodeled` notes the new version may hold,
-Variables without a declared kind, and the pages that print a value of a newly declared kind. Code, not the model,
+Variables without a declared kind, the pages that print a value of a newly declared kind, and every number printed
+with a unit whose dimension an added kind or property takes that the graph does not yet hold. Values the older
+curation kept under free names (`results.<name>`, `settings.<name>`) whose unit fits an added kind or property are
+moved there with their evidence, and a condition stated once for a group of runs is copied to the records it covers.
+Code, not the model,
 decides what is written: a value only with a quote found verbatim on its page, never over an existing value, only
 the new properties and values of the new kinds, every change validated and undone if it fails; the checker model
-then confirms each value against its quote. A unit that cannot fit (a unit on a dimensionless property, a
+then confirms each value against its quote and the definition of its kind or property, and undoes any value it
+does not confirm. A printed range stays a range. A unit that cannot fit (a unit on a dimensionless property, a
 stoichiometric ratio given as a utilization) is refused; a unit with the prefix p, which OCR often makes of the
 micro sign, and pages whose text is OCR noise are left to a reader of the page images, listed in
 `work/figure_candidates.json` with the figure and table captions a model call picked as showing the new kinds.
