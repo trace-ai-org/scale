@@ -453,6 +453,31 @@ curates one source of a run follows this file; the prompt the run gives it says 
   so a later re-reading after a schema change (upgrade-curation) reads the passages that may hold a new property
   instead of whole papers. Without it nothing changes. The index holds the full page texts: keep it private beside
   the run, never commit or contribute it. It only finds passages; values are still read on the page and quoted.
+- **An endpoint engine is optional.** With a curator behind an OpenAI-compatible endpoint (`prepare --curator
+  api:<model> --api-base-url <…/v1> --api-key-env <VAR>`), `curate_run.py engine --run <run> --checker-model <model>
+  [--slots 9]` curates each prepared source without an agent loop (`scripts/engine/curate.py <folder>` for one
+  folder, the endpoint and both models as its flags). The curator writes each section as short lines, one record,
+  value or link per line (`scripts/engine/rules_dsl.md`), which `scripts/engine/dsl.py` compiles to calls of a build
+  API (`scripts/engine/api.py`); a section of many table cells stays Python against that API (one loop, not a line
+  per cell), and `--format python` writes every section as Python. A line the compiler cannot read is sent back
+  to the model to fix with the check's errors, never dropped silently. Code builds the graph, repairs what has one
+  right answer (a power of ten printed in a unit or a column header scales the number, the printed cell kept as
+  reported; a range stays a range; two parts of a composition such as `92–8 % v/v` are not a range), runs
+  `scale source check --derive-links`; `curate_run.py engine` then writes `work/curation.json` as a curator subagent
+  would (the one-folder script does not), so the second
+  reading and the fixes follow as for any curated source. It needs this package with the `pdf` extra and numpy;
+  `SCALE_CMD` overrides the scale command and `SCALE_TESSERACT` the tesseract that reads axis labels on page images
+  (optional: without it those axes are not calibrated and the readings stay as read). The key is read as
+  `curate_run.py` reads it (the variable, else its line in keys.txt) and never printed.
+  Figures drawn as images are read by a page-image reader, never by the endpoint: once `work/engine/raster/READY`
+  exists (it lists the jobs, also in `work/engine/raster_jobs.json`), hand each `work/engine/raster/<figure>.md` to
+  a reader of page images (a subagent that reads images; several figures per subagent), which reads the images the
+  job names and writes the rows file it names (`work/rows/<figure>.rows`) in one write. Start the engine in the
+  background and the readers when READY appears. After its text sections the engine waits for every rows file (and
+  any re-read it asks for the same way) up to `--raster-wait` seconds, then measures traces and merges the rows; a
+  figure with no rows file is left out and named in `work/engine/log.txt`. `--no-raster` skips figures drawn as
+  images. Each call's tokens and time are in `work/engine/usage.jsonl`, the totals and the check in
+  `work/engine/summary.json`.
 - **A second reading is not a review.** No agent is an independent reviewer: a person reviews a document before it
   counts as reviewed. Skipping the second reading is the user's choice, never yours, and always advised against.
 - **Scripts keep the books; subagents read.** Never write a document, a report, a second reading or a state line

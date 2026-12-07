@@ -10,6 +10,8 @@ follows the curate-corpus skill's procedure for one source, read a second time b
   python3 -I curate_run.py review-api --run <dir> [--n 5] [--context-tokens N] [--max-chars 300000] [--max-doc-chars N]
                                     [--temperature T] [--top-p P]
                                                               (the second reading by a model behind an API)
+  python3 -I curate_run.py engine  --run <dir> --checker-model <model> [--n 1] [--slots 9] [--raster-wait 900]
+                                                              (first curation by direct calls, scripts/engine/)
   python3 -I curate_run.py status  --run <dir> [--apply]
   python3 -I curate_run.py finish  --run <dir> [--public] [--bundle]
   python3 -I curate_run.py assemble --run <dir> [--out <folder>]        (a local graph of the run, to query)
@@ -50,6 +52,13 @@ unsupported or filled in; a main result missing; a record that misstates the sou
 its support or wording could be better). The verdict is needs_fix when an issue is major (an issue without a
 severity counts as major) and pass when every issue is minor; the minor issues stay in work/review.json for the
 person who reviews the document.
+engine    the first curation of the next N prepared sources without an agent loop (scripts/engine/curate.py): the
+          run's api:<model> curator writes each section as short lines compiled to a small build API (Python against
+          it for a section of many table cells), the --checker-model
+          reads every value against its quote and fixes, and code repairs what it can repair mechanically and
+          checks with `scale source check`. Raster figures go to a page-image reader as files (see SKILL.md); the
+          engine waits --raster-wait seconds for their rows. Writes work/curation.json, so the second reading
+          follows as for any curator.
 status    runs `scale source check <folder>` on every folder (cached while the graph is unchanged), reads the
           curator's report (work/curation.json) and the second reading (work/review.json), and gives each source a
           state; --apply records the settled ones in state.jsonl and hands their result to the source index
@@ -893,6 +902,44 @@ def cmd_review_api(a):
 
 
 # ------------------------------------------------------------------ status
+def cmd_engine(a):
+    """The first curation of the next N prepared sources by the engine (scripts/engine/curate.py): direct calls to the
+    run's endpoint, no agent loop. One source at a time; each writes work/curation.json as a curator would."""
+    run = Run(a.run)
+    api = dict(run.models.get("api") or {})
+    base = a.base_url or api.get("base_url")
+    curator = a.curator_model or str(run.models.get("curator") or "").removeprefix("api:")
+    if not base or not curator or curator in MODELS:
+        die("the engine needs an endpoint and a curator model behind it: prepare --curator api:<model> "
+            "--api-base-url <…/v1> (or engine --base-url / --curator-model)")
+    hand = run.handouts()
+    ids = [x.strip() for x in a.ids.split(",")] if a.ids else [i for i in run.ids() if run.state(i, hand)[0] == "prepared"]
+    env = {**os.environ, "SCALE_CMD": run.cmd}
+    for i in ids[:a.n]:
+        f = run.folder(i)
+        cmd = [sys.executable, str(HERE / "engine" / "curate.py"), str(f), "--base-url", base,
+               "--curator-model", curator, "--checker-model", a.checker_model, "--slots", str(a.slots),
+               "--raster-wait", str(a.raster_wait), "--api-key-name", a.api_key_name or api.get("key_name") or
+               "llm_api_key", *(["--api-key-env", a.api_key_env or api["key_env"]] if a.api_key_env or
+                                api.get("key_env") else []), *(["--no-raster"] if a.no_raster else [])]
+        t0 = time.time()
+        r = subprocess.run(cmd, env=env, capture_output=True, text=True)
+        summ = read_json(f / "work" / "engine" / "summary.json") or {}
+        g, _ = run.graph(i)
+        doc = read_json(g) or {}
+        gaps = len(list((f / "work" / "gaps").glob("GAP-*.json")))
+        if r.returncode == 0 and summ:
+            write_json(f / "work" / "curation.json", {
+                "result": "curated", "records": {"nodes": len(doc.get("nodes") or []), "links": len(doc.get("links") or [])},
+                "gaps": gaps, "not_curated": "figures no page-image reader read (work/engine/log.txt names them)",
+                "note": f"first curation by the engine; check ok={(summ.get('check') or {}).get('ok')}",
+                "engine": {k: summ.get(k) for k in ("times_s", "calls", "prompt_tokens", "cached_tokens",
+                                                     "completion_tokens", "check")}})
+        print(json.dumps({"id": i, "ok": r.returncode == 0 and bool(summ), "seconds": round(time.time() - t0),
+                          "check": summ.get("check"), "vision_jobs": str(f / "work" / "engine" / "raster"),
+                          **({"error": (r.stderr or r.stdout)[-600:]} if r.returncode else {})}))
+
+
 def cmd_status(a):
     run = Run(a.run)
     hand = run.handouts()
@@ -1068,6 +1115,19 @@ def main():
                    "prepare --api-context-tokens): each request is fitted to it, in parts only when it must be")
     p.add_argument("--temperature", type=float, help="sampling temperature (default: the run's, else the endpoint's)")
     p.add_argument("--top-p", type=float, help="top_p (default: the run's, else the endpoint's)")
+    p = sub.add_parser("engine")
+    p.add_argument("--run", required=True)
+    p.add_argument("--n", type=int, default=1)
+    p.add_argument("--ids", help="comma list of source ids (default: the prepared ones)")
+    p.add_argument("--checker-model", required=True, help="the model behind the endpoint that checks values, "
+                   "completes and fixes (the curator is the run's api:<model>)")
+    p.add_argument("--curator-model", help="override the run's api:<model> curator")
+    p.add_argument("--base-url", help="override the run's --api-base-url")
+    p.add_argument("--api-key-name", help="override the run's key name in ~/.scale/sources/keys.txt")
+    p.add_argument("--api-key-env", help="override the run's key environment variable")
+    p.add_argument("--slots", type=int, default=9, help="concurrent calls to the endpoint at most")
+    p.add_argument("--raster-wait", type=int, default=900, help="seconds to wait for the page-image reader's rows")
+    p.add_argument("--no-raster", action="store_true", help="write no vision jobs (raster figures stay unread)")
     p = sub.add_parser("next")
     p.add_argument("--run", required=True)
     p.add_argument("--role", required=True, choices=sorted(ROLE_STATES))
@@ -1087,7 +1147,7 @@ def main():
     p.add_argument("--run", required=True)
     p.add_argument("--to", required=True, help="a graph kept as parts, e.g. <trace-ai-org/scale checkout>/graphs/catal-commons")
     a = ap.parse_args()
-    {"prepare": cmd_prepare, "next": cmd_next, "review-api": cmd_review_api, "status": cmd_status, "finish": cmd_finish,
+    {"prepare": cmd_prepare, "engine": cmd_engine, "next": cmd_next, "review-api": cmd_review_api, "status": cmd_status, "finish": cmd_finish,
      "assemble": cmd_assemble, "contribute": cmd_contribute}[a.cmd](a)
 
 
