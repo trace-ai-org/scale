@@ -114,8 +114,14 @@ document takes a minute or more in the page (its index is built then).
 bundle (or the document itself) and connects the page to it with *Local SCALE*, beside the API key:
 
 ```bash
-uvx scale-catal serve --graph my-graph_v1.0.0.zip         # or a scale-catal document; --graph repeats; --port 8765
+uvx --from git+https://github.com/trace-ai-org/scale scale-catal serve --graph my-graph_v1.0.0.zip
+# FILE a kg-bundle zip or a scale-catal document; --graph repeats; --port 8765
 ```
+
+`scale serve --graph` came after release v0.4.0, which refuses `--graph` (`uvx scale-catal serve` runs the latest
+release), so the command runs the repository's main branch until a release has it (in a checkout, `uv run scale serve
+--graph FILE`). The page shows the same command (`SERVE_COMMAND` in `site/localscale.js`; setting `SERVE_RELEASE`
+there to the first release X that has it makes the command run `scale-catal>=X` instead).
 
 `scale serve --graph` extracts the document a bundle ships (into the working directory's `.cache/served/`, checked
 against the sha256 `bundle.json` names), loads it once natively, indexes its evidence (so the first search is not
