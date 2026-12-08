@@ -29,8 +29,9 @@ none; ``pip install "scale-catal[pdf]"`` and the tesseract command). The folder:
 
 **check.** Validates the graph under the schema it pins with every quote checked against the page texts, reports the
 checklist conformance and the gaps (the gap files under ``work/gaps/``, the records' ``unmodeled`` entries and
-``gaps``), warns where the page texts encode symbols as control characters, and counts quoted characters against the
-cap (``ok`` only with no error).
+``gaps``), warns where the page texts encode symbols as control characters, warns of every figure and table of the
+document map that no value cites and no gap explains (``coverage``; nothing when the folder has no map), and counts
+quoted characters against the cap (``ok`` only with no error: the warnings never fail it).
 
 **finish.** Builds the evidence index; with ``--public``, writes ``<slug>.public.graph.json`` with quoted text capped
 (only an in-copyright source's text is withheld, as sha256 and length); with ``--bundle``, exports that graph (or the
@@ -179,7 +180,7 @@ The source: {meta.get('title') or '(title not resolved)'}{f" ({meta['year']})" i
 Fill `{graph}` under {spec["schema"]} {version}{f", following the {domain} checklist" if domain else ''}, as the curate-corpus
 skill says (skills/curate-corpus/SKILL.md). In short:
 
-{f"0. Read the document map first (`{layout.SOURCE_MAP_SUMMARY}`, written by `scale source map`): every figure and table the PDF holds, with its page, region and kind, and each table's cells in `{layout.SOURCE_TABLES}/`. Each one needs values or a gap." + chr(10) if mapped else ""}1. Read the page texts{f" (`{text_file}`, each page headed `[page N]`)" if text_file else " (none extracted: give --pdf or --text, or read the source yourself)"}
+{f"0. Read the document map first (`{layout.SOURCE_MAP_SUMMARY}`, written by `scale source map`): every figure and table the PDF holds, with its page, region and kind, and each table's cells in `{layout.SOURCE_TABLES}/`. Each one needs values, a gap, or a line under `no_values` in `{layout.SOURCE_REPORT}` with the reason (a micrograph, a scheme); `scale source check` warns of each one left without." + chr(10) if mapped else ""}1. Read the page texts{f" (`{text_file}`, each page headed `[page N]`)" if text_file else " (none extracted: give --pdf or --text, or read the source yourself)"}
    and record what the source reports: one record per entity, one link per relationship, each with its evidence
    (`source: {src}`, `locator: "p. N"` or a section, table or figure, `kind`, and a short verbatim `quote`).
 2. Values are value objects in the source's unit, the printed text in `as_reported`; an absent value says why
@@ -409,7 +410,11 @@ def check(d: Path, repo: Path | None = None, derive_links: bool = False) -> dict
     vals = check_values(doc)
     flagged = [{k: r[k] for k in ("record", "path", "value", "unit", "as_reported", "problems")}
                for r in vals["rows"] if r["outcome"] == "flag"]
-    return {"graph": gpath.name, "ok": not rep.errors, "errors": rep.errors, "warnings": rep.warnings,
+    from .docmap import folder_coverage       # advisory: the map's figures and tables no value or gap cites
+    cov = folder_coverage(d, doc)
+    return {"graph": gpath.name, "ok": not rep.errors, "errors": rep.errors,
+            "warnings": rep.warnings + (cov["warnings"] if cov else []),
+            "coverage": {k: v for k, v in cov.items() if k != "warnings"} if cov else None,
             "values": {"checked": vals["values"], **vals["counts"], "flagged_first": flagged[:20],
                        "review_sheet": f"scale review values {gpath} --out {d / 'review-values.md'}"},
             "conformance": rep.conformance, "records": {"nodes": len(doc["nodes"]), "links": len(doc["links"]),

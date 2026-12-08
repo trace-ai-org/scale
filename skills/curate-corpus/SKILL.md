@@ -112,8 +112,10 @@ are in `references/recipes.md` beside this file (through the agent tools:
    the page it is drawn on (`page`; `caption_page` when the caption opens the next page), its region on that PDF
    page (for `scale pages region`), how it is drawn (`vector`, `raster`, `mixed`, or `unmapped`: no region found,
    read the page) and each table's cells as TSV in `work/tables/` (a table run over several pages has one file per
-   segment). Plan the reading from it: every figure and table in it ends with values citing it or a gap saying why
-   it has none. The map can miss a layout it does not read, so still read every page. Check the folder with `scale source check <dir>
+   segment). Plan the reading from it: every figure and table in it ends with values citing it (its printed label
+   in the evidence locator, "p. 4, Table 2"), a gap naming it, or, when it holds no values (a micrograph, a
+   scheme), a line under `no_values` in `work/curation.json` with the reason; `scale source check` warns of each one
+   left without (a warning, never an error). The map can miss a layout it does not read, so still read every page. Check the folder with `scale source check <dir>
    --derive-links` and finish with `scale source finish <dir>` (`--public` for a copy to share, `--bundle` for a
    kg-bundle). Otherwise `scale call template '{"domain": "catalysis"}'` returns a minimal valid
    document. The header pins `schema_version`, names a `graph_id` and a `title` that states the scope
@@ -252,7 +254,8 @@ are in `references/recipes.md` beside this file (through the agent tools:
   can be told apart; leave out one that cannot, as an `extraction_error` gap that names the panel and the reason
   ("Fig. 3c: no y-axis numbers"). A condition stated once in a caption or legend goes once, on the record of the
   series it covers, not on each point. Save each panel as soon as it is read, and run `scripts/check_figures.py`
-  before finishing (`references/recipes.md`, "Reading a figure panel by panel").
+  and `scale source check` (its coverage warnings name every figure and table of the document map still
+  uncovered) before finishing (`references/recipes.md`, "Reading a figure panel by panel").
 
 ## Uncertainty
 
