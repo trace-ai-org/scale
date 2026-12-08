@@ -918,4 +918,11 @@ The digitizing steps above read one value. A figure usually holds many, in sever
 
    It reports a caption value copied onto several records, a named figure that no value cites yet (record its values,
    or the gaps that explain why there are none) and figure evidence without a transcription. Then run
-   `scale source check`.
+   `scale source check`: with a document map in the folder (`work/doc_map.json`) it warns of every figure and table
+   of the map, the ones you did not name included, that no value cites and no gap explains. A figure or table counts
+   as covered when a present value's evidence names it in its locator ("p. 4, Table 2", "p. S3, Figure S5b"; give
+   the value its `evidence_ids` when its record cites several places), or
+   when a gap names it (a `not_reported` value's evidence or note, the record's `unmodeled` entries, a gap report in
+   `work/gaps/`), or when the curator's report `work/curation.json` lists it under `no_values` with the reason (a
+   micrograph or a scheme holds none: `"no_values": {"Figure 2": "TEM micrographs"}`). The warnings never fail the
+   check; the second reading starts from them.

@@ -287,16 +287,22 @@ class Run:
         g, _ = self.graph(i)
         cache = self.folder(i) / "work" / "check.json"
         c = read_json(cache)
-        if c and c.get("graph_mtime") == mtime(g) and c.get("rights_mtime") == mtime(self.folder(i) / "rights.yaml"):
+        f = self.folder(i)
+        # the coverage warnings also read the document map, the gap reports and the curator's report
+        inputs = max(mtime(f / "work" / "doc_map.json"), mtime(f / "work" / "curation.json"), mtime(f / "work" / "gaps"),
+                     *(mtime(p) for p in (f / "work" / "gaps").glob("*.json")))
+        if c and c.get("graph_mtime") == mtime(g) and c.get("rights_mtime") == mtime(f / "rights.yaml") \
+                and c.get("inputs_mtime") == inputs:
             return c
-        rc, out, err = scale(self.cmd, "source", "check", self.folder(i))
-        c = {"graph_mtime": mtime(g), "rights_mtime": mtime(self.folder(i) / "rights.yaml"), "exit": rc,
+        rc, out, err = scale(self.cmd, "source", "check", f)
+        c = {"graph_mtime": mtime(g), "rights_mtime": mtime(f / "rights.yaml"), "inputs_mtime": inputs, "exit": rc,
              "checked_at": now()}
         if out is None:
             c.update(ok=False, errors=[{"message": f"scale source check did not run: {err}"}], tool_error=True)
         else:
             c.update(ok=bool(out.get("ok")), errors=out.get("errors") or [], warnings=out.get("warnings") or [],
                      records=out.get("records") or {}, gaps=out.get("gaps") or 0, cap=out.get("cap") or {},
+                     coverage=out.get("coverage"),
                      conformant=all((p or {}).get("conformant") for p in
                                     ((out.get("conformance") or {}).get("profiles") or {}).values()))
         write_json(cache, c)
@@ -478,6 +484,12 @@ def bullet(items, empty):
     return "\n".join(f"- {x}" for x in items) if items else f"- {empty}"
 
 
+def uncovered_lines(chk):
+    """The figures and tables of the document map that no value cites and no gap explains, from a cached check."""
+    return [f"{u.get('label') or u.get('key')} (p. {u.get('page')}, {u.get('drawn')}): {u.get('caption') or ''}"[:220]
+            for u in ((chk or {}).get("coverage") or {}).get("uncovered") or []]
+
+
 def cmd_next(a):
     run = Run(a.run)
     if a.role == "review" and (run.skip_review or str(run.models.get("reviewer")).startswith("api:")):
@@ -506,7 +518,7 @@ def cmd_next(a):
         si = (read_json(f / "work" / "si.json") or {}).get("files") or []
         si_read = [f"{x['file']} (pages {x['pages']})" for x in si if x.get("pages")]
         si_left = [f"{x['file']}: {x['left_out']}" for x in si if x.get("left_out")]
-        chk = run.check(i) if a.role == "fix" else {}
+        chk = run.check(i) if a.role in ("fix", "review") else {}
         review = read_json(f / "work" / "review.json") or {}
         fixes = sum(1 for h in hand.get(i, []) if h["role"] == "fix")
         text = tpl.substitute(
@@ -516,6 +528,9 @@ def cmd_next(a):
             start_note=("**Note:** " + src["note"] + ".") if src.get("note") else "",
             si_read=bullet(si_read, "none appended"), si_left=bullet(si_left, "none"),
             check_errors=bullet([e.get("message") or json.dumps(e) for e in chk.get("errors") or []], "none"),
+            coverage=bullet(uncovered_lines(chk), "none" if chk.get("coverage")
+                            else "not known: the check did not run" if chk.get("tool_error")
+                            else "none listed: the folder has no document map"),
             issues=bullet(issue_lines(review.get("issues")) if st == "needs_fix" else [], "none"),
             today=now()[:10],
             previous=bullet(issue_lines(review.get("issues")) if a.role == "review" and fixes else [],
@@ -827,9 +842,10 @@ def cmd_review_api(a):
         previous = issue_lines((read_json(f / "work" / "review.json") or {}).get("issues")) if fixes else []
         graph = json.loads(g.read_text(encoding="utf-8"))
         report = report_for_reader((f / "work" / "curation.json").read_text(encoding="utf-8"))
+        uncovered = uncovered_lines(run.check(i))
         listed = sum(width(outline_line(n)) + 1 for n in graph.get("nodes") or [])
         doc_len = width(json.dumps(graph, ensure_ascii=False, separators=(",", ":")))
-        fixed = width(report) + width(bullet(previous, "")) + 2000
+        fixed = width(report) + width(bullet(previous, "")) + width(bullet(uncovered, "")) + 2000
         room_for_answer, doc_cap = answer, a.max_doc_chars
         for attempt in (1, 2):                    # a reading cut by length is read once more with twice the room
             chars, doc_chars = reading_budget(context, doc_len, width(text), fixed, listed, a.max_chars, doc_cap,
@@ -840,6 +856,10 @@ def cmd_review_api(a):
             common = (f"TODAY'S DATE: {now()[:10]}\n\nTHE CURATOR'S REPORT:\n{report}\n\n"
                       + (f"THE PREVIOUS READING'S ISSUES (a fix followed; check each first):\n"
                          f"{bullet(previous, '')}\n\n" if previous else "")
+                      + ("FIGURES AND TABLES OF THE DOCUMENT MAP THAT NO VALUE CITES AND NO GAP EXPLAINS (the check's "
+                         "coverage warnings: a main result among them is a major issue, one holding no values that "
+                         f"the report's no_values does not list a minor one):\n{bullet(uncovered, '')}\n\n"
+                         if uncovered else "")
                       + f"THE SOURCE'S PAGE TEXTS{' (the first ' + str(len(shown)) + ' characters)' if cut else ''}:\n"
                       f"{shown}")
             append_jsonl(run.d / "handouts.jsonl", {"id": i, "role": "review", "t": time.time(), "at": now(),

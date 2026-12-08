@@ -30,6 +30,11 @@ ${previous}
      figure is digitized by the skill's recipe ("Digitizing a figure"), the points that cannot be read listed in an
      `extraction_error` gap; a main-result figure left undigitized ("not curated", "not digitized") is a `needs_fix`
      issue that names the figure. Supporting information and secondary figures may stay declared not curated.
+     The check's `coverage` lists every figure and table of the document map (`work/doc_map.md`) that no value cites
+     and no gap explains; these are the first places to look:
+${coverage}
+     Each that holds a main result is a `needs_fix` issue; one that holds no values (a micrograph, a scheme) needs a
+     line under `no_values` in `work/curation.json` with the reason, a `minor` issue when it is missing.
 6. **Give every issue a severity.** `major`: a value, unit, condition or result that is wrong, not supported by its
    quote, paired with the wrong run or filled in; a main result missing or left undigitized; a record that misstates
    the source (a wrong link, a result cited from another work recorded as the source's own, a driving force or scope

@@ -7,6 +7,11 @@ You curate ONE source again. Fix what the check and the second reading found, fo
 **The check's errors** (from `${scale} source check ${folder}`):
 ${check_errors}
 
+**Figures and tables of the document map that no value cites and no gap explains** (the check's coverage warnings;
+record their values, a gap for what cannot be read, or list them under `no_values` in `work/curation.json` with the
+reason, a micrograph or a scheme):
+${coverage}
+
 **The second reading's issues** (`work/review.json`), each tagged major or minor (a major one sent the document back;
 the next reading checks first that each is resolved):
 ${issues}
