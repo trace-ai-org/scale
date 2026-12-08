@@ -6,6 +6,10 @@ evidence without a transcription.
 
 Prints one line per problem and exits 1, or prints "ok: figure values clean" and exits 0. A figure counts as covered
 when a value cites it, or when a field left `not_reported` (an unreadable panel) cites it in its evidence or its note.
+
+It checks the figures you name. `scale source check` checks every figure and table of the folder's document map
+(`scale source map`), named or not, by the same rule plus gap reports and the curator's `no_values` list, and warns
+of each one left uncovered.
 """
 import collections
 import json

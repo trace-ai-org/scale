@@ -41,6 +41,11 @@ def short_check(res: dict) -> dict:
     out["warnings"] = res.get("warnings", [])[:20]
     if len(res.get("errors", [])) > 40:
         out["errors_not_shown"] = len(res["errors"]) - 40
+    uncovered = (res.get("coverage") or {}).get("uncovered") or []
+    if uncovered:       # kept apart, so that other warnings never push them out
+        out["uncovered_figures_and_tables"] = [f"{u.get('label') or u.get('key')} (p. {u.get('page')}, "
+                                               f"{u.get('drawn')}): no value cites it and no gap explains it"
+                                               for u in uncovered[:40]]
     return out
 
 

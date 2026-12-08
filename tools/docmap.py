@@ -35,6 +35,14 @@ start at Figure S1), the key adds the caption's page (``figS1@S9``). The map is 
 with a short ``work/doc_map.md`` for the agent; both are local material, like the page texts. A layout the rules do
 not read (a figure beside its caption, a table without ruling) is listed as unmapped or not at all: the map says
 where to look first, the curator still reads every page.
+
+**Coverage.** :func:`coverage` reads a curated graph against the map: a figure or table is covered when a present
+value's evidence names it in its locator ("p. 4, Table 2", "p. S3, Figure S5b": a plain number on an SI page reads as
+S, and the page decides between two files that print the same number), when something that explains an absence
+names it (a ``not_reported`` value's evidence or note, a record's ``gaps`` or ``unmodeled`` entries, a gap report in
+``work/gaps/``), or when the curator's report (``work/curation.json``) lists it under ``no_values`` (a micrograph or
+a scheme holds none). ``scale source check`` warns of every other one; the warnings never fail it, and a folder
+without a map gets none.
 """
 
 from __future__ import annotations
@@ -508,3 +516,182 @@ def load(folder: Path) -> dict | None:
     """The folder's document map, or None when it has none."""
     f = Path(folder) / layout.SOURCE_MAP
     return load_doc(f) if f.is_file() else None
+
+
+# ---------------------------------------------------------------- coverage: what the curation cites of the map
+# a figure or table number, or a panel letter, in a list after a label: it ends where the list does, so that "Fig. 2,
+# 5 wt% Cu", "Table 1, 2nd row" and "Figure 3 and 4 h" name one figure or table each
+_END = r"(?=\s*(?:$|[,;:)\]|]|and\b|&|–|—|-|to\b|\.(?!\d)))"
+_ITEM = r"(?:S?\d+[a-z]?" + _END + r"|[a-z]" + _END + r")"
+REF = re.compile(r"(?P<supp>\bSupplementary\s+|\bSupp\.?\s+|\bSI\s+|\bESI\s+)?\b(?P<kind>Fig(?:ure)?s?\.?|"
+                 r"Tab(?:le)?s?\.?)\s*(?P<nums>S?\d+[a-z]?(?![a-z\d])(?:\s*(?:,|and|&|–|—|-|to)\s*" + _ITEM + r")*)",
+                 re.I)
+LOCATOR_PAGE = re.compile(r"(?P<si>\bSI\s+)?\bp(?:age|p)?\.?\s*(?P<page>S?\d+)\b", re.I)
+NO_VALUES = "no_values"       # the curator's report (work/curation.json): figures and tables that hold no values
+
+
+def refs(text: str) -> set[str]:
+    """The figure and table ids a locator, a note or a gap names: "p. 4, Table 2" -> {"tab2"}, "Supplementary Figs.
+    3-5" -> {"figS3", "figS4", "figS5"}; a plain number on a supporting-information page ("p. S5, Figure 3", "SI p. 3,
+    Table 1") reads as S, as the map keys a figure printed without S in an SI file. A number after the list ("Fig. 2,
+    5 wt% Cu") is not a figure."""
+    text = str(text or "")
+    page = _page_of(text)
+    si_page = bool(page and page.startswith("S"))
+    out: set[str] = set()
+    for m in REF.finditer(text):
+        kind = "tab" if m["kind"].lower().startswith("tab") else "fig"
+        last, dash = None, False
+        for tok in re.finditer(r"(S?)(\d+)|(–|—|-|\bto\b)|([a-z])", m["nums"], re.I):
+            if tok[4]:                      # a panel letter: a dash after it ranges panels, not figures
+                dash = False
+                continue
+            if tok[3]:
+                dash = True
+                continue
+            supp = "S" if (tok[1] or m["supp"] or si_page) else ""
+            n = int(tok[2])
+            span = range(last + 1, n + 1) if dash and last is not None and 0 < n - last <= 50 else [n]
+            out |= {f"{kind}{supp}{k}" for k in span}
+            last, dash = n, False
+    return out
+
+
+def _page_of(text: str) -> str | None:
+    """The page a locator names ("p. 4" -> "4", "p. S3" and "SI p. 3" -> "S3"), or None."""
+    m = LOCATOR_PAGE.search(str(text or ""))
+    if not m:
+        return None
+    page = m["page"].upper()
+    return f"S{page}" if m["si"] and not page.startswith("S") else page
+
+
+def _in_pdf(page: str | None, pages: list) -> bool:
+    """Whether a page label lies in a PDF's page span ([first, last] labels)."""
+    if page is None or len(pages) != 2:
+        return False
+    num = lambda p: (p[:1] == "S", int(p.lstrip("S")))     # noqa: E731
+    try:
+        (s, n), (s0, a), (s1, b) = num(page), num(pages[0]), num(pages[1])
+    except ValueError:
+        return False
+    return s == s0 == s1 and a <= n <= b
+
+
+def _strings(x):
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, dict):
+        for v in x.values():
+            yield from _strings(v)
+    elif isinstance(x, list):
+        for v in x:
+            yield from _strings(v)
+
+
+def _citations(doc: dict) -> tuple[list[str], list[str], list[str]]:
+    """The texts that cite figures and tables: (the locators of present values' evidence, what explains an absence:
+    the evidence locators and notes of not_reported values, the records' gaps and unmodeled entries, every other
+    evidence locator)."""
+    values, absences, other = [], [], []
+    for rec in doc.get("nodes", []) + doc.get("links", []):
+        props = rec.get("props") or {}
+        evd = {e.get("id"): e for e in props.get("evidence") or [] if isinstance(e, dict)}
+
+        def walk(x):
+            if isinstance(x, dict):
+                status = x.get("status")
+                if status in ("present", "not_reported"):
+                    # a value without evidence_ids is tied to its record's evidence only when there is one item: a
+                    # record citing several places does not say which one the value comes from
+                    cited = [evd[i] for i in x.get("evidence_ids") or [] if i in evd] or (
+                        list(evd.values()) if len(evd) == 1 else [])
+                    locs = [str(e.get("locator") or "") for e in cited]
+                    if status == "present":
+                        values.extend(locs)
+                    else:
+                        absences.extend(locs + [str(x.get("note") or "")])
+                for k, v in x.items():
+                    if k != "evidence":
+                        walk(v)
+            elif isinstance(x, list):
+                for v in x:
+                    walk(v)
+        walk({k: v for k, v in props.items() if k not in ("gaps", "unmodeled")})
+        absences.extend(_strings(props.get("gaps")))
+        absences.extend(_strings(props.get("unmodeled")))
+        other.extend(str(e.get("locator") or "") for e in evd.values())
+    return values, absences, other
+
+
+def coverage(m: dict, doc: dict, gaps: list | tuple = (), no_values=None) -> dict:
+    """Which figures and tables of the map ``m`` no present value cites and no gap explains: ``doc`` is the curated
+    graph, ``gaps`` the gap reports written by hand (work/gaps/), ``no_values`` the curator's list of figures and
+    tables that hold no values (a micrograph, a scheme), each a label ("Figure 2"), a key ("fig2") or a mapping of
+    either to the reason. Advisory: a person decides; nothing is changed."""
+    items = [("figure", x) for x in m.get("figures") or []] + [("table", x) for x in m.get("tables") or []]
+    spans = [p.get("pages") or [] for p in m.get("pdfs") or []]
+    values, absences, other = _citations(doc)
+    absences += [s for g in gaps for s in _strings(g)]
+    # {"Figure 2": "micrographs"}, ["Figure 2", ...] or [{"item": "Figure 2", "reason": "micrographs"}, ...]
+    marked = [x.get("item") if isinstance(x, dict) else x for x in
+              (list(no_values) if isinstance(no_values, dict) else no_values if isinstance(no_values, list) else [])]
+    marked = [str(x) for x in marked if x]
+    marked_keys = {s.strip() for s in marked}
+
+    def hits(texts):
+        out = collections.Counter()
+        for t in texts:
+            page = _page_of(t)
+            for rid in refs(t):
+                same = [x for _, x in items if x["id"] == rid]
+                if len(same) > 1:                    # two files print the number: the locator's page decides
+                    same = [x for x in same if _in_pdf(page, spans[x["pdf"]] if x["pdf"] < len(spans) else [])] or same
+                out.update(x["key"] for x in same)
+        return out
+    by_value, by_gap, by_mark, cited = hits(values), hits(absences), hits(marked), hits(other)
+    rows = {"values": 0, "gaps": 0, "no_values": 0}
+    uncovered = []
+    for kind, x in items:
+        if by_value[x["key"]]:
+            rows["values"] += 1
+        elif by_gap[x["key"]]:
+            rows["gaps"] += 1
+        elif by_mark[x["key"]] or x["key"] in marked_keys or x["id"] in marked_keys:
+            rows["no_values"] += 1
+        else:
+            uncovered.append({"key": x["key"], "label": x["label"], "kind": kind, "page": x["page"],
+                              "drawn": x.get("kind") if kind == "figure" else ("grid" if x.get("segments") else
+                                                                              "no grid found"),
+                              "caption": x["caption"], "cited_otherwise": cited[x["key"]]})
+    warnings = [f"{u['label'] or u['key']} (map {u['key']}, p. {u['page']}, {u['drawn']}): no value cites it and no gap "
+                "explains it" + (f" (cited {u['cited_otherwise']} times as evidence of other statements)"
+                                  if u["cited_otherwise"] else "")
+                + f"; record its values, a gap for what cannot be read, or list it under {NO_VALUES} in "
+                  f"{layout.SOURCE_REPORT} with the reason (a micrograph or a scheme holds none)" for u in uncovered]
+    return {"items": len(items), "covered": rows, "uncovered": uncovered, "warnings": warnings}
+
+
+def folder_coverage(folder: Path, doc: dict) -> dict | None:
+    """:func:`coverage` of a curation folder's graph against its map, its gap reports and its curator's report; None
+    when the folder has no map (then nothing is warned)."""
+    folder = Path(folder)
+    try:
+        m = load(folder)
+    except (ValueError, OSError):       # an unreadable map: as if there were none (scale source map makes it again)
+        return None
+    if m is None or not isinstance(m, dict):
+        return None
+    gdir = folder / layout.SOURCE_GAPS
+    gaps = []
+    for f in sorted(gdir.glob("*.json")) if gdir.is_dir() else []:
+        try:
+            gaps.append(load_doc(f))
+        except (ValueError, OSError):
+            continue
+    report = folder / layout.SOURCE_REPORT
+    try:
+        marked = (load_doc(report) or {}).get(NO_VALUES) if report.is_file() else None
+    except (ValueError, OSError):
+        marked = None
+    return coverage(m, doc, gaps, marked)
