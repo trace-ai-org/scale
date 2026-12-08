@@ -43,7 +43,7 @@ Use one of these only if your system prefers it; all serve the same tools with t
 | your system speaks | run | then |
 |---|---|---|
 | a shell / subprocess (universal) | `scale call <tool> '<json>'` | parse stdout as JSON |
-| HTTP or OpenAPI tool import | `scale serve` (binds 127.0.0.1:8765) | `GET /tools`, `POST /tools/<name>` with a JSON body, `GET /openapi.json`; a tool that cannot read a stored document, or whose result is not JSON, answers 503 with a generic error; `--graph FILE` also serves that document to the graph explorer (Local SCALE, `GET /documents`; [kg-bundle-format.md](kg-bundle-format.md)) |
+| HTTP or OpenAPI tool import | `scale serve` (binds 127.0.0.1:8765) | `GET /tools`, `POST /tools/<name>` with a JSON body, `GET /openapi.json`; a tool that cannot read a stored document, or whose result is not JSON, answers 503 with a generic error; `--graph FILE` also serves that document to the graph explorer (Local SCALE, `GET /documents`; the explorer may also give it the graph it opens, `POST /documents/<sha256>`; `--install` starts it with the computer: [kg-bundle-format.md](kg-bundle-format.md)) |
 | the Model Context Protocol (open standard) | `scale mcp` (stdio) | tools, plus the SCALE skills as MCP prompts |
 | Python | `from scale.api import ScaleToolkit` | `ScaleToolkit().call(name, arguments)`; `ScaleToolkit.schemas()` for definitions |
 

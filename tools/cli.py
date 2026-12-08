@@ -1161,6 +1161,13 @@ def cmd_ask(args):
 
 
 def cmd_serve(args):
+    if args.install or args.uninstall:
+        from . import autostart
+        if args.graph:
+            raise ScaleError("--install registers a server without --graph: the explorer gives it the graph it opens")
+        print(to_json(autostart.install(args.port, args.workspace, args.allow_origin or ()) if args.install
+                      else autostart.uninstall()))
+        return
     from .http_server import serve
     serve(args.host, args.port, workspace=args.workspace, graphs=args.graph or (), origins=args.allow_origin or ())
 
@@ -2191,6 +2198,11 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--allow-origin", action="append", metavar="ORIGIN",
                     help="a web page allowed to call this server besides the published explorer and pages on this "
                          "machine's loopback (e.g. https://example.org); repeatable")
+    once = sp.add_mutually_exclusive_group()
+    once.add_argument("--install", action="store_true",
+                      help="start this server with the computer (a login item of this user) and now: the graph "
+                           "explorer's Local SCALE then connects by itself and gives it the graph it opens")
+    once.add_argument("--uninstall", action="store_true", help="remove what --install registered and stop the server")
 
     sp = add("mcp", cmd_mcp, "serve the agent tools and skills over MCP (stdio)")
     sp.add_argument("--workspace", help=WS_HELP)
