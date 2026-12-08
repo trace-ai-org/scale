@@ -220,7 +220,11 @@ source must be within its cap.
   A value read off a plot is `approximate` with a type-B standard uncertainty (from the reading
   resolution or the spread of two readings); the evidence note gives the axis scale and ticks, and the
   second reading is kept. A tool's digitization is a computational Experiment (`USES_SOFTWARE`,
-  `produced_by`). A value read off a plot is never recorded without an uncertainty.
+  `produced_by`). A value read off a plot is never recorded without an uncertainty. A panel drawn as vector
+  paths is read from the paths first: `scale pages vector PDF PAGE --region x0,y0,x1,y1` calibrates the axes on
+  their tick labels and marks and returns, by series, the markers, bar ends, error-bar ends and curves in data units
+  with a standard uncertainty from the calibration ([tools/vectorfigure.py](../tools/vectorfigure.py)); it refuses a
+  raster panel (read by eye) and one it cannot calibrate, and it never says which series is which material.
 - **Units not printed.** A number printed without a unit has `unit: "not stated"`, its printed text in
   `as_reported` and a note saying so, until the units change gives values a unit status. `not stated`
   (in any case and spacing) is a placeholder, not a unit: a query leaves its values out as

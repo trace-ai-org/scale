@@ -810,6 +810,33 @@ queries). A value is in the unit printed; a fitted or derived value names its pr
 
 ## Digitizing a figure
 
+0. **A panel drawn as vector paths: read its paths first.**
+
+   ```
+   scale pages vector <pdf> <page> --region x0,y0,x1,y1 [--sample-x=-0.6,-0.4,...] [--y-scale log]
+   ```
+
+   The region is the panel with its axes and tick labels (page fractions, origin top left, as `scale pages region`
+   takes it). The result gives the `calibration` of each axis (the ticks used, linear or log, whether each sits on
+   its tick mark, the half-width `a` in points), and `series`, each grouped by how it is drawn (colour, marker shape,
+   fill, size, line style) with its `legend` label when one matches: `markers` (`x`, `y`, `u_x`, `u_y`, and an
+   `error_bar` with its `low` and `high` ends), `bars` (`value` from their shared `baseline`, both ends, the error
+   bar), `curves` (their vertices in drawing order, so a loop or a voltammogram keeps both branches, and with
+   `--sample-x` every crossing at each x with its direction, `interpolated` when it lies between vertices) and other
+   `segments`. Each point has an id (`s2.m3`). Then:
+   - **You decide which series is which** material or condition, from the caption and the legend; a series under
+     `ambiguous` (two drawn alike, or one colour with no legend to tell them apart) is assigned on the page image
+     or left out as a gap. Read `notes` (an axis multiplier printed apart, shading not read).
+   - Record each value as below, with `uncertainty` the tool's `u` (type B, from the calibration; on a log axis it
+     is relative), the result's `evidence` block (its `note` names the tool, the ticks and the scales), a locator
+     naming the figure and panel, and a `transcription` that names the series and point read with its numbers
+     (`"s2.m3 (Cu, circles): x = 2, y = 0.531"`). A curve value between vertices is interpolated: say so in the note.
+     The tool's run is the value's `produced_by` (step 5).
+   - The second reading (step 4) is still needed: a reader who reads the same region on the page image confirms
+     the series you assigned as well as the number.
+   - It refuses a raster panel (an embedded image) and a panel it cannot calibrate (fewer than two numbered ticks
+     on an axis, or labels off one scale, often two panels in one region): read those by eye, from step 1.
+
 1. Read the figure on the page image at enough resolution to resolve the ticks.
 2. Calibrate each axis on at least two labelled ticks; say whether it is linear or logarithmic (on a
    log axis a reading error is relative, so the uncertainty grows with the value).
@@ -848,7 +875,9 @@ The digitizing steps above read one value. A figure usually holds many, in sever
 
 1. **Find the figure by its own caption.** The figure is the one whose printed caption starts "Figure N" (or
    "Fig. N") on the page image. Body text sometimes cites the wrong number; never locate a figure from a citation.
-2. **Look closely.** Crop each panel with `scale pages region` (about 400 dpi) and read the crop, not the page.
+2. **Look closely.** Crop each panel with `scale pages region` (about 400 dpi) and read the crop, not the page. For a
+   panel drawn as vector paths, run `scale pages vector` on it first ("Digitizing a figure", step 0) and use the
+   crop to assign its series and check what it returns.
 3. **List the panels** before reading: for each, its kind (micrograph, histogram, spectrum or pattern, curve or
    scatter, bar chart, inset table, scheme) and what it shows.
 4. **Record every quantity each panel reports** about the materials or their synthesis:
