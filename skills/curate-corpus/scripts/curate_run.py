@@ -455,7 +455,10 @@ def cmd_prepare(a):
                                                 "files": si_pages.append(f / out["page_texts"], si)
                                                 if out.get("page_texts") else [{"file": p.name, "left_out": "no page texts"}
                                                                                for p in si]})
-        if index is not None:                  # optional: the passages a later re-reading searches
+            if out.get("map"):                 # the document map again, now with the SI PDFs (never blocking)
+                rc_map, _, _ = scale(cmd, "source", "map", f)
+                notes["mapped with the SI" if rc_map == 0 else "SI left out of the document map"] += 1
+        if index is not None:                 # optional: the passages a later re-reading searches
             notes["passages indexed"] += bool(passage_index.add(index, f).get("passages"))
         started += 1
         if s.get("doi"):

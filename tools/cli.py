@@ -473,6 +473,11 @@ def cmd_source_start(args):
     print(to_json(res))
 
 
+def cmd_source_map(args):
+    from . import docmap
+    print(to_json(docmap.write(Path(args.folder), [Path(p) for p in args.si or []])))
+
+
 def cmd_source_check(args):
     from . import curate
     res = curate.check(Path(args.folder), _repo(args), derive_links=args.derive_links)
@@ -1993,6 +1998,13 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--contributor", help="who curates (a stewardship registry id; default: the data repository's "
                     "defaults.stewardship when --out is inside one, else scale:org/scale-researchers)")
     sp.add_argument("--project", help="the project the graph belongs to (default: ex:pub/project/<slug>, a study of this source)")
+    sp = add("map", cmd_source_map, "the document map: every figure and table of the folder's PDFs (the article and each "
+             "supporting-information PDF the page texts hold, found by its sha256) with its page, caption, region and "
+             "kind (vector, raster, mixed, unmapped), each table's cells as TSV; writes work/doc_map.json and "
+             "work/doc_map.md (needs pymupdf)", cu)
+    sp.add_argument("folder")
+    sp.add_argument("--si", action="append", metavar="FILE", help="a supporting-information file to look in when it is "
+                    "neither at the path work/si.json records nor in pdfs/ (repeatable; matched by sha256)")
     sp = add("check", cmd_source_check, "validate the folder's graph, every quote against the page texts; conformance, "
              "gaps and the copyright cap (exit 1 on any error)", cu)
     sp.add_argument("folder")

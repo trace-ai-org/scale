@@ -2,6 +2,7 @@
 
     scale source start (--doi DOI | --pdf FILE | --text FILE, or a DOI with either) [--out DIR]
                        [--domain catalysis] [--version V] [--email ADDRESS] [--contributor ID]
+    scale source map DIR [--si FILE ...]
     scale source check DIR [--derive-links]
     scale source finish DIR [--public] [--bundle] [--title TITLE]
 
@@ -22,6 +23,9 @@ none; ``pip install "scale-catal[pdf]"`` and the tesseract command). The folder:
     BRIEF.md               what to curate and how: the schema's labels and checklist, the commands, the rules
     pdfs/<slug>.pdf        the PDF (local; git-ignored)
     work/texts/<slug>.txt  its page texts, each page headed "[page N]" (local; the verbatim check reads them)
+    work/doc_map.json      the document map (with PyMuPDF): every figure and table of the PDF, with its page, region
+                           and kind, and work/doc_map.md for the curator, work/tables/*.tsv for the tables' cells
+                           (tools/docmap.py; ``scale source map`` makes it again, with the supporting information)
 
 **check.** Validates the graph under the schema it pins with every quote checked against the page texts, reports the
 checklist conformance and the gaps (the gap files under ``work/gaps/``, the records' ``unmodeled`` entries and
@@ -161,7 +165,8 @@ def _page_text(pages: list[dict]) -> str:
     return "".join(f"[page {p['page']}]\n{p['text'].rstrip()}\n\n" for p in pages)
 
 
-def _brief(slug: str, graph: str, meta: dict, domain: str | None, version: str, spec: dict, text_file: str | None) -> str:
+def _brief(slug: str, graph: str, meta: dict, domain: str | None, version: str, spec: dict, text_file: str | None,
+           mapped: bool = False) -> str:
     labels = sorted(spec.get("nodes") or {})
     edges = sorted(spec.get("edges") or {})
     src = f"ex:pub/source/{slug}"
@@ -174,7 +179,7 @@ The source: {meta.get('title') or '(title not resolved)'}{f" ({meta['year']})" i
 Fill `{graph}` under {spec["schema"]} {version}{f", following the {domain} checklist" if domain else ''}, as the curate-corpus
 skill says (skills/curate-corpus/SKILL.md). In short:
 
-1. Read the page texts{f" (`{text_file}`, each page headed `[page N]`)" if text_file else " (none extracted: give --pdf or --text, or read the source yourself)"}
+{f"0. Read the document map first (`{layout.SOURCE_MAP_SUMMARY}`, written by `scale source map`): every figure and table the PDF holds, with its page, region and kind, and each table's cells in `{layout.SOURCE_TABLES}/`. Each one needs values or a gap." + chr(10) if mapped else ""}1. Read the page texts{f" (`{text_file}`, each page headed `[page N]`)" if text_file else " (none extracted: give --pdf or --text, or read the source yourself)"}
    and record what the source reports: one record per entity, one link per relationship, each with its evidence
    (`source: {src}`, `locator: "p. N"` or a section, table or figure, `kind`, and a short verbatim `quote`).
 2. Values are value objects in the source's unit, the printed text in `as_reported`; an absent value says why
@@ -315,13 +320,33 @@ def start(out: Path, doi: str | None = None, pdf: Path | None = None, text: Path
     info = {"slug": slug, "source_id": sid, "doi": doi, "metadata": {k: v for k, v in meta.items() if k != "notes"},
             "read": read, "schema_version": version, "domain": domain, "notes": meta.get("notes", [])}
     write_canonical(out / "source.json", info)
-    (out / "BRIEF.md").write_text(_brief(slug, graph_file, meta, domain, version, spec, text_rel), encoding="utf-8")
+    mapped = _map(out, pdf_path, info) if pdf_path.exists() and pages else None
+    if mapped:
+        write_canonical(out / "source.json", info)
+    (out / "BRIEF.md").write_text(_brief(slug, graph_file, meta, domain, version, spec, text_rel, bool(mapped)),
+                                  encoding="utf-8")
     return {"folder": str(out), "graph": graph_file, "source_id": sid, "rights_class": meta["rights_class"],
             "pdf": str(pdf_path.relative_to(out)) if pdf_path.exists() else None, "page_texts": text_rel,
             "pages": len(pages), "schema_version": version, "notes": info["notes"], "stewardship": header_st,
+            "map": mapped,
             **({"stewardship_from": str(policy_file)} if policy_file and stewardship is None else {}),
             "next": f"fill {graph_file} following BRIEF.md, then: scale source check {out}; "
                     f"scale review values {out / graph_file}; scale source digest {out}"}
+
+
+def _map(out: Path, pdf_path: Path, info: dict) -> dict | None:
+    """The document map of the folder's PDF (tools/docmap.py), when PyMuPDF is installed; a map that cannot be made
+    is a note, never a failed start."""
+    from . import docmap
+    if not docmap.available():
+        info["notes"].append("no document map: it needs PyMuPDF (pip install \"scale-catal[pdf]\"), then scale source map")
+        return None
+    try:
+        res = docmap.write(out)
+    except Exception as exc:   # noqa: BLE001 - a PDF the map cannot read leaves the folder as it is
+        info["notes"].append(f"no document map: {type(exc).__name__}: {exc}"[:300])
+        return None
+    return {k: res[k] for k in ("map", "summary", "figures", "figure_kinds", "tables", "table_segments")}
 
 
 def _steward(repo: Path | None, contributor: str) -> dict:

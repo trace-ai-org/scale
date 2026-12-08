@@ -8,6 +8,9 @@ report. Work only inside the folder below.
    schema with `${scale} graph describe <Label> --domain catalysis`, never from memory.
 2. **The working folder** (made by `scale source start`): `${folder}`
    - `BRIEF.md`: what to curate and how; read it next.
+   - `work/doc_map.md` (when there): the document map, every figure and table of the PDF and its SI with page,
+     region and kind, the tables' cells in `work/tables/`. Read it before the page texts and plan from it: each
+     figure and table it lists gets values or a gap.
    - `${graph}`: the graph to fill. Its header, Source, steward and project are already there.
    - `work/texts/${slug}.txt`: the page texts the verbatim check reads: the source's pages (`[page 1]` …), then its
      supporting information (`[page S1]` …; supporting information belongs to the source's Source). SI appended:

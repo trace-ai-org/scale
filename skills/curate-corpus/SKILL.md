@@ -11,6 +11,7 @@ inputs:
   - For many sources - which to curate, who curates (a stewardship registry id) for which project, and which model curates and who reads each document a second time, asked before the run
 allowed-tools:
   - Bash(scale source start:*)   # one publication: its working folder
+  - Bash(scale source map:*)   # the document map: every figure and table of the PDFs, read first
   - Bash(scale source check:*)   # the check (--derive-links)
   - Bash(scale source finish:*)   # what can be shared (--public, --bundle)
   - Bash(scale graph describe:*)   # the labels and edges you may use, with the checklist and its cases
@@ -105,7 +106,14 @@ are in `references/recipes.md` beside this file (through the agent tools:
    cases), so record the forces the source describes; never add a force to satisfy a checklist.
 4. **Start from a template:** for one publication, `scale source start --doi <doi>` (or `--pdf <file>`, or both)
    writes a working folder: the graph to fill, already pinned to the schema with its Source, steward and project,
-   the page texts (`work/texts/`), the source's rights and a `BRIEF.md`; check it with `scale source check <dir>
+   the page texts (`work/texts/`), the source's rights, a `BRIEF.md` and, with PyMuPDF, the **document map**
+   (`work/doc_map.md`; `scale source map <dir>` makes it again, with every SI PDF the page texts hold). **Read the
+   map first, before the page texts:** it lists every figure and table the PDFs hold by its printed caption, with
+   the page it is drawn on (`page`; `caption_page` when the caption opens the next page), its region on that PDF
+   page (for `scale pages region`), how it is drawn (`vector`, `raster`, `mixed`, or `unmapped`: no region found,
+   read the page) and each table's cells as TSV in `work/tables/` (a table run over several pages has one file per
+   segment). Plan the reading from it: every figure and table in it ends with values citing it or a gap saying why
+   it has none. The map can miss a layout it does not read, so still read every page. Check the folder with `scale source check <dir>
    --derive-links` and finish with `scale source finish <dir>` (`--public` for a copy to share, `--bundle` for a
    kg-bundle). Otherwise `scale call template '{"domain": "catalysis"}'` returns a minimal valid
    document. The header pins `schema_version`, names a `graph_id` and a `title` that states the scope
@@ -251,7 +259,7 @@ are in `references/recipes.md` beside this file (through the agent tools:
   curated: the second reading returns such a document (`needs_fix`, naming the figure). A point that
   cannot be read stays out, in an `extraction_error` gap.
 - **Read every figure panel by panel.** Find a figure by its own printed caption, never by a citation in the
-  text; crop each panel at high resolution and read the crop. Record every quantity a panel reports about the
+  text (the document map gives each caption's page and the figure's region); crop each panel at high resolution and read the crop. Record every quantity a panel reports about the
   materials or their synthesis, not only the main one: printed numbers (labels, insets, inset tables, a mean ± SD),
   histogram bars, labelled or resolved peaks, and the points of curves and bar charts. Axis ticks, scale bars, panel
   letters and sample names are not values, and a size you would measure yourself on a micrograph against its
