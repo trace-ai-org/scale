@@ -25,7 +25,7 @@ allowed-tools:
   - Bash(scale call skills:*)
   - Bash(scale gap list:*)
   - Bash(scale corpus check:*)   # every candidate source has a status and the counts add up
-  - Bash(scale pages:*)   # render | region | agree | check | pending | merge-second | import: scanned pages, second readings
+  - Bash(scale pages:*)   # render | region | agree | check | pending | merge-second | import: scanned pages, second readings; vector: a figure panel's drawn paths
   - Bash(scale graph build:*)   # a run's local graph, to query
   - Bash(python3 -I ${CLAUDE_SKILL_DIR}/scripts/*)   # many sources - the run's bookkeeping (references/runs.md)
   # not pre-approved, so a person sees each call: `scale gap issue` (a dry run; never --submit without a person),
@@ -225,6 +225,14 @@ are in `references/recipes.md` beside this file (through the agent tools:
 - **One value, several printed forms.** When text, a table and a figure give the same value, the most
   precise explicit form carries it and the others stay as evidence; forms that disagree are
   `ambiguous_in_source` with every variant in `note`.
+- **Read a vector panel from its paths first.** Many publisher PDFs draw plots as paths. For such a panel run
+  `scale pages vector <pdf> <page> --region x0,y0,x1,y1` (the panel with its tick labels; `--sample-x` for curves)
+  before reading by eye: it calibrates the axes on their tick labels and marks and returns, by series (colour,
+  marker shape, line style; the legend label when it matches), the markers, bar ends, error-bar ends and curve points
+  in data units, each with its standard uncertainty `u`. It refuses a raster panel (an embedded image) and one it
+  cannot calibrate: read those by eye as below. You still decide which series is which material or condition, and
+  read the caption and legend for it; a series it lists under `ambiguous` is assigned by eye or left out as a gap
+  (`references/recipes.md`, "Digitizing a figure", has the evidence to record).
 - **Read figures against their axes.** Calibrate on at least two ticks per axis and say whether the
   axis is linear or logarithmic. A value read off a plot is `qualifier: approximate` with `uncertainty`
   (`uncertainty_kind: standard_uncertainty`, `uncertainty_evaluation: type_b`: from the reading

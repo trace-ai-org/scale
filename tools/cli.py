@@ -541,6 +541,21 @@ def cmd_pages_merge_second(args):
     _emit({"document": args.doc, "second_readings": n}, args)
 
 
+def cmd_pages_vector(args):
+    from . import vectorfigure
+
+    def floats(text, what):
+        try:
+            return [float(v) for v in text.split(",") if v.strip()]
+        except ValueError as exc:
+            raise ScaleError(f"{what} takes comma-separated numbers, got {text!r}") from exc
+    region = floats(args.region, "--region")
+    if len(region) != 4:
+        raise ScaleError("--region takes x0,y0,x1,y1 (page fractions, origin top left)")
+    _emit(vectorfigure.read_panel(args.pdf, args.page, region, floats(args.sample_x or "", "--sample-x") or None,
+                                  args.x_scale, args.y_scale, args.max_points), args)
+
+
 def cmd_pages_import(args):
     from . import pagereading
     _emit(pagereading.import_words(args.cache, args.pages, args.overwrite, args.written_here), args)
@@ -2038,6 +2053,20 @@ def build_parser() -> argparse.ArgumentParser:
     sp = add("merge-second", cmd_pages_merge_second, "copy second readings ({record id#i or region id: reading}) onto the "
              "evidence read from page images", pg)
     sp.add_argument("doc"); sp.add_argument("second"); out_opts(sp)
+    sp = add("vector", cmd_pages_vector, "the values of a figure panel drawn as vector paths, read from the PDF's paths: "
+             "the axes calibrated on their tick labels and marks (linear or log; at least two per axis), and by series "
+             "(colour, marker shape, line style; legend label when matched) the markers, bar ends, error-bar ends and "
+             "curves in data units, each with a standard uncertainty from the calibration. A raster panel (an embedded "
+             "image) is refused: read it by eye (needs pymupdf)", pg)
+    sp.add_argument("pdf"); sp.add_argument("page", type=int, help="the PDF page (1-based)")
+    sp.add_argument("--region", required=True, help="x0,y0,x1,y1: the panel with its axes and tick labels, page "
+                    "fractions, origin top left")
+    sp.add_argument("--sample-x", help="comma-separated x values (data units) at which to read every crossing of each "
+                    "curve; write --sample-x=-0.5,0.2 when the first is negative")
+    sp.add_argument("--x-scale", choices=("auto", "linear", "log"), default="auto")
+    sp.add_argument("--y-scale", choices=("auto", "linear", "log"), default="auto")
+    sp.add_argument("--max-points", type=int, default=200, help="the most vertices listed per curve (default 200)")
+    out_opts(sp)
     sp = add("import", cmd_pages_import, "copy page and region words from another pages folder (an older cache, another "
              "machine's) into DIR; existing files are kept unless --overwrite", pg)
     sp.add_argument("cache"); sp.add_argument("--pages", required=True, help=PAGES_HELP)
