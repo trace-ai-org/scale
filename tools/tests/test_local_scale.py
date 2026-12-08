@@ -204,3 +204,181 @@ def test_the_explorer_routes_every_tool_call_through_local_scale_when_connected(
     assert "levels: closedLevels(s.access)" in js             # the egress gate reads the levels the server reports
     assert 'id="local-btn"' in page and 'id="local-menu"' in page
     assert "localscale.js" in site.PAGES and '"./localscale.js"' in site.STAMPED["explorer.js"]
+
+
+# `scale serve --graph` (with the explorer's CORS, private-network preflight and GET /documents) arrived after this
+# release; it and every earlier one refuse --graph (checked against each release's own code when its tag is here).
+LAST_WITHOUT_SERVE_GRAPH = (0, 4, 0)
+MAIN = "git+https://github.com/trace-ai-org/scale"
+UVX = re.compile(r"uvx (?:--from (?P<src>\"[^\"]+\"|'[^']+'|\S+) scale-catal|scale-catal(?:@(?P<at>[\w.]+))?) serve --graph")
+
+
+def vtuple(v):
+    return tuple(int(x) for x in v.lstrip("v").split("."))
+
+
+def released():
+    """The releases in releases/, oldest first."""
+    found = [load_yaml(p) for p in (REPO / "releases").glob("v*/RELEASE.yaml")]
+    return sorted((r["release"] for r in found if r.get("status") == "released"), key=vtuple)
+
+
+def serve_takes_graph(ref):
+    """Whether ``scale serve`` takes --graph in the SCALE ``ref`` names: "main" this checkout's, else a release's."""
+    if ref == "main":
+        import argparse
+
+        from scale.cli import build_parser
+        sub = next(a for a in build_parser()._actions if isinstance(a, argparse._SubParsersAction))
+        return "--graph" in {o for a in sub.choices["serve"]._actions for o in a.option_strings}
+    return vtuple(ref) > LAST_WITHOUT_SERVE_GRAPH
+
+
+def runs(command):
+    """The SCALE a ``uvx … serve --graph`` command runs: "main" (the repository's main branch) or the oldest release
+    it may run (a pinned one, the lower bound of a range, or the latest release for plain ``uvx scale-catal``)."""
+    m = UVX.search(command)
+    assert m, command
+    src = (m["src"] or "").strip("\"'")
+    if src.startswith(MAIN):
+        return "main"
+    if src:
+        bound = re.fullmatch(r"scale-catal(?:(?:>=|==)(\d+\.\d+\.\d+))?", src)
+        assert bound, f"{command}: name the package as scale-catal, scale-catal>=X or scale-catal==X"
+        return bound[1] or released()[-1].lstrip("v")
+    return m["at"] if m["at"] and m["at"] != "latest" else released()[-1].lstrip("v")
+
+
+def page_constants():
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    run = subprocess.run([node, "--input-type=module", "-e",
+                          f"import {{ SERVE_RELEASE, SERVE_COMMAND }} from {json.dumps(LOCAL_JS)};\n"
+                          "console.log(JSON.stringify({ SERVE_RELEASE, SERVE_COMMAND }));"],
+                         capture_output=True, text=True, timeout=60)
+    assert run.returncode == 0, run.stderr
+    return json.loads(run.stdout)
+
+
+def test_the_command_the_page_shows_runs_a_scale_whose_serve_takes_graph():
+    """The Local SCALE menu told readers to run ``uvx scale-catal serve --graph FILE``, which runs the latest release,
+    v0.4.0, whose ``scale serve`` refuses --graph: the page then said the server did not answer. The command the page
+    shows, and every one the docs show, must run a SCALE whose ``scale serve`` takes --graph."""
+    c = page_constants()
+    cmd, since = c["SERVE_COMMAND"], c["SERVE_RELEASE"]
+    assert cmd.endswith("serve --graph FILE") and serve_takes_graph(runs(cmd)), cmd
+    if since:
+        assert f"v{since}" in released() and serve_takes_graph(since), f"SERVE_RELEASE {since} is not a release that has it"
+        assert runs(cmd) == since
+    else:
+        assert runs(cmd) == "main"
+    # the rule that catches the command the page showed before: plain uvx scale-catal runs the latest release, which
+    # while that is v0.4.0 refuses --graph
+    assert runs("uvx scale-catal serve --graph FILE") == released()[-1].lstrip("v")
+    assert not serve_takes_graph(runs("uvx scale-catal@0.4.0 serve --graph FILE"))
+    assert not serve_takes_graph(runs('uvx --from "scale-catal>=0.4.0" scale-catal serve --graph FILE'))
+    if released()[-1] == "v0.4.0":
+        assert not serve_takes_graph(runs("uvx scale-catal serve --graph FILE"))
+    # the docs show the page's command, and none shows one that cannot run it
+    shown = 0
+    for p in [REPO / "README.md", *(REPO / "docs").rglob("*.md"), *(REPO / "site").glob("*.*")]:
+        text = p.read_text(encoding="utf-8", errors="replace")
+        for m in UVX.finditer(text):
+            line = text[m.start():].splitlines()[0]
+            if "${" in line:
+                continue                     # localscale.js's template, checked above through SERVE_COMMAND
+            assert serve_takes_graph(runs(line)), f"{p.relative_to(REPO)}: {line}"
+            shown += p.name == "kg-bundle-format.md" and line.startswith(cmd.removesuffix(" FILE"))
+    assert shown, "docs/kg-bundle-format.md shows the page's command"
+
+
+def test_the_releases_that_lack_serve_graph_are_the_ones_the_page_says():
+    """LAST_WITHOUT_SERVE_GRAPH against each release's own code, for the release tags this clone has (a shallow clone
+    has none; the releases' directories ship no code)."""
+    checked = 0
+    for r in released():
+        got = subprocess.run(["git", "-C", str(REPO), "show", f"{r}:tools/cli.py"], capture_output=True, text=True)
+        if got.returncode:
+            continue
+        block = got.stdout.split('add("serve"', 1)[1].split("add(", 1)[0] if 'add("serve"' in got.stdout else ""
+        assert ('"--graph"' in block) == serve_takes_graph(r.lstrip("v")), r
+        checked += 1
+    if not checked:
+        pytest.skip("no release tag in this clone")
+
+
+def test_the_page_says_why_local_scale_did_not_answer_and_what_to_run():
+    """Nothing answering, something answering that does not let the page read it (an older SCALE sends no CORS
+    headers, so a browser refuses its response), and a server without GET /documents each get their own message, with
+    the command to run."""
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    script = (f"import {{ LocalScale, SERVE_COMMAND }} from {json.dumps(LOCAL_JS)};\n"
+              "const refused = () => Promise.reject(new TypeError('Failed to fetch'));\n"
+              "const opaque = { ok: false, status: 0, json: async () => { throw new Error('opaque'); } };\n"
+              "const cases = {\n"
+              "  none: refused,\n"
+              "  nocors: (u, o = {}) => o.mode === 'no-cors' ? Promise.resolve(opaque) : refused(),\n"
+              "  old: async () => ({ ok: false, status: 404, json: async () => ({ error: 'not found: /documents' }) }),\n"
+              "};\n"
+              "const out = { cmd: SERVE_COMMAND };\n"
+              "for (const [k, f] of Object.entries(cases)) {\n"
+              "  const local = new LocalScale({ fetch: f });\n"
+              "  try { await local.connect('http://127.0.0.1:8765'); out[k] = 'connected'; } catch (e) { out[k] = e.message; }\n"
+              "  out[k + '_base'] = local.base;\n"
+              "}\n"
+              # a server that answered, then stopped: a tool call says so, not that the version is too old
+              "let up = true;\n"
+              "const gone = new LocalScale({ fetch: async () => { if (!up) throw new TypeError('Failed to fetch');\n"
+              "  return { ok: true, status: 200, json: async () => ({ version: 'x', documents: [] }) }; } });\n"
+              "await gone.connect('http://127.0.0.1:8765'); up = false;\n"
+              "try { await gone.call('stats', {}); } catch (e) { out.gone = e.message; }\n"
+              "console.log(JSON.stringify(out));")
+    run = subprocess.run([node, "--input-type=module", "-e", script], capture_output=True, text=True, timeout=60)
+    assert run.returncode == 0, run.stderr
+    got = json.loads(run.stdout)
+    cmd = got["cmd"]
+    for k in ("none", "nocors", "old"):
+        assert cmd in got[k] and got[k + "_base"] == "", k          # the command to run; not connected
+    assert got["none"].startswith("Nothing answered at http://127.0.0.1:8765 (") and "newer than release v0.4.0" in got["none"]
+    assert "allow it" in got["none"]                                 # a browser may ask before a page reaches this device
+    assert got["nocors"].startswith("Something answers at http://127.0.0.1:8765 but does not let this page read it")
+    assert "--allow-origin" in got["nocors"] and "newer than release v0.4.0" in got["nocors"]
+    assert got["old"].startswith("The server at http://127.0.0.1:8765 has no /documents")
+    assert got["gone"].startswith("SCALE at http://127.0.0.1:8765 stopped answering") and "v0.4.0" not in got["gone"]
+    js = (REPO / "site/localscale.js").read_text(encoding="utf-8")
+    assert '<pre class="gx-local-cmd">${esc(SERVE_COMMAND)}</pre>' in js and "uvx scale-catal serve" not in js
+
+
+def test_the_menu_button_says_connected_connect_or_try_again_and_never_judges_the_version(server):
+    """While connected to the address typed, the button reads Connected (nothing to do); another address typed reads
+    Connect; after an error, Try again. What a server can do is read from what it answers: a checkout of main reports
+    the last release's version (0.4.0 here) and still serves the explorer."""
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    base = server["base"]
+    script = (f"import {{ LocalScale, connectButton }} from {json.dumps(LOCAL_JS)};\n"
+              "const f = (u, o = {}) => fetch(u, { ...o, headers: { ...(o.headers || {}), origin: 'http://127.0.0.1:8000' } });\n"
+              "const local = new LocalScale({ fetch: f }), out = {};\n"
+              "out.before = connectButton(local, 'http://127.0.0.1:8765');\n"
+              f"out.info = await local.connect({json.dumps(base)});\n"
+              f"out.same = connectButton(local, {json.dumps(base)});\n"
+              f"out.same_typed = connectButton(local, {json.dumps(base + '/')});\n"
+              "out.edited = connectButton(local, 'http://127.0.0.1:9999');\n"
+              "out.garbage = connectButton(local, 'not an address');\n"
+              f"out.error = connectButton(local, {json.dumps(base)}, 'Nothing answered');\n"
+              "console.log(JSON.stringify(out));")
+    run = subprocess.run([node, "--input-type=module", "-e", script], capture_output=True, text=True, timeout=60)
+    assert run.returncode == 0, run.stderr
+    got = json.loads(run.stdout)
+    from scale import __version__
+    assert got["info"]["version"] == __version__ and got["info"]["documents"]   # the package's version, and it serves
+    assert got["same"] == got["same_typed"] == {"label": "✓ Connected", "connected": True}
+    assert got["before"] == got["edited"] == got["garbage"] == {"label": "Connect", "connected": False}
+    assert got["error"] == {"label": "Try again", "connected": False}
+    js = (REPO / "site/localscale.js").read_text(encoding="utf-8")
+    assert "Reconnect" not in js and "info?.version" not in js and 'id="local-recheck"' in js
+    assert 'go.setAttribute("aria-disabled", String(s.connected))' in js

@@ -47,6 +47,7 @@ code, pre { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
 .gx-ownkey-menu { width: 340px; max-height: calc(100vh - 120px); overflow-y: auto; }
 .gx-ownkey-note { margin: 10px 6px; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
 .gx-local-cmd { margin: 6px; padding: 6px 8px; font-size: 11.5px; white-space: pre-wrap; background: var(--panel-2, rgba(127,127,127,.12)); border-radius: 6px; }
+.gx-local-done, .gx-local-done:hover { color: var(--muted, inherit); background: transparent; cursor: default; opacity: .8; }
 .gx-local-on { margin: 8px 6px; font-size: 12px; line-height: 1.5; }
 .gx-local-on ul { margin: 4px 0 0; padding-left: 16px; }
 .gx-ownkey-list { display: flex; flex-direction: column; gap: 6px; margin: 4px 6px 8px; }
