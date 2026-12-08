@@ -9,7 +9,9 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import threading
+import time
 import urllib.error
 import urllib.request
 import zipfile
@@ -382,3 +384,221 @@ def test_the_menu_button_says_connected_connect_or_try_again_and_never_judges_th
     js = (REPO / "site/localscale.js").read_text(encoding="utf-8")
     assert "Reconnect" not in js and "info?.version" not in js and 'id="local-recheck"' in js
     assert 'go.setAttribute("aria-disabled", String(s.connected))' in js
+
+
+# ---------------------------------------------------------------- set up once, then connect by itself
+def bare_server(work):
+    """A server started without --graph, as ``scale serve --install`` registers it: the page gives it the graph."""
+    page_tk = ScaleToolkit(workspace=work)
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(ScaleToolkit(workspace=work), "http://127.0.0.1",
+                                documents={}, page_toolkit=page_tk, loopback_only=True))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd, f"http://127.0.0.1:{httpd.server_address[1]}"
+
+
+def post(url, data: bytes, origin="http://127.0.0.1:8000"):
+    req = urllib.request.Request(url, data=data, method="POST",
+                                 headers={"Content-Type": "application/octet-stream", "Origin": origin})
+    try:
+        with urllib.request.urlopen(req) as r:
+            return r.status, json.loads(r.read())
+    except urllib.error.HTTPError as err:
+        return err.code, json.loads(err.read() or b"null")
+
+
+def test_a_server_without_graph_is_given_the_page_s_document_and_keeps_it(doc_file, tmp_path):
+    """A server started at login has no --graph: the page asks for its document by sha256 (404 held false), sends it,
+    and the server serves it only if its bytes are that sha256; restarted, it serves it again without being sent it.
+    A bundle zip is given the same way; a page from another origin is refused before anything is read."""
+    raw = doc_file.read_bytes()
+    sha = hashlib.sha256(raw).hexdigest()
+    httpd, base = bare_server(tmp_path)
+    try:
+        assert http(base + "/documents")[2]["documents"] == []
+        assert post(f"{base}/documents/{sha}", b"") == (404, {"held": False, "error": "this server does not hold that document: send it"})
+        assert post(f"{base}/documents/{'0' * 64}", raw)[0] == 422            # bytes of another sha256: refused
+        assert post(f"{base}/documents/not-a-sha", raw)[0] == 400
+        assert post(f"{base}/documents/{sha}", b"", origin="https://evil.example")[0] == 403
+        assert not list((tmp_path / ".cache" / "served").glob("*.part"))
+        code, d = post(f"{base}/documents/{sha}", raw)
+        assert code == 200 and d["sha256"] == sha and d["nodes"] and "path" not in d
+        assert [x["sha256"] for x in http(base + "/documents")[2]["documents"]] == [sha]
+        assert post(f"{base}/documents/{sha}", b"")[0] == 200                  # served: nothing to send
+        code, out, res = http(f"{base}/tools/stats", {"path": d["name"]}, {"Origin": "http://127.0.0.1:8000"})
+        assert code == 200 and res["nodes"]
+    finally:
+        httpd.shutdown()
+    httpd, base = bare_server(tmp_path)                                       # restarted: kept from before
+    try:
+        code, d = post(f"{base}/documents/{sha}", b"")
+        assert code == 200 and d["sha256"] == sha
+    finally:
+        httpd.shutdown()
+    zpath = tmp_path / "b.zip"                                                # a bundle zip, to a fresh server
+    with zipfile.ZipFile(zpath, "w") as z:
+        z.writestr("b/bundle.json", json.dumps({"scale_document": {"file": "scale/graph.json", "sha256": sha}}))
+        z.writestr("b/scale/graph.json", raw)
+    httpd, base = bare_server(tmp_path / "w2")
+    try:
+        assert post(f"{base}/documents/{'1' * 64}", zpath.read_bytes())[0] == 422
+        code, d = post(f"{base}/documents/{sha}", zpath.read_bytes())
+        assert code == 200 and d["sha256"] == sha
+    finally:
+        httpd.shutdown()
+
+
+def test_the_page_gives_its_graph_to_a_server_started_without_one(doc_file, tmp_path):
+    """provide(): a document the server does not hold is sent once and then bound; calls on it run there."""
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    sha = hashlib.sha256(doc_file.read_bytes()).hexdigest()
+    httpd, base = bare_server(tmp_path)
+    script = (f"import {{ readFileSync }} from 'node:fs';\nimport {{ LocalScale }} from {json.dumps(LOCAL_JS)};\n"
+              "const f = (u, o = {}) => fetch(u, { ...o, headers: { ...(o.headers || {}), origin: 'http://127.0.0.1:8000' } });\n"
+              "const local = new LocalScale({ fetch: f }), said = [];\n"
+              f"await local.connect({json.dumps(base)});\n"
+              f"const text = readFileSync({json.dumps(str(doc_file))});\n"
+              "let sent = 0;\n"
+              f"const d = await local.provide({json.dumps(sha)}, async () => {{ sent++; return new Blob([text]); }}, (t) => said.push(t));\n"
+              "local.bind('g.json', d);\n"
+              "const stats = await local.route({ op: 'call', tool: 'stats', args: { path: 'g.json' } }, async () => 'worker');\n"
+              f"const again = await local.provide({json.dumps(sha)}, async () => {{ sent++; return new Blob([text]); }});\n"
+              "console.log(JSON.stringify({ d, sent, said, nodes: stats.nodes, again: again.name }));")
+    try:
+        run = subprocess.run([node, "--input-type=module", "-e", script], capture_output=True, text=True, timeout=300)
+    finally:
+        httpd.shutdown()
+    assert run.returncode == 0, run.stderr
+    got = json.loads(run.stdout)
+    assert got["d"]["sha256"] == sha and got["sent"] == 1 and got["nodes"] and got["again"] == got["d"]["name"]
+    assert got["said"] and got["said"][0].startswith("Giving SCALE on this computer the document")
+
+
+def test_the_setup_line_installs_the_scale_the_page_s_command_runs_and_registers_it():
+    """The one line the menu copies, for each system: uv (installed when missing), SCALE from the same source as the
+    command shown by hand, and serve --install; the menu shows it with a Copy button and waits for SCALE to start."""
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    run = subprocess.run([node, "--input-type=module", "-e",
+                          f"import {{ SETUP, SERVE_COMMAND, systemOf }} from {json.dumps(LOCAL_JS)};\n"
+                          "console.log(JSON.stringify({ SETUP, SERVE_COMMAND, win: systemOf('Mozilla/5.0 (Windows NT 10.0)'), "
+                          "mac: systemOf('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)') }));"],
+                         capture_output=True, text=True, timeout=60)
+    assert run.returncode == 0, run.stderr
+    got = json.loads(run.stdout)
+    src = UVX.search(got["SERVE_COMMAND"])["src"]
+    for line in got["SETUP"].values():
+        assert f"uv tool install --force --from {src} scale-catal" in line and line.rstrip().endswith("serve --install")
+        assert "astral.sh/uv/install" in line
+    assert got["SETUP"]["unix"].startswith("command -v uv >/dev/null ||")
+    assert (got["win"], got["mac"]) == ("windows", "unix")
+    js = (REPO / "site/localscale.js").read_text(encoding="utf-8")
+    assert 'id="local-copy"' in js and "local.wait(" in js
+
+
+def test_serve_install_registers_scale_serve_with_the_computer_for_this_user(tmp_path, monkeypatch):
+    """What --install writes on each system runs the installed scale-catal's ``serve``; a uvx cache is refused."""
+    from scale import autostart
+    exe = "/Users/me/.local/bin/scale-catal"
+    mac = autostart.plan(tmp_path, "macos", exe)
+    assert mac["file"] == tmp_path / "Library/LaunchAgents/org.trace-ai.scale-serve.plist"
+    assert f"<string>{exe}</string>\n    <string>serve</string>" in mac["text"] and "<key>RunAtLoad</key>" in mac["text"]
+    assert mac["run"][0][:2] == ["launchctl", "bootstrap"]
+    lin = autostart.plan(tmp_path, "linux", exe)
+    assert f"ExecStart={exe} serve\n" in lin["text"] and lin["run"][-1] == ["systemctl", "--user", "enable", "--now", "scale-serve.service"]
+    xdg = autostart.plan(tmp_path, "linux", exe, systemd=False)
+    assert xdg["file"].name == "scale-serve.desktop" and xdg["start"] == [exe, "serve"]
+    win = autostart.plan(tmp_path, "windows", r"C:\Users\me\.local\bin\scale-catal.exe")
+    assert win["file"].name == "scale-serve.vbs" and '""serve""' in win["text"] and ", 0, False" in win["text"]
+    assert autostart.plan(tmp_path, "linux", exe, 9000)["text"].count("--port 9000") == 1
+    # install, with the system's commands recorded instead of run
+    ran, started = [], []
+    monkeypatch.setattr(autostart.Path, "home", lambda: tmp_path)
+    monkeypatch.setattr(autostart, "_system", lambda: "macos")
+    monkeypatch.setattr(autostart, "executable", lambda: exe)
+    monkeypatch.setattr(autostart, "_run", lambda argv, check=True, retry=False: ran.append(argv))
+    monkeypatch.setattr(autostart, "_detach", lambda argv: started.append(argv))
+    out = autostart.install()
+    assert (tmp_path / "Library/LaunchAgents/org.trace-ai.scale-serve.plist").is_file()
+    assert ran[0][:2] == ["launchctl", "bootout"] and ran[-1][:2] == ["launchctl", "bootstrap"] and not started
+    assert out["address"] == "http://127.0.0.1:8765"
+    assert autostart.uninstall()["removed"] and not (tmp_path / "Library/LaunchAgents/org.trace-ai.scale-serve.plist").exists()
+    monkeypatch.setattr(autostart, "executable", lambda: "/Users/me/.cache/uv/archive-v0/abc/bin/scale-catal")
+    with pytest.raises(ScaleError, match="uv's cache"):
+        autostart.install()
+    with pytest.raises(SystemExit):
+        main(["serve", "--install", "--uninstall"])
+    # the options given to --install are the server's, never --install itself
+    cmd = autostart.command(exe, 9000, str(tmp_path), ["https://lab.example"])
+    assert cmd == [exe, "serve", "--port", "9000", "--workspace", str(tmp_path.resolve()), "--allow-origin", "https://lab.example"]
+
+
+def test_installing_or_removing_stops_the_server_never_the_installer(tmp_path):
+    """--install and --uninstall first stop a server already running. Stopping every command line with
+    ``scale-catal serve`` in it stopped the installer too (``scale-catal serve --install``) on Windows and on Linux
+    without systemd, before it registered anything; the patterns match the server's command line only."""
+    from scale import autostart
+    server = ["/home/me/.local/share/uv/tools/scale-catal/bin/python /home/me/.local/bin/scale-catal serve",
+              "/home/me/.local/bin/scale-catal serve --port 9000 --workspace /w",
+              '"C:\\Users\\me\\.local\\bin\\scale-catal.exe" serve']
+    installer = ["/home/me/.local/bin/scale-catal serve --install", "/home/me/.local/bin/scale-catal serve --uninstall",
+                 '"C:\\Users\\me\\.local\\bin\\scale-catal.exe" serve --port 9000 --install']
+    for line in server:
+        assert re.search(autostart.SERVER_PATTERN, line), line
+    for line in installer:
+        assert not re.search(autostart.SERVER_PATTERN, line) and not re.search(autostart.SERVER_ERE, line), line
+    assert re.search(autostart.SERVER_ERE, server[0]) and re.search(autostart.SERVER_ERE, server[1])
+    assert '"' not in autostart.SERVER_PATTERN + autostart.SERVER_ERE      # Windows escapes a quote on its way
+    win = autostart.plan(tmp_path, "windows", "C:/x/scale-catal.exe")["stop"][0][-1]
+    assert "$_.ProcessId -ne $PID" in win and autostart.SERVER_PATTERN in win
+    assert autostart.plan(tmp_path, "linux", "/x/scale-catal", systemd=False)["stop"] == [["pkill", "-f", autostart.SERVER_ERE]]
+    pkill = shutil.which("pkill")
+    if not pkill or sys.platform == "win32":
+        return
+    exe = tmp_path / "scale-catal"                       # the real pkill: a stand-in server stops, an installer lives
+    exe.write_text("#!/bin/sh\nsleep 30\n")
+    exe.chmod(0o755)
+    srv, ins = subprocess.Popen([str(exe), "serve"]), subprocess.Popen([str(exe), "serve", "--install"])
+    try:
+        time.sleep(0.5)
+        subprocess.run([pkill, "-f", autostart.SERVER_ERE + ""], check=False)
+        srv.wait(timeout=5)
+        assert ins.poll() is None
+    finally:
+        srv.kill()
+        ins.kill()
+
+
+def test_a_bundle_given_for_another_sha256_extracts_nothing_and_a_document_beyond_the_limit_is_refused(doc_file, tmp_path,
+                                                                                                       monkeypatch):
+    """A zip whose bundle.json names another document than the one asked for is refused before anything is extracted
+    (it once left that document in .cache/served/); a document beyond what the server takes is not written whole."""
+    import io
+    from scale import http_server as hs
+    raw = doc_file.read_bytes()
+    sha = hashlib.sha256(raw).hexdigest()
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("bundle.json", json.dumps({"scale_document": {"file": "graph.json", "sha256": sha}}))
+        z.writestr("graph.json", raw)
+    body = buf.getvalue()
+    into = tmp_path / "served"
+    with pytest.raises(ScaleError, match="not the one named"):
+        hs.receive_document(io.BytesIO(body), len(body), "1" * 64, into)
+    assert sorted(p.name for p in into.iterdir()) == []
+    monkeypatch.setattr(hs, "MAX_DOCUMENT", len(raw) // 2)
+    with pytest.raises(ScaleError, match="larger than this server takes"):
+        hs.receive_document(io.BytesIO(body), len(body), sha, into)
+    assert sorted(p.name for p in into.iterdir()) == []
+
+
+def test_the_explorer_never_gives_a_bundle_s_display_graph_as_its_document():
+    """A bundle opened without its document (noDocument) shows its own display graph; that graph is not the document,
+    so Local SCALE is never given it as one (its sha256 would match what it is sent, and the page would say it answers
+    over the whole document)."""
+    js = (REPO / "site/explorer.js").read_text(encoding="utf-8")
+    body = js.split("async function localGraph(g, text) {", 1)[1].split("\n}\n", 1)[0]
+    assert "if (!local.base || g.entry.noDocument) return false;" in body
+    assert "local.wait(local.saved" in js

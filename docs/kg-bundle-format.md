@@ -110,8 +110,17 @@ failed at 1,433 MB, with a plain error; with the evidence index they answered at
 one is not loaded, and the status says it is larger than the page answers over. The first evidence search of a large
 document takes a minute or more in the page (its index is built then).
 
-**Local SCALE, for a document too large for the browser.** The reader runs SCALE on their own computer with the
-bundle (or the document itself) and connects the page to it with *Local SCALE*, beside the API key:
+**Local SCALE, for a document too large for the browser.** The reader runs SCALE on their own computer and connects
+the page to it with *Local SCALE*, beside the API key. The first time on a computer, the menu's **Copy setup line**
+gives one line to paste into a terminal (Terminal on macOS and Linux, PowerShell on Windows; `SETUP` in
+`site/localscale.js`): it installs [uv](https://docs.astral.sh/uv/) when it is missing, installs SCALE as a uv tool
+from the same source as the command below, and runs `scale-catal serve --install`, which starts the server now and
+with the computer from then on, in the reader's own account (a launch agent on macOS, a systemd user unit or an XDG
+autostart entry on Linux, a Startup-folder script on Windows; `scale-catal serve --uninstall` removes it). The page
+waits for it and connects as soon as it answers; on later visits it connects by itself. A server started this way has
+no `--graph`: the page gives it the graph it opens (`POST /documents/<sha256>`, the document or the bundle's zip),
+which it keeps in its working directory's `.cache/served/` only when its bytes are that sha256, and serves from then on,
+after a restart too, without being sent it again. Or start it by hand with one graph:
 
 ```bash
 uvx --from git+https://github.com/trace-ai-org/scale scale-catal serve --graph my-graph_v1.0.0.zip

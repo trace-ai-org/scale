@@ -1021,7 +1021,7 @@ async function openGraphFile(f) {
         // a small one opens as its document. One that ships none is shown and searched, never answered by a model:
         // its graph is a display form SCALE's plans do not read (noDocument).
         if (b.view) {
-          bundle = { b, id, title, width: DRAW_DEFAULT, centre: null, from: 0, loaded: null, loading: !!b.document };
+          bundle = { b, id, title, width: DRAW_DEFAULT, centre: null, from: 0, loaded: null, loading: !!b.document, file: f };
           await drawWindow({ centre: null, from: 0 });
           if (b.document) loadDocument(bundle);
         } else if (b.document && !documentFits(b.document.size)) {   // drawn from its own graph, never answered here
@@ -1188,7 +1188,8 @@ async function localDocument(bd) {
   const file = `${bd.id}.scale.json`;
   try {
     await local.connect(local.base);                // what it serves now
-    const s = local.serving(bd.b.document.sha256);
+    // given the bundle's zip when it does not hold its document (a server started without --graph: scale serve --install)
+    const s = await local.provide(bd.b.document.sha256, bd.file ? async () => bd.file : null, (t) => { if (bundle === bd) status(t); });
     local.bind(file, s);
     Object.assign(bd, { loaded: { file, levels: closedLevels(s.access), records: s.nodes + s.links, local: local.base }, loading: false, failed: "" });
     holdDocument(bd);
@@ -1203,12 +1204,13 @@ async function localDocument(bd) {
 }
 // A graph opened whole: answered there when the server serves this very file (its sha256), else in this browser.
 async function localGraph(g, text) {
-  if (!local.base) return false;
+  // a bundle's display graph (noDocument) is not its document: never given to SCALE as one
+  if (!local.base || g.entry.noDocument) return false;
   const h = g.sha || await sha256(text);
   g.sha = h;
   try {
     await local.connect(local.base);
-    const s = local.serving(h);
+    const s = await local.provide(h, async () => g.blob || new Blob([text]), (t) => { if (G === g) status(t); });
     local.bind(g.file, s);
     g.loaded = true; g.local = true;
     if (G === g) { renderGraphs(); syncAnalyze(); status(localReady(s)); }
@@ -1601,7 +1603,8 @@ async function openGraph(entry, text, doc = null) {
   kindColour.clear(); edgeColour.clear();
   [...labels].sort((a, b) => b[1] - a[1]).forEach(([l]) => colourForKind(l));
   [...rels].sort((a, b) => b[1] - a[1]).forEach(([t]) => colourForEdge(t));
-  G = { entry, file: `${entry.id}.json`, doc, byId, out, inn, labels, rels, props, sha: "" };
+  // blob: the bytes opened, which Local SCALE is given when its server does not hold this graph (localGraph)
+  G = { entry, file: `${entry.id}.json`, doc, byId, out, inn, labels, rels, props, sha: "", blob: text ? new Blob([text]) : null };
   resetAnalyze();
   folded = false;
   Object.assign(S, { kind: null, rel: null, sources: false, hidden: new Set(), extra: new Set(), match: null, selected: null, pos: new Map(), nodes: [] });
@@ -3519,7 +3522,9 @@ $("local-btn").onclick = (e) => {
   else { box.hidden = true; $("local-btn").setAttribute("aria-expanded", "false"); }
 };
 $("local-menu").onclick = (e) => e.stopPropagation();
-if (local.saved) local.connect(local.saved).then(localEnv.changed, () => renderLocal());
+// a saved address: connected to once before, so SCALE is set up here; it may still be starting (a login item), so the
+// page keeps trying for two minutes
+if (local.saved) local.wait(local.saved, { until: 2 * 60 * 1000 }).then((ok) => (ok ? localEnv.changed() : renderLocal()));
 renderLocal();
 $("layout-menu").querySelectorAll("[data-layout]").forEach((b) => (b.onclick = () => {
   S.layout = b.dataset.layout;
