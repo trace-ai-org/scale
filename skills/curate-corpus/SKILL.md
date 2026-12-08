@@ -132,7 +132,14 @@ are in `references/recipes.md` beside this file (through the agent tools:
    unit must be of that kind's dimensions (a temperature is never in kg), and `scale graph validate` rejects another. A
    component's concentration (mol/L) is `HAS_COMPONENT.concentration`, never a `fraction`; an absolute amount is `amount`.
 7. **Evidence on every stating record and every link:** `{source, locator, kind, quote}` with a
-   short verbatim quote, within the source's rights (step 8). Derive the REPORTED_IN
+   short verbatim quote, within the source's rights (step 8). Curating with the tools of the web service or
+   the explorer (`scale.curation_tools`), you may cite a sentence instead of writing the quote: read the
+   pages with `read_pages` and `sentences: true` (each sentence after its id, `7.3` on page 7, `S12.4` on
+   supplementary page 12) and give the evidence item `sentence: "7.3"` (or consecutive ids of one page,
+   `["7.3", "7.4"]`) in place of `quote`; `upsert` fills the quote with that text, within the cap, and
+   starts the locator with its page. For a value add `around` (its number as recorded) to quote only the
+   part of the sentence where it is printed; where the result says it is not printed there, cite the
+   sentence that prints it. An unknown id is an error and nothing is written. Derive the REPORTED_IN
    links from the evidence. `scale graph index` then gives each quote a vector (deterministic
    `scale-hash-v1` by default) and term statistics, and each quote records the source passage it
    was found in (`evidence.passage`), so search later finds records by meaning.

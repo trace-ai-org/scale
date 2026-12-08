@@ -4,6 +4,10 @@ The web service (``service/scaleweb/agent.py``) and the graph explorer, which ru
 reader's own API key (``site/worker.js``), give the model the same tools over a ``scale source start`` folder: the
 page texts, the schema, the working graph (read, write, remove) and ``scale source check --derive-links``, until it
 calls ``done``. Each tool's definition is vendor-neutral JSON Schema; the caller turns it into its provider's format.
+
+Evidence is quoted either way: the model writes a verbatim ``quote``, or reads the pages with ``sentences`` (each
+sentence numbered ``7.3``, ``S12.4``; ``scale.sentences``) and cites one by ``sentence``, and ``upsert`` fills the
+quote from it (within the source's quote cap, narrowed around a value's number given as ``around``) and its page.
 """
 
 from __future__ import annotations
@@ -12,7 +16,7 @@ import json
 import re
 from pathlib import Path
 
-from . import curate, layout
+from . import curate, layout, rights, sentences
 from .api import ScaleToolkit
 from .util import find_repo_root, load_doc, write_canonical
 
@@ -53,20 +57,106 @@ class CurationTools:
         self.kit = ScaleToolkit(workspace=self.folder, repo=self.repo)
 
     # -- the tools
-    def pages(self, first: int, last: int) -> str:
+    def _text(self) -> str | None:
         texts = sorted((self.folder / "work" / "texts").glob("*.txt"))
-        if not texts:
+        return texts[0].read_text(encoding="utf-8") if texts else None
+
+    def index(self) -> sentences.SentenceIndex:
+        """The sentence index of the page texts, rebuilt when they change."""
+        text = self._text() or ""
+        if getattr(self, "_index", None) is None or self._index[0] != text:
+            self._index = (text, sentences.SentenceIndex(text))
+        return self._index[1]
+
+    def pages(self, first: int, last: int, by_sentence: bool = False) -> str:
+        text = self._text()
+        if text is None:
             return "no page texts: the source had no readable text"
-        text = texts[0].read_text(encoding="utf-8")
+        if by_sentence:
+            return self.sentence_pages(first, last)
         chunks = re.split(r"^\[page (\d+)\]\n", text, flags=re.M)[1:]
         pages = {int(chunks[i]): chunks[i + 1] for i in range(0, len(chunks), 2)}
         keep = [f"[page {p}]\n{pages[p]}" for p in sorted(pages) if first <= p <= last]
         return "".join(keep) or f"no pages {first}-{last}; the source has pages {min(pages)}-{max(pages)}"
 
+    def sentence_pages(self, first: int, last: int) -> str:
+        """Pages first to last split into numbered sentences; the supplementary pages (S1 …) follow the last page,
+        as they do in the page texts."""
+        ix = self.index()
+        main = [p for p in ix.order if p.isdigit()]
+        if not main:
+            return "no page texts: the source had no readable text"
+        keep = [p for p in main if first <= int(p) <= last]
+        if last >= max(int(p) for p in main):
+            keep += [p for p in ix.order if not p.isdigit()]
+        if not keep:
+            return f"no pages {first}-{last}; the source has pages {main[0]}-{main[-1]}"
+        return ix.render(keep)
+
     def page_count(self) -> int:
         return self.info.get("read", {}).get("pages") or len(re.findall(r"^\[page \d+\]$", self.pages(0, 10**6), re.M))
 
+    def quote_sentences(self, recs: list[dict]) -> list[dict]:
+        """Fill the quote and page locator of each evidence item that cites ``sentence`` instead of a quote, in
+        place; every problem is raised together, so that nothing is written until the model fixes them."""
+        filled, errors = [], []
+        sid = self.info["source_id"]
+        caps = rights.load_rights(self.folder / "rights.yaml") if (self.folder / "rights.yaml").is_file() else {}
+
+        def walk(o, rid):
+            if isinstance(o, dict):
+                for k, v in o.items():
+                    if k == "evidence" and isinstance(v, list):
+                        for ev in v:
+                            if isinstance(ev, dict) and "sentence" in ev:
+                                one(ev, rid)
+                    walk(v, rid)
+            elif isinstance(o, list):
+                for v in o:
+                    walk(v, rid)
+
+        def one(ev, rid):
+            ids, around = ev.get("sentence"), ev.get("around")
+            if ev.get("quote"):
+                errors.append(f"{rid}: an evidence item gives a quote or a sentence, not both")
+                return
+            src = ev.get("source") or sid
+            if src != sid:
+                errors.append(f"{rid}: sentence ids name sentences of this source's page texts ({sid}), not {src}")
+                return
+            try:
+                got = sentences.evidence_quote(self.index(), ids, around,
+                                               rights.item_limit(rights.source_rights(caps, src)))
+            except ValueError as e:
+                errors.append(f"{rid}: {e}")
+                return
+            page = sentences.page_label(got["page"])
+            loc = str(ev.get("locator") or "").strip()
+            named = re.match(r"p\.\s*(S?\d+)(?![\w.])", loc)
+            if named and named.group(1) != got["page"]:
+                errors.append(f"{rid}: the locator names page {named.group(1)}, but sentence {ids} is on page "
+                              f"{got['page']}")
+                return
+            del ev["sentence"]
+            ev.pop("around", None)
+            ev.setdefault("source", src)
+            ev.setdefault("kind", "text")
+            ev["locator"] = loc if re.match(rf"{re.escape(page)}(?![\w.])", loc) else \
+                (f"{page}, {loc}" if loc else page)
+            if got["quote"] is not None:
+                ev["quote"] = got["quote"]
+            filled.append({"record": rid, "sentence": ids, "locator": ev["locator"], "quote": got["quote"],
+                           **({"notes": got["notes"]} if got["notes"] else {})})
+
+        for r in recs:
+            if isinstance(r, dict):
+                walk(r.get("props"), r.get("id"))
+        if errors:
+            raise ValueError("nothing was written: " + "; ".join(errors))
+        return filled
+
     def upsert(self, nodes: list[dict], links: list[dict]) -> dict:
+        filled = self.quote_sentences([*(nodes or []), *(links or [])])
         doc = load_doc(self.gpath)
         for key, recs in (("nodes", nodes), ("links", links)):
             have = {r["id"]: i for i, r in enumerate(doc[key])}
@@ -79,7 +169,7 @@ class CurationTools:
                     have[r["id"]] = len(doc[key])
                     doc[key].append(r)
         write_canonical(self.gpath, doc)
-        return {"nodes": len(doc["nodes"]), "links": len(doc["links"])}
+        return {"nodes": len(doc["nodes"]), "links": len(doc["links"]), **({"quotes": filled} if filled else {})}
 
     def remove(self, ids: list[str]) -> dict:
         doc = load_doc(self.gpath)
@@ -111,8 +201,13 @@ class CurationTools:
     def definitions(self) -> list[dict]:
         prefix = self.info["source_id"].replace("/source/", "/")
         return [
-            _tool("read_pages", "The source's page texts, pages first to last (inclusive). Quote evidence verbatim "
-                  "from them.", {"first": {"type": "integer"}, "last": {"type": "integer"}}, ["first", "last"]),
+            _tool("read_pages", "The source's page texts, pages first to last (inclusive); supplementary pages (S1 …) "
+                  "follow the last page. Quote evidence verbatim from them. With sentences: true each sentence is "
+                  "given on a line of its own after its id (7.3 is the third sentence of page 7, S12.4 the fourth of "
+                  "supplementary page 12), which an evidence item can cite instead of writing the quote.",
+                  {"first": {"type": "integer"}, "last": {"type": "integer"},
+                   "sentences": {"type": "boolean", "description": "number the sentences (default false)"}},
+                  ["first", "last"]),
             _tool("describe", "The schema: labels and edge types with their properties and the catalysis checklist "
                   "(scale describe). No names: an overview of every label and edge type.",
                   {"names": {"type": "array", "items": {"type": "string"}}}),
@@ -121,7 +216,12 @@ class CurationTools:
                   {"ids": {"type": "array", "items": {"type": "string"}}}, ["ids"]),
             _tool("upsert", "Add records to the working graph, or replace those with the same id. Nodes are "
                   "{id, label, props}; links are {id, type, source, target, props}. Ids start with the source's "
-                  f"prefix ({prefix}/…) unless they are shared records.",
+                  f"prefix ({prefix}/…) unless they are shared records. An evidence item may give sentence (an id "
+                  "from read_pages with sentences, \"7.3\", or a list of consecutive ids of one page) instead of "
+                  "quote: the quote is filled with that text (within the source's quote cap) and the locator starts "
+                  "with its page. For a value add around (the number as recorded) to quote only the part of the "
+                  "sentence where it is printed; where it is not printed there the whole sentence is quoted and the "
+                  "result says so. An unknown id is an error and nothing is written.",
                   {"nodes": {"type": "array", "items": {"type": "object"}},
                    "links": {"type": "array", "items": {"type": "object"}}}),
             _tool("remove", "Remove records (and the links touching them) by id. The Source, steward and project stay.",
@@ -138,7 +238,7 @@ class CurationTools:
         """Run one tool; an unknown name or a bad input raises, and the caller hands the error to the model."""
         a = a or {}
         if name == "read_pages":
-            return self.pages(int(a["first"]), int(a["last"]))
+            return self.pages(int(a["first"]), int(a["last"]), bool(a.get("sentences")))
         if name == "describe":
             return self.kit.call("describe", {"names": a.get("names") or [], "domain": "catalysis"})
         if name == "graph_summary":
