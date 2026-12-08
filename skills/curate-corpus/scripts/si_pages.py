@@ -2,7 +2,8 @@
 
 Supporting information belongs to its source's Source (docs/curation.md), so its text joins the source's page texts:
 `append(texts_file, si_files)` adds each file's pages after the source's, headed `[page S1]`, `[page S2]` … with a line
-naming the file, and returns what was read. PDFs are read with PyMuPDF (the text layer; a page without one stays
+naming the file, and returns what was read (each file's name, sha256, path and pages), which `curate_run.py` keeps in
+work/si.json; `scale source map` finds each SI PDF again by that sha256 and labels its pages as these. PDFs are read with PyMuPDF (the text layer; a page without one stays
 empty, and its values are read from the page image with `scale pages`); Office files are zip archives of XML, read with
 the standard library, tables one row per line with cells separated by " | "; plain text files as they are. Other
 formats are left out and listed with the reason. Deterministic: the same files give the same pages.
@@ -103,7 +104,8 @@ def append(texts_file, si_files):
     out, n, chunks = [], 0, []
     for f in si_files:
         f = Path(f)
-        entry = {"file": f.name, "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}
+        # the file's identity is its sha256; its path tells `scale source map` where to find it again
+        entry = {"file": f.name, "sha256": hashlib.sha256(f.read_bytes()).hexdigest(), "path": str(f.resolve())}
         pages, reason = pages_of(f)
         if reason:
             entry["left_out"] = reason

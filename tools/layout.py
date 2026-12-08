@@ -64,6 +64,15 @@ PUBLIC_FIXTURES = "governance/public-fixtures.yaml"   # reviewed public files th
 # look there for a path the repository does not hold (restricted_path(), locate())
 RESTRICTED_ENV = "SCALE_RESTRICTED_DATA"
 
+# inside a curation folder (scale source start; relative to the folder, all local material under work/)
+SOURCE_TEXTS = "work/texts"                      # the page texts, <slug>.txt, each page headed "[page N]" / "[page SN]"
+SOURCE_SI = "work/si.json"                       # the supporting-information files appended to the page texts
+SOURCE_MAP = "work/doc_map.json"                 # the document map: every figure and table of the source's PDFs
+SOURCE_MAP_SUMMARY = "work/doc_map.md"           # the map, short, for the curator to read first
+SOURCE_TABLES = "work/tables"                    # each table segment the map found, as TSV
+SOURCE_GAPS = "work/gaps"                        # gap reports written by hand during curation
+SOURCE_REPORT = "work/curation.json"             # the curator's report (curate-corpus)
+
 # the domain's directories (relative to domain/). DOMAIN.yaml declares them and
 # `scale domains check` requires these names, because the tools look nowhere else
 DOMAIN_COMPETENCY = "competency"
