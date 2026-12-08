@@ -104,7 +104,22 @@ could not confirm first:
 
 1. **Flagged** rows: the recorded number does not match its own printed text, or the quotes the record cites do not
    print it. Typical causes: a misread table cell, a shifted column, an OCR digit, a condition stated elsewhere in
-   the paper (cite that sentence). Tick each when fixed or confirmed.
+   the paper (cite that sentence). Tick each when fixed or confirmed. Each flag names its kind, and the sheet gives
+   its reason:
+   - `value_vs_as_reported`: the number is not a reading of its own printed text;
+   - `value_vs_evidence`: the quotes the record cites do not print it;
+   - `exponent_vs_printed`: the number has the mantissa of a printed power of ten but not its whole signed exponent
+     (4.95 × 10⁻⁵ recorded as 4.95e5, or as 4.95);
+   - `range_vs_printed`: a range whose bounds or signs differ from the range printed ("−20 to −10 °C" recorded as
+     −10 to 20);
+   - `range_is_composition`: two numbers recorded as a range that the text prints as the parts of a composition
+     ("Ar/CO2 92–8 % v/v", "H2:N2 = 3:1");
+   - `unit_basis_differs`: values of one property in units that differ only by their normalization basis
+     (mol g_cat⁻¹ h⁻¹ and mol g_metal⁻¹ h⁻¹); both are kept, check which basis the paper states for each;
+   - `potential_sign_outlier`: one test's electrode potential has the sign of a few among many, and the paper prints
+     the same magnitude with the other sign elsewhere; a paper may have both, so check the sign.
+
+   A flag never changes the record: the agent or you correct it, or say in one line why it is right.
 2. **Unverifiable** rows: values read off a figure, written in words, or whose quotes are withheld. Check them
    against the paper.
 3. Read every **Claim**: is it what the authors say, not what the agent concluded?

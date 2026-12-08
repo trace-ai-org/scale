@@ -86,7 +86,11 @@ scale review values <folder>/<slug>.graph.json --out <folder>/review-values.md
 
 For every flagged value: re-read the source; fix the record (most often: cite the sentence that states a condition
 the paper gives once, or correct a misread cell), or write one line saying why it is right. Rerun until each flag is
-fixed or explained.
+fixed or explained. Each flag names its kind (CONTRIBUTE.md lists them): a power of ten with the wrong exponent
+(`exponent_vs_printed`), a range whose bounds or signs differ from the printed one (`range_vs_printed`), a composition
+recorded as a range (`range_is_composition`), one property in units of two normalization bases (`unit_basis_differs`)
+and a potential of the minority sign (`potential_sign_outlier`) are for you to check in the paper, never to change by
+rule: a paper may report two bases or both signs.
 
 ## 4. Show the person their paper
 
