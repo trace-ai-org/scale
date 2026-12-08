@@ -226,6 +226,20 @@ source must be within its cap.
   (in any case and spacing) is a placeholder, not a unit: a query leaves its values out as
   `unit_unstated`, `scale graph stats` counts them under `(no unit)`, and a filter in it is a plan
   error. Never plan on it: the numbers behind it may be in any unit.
+- **The review sheet** (`scale review values G --out review-values.md`) puts every number beside the text it rests
+  on, flagged values first; `scale source check` reports the same counts. Each flag is for a person: no tool changes
+  a recorded value. `value_vs_as_reported`: the number is not a reading of its `as_reported`.
+  `value_vs_evidence`: the quotes the record cites do not print it. `exponent_vs_printed`: the number has the
+  mantissa of a printed power of ten but not its whole signed exponent ("4.95 × 10⁻⁵", "4.95E-5" recorded as
+  4.95e5, or as 4.95). `range_vs_printed`: a range's bounds or signs differ from the range printed ("−20 to −10 °C"
+  recorded as −10 to 20 or 10 to 20). `range_is_composition`: a range (in %, a ratio or no unit) whose printed pair
+  reads as the parts of a composition ("Ar/CO2 92–8 % v/v", "H2:N2 = 3:1", "80/20 wt%"; record a mixture's
+  composition, not a range), decided by a ratio sign, a named pair of species, a composition basis or a word, never
+  by the order of the numbers alone ("25–28 wt%" and "80–20 °C" are ranges). `unit_basis_differs`: values of one
+  property whose units differ only by a normalization basis (mol g_cat⁻¹ h⁻¹ and mol g_metal⁻¹ h⁻¹, mA cm⁻²_geo and
+  mA cm⁻²_ECSA); keep each as the source states it. `potential_sign_outlier`: a catalytic test's electrode potential
+  of the minority sign (at most a quarter of three or more on one scale) whose magnitude is printed with the other
+  sign elsewhere in the document; a paper may report both, so check the sign against it.
 
 ## Reading scanned pages: two readers
 

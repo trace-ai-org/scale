@@ -58,8 +58,8 @@ def value_warnings(repo: Path) -> list[str]:
         res = check_document(load_doc(g))
         f = res["checks_failed"]
         if res["counts"]["flag"]:
-            out.append(f"values: {g.name}: {res['counts']['flag']} of {res['values']} flagged "
-                       f"(value_vs_as_reported {f['value_vs_as_reported']}, value_vs_evidence {f['value_vs_evidence']}); "
+            kinds = ", ".join(f"{c} {n}" for c, n in f.items() if n)
+            out.append(f"values: {g.name}: {res['counts']['flag']} of {res['values']} flagged ({kinds}); "
                        f"scale review values {layout.GRAPHS}/{g.name}")
     return out
 
