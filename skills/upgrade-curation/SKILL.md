@@ -80,7 +80,7 @@ for each item, read **only the cited locators** (and the sentences around them):
   `missing_reason: not_stated_in_source`.
 - `could_add` (a property the person chose to enrich for): fill it only where the passage states it.
 
-**With a passage index (optional).** When the curation kept one (`curate_run.py prepare --passage-index`, or
+**With a passage index.** When the curation kept one (`curate_run.py prepare` keeps `<run>/passages.db`, or
 `passage_index.py add` on the source folders), items with no locator for what they ask, chiefly `could_add`, are
 looked up there instead of reading whole papers:
 

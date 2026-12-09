@@ -121,6 +121,11 @@ class Embedder:
         return v.float().cpu().numpy().astype(np.float16)
 
 
+def indexed(db, source_id):
+    """Whether the source's page texts are in the index."""
+    return db.execute("select 1 from sources where source_id=?", (source_id,)).fetchone() is not None
+
+
 def add(db, folder, embed=None):
     """Index one source folder's page texts; returns its counts (or why it was left out)."""
     folder = Path(folder)
