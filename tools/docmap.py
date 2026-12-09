@@ -23,7 +23,9 @@ several lines open with one number (a body sentence wrapping to "Fig. 2. The ...
   (``caption_at``: ``bottom`` or ``top``, read from where drawings are found beside the captions) decides the band
   searched; its ``kind``: ``vector`` (drawn as paths: values can be read from the drawing), ``raster`` (an embedded
   image: read by eye), ``mixed``, or ``unmapped`` (a caption with no drawing or image found beside it: its region is
-  ``null``, and the page is read as a whole);
+  ``null``, and the page is read as a whole); on a scanned page (one image covering the page, with or without an OCR
+  text layer) nothing is drawn apart from the page itself, so a figure above its caption is the space between the
+  last body line above it, in the caption's column, and the caption (``kind`` ``raster``, ``scanned: true``);
 - a table's segments: each grid found (PyMuPDF ``find_tables``) next to its caption and, when the table runs to the
   foot of its page, a grid opening the next page with no caption above it (or a repeated "Table 2 (continued)"
   caption), each with its region and its cells written to ``work/tables/<key>[-<n>].tsv``. A caption whose grid is
@@ -61,6 +63,7 @@ SEPARATOR = re.compile(r"^\s*([.:|]|\(\s*cont|$)", re.I)
 CONTINUED = re.compile(r"^\s*[.:|]?\s*\(?\s*cont(?:inued|\.|'d)?\b", re.I)
 PAGE_HEAD = re.compile(r"^\[page ([^\]]+)\]\s*$", re.M)
 EDGE = 0.06            # the top and bottom bands of a page (running heads, folios): never part of a figure
+SCANNED = 0.8          # images covering at least this fraction of a page make it a scanned page
 BODY_LINE = 40         # characters: a line at least this long in the body font is body text, which separates
 
 
@@ -234,6 +237,44 @@ def _figure(page, top: float, bottom: float, lines, body: float, exclude, below:
             "image_fraction": round(fraction, 2)}
 
 
+def _scanned(page) -> bool:
+    """Whether the page is a scan: its images cover most of it (a photographed page, perhaps under an OCR text layer)."""
+    w, h = page.rect.width, page.rect.height
+    covered = sum(_area(_clip(tuple(i["bbox"]), (0, 0, w, h))) for i in page.get_image_info())
+    return covered >= SCANNED * w * h
+
+
+def _scanned_figure(page, caps: list[dict], k: int, lines) -> dict | None:
+    """A figure above its caption on a scanned page: the space between the last body line or caption above the
+    caption, in the caption's column (the full width when the caption runs across the middle of the page), and the
+    caption; None when that space is too small to hold a figure. The page image is one picture, so no drawing bounds
+    the figure: the region is read from where the text stops, and is a place to look, not an exact frame."""
+    w, h = page.rect.width, page.rect.height
+    cap_box = caps[k]["box"]
+    if cap_box[0] < w / 2 < cap_box[2]:           # a caption across the middle: a figure set across the columns
+        x0, x1 = 0.0, w
+
+        def in_column(b):
+            return _overlaps_x(b, cap_box)
+    else:
+        x0, x1 = (0.0, w / 2) if cap_box[2] <= w / 2 else (w / 2, w)
+
+        def in_column(b):                           # a line of the other column may run past the middle
+            return x0 <= (b[0] + b[2]) / 2 <= x1
+    top = max([c["box"][3] for c in caps if c["box"][3] <= cap_box[1] and c is not caps[k] and in_column(c["box"])],
+              default=0.0)
+    start = max(top, EDGE * h)
+    for ln in lines:
+        b = ln["box"]
+        if len(ln["text"]) >= BODY_LINE and b[3] <= cap_box[1] - 2 and b[3] > start and in_column(b):
+            start = b[3]
+    if cap_box[1] - start < 0.08 * h:
+        return None
+    return {"kind": "raster", "region": _frac((x0, start, x1, cap_box[1]), w, h), "drawing_items": 0, "images": 1,
+            "image_fraction": 1.0, "scanned": True,
+            "note": "a scanned page: the region is the space between the text above and the caption"}
+
+
 def _bands(caps: list[dict], k: int, h: float) -> tuple[float, float, float, float]:
     """A caption's band above it (from the previous caption, or the page top) and below it (to the next caption, or
     the page bottom): above top, caption top, caption bottom, below bottom."""
@@ -337,6 +378,8 @@ def _map_pdf(path: Path, labels: list[str], texts: dict, si: bool, index: int) -
                 start = max([x["box"][3] for x in captions[pi - 1]], default=0.0)
                 found = _figure(prev, start, prev.rect.height, prev_lines, body, table_boxes[pi - 1])
                 drawn = pi - 1 if found is not None else pi
+            if found is None and not caption_above and _scanned(page):
+                found = _scanned_figure(page, captions[pi], k, lines)
             entry.update(page=labels[drawn], pdf_page=drawn + 1)
             entry.update(found or {"kind": "unmapped", "region": None, "drawing_items": 0, "images": 0,
                                    "image_fraction": 0.0,
@@ -460,7 +503,8 @@ def summary_markdown(m: dict) -> str:
            "Every figure and table found in the source's PDFs by its printed caption (`scale source map`). Read it "
            "before the page texts, and cite figures and tables by their printed label in each locator. A region is "
            "x0, y0, x1, y1 as page fractions (origin top left) on the PDF page given, for `scale pages region`. Kind: "
-           "vector (drawn as paths), raster (an embedded image: read by eye), mixed, unmapped (caption found, region "
+           "vector (drawn as paths), raster (an embedded image or a scanned page: read by eye), mixed, unmapped "
+           "(caption found, region "
            "not: read the page). The map can miss a figure or table whose layout it does not read: read every page.",
            "", "## PDFs", ""]
     for p in m["pdfs"]:
