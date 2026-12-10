@@ -71,6 +71,29 @@ def test_prepare_starts_a_scale_folder_with_the_si_pages(corpus, tmp_path):
     assert again["started"] == 0 and again["already_there"] == 1          # resumable
 
 
+def test_prepare_keeps_a_passage_index_unless_asked_not_to(corpus, tmp_path):
+    import sqlite3
+    sys.path.insert(0, str(SCRIPT.parent))
+    import passage_index
+    r = tmp_path / "run"
+    res = run("prepare", "--corpus", corpus, "--run", r, "--scale", SCALE, *MODELS)
+    assert (r / "passages.db").is_file() and res["notes"].get("passages indexed") == 1, res
+    db = sqlite3.connect(r / "passages.db")
+    assert passage_index.indexed(db, "7")
+    assert json.loads((r / "run.json").read_text())["passage_index"] == str((r / "passages.db").resolve())
+    hits = db.execute("select page from passages where source_id='7' and text like '%12 %'").fetchall()
+    assert ("S1",) in hits                                                  # the SI pages are indexed too
+
+    other = tmp_path / "other"
+    run("prepare", "--corpus", corpus, "--run", other, "--scale", SCALE, *MODELS, "--no-passage-index")
+    assert not (other / "passages.db").exists()
+    again = run("prepare", "--corpus", corpus, "--run", other, "--scale", SCALE, *MODELS)
+    assert again["already_there"] == 1 and again["notes"].get("passages indexed") == 1   # a folder started before
+    assert passage_index.indexed(sqlite3.connect(other / "passages.db"), "7")
+    third = run("prepare", "--corpus", corpus, "--run", other, "--scale", SCALE, *MODELS)
+    assert "passages indexed" not in third["notes"]                          # indexed once
+
+
 def test_every_state_from_prepared_to_passed(corpus, tmp_path):
     r = tmp_path / "run"
     run("prepare", "--corpus", corpus, "--run", r, "--scale", SCALE, *MODELS)
