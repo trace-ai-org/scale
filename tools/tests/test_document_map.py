@@ -247,6 +247,48 @@ def test_a_caption_with_nothing_drawn_is_listed_unmapped(tmp_path):
     assert "no grid found" in (tmp_path / "w" / layout.SOURCE_MAP_SUMMARY).read_text()
 
 
+def scanned_page(doc):
+    """A photographed page: one image over the whole page, its text an invisible OCR layer (render mode 3)."""
+    p = doc.new_page()
+    pix = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 40, 50), 0)
+    pix.clear_with(230)
+    p.insert_image(p.rect, pixmap=pix, keep_proportion=False)
+    return p
+
+
+def ocr(page, x, y, text, size=10):
+    page.insert_text((x, y), text, fontsize=size, render_mode=3)
+
+
+def test_a_figure_on_a_scanned_page_is_the_space_between_the_text_above_and_its_caption(tmp_path):
+    doc = pymupdf.open()
+    p = scanned_page(doc)                  # two columns; the right one runs a little past the middle
+    for i in range(30):                    # the left column fills the page
+        ocr(p, 40, 60 + 14 * i, BODY[:60] if i % 2 == 0 else BODY[60:120])
+    for i in range(6):                     # the right column: text, then a figure, then its caption
+        ocr(p, 320, 60 + 14 * i, BODY[:48] if i % 2 == 0 else BODY[48:96])
+    ocr(p, 330, 420, "Figure 1. Conversion versus pressure.", size=8)
+    ocr(p, 330, 380, "500 atm")         # the figure's own short text
+    p = scanned_page(doc)                  # a caption across the middle: a figure set across the columns
+    for i in range(4):
+        ocr(p, 40, 60 + 14 * i, BODY[:90] if i % 2 == 0 else BODY[90:])
+    ocr(p, 220, 400, "Figure 2. Battery of reaction chambers.", size=8)
+    for i in range(4):
+        ocr(p, 40, 430 + 14 * i, BODY[:90] if i % 2 == 0 else BODY[90:])
+    doc.save(tmp_path / "p.pdf")
+    curate.start(tmp_path / "w", pdf=tmp_path / "p.pdf", repo=REPO)
+    figs = by_key(load_doc(tmp_path / "w" / layout.SOURCE_MAP)["figures"])
+    f1, f2 = figs["fig1"], figs["fig2"]
+    assert (f1["kind"], f1["scanned"], f1["page"]) == ("raster", True, "1")
+    x0, y0, x1, y1 = f1["region"]
+    h = doc[0].rect.height
+    assert (x0, x1) == (0.5, 1.0)                                        # the caption's column
+    assert abs(y0 - (60 + 14 * 5 + 3) / h) < 0.02                        # below the right column's last line, not
+    assert abs(y1 - (420 - 8) / h) < 0.02                                # the left column's that runs past the middle
+    assert f2["kind"] == "raster" and f2["region"][0] == 0.0 and f2["region"][2] == 1.0
+    assert f2["region"][1] < 120 / h
+
+
 def test_every_si_file_is_mapped_by_its_recorded_identity(folder, tmp_path, capsys):
     side = tmp_path / "files"
     side.mkdir()
