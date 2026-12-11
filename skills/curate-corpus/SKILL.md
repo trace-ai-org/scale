@@ -116,7 +116,9 @@ are in `references/recipes.md` beside this file (through the agent tools:
    in the evidence locator, "p. 4, Table 2"), a gap naming it, or, when it holds no values (a micrograph, a
    scheme), a line under `no_values` in `work/curation.json` with the reason; `scale source check` warns of each one
    left without (a warning, never an error). The map can miss a layout it does not read, so still read every page. Check the folder with `scale source check <dir>
-   --derive-links` and finish with `scale source finish <dir>` (`--public` for a copy to share, `--bundle` for a
+   --derive-links`; `scripts/fixgraph.py <dir>` first repairs the errors that have one right fix (a
+   duplicate value id, a link from a record to itself, a number written as text, an enum given as a value object;
+   each repair listed in `work/fixgraph.json`); the rest are yours. Finish with `scale source finish <dir>` (`--public` for a copy to share, `--bundle` for a
    kg-bundle). Otherwise `scale call template '{"domain": "catalysis"}'` returns a minimal valid
    document. The header pins `schema_version`, names a `graph_id` and a `title` that states the scope
    as a short name, at most 40 characters, since a platform shows it as the graph's name (e.g. "Nitrate
