@@ -73,6 +73,7 @@ import json
 import os
 import re
 import shlex
+import sqlite3
 import subprocess
 import sys
 import time
@@ -417,10 +418,16 @@ def cmd_prepare(a):
         die("no included source with its PDF on disk matches: fetch the corpus's files first (fetch-corpus: download_open.py --corpus, then settle_corpus.py)")
     started, skipped, notes = 0, 0, Counter()
     index = None
-    if a.passage_index:
+    if not a.no_passage_index:                 # the passages a later re-reading searches (on unless asked otherwise)
         import passage_index
-        index = passage_index.connect(Path(a.passage_index).resolve())
-        cfg["passage_index"] = str(Path(a.passage_index).resolve())
+        db_path = Path(a.passage_index or cfg.get("passage_index") or run_dir / "passages.db").resolve()
+        try:
+            db_path.parent.mkdir(parents=True, exist_ok=True)
+            index = passage_index.connect(db_path)
+            cfg["passage_index"] = str(db_path)
+        except sqlite3.Error as e:             # e.g. an SQLite built without FTS5: the run goes on without the index
+            notes["passage index left out"] += 1
+            log(f"  passage index left out ({db_path}): {e}")
     for s, pdf in picked:
         i = folder_id(s)
         f = run_dir / "sources" / i
@@ -429,6 +436,8 @@ def cmd_prepare(a):
                                             "licence", "licence_url", "text_version") if s.get(k) is not None})
         if (f / "source.json").is_file():
             skipped += 1
+            if index is not None and not passage_index.indexed(index, f.name):   # a run started without the index
+                notes["passages indexed"] += bool(passage_index.add(index, f).get("passages"))
             continue
         entry.pop("start_error", None)
         entry.pop("note", None)
@@ -464,7 +473,7 @@ def cmd_prepare(a):
             if out.get("map"):                 # the document map again, now with the SI PDFs (never blocking)
                 rc_map, _, _ = scale(cmd, "source", "map", f)
                 notes["mapped with the SI" if rc_map == 0 else "SI left out of the document map"] += 1
-        if index is not None:                 # optional: the passages a later re-reading searches
+        if index is not None:
             notes["passages indexed"] += bool(passage_index.add(index, f).get("passages"))
         started += 1
         if s.get("doi"):
@@ -1062,9 +1071,11 @@ def main():
     p.add_argument("--version", help="the schema version to pin (default: SCALE's head; the version of the graph the "
                                      "documents will be contributed to, e.g. graphs/catal-commons)")
     p.add_argument("--no-si", action="store_true", help="do not append the SI files' text to the page texts")
-    p.add_argument("--passage-index", help="optional: also index each folder's page texts into this SQLite file "
-                                           "(scripts/passage_index.py), so a later re-reading (upgrade-curation) "
-                                           "reads passages instead of whole papers; private, as the page texts are")
+    p.add_argument("--passage-index", help="the SQLite file that indexes each folder's page texts "
+                                           "(scripts/passage_index.py; default: <run>/passages.db), so a later "
+                                           "re-reading (upgrade-curation) reads passages instead of whole papers; "
+                                           "private, as the page texts are")
+    p.add_argument("--no-passage-index", action="store_true", help="do not index the page texts")
     p.add_argument("--scale", help='the scale command (default: $SCALE_CMD or "scale"; e.g. "uv run --project <checkout> scale")')
     p.add_argument("--curator", help="the model that curates and fixes: " + "|".join(MODELS) + " (a subagent; opus "
                    "recommended) or api:<model> (scripts/api_host.py, on a model behind --api-base-url)")

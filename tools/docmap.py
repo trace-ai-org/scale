@@ -28,7 +28,10 @@ several lines open with one number (a body sentence wrapping to "Fig. 2. The ...
   last body line above it, in the caption's column, and the caption (``kind`` ``raster``, ``scanned: true``);
 - a table's segments: each grid found (PyMuPDF ``find_tables``) next to its caption and, when the table runs to the
   foot of its page, a grid opening the next page with no caption above it (or a repeated "Table 2 (continued)"
-  caption), each with its region and its cells written to ``work/tables/<key>[-<n>].tsv``. A caption whose grid is
+  caption), each with its region and its cells written to ``work/tables/<key>[-<n>].tsv``; a column whose header
+  prints a power of ten is listed with the factor its cells need (``column_factors``: ``i0 (×10⁻⁵ mA cm⁻²)`` and
+  ``k × 10³ (s⁻¹)`` both say the quantity is the printed cell × 10⁻⁵ or × 10⁻³). The map only says so: the cells
+  stay as printed, and the curator records the quantity with the printed cell as reported. A caption whose grid is
   not found is listed with no segment (``mapped: false``); a grid no caption names is left out.
 
 Figures and tables are keyed by their printed number (``fig3``, ``figS2``, ``tab1``, ``tabS4``; a number printed
@@ -54,6 +57,7 @@ import re
 from pathlib import Path
 
 from . import layout
+from .sourcetext import _SUPER_SUB
 from .util import ScaleError, load_doc, match_text, sha256_file, write_canonical
 
 FORMAT = "scale-docmap/1"
@@ -285,6 +289,37 @@ def _bands(caps: list[dict], k: int, h: float) -> tuple[float, float, float, flo
 
 
 # ---------------------------------------------------------------- tables
+_SUPERSCRIPT = re.compile(r"[⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+")
+# 10 with its exponent: 10^-5, 10^(−5), 10−5 (a superscript is read as ^ first). After a times sign, 10-15 and
+# ×103 (a superscript lost in extraction) read as powers too; without one, a hyphen or en dash takes one digit only
+# ("10-20 nm" is a range) and "(103 h)" is the number 103
+_MARKED = r"10\s*\^?\s*\(?\s*([-−–+]?)\s*(\d{1,2})(?!\d)"
+_BARE = r"10\s*(?:\^\s*\(?\s*([-−–+]?)\s*(\d{1,2})|(−)\s*(\d{1,2})|([-–])\s*(\d))(?![\d.])"
+_UNIT_POWER = re.compile(r"[(\[/]\s*(?:[×xX*·]\s*" + _MARKED + "|" + _BARE + ")")   # (×10⁻⁵ mA cm⁻²), [10^-3 A]
+_QUANTITY_POWER = re.compile(r"[×xX*·]\s*" + _MARKED)                                  # k × 10³, σ2×10^3
+
+
+def _exponent(m: re.Match) -> int:
+    g = m.groups()
+    sign, digits = next((g[i], g[i + 1]) for i in range(0, len(g), 2) if g[i + 1])
+    return int(digits) * (-1 if sign and sign != "+" else 1)
+
+
+def column_factor(header: str) -> float | None:
+    """The factor a table column's cells need when its header prints a power of ten, else None. With the unit, inside
+    its parentheses or after a slash ("i0 (×10⁻⁵ mA cm⁻²)", "j / 10⁻³ A cm⁻²"), the unit is scaled: the quantity is
+    the cell × 10^k. Beside the quantity ("k × 10³ (s⁻¹)"), the cell is the quantity × 10^k: the quantity is the cell
+    × 10^-k."""
+    h = _SUPERSCRIPT.sub(lambda m: "^" + m.group(0).translate(_SUPER_SUB), " ".join((header or "").split()))
+    unit = _UNIT_POWER.search(h)
+    if unit:
+        return 10.0 ** _exponent(unit) if _exponent(unit) else None
+    quantity = _QUANTITY_POWER.search(re.sub(r"[(\[][^)\]]*[)\]]", " ", h))
+    if quantity:
+        return 10.0 ** -_exponent(quantity) if _exponent(quantity) else None
+    return None
+
+
 def _grid(table) -> list[list[str]]:
     """A found table's cells, whitespace collapsed, with the columns empty in every row dropped."""
     rows = [[" ".join(str(c or "").split()) for c in r] for r in table.extract()]
@@ -297,8 +332,12 @@ def _grid(table) -> list[list[str]]:
 def _segment(page, label: str, table, rows, page_text, pdf_page: int) -> dict:
     w, h = page.rect.width, page.rect.height
     quotable = None if page_text is None else sum(1 for r in rows if _quotable(" ".join(c for c in r if c), page_text))
-    return {"page": label, "pdf_page": pdf_page, "region": _frac(tuple(table.bbox), w, h), "header": rows[0],
-            "rows": len(rows), "columns": len(rows[0]), "quotable_rows": quotable, "cells": rows}
+    seg = {"page": label, "pdf_page": pdf_page, "region": _frac(tuple(table.bbox), w, h), "header": rows[0],
+           "rows": len(rows), "columns": len(rows[0]), "quotable_rows": quotable, "cells": rows}
+    factors = [{"column": j, "header": c, "factor": f} for j, c in enumerate(rows[0]) if (f := column_factor(c))]
+    if factors:
+        seg["column_factors"] = factors
+    return seg
 
 
 # ---------------------------------------------------------------- one PDF
@@ -531,6 +570,9 @@ def summary_markdown(m: dict) -> str:
                             else "") + ")" for s in t["segments"])
         out.append(f"{head}, {len(t['segments'])} segment{'s' if len(t['segments']) > 1 else ''}: {segs}"
                    + (f": {t['caption']}" if t["caption"] else ""))
+        for c in dict((c["header"], c) for s in t["segments"] for c in s.get("column_factors", [])).values():
+            out.append(f"  - column {c['header']!r} prints a power of ten: the quantity is the printed cell x "
+                       f"{c['factor']:g}; record the printed cell as reported")
     return "\n".join(out) + "\n"
 
 

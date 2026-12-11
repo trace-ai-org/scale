@@ -206,6 +206,31 @@ def test_captions_set_above_their_figures_take_the_figure_below(tmp_path):
     assert figs["figS2"]["kind"] == "raster" and figs["figS2"]["region"][1] > figs["figS1"]["region"][3]
 
 
+@pytest.mark.parametrize("header, factor", [
+    ("i0 (×10⁻⁵ mA cm⁻²)", 1e-5), ("i0 (*10-5 mA/cm2)", 1e-5), ("j / 10⁻³ A cm⁻²", 1e-3), ("D (10−15 cm2 s-1)", 1e-15),
+    ("Rate [×10^4 mol/g/h]", 1e4),                                       # with the unit: the unit is scaled
+    ("k × 10³ (s⁻¹)", 1e-3), ("Kp × 10⁵", 1e-5), ("σ2×103 (Å2)", 1e-3),  # beside the quantity: the cell is q × 10^k
+    ("T (K)", None), ("(105 °C)", None), ("x (10-20 nm)", None), ("(10 mM)", None), ("H2 × 10 (mL)", None)])
+def test_a_column_header_power_of_ten_gives_the_factor_its_cells_need(header, factor):
+    assert docmap.column_factor(header) == (pytest.approx(factor) if factor else None)
+
+
+def test_a_table_column_printed_with_a_power_of_ten_is_listed_with_its_factor(tmp_path):
+    doc = pymupdf.open()
+    p = doc.new_page()
+    y = body(p, 72)
+    p.insert_text((72, y + 20), "Table 1. Kinetic results of the samples.", fontsize=8)
+    grid(p, y + 30, [["Sample", "i0 (x10-5 mA/cm2)", "k x 10-3 (s-1)"], ["Cu", "3.2", "4.1"], ["CuZn", "1.7", "2.5"]])
+    doc.save(tmp_path / "p.pdf")
+    curate.start(tmp_path / "w", pdf=tmp_path / "p.pdf", repo=REPO)
+    seg = load_doc(tmp_path / "w" / layout.SOURCE_MAP)["tables"][0]["segments"][0]
+    assert [(c["column"], c["factor"]) for c in seg["column_factors"]] == [(1, pytest.approx(1e-5)),
+                                                                           (2, pytest.approx(1e3))]
+    assert (tmp_path / "w" / seg["tsv"]).read_text().splitlines()[1] == "Cu\t3.2\t4.1"   # the cells stay as printed
+    md = (tmp_path / "w" / layout.SOURCE_MAP_SUMMARY).read_text()
+    assert "'i0 (x10-5 mA/cm2)' prints a power of ten: the quantity is the printed cell x 1e-05" in md
+
+
 def test_a_caption_with_nothing_drawn_is_listed_unmapped(tmp_path):
     doc = pymupdf.open()
     p = doc.new_page()
