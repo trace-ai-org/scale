@@ -299,7 +299,7 @@
             "mapping_sha256": "3b7861af2757a3c9613ac5b217462486861cb0a621f4e66724267b6ae9f108a2",
             "schema_sha256": "7e479bc0027e13117e520695aa9cef4b5d141c8f6e3c4e8f787e4fd115dec026",
             "schema_version": "0.8.4",
-            "tool": "scale-catal 0.4.0"
+            "tool": "scale-catal 0.5.0"
           },
           "primary_key": [
             "run_id",
@@ -1581,7 +1581,7 @@
             "mapping_sha256": "013db9224597f55996c693e4092957513ee9790dfbb265c45411a999ca93ef86",
             "schema_sha256": "7e479bc0027e13117e520695aa9cef4b5d141c8f6e3c4e8f787e4fd115dec026",
             "schema_version": "0.8.4",
-            "tool": "scale-catal 0.4.0"
+            "tool": "scale-catal 0.5.0"
           },
           "primary_key": [
             "calculation_id",

@@ -108,7 +108,7 @@
             "mapping_sha256": "0491269e51ba2e552f84ce7f181afbe077110ab7a776fe3bd7735a901cfcd980",
             "schema_sha256": "7e479bc0027e13117e520695aa9cef4b5d141c8f6e3c4e8f787e4fd115dec026",
             "schema_version": "0.8.4",
-            "tool": "scale-catal 0.4.0"
+            "tool": "scale-catal 0.5.0"
           },
           "primary_key": [
             "Run"
@@ -784,7 +784,7 @@
             "mapping_sha256": "b84571b56da1ff5f1ddb3cb58ee73c4ac571b69193babab06a88bba3f3f39f8c",
             "schema_sha256": "7e479bc0027e13117e520695aa9cef4b5d141c8f6e3c4e8f787e4fd115dec026",
             "schema_version": "0.8.4",
-            "tool": "scale-catal 0.4.0"
+            "tool": "scale-catal 0.5.0"
           },
           "primary_key": [
             "Run"
@@ -1582,7 +1582,7 @@
             "mapping_sha256": "39cb899703243876cabdb6bdf322a5636b5b80c202a0971f7b6d5a41bc284ad2",
             "schema_sha256": "7e479bc0027e13117e520695aa9cef4b5d141c8f6e3c4e8f787e4fd115dec026",
             "schema_version": "0.8.4",
-            "tool": "scale-catal 0.4.0"
+            "tool": "scale-catal 0.5.0"
           },
           "primary_key": [
             "run"
@@ -2128,7 +2128,7 @@
             "mapping_sha256": "3031e214ce43c3538272b79a9ad32b5081c64780db6d453ffabe6dce5a767f91",
             "schema_sha256": "7e479bc0027e13117e520695aa9cef4b5d141c8f6e3c4e8f787e4fd115dec026",
             "schema_version": "0.8.4",
-            "tool": "scale-catal 0.4.0"
+            "tool": "scale-catal 0.5.0"
           },
           "primary_key": [
             "calc_id"
@@ -2596,7 +2596,7 @@
             "mapping_sha256": "d3ceca76519e8cf0a92252c4da6ace76f017d27f80947241355ffd9933dbffcf",
             "schema_sha256": "7e479bc0027e13117e520695aa9cef4b5d141c8f6e3c4e8f787e4fd115dec026",
             "schema_version": "0.8.4",
-            "tool": "scale-catal 0.4.0"
+            "tool": "scale-catal 0.5.0"
           },
           "primary_key": [
             "Sample"
