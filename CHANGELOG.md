@@ -2,6 +2,179 @@
 
 ## Unreleased
 
+## v0.5.0 — 2026-12-11
+
+- **A person's check of key values against the original, apart from machine validation (tools; no schema change).**
+  `scale review values` checks a value only against the quotes of its own record, so a value and quote copied together
+  from the wrong table column pass. `--checks FILE` (a reviewer's entries: record, property path, reviewer, date, the
+  original's row, column and comparison basis, the value read there), `--key PATTERN` (which values are key) and
+  `--template FILE` (a blank checks file) add a separate scientific-review report: a value is `reviewed` only when a
+  complete check by a person agrees with the record, `rejected` when it disagrees, `held` otherwise (no check, an
+  incomplete one, or a machine flag); a machine `ok` only makes a value eligible. With `--strict`, any key value not
+  reviewed exits 1. Without these options nothing changes.
+- **The digest lists negative results outside catalytic tests (tools; no schema change).** `scale source digest` listed
+  only catalytic tests under negative results, so a failed or aborted computational run and a before/after comparison
+  of an analysis were reported as "None recorded". Its new `non_catalytic_results` field lists an Experiment, Analysis
+  or Computation that failed or was aborted (with the record's reason) and `_pretrained`/`_finetuned` pairs within one
+  such record, as recorded, with the direction "not stated"; section 3 shows them under a sub-heading and its "None
+  recorded" names the record types examined. JSON consumers see one new key.
+- **Queries and searches over MCP, HTTP and `scale call` answer in the compact model view by default (tools; no
+  schema change).** A call on one graph that names no `view` now returns the model view (each evidence item and source
+  once, rows in pages) instead of the full result, which repeated them for every row; `view: "full"` still returns the
+  full result and expanding the model view restores it exactly. A call across graphs and the Python `ScaleToolkit`
+  default (`compact=False`) are unchanged. A test on the methanol example's 58-row query fixture measures characters,
+  not tokens.
+- **A large document is read with far less memory, and the explorer says plainly when it cannot answer over one (tools
+  and site; no schema change).** A document was read as one text beside its bytes and its parsed records, its digest
+  computed over a second whole text and its evidence index built as one float matrix, so a document of a few hundred MB
+  ran a browser page out of memory on its first question, while the page had already said it was answered over the
+  whole bundle and quietly offered no questions. JSON documents are now parsed a piece at a time with their recurring
+  keys and short strings kept once (`scale.util.load_json`, used by `load_doc`), the digest is hashed a piece at a time
+  and the evidence index built a block at a time: the same document, digest, index and query results, byte for byte. The
+  page has SCALE read a document and run a first query on it (`ScaleToolkit.prepare`, the worker's `load`) before it says
+  the document is answered; one larger than the measured limit the page holds (docs/kg-bundle-format.md) is not loaded,
+  and one SCALE cannot read or hold is said so in the status line and the answer card, with no question offered and the
+  command that answers it on the reader's machine.
+- **A build API for curating a folder in code (tools; no schema change).** `scale.build.Builder(folder)` writes
+  records, links and values as calls (`N`, `L`, `V`, `T`, `NR`, `SET`, `ADD`) with evidence cited by sentence id,
+  and reads a table cell from the document map by table, row and column (`C`), applying the power of ten its column
+  header prints and keeping the printed cell as `as_reported`. Quotes are made by the same code as the agent tools'
+  `upsert`. Short ids are placed in the source's namespace and a value's evidence goes on its record. Every mistake
+  (an unknown label, link type or property, a link end the link does not take, a sentence id the page texts lack, a
+  cell that is not a number, a property written twice with two values) is listed, and nothing is written until it
+  is fixed: the API repairs nothing.
+- **Check errors with one right fix are repaired by a script (skills; no schema change).**
+  `skills/curate-corpus/scripts/fixgraph.py <folder>` runs `scale source check`, repairs the errors whose fix is a
+  matter of the record's shape, and checks again: two values under one id get their own ids, a link from a record to
+  itself is dropped, a property a label fixes takes the label's value, an enum given as a value object becomes its
+  word when the enum allows it, a number written as text becomes the number, a `missing_reason` off the enum on a
+  `not_reported` value becomes `not_stated_in_source` (the text kept in the note), and a bare word in a list of
+  values or an undeclared property moves to `unmodeled`. It never reads the source or changes a number, a unit or
+  what a value refers to; every repair is printed and kept in `work/fixgraph.json`.
+- **The document map places figures on scanned pages (tools; no schema change).** A scanned PDF is one image per
+  page, often under an OCR text layer, so no figure was drawn apart from the page and every figure was listed as
+  `unmapped`. On such a page, a figure above its caption is now the space between the last body line above it, in
+  the caption's column, and the caption (`kind: raster`, `scanned: true`): a place to look on the page image, not an
+  exact frame.
+- **The document map says when a table column's header prints a power of ten (tools; no schema change).** A cell
+  printed `3.2` under `i0 (×10⁻⁵ mA cm⁻²)` is 3.2 × 10⁻⁵ mA cm⁻², and one under `k × 10³ (s⁻¹)` is 3.2 × 10⁻³ s⁻¹;
+  read cell by cell, the factor is easy to lose. Each table segment now lists such columns under `column_factors`
+  with the factor, and `work/doc_map.md` names them beside the table. The cells stay as printed: the curator records
+  the quantity, with the printed cell as reported. A power written only by its digits (`(103 h)`, a superscript lost
+  in extraction) is not read, except after a times sign (`σ2×103`).
+- **A curation run keeps a passage index by default (skills; no schema change).** `curate_run.py prepare` now
+  indexes every folder's page texts into `<run>/passages.db`, so a later re-reading (upgrade-curation) can look up
+  passages instead of reading whole papers. `--passage-index <file>` picks another file and `--no-passage-index`
+  keeps none. Preparing a run again indexes the folders not in the index yet. The index stays private beside the run.
+- **Local SCALE is set up once from the explorer, then connects by itself (site; no schema change).** On a computer
+  where SCALE was not running, the Local SCALE menu only said that nothing answered and showed a command to run with a
+  file of one's own. The menu now has a **Copy setup line** button (Terminal on macOS and Linux, PowerShell on Windows):
+  the line installs uv when it is missing, SCALE as a uv tool, and runs the new `scale serve --install`, which starts
+  the server now and with the computer from then on, in the user's own account (`--uninstall` removes it). The page
+  waits for the server and connects as soon as it answers, and by itself on later visits. A server started this way has
+  no `--graph`: the page gives it the graph it opens through the new `POST /documents/<sha256>` (the document, or the
+  bundle's zip), which the server keeps only when its bytes are that sha256 and serves again after a restart without
+  being sent it. `scale serve --graph FILE` still works and is shown as the way by hand.
+- **`scale source check` warns of every figure and table of the document map that the curation leaves uncovered
+  (tools, skills; no schema change).** Before, only the figures an agent named to `check_figures.py` were checked, so
+  a figure or table it never opened went unnoticed. Now each figure and table of the folder's map that no value's
+  evidence names, no gap explains and the curator's report does not list under `no_values` (a micrograph or a scheme
+  holds no values) is a warning, with its page and how it is drawn; the check never fails on it, and a folder without
+  a map gets none. The fix and the second reading of a curation run start from these warnings.
+- **A curating agent now sees every figure and table of a source before it reads (tools, skills; no schema
+  change).** `scale source map <folder>` writes a document map (`work/doc_map.json`, and `work/doc_map.md` for the
+  agent): each figure and table of the article PDF and of every supporting-information PDF the page texts hold, found
+  by its printed caption, with the page it is drawn on and its caption's page, its region, whether it is drawn as
+  vector paths or embedded images (or could not be placed: `unmapped`), and each table's cells as TSV, one file per
+  page a table runs over. SI files are found by the sha256 recorded when they were appended, not by their names.
+  `scale source start` makes the map when PyMuPDF is installed (and starts without it), `curate_run.py prepare` makes
+  it again with the SI, and the curate-corpus skill reads it first.
+- **Values of a figure drawn as vector paths are read from the paths (tools and skills; no schema change).** `scale
+  pages vector PDF PAGE --region x0,y0,x1,y1` calibrates a panel's axes on its tick labels and marks (linear or log)
+  and returns, by series and with the legend label when it matches, the markers, bar ends, error-bar ends and curve
+  points in data units, each with a standard uncertainty from the calibration. Curves keep their drawing order (a
+  hysteresis loop keeps both branches), Bézier curves are evaluated rather than read at their control points, a
+  sample between vertices is interpolated in page coordinates before the axis transform (right on a log axis) and
+  marked as interpolated, and small values keep their significant figures. A raster panel, or one that cannot be
+  calibrated on two ticks per axis, is refused with the eye-reading path. The tool never decides which series is
+  which material and never writes records; the curate-corpus skill now runs it before reading a vector panel by eye.
+- **The explorer's Local SCALE shows a command that works, and says why a server could not be used (site; no schema
+  change).** The menu told readers to run `uvx scale-catal serve --graph FILE`, which runs the latest release, v0.4.0,
+  whose `scale serve` refuses `--graph`; the page then only said the server did not answer. It now shows
+  `uvx --from git+https://github.com/trace-ai-org/scale scale-catal serve --graph FILE` (the repository's main branch)
+  until a release has `scale serve --graph`; setting `SERVE_RELEASE` in `site/localscale.js` to that release makes it
+  `uvx --from "scale-catal>=X" scale-catal serve --graph FILE`. A test checks that the command the page shows, and
+  every `uvx … serve --graph` command the docs show, runs a SCALE whose `scale serve` takes `--graph`. When connecting
+  fails, the page says whether nothing answered (and that the browser may ask to let the page reach apps on the
+  computer), something answered that does not let the page read it (an older SCALE, a server not allowing this page,
+  another program) or a server has no `/documents`, each with the command to run; a server that stops answering later
+  is reported as stopped. `docs/kg-bundle-format.md` shows the same command. The menu's button reads *Connected*
+  (nothing to do) while connected to the address typed, *Connect* for another address and *Try again* after an error,
+  instead of *Reconnect*, which read as if the connection had dropped; *Check again* re-reads what the server serves.
+  The menu no longer shows the server's version: a checkout of main reports the last release's, and the page reads
+  what a server can do from what it answers.
+- **`scale review values` flags five more kinds of number slips for a person to check, and never changes a value
+  (tools).** A range (`lower`, `upper`) is now checked against the pair its text prints: `range_vs_printed` when its
+  bounds or signs differ ("−20 to −10 °C" recorded as −10 to 20), `range_is_composition` when the pair reads as the
+  parts of a composition ("Ar/CO2 92–8 % v/v", "H2:N2 = 3:1", "80/20 wt%"; decided by a ratio sign, named species, a
+  composition basis or a word, never by order alone, so "25–28 wt%" and "80–20 °C" stay ranges).
+  `exponent_vs_printed` flags a number with the mantissa of a printed power of ten but not its whole signed exponent,
+  including one recorded without its exponent, which the evidence check let through. Across a document,
+  `unit_basis_differs` flags values of one property whose units differ only by a normalization basis (g_cat and
+  g_metal, cm⁻²_geo and cm⁻²_ECSA), and `potential_sign_outlier` a catalytic test's electrode potential of the minority
+  sign whose magnitude is printed with the other sign elsewhere. Each flag has a one-line reason on the sheet and is
+  counted by `scale source check` and `scale check`. Powers of ten printed as `4.95E-5` or `10^(−12)` are now read.
+- **A curator using the curation tools of the web service or the explorer can cite a sentence instead of copying a
+  quote (tools; no schema change).** `read_pages` with `sentences: true` gives the page texts split into sentences
+  with stable ids (`7.3`, `S12.4` on a supplementary page; `scale.sentences`), and an evidence item given to `upsert`
+  with `sentence` (one id or consecutive ids of one page) gets its quote filled with that text, within the source's
+  per-quote copyright cap, and a locator that starts with its page. For a value, `around` narrows the quote to the
+  part of the cited sentence where the number is printed (its sign and power of ten as printed); where it is not
+  printed there, the sentence is quoted whole and the result says so. No other sentence is searched, and an unknown
+  id is an error returned to the model with nothing written. Sentences differ from the page text only in what the
+  verbatim check ignores, so a quote taken from one is always found by `scale source check`. A quote the model
+  writes itself works as before.
+- **The automated re-reading of an upgraded curation recovers more of what the new schema can hold, and records fewer
+  wrong values (skills; no schema change).** `skills/upgrade-curation/scripts/reread.py` now moves values the older
+  curation kept under free names onto the added kinds and properties with their evidence, offers the curator every
+  number a page prints in a unit an added kind takes that the graph lacks, and copies a condition stated once for a
+  group of runs to the records it covers. A printed range stays a range, `cell_operation` goes only on
+  electrochemical tests, and the checker judges each value against its kind's definition. One pass is now the
+  default. It also fixes an undo that removed every unnamed entry of a list when the checker refused one of them.
+- **A curation upgraded to a newer schema can be re-read on a model behind an API (skills; no schema change).**
+  `skills/upgrade-curation/scripts/reread.py` does the skill's re-reading step for a source folder: a curator model
+  reads only the pages the worklist and the new quantity kinds point to, code writes a value only with a verbatim
+  quote, within what the upgrade made recordable, and validated, and a checker model confirms each value against its
+  quote. Units that cannot fit are refused, and OCR-noise pages and p-prefixed units are left to a reader of the
+  page images. Use it instead of curating the papers again after an upgrade.
+- **`@scale-agents` may run the tools and tests on its own pull requests again (workflow; no schema change).** The
+  Claude Code action began denying package managers, test runners and interpreters (`uv run`, `python3`) on pull
+  requests whose author lacks write access, and the Claude GitHub App's own pull requests count as such, so the agents
+  could neither check nor push their work there. The workflow sets `restrict_untrusted_prs: "false"`; forks still never
+  run and only a collaborator's event starts a run. The Claude Code version pinned for this, wrongly, is unpinned.
+- **`@scale-agents` reads the event from a file the workflow writes before it starts (workflow; no schema change).** A
+  newer Claude Code refused the agents' `uv run scale thread <n>` under the bare `Bash` allowance, so every run ended
+  blocked before reading the issue or pull request. The workflow now writes the thread to `~/scale-thread.md` before the
+  agents start, and their shell is explicitly allowed `uv run` (the tools and the tests); the denied commands are
+  unchanged.
+- **Local SCALE: the graph explorer answers over a document too large for the browser (site, `scale serve`; no schema
+  change).** SCALE in the browser cannot hold a document of a few hundred MB, so such a bundle was drawn and searched but
+  never answered. `scale serve --graph FILE` (a scale-catal document, or a kg-bundle zip whose document it extracts and
+  checks) now serves the document from the reader's own computer, and the explorer's *Local SCALE* setting connects to
+  it: the page keeps drawing windows from the bundle and sends every tool call on the document to that server, with the
+  same tools, arguments and results as its worker. The page uses the server only when its document's sha256 is the
+  opened one's, and accepts only loopback addresses; the server answers only the published explorer, loopback pages and
+  origins named with `--allow-origin`, runs only the explorer's reading tools on the documents it serves, refuses a
+  request addressed to a host name that is not loopback, and reports the document's access levels for the page's egress
+  gate.
+- **A pull request writes its changelog entry to a file of its own under `changelog.d/` (tools, contributor
+  instructions; no schema change).** Every pull request added its entry at the top of `## Unreleased` in
+  `CHANGELOG.md`, so any two open ones conflicted there, and the push that resolved the conflict dismissed the
+  reviewer's approval. An entry is now a fragment, `changelog.d/<branch>.md`, so two pull requests never touch the same
+  file. `scale changelog show` prints the unreleased entries; `scale changelog collect`, a step of preparing a release,
+  moves the fragments into `CHANGELOG.md` and deletes them. `scale schema check` accepts a fragment as a schema change's
+  changelog entry. `AGENTS.md`, the `@scale-agents` systems engineer, the evolve-schema skill, the pull-request template
+  and the release process say so.
 - **Every kg-bundle ships its scale-catal document; a query reads a link without props (tools; no schema change).**
   A bundle made without `--with-document` carried only the format's display graph (values in one unit, intervals and
   notes left out, ids of its own), which SCALE's query plans do not read soundly, so the graph explorer could not answer
