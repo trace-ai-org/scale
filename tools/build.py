@@ -272,6 +272,8 @@ class Builder:
                 for y in x:
                     rename(y)
 
+        node = self.nodes.get(rid)
+        declared = self._declared(label=node["label"]) if node else {}
         for k, v in new.items():
             if k == "evidence":
                 continue
@@ -280,6 +282,12 @@ class Builder:
                 old[k] = v
             elif isinstance(old[k], list) and isinstance(v, list):
                 old[k] += [x for x in v if x not in old[k]]
+            elif (declared.get(k) or {}).get("type") == "map" and isinstance(old[k], dict) and isinstance(v, dict):
+                for key, entry in v.items():                 # a map gains its new entries, one key at a time
+                    if key not in old[k]:
+                        old[k][key] = entry
+                    elif old[k][key] != entry:
+                        self._problem(f"{rid}: {k}.{key} written twice with two values")
             elif old[k] != v:
                 self._problem(f"{rid}: {k} written twice with two values")
 
