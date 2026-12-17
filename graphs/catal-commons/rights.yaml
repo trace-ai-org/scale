@@ -7,6 +7,10 @@ limits:
   quote_chars: 0
   source_chars: 0
 sources:
+  ex:pub/source/pillai-et-al-2023-interpretable-design-of-ir-free-trimetalli:
+    class: in_copyright
+    licence: not verified
+    basis: contributed by pull request; licence not verified, so taken as in copyright
   scale:commons/source/10.1002-ange.19270400603:
     class: in_copyright
     licence: not verified
