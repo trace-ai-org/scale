@@ -1,0 +1,5788 @@
+{
+ "directed": true,
+ "graph": {
+  "data_status": "research_data",
+  "description": "Research data of lab:project/my-project: records added by scale add-source (data files, publications, graphs), each with its evidence.",
+  "follows_domains": [
+   "catalysis"
+  ],
+  "graph_id": "lab:graph/graph",
+  "schema": "scale-catal",
+  "schema_version": "0.8.7",
+  "stewardship": {
+   "access": "public",
+   "contributed_by": [
+    "lab:org/my-lab"
+   ],
+   "project": "lab:project/my-project"
+  },
+  "title": "s41467-024-54590-7"
+ },
+ "multigraph": true,
+ "nodes": [
+  {
+   "id": "ex:pub/source/s41467-024-54590-7",
+   "label": "Source",
+   "props": {
+    "name": "Xie et al. 2024, Nat. Commun. 15:10386",
+    "kind": "article",
+    "doi": "10.1038/s41467-024-54590-7",
+    "origin": "curated",
+    "peer_reviewed": true,
+    "title": "Direct low concentration CO2 electroreduction to multicarbon products via rate-determining step tuning",
+    "venue": "Nature Communications",
+    "year": 2024
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/species/co2",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "carbon dioxide",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10, CO2RR measurements",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:47a18703c1c3b35575f579eae17c7afd11e2a0e97578a589c170105fbb41e61c chars:37"
+     }
+    ],
+    "formula": "CO2",
+    "species_kind": "molecule"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/species/n2",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "nitrogen",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10, CO2RR measurements",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:867032ce10ea7a5812f5edce34396f39c755526aa37058f09eaaf6e8c2110b52 chars:29"
+     }
+    ],
+    "formula": "N2",
+    "species_kind": "molecule"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/species/c2h4",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "ethylene",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, abstract",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:56e116b808062587c374e74e03145ade81a1a4dab25c34bae3579320285a01fd chars:25"
+     }
+    ],
+    "formula": "C2H4",
+    "species_kind": "molecule"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/species/co",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "carbon monoxide",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:f94c1ca48d9128ee6ad05e4a8bdc3def4d3590a0379b2ae81d4f6aff306d32d1 chars:35"
+     }
+    ],
+    "formula": "CO",
+    "species_kind": "molecule"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/species/h2",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "hydrogen",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:f94c1ca48d9128ee6ad05e4a8bdc3def4d3590a0379b2ae81d4f6aff306d32d1 chars:35"
+     }
+    ],
+    "formula": "H2",
+    "species_kind": "molecule"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/species/koh",
+   "label": "ChemicalSpecies",
+   "props": {
+    "name": "potassium hydroxide",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 9",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:d31ab31532ffe2fa016d730fa4349ca282bd1fa0858ddde768a1429484818171 chars:33"
+     }
+    ],
+    "formula": "KOH"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/lump/c2plus",
+   "label": "ProductLump",
+   "props": {
+    "name": "C2+ products",
+    "carbon_min": 2,
+    "definition": "C2+ products (multicarbon products, e.g. ethylene)",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, abstract",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:56e116b808062587c374e74e03145ade81a1a4dab25c34bae3579320285a01fd chars:25"
+     }
+    ],
+    "open_ended": true
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/material/cu",
+   "label": "Material",
+   "props": {
+    "name": "Cu (metallic, Cu(111) facets)",
+    "crystallinity": "crystalline",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:98146718d0f7ecf069965ce0258a77117ad83a246cb7e54a122f9a10cc0dbc7c chars:33"
+     }
+    ],
+    "formula": "Cu",
+    "material_family": "metal"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/material/cu2o",
+   "label": "Material",
+   "props": {
+    "name": "Cu2O (Cu2O(111) facets)",
+    "crystallinity": "crystalline",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:3f1bcb4c03e90a700de0792c259048a65092c2e35eb4aefd9f7692959a549b55 chars:28"
+     }
+    ],
+    "formula": "Cu2O",
+    "material_family": "oxide"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/material/nafion",
+   "label": "Material",
+   "props": {
+    "name": "Nafion",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10, Preparation of the working electrodes",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:bc80b77bdbf0cbef2c13c5dab4cf224bdfec1fec0bf73b1280ff9dc8af07302b chars:25"
+     }
+    ],
+    "material_family": "organic"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/reaction/co2rr",
+   "label": "Reaction",
+   "props": {
+    "name": "CO2 electroreduction to C2+ products (CO2RR)",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, title",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:299e627f8427f95ba80ccc3c854c9611b30283ffe1707383d4c4ab904c12dffb chars:40"
+     }
+    ],
+    "generality": "kind"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/catalyst/hb_cu",
+   "label": "Catalyst",
+   "props": {
+    "name": "HB Cu (high-boundary-density copper)",
+    "catalyst_family": "other",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:acb7129a3b86ab8a0447444cea4a2432997b5c4a7157549c774bfcf1b528b49a chars:37"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/catalyst/mb_cu",
+   "label": "Catalyst",
+   "props": {
+    "name": "MB Cu (medium-boundary-density copper)",
+    "catalyst_family": "other",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:3c88bad827a4423757a5cd21ac6877bd17db316c03bcc520503e2a17205972fa chars:52"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/catalyst/lb_cu",
+   "label": "Catalyst",
+   "props": {
+    "name": "LB Cu (low-boundary-density copper)",
+    "catalyst_family": "other",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:3c88bad827a4423757a5cd21ac6877bd17db316c03bcc520503e2a17205972fa chars:52"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/catalyst/pure_cu",
+   "label": "Catalyst",
+   "props": {
+    "name": "pure Cu (H2-annealed control)",
+    "catalyst_family": "metal",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:8e9b1bc87bd1e72ade7cebc4d9ca478f149d646f11e8f6fc1b2ae26344c700c9 chars:50"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/sample/sigma_cu",
+   "label": "CatalystSample",
+   "props": {
+    "name": "commercial σ-Cu nanoparticles (precursor)",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 9, Reagents",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:93dbd4a61ca828532001edf99e71f45cb3941f4430cf6b4fd4330f7cc130adfb chars:37"
+     }
+    ],
+    "preparation_status": "purchased",
+    "sample_kind": "powder",
+    "unmodeled": [
+     "as purchased: purity 99.9%, average particle size 25 nm (Sigma-Aldrich); the sample label has no property for a purity or nominal size"
+    ]
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/sample/hb_cu",
+   "label": "CatalystSample",
+   "props": {
+    "name": "HB Cu powder",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:6ceb607aa049394f1a9a88ee64486e510486abd0dd94dafc554817410754f97c chars:46"
+     }
+    ],
+    "preparation_status": "prepared",
+    "sample_kind": "powder"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/sample/mb_cu",
+   "label": "CatalystSample",
+   "props": {
+    "name": "MB Cu powder",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:9aa8794343846b26e9fe14158a2a22b160b1488a8b8e623561177ccc7c8003e0 chars:53"
+     }
+    ],
+    "preparation_status": "prepared",
+    "sample_kind": "powder"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/sample/lb_cu",
+   "label": "CatalystSample",
+   "props": {
+    "name": "LB Cu powder",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:9aa8794343846b26e9fe14158a2a22b160b1488a8b8e623561177ccc7c8003e0 chars:53"
+     }
+    ],
+    "preparation_status": "prepared",
+    "sample_kind": "powder"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/sample/pure_cu",
+   "label": "CatalystSample",
+   "props": {
+    "name": "pure Cu powder",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:8e9b1bc87bd1e72ade7cebc4d9ca478f149d646f11e8f6fc1b2ae26344c700c9 chars:50"
+     }
+    ],
+    "preparation_status": "prepared",
+    "sample_kind": "powder"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/prep/hb_cu",
+   "label": "Preparation",
+   "props": {
+    "name": "Vacuum calcination of σ-Cu, 30 min (HB Cu)",
+    "batch_scale": {
+     "status": "present",
+     "as_reported": "0.2 g",
+     "definition": "commercial σ-Cu nanoparticles placed in the boat",
+     "unit": "g",
+     "value": 0.2
+    },
+    "design_aims": [
+     "interface"
+    ],
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10, Synthesis of HB Cu, MB Cu and LB Cu",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:0609a4e21a3c7fa04938da2427d66a8706530c0927401e05e645b27044e04ad4 chars:31"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:d79e4ccb666a4325a068850d23eccddf5a039a687008ae1bc4efbda9c796c2f0 chars:45"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:2cd1c771f0db9cbe5406fbe68da088f2f8569ae0c25663e05345a9e61e0a6c96 chars:32"
+     }
+    ],
+    "method": "vacuum calcination",
+    "preparation_methods": [
+     "other"
+    ],
+    "strategy": "density of the Cu0/Cu1+ interface between Cu(111) and Cu2O(111) regulated through the vacuum calcination duration"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/step/hb_cu_calcine",
+   "label": "ProcedureStep",
+   "props": {
+    "name": "vacuum calcination 30 min",
+    "action": "calcine",
+    "atmosphere": "vacuum (evacuated to below 10 mmHg)",
+    "duration": {
+     "status": "present",
+     "as_reported": "30 min / 30 minutes",
+     "unit": "min",
+     "value": 30
+    },
+    "energy_input": [
+     "thermal"
+    ],
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:6ceb607aa049394f1a9a88ee64486e510486abd0dd94dafc554817410754f97c chars:46"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:44b30418b4563c7dbdca3005078d6291fbd5f870728c124533bebc24bb7d530b chars:36"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:188ed94c614efdaaaea22efa84e32d27c742484520302132e93b28efa973eb20 chars:24"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:0625c5cdea0f245f34819d9cccd34ef4299f3a917c05f829b46432f62c741bee chars:31"
+     }
+    ],
+    "gas_flow_mode": "vacuum",
+    "pressure": {
+     "status": "present",
+     "as_reported": "below 10 mmHg",
+     "bound": "upper",
+     "note": "pressure the sample was evacuated to; an upper bound",
+     "unit": "mmHg",
+     "value": 10
+    },
+    "ramp_rate": {
+     "status": "present",
+     "as_reported": "5 °C/min",
+     "unit": "°C/min",
+     "value": 5
+    },
+    "temperature": {
+     "status": "not_reported",
+     "missing_reason": "ambiguous_in_source",
+     "note": "Results (p. 2): 250 °C; Methods (p. 10): heated to 200 °C"
+    }
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/prep/mb_cu",
+   "label": "Preparation",
+   "props": {
+    "name": "Vacuum calcination of σ-Cu, 90 min (MB Cu)",
+    "design_aims": [
+     "interface"
+    ],
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:31fd548eddfe7f9fe46564804039ef0cb394b7759b351eb9b5705b02e685c88e chars:24"
+     }
+    ],
+    "method": "vacuum calcination, as for HB Cu with a longer time",
+    "preparation_methods": [
+     "other"
+    ]
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/step/mb_cu_calcine",
+   "label": "ProcedureStep",
+   "props": {
+    "name": "vacuum calcination 90 min",
+    "action": "calcine",
+    "atmosphere": "vacuum",
+    "duration": {
+     "status": "present",
+     "as_reported": "90 min",
+     "unit": "min",
+     "value": 90
+    },
+    "energy_input": [
+     "thermal"
+    ],
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:9aa8794343846b26e9fe14158a2a22b160b1488a8b8e623561177ccc7c8003e0 chars:53"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:31fd548eddfe7f9fe46564804039ef0cb394b7759b351eb9b5705b02e685c88e chars:24"
+     }
+    ],
+    "gas_flow_mode": "vacuum",
+    "temperature": {
+     "status": "not_reported",
+     "missing_reason": "ambiguous_in_source",
+     "note": "Results (p. 2): 250 °C; Methods (p. 10): procedure similar to HB Cu, heated to 200 °C"
+    }
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/prep/lb_cu",
+   "label": "Preparation",
+   "props": {
+    "name": "Vacuum calcination of σ-Cu, 150 min (LB Cu)",
+    "design_aims": [
+     "interface"
+    ],
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:31fd548eddfe7f9fe46564804039ef0cb394b7759b351eb9b5705b02e685c88e chars:24"
+     }
+    ],
+    "method": "vacuum calcination, as for HB Cu with a longer time",
+    "preparation_methods": [
+     "other"
+    ]
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/step/lb_cu_calcine",
+   "label": "ProcedureStep",
+   "props": {
+    "name": "vacuum calcination 150 min",
+    "action": "calcine",
+    "atmosphere": "vacuum",
+    "duration": {
+     "status": "present",
+     "as_reported": "150 min",
+     "unit": "min",
+     "value": 150
+    },
+    "energy_input": [
+     "thermal"
+    ],
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:9aa8794343846b26e9fe14158a2a22b160b1488a8b8e623561177ccc7c8003e0 chars:53"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:31fd548eddfe7f9fe46564804039ef0cb394b7759b351eb9b5705b02e685c88e chars:24"
+     }
+    ],
+    "gas_flow_mode": "vacuum",
+    "temperature": {
+     "status": "not_reported",
+     "missing_reason": "ambiguous_in_source",
+     "note": "Results (p. 2): 250 °C; Methods (p. 10): procedure similar to HB Cu, heated to 200 °C"
+    }
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/prep/pure_cu",
+   "label": "Preparation",
+   "props": {
+    "name": "H2 annealing of σ-Cu (pure Cu)",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10, Synthesis of the control catalysts",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:1de1ed9d3ae8e88fd355596d73ce51b2825688e5e4cbe6255566db0c7b78e77a chars:30"
+     }
+    ],
+    "method": "hydrogen calcination method",
+    "preparation_methods": [
+     "other"
+    ]
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/step/pure_cu_reduce",
+   "label": "ProcedureStep",
+   "props": {
+    "name": "annealing under H2",
+    "action": "reduce",
+    "atmosphere": "hydrogen (pure hydrogen introduced to atmospheric pressure after evacuation, repeated 3-4 times)",
+    "duration": {
+     "status": "not_reported",
+     "missing_reason": "ambiguous_in_source",
+     "note": "Results (p. 2): 2 h; Methods (p. 10): 30 min"
+    },
+    "energy_input": [
+     "thermal"
+    ],
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:8e9b1bc87bd1e72ade7cebc4d9ca478f149d646f11e8f6fc1b2ae26344c700c9 chars:50"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:44b30418b4563c7dbdca3005078d6291fbd5f870728c124533bebc24bb7d530b chars:36"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:c2d85dad02d8d8b1e9b0c17671674d2bc299c924a0228308eba2ea15f1a776bf chars:26"
+     }
+    ],
+    "gas_flow_mode": "not_reported",
+    "ramp_rate": {
+     "status": "present",
+     "as_reported": "5 °C/min",
+     "unit": "°C/min",
+     "value": 5
+    },
+    "temperature": {
+     "status": "not_reported",
+     "missing_reason": "ambiguous_in_source",
+     "note": "Results (p. 2): 250 °C; Methods (p. 10): heated to 200 °C"
+    }
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/electrode/gde_hb",
+   "label": "Electrode",
+   "props": {
+    "name": "GDE with HB Cu (cathode)",
+    "catalyst_loading": {
+     "status": "present",
+     "as_reported": "~1.0 mg/cm2",
+     "qualifier": "approximate",
+     "unit": "mg/cm2",
+     "value": 1
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10, Preparation of the working electrodes",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:ee2aa86280173f57f7b96653d134c19e17f81487aee21dabcb178820374fa4a2 chars:45"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 10, CO2RR measurements",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:f6e470f7485c9f994c7732ed2c6ad8b39e096a3b6c2b484424d17cba81799267 chars:32"
+     }
+    ],
+    "geometric_area": {
+     "status": "present",
+     "as_reported": "0.8 × 1.6 cm2",
+     "text_value": "0.8 × 1.6 cm2"
+    },
+    "substrate": "carbon paper (AvCarb GDS3250, Fuel Cell Store), airbrushed catalyst ink"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/electrode/gde_mb",
+   "label": "Electrode",
+   "props": {
+    "name": "GDE with MB Cu (cathode)",
+    "catalyst_loading": {
+     "status": "present",
+     "as_reported": "~1.0 mg/cm2",
+     "qualifier": "approximate",
+     "unit": "mg/cm2",
+     "value": 1
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10, Preparation of the working electrodes",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:ee2aa86280173f57f7b96653d134c19e17f81487aee21dabcb178820374fa4a2 chars:45"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 10, CO2RR measurements",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:f6e470f7485c9f994c7732ed2c6ad8b39e096a3b6c2b484424d17cba81799267 chars:32"
+     }
+    ],
+    "geometric_area": {
+     "status": "present",
+     "as_reported": "0.8 × 1.6 cm2",
+     "text_value": "0.8 × 1.6 cm2"
+    },
+    "substrate": "carbon paper (AvCarb GDS3250, Fuel Cell Store), airbrushed catalyst ink"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/electrode/gde_lb",
+   "label": "Electrode",
+   "props": {
+    "name": "GDE with LB Cu (cathode)",
+    "catalyst_loading": {
+     "status": "present",
+     "as_reported": "~1.0 mg/cm2",
+     "qualifier": "approximate",
+     "unit": "mg/cm2",
+     "value": 1
+    },
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10, Preparation of the working electrodes",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:ee2aa86280173f57f7b96653d134c19e17f81487aee21dabcb178820374fa4a2 chars:45"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 10, CO2RR measurements",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:f6e470f7485c9f994c7732ed2c6ad8b39e096a3b6c2b484424d17cba81799267 chars:32"
+     }
+    ],
+    "geometric_area": {
+     "status": "present",
+     "as_reported": "0.8 × 1.6 cm2",
+     "text_value": "0.8 × 1.6 cm2"
+    },
+    "substrate": "carbon paper (AvCarb GDS3250, Fuel Cell Store), airbrushed catalyst ink"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/electrode/ni_foam",
+   "label": "Electrode",
+   "props": {
+    "name": "nickel foam anode (counter electrode)",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10, CO2RR measurements",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:b8a569d986be8f24e0d32cab12b417dcb3fa88d0bed9b896b3052cae7e41bcff chars:23"
+     }
+    ],
+    "substrate": "nickel foam"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/refel/agagcl",
+   "label": "ReferenceElectrode",
+   "props": {
+    "name": "Ag/AgCl (3 M KCl)",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10, CO2RR measurements",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:af67a58edbe22bdddb56f15f199c218f994e00d01388d7bc9edb78919d61fa2e chars:36"
+     }
+    ],
+    "filling": "3 M KCl",
+    "reference_type": "ag_agcl"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/cell/flow",
+   "label": "ElectrochemicalCell",
+   "props": {
+    "name": "flow cell electrolyzer",
+    "cell_kind": "flow_cell",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10, CO2RR measurements",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:dbd3ef0745651bee5e5d41be0ced7a7f045e9d06fee68e2153aa6fcd5f5514df chars:34"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 10, CO2RR measurements",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:e37fc110bd7e3ec9d9250489aaa3a6aa263251eaf1b6397e5bef3bd5200fbb8f chars:10"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 10, CO2RR measurements",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:7171c563ee480334391b6f818bb3a7cb021cbf637915ebc7db90cfeb146926a1 chars:26"
+     }
+    ],
+    "separator": "anion exchange membrane",
+    "settings": {
+     "electrolyte_flow_rate": {
+      "status": "present",
+      "as_reported": "1.1 mL min−1",
+      "unit": "mL/min",
+      "value": 1.1
+     },
+     "layout": {
+      "status": "present",
+      "text_value": "two electrolyte chambers separated by an anion exchange membrane, and a gas chamber; gas and electrolyte flowing"
+     },
+     "potentiostat": {
+      "status": "present",
+      "text_value": "Corrtest CS350H"
+     }
+    }
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/electrolyte/koh_1m",
+   "label": "Electrolyte",
+   "props": {
+    "name": "1 M KOH",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 9",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:d31ab31532ffe2fa016d730fa4349ca282bd1fa0858ddde768a1429484818171 chars:33"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 6, Fig. 3 caption",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:b1e4435699f633e7363046f44c32a8fd48253da831af118f25b5100d9c88cc22 chars:36"
+     }
+    ],
+    "pH": {
+     "status": "not_reported",
+     "missing_reason": "not_stated_in_source"
+    }
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/feed/co2_5pct",
+   "label": "Feed",
+   "props": {
+    "name": "5% v/v CO2 in N2 (40 sccm total)",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10, CO2RR measurements",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:47a18703c1c3b35575f579eae17c7afd11e2a0e97578a589c170105fbb41e61c chars:37"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 10, CO2RR measurements",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:867032ce10ea7a5812f5edce34396f39c755526aa37058f09eaaf6e8c2110b52 chars:29"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/var/fe",
+   "label": "Variable",
+   "props": {
+    "name": "Faradaic efficiency",
+    "definition": "FE = nxF/Q × 100 %",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10, CO2RR measurements",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:4aef58300a1a193db22f3e36f2167add7b04d95966f45cda69418906e021a84e chars:31"
+     }
+    ],
+    "quantity_kind": "faradaic_efficiency",
+    "scale": "quantitative",
+    "unit": "%"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/var/tafel",
+   "label": "Variable",
+   "props": {
+    "name": "Tafel slope",
+    "definition": "dE/dlog(j) of the partial current density of a product",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:06b4522a1c655118fd66fc2208e233d2a44b48addba095c0fe352ddb477aea91 chars:25"
+     }
+    ],
+    "quantity_kind": "tafel_slope",
+    "scale": "quantitative",
+    "unit": "mV/dec"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/var/ibd",
+   "label": "Variable",
+   "props": {
+    "name": "Cu0/Cu1+ interface boundary density",
+    "definition": "length of Cu0/Cu1+ interface boundaries in random HRTEM images normalized to the sample area",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:7d3c2338542dbbf8527982f206379a67f7fe184b03deb8d811e2def5b0f1db22 chars:40"
+     }
+    ],
+    "quantity_kind": "interface_boundary_density",
+    "scale": "quantitative",
+    "unit": "μm-1"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/var/co_strip_peak",
+   "label": "Variable",
+   "props": {
+    "name": "CO stripping anodic peak potential",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:222093e81400407a4581ec1fa9caa007786cadbf8aee580497ffa661f86e8301 chars:32"
+     }
+    ],
+    "quantity_kind": "electrode_potential",
+    "scale": "quantitative",
+    "unit": "V vs RHE"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/var/particle_size",
+   "label": "Variable",
+   "props": {
+    "name": "particle size (TEM)",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:e70cb64e8a267974e9aba31af761110fb69e452fdccbe302b41356e6aeb431e9 chars:33"
+     }
+    ],
+    "quantity_kind": "particle_size",
+    "scale": "quantitative",
+    "unit": "nm"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/var/dg",
+   "label": "Variable",
+   "props": {
+    "name": "Gibbs free energy change (DFT, CHE)",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 7",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:45909cf1d8b670b93bdea2c28f27cedf67cb2e49438acdcaf1e9144e5b8f5435 chars:25"
+     }
+    ],
+    "quantity_kind": "reaction_free_energy",
+    "scale": "quantitative",
+    "unit": "eV"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/var/bader",
+   "label": "Variable",
+   "props": {
+    "name": "Bader charge gained by adsorbed *CO",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 9",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:a4d1812eda7769d80ff05d9c4cd6f8022a83fa8bfe7ddb294f97898f709a03dd chars:31"
+     }
+    ],
+    "quantity_kind": "charge_transfer",
+    "scale": "quantitative",
+    "unit": "e"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/var/raman_shift",
+   "label": "Variable",
+   "props": {
+    "name": "Raman shift of a band",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:416ae2da26d62e3f15e39b1999a86e42561d080b41239e56f439ca2fbc87cad7 chars:24"
+     }
+    ],
+    "quantity_kind": "wavenumber",
+    "scale": "quantitative",
+    "unit": "cm-1"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/test/hb_5pct_peak",
+   "label": "CatalyticTest",
+   "props": {
+    "name": "HB Cu, 5% CO2 feed, -0.71 V vs RHE (peak C2+ FE)",
+    "catalysis_mode": "heterogeneous",
+    "control_mode": "not_reported",
+    "current_normalization": "geometric_area",
+    "driving_forces": [
+     "electro"
+    ],
+    "electrode_potential": {
+     "status": "present",
+     "as_reported": "−0.71 V vs. RHE",
+     "note": "measured vs Ag/AgCl and converted by the authors to RHE without iR correction",
+     "unit": "V vs RHE",
+     "value": -0.71
+    },
+    "evidence": [
+     {
+      "id": "e_fe",
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:d0b4b61915494bd8806d97ea537d7a0ab2cde91fc8bee1159f95f2c7e739f718 chars:46"
+     },
+     {
+      "id": "e_j",
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:02dd2692351d89209b812edc350d81b001790b98bb56d9cdac2da517f70bb8aa chars:40"
+     },
+     {
+      "id": "e_sd",
+      "kind": "text",
+      "locator": "p. 4, Fig. 2 caption",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:fdbf1d144c6e3e2fa36bd299e213ac3c405fe97e738a5580c2d74a603fe673fe chars:44"
+     },
+     {
+      "id": "e_ir",
+      "kind": "text",
+      "locator": "p. 4, Fig. 2 caption",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:3b4ae434fc5fd8faf59c8ef4a1d929108c4239ea7fd33056938a20369228ca2d chars:33"
+     },
+     {
+      "id": "e_flow",
+      "kind": "text",
+      "locator": "p. 10, CO2RR measurements",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:0a3d8deee83b93c6421d8d8508a0188062f4fba7bf8a27c9087bdbf2f55e48f2 chars:25"
+     }
+    ],
+    "experiment_kind": "physical",
+    "faradaic_efficiency": [
+     {
+      "id": "fe_c2plus",
+      "status": "present",
+      "as_reported": "(51.9 ± 2.8) %",
+      "evidence_ids": [
+       "e_fe",
+       "e_sd"
+      ],
+      "note": "error bars: standard deviation of at least three separate measurements",
+      "target": "ex:pub/s41467-024-54590-7/lump/c2plus",
+      "uncertainty": 2.8,
+      "uncertainty_kind": "standard_deviation",
+      "unit": "%",
+      "value": 51.9
+     }
+    ],
+    "flow_rate": {
+     "status": "present",
+     "as_reported": "40 sccm",
+     "definition": "overall gas flow rate",
+     "unit": "sccm",
+     "value": 40
+    },
+    "interpretations": [
+     "system_performance"
+    ],
+    "ir_compensation": "not_applied",
+    "partial_current_density": [
+     {
+      "id": "j_c2plus",
+      "status": "present",
+      "as_reported": "(34.5 ± 6.4) mA·cm−2",
+      "basis": "geometric area of the GDE",
+      "evidence_ids": [
+       "e_j",
+       "e_sd"
+      ],
+      "target": "ex:pub/s41467-024-54590-7/lump/c2plus",
+      "uncertainty": 6.4,
+      "uncertainty_kind": "standard_deviation",
+      "unit": "mA/cm2",
+      "value": 34.5
+     }
+    ],
+    "reference_scale": "rhe",
+    "temperature": {
+     "status": "not_reported",
+     "missing_reason": "not_stated_in_source"
+    },
+    "test_kind": "activity"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/test/mb_5pct_peak",
+   "label": "CatalyticTest",
+   "props": {
+    "name": "MB Cu, 5% CO2 feed, potential of maximum C2+ FE",
+    "catalysis_mode": "heterogeneous",
+    "control_mode": "not_reported",
+    "current_normalization": "geometric_area",
+    "driving_forces": [
+     "electro"
+    ],
+    "electrode_potential": {
+     "status": "not_reported",
+     "missing_reason": "not_curated",
+     "note": "the potential of the maximum is shown only in Fig. 2h/2j; the figure was not digitized"
+    },
+    "evidence": [
+     {
+      "id": "e_fe",
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:62b01f9d93b07e970c3a4d4be8039726127389920e48a597cf43f00151e1d62a chars:45"
+     },
+     {
+      "id": "e_sd",
+      "kind": "text",
+      "locator": "p. 4, Fig. 2 caption",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:fdbf1d144c6e3e2fa36bd299e213ac3c405fe97e738a5580c2d74a603fe673fe chars:44"
+     },
+     {
+      "id": "e_ir",
+      "kind": "text",
+      "locator": "p. 4, Fig. 2 caption",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:3b4ae434fc5fd8faf59c8ef4a1d929108c4239ea7fd33056938a20369228ca2d chars:33"
+     },
+     {
+      "id": "e_flow",
+      "kind": "text",
+      "locator": "p. 10, CO2RR measurements",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:0a3d8deee83b93c6421d8d8508a0188062f4fba7bf8a27c9087bdbf2f55e48f2 chars:25"
+     }
+    ],
+    "experiment_kind": "physical",
+    "faradaic_efficiency": [
+     {
+      "id": "fe_c2plus",
+      "status": "present",
+      "as_reported": "(32.6 ± 4.2) %",
+      "evidence_ids": [
+       "e_fe",
+       "e_sd"
+      ],
+      "note": "maximum FE for C2+ at 5% CO2; error bars: standard deviation of at least three separate measurements",
+      "target": "ex:pub/s41467-024-54590-7/lump/c2plus",
+      "uncertainty": 4.2,
+      "uncertainty_kind": "standard_deviation",
+      "unit": "%",
+      "value": 32.6
+     }
+    ],
+    "flow_rate": {
+     "status": "present",
+     "as_reported": "40 sccm",
+     "definition": "overall gas flow rate",
+     "unit": "sccm",
+     "value": 40
+    },
+    "interpretations": [
+     "system_performance"
+    ],
+    "ir_compensation": "not_applied",
+    "reference_scale": "rhe",
+    "temperature": {
+     "status": "not_reported",
+     "missing_reason": "not_stated_in_source"
+    },
+    "test_kind": "activity"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/test/lb_5pct_peak",
+   "label": "CatalyticTest",
+   "props": {
+    "name": "LB Cu, 5% CO2 feed, potential of maximum C2+ FE",
+    "catalysis_mode": "heterogeneous",
+    "control_mode": "not_reported",
+    "current_normalization": "geometric_area",
+    "driving_forces": [
+     "electro"
+    ],
+    "electrode_potential": {
+     "status": "not_reported",
+     "missing_reason": "not_curated",
+     "note": "the potential of the maximum is shown only in Fig. 2h/2j; the figure was not digitized"
+    },
+    "evidence": [
+     {
+      "id": "e_fe",
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:62b01f9d93b07e970c3a4d4be8039726127389920e48a597cf43f00151e1d62a chars:45"
+     },
+     {
+      "id": "e_sd",
+      "kind": "text",
+      "locator": "p. 4, Fig. 2 caption",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:fdbf1d144c6e3e2fa36bd299e213ac3c405fe97e738a5580c2d74a603fe673fe chars:44"
+     },
+     {
+      "id": "e_ir",
+      "kind": "text",
+      "locator": "p. 4, Fig. 2 caption",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:3b4ae434fc5fd8faf59c8ef4a1d929108c4239ea7fd33056938a20369228ca2d chars:33"
+     },
+     {
+      "id": "e_flow",
+      "kind": "text",
+      "locator": "p. 10, CO2RR measurements",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:0a3d8deee83b93c6421d8d8508a0188062f4fba7bf8a27c9087bdbf2f55e48f2 chars:25"
+     }
+    ],
+    "experiment_kind": "physical",
+    "faradaic_efficiency": [
+     {
+      "id": "fe_c2plus",
+      "status": "present",
+      "as_reported": "(25.2 ± 3.5) %",
+      "evidence_ids": [
+       "e_fe",
+       "e_sd"
+      ],
+      "note": "maximum FE for C2+ at 5% CO2; error bars: standard deviation of at least three separate measurements",
+      "target": "ex:pub/s41467-024-54590-7/lump/c2plus",
+      "uncertainty": 3.5,
+      "uncertainty_kind": "standard_deviation",
+      "unit": "%",
+      "value": 25.2
+     }
+    ],
+    "flow_rate": {
+     "status": "present",
+     "as_reported": "40 sccm",
+     "definition": "overall gas flow rate",
+     "unit": "sccm",
+     "value": 40
+    },
+    "interpretations": [
+     "system_performance"
+    ],
+    "ir_compensation": "not_applied",
+    "reference_scale": "rhe",
+    "temperature": {
+     "status": "not_reported",
+     "missing_reason": "not_stated_in_source"
+    },
+    "test_kind": "activity"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/test/hb_5pct_stability",
+   "label": "CatalyticTest",
+   "props": {
+    "name": "HB Cu, 5% CO2 feed, -0.71 V vs RHE, 28.5 h stability",
+    "catalysis_mode": "heterogeneous",
+    "control_mode": "potentiostatic",
+    "current_normalization": "not_reported",
+    "driving_forces": [
+     "electro"
+    ],
+    "duration": {
+     "status": "present",
+     "as_reported": "28.5 hours",
+     "unit": "h",
+     "value": 28.5
+    },
+    "electrode_potential": {
+     "status": "present",
+     "as_reported": "−0.71 V vs. RHE",
+     "unit": "V vs RHE",
+     "value": -0.71
+    },
+    "evidence": [
+     {
+      "id": "e_dur",
+      "kind": "text",
+      "locator": "p. 9",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:931ad70d97d6564fbbcb7d137dd4e9a90eca8bd208521eab2f1c9b991d36963d chars:18"
+     },
+     {
+      "id": "e_pot",
+      "kind": "text",
+      "locator": "p. 9",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:cd468c3cc8e739aa90806c20d8d5acc21765faf7b4b856be0914fc3c5f35736e chars:26"
+     },
+     {
+      "id": "e_j",
+      "kind": "text",
+      "locator": "p. 9",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:ac6d506a3befa8df01ea312ab612e48edf3f750fe44528f8cdc4adc6683a1902 chars:19"
+     },
+     {
+      "id": "e_fe",
+      "kind": "text",
+      "locator": "p. 9",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:bf90fe69335c4f91b32641b27db9345d92975b824165a3544d52d136f5c409cc chars:17"
+     },
+     {
+      "id": "e_ir",
+      "kind": "text",
+      "locator": "p. 8, Fig. 5 caption",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:3b4ae434fc5fd8faf59c8ef4a1d929108c4239ea7fd33056938a20369228ca2d chars:33"
+     },
+     {
+      "id": "e_flow",
+      "kind": "text",
+      "locator": "p. 10, CO2RR measurements",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:0a3d8deee83b93c6421d8d8508a0188062f4fba7bf8a27c9087bdbf2f55e48f2 chars:25"
+     }
+    ],
+    "experiment_kind": "physical",
+    "faradaic_efficiency": [
+     {
+      "id": "fe_c2plus",
+      "status": "present",
+      "as_reported": "(49 ± 3) %",
+      "evidence_ids": [
+       "e_fe"
+      ],
+      "note": "FE stable at this value over the 28.5 h period",
+      "target": "ex:pub/s41467-024-54590-7/lump/c2plus",
+      "uncertainty": 3,
+      "uncertainty_kind": "plus_minus_unspecified",
+      "unit": "%",
+      "value": 49
+     }
+    ],
+    "flow_rate": {
+     "status": "present",
+     "as_reported": "40 sccm",
+     "definition": "overall gas flow rate",
+     "unit": "sccm",
+     "value": 40
+    },
+    "interpretations": [
+     "performance_stability"
+    ],
+    "ir_compensation": "not_applied",
+    "partial_current_density": [
+     {
+      "id": "j_c2plus",
+      "status": "present",
+      "as_reported": "(35 ± 5) mA cm−2",
+      "evidence_ids": [
+       "e_j"
+      ],
+      "note": "remained stable at this value over the 28.5 h period",
+      "target": "ex:pub/s41467-024-54590-7/lump/c2plus",
+      "uncertainty": 5,
+      "uncertainty_kind": "plus_minus_unspecified",
+      "unit": "mA/cm2",
+      "value": 35
+     }
+    ],
+    "reference_scale": "rhe",
+    "temperature": {
+     "status": "not_reported",
+     "missing_reason": "not_stated_in_source"
+    },
+    "test_kind": "stability"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/ts/stability",
+   "label": "TimeSeries",
+   "props": {
+    "name": "Fig. 5f stability trace (current density and FE per product vs time)",
+    "availability": "available",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 8, Fig. 5 caption",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:25e633820d764c59450767572ba1da0c42a5196c8af0cabceb2ff81d7dd21756 chars:49"
+     }
+    ],
+    "variable": "current density and Faradaic efficiency of C2+, C2H4, C1 and H2 over time"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/char/hrtem_hb",
+   "label": "Characterization",
+   "props": {
+    "name": "HRTEM interface boundary statistics, HB Cu (before CO2RR)",
+    "evidence": [
+     {
+      "id": "e_ibd",
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:f0c3417c80cac17076187066255d3ed6b195cc231a27e4cbc4a992461c360bca chars:28"
+     }
+    ],
+    "observation_mode": "ex_situ",
+    "result_values": [
+     {
+      "id": "ibd",
+      "status": "present",
+      "as_reported": "22.67 μm−1",
+      "definition": "Cu0/Cu1+ interface boundary length per area",
+      "evidence_ids": [
+       "e_ibd"
+      ],
+      "unit": "μm-1",
+      "value": 22.67,
+      "variable": "ex:pub/s41467-024-54590-7/var/ibd"
+     }
+    ],
+    "sampling": "local_region",
+    "technique": "high-resolution transmission electron microscopy (HRTEM, JEOL JEM-2800, 200 kV), random sampling of images"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/char/hrtem_mb",
+   "label": "Characterization",
+   "props": {
+    "name": "HRTEM interface boundary statistics, MB Cu (before CO2RR)",
+    "evidence": [
+     {
+      "id": "e_ibd",
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:a535e81a343f7ca47bb38b745388d9e3b277c977181c16bc65f66133a277e5a0 chars:18"
+     }
+    ],
+    "observation_mode": "ex_situ",
+    "result_values": [
+     {
+      "id": "ibd",
+      "status": "present",
+      "as_reported": "14.92 μm−1",
+      "definition": "Cu0/Cu1+ interface boundary length per area",
+      "evidence_ids": [
+       "e_ibd"
+      ],
+      "unit": "μm-1",
+      "value": 14.92,
+      "variable": "ex:pub/s41467-024-54590-7/var/ibd"
+     }
+    ],
+    "sampling": "local_region",
+    "technique": "high-resolution transmission electron microscopy (HRTEM), random sampling of images"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/char/hrtem_lb",
+   "label": "Characterization",
+   "props": {
+    "name": "HRTEM interface boundary statistics, LB Cu (before CO2RR)",
+    "evidence": [
+     {
+      "id": "e_ibd",
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:c4bdc1ac2a5f90a72838f554c127fb0903a8f7bcde893dd7e05c0ac4e66ae129 chars:15"
+     }
+    ],
+    "observation_mode": "ex_situ",
+    "result_values": [
+     {
+      "id": "ibd",
+      "status": "present",
+      "as_reported": "0.94 μm−1",
+      "definition": "Cu0/Cu1+ interface boundary length per area",
+      "evidence_ids": [
+       "e_ibd"
+      ],
+      "unit": "μm-1",
+      "value": 0.94,
+      "variable": "ex:pub/s41467-024-54590-7/var/ibd"
+     }
+    ],
+    "sampling": "local_region",
+    "technique": "high-resolution transmission electron microscopy (HRTEM), random sampling of images"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/char/costrip_hb",
+   "label": "Characterization",
+   "props": {
+    "name": "CO stripping voltammetry, HB Cu",
+    "evidence": [
+     {
+      "id": "e_peak",
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:321429866028b8b7c622f1b6837329e21972f5b8df410ae83299e258d1dacae2 chars:39"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 10, CO stripping",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:48c184004bddad31739f9645a9a8cd8df02cfc6e2040ca22a044c3e4980a3f53 chars:33"
+     }
+    ],
+    "result_values": [
+     {
+      "id": "peak",
+      "status": "present",
+      "as_reported": "~1.030 V vs. RHE",
+      "definition": "anodic CO electrooxidation peak",
+      "evidence_ids": [
+       "e_peak"
+      ],
+      "qualifier": "approximate",
+      "unit": "V vs RHE",
+      "value": 1.03,
+      "variable": "ex:pub/s41467-024-54590-7/var/co_strip_peak"
+     }
+    ],
+    "technique": "CO stripping voltammetry (CV at 20 mV/s after CO monolayer adsorption at ~0 V vs RHE)"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/char/costrip_mb",
+   "label": "Characterization",
+   "props": {
+    "name": "CO stripping voltammetry, MB Cu",
+    "evidence": [
+     {
+      "id": "e_peak",
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:659dc383164eb7a6488e878a90600087546619eaa00bf240c20e63dd84f1b4d3 chars:29"
+     }
+    ],
+    "result_values": [
+     {
+      "id": "peak",
+      "status": "present",
+      "as_reported": "~1.055 V vs. RHE",
+      "definition": "anodic CO electrooxidation peak",
+      "evidence_ids": [
+       "e_peak"
+      ],
+      "qualifier": "approximate",
+      "unit": "V vs RHE",
+      "value": 1.055,
+      "variable": "ex:pub/s41467-024-54590-7/var/co_strip_peak"
+     }
+    ],
+    "technique": "CO stripping voltammetry (CV at 20 mV/s after CO monolayer adsorption at ~0 V vs RHE)"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/char/costrip_lb",
+   "label": "Characterization",
+   "props": {
+    "name": "CO stripping voltammetry, LB Cu",
+    "evidence": [
+     {
+      "id": "e_peak",
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:adff8f7a8b22ca5362285d16005a269af6e068c68d8d5c946d3da54adda53820 chars:22"
+     }
+    ],
+    "result_values": [
+     {
+      "id": "peak",
+      "status": "present",
+      "as_reported": "~1.065 V vs. RHE",
+      "definition": "anodic CO electrooxidation peak",
+      "evidence_ids": [
+       "e_peak"
+      ],
+      "qualifier": "approximate",
+      "unit": "V vs RHE",
+      "value": 1.065,
+      "variable": "ex:pub/s41467-024-54590-7/var/co_strip_peak"
+     }
+    ],
+    "technique": "CO stripping voltammetry (CV at 20 mV/s after CO monolayer adsorption at ~0 V vs RHE)"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/char/tem_size",
+   "label": "Characterization",
+   "props": {
+    "name": "TEM particle size of the Cu-based catalysts",
+    "evidence": [
+     {
+      "id": "e_size",
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:e70cb64e8a267974e9aba31af761110fb69e452fdccbe302b41356e6aeb431e9 chars:33"
+     }
+    ],
+    "observation_mode": "ex_situ",
+    "result_values": [
+     {
+      "id": "size_range",
+      "status": "present",
+      "as_reported": "approximately 70 to 130 nm",
+      "definition": "range of particle sizes over the catalysts; slight increase with longer annealing",
+      "evidence_ids": [
+       "e_size"
+      ],
+      "lower": 70,
+      "qualifier": "approximate",
+      "unit": "nm",
+      "upper": 130,
+      "variable": "ex:pub/s41467-024-54590-7/var/particle_size"
+     }
+    ],
+    "technique": "transmission electron microscopy (TEM)"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/char/xrd",
+   "label": "Characterization",
+   "props": {
+    "name": "XRD of the Cu-based catalysts",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:7e41ab8b7cba2dd137fc6fe6e9846d21eeca7a96cba29b807ffc9b7610a00f7e chars:24"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:530974e0777fbc26da57f35983572f94cc9248602e5ef52ebc9c5ceee9423f56 chars:43"
+     }
+    ],
+    "information_depth": "bulk",
+    "observation_mode": "ex_situ",
+    "sampling": "ensemble",
+    "technique": "X-ray diffraction (XRD)"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/char/raman_hb",
+   "label": "Characterization",
+   "props": {
+    "name": "Operando Raman of HB Cu under pure and 5% CO2",
+    "conditions": {
+     "laser_wavelength": {
+      "status": "present",
+      "unit": "nm",
+      "value": 633
+     },
+     "potentials": {
+      "status": "present",
+      "text_value": "stepped potentials from −0.11 to −1.51 V vs. RHE in 1 M KOH"
+     }
+    },
+    "evidence": [
+     {
+      "id": "e_co",
+      "kind": "text",
+      "locator": "p. 6",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:934e378cc869faa00c999c3f41b02fa142b4c372da5b678d542fbb18c57e7d4a chars:29"
+     },
+     {
+      "id": "e_co2",
+      "kind": "text",
+      "locator": "p. 6",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:f72a5cb361c1e106c5634aac5dc63f89fc7144ba85311e0f9f1e08767eb141fb chars:27"
+     },
+     {
+      "id": "e_cu2o",
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:c5fc393926f4bd90174ea21381d3787afcfe66cc7704eb3b6ce431e6b170b31e chars:13"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 11, Operando Raman experiments",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:483c01aaa447b7346e8198bef620160eaece4a219bc858bed36d8b902b99ad2b chars:36"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 11, Operando Raman experiments",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:9de89ad4a169eebf7eca69bcd725e001c350d1a59db2d1403d26f554d5147415 chars:27"
+     }
+    ],
+    "observation_mode": "operando",
+    "result_values": [
+     {
+      "id": "band_co",
+      "status": "present",
+      "as_reported": "approximately 2090 cm−1",
+      "definition": "band the source attributes to the *C≡O stretch",
+      "evidence_ids": [
+       "e_co"
+      ],
+      "qualifier": "approximate",
+      "unit": "cm-1",
+      "value": 2090,
+      "variable": "ex:pub/s41467-024-54590-7/var/raman_shift"
+     },
+     {
+      "id": "band_co2_1292",
+      "status": "present",
+      "as_reported": "1292 cm−1",
+      "definition": "band the source attributes to asymmetric stretching of *CO2− (lower)",
+      "evidence_ids": [
+       "e_co2"
+      ],
+      "unit": "cm-1",
+      "value": 1292,
+      "variable": "ex:pub/s41467-024-54590-7/var/raman_shift"
+     },
+     {
+      "id": "band_co2_1590",
+      "status": "present",
+      "as_reported": "1590 cm−1",
+      "definition": "band the source attributes to asymmetric stretching of *CO2− (upper)",
+      "evidence_ids": [
+       "e_co2"
+      ],
+      "unit": "cm-1",
+      "value": 1590,
+      "variable": "ex:pub/s41467-024-54590-7/var/raman_shift"
+     },
+     {
+      "id": "band_cu2o_524",
+      "status": "present",
+      "as_reported": "524 cm−1",
+      "definition": "peak the source identifies as characteristic of Cu2O (with bands at 140-290 cm−1)",
+      "evidence_ids": [
+       "e_cu2o"
+      ],
+      "unit": "cm-1",
+      "value": 524,
+      "variable": "ex:pub/s41467-024-54590-7/var/raman_shift"
+     }
+    ],
+    "technique": "operando Raman spectroscopy (confocal, Renishaw inVia-Reflex, 633 nm laser)"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/analysis/tafel_hb",
+   "label": "Analysis",
+   "props": {
+    "name": "Tafel analysis of HB Cu partial current densities across CO2 feed purities",
+    "analysis_kind": "other",
+    "evidence": [
+     {
+      "id": "e_h2",
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:f7e64dca0577a6100f5c50ab1df9fe3d6b92a3cecf2532e99a0cc0a2e0f769c5 chars:23"
+     },
+     {
+      "id": "e_co",
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:a01fc4de488ca228dab7be716309591febefe61b5fa405534851fac947469dd5 chars:23"
+     },
+     {
+      "id": "e_range",
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:a858d9dd0bccbbe788674e058418018c99bea24957cdc0ee39878e5e3661c7f3 chars:31"
+     },
+     {
+      "id": "e_c2h4_hi",
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:a5f5c8e2c35d815d4f01f3c4fcaf6b86362cdf85d176805393bcb1d0ee2db23e chars:22"
+     },
+     {
+      "id": "e_c2h4_lo",
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:29e9d97a08b4e203d5b95b09e45bf2aad27aba295acd47243fa890d2fc6bc682 chars:21"
+     },
+     {
+      "id": "e_fig_197",
+      "kind": "figure",
+      "locator": "p. 6, Fig. 3c",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:bfb872b926d61b3fa7d8e01b4d6c9282de60560276b5744d1a4aaf47bca3ab76 chars:10"
+     },
+     {
+      "id": "e_fig_100",
+      "kind": "figure",
+      "locator": "p. 6, Fig. 3c",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:20d19949d002250347d74fb9309fd9fc1152ee5d40d21ea6f5d3f17894676391 chars:10"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 6, Fig. 3 caption",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:b1e4435699f633e7363046f44c32a8fd48253da831af118f25b5100d9c88cc22 chars:36"
+     }
+    ],
+    "method": "Tafel plots of log(j) of H2, CO and C2H4 partial current densities vs potential (V vs RHE), no iR correction; transfer coefficient alpha = 2.303RT/F dlog(j)/dE",
+    "result_values": [
+     {
+      "id": "h2_first",
+      "status": "present",
+      "as_reported": "251 mV dec−1",
+      "definition": "H2 Tafel slope at the high-purity end of the series (slopes decrease as CO2 feed purity decreases)",
+      "evidence_ids": [
+       "e_h2"
+      ],
+      "target": "ex:pub/s41467-024-54590-7/species/h2",
+      "unit": "mV/dec",
+      "value": 251,
+      "variable": "ex:pub/s41467-024-54590-7/var/tafel"
+     },
+     {
+      "id": "h2_last",
+      "status": "present",
+      "as_reported": "93 mV dec−1",
+      "definition": "H2 Tafel slope at the low-purity end of the series",
+      "evidence_ids": [
+       "e_h2"
+      ],
+      "target": "ex:pub/s41467-024-54590-7/species/h2",
+      "unit": "mV/dec",
+      "value": 93,
+      "variable": "ex:pub/s41467-024-54590-7/var/tafel"
+     },
+     {
+      "id": "co_pure",
+      "status": "present",
+      "as_reported": "112 mV dec−1",
+      "definition": "CO Tafel slope, pure CO2 feed",
+      "evidence_ids": [
+       "e_co",
+       "e_range"
+      ],
+      "target": "ex:pub/s41467-024-54590-7/species/co",
+      "unit": "mV/dec",
+      "value": 112,
+      "variable": "ex:pub/s41467-024-54590-7/var/tafel"
+     },
+     {
+      "id": "co_2p5",
+      "status": "present",
+      "as_reported": "39 mV dec−1",
+      "definition": "CO Tafel slope, 2.5% CO2 feed",
+      "evidence_ids": [
+       "e_co",
+       "e_range"
+      ],
+      "target": "ex:pub/s41467-024-54590-7/species/co",
+      "unit": "mV/dec",
+      "value": 39,
+      "variable": "ex:pub/s41467-024-54590-7/var/tafel"
+     },
+     {
+      "id": "c2h4_saturated",
+      "status": "not_reported",
+      "definition": "C2H4 Tafel slope under fully saturated (pure) CO2",
+      "evidence_ids": [
+       "e_c2h4_hi",
+       "e_fig_197"
+      ],
+      "missing_reason": "ambiguous_in_source",
+      "note": "text: approximately 192 mV dec−1; Fig. 3c label: 197 mV dec-1",
+      "target": "ex:pub/s41467-024-54590-7/species/c2h4",
+      "variable": "ex:pub/s41467-024-54590-7/var/tafel"
+     },
+     {
+      "id": "c2h4_dilute",
+      "status": "not_reported",
+      "definition": "C2H4 Tafel slope at decreased CO2 purity",
+      "evidence_ids": [
+       "e_c2h4_lo",
+       "e_fig_100"
+      ],
+      "missing_reason": "ambiguous_in_source",
+      "note": "text: 85 mV dec−1; Fig. 3c label: 100 mV dec-1",
+      "target": "ex:pub/s41467-024-54590-7/species/c2h4",
+      "variable": "ex:pub/s41467-024-54590-7/var/tafel"
+     }
+    ],
+    "temperature": {
+     "status": "present",
+     "as_reported": "25 °C",
+     "unit": "°C",
+     "value": 25
+    }
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/analysis/tafel_mb",
+   "label": "Analysis",
+   "props": {
+    "name": "Tafel analysis of MB Cu, pure vs 5% CO2 (Supplementary Fig. 40)",
+    "analysis_kind": "other",
+    "evidence": [
+     {
+      "id": "e_co",
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:ffb7e4be8cf808f81c1be646f85291d15abee01fda2b94d0af0f29a52c46b534 chars:47"
+     },
+     {
+      "id": "e_c2h4",
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:5b63ed4a8d14b8ce35155327ef33a045a356928f457a2ba767424e10184b7689 chars:47"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:bccc8eaaea9b9fae2e54eafc7e3856599829575d2c87123f2ca24c104ca16b13 chars:39"
+     }
+    ],
+    "method": "Tafel slopes of CO and C2H4 partial current densities",
+    "result_values": [
+     {
+      "id": "co_pure",
+      "status": "present",
+      "as_reported": "133 mV dec−1",
+      "definition": "CO Tafel slope, pure CO2 feed",
+      "evidence_ids": [
+       "e_co"
+      ],
+      "target": "ex:pub/s41467-024-54590-7/species/co",
+      "unit": "mV/dec",
+      "value": 133,
+      "variable": "ex:pub/s41467-024-54590-7/var/tafel"
+     },
+     {
+      "id": "co_5",
+      "status": "present",
+      "as_reported": "107 mV dec−1",
+      "definition": "CO Tafel slope, 5% CO2 feed",
+      "evidence_ids": [
+       "e_co"
+      ],
+      "target": "ex:pub/s41467-024-54590-7/species/co",
+      "unit": "mV/dec",
+      "value": 107,
+      "variable": "ex:pub/s41467-024-54590-7/var/tafel"
+     },
+     {
+      "id": "c2h4_pure",
+      "status": "present",
+      "as_reported": "146 mV dec−1",
+      "definition": "C2H4 Tafel slope, pure CO2 feed",
+      "evidence_ids": [
+       "e_c2h4"
+      ],
+      "target": "ex:pub/s41467-024-54590-7/species/c2h4",
+      "unit": "mV/dec",
+      "value": 146,
+      "variable": "ex:pub/s41467-024-54590-7/var/tafel"
+     },
+     {
+      "id": "c2h4_5",
+      "status": "present",
+      "as_reported": "113 mV dec−1",
+      "definition": "C2H4 Tafel slope, 5% CO2 feed",
+      "evidence_ids": [
+       "e_c2h4"
+      ],
+      "target": "ex:pub/s41467-024-54590-7/species/c2h4",
+      "unit": "mV/dec",
+      "value": 113,
+      "variable": "ex:pub/s41467-024-54590-7/var/tafel"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/analysis/tafel_lb",
+   "label": "Analysis",
+   "props": {
+    "name": "Tafel analysis of LB Cu, pure vs 5% CO2 (Supplementary Fig. 40)",
+    "analysis_kind": "other",
+    "evidence": [
+     {
+      "id": "e_co",
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:ffb7e4be8cf808f81c1be646f85291d15abee01fda2b94d0af0f29a52c46b534 chars:47"
+     },
+     {
+      "id": "e_c2h4",
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:5b63ed4a8d14b8ce35155327ef33a045a356928f457a2ba767424e10184b7689 chars:47"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:bccc8eaaea9b9fae2e54eafc7e3856599829575d2c87123f2ca24c104ca16b13 chars:39"
+     }
+    ],
+    "method": "Tafel slopes of CO and C2H4 partial current densities",
+    "result_values": [
+     {
+      "id": "co_pure",
+      "status": "present",
+      "as_reported": "192 mV dec−1",
+      "definition": "CO Tafel slope, pure CO2 feed",
+      "evidence_ids": [
+       "e_co"
+      ],
+      "target": "ex:pub/s41467-024-54590-7/species/co",
+      "unit": "mV/dec",
+      "value": 192,
+      "variable": "ex:pub/s41467-024-54590-7/var/tafel"
+     },
+     {
+      "id": "co_5",
+      "status": "present",
+      "as_reported": "110 mV dec−1",
+      "definition": "CO Tafel slope, 5% CO2 feed",
+      "evidence_ids": [
+       "e_co"
+      ],
+      "target": "ex:pub/s41467-024-54590-7/species/co",
+      "unit": "mV/dec",
+      "value": 110,
+      "variable": "ex:pub/s41467-024-54590-7/var/tafel"
+     },
+     {
+      "id": "c2h4_pure",
+      "status": "present",
+      "as_reported": "158 mV dec−1",
+      "definition": "C2H4 Tafel slope, pure CO2 feed",
+      "evidence_ids": [
+       "e_c2h4"
+      ],
+      "target": "ex:pub/s41467-024-54590-7/species/c2h4",
+      "unit": "mV/dec",
+      "value": 158,
+      "variable": "ex:pub/s41467-024-54590-7/var/tafel"
+     },
+     {
+      "id": "c2h4_5",
+      "status": "present",
+      "as_reported": "142 mV dec−1",
+      "definition": "C2H4 Tafel slope, 5% CO2 feed",
+      "evidence_ids": [
+       "e_c2h4"
+      ],
+      "target": "ex:pub/s41467-024-54590-7/species/c2h4",
+      "unit": "mV/dec",
+      "value": 142,
+      "variable": "ex:pub/s41467-024-54590-7/var/tafel"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/software/vasp",
+   "label": "Software",
+   "props": {
+    "name": "VASP (Vienna Ab initio Simulation Package)",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10, Theoretical methods",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:04e7fd5efde470d80345d9b997713931b63796d1cc1b2164b3f778ea60f92f84 chars:31"
+     }
+    ],
+    "software_kind": "application"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/method/rpbe",
+   "label": "Method",
+   "props": {
+    "name": "RPBE (revised Perdew-Burke-Ernzerhof)",
+    "aliases": [
+     "r-PBE"
+    ],
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10, Theoretical methods",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:5a4f1e5084770751ed5b130df1372a2efad38efcdd339c500ff9c562c06baefe chars:27"
+     }
+    ],
+    "functional_class": "gga",
+    "method_kind": "exchange_correlation_functional"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/method/d3",
+   "label": "Method",
+   "props": {
+    "name": "DFT-D3",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10, Theoretical methods",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:29c7ccb333dde9169ff08cdeecb73107ad65391e1ab50f928e60e6d3771b2e40 chars:11"
+     }
+    ],
+    "method_kind": "dispersion_correction"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/sm/cu111",
+   "label": "StructureModel",
+   "props": {
+    "name": "Cu(111) surface model",
+    "composition": "Cu",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 7",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:47844e21569fae3a3b8cda3bf900e1c9cdb66257d72255555f73876a41998e6b chars:39"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:fb5386431331ddf0df33469510dbb2b3cfc1a717784c3854249d8e1a72c72d69 chars:36"
+     }
+    ],
+    "facet": "(111)",
+    "parameters": {
+     "fixed_layers": {
+      "status": "present",
+      "text_value": "bottom half of the atoms fixed"
+     }
+    },
+    "representation": "periodic_slab"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/sm/cu2o111",
+   "label": "StructureModel",
+   "props": {
+    "name": "Cu2O(111) surface model",
+    "composition": "Cu2O",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 7",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:47844e21569fae3a3b8cda3bf900e1c9cdb66257d72255555f73876a41998e6b chars:39"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:fb5386431331ddf0df33469510dbb2b3cfc1a717784c3854249d8e1a72c72d69 chars:36"
+     }
+    ],
+    "facet": "(111)",
+    "parameters": {
+     "fixed_layers": {
+      "status": "present",
+      "text_value": "bottom half of the atoms fixed"
+     }
+    },
+    "representation": "periodic_slab"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/sm/interface",
+   "label": "StructureModel",
+   "props": {
+    "name": "Cu0/Cu1+ interface boundary model (Cu(111)/Cu2O(111), symmetric low-angle tilt)",
+    "composition": "Cu(111) (44) and Cu2O(111) (12) units",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 11",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:07c14366e96679d22fb8d0622c243a705800cf44fb122912c04030ecab53bac6 chars:32"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 11",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:53eaa137d15aa4bd2897618252a3528d642a56016b545cdb1fca38690ba359e6 chars:23"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 11",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:aa65988873650cfdf39182113300d82be874b5e6a3b175437c7ed09f28920016 chars:8"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 11",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:93ca00fe86feb30333ce4486f4e9b345ccca01a3db8bcc72218c7f9c5d9ac88f chars:39"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 7",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:e3e5ce0cdf74cd67cc39dfad1aedbc9432b2c8d69cb25936af435040a144c0ac chars:26"
+     }
+    ],
+    "parameters": {
+     "fixed_layers": {
+      "status": "present",
+      "text_value": "bottom half of the atoms fixed"
+     },
+     "lattice_a": {
+      "status": "present",
+      "as_reported": "a = 16.396",
+      "note": "the source states no unit",
+      "unit": "not stated",
+      "value": 16.396
+     },
+     "lattice_b": {
+      "status": "present",
+      "as_reported": "b = 12.396",
+      "note": "the source states no unit",
+      "unit": "not stated",
+      "value": 12.396
+     },
+     "lattice_c": {
+      "status": "present",
+      "as_reported": "c = 23.581",
+      "note": "the source states no unit",
+      "unit": "not stated",
+      "value": 23.581
+     },
+     "lattice_mismatch_a": {
+      "status": "present",
+      "unit": "%",
+      "value": 8.55
+     },
+     "lattice_mismatch_b": {
+      "status": "present",
+      "unit": "%",
+      "value": 2.58
+     },
+     "supercell": {
+      "status": "present",
+      "text_value": "(6 × 5) Cu surface structure"
+     }
+    },
+    "representation": "periodic_slab"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/comp/dft",
+   "label": "Computation",
+   "props": {
+    "name": "DFT free energies of *CO adsorption and CO2RR steps on Cu(111), Cu2O(111) and the Cu0/Cu1+ interface",
+    "charge_treatment": "constant_charge",
+    "computation_kind": "electronic_structure",
+    "dispersion": {
+     "status": "present",
+     "as_reported": "DFT-D3",
+     "text_value": "D3"
+    },
+    "electrode_potential": {
+     "status": "present",
+     "as_reported": "0 V (vs. RHE)",
+     "definition": "potential of the free-energy profiles of Fig. 4b",
+     "unit": "V vs RHE",
+     "value": 0
+    },
+    "evidence": [
+     {
+      "id": "e_if_low",
+      "kind": "text",
+      "locator": "p. 7",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:69032a9d458fad99924a897bbc7684882d4081918af6d0b90b4c6c39a390a8e0 chars:18"
+     },
+     {
+      "id": "e_cu111",
+      "kind": "text",
+      "locator": "p. 7",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:11d8b763aa0f5be89f794a7dba300939ce091dbb1ded8623eeeb3e6dd20edddb chars:28"
+     },
+     {
+      "id": "e_cu2o",
+      "kind": "text",
+      "locator": "p. 7",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:fb41bdeea0e67e657d706275ba74e493e1a2eadbb17a835c70c96d899d606dfa chars:16"
+     },
+     {
+      "id": "e_if_high",
+      "kind": "text",
+      "locator": "p. 7",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:d80380a2f7122b89929a64e1145633ef54923ccb6219ff61c73bd1aeb7f1cfb9 chars:18"
+     },
+     {
+      "id": "e_cooh",
+      "kind": "text",
+      "locator": "p. 9",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:e5977f945efb077c53b9043ea4408b15e1f3eee6e15105d0db6e93e7cb18be88 chars:41"
+     },
+     {
+      "id": "e_cooh_cu",
+      "kind": "text",
+      "locator": "p. 9",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:faef21ec2c6ffdd4bbd5d2a774d723f572e47ffa9a7a02925c04209b3d400ea4 chars:21"
+     },
+     {
+      "id": "e_cc",
+      "kind": "text",
+      "locator": "p. 9",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:94d05b035461259025cd343ee256b828b0641c5959ed36523477d31789f4d374 chars:56"
+     },
+     {
+      "id": "e_bader_if",
+      "kind": "text",
+      "locator": "p. 9",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:97d95a7edea94a9ff3a4f0581d98837ab75523636af11d56f2921f0e04054628 chars:22"
+     },
+     {
+      "id": "e_bader_cu",
+      "kind": "text",
+      "locator": "p. 9",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:8f8b0d896d57849824e88f86bfbb87cddb9d8dcc63ec5005d58984ad896a2bf3 chars:22"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:13021f2a7780424d550d651426a46bc337f29ece6f7b5a6f11e3ce3728756d6f chars:13"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:a96134be08a93304197a0a932f92a829385f0b1f308f79331be413d544915531 chars:29"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:8c8b7371f8e21888604bd63b144992fa8de31fe72e258eab0c5f86ed6b9aeaa9 chars:20"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:e9c38fcac0d14f44d94c0e9c4a671c4c4bb55209170a44168dd387d2fe63a8f6 chars:22"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:6a8d0cda46a46f7793544f3405e4cf77bce438d1f96a01c2be43f251fd5e069e chars:10"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 11",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:d1153d8f21284ba88b59b4041ec2a9e6b128db5822b3dae7baa839a33cd44630 chars:21"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 7",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:8611093ac89e0b2627b5fe0dfee33628e303661f564473a5fb38aa5a05dba98d chars:53"
+     },
+     {
+      "kind": "text",
+      "locator": "p. 7",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:73e94455d143d3a4554187e506c78c5034f8430d2e42e7abcaa6442d7550338c chars:12"
+     }
+    ],
+    "level_of_theory": {
+     "status": "present",
+     "as_reported": "r-PBE",
+     "text_value": "RPBE"
+    },
+    "method": "DFT (VASP, GGA r-PBE, PAW, implicit solvation, DFT-D3) with the computational hydrogen electrode",
+    "result_values": [
+     {
+      "id": "dgads_co_if_low",
+      "status": "present",
+      "as_reported": "−0.052 eV",
+      "evidence_ids": [
+       "e_if_low"
+      ],
+      "note": "the Fig. 4a label in the text layer shows 0.052 eV without a sign",
+      "unit": "eV",
+      "unresolved_target": "adsorption free energy of *CO at the Cu0/Cu1+ interface boundary, low *CO coverage",
+      "value": -0.052,
+      "variable": "ex:pub/s41467-024-54590-7/var/dg"
+     },
+     {
+      "id": "dgads_co_cu111",
+      "status": "present",
+      "as_reported": "0.191 eV",
+      "evidence_ids": [
+       "e_cu111"
+      ],
+      "unit": "eV",
+      "unresolved_target": "adsorption free energy of *CO on Cu(111)",
+      "value": 0.191,
+      "variable": "ex:pub/s41467-024-54590-7/var/dg"
+     },
+     {
+      "id": "dgads_co_cu2o111",
+      "status": "present",
+      "as_reported": "−0.469 eV",
+      "evidence_ids": [
+       "e_cu2o"
+      ],
+      "note": "the Fig. 4a label in the text layer shows 0.469 eV without a sign",
+      "unit": "eV",
+      "unresolved_target": "adsorption free energy of *CO on Cu2O(111)",
+      "value": -0.469,
+      "variable": "ex:pub/s41467-024-54590-7/var/dg"
+     },
+     {
+      "id": "dgads_co_if_high",
+      "status": "present",
+      "as_reported": "0.113 eV",
+      "evidence_ids": [
+       "e_if_high"
+      ],
+      "unit": "eV",
+      "unresolved_target": "adsorption free energy of *CO at the Cu0/Cu1+ interface boundary, high *CO coverage",
+      "value": 0.113,
+      "variable": "ex:pub/s41467-024-54590-7/var/dg"
+     },
+     {
+      "id": "dg_cooh_if",
+      "status": "present",
+      "as_reported": "0.20 eV",
+      "evidence_ids": [
+       "e_cooh"
+      ],
+      "unit": "eV",
+      "unresolved_target": "ΔG of *COOH formation on the Cu-Cu2O interface, relative to the 0 eV state for CO2, low *CO coverage, 0 V vs RHE",
+      "value": 0.2,
+      "variable": "ex:pub/s41467-024-54590-7/var/dg"
+     },
+     {
+      "id": "dg_cooh_cu",
+      "status": "present",
+      "as_reported": "1.12 eV",
+      "evidence_ids": [
+       "e_cooh_cu"
+      ],
+      "unit": "eV",
+      "unresolved_target": "ΔG of *COOH formation on the pure Cu surface, relative to CO2",
+      "value": 1.12,
+      "variable": "ex:pub/s41467-024-54590-7/var/dg"
+     },
+     {
+      "id": "dg_cc_if",
+      "status": "present",
+      "as_reported": "0.59 eV",
+      "evidence_ids": [
+       "e_cc"
+      ],
+      "unit": "eV",
+      "unresolved_target": "ΔG for C-C coupling on the Cu-Cu2O interface",
+      "value": 0.59,
+      "variable": "ex:pub/s41467-024-54590-7/var/dg"
+     },
+     {
+      "id": "bader_if",
+      "status": "present",
+      "as_reported": "0.49 electrons",
+      "evidence_ids": [
+       "e_bader_if"
+      ],
+      "unit": "e",
+      "unresolved_target": "electrons gained by *CO adsorbed on the Cu0/Cu1+ interface",
+      "value": 0.49,
+      "variable": "ex:pub/s41467-024-54590-7/var/bader"
+     },
+     {
+      "id": "bader_cu111",
+      "status": "present",
+      "as_reported": "0.47 electrons",
+      "evidence_ids": [
+       "e_bader_cu"
+      ],
+      "unit": "e",
+      "unresolved_target": "electrons gained by *CO adsorbed on Cu(111)",
+      "value": 0.47,
+      "variable": "ex:pub/s41467-024-54590-7/var/bader"
+     }
+    ],
+    "settings": {
+     "co_coverage_high": {
+      "status": "present",
+      "text_value": "14/30 ML (represents pure CO2 feed)"
+     },
+     "co_coverage_low": {
+      "status": "present",
+      "text_value": "1/30 ML (represents 5% CO2 feed)"
+     },
+     "cutoff_energy": {
+      "status": "present",
+      "unit": "eV",
+      "value": 450
+     },
+     "force_convergence": {
+      "status": "present",
+      "unit": "eV/Å",
+      "value": 0.05
+     },
+     "kpoints": {
+      "status": "present",
+      "text_value": "2 x 2 x 1 Monkhorst-Pack"
+     },
+     "pseudopotentials": {
+      "status": "present",
+      "text_value": "PAW"
+     },
+     "solvation_model": {
+      "status": "present",
+      "text_value": "implicit solvation model available in VASP"
+     },
+     "thermochemistry": {
+      "status": "present",
+      "text_value": "ΔG = ΔE + ΔEZPE − TΔS; computational hydrogen electrode (CHE)"
+     }
+    },
+    "solvation": "implicit",
+    "spin_treatment": "not_reported",
+    "temperature": {
+     "status": "present",
+     "definition": "temperature of the entropy term",
+     "unit": "K",
+     "value": 298.15
+    }
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/site/cu0_cu1_interface",
+   "label": "ActiveSite",
+   "props": {
+    "name": "Cu0/Cu1+ interface boundary site",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, Fig. 1 caption",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:8cc180c6721cc4523f2630628d21938df65f2d8f356bb93daae607fd7d8c63ee chars:46"
+     }
+    ],
+    "proposed_composition": "boundary between Cu(111) (Cu0) and Cu2O(111) (Cu1+) facet fragments",
+    "site_kind": "interface_site"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/state/hb_asprep",
+   "label": "CatalystState",
+   "props": {
+    "name": "HB Cu as prepared (before CO2RR)",
+    "architecture": [
+     "nanoparticles"
+    ],
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:f0c3417c80cac17076187066255d3ed6b195cc231a27e4cbc4a992461c360bca chars:28"
+     }
+    ],
+    "exposed_facets": [
+     "(111)"
+    ],
+    "morphology": "dispersed nanoparticles of fragmented, closely spaced Cu(111) and Cu2O(111) facet fragments with abundant Cu0/Cu1+ interface boundaries",
+    "state_kind": "as_prepared"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/state/mb_asprep",
+   "label": "CatalystState",
+   "props": {
+    "name": "MB Cu as prepared (before CO2RR)",
+    "architecture": [
+     "nanoparticles"
+    ],
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:a535e81a343f7ca47bb38b745388d9e3b277c977181c16bc65f66133a277e5a0 chars:18"
+     }
+    ],
+    "morphology": "enlarged and dispersed facet fragments, moderately abundant Cu0/Cu1+ interface boundaries",
+    "state_kind": "as_prepared"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/state/lb_asprep",
+   "label": "CatalystState",
+   "props": {
+    "name": "LB Cu as prepared (before CO2RR)",
+    "architecture": [
+     "nanoparticles"
+    ],
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:c4bdc1ac2a5f90a72838f554c127fb0903a8f7bcde893dd7e05c0ac4e66ae129 chars:15"
+     }
+    ],
+    "morphology": "mainly uniform Cu(111) facet fragments, interfaces nearly undetectable",
+    "state_kind": "as_prepared"
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/claim/rds_shift",
+   "label": "Claim",
+   "props": {
+    "name": "RDS shifts to *COOH formation under dilute CO2 at Cu0/Cu1+ interfaces",
+    "claim_kind": "mechanism",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:fa2c15f213921b22d1b4d547639859ae96056189b7c5c5f6a6c2e4ea9df122c0 chars:25"
+     }
+    ],
+    "inference_type": "interventional",
+    "scope": "Cu-based catalysts in alkaline flow-cell CO2RR, 1 M KOH",
+    "statement": "Under a dilute (5% v/v) CO2 feed, the rate-determining step of CO formation on HB Cu, rich in Cu0/Cu1+ interface boundaries, moves from CO2 activation to *COOH formation; on catalysts with sparser interfaces, and under high-purity CO2, CO2 activation stays rate-determining."
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/claim/selectivity_vs_density",
+   "label": "Claim",
+   "props": {
+    "name": "C2+ selectivity tracks interface boundary density under dilute CO2",
+    "claim_kind": "structure_property",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:04506355b6d31f4716587b26df11fbfefcaafce4131a5d13ebd3cf1095b9960b chars:34"
+     }
+    ],
+    "inference_type": "observational",
+    "statement": "At low CO2 feed concentration the C2+ selectivity of the Cu-based catalysts rises with the Cu0/Cu1+ interface boundary density; under high-purity CO2 the correlation fades."
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/claim/ecsa_no_correlation",
+   "label": "Claim",
+   "props": {
+    "name": "ECSA does not explain C2+ selectivity",
+    "claim_kind": "finding",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:2e838833606a09dffd385f7a622d8f5abde01f4a78343f69e81013d25374143d chars:20"
+     }
+    ],
+    "inference_type": "observational",
+    "statement": "The electrochemically active surface areas of HB, MB and LB Cu differ only slightly and do not correlate with C2+ selectivity at 5% CO2."
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/claim/dft_interface",
+   "label": "Claim",
+   "props": {
+    "name": "DFT: C-C coupling favoured at the Cu0/Cu1+ interface",
+    "claim_kind": "mechanism",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 9",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:e7796648db1c87ff6c84a6f75e5d621187a0e447246e65ead12372490e97746c chars:23"
+     }
+    ],
+    "inference_type": "computational",
+    "statement": "DFT (CHE, low *CO coverage) gives a lower free-energy change for *COOH formation and for C-C coupling at the Cu-Cu2O interface than on Cu(111) or Cu2O(111), so C-C coupling is proposed to occur mainly at the interface boundary."
+   }
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/claim/density_order",
+   "label": "Claim",
+   "props": {
+    "name": "Interface boundary density HB > MB > LB",
+    "claim_kind": "finding",
+    "claim_status": "proposed",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:9944d9084a2144339619bff1c4291305a26f2d0ea402acdfe4620b41e680ccb7 chars:32"
+     }
+    ],
+    "inference_type": "observational",
+    "statement": "The Cu0/Cu1+ interface boundary density follows HB Cu > MB Cu > LB Cu, from HRTEM statistics, consistent with the negative shift of the CO stripping peak."
+   }
+  }
+ ],
+ "links": [
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/step_hb_partof",
+   "type": "PART_OF",
+   "props": {
+    "order": 1,
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:0609a4e21a3c7fa04938da2427d66a8706530c0927401e05e645b27044e04ad4 chars:31"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/step/hb_cu_calcine",
+   "target": "ex:pub/s41467-024-54590-7/prep/hb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/step_mb_partof",
+   "type": "PART_OF",
+   "props": {
+    "order": 1,
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:31fd548eddfe7f9fe46564804039ef0cb394b7759b351eb9b5705b02e685c88e chars:24"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/step/mb_cu_calcine",
+   "target": "ex:pub/s41467-024-54590-7/prep/mb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/step_lb_partof",
+   "type": "PART_OF",
+   "props": {
+    "order": 1,
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:31fd548eddfe7f9fe46564804039ef0cb394b7759b351eb9b5705b02e685c88e chars:24"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/step/lb_cu_calcine",
+   "target": "ex:pub/s41467-024-54590-7/prep/lb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/step_pure_partof",
+   "type": "PART_OF",
+   "props": {
+    "order": 1,
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:1de1ed9d3ae8e88fd355596d73ce51b2825688e5e4cbe6255566db0c7b78e77a chars:30"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/step/pure_cu_reduce",
+   "target": "ex:pub/s41467-024-54590-7/prep/pure_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/hb_formulation",
+   "type": "HAS_FORMULATION",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:acb7129a3b86ab8a0447444cea4a2432997b5c4a7157549c774bfcf1b528b49a chars:37"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/sample/hb_cu",
+   "target": "ex:pub/s41467-024-54590-7/catalyst/hb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/mb_formulation",
+   "type": "HAS_FORMULATION",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:3c88bad827a4423757a5cd21ac6877bd17db316c03bcc520503e2a17205972fa chars:52"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/sample/mb_cu",
+   "target": "ex:pub/s41467-024-54590-7/catalyst/mb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/lb_formulation",
+   "type": "HAS_FORMULATION",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:3c88bad827a4423757a5cd21ac6877bd17db316c03bcc520503e2a17205972fa chars:52"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/sample/lb_cu",
+   "target": "ex:pub/s41467-024-54590-7/catalyst/lb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/pure_formulation",
+   "type": "HAS_FORMULATION",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:8e9b1bc87bd1e72ade7cebc4d9ca478f149d646f11e8f6fc1b2ae26344c700c9 chars:50"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/sample/pure_cu",
+   "target": "ex:pub/s41467-024-54590-7/catalyst/pure_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/hb_phase_cu",
+   "type": "HAS_PHASE",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:7e41ab8b7cba2dd137fc6fe6e9846d21eeca7a96cba29b807ffc9b7610a00f7e chars:24"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/catalyst/hb_cu",
+   "target": "ex:pub/s41467-024-54590-7/material/cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/hb_phase_cu2o",
+   "type": "HAS_PHASE",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:7e41ab8b7cba2dd137fc6fe6e9846d21eeca7a96cba29b807ffc9b7610a00f7e chars:24"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/catalyst/hb_cu",
+   "target": "ex:pub/s41467-024-54590-7/material/cu2o"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/mb_phase_cu",
+   "type": "HAS_PHASE",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:7e41ab8b7cba2dd137fc6fe6e9846d21eeca7a96cba29b807ffc9b7610a00f7e chars:24"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/catalyst/mb_cu",
+   "target": "ex:pub/s41467-024-54590-7/material/cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/mb_phase_cu2o",
+   "type": "HAS_PHASE",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:7e41ab8b7cba2dd137fc6fe6e9846d21eeca7a96cba29b807ffc9b7610a00f7e chars:24"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/catalyst/mb_cu",
+   "target": "ex:pub/s41467-024-54590-7/material/cu2o"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/lb_phase_cu",
+   "type": "HAS_PHASE",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:7e41ab8b7cba2dd137fc6fe6e9846d21eeca7a96cba29b807ffc9b7610a00f7e chars:24"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/catalyst/lb_cu",
+   "target": "ex:pub/s41467-024-54590-7/material/cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/lb_phase_cu2o",
+   "type": "HAS_PHASE",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:7e41ab8b7cba2dd137fc6fe6e9846d21eeca7a96cba29b807ffc9b7610a00f7e chars:24"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/catalyst/lb_cu",
+   "target": "ex:pub/s41467-024-54590-7/material/cu2o"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/pure_phase_cu",
+   "type": "HAS_PHASE",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:530974e0777fbc26da57f35983572f94cc9248602e5ef52ebc9c5ceee9423f56 chars:43"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/catalyst/pure_cu",
+   "target": "ex:pub/s41467-024-54590-7/material/cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/prep_hb_in",
+   "type": "HAS_INPUT",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:2cd1c771f0db9cbe5406fbe68da088f2f8569ae0c25663e05345a9e61e0a6c96 chars:32"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/prep/hb_cu",
+   "target": "ex:pub/s41467-024-54590-7/sample/sigma_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/prep_mb_in",
+   "type": "HAS_INPUT",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:9aa8794343846b26e9fe14158a2a22b160b1488a8b8e623561177ccc7c8003e0 chars:53"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/prep/mb_cu",
+   "target": "ex:pub/s41467-024-54590-7/sample/sigma_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/prep_lb_in",
+   "type": "HAS_INPUT",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:9aa8794343846b26e9fe14158a2a22b160b1488a8b8e623561177ccc7c8003e0 chars:53"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/prep/lb_cu",
+   "target": "ex:pub/s41467-024-54590-7/sample/sigma_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/prep_pure_in",
+   "type": "HAS_INPUT",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:8e9b1bc87bd1e72ade7cebc4d9ca478f149d646f11e8f6fc1b2ae26344c700c9 chars:50"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/prep/pure_cu",
+   "target": "ex:pub/s41467-024-54590-7/sample/sigma_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/prep_hb_out",
+   "type": "HAS_OUTPUT",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:6ceb607aa049394f1a9a88ee64486e510486abd0dd94dafc554817410754f97c chars:46"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/prep/hb_cu",
+   "target": "ex:pub/s41467-024-54590-7/sample/hb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/prep_mb_out",
+   "type": "HAS_OUTPUT",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:31fd548eddfe7f9fe46564804039ef0cb394b7759b351eb9b5705b02e685c88e chars:24"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/prep/mb_cu",
+   "target": "ex:pub/s41467-024-54590-7/sample/mb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/prep_lb_out",
+   "type": "HAS_OUTPUT",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:31fd548eddfe7f9fe46564804039ef0cb394b7759b351eb9b5705b02e685c88e chars:24"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/prep/lb_cu",
+   "target": "ex:pub/s41467-024-54590-7/sample/lb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/prep_pure_out",
+   "type": "HAS_OUTPUT",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:c2d85dad02d8d8b1e9b0c17671674d2bc299c924a0228308eba2ea15f1a776bf chars:26"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/prep/pure_cu",
+   "target": "ex:pub/s41467-024-54590-7/sample/pure_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/gde_hb_part",
+   "type": "HAS_PART",
+   "props": {
+    "role": "catalyst layer",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:f6e470f7485c9f994c7732ed2c6ad8b39e096a3b6c2b484424d17cba81799267 chars:32"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/electrode/gde_hb",
+   "target": "ex:pub/s41467-024-54590-7/sample/hb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/gde_mb_part",
+   "type": "HAS_PART",
+   "props": {
+    "role": "catalyst layer",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:f6e470f7485c9f994c7732ed2c6ad8b39e096a3b6c2b484424d17cba81799267 chars:32"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/electrode/gde_mb",
+   "target": "ex:pub/s41467-024-54590-7/sample/mb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/gde_lb_part",
+   "type": "HAS_PART",
+   "props": {
+    "role": "catalyst layer",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:f6e470f7485c9f994c7732ed2c6ad8b39e096a3b6c2b484424d17cba81799267 chars:32"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/electrode/gde_lb",
+   "target": "ex:pub/s41467-024-54590-7/sample/lb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/gde_hb_nafion",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "role": "binder",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:bc80b77bdbf0cbef2c13c5dab4cf224bdfec1fec0bf73b1280ff9dc8af07302b chars:25"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/electrode/gde_hb",
+   "target": "ex:pub/s41467-024-54590-7/material/nafion"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/gde_mb_nafion",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "role": "binder",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:bc80b77bdbf0cbef2c13c5dab4cf224bdfec1fec0bf73b1280ff9dc8af07302b chars:25"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/electrode/gde_mb",
+   "target": "ex:pub/s41467-024-54590-7/material/nafion"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/gde_lb_nafion",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "role": "binder",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:bc80b77bdbf0cbef2c13c5dab4cf224bdfec1fec0bf73b1280ff9dc8af07302b chars:25"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/electrode/gde_lb",
+   "target": "ex:pub/s41467-024-54590-7/material/nafion"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/koh_comp",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "concentration": {
+     "status": "present",
+     "as_reported": "1 M",
+     "unit": "mol/L",
+     "value": 1
+    },
+    "role": "other",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 9",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:d31ab31532ffe2fa016d730fa4349ca282bd1fa0858ddde768a1429484818171 chars:33"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/electrolyte/koh_1m",
+   "target": "ex:pub/s41467-024-54590-7/species/koh"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/feed_co2",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "fraction": {
+     "status": "present",
+     "as_reported": "5% v/v",
+     "basis": "volume",
+     "unit": "%",
+     "value": 5
+    },
+    "role": "reactant",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 9",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:d31ab31532ffe2fa016d730fa4349ca282bd1fa0858ddde768a1429484818171 chars:33"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/feed/co2_5pct",
+   "target": "ex:pub/s41467-024-54590-7/species/co2"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/feed_n2",
+   "type": "HAS_COMPONENT",
+   "props": {
+    "fraction": {
+     "status": "not_reported",
+     "missing_reason": "not_stated_in_source",
+     "note": "balance gas; flow 38 sccm of 40 sccm total is printed, no N2 fraction"
+    },
+    "role": "diluent",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:867032ce10ea7a5812f5edce34396f39c755526aa37058f09eaaf6e8c2110b52 chars:29"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/feed/co2_5pct",
+   "target": "ex:pub/s41467-024-54590-7/species/n2"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/rxn_co2",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "role": "reactant",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, title",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:299e627f8427f95ba80ccc3c854c9611b30283ffe1707383d4c4ab904c12dffb chars:40"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/reaction/co2rr",
+   "target": "ex:pub/s41467-024-54590-7/species/co2"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/rxn_c2h4",
+   "type": "HAS_PARTICIPANT",
+   "props": {
+    "role": "product",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 1, abstract",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:56e116b808062587c374e74e03145ade81a1a4dab25c34bae3579320285a01fd chars:25"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/reaction/co2rr",
+   "target": "ex:pub/s41467-024-54590-7/species/c2h4"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t1_cat",
+   "type": "USES_CATALYST",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:d0b4b61915494bd8806d97ea537d7a0ab2cde91fc8bee1159f95f2c7e739f718 chars:46"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/hb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/sample/hb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t2_cat",
+   "type": "USES_CATALYST",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:62b01f9d93b07e970c3a4d4be8039726127389920e48a597cf43f00151e1d62a chars:45"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/mb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/sample/mb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t3_cat",
+   "type": "USES_CATALYST",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:62b01f9d93b07e970c3a4d4be8039726127389920e48a597cf43f00151e1d62a chars:45"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/lb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/sample/lb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t4_cat",
+   "type": "USES_CATALYST",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 9",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:931ad70d97d6564fbbcb7d137dd4e9a90eca8bd208521eab2f1c9b991d36963d chars:18"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/hb_5pct_stability",
+   "target": "ex:pub/s41467-024-54590-7/sample/hb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t1_rxn",
+   "type": "OF_REACTION",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:d0b4b61915494bd8806d97ea537d7a0ab2cde91fc8bee1159f95f2c7e739f718 chars:46"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/hb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/reaction/co2rr"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t2_rxn",
+   "type": "OF_REACTION",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:62b01f9d93b07e970c3a4d4be8039726127389920e48a597cf43f00151e1d62a chars:45"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/mb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/reaction/co2rr"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t3_rxn",
+   "type": "OF_REACTION",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:62b01f9d93b07e970c3a4d4be8039726127389920e48a597cf43f00151e1d62a chars:45"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/lb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/reaction/co2rr"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t4_rxn",
+   "type": "OF_REACTION",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 9",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:931ad70d97d6564fbbcb7d137dd4e9a90eca8bd208521eab2f1c9b991d36963d chars:18"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/hb_5pct_stability",
+   "target": "ex:pub/s41467-024-54590-7/reaction/co2rr"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t1_feed",
+   "type": "FED_WITH",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:aaf755e35bd8e95e1844afdca09abd2df7223349fad3ef20d5a5183bafb9c28c chars:18"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/hb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/feed/co2_5pct"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t2_feed",
+   "type": "FED_WITH",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:26fa9565f28b0a251f36e87e2cbe97ca0caace40a196d6ac6af70f6ec282690a chars:28"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/mb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/feed/co2_5pct"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t3_feed",
+   "type": "FED_WITH",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:26fa9565f28b0a251f36e87e2cbe97ca0caace40a196d6ac6af70f6ec282690a chars:28"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/lb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/feed/co2_5pct"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t4_feed",
+   "type": "FED_WITH",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 9",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:d31ab31532ffe2fa016d730fa4349ca282bd1fa0858ddde768a1429484818171 chars:33"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/hb_5pct_stability",
+   "target": "ex:pub/s41467-024-54590-7/feed/co2_5pct"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t1_el",
+   "type": "IN_ELECTROLYTE",
+   "props": {
+    "note": "1 M KOH is stated for the Tafel data of HB Cu derived from these runs (Fig. 3 caption) and for the stability test",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 6, Fig. 3 caption",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:b1e4435699f633e7363046f44c32a8fd48253da831af118f25b5100d9c88cc22 chars:36"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/hb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/electrolyte/koh_1m"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t2_el",
+   "type": "IN_ELECTROLYTE",
+   "props": {
+    "note": "electrolyte stated for the Tafel data (Fig. 3) and stability test; not restated for MB Cu",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 6, Fig. 3 caption",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:b1e4435699f633e7363046f44c32a8fd48253da831af118f25b5100d9c88cc22 chars:36"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/mb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/electrolyte/koh_1m"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t3_el",
+   "type": "IN_ELECTROLYTE",
+   "props": {
+    "note": "electrolyte stated for the Tafel data (Fig. 3) and stability test; not restated for LB Cu",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 6, Fig. 3 caption",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:b1e4435699f633e7363046f44c32a8fd48253da831af118f25b5100d9c88cc22 chars:36"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/lb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/electrolyte/koh_1m"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t4_el",
+   "type": "IN_ELECTROLYTE",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 9",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:d31ab31532ffe2fa016d730fa4349ca282bd1fa0858ddde768a1429484818171 chars:33"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/hb_5pct_stability",
+   "target": "ex:pub/s41467-024-54590-7/electrolyte/koh_1m"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t1_cell",
+   "type": "IN_CELL",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:ac7a546710c7d72e22a99061cc65f32a0f6818539c972bf936e52cdfc598434f chars:35"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/hb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/cell/flow"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t2_cell",
+   "type": "IN_CELL",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:ac7a546710c7d72e22a99061cc65f32a0f6818539c972bf936e52cdfc598434f chars:35"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/mb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/cell/flow"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t3_cell",
+   "type": "IN_CELL",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:ac7a546710c7d72e22a99061cc65f32a0f6818539c972bf936e52cdfc598434f chars:35"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/lb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/cell/flow"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t4_cell",
+   "type": "IN_CELL",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:ac7a546710c7d72e22a99061cc65f32a0f6818539c972bf936e52cdfc598434f chars:35"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/hb_5pct_stability",
+   "target": "ex:pub/s41467-024-54590-7/cell/flow"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t1_we",
+   "type": "USES_ELECTRODE",
+   "props": {
+    "role": "working",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:f6e470f7485c9f994c7732ed2c6ad8b39e096a3b6c2b484424d17cba81799267 chars:32"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/hb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/electrode/gde_hb"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t2_we",
+   "type": "USES_ELECTRODE",
+   "props": {
+    "role": "working",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:f6e470f7485c9f994c7732ed2c6ad8b39e096a3b6c2b484424d17cba81799267 chars:32"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/mb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/electrode/gde_mb"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t3_we",
+   "type": "USES_ELECTRODE",
+   "props": {
+    "role": "working",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:f6e470f7485c9f994c7732ed2c6ad8b39e096a3b6c2b484424d17cba81799267 chars:32"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/lb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/electrode/gde_lb"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t4_we",
+   "type": "USES_ELECTRODE",
+   "props": {
+    "role": "working",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:f6e470f7485c9f994c7732ed2c6ad8b39e096a3b6c2b484424d17cba81799267 chars:32"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/hb_5pct_stability",
+   "target": "ex:pub/s41467-024-54590-7/electrode/gde_hb"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t1_ce",
+   "type": "USES_ELECTRODE",
+   "props": {
+    "role": "counter",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:b8a569d986be8f24e0d32cab12b417dcb3fa88d0bed9b896b3052cae7e41bcff chars:23"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/hb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/electrode/ni_foam"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t2_ce",
+   "type": "USES_ELECTRODE",
+   "props": {
+    "role": "counter",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:b8a569d986be8f24e0d32cab12b417dcb3fa88d0bed9b896b3052cae7e41bcff chars:23"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/mb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/electrode/ni_foam"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t3_ce",
+   "type": "USES_ELECTRODE",
+   "props": {
+    "role": "counter",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:b8a569d986be8f24e0d32cab12b417dcb3fa88d0bed9b896b3052cae7e41bcff chars:23"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/lb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/electrode/ni_foam"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t4_ce",
+   "type": "USES_ELECTRODE",
+   "props": {
+    "role": "counter",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:b8a569d986be8f24e0d32cab12b417dcb3fa88d0bed9b896b3052cae7e41bcff chars:23"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/hb_5pct_stability",
+   "target": "ex:pub/s41467-024-54590-7/electrode/ni_foam"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t1_re",
+   "type": "USES_ELECTRODE",
+   "props": {
+    "role": "reference",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:af67a58edbe22bdddb56f15f199c218f994e00d01388d7bc9edb78919d61fa2e chars:36"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/hb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/refel/agagcl"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t2_re",
+   "type": "USES_ELECTRODE",
+   "props": {
+    "role": "reference",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:af67a58edbe22bdddb56f15f199c218f994e00d01388d7bc9edb78919d61fa2e chars:36"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/mb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/refel/agagcl"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t3_re",
+   "type": "USES_ELECTRODE",
+   "props": {
+    "role": "reference",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:af67a58edbe22bdddb56f15f199c218f994e00d01388d7bc9edb78919d61fa2e chars:36"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/lb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/refel/agagcl"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t4_re",
+   "type": "USES_ELECTRODE",
+   "props": {
+    "role": "reference",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:af67a58edbe22bdddb56f15f199c218f994e00d01388d7bc9edb78919d61fa2e chars:36"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/hb_5pct_stability",
+   "target": "ex:pub/s41467-024-54590-7/refel/agagcl"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/t4_ts",
+   "type": "HAS_OUTPUT",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 8, Fig. 5 caption",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:25e633820d764c59450767572ba1da0c42a5196c8af0cabceb2ff81d7dd21756 chars:49"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/hb_5pct_stability",
+   "target": "ex:pub/s41467-024-54590-7/ts/stability"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/hrtem_hb_s",
+   "type": "CHARACTERIZES",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:f0c3417c80cac17076187066255d3ed6b195cc231a27e4cbc4a992461c360bca chars:28"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/hrtem_hb",
+   "target": "ex:pub/s41467-024-54590-7/sample/hb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/hrtem_mb_s",
+   "type": "CHARACTERIZES",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:a535e81a343f7ca47bb38b745388d9e3b277c977181c16bc65f66133a277e5a0 chars:18"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/hrtem_mb",
+   "target": "ex:pub/s41467-024-54590-7/sample/mb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/hrtem_lb_s",
+   "type": "CHARACTERIZES",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:c4bdc1ac2a5f90a72838f554c127fb0903a8f7bcde893dd7e05c0ac4e66ae129 chars:15"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/hrtem_lb",
+   "target": "ex:pub/s41467-024-54590-7/sample/lb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/costrip_hb_s",
+   "type": "CHARACTERIZES",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:321429866028b8b7c622f1b6837329e21972f5b8df410ae83299e258d1dacae2 chars:39"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/costrip_hb",
+   "target": "ex:pub/s41467-024-54590-7/sample/hb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/costrip_mb_s",
+   "type": "CHARACTERIZES",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:659dc383164eb7a6488e878a90600087546619eaa00bf240c20e63dd84f1b4d3 chars:29"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/costrip_mb",
+   "target": "ex:pub/s41467-024-54590-7/sample/mb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/costrip_lb_s",
+   "type": "CHARACTERIZES",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:adff8f7a8b22ca5362285d16005a269af6e068c68d8d5c946d3da54adda53820 chars:22"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/costrip_lb",
+   "target": "ex:pub/s41467-024-54590-7/sample/lb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/tem_hb",
+   "type": "CHARACTERIZES",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:e70cb64e8a267974e9aba31af761110fb69e452fdccbe302b41356e6aeb431e9 chars:33"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/tem_size",
+   "target": "ex:pub/s41467-024-54590-7/sample/hb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/tem_mb",
+   "type": "CHARACTERIZES",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:e70cb64e8a267974e9aba31af761110fb69e452fdccbe302b41356e6aeb431e9 chars:33"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/tem_size",
+   "target": "ex:pub/s41467-024-54590-7/sample/mb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/tem_lb",
+   "type": "CHARACTERIZES",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:e70cb64e8a267974e9aba31af761110fb69e452fdccbe302b41356e6aeb431e9 chars:33"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/tem_size",
+   "target": "ex:pub/s41467-024-54590-7/sample/lb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/xrd_hb",
+   "type": "CHARACTERIZES",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:7e41ab8b7cba2dd137fc6fe6e9846d21eeca7a96cba29b807ffc9b7610a00f7e chars:24"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/xrd",
+   "target": "ex:pub/s41467-024-54590-7/sample/hb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/xrd_mb",
+   "type": "CHARACTERIZES",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:7e41ab8b7cba2dd137fc6fe6e9846d21eeca7a96cba29b807ffc9b7610a00f7e chars:24"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/xrd",
+   "target": "ex:pub/s41467-024-54590-7/sample/mb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/xrd_lb",
+   "type": "CHARACTERIZES",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:7e41ab8b7cba2dd137fc6fe6e9846d21eeca7a96cba29b807ffc9b7610a00f7e chars:24"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/xrd",
+   "target": "ex:pub/s41467-024-54590-7/sample/lb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/xrd_pure",
+   "type": "CHARACTERIZES",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:530974e0777fbc26da57f35983572f94cc9248602e5ef52ebc9c5ceee9423f56 chars:43"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/xrd",
+   "target": "ex:pub/s41467-024-54590-7/sample/pure_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/xrd_det_cu",
+   "type": "DETECTS",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:530974e0777fbc26da57f35983572f94cc9248602e5ef52ebc9c5ceee9423f56 chars:43"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/xrd",
+   "target": "ex:pub/s41467-024-54590-7/material/cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/xrd_det_cu2o",
+   "type": "DETECTS",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:7e41ab8b7cba2dd137fc6fe6e9846d21eeca7a96cba29b807ffc9b7610a00f7e chars:24"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/xrd",
+   "target": "ex:pub/s41467-024-54590-7/material/cu2o"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/raman_hb_s",
+   "type": "CHARACTERIZES",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:416ae2da26d62e3f15e39b1999a86e42561d080b41239e56f439ca2fbc87cad7 chars:24"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/raman_hb",
+   "target": "ex:pub/s41467-024-54590-7/sample/hb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/tafel_hb_in",
+   "type": "HAS_INPUT",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:a01fc4de488ca228dab7be716309591febefe61b5fa405534851fac947469dd5 chars:23"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/analysis/tafel_hb",
+   "target": "ex:pub/s41467-024-54590-7/sample/hb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/tafel_mb_in",
+   "type": "HAS_INPUT",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:ffb7e4be8cf808f81c1be646f85291d15abee01fda2b94d0af0f29a52c46b534 chars:47"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/analysis/tafel_mb",
+   "target": "ex:pub/s41467-024-54590-7/sample/mb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/tafel_lb_in",
+   "type": "HAS_INPUT",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:ffb7e4be8cf808f81c1be646f85291d15abee01fda2b94d0af0f29a52c46b534 chars:47"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/analysis/tafel_lb",
+   "target": "ex:pub/s41467-024-54590-7/sample/lb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/tafel_hb_rxn",
+   "type": "OF_REACTION",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 6, Fig. 3 caption",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:b1e4435699f633e7363046f44c32a8fd48253da831af118f25b5100d9c88cc22 chars:36"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/analysis/tafel_hb",
+   "target": "ex:pub/s41467-024-54590-7/reaction/co2rr"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/comp_sw",
+   "type": "USES_SOFTWARE",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:04e7fd5efde470d80345d9b997713931b63796d1cc1b2164b3f778ea60f92f84 chars:31"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/comp/dft",
+   "target": "ex:pub/s41467-024-54590-7/software/vasp"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/comp_rpbe",
+   "type": "USES_METHOD",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:5a4f1e5084770751ed5b130df1372a2efad38efcdd339c500ff9c562c06baefe chars:27"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/comp/dft",
+   "target": "ex:pub/s41467-024-54590-7/method/rpbe"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/comp_d3",
+   "type": "USES_METHOD",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:29c7ccb333dde9169ff08cdeecb73107ad65391e1ab50f928e60e6d3771b2e40 chars:11"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/comp/dft",
+   "target": "ex:pub/s41467-024-54590-7/method/d3"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/comp_sm_cu",
+   "type": "USES_MODEL",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 7",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:47844e21569fae3a3b8cda3bf900e1c9cdb66257d72255555f73876a41998e6b chars:39"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/comp/dft",
+   "target": "ex:pub/s41467-024-54590-7/sm/cu111"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/comp_sm_cu2o",
+   "type": "USES_MODEL",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 7",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:47844e21569fae3a3b8cda3bf900e1c9cdb66257d72255555f73876a41998e6b chars:39"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/comp/dft",
+   "target": "ex:pub/s41467-024-54590-7/sm/cu2o111"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/comp_sm_if",
+   "type": "USES_MODEL",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 7",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:e3e5ce0cdf74cd67cc39dfad1aedbc9432b2c8d69cb25936af435040a144c0ac chars:26"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/comp/dft",
+   "target": "ex:pub/s41467-024-54590-7/sm/interface"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/comp_rxn",
+   "type": "OF_REACTION",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 7",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:45909cf1d8b670b93bdea2c28f27cedf67cb2e49438acdcaf1e9144e5b8f5435 chars:25"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/comp/dft",
+   "target": "ex:pub/s41467-024-54590-7/reaction/co2rr"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/sm_if_rep",
+   "type": "REPRESENTS",
+   "props": {
+    "note": "model constructed from the HRTEM images",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 7",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:e3e5ce0cdf74cd67cc39dfad1aedbc9432b2c8d69cb25936af435040a144c0ac chars:26"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/sm/interface",
+   "target": "ex:pub/s41467-024-54590-7/site/cu0_cu1_interface"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/site_on_cu",
+   "type": "LOCATED_ON",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, Fig. 1 caption",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:8cc180c6721cc4523f2630628d21938df65f2d8f356bb93daae607fd7d8c63ee chars:46"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/site/cu0_cu1_interface",
+   "target": "ex:pub/s41467-024-54590-7/material/cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/site_on_cu2o",
+   "type": "LOCATED_ON",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3, Fig. 1 caption",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:8cc180c6721cc4523f2630628d21938df65f2d8f356bb93daae607fd7d8c63ee chars:46"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/site/cu0_cu1_interface",
+   "target": "ex:pub/s41467-024-54590-7/material/cu2o"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/st_hb_of",
+   "type": "STATE_OF",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:f0c3417c80cac17076187066255d3ed6b195cc231a27e4cbc4a992461c360bca chars:28"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/state/hb_asprep",
+   "target": "ex:pub/s41467-024-54590-7/sample/hb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/st_mb_of",
+   "type": "STATE_OF",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:a535e81a343f7ca47bb38b745388d9e3b277c977181c16bc65f66133a277e5a0 chars:18"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/state/mb_asprep",
+   "target": "ex:pub/s41467-024-54590-7/sample/mb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/st_lb_of",
+   "type": "STATE_OF",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:c4bdc1ac2a5f90a72838f554c127fb0903a8f7bcde893dd7e05c0ac4e66ae129 chars:15"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/state/lb_asprep",
+   "target": "ex:pub/s41467-024-54590-7/sample/lb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/st_hb_by",
+   "type": "REACHED_BY",
+   "props": {
+    "timing": "after",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:6ceb607aa049394f1a9a88ee64486e510486abd0dd94dafc554817410754f97c chars:46"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/state/hb_asprep",
+   "target": "ex:pub/s41467-024-54590-7/prep/hb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/st_mb_by",
+   "type": "REACHED_BY",
+   "props": {
+    "timing": "after",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:31fd548eddfe7f9fe46564804039ef0cb394b7759b351eb9b5705b02e685c88e chars:24"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/state/mb_asprep",
+   "target": "ex:pub/s41467-024-54590-7/prep/mb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/st_lb_by",
+   "type": "REACHED_BY",
+   "props": {
+    "timing": "after",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 10",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:31fd548eddfe7f9fe46564804039ef0cb394b7759b351eb9b5705b02e685c88e chars:24"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/state/lb_asprep",
+   "target": "ex:pub/s41467-024-54590-7/prep/lb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/st_hb_det",
+   "type": "DETERMINED_BY",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:f0c3417c80cac17076187066255d3ed6b195cc231a27e4cbc4a992461c360bca chars:28"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/state/hb_asprep",
+   "target": "ex:pub/s41467-024-54590-7/char/hrtem_hb"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/st_mb_det",
+   "type": "DETERMINED_BY",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:a535e81a343f7ca47bb38b745388d9e3b277c977181c16bc65f66133a277e5a0 chars:18"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/state/mb_asprep",
+   "target": "ex:pub/s41467-024-54590-7/char/hrtem_mb"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/st_lb_det",
+   "type": "DETERMINED_BY",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:c4bdc1ac2a5f90a72838f554c127fb0903a8f7bcde893dd7e05c0ac4e66ae129 chars:15"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/state/lb_asprep",
+   "target": "ex:pub/s41467-024-54590-7/char/hrtem_lb"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/st_hb_ph_cu",
+   "type": "HAS_PHASE",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:98146718d0f7ecf069965ce0258a77117ad83a246cb7e54a122f9a10cc0dbc7c chars:33"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/state/hb_asprep",
+   "target": "ex:pub/s41467-024-54590-7/material/cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/st_hb_ph_cu2o",
+   "type": "HAS_PHASE",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:3f1bcb4c03e90a700de0792c259048a65092c2e35eb4aefd9f7692959a549b55 chars:28"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/state/hb_asprep",
+   "target": "ex:pub/s41467-024-54590-7/material/cu2o"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/st_hb_site",
+   "type": "HAS_SITE",
+   "props": {
+    "status": "asserted",
+    "note": "boundaries observed by HRTEM; their role as active sites is the authors' proposal (claims)",
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:f0c3417c80cac17076187066255d3ed6b195cc231a27e4cbc4a992461c360bca chars:28"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/state/hb_asprep",
+   "target": "ex:pub/s41467-024-54590-7/site/cu0_cu1_interface"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/c_rds_concl",
+   "type": "CONCLUDES",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:fa2c15f213921b22d1b4d547639859ae96056189b7c5c5f6a6c2e4ea9df122c0 chars:25"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/analysis/tafel_hb",
+   "target": "ex:pub/s41467-024-54590-7/claim/rds_shift"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/c_rds_mb",
+   "type": "SUPPORTS",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:ffb7e4be8cf808f81c1be646f85291d15abee01fda2b94d0af0f29a52c46b534 chars:47"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/analysis/tafel_mb",
+   "target": "ex:pub/s41467-024-54590-7/claim/rds_shift"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/c_rds_lb",
+   "type": "SUPPORTS",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:ffb7e4be8cf808f81c1be646f85291d15abee01fda2b94d0af0f29a52c46b534 chars:47"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/analysis/tafel_lb",
+   "target": "ex:pub/s41467-024-54590-7/claim/rds_shift"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/c_rds_raman",
+   "type": "SUPPORTS",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 6",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:f72a5cb361c1e106c5634aac5dc63f89fc7144ba85311e0f9f1e08767eb141fb chars:27"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/raman_hb",
+   "target": "ex:pub/s41467-024-54590-7/claim/rds_shift"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/c_rds_about",
+   "type": "ABOUT",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:fa2c15f213921b22d1b4d547639859ae96056189b7c5c5f6a6c2e4ea9df122c0 chars:25"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/claim/rds_shift",
+   "target": "ex:pub/s41467-024-54590-7/site/cu0_cu1_interface"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/c_sel_t1",
+   "type": "SUPPORTS",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:d0b4b61915494bd8806d97ea537d7a0ab2cde91fc8bee1159f95f2c7e739f718 chars:46"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/hb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/claim/selectivity_vs_density"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/c_sel_t2",
+   "type": "SUPPORTS",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:62b01f9d93b07e970c3a4d4be8039726127389920e48a597cf43f00151e1d62a chars:45"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/mb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/claim/selectivity_vs_density"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/c_sel_t3",
+   "type": "SUPPORTS",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 4",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:62b01f9d93b07e970c3a4d4be8039726127389920e48a597cf43f00151e1d62a chars:45"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/lb_5pct_peak",
+   "target": "ex:pub/s41467-024-54590-7/claim/selectivity_vs_density"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/c_sel_about",
+   "type": "ABOUT",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 2",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:04506355b6d31f4716587b26df11fbfefcaafce4131a5d13ebd3cf1095b9960b chars:34"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/claim/selectivity_vs_density",
+   "target": "ex:pub/s41467-024-54590-7/site/cu0_cu1_interface"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/c_ecsa_about_hb",
+   "type": "ABOUT",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 5",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:2e838833606a09dffd385f7a622d8f5abde01f4a78343f69e81013d25374143d chars:20"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/claim/ecsa_no_correlation",
+   "target": "ex:pub/s41467-024-54590-7/catalyst/hb_cu"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/c_dft_concl",
+   "type": "CONCLUDES",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 9",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:e7796648db1c87ff6c84a6f75e5d621187a0e447246e65ead12372490e97746c chars:23"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/comp/dft",
+   "target": "ex:pub/s41467-024-54590-7/claim/dft_interface"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/c_dft_about",
+   "type": "ABOUT",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 9",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:e7796648db1c87ff6c84a6f75e5d621187a0e447246e65ead12372490e97746c chars:23"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/claim/dft_interface",
+   "target": "ex:pub/s41467-024-54590-7/site/cu0_cu1_interface"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/c_order_hb",
+   "type": "CONCLUDES",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:9944d9084a2144339619bff1c4291305a26f2d0ea402acdfe4620b41e680ccb7 chars:32"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/hrtem_hb",
+   "target": "ex:pub/s41467-024-54590-7/claim/density_order"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/l/c_order_co",
+   "type": "SUPPORTS",
+   "props": {
+    "evidence": [
+     {
+      "kind": "text",
+      "locator": "p. 3",
+      "source": "ex:pub/source/s41467-024-54590-7",
+      "note": "quote withheld: sha256:321429866028b8b7c622f1b6837329e21972f5b8df410ae83299e258d1dacae2 chars:39"
+     }
+    ]
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/costrip_hb",
+   "target": "ex:pub/s41467-024-54590-7/claim/density_order"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/analysis/tafel_hb/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 5",
+     "p. 6, Fig. 3 caption",
+     "p. 6, Fig. 3c"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/analysis/tafel_hb",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/analysis/tafel_lb/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 5"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/analysis/tafel_lb",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/analysis/tafel_mb/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 5"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/analysis/tafel_mb",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/catalyst/hb_cu/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/catalyst/hb_cu",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/catalyst/lb_cu/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/catalyst/lb_cu",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/catalyst/mb_cu/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/catalyst/mb_cu",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/catalyst/pure_cu/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/catalyst/pure_cu",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/cell/flow/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10, CO2RR measurements"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/cell/flow",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/char/costrip_hb/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10, CO stripping",
+     "p. 3"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/costrip_hb",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/char/costrip_lb/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 4"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/costrip_lb",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/char/costrip_mb/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/costrip_mb",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/char/hrtem_hb/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/hrtem_hb",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/char/hrtem_lb/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/hrtem_lb",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/char/hrtem_mb/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/hrtem_mb",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/char/raman_hb/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 11, Operando Raman experiments",
+     "p. 5",
+     "p. 6"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/raman_hb",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/char/tem_size/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/tem_size",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/char/xrd/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/char/xrd",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/claim/density_order/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/claim/density_order",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/claim/dft_interface/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 9"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/claim/dft_interface",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/claim/ecsa_no_correlation/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 5"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/claim/ecsa_no_correlation",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/claim/rds_shift/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/claim/rds_shift",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/claim/selectivity_vs_density/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/claim/selectivity_vs_density",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/comp/dft/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10",
+     "p. 11",
+     "p. 7",
+     "p. 9"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/comp/dft",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/electrode/gde_hb/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10, CO2RR measurements",
+     "p. 10, Preparation of the working electrodes"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/electrode/gde_hb",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/electrode/gde_lb/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10, CO2RR measurements",
+     "p. 10, Preparation of the working electrodes"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/electrode/gde_lb",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/electrode/gde_mb/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10, CO2RR measurements",
+     "p. 10, Preparation of the working electrodes"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/electrode/gde_mb",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/electrode/ni_foam/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10, CO2RR measurements"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/electrode/ni_foam",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/electrolyte/koh_1m/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 6, Fig. 3 caption",
+     "p. 9"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/electrolyte/koh_1m",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/feed/co2_5pct/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10, CO2RR measurements"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/feed/co2_5pct",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/lump/c2plus/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1, abstract"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/lump/c2plus",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/material/cu/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/material/cu",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/material/cu2o/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/material/cu2o",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/material/nafion/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10, Preparation of the working electrodes"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/material/nafion",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/method/d3/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10, Theoretical methods"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/method/d3",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/method/rpbe/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10, Theoretical methods"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/method/rpbe",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/prep/hb_cu/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10",
+     "p. 10, Synthesis of HB Cu, MB Cu and LB Cu",
+     "p. 2"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/prep/hb_cu",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/prep/lb_cu/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/prep/lb_cu",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/prep/mb_cu/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/prep/mb_cu",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/prep/pure_cu/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10, Synthesis of the control catalysts"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/prep/pure_cu",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/reaction/co2rr/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1, title"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/reaction/co2rr",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/refel/agagcl/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10, CO2RR measurements"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/refel/agagcl",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/sample/hb_cu/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/sample/hb_cu",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/sample/lb_cu/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/sample/lb_cu",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/sample/mb_cu/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/sample/mb_cu",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/sample/pure_cu/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/sample/pure_cu",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/sample/sigma_cu/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 9, Reagents"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/sample/sigma_cu",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/site/cu0_cu1_interface/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3, Fig. 1 caption"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/site/cu0_cu1_interface",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/sm/cu111/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10",
+     "p. 7"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/sm/cu111",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/sm/cu2o111/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10",
+     "p. 7"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/sm/cu2o111",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/sm/interface/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 11",
+     "p. 7"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/sm/interface",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/software/vasp/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10, Theoretical methods"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/software/vasp",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/species/c2h4/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 1, abstract"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/species/c2h4",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/species/co/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 5"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/species/co",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/species/co2/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10, CO2RR measurements"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/species/co2",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/species/h2/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 5"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/species/h2",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/species/koh/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 9"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/species/koh",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/species/n2/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10, CO2RR measurements"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/species/n2",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/state/hb_asprep/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/state/hb_asprep",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/state/lb_asprep/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/state/lb_asprep",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/state/mb_asprep/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/state/mb_asprep",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/step/hb_cu_calcine/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10",
+     "p. 2"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/step/hb_cu_calcine",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/step/lb_cu_calcine/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10",
+     "p. 2"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/step/lb_cu_calcine",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/step/mb_cu_calcine/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10",
+     "p. 2"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/step/mb_cu_calcine",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/step/pure_cu_reduce/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10",
+     "p. 2"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/step/pure_cu_reduce",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/test/hb_5pct_peak/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10, CO2RR measurements",
+     "p. 4",
+     "p. 4, Fig. 2 caption"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/hb_5pct_peak",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/test/hb_5pct_stability/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10, CO2RR measurements",
+     "p. 8, Fig. 5 caption",
+     "p. 9"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/hb_5pct_stability",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/test/lb_5pct_peak/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10, CO2RR measurements",
+     "p. 4",
+     "p. 4, Fig. 2 caption"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/lb_5pct_peak",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/test/mb_5pct_peak/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10, CO2RR measurements",
+     "p. 4",
+     "p. 4, Fig. 2 caption"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/test/mb_5pct_peak",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/ts/stability/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 8, Fig. 5 caption"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/ts/stability",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/var/bader/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 9"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/var/bader",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/var/co_strip_peak/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/var/co_strip_peak",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/var/dg/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 7"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/var/dg",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/var/fe/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 10, CO2RR measurements"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/var/fe",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/var/ibd/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 3"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/var/ibd",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/var/particle_size/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 2"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/var/particle_size",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/var/raman_shift/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 5"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/var/raman_shift",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  },
+  {
+   "id": "ex:pub/s41467-024-54590-7/var/tafel/reported-in/s41467-024-54590-7",
+   "type": "REPORTED_IN",
+   "props": {
+    "locators": [
+     "p. 5"
+    ],
+    "origin": "curated"
+   },
+   "source": "ex:pub/s41467-024-54590-7/var/tafel",
+   "target": "ex:pub/source/s41467-024-54590-7"
+  }
+ ]
+}
