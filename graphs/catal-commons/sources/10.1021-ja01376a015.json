@@ -4697,6 +4697,6 @@
       "target": "scale:commons/person/briant-f-branting"
     }
   ],
-  "schema_version": "0.8.4",
+  "schema_version": "0.8.7",
   "source": "scale:commons/source/10.1021-ja01376a015"
 }

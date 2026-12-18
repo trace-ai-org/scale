@@ -859,6 +859,6 @@
       "target": "scale:commons/institution/fiat-field-information-agency-technical"
     }
   ],
-  "schema_version": "0.8.4",
+  "schema_version": "0.8.7",
   "source": "scale:commons/source/hid-20089"
 }

@@ -425,6 +425,6 @@
       "target": "scale:commons/person/a-v-wilpert"
     }
   ],
-  "schema_version": "0.8.4",
+  "schema_version": "0.8.7",
   "source": "scale:commons/source/10.1007-bf00462114"
 }

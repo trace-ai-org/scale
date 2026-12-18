@@ -2603,6 +2603,6 @@
       "target": "scale:commons/institution/societe-anonyme-compagnie-de-bethune"
     }
   ],
-  "schema_version": "0.8.4",
+  "schema_version": "0.8.7",
   "source": "scale:commons/source/pl9584b1"
 }

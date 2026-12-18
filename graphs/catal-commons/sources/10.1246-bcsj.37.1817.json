@@ -5965,6 +5965,6 @@
       "target": "scale:commons/person/atsumu-ozaki"
     }
   ],
-  "schema_version": "0.8.4",
+  "schema_version": "0.8.7",
   "source": "scale:commons/source/10.1246-bcsj.37.1817"
 }

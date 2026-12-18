@@ -9604,6 +9604,6 @@
       "target": "scale:commons/person/w-k-lewis"
     }
   ],
-  "schema_version": "0.8.4",
+  "schema_version": "0.8.7",
   "source": "scale:commons/source/10.1021-ie50220a011"
 }

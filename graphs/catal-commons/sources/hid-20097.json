@@ -3603,6 +3603,6 @@
       "target": "scale:commons/source/hid-20097"
     }
   ],
-  "schema_version": "0.8.4",
+  "schema_version": "0.8.7",
   "source": "scale:commons/source/hid-20097"
 }

@@ -3789,6 +3789,6 @@
       "target": "scale:commons/person/i-pasquon"
     }
   ],
-  "schema_version": "0.8.4",
+  "schema_version": "0.8.7",
   "source": "scale:commons/source/10.1016-0021-9517-62-90123-9"
 }

@@ -445,6 +445,6 @@
       "target": "scale:commons/person/i-g-farbenindustrie"
     }
   ],
-  "schema_version": "0.8.4",
+  "schema_version": "0.8.7",
   "source": "scale:commons/source/10.1002-ange.19270400603"
 }

@@ -9337,6 +9337,6 @@
       "target": "scale:commons/person/c-a-southwich"
     }
   ],
-  "schema_version": "0.8.4",
+  "schema_version": "0.8.7",
   "source": "scale:commons/source/10.1021-ie50228a016"
 }

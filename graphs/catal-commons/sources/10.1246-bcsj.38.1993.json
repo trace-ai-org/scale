@@ -13664,6 +13664,6 @@
       "target": "scale:commons/person/michio-araki"
     }
   ],
-  "schema_version": "0.8.4",
+  "schema_version": "0.8.7",
   "source": "scale:commons/source/10.1246-bcsj.38.1993"
 }
