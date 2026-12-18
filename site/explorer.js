@@ -7,7 +7,7 @@
 // Search, query plans and descriptions run SCALE's own code in a worker (worker.js).
 import { readBundle, readBundleDocument, streamDocument, documentFits, notAnsweredHere, outOfMemory } from "./bundle.js";
 import { closedLevels, gate as egressGate, approve as egressApprove } from "./egress.js";
-import { addSource, labs, unsaved } from "./addsource.js";
+import { addSource, labs, unsaved, privateGraphIn, readZip } from "./addsource.js";
 import { questionsFor, verifyQuestions } from "./questions.js";
 import { LocalScale, renderMenu as localMenu } from "./localscale.js";
 import { draw as drawChart, specFrom, choices, csvHeader, sha256Hex, digestCheck, splitFacets, targetOf, shown as shownValue } from "./analyze.js";
@@ -1012,6 +1012,13 @@ async function start() {
 async function openGraphFile(f) {
     const base = f.name.replace(/\.(json|zip)$/i, "");
     try {
+      if (/\.zip$/i.test(f.name) && privateGraphIn(await readZip(new Uint8Array(await f.arrayBuffer())))) {
+        // a private graph's download (its card's Download): no bundle, so Add a source reopens it as the private graph
+        // it was, its Contribute included, rather than this button failing on its missing bundle.json
+        addUI.take([f]);
+        status(`${f.name} is a private graph's download, not a bundle: press Add them in Add a source to reopen it (next time, drop it there).`);
+        return;
+      }
       if (/\.zip$/i.test(f.name)) {                 // a knowledge-graph bundle (scale graph export --to kg-bundle)
         status("Reading the bundle…");
         const b = await readBundle(f, status);
@@ -1074,7 +1081,7 @@ function renderGraphs() {
     const labContrib = L && active && canContribute(e) && GH_LOGIN ? (L.prUrl
       ? `<a class="gx-graph-scope gx-graph-sent" href="${esc(L.prUrl)}" target="_blank" rel="noopener" title="Contributed to catal-commons: its pull request, for a person to review">Catal-Commons</a>`
       : contribButton(true)) : "";
-    const action = L ? `${labContrib}<button type="button" class="gx-icon-btn gx-lab-dl" data-download="${esc(L.id)}" title="Download (one zip: the graph, its mappings, its sources and a manifest)" aria-label="Download ${esc(e.title)}">${DOWNLOAD_ICON}</button>${originBadge(e, !L.saved)}` : mineRow ? (sent ? `<a class="gx-graph-scope gx-graph-sent" href="${esc(own.prUrl)}" target="_blank" rel="noopener"
+    const action = L ? `${labContrib}<button type="button" class="gx-icon-btn gx-lab-dl" data-download="${esc(L.id)}" title="Download to keep: one zip (the graph, its mappings, its sources and a manifest) that Add a source reopens as this private graph; for the graph alone as JSON, use the canvas's Download menu" aria-label="Download ${esc(e.title)}">${DOWNLOAD_ICON}</button>${originBadge(e, !L.saved)}` : mineRow ? (sent ? `<a class="gx-graph-scope gx-graph-sent" href="${esc(own.prUrl)}" target="_blank" rel="noopener"
         title="Contributed to catal-commons: its pull request, for a person to review">Catal-Commons</a>` : (canContribute(e) ? contribButton() : "") + originBadge(e)) : "";
     return `<div role="listitem" class="gx-graph-row${action ? " has-action" : ""}" style="--dot:${c}"><button class="gx-graph-item${active ? " is-active" : ""}" type="button" data-id="${esc(e.id)}" title="${esc(shown)}"
         aria-expanded="${open}"><span class="gx-graph-caret">${CARET}</span><span class="gx-graph-dot"></span>

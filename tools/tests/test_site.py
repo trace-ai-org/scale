@@ -941,6 +941,10 @@ def test_add_a_source_is_one_dialog_for_any_source_and_keeps_the_work(tmp_path):
     # graph chosen; a download reopens as a private graph; a changed reading asks again what was confirmed
     assert "env.key()" in add and "with your key, and to no" in add and "curateCore(file, el, bound)" in js
     assert "privateGraphIn(await readZip(" in add and "function reconfirm()" in add
+    # Open a graph or bundle hands a private graph's download to Add a source, which reopens it, and says so, instead of
+    # failing on its missing bundle.json; the card's Download says what its zip is and where the graph alone is
+    assert "privateGraphIn(await readZip(new Uint8Array(await f.arrayBuffer())))" in js and "addUI.take([f]);" in js
+    assert "next time, drop it there" in js and "Download to keep: one zip" in js
     assert "egressGate(levels, provider" in js and "async function modelHelp(" in js and "egressApprove(levels, provider" in js
     node = shutil.which("node")
     if not node:
