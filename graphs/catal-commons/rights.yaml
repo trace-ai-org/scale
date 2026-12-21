@@ -542,3 +542,8 @@ sources:
     licence: not verified
     basis: contributed by pull request from a reader's own curation; the source's licence was not verified,
       so it is taken as in copyright
+  scale:commons/source/s41467-024-54590-7:
+    class: in_copyright
+    licence: not verified
+    basis: contributed by pull request from a reader's own curation; the source's licence was not verified,
+      so it is taken as in copyright
