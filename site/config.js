@@ -9,4 +9,4 @@ window.SCALE_REPO = "trace-ai-org/scale";
 window.SCALE_GITHUB_LOGIN = "https://scale-github-login.github-login.workers.dev";
 // The mailbox for private copies of papers (service/source-mailbox): set, Contribute asks whether the maintainers may
 // keep the paper to curate it again; empty, nothing is asked and no paper ever leaves the page.
-window.SCALE_MAILBOX_URL = "";
+window.SCALE_MAILBOX_URL = "https://scale-source-mailbox.catal-commons.workers.dev";

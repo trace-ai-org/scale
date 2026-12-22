@@ -4,6 +4,7 @@ under Node with GitHub, Crossref and the bucket stood in for, and the collector 
 import csv
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -105,8 +106,9 @@ def test_the_page_offers_a_copy_of_open_papers_only_and_knows_the_paper_by_its_f
     assert out["is"] == [True, True, True, False, False, False]
 
 
-def test_no_mailbox_is_set_so_the_page_asks_nothing():
-    assert 'window.SCALE_MAILBOX_URL = "";' in (REPO / "site/config.js").read_text()
+def test_the_page_names_one_https_mailbox_and_its_box_is_plain_and_easy_to_untick():
+    urls = re.findall(r'^window\.SCALE_MAILBOX_URL = "(.*)";$', (REPO / "site/config.js").read_text(), re.M)
+    assert len(urls) == 1 and re.fullmatch(r"https://[a-z0-9.-]+", urls[0])
     page = (REPO / "site/index.html").read_text()
     # ticked, plainly said and easy to untick; a missing PDF never holds the contribution up
     copy = (REPO / "site/privatecopy.js").read_text()
