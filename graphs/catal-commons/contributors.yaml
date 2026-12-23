@@ -865,3 +865,11 @@ contributions:
   props: 819
   triples: 547
   completeness: 0.4
+- github: SC-31415926
+  source: 10.1021-jacs.6c05163
+  added: '2026-12-23'
+  records: 112
+  links: 304
+  props: 1315
+  triples: 793
+  completeness: 0.423
