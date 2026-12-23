@@ -29,6 +29,18 @@ const FAR_ZOOM = 0.6;
 const LABELS_AUTO_MAX = 400;      // relationship names shown by default up to this many links
 const PROVENANCE_KIND = "Source", PROVENANCE_EDGE = "REPORTED_IN";   // hidden until asked for, as the evidence is on each node
 
+const STEWARD_EDGE = "PARTICIPATES_IN";
+// Whose graph it is, not what it says: the project and institutions its stewardship names (a local graph's my-project and
+// my-lab), when nothing but each other links to them. Hidden until asked for, by their label or link type.
+function stewardRecords(doc) {
+  const named = new Set();
+  for (const st of [doc.graph?.stewardship, ...[...doc.nodes, ...doc.links].map((r) => r.props?.stewardship)])
+    if (st && typeof st === "object") for (const id of [st.project, ...[st.contributed_by || []].flat()]) if (id) named.add(id);
+  const linked = new Set();
+  for (const e of doc.links) if (named.has(e.source) !== named.has(e.target)) linked.add(e.source).add(e.target);
+  return new Set([...named].filter((id) => !linked.has(id)));
+}
+
 let G = null;                     // the graph: {entry, doc, byId, out, inn, labels, rels, sha, props}
 let manifest = [];
 let folded = false;               // the open graph's facts are folded under its row (its caret)
@@ -1894,7 +1906,7 @@ async function openGraph(entry, text, doc = null) {
   [...labels].sort((a, b) => b[1] - a[1]).forEach(([l]) => colourForKind(l));
   [...rels].sort((a, b) => b[1] - a[1]).forEach(([t]) => colourForEdge(t));
   // blob: the bytes opened, which Local SCALE is given when its server does not hold this graph (localGraph)
-  G = { entry, file: `${entry.id}.json`, doc, byId, out, inn, labels, rels, props, sha: "", blob: text ? new Blob([text]) : null };
+  G = { entry, file: `${entry.id}.json`, doc, byId, out, inn, labels, rels, props, stewards: stewardRecords(doc), sha: "", blob: text ? new Blob([text]) : null };
   resetAnalyze();
   folded = false;
   Object.assign(S, { kind: null, rel: null, sources: false, hidden: new Set(), extra: new Set(), match: null, selected: null, pos: new Map(), nodes: [] });
@@ -1971,7 +1983,8 @@ const wireIds = (root) => root.querySelectorAll("a[data-id]").forEach((a) => (a.
 
 // ------------------------------------------------------------------------------------------ what is drawn
 function visible() {
-  const showNode = (n) => !S.hidden.has(n.id) && (S.extra.has(n.id) || ((S.sources || n.label !== PROVENANCE_KIND) && (!S.kind || n.label === S.kind)));
+  const steward = (n) => G.stewards?.has(n.id) && S.kind !== n.label && S.rel !== STEWARD_EDGE;
+  const showNode = (n) => !S.hidden.has(n.id) && (S.extra.has(n.id) || ((S.sources || n.label !== PROVENANCE_KIND) && !steward(n) && (!S.kind || n.label === S.kind)));
   const nodes = G.doc.nodes.filter(showNode);
   const ids = new Set(nodes.map((n) => n.id));
   let crossing = 0;
