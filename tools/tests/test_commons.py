@@ -4,6 +4,7 @@ it writes build into a graph that validates."""
 
 import json
 import shutil
+import subprocess
 
 import pytest
 import yaml
@@ -53,7 +54,8 @@ def folder(tmp_path):
     """catal-commons as it started (its steward and project only), whatever sources it holds by now."""
     d = tmp_path / "catal-commons"
     shutil.copytree(REPO / "graphs" / "catal-commons", d)
-    shutil.rmtree(d / "sources", ignore_errors=True)
+    for name in ("sources", "rights", "contributors"):
+        shutil.rmtree(d / name, ignore_errors=True)
     s = d / "shared.json"                         # the shared records of contributed sources go with them
     sh = json.loads(s.read_text(encoding="utf-8"))
     sh["nodes"] = [n for n in sh["nodes"] if not n["id"].startswith("scale:commons/")]
@@ -72,7 +74,7 @@ def test_a_source_joins_the_commons_in_its_namespace_with_no_quote_of_a_source_i
     res = commons.contribute(load_doc(g), folder, entry, REPO)
     slug = "10.9999-a.1"
     assert res["source"] == f"scale:commons/source/{slug}" and res["class"] == "in_copyright"
-    assert set(res["files"]) == {f"sources/{slug}.json", "shared.json", "rights.yaml"}
+    assert set(res["files"]) == {f"sources/{slug}.json", "shared.json", f"rights/{slug}.yaml"}
     assert res["shared_added"] == ["scale:commons/species/copper"] and res["quotes"]["kept"] == 0
     commons.write(res, folder)
     built = graphparts.build_folder(folder)
@@ -85,7 +87,8 @@ def test_a_source_joins_the_commons_in_its_namespace_with_no_quote_of_a_source_i
     assert not pgraph.validate(built, spec).errors
     text = (folder / "rights.yaml").read_text(encoding="utf-8")
     assert text.startswith("# Rights of the sources of catal-commons") and "quote_chars: 0" in text
-    assert load_yaml(folder / "rights.yaml")["sources"][res["source"]]["class"] == "in_copyright"
+    assert load_yaml(folder / f"rights/{slug}.yaml")["sources"][res["source"]]["class"] == "in_copyright"
+    assert rights.load_rights(folder / "rights.yaml")[res["source"]]["quote_chars"] == 0       # under the folder's limits
     assert rights.report(built, rights.load_rights(folder / "rights.yaml"))["ok"]
 
 
@@ -95,15 +98,15 @@ def test_the_files_are_named_in_the_folders_layout(tmp_path, folder):
     entry = rights.load_rights(w / "rights.yaml")[sid]
     assert (folder / "header.json").is_file() and not (folder / "parts").exists()
     flat = commons.contribute(load_doc(g), folder, entry, REPO)
-    assert set(flat["files"]) == {"sources/10.9999-a.1.json", "shared.json", "rights.yaml"}
+    assert set(flat["files"]) == {"sources/10.9999-a.1.json", "shared.json", "rights/10.9999-a.1.yaml"}
     nested = tmp_path / "nested"
     shutil.copytree(folder, nested)
     (nested / "parts").mkdir()
     for name in ("header.json", "shared.json"):
         (nested / name).rename(nested / "parts" / name)
     older = commons.contribute(load_doc(g), nested, entry, REPO)
-    assert set(older["files"]) == {"parts/sources/10.9999-a.1.json", "parts/shared.json", "rights.yaml"}
-    assert {k: v for k, v in older["files"].items() if k == "rights.yaml"} == {"rights.yaml": flat["files"]["rights.yaml"]}
+    assert set(older["files"]) == {"parts/sources/10.9999-a.1.json", "parts/shared.json", "rights/10.9999-a.1.yaml"}
+    assert older["files"]["rights/10.9999-a.1.yaml"] == flat["files"]["rights/10.9999-a.1.yaml"]
     commons.write(flat, folder)
     assert commons.contribute(load_doc(g), folder, {}, REPO)["already"][0]["file"] == "sources/10.9999-a.1.json"
     commons.write(older, nested)
@@ -176,7 +179,7 @@ def test_the_command_line_holds_a_source_to_the_commons_licence_rule(tmp_path, f
     assert curate.rights_class([nd["licence"]]) == "open"                  # the reader's own folder keeps its quotes
     res = commons.contribute(load_doc(g), folder, nd, REPO)
     assert res["class"] == "in_copyright" and res["quotes"]["kept"] == 0 and res["quotes"]["withheld"] > 0
-    held = rights.parse_rights(yaml.safe_load(res["files"]["rights.yaml"]), "rights.yaml")[res["source"]]
+    held = rights.parse_rights(yaml.safe_load(res["files"][f"rights/{res['slug']}.yaml"]), "rights.yaml")[res["source"]]
     assert held["class"] == "in_copyright" and held["licence"] == nd["licence"] and "CC-BY-4.0" in held["basis"]
     (w / "rights.yaml").write_text(dump_yaml({"sources": {sid: nd}}), encoding="utf-8")
     assert main(["graph", "contribute", str(g), "--to", str(folder)]) == 0
@@ -184,7 +187,7 @@ def test_the_command_line_holds_a_source_to_the_commons_licence_rule(tmp_path, f
 
 
 def test_a_credited_contribution_joins_the_ledger_and_the_leaderboard_ranks_it(tmp_path, folder):
-    """Credit is a file the pull request changes: contributors.yaml gains who, which source, the day and the counts;
+    """Credit is a file the pull request adds, contributors/<slug>.yaml: who, which source, the day and the counts;
     the leaderboard ranks by the points of the papers added, then by login."""
     assert commons.contributions(folder) == [] and commons.leaderboard(folder) == []
     for name, doi, who, day in (("a", "10.9999/a.1", "Ada", "2026-10-20"), ("b", "10.9999/b.2", "bob", "2026-10-21"),
@@ -192,7 +195,7 @@ def test_a_credited_contribution_joins_the_ledger_and_the_leaderboard_ranks_it(t
         w, g, sid = one_source(tmp_path, name, doi=doi, title=f"Copper catalysts for methanol synthesis, part {name}")
         entry = {"class": "in_copyright", "licence": "not verified", "basis": "a subscription journal"}
         res = commons.contribute(load_doc(g), folder, entry, REPO, contributor=who, on=day)
-        assert "contributors.yaml" in res["files"]
+        assert f"contributors/{res['slug']}.yaml" in res["files"] and "contributors.yaml" not in res["files"]
         commons.write(res, folder)
     rows = commons.contributions(folder)
     assert [(r["github"], r["source"], r["added"]) for r in rows] == [
@@ -211,19 +214,19 @@ def test_a_credited_contribution_joins_the_ledger_and_the_leaderboard_ranks_it(t
     assert commons._names(folder, "no-such-part") == {"title": "no-such-part"}
     assert [b["score"] for b in board] == [round(sum(commons.points(r["triples"], r["completeness"]) for r in rows
                                                      if r["github"].lower() == b["github"].lower()), 4) for b in board]
-    held = load_yaml(folder / "rights.yaml")                    # an open access source is credited, never counted
-    bob = next(s for s in held["sources"] if s.endswith("/10.9999-b.2"))
+    own = folder / "rights/10.9999-b.2.yaml"                    # an open access source is credited, never counted
+    bob = next(iter(load_yaml(own)["sources"]))
     for free in ({"class": "open", "licence": "CC BY 4.0"}, {"class": "public_domain", "licence": "a US patent"},
                  {"class": "in_copyright", "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0"},
                  {"class": "in_copyright", "licence": "not verified", "basis": "not verified (Crossref records "
                   "https://creativecommons.org/licenses/by-nc/4.0 for its published text, not the public domain or CC BY)"}):
-        text = (folder / "rights.yaml").read_text()
-        (folder / "rights.yaml").write_text(dump_yaml({**held, "sources": {**held["sources"], bob: {"basis": "test", **free}}}))
+        text = own.read_text()
+        own.write_text(dump_yaml({"sources": {bob: {"basis": "test", **free}}}))
         assert [b["github"] for b in commons.leaderboard(folder)] == ["Ada"] and len(commons.contributions(folder)) == 3
-        (folder / "rights.yaml").write_text(text)
-    ledger = folder / "contributors.yaml"                       # one rich paper outranks two thin ones
+        own.write_text(text)
+    ledger = folder / "contributors/10.9999-b.2.yaml"                       # one rich paper outranks two thin ones
     data = load_yaml(ledger)
-    data["contributions"][1].update(triples=90000)
+    data["contributions"][0].update(triples=90000)
     ledger.write_text(dump_yaml(data))
     assert [b["github"] for b in commons.leaderboard(folder)] == ["bob", "Ada"]
     w, g, sid = one_source(tmp_path, "d", doi="10.9999/d.4", title="Copper catalysts for methanol synthesis, part d")
@@ -232,7 +235,48 @@ def test_a_credited_contribution_joins_the_ledger_and_the_leaderboard_ranks_it(t
         commons.contribute(load_doc(g), folder, entry, REPO, contributor="ada; rm -rf", on="2026-10-25")
     with pytest.raises(ScaleError, match="give the day"):
         commons.contribute(load_doc(g), folder, entry, REPO, contributor="ada")
-    assert "contributors.yaml" not in commons.contribute(load_doc(g), folder, entry, REPO)["files"]   # uncredited
+    assert not any(f.startswith("contributors") for f in commons.contribute(load_doc(g), folder, entry, REPO)["files"])   # uncredited
+
+
+def test_two_open_contributions_merge_in_either_order_without_a_conflict(tmp_path, folder):
+    """Two contributions made from the same commons each add files of their own, so git merges both whichever comes
+    first, and the folder then holds both rights entries and both credits, beside those of the older lists."""
+    def git(*args):
+        r = subprocess.run(["git", "-C", str(folder), "-c", "user.name=t", "-c", "user.email=t@example.org", *args],
+                           capture_output=True, text=True)
+        assert r.returncode == 0, r.stdout + r.stderr
+    old = "scale:commons/source/old"                                   # the lists as they were before
+    (folder / "rights.yaml").write_text(dump_yaml({"limits": {"quote_chars": 0, "source_chars": 0}, "sources": {
+        old: {"class": "in_copyright", "licence": "x", "basis": "y"}}}), encoding="utf-8")
+    (folder / "contributors.yaml").write_text(dump_yaml({"contributions": [
+        {"github": "eve", "source": "old", "added": "2026-01-01", "records": 1, "links": 0}]}), encoding="utf-8")
+    entry = {"class": "in_copyright", "licence": "not verified", "basis": "a subscription journal"}
+    # neither paper names a shared record here: one that both extend, in shared.json, is the one place they can still meet
+    git("init", "-q", "-b", "main")
+    git("add", ".")
+    git("commit", "-qm", "base")
+    for name, doi, who in (("a", "10.9999/a.1", "ada"), ("b", "10.9999/b.2", "bob")):
+        w, g, sid = one_source(tmp_path, name, doi=doi, title=f"Copper catalysts for methanol synthesis, part {name}")
+        doc = load_doc(g)
+        cu = "ex:pub/species/copper"
+        doc["nodes"] = [n for n in doc["nodes"] if n["id"] != cu]
+        doc["links"] = [lk for lk in doc["links"] if cu not in (lk["source"], lk["target"])]
+        res = commons.contribute(doc, folder, entry, REPO, contributor=who, on="2026-12-23")
+        assert not {"rights.yaml", "contributors.yaml"} & set(res["files"])
+        git("switch", "-qc", name, "main")
+        commons.write(res, folder)
+        git("add", ".")
+        git("commit", "-qm", name)
+        git("switch", "-q", "main")
+    for first, second in (("a", "b"), ("b", "a")):
+        git("switch", "-qc", first + second, "main")
+        git("merge", "-q", "--no-edit", first)
+        git("merge", "-q", "--no-edit", second)
+        assert set(rights.load_rights(folder / "rights.yaml")) == {
+            old, "scale:commons/source/10.9999-a.1", "scale:commons/source/10.9999-b.2"}
+        assert [c["github"] for c in commons.contributions(folder)] == ["eve", "ada", "bob"]
+        built = graphparts.build_folder(folder)
+        assert rights.report(built, rights.load_rights(folder / "rights.yaml"))["ok"]
 
 
 def test_triples_count_evidence_backed_statements_not_bookkeeping():

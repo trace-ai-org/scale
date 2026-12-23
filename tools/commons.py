@@ -12,7 +12,8 @@ is contributed to a parts folder (docs/graph-parts.md) in four steps, all determ
    names (a graph merged into a reader's private graph on the way keeps them there), the record staying public. Every
    string equal to a moved id is rewritten, so references in
    properties and evidence follow.
-3. **Rights.** The source's rights entry joins the folder's ``rights.yaml``, held to the commons' licence rule
+3. **Rights.** The source's rights entry is a file of its own, ``rights/<slug>.yaml`` (``rights.read_rights`` reads it
+   with the folder's ``rights.yaml``), held to the commons' licence rule
    (``rights.commons_rights``: an ``open`` source under any licence but CC BY is taken as in copyright, since the
    commons' records are CC-BY-4.0), and its quotes are capped again under the folder's limits (``limits: 0`` in
    graphs/: no quoted text of a source in copyright, kept as sha256 and length).
@@ -27,11 +28,15 @@ is contributed to a parts folder (docs/graph-parts.md) in four steps, all determ
    ends and type that state different things are both kept. Repeats are never merged and never counted
    (``repeats``). The parts must build and the graph must validate, with every quote within the cap, or nothing is
    returned.
-5. **Credit.** With a contributor (a GitHub login), the contribution is added to the folder's ``contributors.yaml``:
+5. **Credit.** With a contributor (a GitHub login), the contribution is a file of its own, ``contributors/<slug>.yaml``:
    who, which source, on which day, the records, links and properties its part adds (``records``, ``links``,
    ``props``), its evidence-backed triples (``triples``: the statements it adds) and how complete it is by the domain
    checklist (``completeness``). ``leaderboard`` ranks the contributors from it by the points of the papers they
    added (``points``, ``SCORING``), which nobody else's contribution changes.
+
+A contribution edits no list that every other one edits: entries appended to one ``rights.yaml`` and one
+``contributors.yaml`` made any two open contributions conflict, so merging one stopped the other. Only ``shared.json``
+is common, changed when a contribution adds a shared record or evidence to one.
 
 ``scale graph contribute G --to graphs/catal-commons [--rights R] [--write]`` runs it; the web service opens the pull
 request with the files it returns.
@@ -265,21 +270,6 @@ def _namespace(parts: dict) -> str:
     return gid.split("/graph/", 1)[0]
 
 
-def _rights_text(path: Path, sid: str, entry: dict) -> str:
-    """The folder's rights.yaml with the source's entry added, its comments kept."""
-    text = path.read_text(encoding="utf-8")
-    block = dump_yaml({sid: entry}).rstrip("\n")
-    block = "\n".join("  " + line for line in block.splitlines())
-    if re.search(r"^sources: \{\}\s*$", text, re.M):
-        return re.sub(r"^sources: \{\}\s*$", lambda m: "sources:\n" + block, text, count=1, flags=re.M).rstrip("\n") + "\n"
-    tail = text.split("\nsources:\n", 1)
-    if len(tail) == 2 and not re.search(r"^[^\s#]", tail[1], re.M):      # sources is the last key: append to it
-        return text.rstrip("\n") + "\n" + block + "\n"
-    data = load_yaml(path) or {}
-    data.setdefault("sources", {})[sid] = entry
-    return dump_yaml(data)
-
-
 def _at_version(doc: dict, want: str | None, repo) -> dict:
     """The document at the folder's schema version: migrated up when it pins an older one; refused when it pins a
     newer one (moving the folder to it is a person's decision: scale graph migrate)."""
@@ -287,7 +277,8 @@ def _at_version(doc: dict, want: str | None, repo) -> dict:
     return up_to(doc, want, repo, "the graph", "the folder")[0]
 
 
-LEDGER = "contributors.yaml"
+LEDGER = "contributors.yaml"                      # the contributions made before each had a file of its own
+LEDGER_DIR = "contributors"
 _LOGIN = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")      # a GitHub login
 
 
@@ -362,9 +353,12 @@ def points(facts: int, complete: float | None) -> float:
 
 
 def contributions(folder: str | Path) -> list[dict]:
-    """The folder's contributions as ``contributors.yaml`` lists them (none when it has no ledger)."""
-    p = Path(folder) / LEDGER
-    return list((load_yaml(p) or {}).get("contributions") or []) if p.exists() else []
+    """The folder's contributions, by day and source: those ``contributors.yaml`` lists and one file each in
+    ``contributors/`` (none when it has neither)."""
+    folder = Path(folder)
+    files = [p for p in (folder / LEDGER, *sorted((folder / LEDGER_DIR).glob("*.yaml"))) if p.is_file()]
+    rows = [c for p in files for c in (load_yaml(p) or {}).get("contributions") or []]
+    return sorted(rows, key=lambda c: (str(c["added"]), str(c["source"])))
 
 
 def _names(folder: Path, slug: str) -> dict:
@@ -398,7 +392,7 @@ def _counts(folder: Path, c: dict) -> tuple[int, int, int, int]:
 
 
 def _open_sources(folder: Path) -> set[str]:
-    """The slugs of the folder's sources that are open access or in the public domain, by its ``rights.yaml``."""
+    """The slugs of the folder's sources that are open access or in the public domain, by its rights entries."""
     p = folder / rights.RIGHTS_FILE
     entries = rights.load_rights(p) if p.is_file() else {}
     return {sid.rsplit("/", 1)[-1] for sid, e in entries.items() if rights.openly_available(e)}
@@ -444,15 +438,12 @@ def boards(folder: str | Path, today: str | None = None) -> dict:
             "recent": leaderboard(folder, since=(day - _dt.timedelta(days=90)).isoformat())}
 
 
-def _ledger_text(folder: Path, contributor: str, slug: str, on: str, records: dict) -> str:
+def _ledger_text(contributor: str, slug: str, on: str, records: dict) -> str:
     if not _LOGIN.match(contributor):
         raise ScaleError(f"{contributor!r} is not a GitHub login")
-    rows = contributions(folder) + [{"github": contributor, "source": slug, "added": on,
-                                     "records": records["nodes"], "links": records["links"],
-                                     "props": records["props"], "triples": records["triples"], "completeness": records["completeness"]}]
-    head = ("# Who contributed each source of this folder, one entry per contribution, added by the pull request that\n"
-            "# adds the source (tools/commons.py). The site's leaderboard ranks contributors from it.\n")
-    return head + dump_yaml({"contributions": rows})
+    return dump_yaml({"contributions": [{"github": contributor, "source": slug, "added": on,
+                                         "records": records["nodes"], "links": records["links"], "props": records["props"],
+                                         "triples": records["triples"], "completeness": records["completeness"]}]})
 
 
 def _unstewarded(r: dict) -> dict:
@@ -522,7 +513,6 @@ def contribute(doc: dict, folder: str | Path, entry: dict, repo: str | Path | No
     # keeps its quotes only under CC BY, else it is taken as in copyright
     entry = rights.commons_rights({k: v for k, v in entry.items() if k in ("class", "licence", "basis", "text_chars")})
     rpath = folder / "rights.yaml"
-    rights_text = _rights_text(rpath, sid, entry)
     data = load_yaml(rpath) or {}
     limits = data.get("limits") or {}
     every = {**rights.load_rights(rpath), sid: {**{k: v for k, v in limits.items()}, **entry}}
@@ -608,11 +598,11 @@ def contribute(doc: dict, folder: str | Path, entry: dict, repo: str | Path | No
                "values": repeated_values}
     files = {graphparts.part_path(folder, f"{graphparts.SOURCES}/{slug}.json"): dump_canonical(graphparts._sorted(new_part)),
              graphparts.part_path(folder, graphparts.SHARED): dump_canonical(graphparts._sorted(shared)),
-             "rights.yaml": rights_text}
+             f"{rights.RIGHTS_DIR}/{slug}.yaml": dump_yaml({"sources": {sid: entry}})}
     if contributor:
         if not on:
             raise ScaleError("give the day of a credited contribution (on)")
-        files[LEDGER] = _ledger_text(folder, contributor, slug, on, records)
+        files[f"{LEDGER_DIR}/{slug}.yaml"] = _ledger_text(contributor, slug, on, records)
     return {"source": sid, "slug": slug, "class": entry["class"], "files": files, "records": records,
             "shared_added": added, "shared_with_new_evidence": gained, "repeats": repeats, "conflicts": conflicts,
             "quotes": {"kept": sum(1 for ev in mine if any(isinstance(ev.get(f), str) and ev[f] for f in rights.TEXT_FIELDS)),

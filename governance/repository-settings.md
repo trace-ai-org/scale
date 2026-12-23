@@ -141,7 +141,7 @@ in place of `gh`, so that the scrub can stay on.
 
 The commons intake (`.github/workflows/commons-intake.yml`) opens the fold pull requests under a GitHub App of its own,
 so that a contribution never carries a person's name who did not make it and every reviewer may approve it. The
-contributor is credited in `contributors.yaml`, in the pull request and as the commit's co-author. No key is stored: the
+contributor is credited in `contributors/<slug>.yaml`, in the pull request and as the commit's co-author. No key is stored: the
 App trusts the workflow's OIDC identity (GitHub's workload federation, a public preview since December 2026, which needs an
 App that is private and owned by the organization). An owner of the organization sets it up, before the
 workflow that uses it merges:

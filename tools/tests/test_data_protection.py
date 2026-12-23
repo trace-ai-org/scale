@@ -229,6 +229,27 @@ def test_quoted_text_beyond_the_copyright_cap_is_refused(tmp_path):
     assert rules_of(res) == ["copyright"] and "longer than 300 characters" in res["problems"][0]["message"]
 
 
+def test_the_guard_reads_a_sources_own_rights_file_and_rechecks_when_it_goes(tmp_path):
+    """The guard joins ``rights/<slug>.yaml`` to the folder's rights.yaml from git's objects, and a commit that changes or
+    deletes only that file re-checks the documents it covered."""
+    repo = new_repo(tmp_path)
+    d = doc("public", data_status="research_data")
+    d["nodes"].append({"id": "lab:x/source/p", "label": "Source", "props": {"name": "p"}})
+    d["nodes"][0]["props"]["evidence"] = [{"source": "lab:x/source/p", "locator": "p. 1", "quote": "q" * 400}]
+    write(repo, "g/doc.json", d)
+    write(repo, "g/rights.yaml", "sources: {}\n")
+    entry = "sources:\n  lab:x/source/p: {class: %s, licence: CC-BY-4.0, basis: t}\n"
+    write(repo, "g/rights/p.yaml", entry % "open")
+    git(repo, "add", ".")
+    assert guard.check_staged(repo)["ok"], guard.check_staged(repo)["problems"]
+    git(repo, "commit", "-qm", "x", "--no-verify")
+    write(repo, "g/rights/p.yaml", entry % "in_copyright")
+    git(repo, "add", ".")
+    assert set(rules_of(guard.check_staged(repo))) == {"copyright"}
+    git(repo, "rm", "-qf", "g/rights/p.yaml")
+    assert any("no entry" in p["message"] for p in guard.check_staged(repo)["problems"])
+
+
 def test_this_repository_passes_the_guard_and_refuses_a_data_policy(tmp_path):
     res = guard.check_all(REPO)                                # every tracked path of this checkout
     assert res["ok"], guard.report_text(res)

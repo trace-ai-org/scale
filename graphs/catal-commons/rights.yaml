@@ -1,5 +1,6 @@
-# Rights of the sources of catal-commons (scale.rights; scale evidence report): one entry per source, added with
-# the source (class, licence, basis, text_chars). A source without an entry counts as in copyright.
+# Rights of the sources of catal-commons (scale.rights; scale evidence report): the limits, and one entry per
+# source (class, licence, basis, text_chars) added before each source had a file of its own. A new source's entry is
+# rights/<slug>.yaml, read together with this file: two contributions never edit the same one. A source without an entry counts as in copyright.
 # limits: graphs/ quotes no text of a source in copyright (0 characters); its quotes are withheld as sha256 and length,
 # which anyone holding the source restores (scale evidence rehydrate). Public-domain and openly licensed sources are
 # quoted in full.

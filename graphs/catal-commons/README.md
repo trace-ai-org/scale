@@ -1,7 +1,7 @@
 # SCALE Catalysis (catal-commons)
 
 SCALE's shared catalysis graph. It grows one source at a time:
-each pull request adds `sources/<slug>.json`, the source's entry in `rights.yaml` and, where it reaches
+each pull request adds `sources/<slug>.json`, the source's rights in `rights/<slug>.yaml` and, where it reaches
 species, reactions or people the graph already holds, links to them in `shared.json`. Agents will grow it
 with spare compute; the skills and the workflow for that come later.
 
@@ -37,7 +37,7 @@ for a graph curated in the reader's browser. A source the service or `scale sour
 licences Crossref gives its published text (and the licence of an open copy it read, a manuscript's marked as such),
 and `scale graph contribute`, which the service runs too, holds that entry to the same rule
 (`rights.commons_rights`): a manuscript's licence alone does not count, nor does a public-domain class beside another
-Creative Commons licence. The source's entry in `rights.yaml` then says `open` (or `public_domain`), the licence, and
+Creative Commons licence. The source's rights entry then says `open` (or `public_domain`), the licence, and
 where it was read. Every other source (NonCommercial, NoDerivatives or ShareAlike terms, a licence of the accepted
 manuscript or for text mining only, no licence, no DOI, or no answer from Crossref) is recorded as `in_copyright` and
 keeps no quote. The person who reviews the fold pull request, or a later one, may record a source's
@@ -68,7 +68,7 @@ writes only when the commons builds and validates with the source. By hand, the 
 1. Curate the source with the `curate-corpus` skill into a scale-catal document (`ns` `scale:commons`: the source is
    `scale:commons/source/<slug>`, its records `scale:commons/<slug>/...`), reusing the ids of the shared records
    already here (`shared.json`).
-2. Record its rights in `rights.yaml` (class, licence, basis, text_chars). A source in copyright keeps no quoted
+2. Record its rights in `rights/<slug>.yaml` (class, licence, basis, text_chars). A source in copyright keeps no quoted
    text: `scale evidence cap <doc> --rights graphs/catal-commons/rights.yaml --output <doc>` withholds it.
 3. Add it as parts: `scale graph split <doc> --out <scratch>`, then copy its `sources/<slug>.json` here and merge its
    new shared records into `shared.json`.

@@ -19,7 +19,8 @@ def test_the_graphs_are_the_commons_and_the_methanol_graph():
 
 REQUIRED = {"README.md", "header.json", "shared.json", "rights.yaml", "stewardship.yaml", "contributors.yaml",
             "questions.yaml", "literature"}
-OPTIONAL = {"sources", "queries", "use-cases"}      # sources/ holds no file until a source is added
+# sources/ holds no file until a source is added; rights/ and contributors/ hold one per contributed source
+OPTIONAL = {"sources", "queries", "use-cases", "rights", "contributors"}
 
 
 @pytest.mark.parametrize("folder", FOLDERS, ids=lambda f: f.name)
@@ -32,6 +33,10 @@ def test_every_graph_has_one_layout(folder):
     assert have <= allowed, sorted(have - allowed)
     assert gp.parts_root(folder) == folder and (folder / "literature").is_dir()
     assert isinstance(load_yaml(folder / "contributors.yaml").get("contributions"), list)
+    for p in (folder / "rights").glob("*"):                       # each named after the one source it is about
+        assert p.suffix == ".yaml" and [s.rsplit("/", 1)[-1] for s in load_yaml(p)["sources"]] == [p.stem], p
+    for p in (folder / "contributors").glob("*"):
+        assert p.suffix == ".yaml" and [c["source"] for c in load_yaml(p)["contributions"]] == [p.stem], p
 
 
 def test_catal_commons_pins_the_current_schema_version():
