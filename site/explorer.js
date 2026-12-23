@@ -545,6 +545,12 @@ async function pdfText(file) {                            // "[page N]" and the 
   }
   return { text, pages: pdf.numPages, chars };
 }
+// A supporting PDF as the pages the model reads after the paper's own (S1, S2 …), or why it cannot be read.
+async function pdfPages(file) {
+  const { text, chars } = await pdfText(file);
+  if (chars < 200) return { why: "it has no text layer to read (a scan or pictures)" };
+  return { sha256: await fileSha256(file), pages: text.split(/^\[page \d+\]\n/m).slice(1).map((t) => t.trimEnd()) };
+}
 let curating = false, finishNow = false, commonsVersion = "";   // the schema catal-commons pins: curated under it
 const CARRY_ON = "The curation is not finished. Go on with the tools: read the pages not read yet, write what the source reports with upsert, run check, and call done when it is complete.";
 // Whether a curation recorded anything: the source, its steward and its project are there before the model starts.
@@ -575,7 +581,7 @@ const STAGES = [["read", "Read the PDF"], ["prepare", "Prepare SCALE in your bro
   ["check", "Check every quote against the PDF and fix"]];
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 function curateProgress(job) {
-  const st = { stage: "read", detail: "", pages: 0, seen: new Set(), records: 0, checks: 0, errors: null, t0: Date.now(), log: [], frac: 0 };
+  const st = { stage: "read", detail: "", pages: 0, seen: new Set(), main: 0, records: 0, checks: 0, errors: null, t0: Date.now(), log: [], frac: 0 };
   job.hidden = false;
   job.innerHTML = `<div class="gx-cj-head"><b id="cj-title">Curating</b><span class="gx-subtle" id="cj-time"></span></div>
     <div class="gx-cj-bar"><span id="cj-bar"></span></div>
@@ -621,7 +627,8 @@ function curateProgress(job) {
   // what each tool the model calls says about where it is
   st.tool = (tool, args, result) => {
     if (tool === "read_pages") {
-      for (let n = Number(args.first); n <= Math.min(Number(args.last), st.pages); n++) st.seen.add(n);
+      for (let n = Number(args.first); !args.supplementary && n <= Math.min(Number(args.last), st.main || st.pages); n++) st.seen.add(String(n));
+      for (const m of String(result).matchAll(/^\[page (S\d+)\]/gm)) st.seen.add(m[1]);   // the supporting files' pages it was given
       st.detail = `Read ${st.seen.size} of ${st.pages} pages · ${st.records} records written`;
     } else if (tool === "upsert") {
       try { const r = JSON.parse(result); st.records = r.nodes + r.links; } catch { /* an error, said to the model */ }
@@ -712,8 +719,8 @@ function graphTitle(given, doc, filename) {
 // One publication curated with the reader's key in this browser (pdf.js or the text, scale source start in Pyodide,
 // the model by the curate-corpus skill), its progress drawn in `job`: the Curate dialog's and each paper of an Add a
 // source batch. `bound`: the stewardship of the private graph it goes into (its egress then gated; one approval per
-// provider and access level holds for the page). Sets `paper` (for Curate a source) and returns what was curated.
-async function curateCore(f, job, bound = null) {
+// provider and access level holds for the page). `supporting`: the files that go with it, read ({name, sha256, pages}). Sets `paper` (for Curate a source) and returns what was curated.
+async function curateCore(f, job, bound = null, supporting = []) {
   let st = null;
   try {
     curating = true; finishNow = false; syncCurate();
@@ -721,23 +728,25 @@ async function curateCore(f, job, bound = null) {
     st.go("read", `Reading ${f.name}`);
     const src = /\.pdf$/i.test(f.name) || f.type === "application/pdf" ? await pdfText(f) : await plainText(f);
     if (src.chars < 200) throw new Error("the PDF has no text layer to read (a scan?); curating it needs text, which OCR would give");
-    st.pages = src.pages;
-    st.go("prepare", `${src.pages} pages of text read. Preparing SCALE in your browser (the first time, up to a minute)`);
+    const extra = supporting.reduce((n, s) => n + s.pages.length, 0);
+    st.main = src.pages;
+    st.pages = src.pages + extra;
+    st.go("prepare", `${src.pages} pages of text read${supporting.length ? `, and ${extra} of ${supporting.length} supporting ${supporting.length === 1 ? "file" : "files"}` : ""}. Preparing SCALE in your browser (the first time, up to a minute)`);
     const stem = f.name.replace(/\.(pdf|txt|md)$/i, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "source";
     const isPdf = /\.pdf$/i.test(f.name) || f.type === "application/pdf";
     const who = await identifySource(src.text);
     st.go("prepare", who.doi ? `DOI ${who.doi} found on the first pages${who.confirmed ? ", confirmed by Crossref (only the DOI was sent)" : " (not confirmed by Crossref)"}. Preparing SCALE in your browser`
       : `No DOI found on the first pages: the model will read the title page for it. Preparing SCALE in your browser`);
-    if (isPdf) copies?.hold(f);                    // in this tab's memory only, should the reader agree to a private copy
+    if (isPdf) copies?.hold(f, supporting);                    // in this tab's memory only, should the reader agree to a private copy
     const s = await rpc({ op: "curate_start", text: src.text, name: `${stem}.txt`, version: commonsVersion, ...(bound ? { stewardship: bound } : {}),
-      ...(who.doi ? { doi: who.doi } : {}), ...(who.crossref ? { crossref: who.crossref } : {}), ...(isPdf ? { pdf_sha256: await fileSha256(f) } : {}) });
+      ...(who.doi ? { doi: who.doi } : {}), ...(who.crossref ? { crossref: who.crossref } : {}), ...(isPdf ? { pdf_sha256: await fileSha256(f) } : {}), ...(supporting.length ? { supporting } : {}) });
     $("curate-schema").textContent = `Curated under SCALE Catalysis, schema scale-catal v${s.started.schema_version}, in this browser.`;
     st.go("curate", `Read 0 of ${st.pages} pages · waiting for the model`);
     // egress: what the loop sends (the source's text, the curation graph's records) goes only where the graph may go
     const levels = closedLevels(await rpc({ op: "curate_graph" }));
     const gate = egressGate(levels, ownProvider, providerName(), egressApprovals);
     try { gate(); } catch (err) {                 // a private graph's records: the reader approves the provider, or nothing is sent
-      if (!confirm(`${err.message}\n\nSend this source's text and its curation (access ${levels.join(", ")}) to ${providerName()} (${modelLabel()}) from this page?`)) throw err;
+      if (!confirm(`${err.message}\n\nSend this source's text${supporting.length ? ", its supporting files' text" : ""} and its curation (access ${levels.join(", ")}) to ${providerName()} (${modelLabel()}) from this page?`)) throw err;
       egressApprove(levels, ownProvider, egressApprovals);
     }
     const r = await modelLoop({ system: s.system, tools: s.tools, first: s.first, stop: "done", gate,
@@ -760,7 +769,7 @@ async function curateCore(f, job, bound = null) {
     const title = graphTitle(r.stopInput?.title, doc, f.name);
     doc.graph = { ...(doc.graph || {}), title };
     paper = { title, slug: stem.replace(/[^a-z0-9-]/g, "-").replace(/^-+/, "").slice(0, 60) || "source", source_id: doc.nodes.find((n) => n.label === "Source")?.id || "",
-      about: { file: f.name, sha256: await fileSha256(f), pages: st.pages, model: modelLabel(), schema_version: doc.graph.schema_version,
+      about: { file: f.name, sha256: await fileSha256(f), pages: st.main, ...(s.supporting?.length ? { supporting: s.supporting } : {}), model: modelLabel(), schema_version: doc.graph.schema_version,
         how: "curated in the reader's browser with the reader's own key, by the curate-corpus skill (scale.curation_tools)" } };
     syncCurate();
     const own = doc.nodes.find((n) => n.label === "Source"), said = own?.props?.title || "";
@@ -4063,11 +4072,12 @@ const addUI = addSource({ $, esc, rpc, status, download,
     await openGraph(l.entry, l.text, l.doc);
     if (view === "analyze") openAnalyze(true);
   },
-  curateFile: async (file, el, bound) => {
+  curateFile: async (file, el, bound, supporting) => {
     if (curating) throw new Error("another curation is under way (the Curate dialog): add this paper again when it ends");
     $("curate-job").innerHTML = "";
-    return curateCore(file, el, bound);
+    return curateCore(file, el, bound, supporting);
   },
+  pdfPages: (f) => pdfPages(f),
   paperTitle: (f, lookup) => paperTitle(f, lookup),
   openGraphFile: (f) => openGraphFile(f),
   modelHelp: (cols, roles, doc) => modelHelp(cols, roles, doc),

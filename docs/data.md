@@ -74,7 +74,16 @@ together, by the code of `scale add-source` (`tools/pagelab.py`,
 run in Pyodide by `site/worker.js`). What each file is, the Python router says (`addsource.detect`), so the page and
 the command line agree. The batch is a list, each source with its kind (paper, table) and its state (waiting,
 needs your confirmation, curating, added, failed, skipped, needs your key), each removable before it runs; past 5, the
-first 5 are kept and the others named, and a file of another kind is left out with the reason. When it runs, each table
+first 5 are kept and the others named, and a file of another kind is left out with the reason.
+
+A paper's **supporting files** go with it, up to 10: its supporting information, data tables or notes, as `.pdf`, `.docx`,
+`.txt`, `.md`, `.csv`, `.tsv` or `.xlsx` (**Add supporting files**, under the paper). They are read as the paper's pages S1,
+S2 …, as the curate-corpus skill reads them, and what they report is recorded under the paper, cited by that page. With one
+paper in the list, a file named as publishers name supporting information (`ja4c17915_si_001.pdf`, `MOESM1_ESM.xlsx`) goes
+with it; **On its own** makes it a source again. Pictures and videos are not read, nor is a table or text of more than 200,000
+characters: curate that one on its own. Each file's name and sha256 are in the graph's manifest; the files are not kept.
+
+When it runs, each table
 is confirmed in turn, then each paper is curated with your key, one after another ("paper 2 of 4"). One file's failure is that
 file's; without a key the papers wait for one and the rest goes in. The batch ends with one summary: what each source
 added (records, results), what was skipped or failed and why, Explore and Analyze. A reload in the

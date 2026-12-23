@@ -58,8 +58,10 @@ def curate_start(args_json):
                            stewardship=a.get("stewardship") or None,   # a private graph's, when it goes into one
                            doi=a.get("doi") or None, text_sha256=a.get("pdf_sha256") or None,
                            get=_get, lookup_optional=True)
+    texts = sorted((base / "source" / "work" / "texts").glob("*.txt"))
+    supporting = pagelab.add_supporting(texts[0], a["supporting"]) if a.get("supporting") and texts else []
     _cur = CurationTools(base / "source", where="a web page, in the reader's browser")
-    return json.dumps({"started": started, "source": _cur.info, "system": _cur.system(), "first": _cur.first(),
+    return json.dumps({"started": started, "supporting": supporting, "source": _cur.info, "system": _cur.system(), "first": _cur.first(),
                        "tools": _cur.definitions()}, default=str)
 
 def curate_call(tool, args_json):
@@ -109,7 +111,7 @@ def plot_table(args_json):                   # a linked data file, read here: it
 
 from scale import pagelab
 from scale.util import ScaleError as _ScaleError
-_LAB_FNS = {"new", "detect", "stage", "unstage", "table", "graph", "publication", "bundle", "public_copy", "rename", "sources_of", "files", "restore", "verify", "drop"}
+_LAB_FNS = {"new", "detect", "supporting", "stage", "unstage", "table", "graph", "publication", "bundle", "public_copy", "rename", "sources_of", "files", "restore", "verify", "drop"}
 
 def lab_call(fn, args_json):                 # a private graph made in this page (scale add-source's code), in /lab
     a = json.loads(args_json)
@@ -173,7 +175,7 @@ onmessage = async (e) => {
       postMessage({ id, ok: true, result: JSON.parse(self.plotTable(JSON.stringify(e.data.args || {}))) });
     } else if (op === "curate_start") {
       postMessage({ id, ok: true, result: JSON.parse(self.curate.start(JSON.stringify({ text: e.data.text, name: e.data.name, version: e.data.version || "", stewardship: e.data.stewardship || null,
-        doi: e.data.doi || null, crossref: e.data.crossref || null, pdf_sha256: e.data.pdf_sha256 || null }))) });
+        doi: e.data.doi || null, crossref: e.data.crossref || null, pdf_sha256: e.data.pdf_sha256 || null, supporting: e.data.supporting || null }))) });
     } else if (op === "curate_call") {
       postMessage({ id, ok: true, result: self.curate.call(e.data.tool, JSON.stringify(e.data.args || {})) });
     } else if (op === "contribution") {

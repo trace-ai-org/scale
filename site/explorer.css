@@ -618,6 +618,16 @@ button.gx-add-graph { width: 100%; font: inherit; color: inherit; cursor: pointe
 .gx-batch-row.is-added .gx-batch-state, .gx-batch-row.is-unchanged .gx-batch-state { color: var(--green); }
 .gx-batch-row.is-failed .gx-batch-state { color: #d9534f; }
 .gx-batch-row.is-confirm, .gx-batch-row.is-curating, .gx-batch-row.is-merging { background: color-mix(in srgb, var(--select) 12%, transparent); }
+.gx-with { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.gx-with ul { flex: 1 0 100%; list-style: none; margin: 0; padding: 0 0 0 10px; border-left: 2px solid var(--line); }
+.gx-with li { display: flex; gap: 8px; align-items: center; padding: 2px 0; }
+.gx-with label { margin: 0; }
+.gx-with-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gx-with li > .gx-subtle { flex: 1 1 auto; }
+.gx-with .gx-link { background: none; border: 0; padding: 0; font: inherit; color: var(--link-ink); cursor: pointer; white-space: nowrap; }
+.gx-with .gx-link:hover, .gx-with .gx-link:focus-within { text-decoration: underline; }
+.gx-with input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.gx-with select { font: inherit; max-width: 260px; }
 .gx-batch-stage { margin-top: 12px; }
 .gx-batch-head { margin: 0 0 8px; padding: 6px 10px; border-radius: 8px; background: var(--bg-input); }
 @media (max-width: 600px) { .gx-batch-row { grid-template-columns: 18px minmax(0, 1fr) auto; } .gx-batch-state { grid-column: 2 / -1; } }
