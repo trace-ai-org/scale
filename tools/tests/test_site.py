@@ -709,6 +709,34 @@ def test_the_explorer_runs_scales_own_tools_and_sends_a_readers_key_only_to_thei
     assert "folded = !folded" in js and 'aria-expanded="${open}"' in js and '[aria-expanded="true"] .gx-graph-caret' in css
 
 
+def test_the_explorer_hides_whose_graph_it_is_until_asked_and_never_an_institution_a_source_names():
+    """A graph's stewardship names a project and institutions (my-project and my-lab in a local graph), which say nothing
+    of the science: the canvas leaves them out until their label or link type is picked. An institution anything else
+    links to, or that the stewardship does not name, is drawn."""
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    js = (REPO / "site/explorer.js").read_text(encoding="utf-8")
+    fn = js[js.index("function stewardRecords("):js.index("let G = null;")]
+    ids = ["l:project/my-project", "l:org/my-lab", "l:org/partner", "l:org/maker", "l:c"]
+    link = [("PARTICIPATES_IN", ids[1], ids[0]), ("PARTICIPATES_IN", ids[2], ids[0]), ("SUPPLIED_BY", ids[4], ids[3])]
+    doc = {"graph": {"stewardship": {"project": ids[0], "contributed_by": [ids[1]]}},
+           "nodes": [{"id": i} for i in ids[:4]] + [{"id": ids[4], "props": {"stewardship": {"contributed_by": [ids[2], ids[3]]}}}],
+           "links": [{"type": t, "source": s, "target": o} for t, s, o in link]}
+    graphs = [doc, {"nodes": [{"id": "a"}], "links": []}]
+    for name in ("catal-commons", "methanol-synthesis-pre1966"):
+        head, shared = (json.loads((REPO / "graphs" / name / f"{f}.json").read_text()) for f in ("header", "shared"))
+        graphs.append({"graph": head["graph"], "nodes": shared["nodes"], "links": shared["links"]})
+    run = subprocess.run([node, "-e", fn + "let t = ''; process.stdin.on('data', (d) => (t += d)).on('end', () => "
+                          "console.log(JSON.stringify(JSON.parse(t).map((d) => [...stewardRecords(d)].sort()))));"],
+                         input=json.dumps(graphs), capture_output=True, text=True, timeout=60)
+    assert run.returncode == 0, run.stderr
+    assert json.loads(run.stdout) == [sorted(ids[:3]), [], ["scale:org/scale-researchers", "scale:project/catal-commons"],
+                                      ["scale:org/scale-researchers", "scale:project/methanol-synthesis-pre1966"]]
+    drawn = js[js.index("function visible() {"):js.index("// A node's radius depends")]
+    assert "S.kind !== n.label && S.rel !== STEWARD_EDGE" in drawn and "!steward(n)" in drawn
+
+
 def test_the_site_publishes_the_leaderboard_with_how_it_scores(built):
     out, res = built
     board = json.loads((out / "data/leaderboard.json").read_text())
