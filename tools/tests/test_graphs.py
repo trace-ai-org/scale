@@ -5,7 +5,7 @@ import pytest
 
 from conftest import REPO, spec_of
 from scale import graphparts as gp
-from scale import layout, pgraph, rights
+from scale import commons, layout, pgraph, rights
 from scale.util import load_doc, load_yaml
 
 GRAPHS = REPO / layout.GRAPHS
@@ -37,6 +37,15 @@ def test_every_graph_has_one_layout(folder):
         assert p.suffix == ".yaml" and [s.rsplit("/", 1)[-1] for s in load_yaml(p)["sources"]] == [p.stem], p
     for p in (folder / "contributors").glob("*"):
         assert p.suffix == ".yaml" and [c["source"] for c in load_yaml(p)["contributions"]] == [p.stem], p
+
+
+def test_catal_commons_holds_each_source_once():
+    """The intake looks for a source before it folds it, on main and in the open contributions; two made at the same time
+    under different slugs would both merge, since each adds files of its own. This finds them afterwards."""
+    parts = gp.read_parts(REPO / layout.COMMONS)
+    twice = {slug: [h["file"] for h in hits] for slug, part in parts["sources"].items()
+             if len(hits := commons.find(part, parts)) > 1}
+    assert not twice, twice
 
 
 def test_catal_commons_pins_the_current_schema_version():

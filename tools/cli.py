@@ -1861,7 +1861,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("file"); sp.add_argument("--to", default="graphs/catal-commons", help="the parts folder")
     sp.add_argument("--rights", help="the source's rights file (default: rights.yaml beside the graph)")
     sp.add_argument("--write", action="store_true", help="write the files (default: report what would change)")
-    sp.add_argument("--by", metavar="LOGIN", help="credit the contribution to this GitHub login in contributors.yaml")
+    sp.add_argument("--by", metavar="LOGIN", help="credit the contribution to this GitHub login (contributors/<slug>.yaml)")
     sp = add("build", cmd_graph_build, "build a graph kept as parts (FOLDER/header.json, or FOLDER/parts/) into one "
              "document, sorted by id", gr)
     sp.add_argument("folder"); sp.add_argument("--out", help="the built graph (default: the folder's one *.graph.json, else <folder>.graph.json)")

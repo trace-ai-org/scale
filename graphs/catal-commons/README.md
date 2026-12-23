@@ -14,10 +14,10 @@ The commons takes every source, whatever its licence: open access or not, public
 source's licence changes is only how much of its text the commons quotes, never whether its records are kept. Every
 record (each value with its unit, conditions, outcomes and claims written in our own words) and every evidence
 locator (page, section, figure, table) is kept for every source; the records are CC-BY-4.0. Each source's class is
-recorded in [`rights.yaml`](rights.yaml) with its licence and the basis for it, and `scale check` enforces the quoting
+recorded in [`rights.yaml`](rights.yaml) or, for a source added since, `rights/<slug>.yaml` with its licence and the basis for it, and `scale check` enforces the quoting
 ([`tools/rights.py`](../../tools/rights.py)):
 
-| class in `rights.yaml` | for example | what the commons quotes |
+| class in its rights entry | for example | what the commons quotes |
 |---|---|---|
 | `public_domain` | US patents; works published in the US before 1931 | every quote, verbatim |
 | `open` | an open licence, named by its SPDX id (CC-BY-4.0, CC0-1.0, …) | every quote, verbatim |

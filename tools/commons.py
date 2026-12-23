@@ -340,7 +340,7 @@ SCORING = {
     "example": "a paper with 225 facts and a completeness of 0.4 earns 1 + 1.5 + 0.4 = 2.9 points",
     "counted": "sources that are not free to read: one that is open access (any Creative Commons licence) or in the "
                "public domain (a patent, an old text) joins the commons but is not counted or listed here "
-               "(rights.yaml says which is which)",
+               "(its rights entry says which)",
     "nodes, rels, props": "the records, the links between them and the properties they carry that your papers added, as "
                           "the explorer counts them: shown for size, not scored",
     "recent": "the last 90 days: the same points, of the contributions merged in that time",
