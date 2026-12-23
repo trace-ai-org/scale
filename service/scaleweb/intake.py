@@ -128,7 +128,7 @@ def _quotes_text(folded: list[tuple[str, dict, dict]], withheld: int) -> str:
     if open_:
         kept = sum(r["quotes"]["kept"] for r in open_)
         out += (f"Crossref records {'the source' if len(folded) == 1 else f'{len(open_)} of the sources'} in the public "
-                f"domain or under CC BY for the published text (`rights.yaml` gives the licence and its basis; check it on "
+                f"domain or under CC BY for the published text (its file in `rights/` gives the licence and its basis; check it on "
                 f"the article), so {kept} quotes are kept. ")
     if rest:
         out += (f"{'For the other' if open_ else 'For the'} source{'s' if rest > 1 else ''}, Crossref records no "
@@ -164,7 +164,7 @@ def _fold_text(author: str, pr: int, folded: list[tuple[str, dict, dict]], skipp
         f"**What it adds.** {len(folded)} source{'s' if len(folded) > 1 else ''} to `{COMMONS}`: {total['triples']} "
         f"triples ({total['nodes']} records and {total['links']} links) in {parts}, {shared_added} new shared records "
         f"and {shared_ev} shared records with new evidence, {'each' if len(folded) > 1 else 'the'} source's entry in "
-        f"`rights.yaml`, and the contribution{'s' if len(folded) > 1 else ''} in `contributors.yaml` (the leaderboard).",
+        f"`rights/`, and the contribution{'s' if len(folded) > 1 else ''} in `contributors/` (the leaderboard).",
         "",
         f"**Who.** Contributed by @{author} in #{pr}, from their own curation. Check its values against the sources.",
         "",
@@ -245,7 +245,7 @@ def intake(pr_number: int, repo_name: str, read_token: str, bot_token: str = "",
                 report.append({"file": path, "outcome": "proposed", "pull_request": hit["number"]})
                 continue
             commons.write(res, d)                    # the next source is folded into the commons with this one in it
-            files.update(res["files"])               # shared.json, rights.yaml, contributors.yaml: the latest holds all
+            files.update(res["files"])               # each source its own files; shared.json: the latest holds all
             mine[next(f for f in res["files"] if f.endswith(f"sources/{res['slug']}.json"))] = path
             res["licence"] = licence                 # what Crossref said, for the fold pull request
             folded.append((path, doc, res))

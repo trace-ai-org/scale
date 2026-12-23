@@ -1,5 +1,6 @@
-# Who contributed each source of this folder, one entry per contribution, added by the pull request that
-# adds the source (tools/commons.py). The site's leaderboard ranks contributors from it.
+# Who contributed each source of this folder, for the contributions made before each had a file of its own: a new one
+# is contributors/<slug>.yaml, added by the pull request that adds the source (tools/commons.py). The site's
+# leaderboard ranks contributors from both.
 contributions:
 - github: hlxin
   source: 10.1002-ange.19270400603

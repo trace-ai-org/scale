@@ -331,8 +331,8 @@ class Service:
             + (f", {ref}" if src.get("doi") else "") + f", to `{self.cfg.commons}`: {p['records']['triples']} triples "
             f"({p['records']['nodes']} records and {p['records']['links']} links) in `sources/{p['slug']}.json`, "
             f"{len(p['shared_added'])} new shared records and {len(p['shared_with_new_evidence'])} shared records "
-            "with new evidence in `shared.json`, the source's entry in `rights.yaml`, and the contribution in "
-            "`contributors.yaml` (the leaderboard).",
+            "with new evidence in `shared.json`, the source's entry in `rights/`, and the contribution in "
+            "`contributors/` (the leaderboard).",
             "",
             f"**Repeats discarded.** {len(p['repeats']['records'])} shared records the commons holds under another id "
             f"(pointed to the held record), {p['repeats']['links']} links and {p['repeats']['values']} values it holds "

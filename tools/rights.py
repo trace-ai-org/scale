@@ -49,6 +49,7 @@ from . import layout
 from .util import ScaleError, load_doc, load_yaml, match_text
 
 RIGHTS_FILE = "rights.yaml"
+RIGHTS_DIR = "rights"        # beside it: one file per contributed source, so that two contributions never edit one file
 CLASSES = ("public_domain", "open", "restricted", "in_copyright", "synthetic")
 CAPPED = ("restricted", "in_copyright")
 UNKNOWN_CLASS = "in_copyright"
@@ -61,8 +62,34 @@ WITHHELD = re.compile(r"\b(quote|transcription|second_reading) withheld: sha256:
 
 # ---------------------------------------------------------------- rights files
 def load_rights(path: str | Path) -> dict[str, dict]:
-    """The ``sources`` of a rights file, checked: every entry names a known class, a licence and a basis."""
-    return parse_rights(load_yaml(Path(path)) or {}, path)
+    """The ``sources`` of a rights file and of the files in ``rights/`` beside it (:func:`read_rights`), checked:
+    every entry names a known class, a licence and a basis."""
+    return parse_rights(read_rights(path), path)
+
+
+def read_rights(path: str | Path) -> dict:
+    """A rights file's content with the entries of ``rights/<slug>.yaml`` beside it (one file per source, written by
+    the pull request that adds the source: ``commons.contribute``), as one rights file would hold them."""
+    path = Path(path)
+    own = sorted((path.parent / RIGHTS_DIR).glob("*.yaml")) if path.name == RIGHTS_FILE else []
+    return join_rights(load_yaml(path) or {}, {str(p): load_yaml(p) for p in own}, path)
+
+
+def join_rights(data, own: dict[str, object], path: str | Path):
+    """The parsed rights file ``data`` with the entries of the parsed files ``own`` ({path: content}). A file of one
+    source holds ``sources`` only (the limits are the folder's, in ``rights.yaml``), and a source has one entry."""
+    if not own or not isinstance(data, dict) or not isinstance(data.get("sources"), dict):
+        return data                                 # nothing to join, or malformed: parse_rights says how
+    sources = dict(data["sources"])
+    for name, one in own.items():
+        if not isinstance(one, dict) or set(one) != {"sources"} or not isinstance(one["sources"], dict):
+            raise ScaleError(f"{name}: holds sources: {{<source id>: {{class, licence, basis}}}} and nothing else "
+                             f"(limits are set in {path})")
+        for sid, e in one["sources"].items():
+            if sid in sources:
+                raise ScaleError(f"{name}: {sid} has a rights entry already, in {path} or another file of {RIGHTS_DIR}/")
+            sources[sid] = e
+    return {**data, "sources": sources}
 
 
 def parse_rights(data, path: str | Path) -> dict[str, dict]:

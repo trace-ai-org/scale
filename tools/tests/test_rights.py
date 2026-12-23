@@ -432,3 +432,21 @@ def test_a_gap_report_leaves_the_data_repository_only_within_the_cap(tmp_path, c
     assert main(["evidence", "gap-report", "bad.json", "--corpus", "corpus/new", "-o", "bad.md"]) == 1
     assert not (tmp_path / "bad.md").exists()
     capsys.readouterr()
+
+
+def test_a_source_of_its_own_rights_file_is_read_with_the_folders(tmp_path):
+    """``rights/<slug>.yaml`` beside a rights file gives one source's entry: it takes the folder's limits, may not set
+    its own, and a source with two entries is refused rather than one chosen."""
+    f, own = tmp_path / "rights.yaml", tmp_path / "rights" / "p.yaml"
+    e = {"class": "in_copyright", "licence": "x", "basis": "y"}
+    f.write_text(dump_yaml({"limits": {"quote_chars": 0}, "sources": {BOOK: e}}))
+    own.parent.mkdir()
+    own.write_text(dump_yaml({"sources": {PAPER: e}}))
+    assert rights.load_rights(f) == {BOOK: {"quote_chars": 0, **e}, PAPER: {"quote_chars": 0, **e}}
+    for bad, why in (({"sources": {BOOK: e}}, "has a rights entry already"),
+                     ({"limits": {"quote_chars": 300}, "sources": {PAPER: e}}, "nothing else"),
+                     ({PAPER: e}, "nothing else"), (None, "nothing else"),
+                     ({"sources": {PAPER: {"class": "in_copyright"}}}, "licence is required")):
+        own.write_text(dump_yaml(bad))
+        with pytest.raises(ScaleError, match=why):
+            rights.load_rights(f)

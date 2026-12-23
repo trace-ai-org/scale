@@ -339,11 +339,12 @@ def cmd_graph_build(args):
 
 def cmd_graph_contribute(args):
     from . import commons
-    from .util import load_doc, load_yaml
+    from . import rights
+    from .util import load_doc
     doc = load_doc(args.file)
     rpath = Path(args.rights) if args.rights else Path(args.file).parent / "rights.yaml"
     sid = next((n["id"] for n in commons.sources_of(doc)), None)
-    entry = ((load_yaml(rpath) or {}).get("sources") or {}).get(sid) if rpath.is_file() else None
+    entry = (rights.read_rights(rpath).get("sources") or {}).get(sid) if rpath.is_file() else None
     import datetime
     res = commons.contribute(doc, args.to, entry or {}, _repo(args), contributor=args.by,
                              on=datetime.date.today().isoformat() if args.by else None)
@@ -392,7 +393,7 @@ def cmd_graph_export(args):
         # the export (cap them first, scale evidence cap), never a bundle without its document
         from . import rights
         rf = rights.rights_file(args.file)
-        document = (load_yaml(rf) or {}) if rf else {"sources": {}}
+        document = rights.read_rights(rf) if rf else {"sources": {}}
         m = kgbundle.export(doc, spec, Path(args.out), bid, lineage.pop("version"), texts or None, created=args.created,
                           access=access, keep_less_open=args.keep_less_open, unshipped=unshipped, title=args.title,
                           document=document, **lineage)
@@ -1860,7 +1861,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("file"); sp.add_argument("--to", default="graphs/catal-commons", help="the parts folder")
     sp.add_argument("--rights", help="the source's rights file (default: rights.yaml beside the graph)")
     sp.add_argument("--write", action="store_true", help="write the files (default: report what would change)")
-    sp.add_argument("--by", metavar="LOGIN", help="credit the contribution to this GitHub login in contributors.yaml")
+    sp.add_argument("--by", metavar="LOGIN", help="credit the contribution to this GitHub login (contributors/<slug>.yaml)")
     sp = add("build", cmd_graph_build, "build a graph kept as parts (FOLDER/header.json, or FOLDER/parts/) into one "
              "document, sorted by id", gr)
     sp.add_argument("folder"); sp.add_argument("--out", help="the built graph (default: the folder's one *.graph.json, else <folder>.graph.json)")

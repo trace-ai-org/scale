@@ -459,9 +459,10 @@ def _table(source: str, det: dict, dest: dict, doc: dict, spec: dict, repo: Path
     p = plan(data, best["mapping_yaml"].encode("utf-8"), doc, spec, path.name, uri=uri)
     new = p.pop("document")
     dataset = p.get("input", {}).get("file_dataset") or p["dataset"]
+    from . import rights
     # the cells a value cites are quoted from the Dataset, so the Dataset is a source with rights (the copyright cap)
     rf = _rights_file(dest)
-    held = set(((load_yaml(rf) or {}).get("sources") or {}) if rf.is_file() else {})
+    held = set((rights.read_rights(rf).get("sources") or {}) if rf.is_file() else {})
     need = [x for x in p["added"] if x in (p["dataset"], p.get("input", {}).get("file_dataset")) and x not in held]
     origin = load_mapping(best["mapping_yaml"].encode("utf-8"))["records"][0]["origin"]   # the records' (the mapping's)
     data_rights = opts.get("data_rights")
@@ -729,7 +730,8 @@ def _rights_plan(dest: dict, entries: dict[str, dict]) -> dict:
     data = data if isinstance(data, dict) else {}
     if rf.is_file():
         rights.load_rights(rf)
-    have = dict(data.get("sources") or {})
+    every = rights.read_rights(rf) if rf.is_file() else data          # with the entries of rights/ beside it
+    have = dict(every.get("sources") or {})
     new, same = {}, []
     for sid, e in entries.items():
         if sid in have:
@@ -739,9 +741,9 @@ def _rights_plan(dest: dict, entries: dict[str, dict]) -> dict:
             same.append(sid)
         else:
             new[sid] = e
-    merged = {**data, "sources": {**have, **new}}
+    merged = {**every, "sources": {**have, **new}}
     rights.parse_rights(merged, rf)
-    return {"file": rf, "data": merged if new else None,
+    return {"file": rf, "data": {**data, "sources": {**(data.get("sources") or {}), **new}} if new else None, "every": merged,
             "summary": {"file": str(rf), "added": sorted(new), "unchanged": same}}
 
 
@@ -767,9 +769,7 @@ def _cap(dest: dict, doc: dict, rights_plan: dict, ids: set[str]) -> None:
     from . import rights
     if dest["policy"] is not None and not dest["policy"]["copyright_cap"]:
         return
-    data = rights_plan["data"] or (load_yaml(rights_plan["file"]) if rights_plan["file"].is_file() else None) or \
-        {"sources": {}}
-    rep = rights.report(doc, rights.parse_rights(data, rights_plan["file"]))
+    rep = rights.report(doc, rights.parse_rights(rights_plan["every"], rights_plan["file"]))
     bad = [v for v in rep["violations"] if any(v.startswith(f"{i}:") for i in ids)]
     if bad:
         _fail("the quotes would exceed the copyright cap (" + "; ".join(bad[:5]) + "); nothing was written")
@@ -849,7 +849,7 @@ def _graph(source: str, det: dict, dest: dict, doc: dict, repo: Path, opts: dict
     res = _fold(dest, doc, g, repo, str(p), opts.get("dry_run", False), entries, p.parent)
     if migrated:
         res["migrated_from"] = migrated
-    have = set(((load_yaml(_rights_file(dest)) or {}).get("sources") or {}) if _rights_file(dest).is_file() else ())
+    have = set((rights.read_rights(_rights_file(dest)).get("sources") or {}) if _rights_file(dest).is_file() else ())
     missing = sorted(srcs - set(entries) - have)
     if missing:
         res["warnings_rights"] = (f"{len(missing)} sources the graph quotes have no rights entry in "
