@@ -564,3 +564,13 @@ sources:
     licence: not verified
     basis: contributed by pull request from a reader's own curation; the source's licence was not verified,
       so it is taken as in copyright (Crossref did not answer for its DOI)
+  scale:commons/source/10.1021-acs.jpcc.4c01630:
+    class: open
+    licence: https://creativecommons.org/licenses/by/4.0/
+    basis: the licence Crossref records with the DOI (10.1021/acs.jpcc.4c01630) for the published text,
+      read on 2026-12-23
+  scale:commons/source/10.1063-5.0278197:
+    class: in_copyright
+    licence: not verified
+    basis: contributed by pull request from a reader's own curation; the source's licence was not verified,
+      so it is taken as in copyright (Crossref records no licence of its published text)
