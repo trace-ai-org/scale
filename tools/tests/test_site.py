@@ -712,9 +712,9 @@ def test_the_explorer_runs_scales_own_tools_and_sends_a_readers_key_only_to_thei
 def test_the_site_publishes_the_leaderboard_with_how_it_scores(built):
     out, res = built
     board = json.loads((out / "data/leaderboard.json").read_text())
-    assert board["commons"] == "graphs/catal-commons" and board["weights"] == {"nodes": 1 / 3, "rels": 1 / 3, "props": 1 / 3}
-    assert all(0 <= r["score"] <= 1 for r in board["contributors"])
-    assert set(board) == {"commons", "contributors", "recent", "scoring", "weights"} and res["contributors"] == len(board["contributors"])
+    assert board["commons"] == "graphs/catal-commons" and "√facts / 10" in board["formula"]
+    assert all(r["score"] == round(sum(c["score"] for c in r["contributions"]), 4) for r in board["contributors"])
+    assert set(board) == {"commons", "contributors", "recent", "scoring", "formula"} and res["contributors"] == len(board["contributors"])
     assert all(set(r) == {"rank", "github", "score", "nodes", "rels", "props", "first", "last", "contributions"}
                for r in board["contributors"])                   # no level, no count of sources
     # each contribution is named by its paper's title, with its DOI (or patent) as a link, never by its file's slug
@@ -727,11 +727,13 @@ def test_the_site_publishes_the_leaderboard_with_how_it_scores(built):
     assert pillai["title"].startswith("Interpretable design of Ir-free trimetallic") and pillai["url"] == "https://doi.org/10.1038/s41467-023-36322-5"
     assert all(c["title"] != c["source"] and "&hellip;" not in c["title"] for c in rows)
     assert all(c["url"].startswith("https://") and c["ref"] for c in rows if "url" in c)
-    # the card shows each contributor's nodes, rels and props and the weights of the score, and no level
+    # the card shows each contributor's nodes, rels and props and how the score is made, and no level
     js, css = (REPO / "site/explorer.js").read_text(), (REPO / "site/explorer.css").read_text()
     card = js[js.index("let boardData = null"):js.index("$(\"board-curate\").onclick")]
     # one table: rank, user, nodes, rels and props in columns of their own, and the score last
-    assert "<th>Nodes</th><th>Rels</th><th>Props</th><th>Score</th></tr></thead>" in card and "boardData.weights" in card
+    assert "<th>Nodes</th><th>Rels</th><th>Props</th><th>Score</th></tr></thead>" in card and "boardData.formula" in card
+    order = json.loads(re.search(r"const HOW = (\[.*?\]);", card).group(1))       # every rule has its place, the score first
+    assert order[0] == "score" and sorted(order) == sorted(board["scoring"])
     assert 'id="board-curate">Curate a source</button>' in (REPO / "site/index.html").read_text()
     assert "level" not in card and "sources.length" not in card and ".gx-level" not in css
 
