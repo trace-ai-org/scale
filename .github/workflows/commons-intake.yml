@@ -4,9 +4,13 @@
 #
 # pull_request_target, so that a contribution from a fork can be answered: the job runs this workflow and the tools as
 # they are on the base branch, never the pull request's code; it reads the contributed files through the API, as
-# data. The fold pull request is opened with the bot's token (secret SCALE_COMMONS_TOKEN: a bot account's or a GitHub
-# App's, with contents and pull requests write), so the checks run on it; without the secret the intake only comments
-# what folding would add.
+# data. The fold pull request is opened by the commons intake's own GitHub App, never under a person's account: GitHub
+# lets no author approve their own pull request, and a person's name on it would hide who contributed. The App's token
+# (contents and pull requests write, this repository only, revoked when the job ends) is minted here from this job's
+# OIDC identity, so no key or token is stored: the App trusts this file, on main, on pull_request_target only
+# (governance/repository-settings.md, "The commons intake's App"). Its pull requests start the checks, which the
+# workflow token's do not. Without the variable COMMONS_APP_CLIENT_ID the intake only comments what folding would add;
+# with it, a token that cannot be minted fails the run.
 name: commons-intake
 
 "on":
@@ -27,19 +31,32 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
-      pull-requests: write
-      issues: write
+      pull-requests: write     # comments what folding would add while the App is not set up
+      id-token: write          # exchanged for the App's token below
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v5
+      # every step of this job could ask for its OIDC token: the actions and uv are pinned and no cache is restored (the
+      # Python packages `uv sync` installs are not locked)
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86   # v5
+        with:
+          version: "0.14.0"
+          enable-cache: false
       - name: Install the tools
         run: uv sync
+      - name: The commons intake App's token
+        id: app
+        if: vars.COMMONS_APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e   # v3.5.0
+        with:
+          client-id: ${{ vars.COMMONS_APP_CLIENT_ID }}
+          permission-contents: write
+          permission-pull-requests: write
       - name: Fold the contribution into catal-commons
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          SCALE_COMMONS_TOKEN: ${{ secrets.SCALE_COMMONS_TOKEN }}
+          COMMONS_APP_TOKEN: ${{ steps.app.outputs.token }}
           PR: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
         run: uv run env PYTHONPATH=service python -m scaleweb.intake --pr "$PR" --repo "$REPO"

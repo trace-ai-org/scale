@@ -91,10 +91,12 @@ class Repo:
         return sha
 
     def open_contributions(self) -> list[dict]:
-        """The open pull requests from ``contrib/`` branches, each with the source parts it adds."""
+        """The open pull requests from this repository's ``contrib/`` branches, each with the source parts it adds. A
+        fork's branch of that name is anyone's: it neither holds a source back nor is read."""
         out = []
         for pr in self.paged("/pulls?state=open"):
-            if not pr["head"]["ref"].startswith(BRANCH_PREFIX):
+            origin = (pr["head"].get("repo") or {}).get("full_name") or ""       # none once a fork is deleted
+            if not pr["head"]["ref"].startswith(BRANCH_PREFIX) or origin.lower() != self.name.lower():
                 continue
             files = self.pull_files(pr["number"])
             parts = {}
@@ -124,8 +126,12 @@ class Repo:
             if e.code == 422:
                 raise FileExistsError(f"the branch {branch} exists: this source has a contribution open") from e
             raise
-        pr = self._api("POST", "/pulls", {"title": title, "head": branch, "base": "main", "body": body,
-                                          "maintainer_can_modify": True})
+        try:
+            pr = self._api("POST", "/pulls", {"title": title, "head": branch, "base": "main", "body": body,
+                                              "maintainer_can_modify": True})
+        except urllib.error.HTTPError:                  # no branch is left without its pull request: a rerun can open it
+            self._api("DELETE", f"/git/refs/heads/{branch}")
+            raise
         if reviewers:
             try:
                 self._api("POST", f"/pulls/{pr['number']}/requested_reviewers", {"reviewers": reviewers})
