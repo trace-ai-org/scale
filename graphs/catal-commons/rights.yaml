@@ -569,3 +569,8 @@ sources:
     licence: https://creativecommons.org/licenses/by/4.0/
     basis: the licence Crossref records with the DOI (10.1021/jacs.6c05163) for the published text, read
       on 2026-12-23
+  scale:commons/source/10.1038-s41467-018-07970-9:
+    class: open
+    licence: https://creativecommons.org/licenses/by/4.0
+    basis: the licence Crossref records with the DOI (10.1038/s41467-018-07970-9) for the published text,
+      read on 2026-12-23
