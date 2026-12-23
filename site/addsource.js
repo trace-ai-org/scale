@@ -123,7 +123,9 @@ export function refusal(name) {
   if (TAKES.includes(ext)) return "";
   if (ext === ".json" || ext === ".zip") return "a graph or a bundle opens directly, with Open a graph or bundle in the Graphs panel";
   if (ext === ".xls") return "save it as .xlsx or .csv";
-  return `not one of ${TAKES.join(", ")}`;
+  if (SUPPORTS.includes(ext)) return "it goes with a paper: add it under the paper, with Add supporting files";
+  const why = supportRefusal(name);                // a video, a picture, an archive: said as what it is
+  return why.startsWith("not one of") ? `not one of ${TAKES.join(", ")}` : why;
 }
 // The options `scale add-source` takes from the reader's answers (state.opts), without empty ones; confirm de-duplicated.
 export function cleanOpts(o) {
@@ -205,6 +207,25 @@ export async function kept() { try { return (await idbDo("readonly", (s) => s.ge
 export const MAX_BATCH = 5;                    // files curated in one batch of Curate a source
 export const labs = new Map();                  // id -> { id, entry, text, doc, manifest, saved, kept, steps }
 export const unsaved = () => [...labs.values()].filter((l) => !l.saved);
+
+// A paper's supporting files (its supporting information, data tables): read with it, as its pages S1, S2 …, and
+// recorded under it, never as sources of their own.
+export const SUPPORTS = [".pdf", ".docx", ".txt", ".md", ".csv", ".tsv", ".xlsx"];
+export const MAX_SUPPORTING = 10;              // for one paper
+const extOf = (name) => (String(name).toLowerCase().match(/\.[a-z0-9]+$/) || [""])[0];
+export function supportRefusal(name) {
+  const ext = extOf(name);
+  if (SUPPORTS.includes(ext)) return "";
+  if (/^\.(mp4|mov|avi|mkv|wmv|webm|m4v|mpe?g|mp3|wav)$/.test(ext)) return "video and sound cannot be curated";
+  if (/^\.(png|jpe?g|gif|tiff?|bmp|svg|webp|heic)$/.test(ext)) return "a picture has no text to read";
+  if (/^\.(zip|rar|7z|gz|tar)$/.test(ext)) return "unpack it, and add the files in it";
+  if (ext === ".xls" || ext === ".doc") return `save it as ${ext}x`;
+  return `not one of ${SUPPORTS.join(", ")}`;
+}
+// A file whose name says it is supporting information, as publishers name it (ja4c17915_si_001.pdf, MOESM1_ESM.xlsx,
+// mmc1.pdf). "Si" alone is silicon, so only a capital SI counts as a word.
+export const namedSupporting = (name) => /_si_\d{3}|moesm\d+|_esm\b|(^|[^a-z])mmc\d+\b|supplement|supporting[ _-]?(info|material|file|data)/i.test(name)
+  || /(^|[^A-Za-z0-9])E?SI([^A-Za-z0-9]|$)/.test(name);
 
 // The page's controller. env: { $, esc, rpc, status, showLab(lab, view), changed(), openCurateWith(file),
 // openGraphFile(file), modelHelp(columns, roles, levels) (null without a key), paper() (the publication curated in
@@ -320,15 +341,63 @@ export function addSource(env) {
   // ---- choosing: files into the list, each read by the Python router (what it is)
   async function addFiles(list) {
     if (B.running) return;
-    const all = [...(list || [])], files = all.filter((f) => !refusal(f.name));
-    B.refused = all.filter((f) => refusal(f.name)).map((f) => ({ name: f.name, why: refusal(f.name) }));
+    let all = [...(list || [])];
+    // one paper, and files named as its supporting information: they go with it (each can be put on its own again)
+    const isDoc = (n) => [".pdf", ".txt"].includes(extOf(n)) && !namedSupporting(n);
+    const held = B.items.filter((x) => isDoc(x.name) && x.state !== "failed"), docs = all.filter((f) => isDoc(f.name));
+    const theirs = held.length + docs.length === 1 ? all.filter((f) => namedSupporting(f.name)) : [];
+    all = all.filter((f) => !theirs.includes(f));
+    const files = all.filter((f) => !refusal(f.name));
+    B.refused = all.filter((f) => refusal(f.name)).map((f) => ({ name: f.name,
+      why: namedSupporting(f.name) && supportRefusal(f.name) || refusal(f.name) }));
     const room = Math.max(0, MAX_BATCH - B.items.length);
     B.dropped = [...B.dropped, ...files.slice(room).map((f) => f.name)];
     const fresh = files.slice(0, room).map((file) => ({ key: `i${++B.seq}`, name: file.name, file, size: file.size, kind: "", state: "reading" }));
     B.items.push(...fresh);
+    const paper = theirs.length && (held[0] || fresh.find((x) => isDoc(x.name)));
+    if (paper) attach(paper, theirs);
     renderPick();
     await Promise.all(fresh.map(readItem));
     renderPick();
+  }
+  // files that go with a paper, read as they are added, so that one that cannot be read says so before anything runs
+  function attach(it, list) {
+    if (B.running) return;
+    it.with ||= [];
+    for (const file of list) {
+      const why = supportRefusal(file.name) || (it.with.filter((s) => s.state !== "failed").length >= MAX_SUPPORTING ? `at most ${MAX_SUPPORTING} files with one paper` : "");
+      const s = { key: `s${++B.seq}`, name: file.name, file, state: why ? "failed" : "reading", why };
+      it.with.push(s);
+      if (!why) readSupporting(s);
+    }
+    renderPick();
+  }
+  async function readSupporting(s) {
+    const token = B.token;
+    try {
+      const r = extOf(s.name) === ".pdf" ? await env.pdfPages(s.file)
+        : await lab("supporting", { name: s.name, data_b64: bytesToB64(new Uint8Array(await s.file.arrayBuffer())) });
+      if (r.why) throw new Error(r.why);
+      Object.assign(s, { state: "ready", pages: r.pages, sha256: r.sha256 });
+    } catch (e) { Object.assign(s, { state: "failed", why: e.message || String(e) }); }
+    if (token === B.token) renderPick();
+  }
+  // a source of the batch made a supporting file of a paper of it, or the reverse
+  function goWith(key, paperKey) {
+    const it = B.items.find((x) => x.key === key), paper = B.items.find((x) => x.key === paperKey);
+    if (!it || !paper || it === paper) return;
+    B.items = B.items.filter((x) => x !== it);
+    attach(paper, [it.file, ...(it.with || []).map((s) => s.file)]);
+  }
+  function standAlone(paper, s) {
+    paper.with = paper.with.filter((x) => x !== s);
+    addAlone(s.file);
+  }
+  async function addAlone(file) {
+    const it = { key: `i${++B.seq}`, name: file.name, file, size: file.size, kind: "", state: "reading" };
+    B.items.push(it);
+    renderPick();
+    await readItem(it);
   }
   async function readItem(it) {
     const token = B.token;
@@ -357,7 +426,32 @@ export function addSource(env) {
       <span class="gx-batch-n">${i + 1}</span><span class="gx-batch-name" title="${esc(it.name)}">${esc(it.name)}</span>
       <span class="gx-chip gx-batch-kind">${esc(KIND[it.kind] || "…")}</span>
       <span class="gx-batch-state">${esc(STATE[it.state] || it.state)}${it.why ? `<span class="gx-subtle">: ${esc(it.why)}</span>` : it.what ? `<span class="gx-subtle">: ${esc(it.what)}</span>` : ""}</span>
-      ${editable ? `<button type="button" class="gx-icon-btn" data-remove="${esc(it.key)}" aria-label="Remove ${esc(it.name)}" title="Remove it from the batch">×</button>` : ""}</li>`).join("");
+      ${editable ? `<button type="button" class="gx-icon-btn" data-remove="${esc(it.key)}" aria-label="Remove ${esc(it.name)}" title="Remove it from the batch">×</button>` : ""}
+      ${supportingRows(it, editable)}</li>`).join("");
+  }
+  // under a paper: the files that go with it; before the batch runs, a way to add some, or to say this one is another's
+  function supportingRows(it, editable) {
+    const list = it.with || [], paper = it.kind === "paper" && it.state !== "failed";
+    const others = editable && it.state === "waiting" ? B.items.filter((x) => x !== it && x.kind === "paper" && x.state !== "failed") : [];
+    if (!list.length && !(editable && paper) && !others.length) return "";
+    const can = editable && B.items.length < MAX_BATCH;
+    const more = list.reduce((n, s) => n + (s.state === "ready" ? s.pages.length : 0), 0);
+    const longer = more ? `${more} more ${more === 1 ? "page" : "pages"} to read: curating takes longer and may cost more.` : "";
+    return `<div class="gx-with">${list.length ? `<ul aria-label="Supporting files of ${esc(it.name)}">${list.map((s) => `<li class="is-${esc(s.state)}">
+        <span class="gx-with-name" title="${esc(s.name)}">${esc(s.name)}</span>
+        <span class="gx-subtle">${s.state === "reading" ? "reading…" : s.state === "ready" ? `supporting file, ${s.pages.length} ${s.pages.length === 1 ? "page" : "pages"}` : `<span class="gx-err">left out: ${esc(s.why)}</span>`}</span>
+        ${can && !refusal(s.name) ? `<button type="button" class="gx-link" data-alone="${esc(s.key)}" title="Curate it as a source of its own">On its own</button>` : ""}
+        ${editable ? `<button type="button" class="gx-icon-btn" data-drop="${esc(s.key)}" aria-label="Remove ${esc(s.name)}" title="Remove it">×</button>` : ""}</li>`).join("")}</ul>` : ""}
+      ${editable && paper ? `<label class="gx-link" title="Its SI, data tables or notes: read with the paper and recorded under it">+ Add supporting files<input type="file" multiple accept="${SUPPORTS.join(",")}" data-with="${esc(it.key)}"></label>${longer ? `<span class="gx-subtle">${longer}</span>` : ""}` : ""}
+      ${others.length ? `<label class="gx-subtle">This file is <select data-of="${esc(it.key)}" aria-label="What ${esc(it.name)} is"><option value="">a source of its own</option>${
+        others.map((x) => `<option value="${esc(x.key)}">supporting ${esc(x.name)}</option>`).join("")}</select></label>` : ""}</div>`;
+  }
+  function wireSupporting(list) {
+    const find = (key) => { for (const p of B.items) { const s = (p.with || []).find((x) => x.key === key); if (s) return [p, s]; } return []; };
+    list.querySelectorAll("[data-with]").forEach((el) => (el.onchange = () => { const p = B.items.find((x) => x.key === el.dataset.with); if (p) attach(p, [...el.files]); }));
+    list.querySelectorAll("[data-of]").forEach((el) => (el.onchange = () => goWith(el.dataset.of, el.value)));
+    list.querySelectorAll("[data-drop]").forEach((b) => (b.onclick = () => { const [p, s] = find(b.dataset.drop); if (p) p.with = p.with.filter((x) => x !== s); renderPick(); }));
+    list.querySelectorAll("[data-alone]").forEach((b) => (b.onclick = () => { const [p, s] = find(b.dataset.alone); if (p) standAlone(p, s); }));
   }
   // the batch before it runs: the list (each removable), what will happen to papers, the graph it goes into, Start
   function renderPick() {
@@ -381,9 +475,10 @@ export function addSource(env) {
       + "All of them go into one graph. You confirm how each table is read, then each paper is curated.";
     $("batch-list").innerHTML = rows(true);
     $("batch-list").querySelectorAll("[data-remove]").forEach((b) => (b.onclick = () => { B.items = B.items.filter((x) => x.key !== b.dataset.remove); if (!B.items.length) B.dropped = []; renderPick(); }));
+    wireSupporting($("batch-list"));
     const papers = count("paper"), key = env.key(), note = env.modelNote();
     $("batch-papers").innerHTML = !papers ? "" : key
-      ? `<div class="gx-add-q"><p>${papers} ${papers === 1 ? "paper" : "papers"}: each one's text goes to <b>${esc(key)}</b> with your key, and to no
+      ? `<div class="gx-add-q"><p>${papers} ${papers === 1 ? "paper" : "papers"}: each one's text, with its supporting files, goes to <b>${esc(key)}</b> with your key, and to no
           one else; the model curates them one after another by SCALE's curate-corpus skill in this browser, every quote checked against the text. A PDF or text is never kept.</p>
         ${note ? `<p class="${note.warn ? "gx-card-warn" : "gx-subtle"}">${esc(note.text)} <button type="button" class="gx-btn gx-btn-tiny" id="batch-model">Change the model</button></p>` : ""}
         <label class="gx-check"><input type="checkbox" id="batch-attest"${B.attest ? " checked" : ""}> I have lawful access to ${papers === 1 ? "this paper" : "these papers"} (for example through my library) and curate ${papers === 1 ? "it" : "them"} to record the knowledge ${papers === 1 ? "it reports" : "they report"}: only what is derived from ${papers === 1 ? "it" : "them"} (findings, values and short cited quotes).</label></div>`
@@ -395,7 +490,7 @@ export function addSource(env) {
     syncStart();
   }
   function syncStart() {
-    const reading = B.items.some((x) => x.state === "reading"), any = B.items.some((x) => x.state === "waiting");
+    const reading = B.items.some((x) => x.state === "reading" || (x.with || []).some((s) => s.state === "reading")), any = B.items.some((x) => x.state === "waiting");
     const needAttest = count("paper") && env.key() && !B.attest;
     $("batch-start").disabled = reading || !any || !!needAttest;
     $("batch-start").title = reading ? "Still reading the files" : !any ? "Nothing to curate" : needAttest ? "Tick the statement about the papers first" : "";
@@ -479,7 +574,8 @@ export function addSource(env) {
     B.head = `<p class="gx-batch-head"><b>Paper ${n} of ${of}</b>: ${esc(it.name)}</p>`;
     show(`<div class="gx-curate-job" id="batch-job"></div>`);
     try {
-      const c = await env.curateFile(it.file, $("batch-job"), l.doc?.graph?.stewardship || null);
+      const c = await env.curateFile(it.file, $("batch-job"), l.doc?.graph?.stewardship || null,
+        (it.with || []).filter((s) => s.state === "ready").map(({ name, sha256, pages }) => ({ name, sha256, pages })));
       if (!c.check.ok) throw Object.assign(new Error(`its check still reports ${c.check.errors.length + (c.check.errors_not_shown || 0)} problems; it did not go in (curate it again, or with another model)`), { changeModel: true });
       const res = await addPaper(l.id);
       settle(it, res.status === "merged" ? "added" : "unchanged", { res, what: `${res.added || 0} records and links (${c.title})`, why: "" });

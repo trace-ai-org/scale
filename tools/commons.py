@@ -30,9 +30,8 @@ is contributed to a parts folder (docs/graph-parts.md) in four steps, all determ
 5. **Credit.** With a contributor (a GitHub login), the contribution is added to the folder's ``contributors.yaml``:
    who, which source, on which day, the records, links and properties its part adds (``records``, ``links``,
    ``props``), its evidence-backed triples (``triples``: the statements it adds) and how complete it is by the domain
-   checklist (``completeness``). ``leaderboard`` ranks the contributors from it by one score, a fixed weighting of
-   the nodes, rels and props they added, each scaled by the board's largest total of it, so that a score is
-   between 0 and 1 (``WEIGHTS``, ``SCORING``).
+   checklist (``completeness``). ``leaderboard`` ranks the contributors from it by the points of the papers they
+   added (``points``, ``SCORING``), which nobody else's contribution changes.
 
 ``scale graph contribute G --to graphs/catal-commons [--rights R] [--write]`` runs it; the web service opens the pull
 request with the files it returns.
@@ -44,6 +43,7 @@ import copy
 import datetime as _dt
 import html
 import json
+import math
 import re
 from pathlib import Path
 
@@ -331,31 +331,34 @@ def props_count(nodes: list[dict], links: list[dict]) -> int:
     return sum(len(r.get("props") or {}) for r in [*nodes, *links])
 
 
-# How the leaderboard scores, in one place (published with it, so that everyone can see what counts). Each of the
-# three counts is scaled by the largest total of that count on the board (the leader in nodes has 1 for nodes), and the
-# score is their weighted sum: between 0 and 1 whatever the size of the commons, 1 only for a contributor who leads in
-# all three. The weights are fixed and equal, so that no one count outweighs the others by its size alone. Changing
-# them is a pull request.
-WEIGHTS = {"nodes": 1 / 3, "rels": 1 / 3, "props": 1 / 3}
-KEYS = ("nodes", "rels", "props")
+# How the leaderboard scores, in one place (published with it, so that everyone can see what counts). Each paper earns
+# points of its own and a contributor's score is their sum: it never falls, and nobody else's contribution changes it.
+# The square root makes a second paper worth more than the same facts padded onto the first. Changing the rules is a
+# pull request.
+PAPER_FACTS = 25                                   # the facts from which a paper earns the point for being added
+FORMULA = "1 + √facts / 10 + completeness, summed over the papers"
 SCORING = {
-    "score": "⅓ × nodes / most nodes + ⅓ × rels / most rels + ⅓ × props / most props, between 0 and 1: each count "
-             "is a contributor's total over their merged contributions, divided by the largest total of that count on "
-             "the board (all time, or the last 90 days); ties are ranked by GitHub login",
+    "score": "the sum of the points of each paper you added: 1 + √facts / 10 + completeness. It only grows, and nobody "
+             "else's contributions change it; ties are ranked by GitHub login",
+    "1 point": f"for adding the paper, once it has at least {PAPER_FACTS} facts",
+    "facts": "the statements the paper's part of the commons adds that cite evidence: each link between two records and "
+             "each value a record or link states. 100 facts earn 1 point, 400 earn 2: a second paper counts for more "
+             "than padding the first",
+    "completeness": "how much of the domain checklist that applies to the paper is filled in, from 0 to 1 (0 when none "
+                    "applies)",
+    "example": "a paper with 225 facts and a completeness of 0.4 earns 1 + 1.5 + 0.4 = 2.9 points",
     "counted": "sources that are not free to read: one that is open access (any Creative Commons licence) or in the "
                "public domain (a patent, an old text) joins the commons but is not counted or listed here "
                "(rights.yaml says which is which)",
-    "nodes": "the records a contribution adds under its own source (its part of the commons, sources/<slug>.json)",
-    "rels": "the links between records that part adds",
-    "props": "the properties its records and links carry, as the explorer counts them",
-    "weights": "fixed and equal, so that no one of the three counts outweighs the others by its size alone",
-    "recent": "the last 90 days: contributions merged in that time",
+    "nodes, rels, props": "the records, the links between them and the properties they carry that your papers added, as "
+                          "the explorer counts them: shown for size, not scored",
+    "recent": "the last 90 days: the same points, of the contributions merged in that time",
 }
 
 
-def score(counts: dict, most: dict) -> float:
-    """The weighted sum of the counts, each divided by the board's largest total of it: 0 to 1 (4 decimals)."""
-    return round(sum(WEIGHTS[k] * (counts[k] / most[k] if most.get(k) else 0) for k in KEYS), 4)
+def points(facts: int, complete: float | None) -> float:
+    """One paper's points (``FORMULA``), to 4 decimals."""
+    return round((1 if facts >= PAPER_FACTS else 0) + math.sqrt(facts) / 10 + (complete or 0), 4)
 
 
 def contributions(folder: str | Path) -> list[dict]:
@@ -381,18 +384,17 @@ def _names(folder: Path, slug: str) -> dict:
     return out
 
 
-def _counts(folder: Path, c: dict) -> tuple[int, int, int]:
-    """A contribution's nodes, rels and props: as the ledger records them; a row written before the ledger kept
-    ``props`` has them counted from its part (``sources/<slug>.json`` in the folder's layout), which no later
-    contribution changes."""
-    nodes, rels = int(c.get("records") or 0), int(c.get("links") or 0)
-    if c.get("props") is not None:
-        return nodes, rels, int(c["props"])
-    part = folder / graphparts.part_path(folder, f"sources/{c['source']}.json")
-    if not part.is_file():
-        return nodes, rels, 0
-    doc = json.loads(part.read_text(encoding="utf-8"))
-    return nodes, rels, props_count(doc.get("nodes") or [], doc.get("links") or [])
+def _counts(folder: Path, c: dict) -> tuple[int, int, int, int]:
+    """A contribution's nodes, rels, props and facts (its ``triples``): as the ledger records them; a row written
+    before the ledger kept ``props`` or ``triples`` has them counted from its part (``sources/<slug>.json`` in the
+    folder's layout), which no later contribution changes."""
+    nodes, rels, kept = int(c.get("records") or 0), int(c.get("links") or 0), (c.get("props"), c.get("triples"))
+    if None in kept:
+        part = folder / graphparts.part_path(folder, f"sources/{c['source']}.json")
+        doc = json.loads(part.read_text(encoding="utf-8")) if part.is_file() else {}
+        of = doc.get("nodes") or [], doc.get("links") or []
+        kept = tuple(f(*of) if k is None else k for k, f in zip(kept, (props_count, triples)))
+    return nodes, rels, int(kept[0]), int(kept[1])
 
 
 def _open_sources(folder: Path) -> set[str]:
@@ -403,10 +405,9 @@ def _open_sources(folder: Path) -> set[str]:
 
 
 def leaderboard(folder: str | Path, since: str | None = None) -> list[dict]:
-    """The contributors scored by ``WEIGHTS`` (0 to 1, each count scaled by the board's largest total of it) and
-    ranked by score, then by login:
+    """The contributors ranked by score, the sum of their papers' ``points``, then by login:
     ``[{rank, github, score, nodes, rels, props, first, last, contributions: [{source, title, ref, url, added,
-    nodes, rels, props, score}]}]`` (``ref`` and ``url`` when the source has a DOI or a web address). A source that is open access or
+    nodes, rels, props, facts, completeness, score}]}]`` (``ref`` and ``url`` when the source has a DOI or a web address). A source that is open access or
     in the public domain is not counted, and a contributor of only such sources is not on the board
     (``rights.openly_available``). ``since`` (a day) keeps only the contributions merged from that day on (the recent board)."""
     folder = Path(folder)
@@ -420,18 +421,16 @@ def leaderboard(folder: str | Path, since: str | None = None) -> list[dict]:
         g = by.setdefault(str(c["github"]).lower(), {"github": str(c["github"]), "score": 0, "nodes": 0, "rels": 0,
                                                     "props": 0, "first": str(c["added"]), "last": str(c["added"]),
                                                     "contributions": []})
-        n, r, p = _counts(folder, c)
+        n, r, p, facts = _counts(folder, c)
+        done = c.get("completeness")
         g["contributions"].append({"source": str(c["source"]), **_names(folder, str(c["source"])), "added": str(c["added"]), "nodes": n, "rels": r,
-                                   "props": p})
+                                   "props": p, "facts": facts, "completeness": done, "score": points(facts, done)})
         g["nodes"] += n
         g["rels"] += r
         g["props"] += p
         g["first"], g["last"] = min(g["first"], str(c["added"])), max(g["last"], str(c["added"]))
-    most = {k: max((g[k] for g in by.values()), default=0) for k in KEYS}     # the board's largest totals
     for g in by.values():
-        g["score"] = score(g, most)
-        for x in g["contributions"]:
-            x["score"] = score(x, most)                # its share of the contributor's score, on the same scale
+        g["score"] = round(sum(x["score"] for x in g["contributions"]), 4)
         g["contributions"].sort(key=lambda x: (-x["score"], x["source"]))
     ranked = sorted(by.values(), key=lambda g: (-g["score"], g["github"].lower(), g["github"]))
     return [{"rank": i + 1, **g} for i, g in enumerate(ranked)]
@@ -439,9 +438,9 @@ def leaderboard(folder: str | Path, since: str | None = None) -> list[dict]:
 
 def boards(folder: str | Path, today: str | None = None) -> dict:
     """The leaderboard as the site and the service publish it: all time and the last 90 days, with ``SCORING`` and
-    ``WEIGHTS``."""
+    ``FORMULA``."""
     day = _dt.date.fromisoformat(today) if today else _dt.date.today()
-    return {"scoring": SCORING, "weights": WEIGHTS, "contributors": leaderboard(folder),
+    return {"scoring": SCORING, "formula": FORMULA, "contributors": leaderboard(folder),
             "recent": leaderboard(folder, since=(day - _dt.timedelta(days=90)).isoformat())}
 
 

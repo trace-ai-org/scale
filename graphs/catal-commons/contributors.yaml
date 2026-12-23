@@ -881,3 +881,19 @@ contributions:
   props: 1105
   triples: 615
   completeness: 0.294
+- github: VoltWang
+  source: 10.1021-acs.jpcc.4c01630
+  added: '2026-12-23'
+  records: 38
+  links: 93
+  props: 421
+  triples: 299
+  completeness: 0.852
+- github: VoltWang
+  source: 10.1063-5.0278197
+  added: '2026-12-23'
+  records: 35
+  links: 75
+  props: 347
+  triples: 230
+  completeness: 0.403

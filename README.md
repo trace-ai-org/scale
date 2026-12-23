@@ -55,7 +55,8 @@ with its source, its reported unit, a short verbatim quote and its uncertainty, 
 **Curate a source**, in the toolbar, turns up to 5 files at once (`.pdf`, `.csv`, `.xlsx`, `.txt`) into one graph in your
 browser: papers, patents, theses, reports and data tables, in any mix.
 
-1. **Choose the files.** They go into a new local graph, Private unless you choose Public.
+1. **Choose the files.** They go into a new local graph, Private unless you choose Public. A paper's SI and data tables go
+   with it (**Add supporting files**, under the paper).
 2. **Confirm each table.** The page shows how it reads every column, and adds nothing until you agree.
 3. **Let the model read each paper.** This needs your API key: the paper's text goes only to that provider (its DOI is also
    looked up at Crossref).

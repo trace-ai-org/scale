@@ -709,12 +709,40 @@ def test_the_explorer_runs_scales_own_tools_and_sends_a_readers_key_only_to_thei
     assert "folded = !folded" in js and 'aria-expanded="${open}"' in js and '[aria-expanded="true"] .gx-graph-caret' in css
 
 
+def test_the_explorer_hides_whose_graph_it_is_until_asked_and_never_an_institution_a_source_names():
+    """A graph's stewardship names a project and institutions (my-project and my-lab in a local graph), which say nothing
+    of the science: the canvas leaves them out until their label or link type is picked. An institution anything else
+    links to, or that the stewardship does not name, is drawn."""
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    js = (REPO / "site/explorer.js").read_text(encoding="utf-8")
+    fn = js[js.index("function stewardRecords("):js.index("let G = null;")]
+    ids = ["l:project/my-project", "l:org/my-lab", "l:org/partner", "l:org/maker", "l:c"]
+    link = [("PARTICIPATES_IN", ids[1], ids[0]), ("PARTICIPATES_IN", ids[2], ids[0]), ("SUPPLIED_BY", ids[4], ids[3])]
+    doc = {"graph": {"stewardship": {"project": ids[0], "contributed_by": [ids[1]]}},
+           "nodes": [{"id": i} for i in ids[:4]] + [{"id": ids[4], "props": {"stewardship": {"contributed_by": [ids[2], ids[3]]}}}],
+           "links": [{"type": t, "source": s, "target": o} for t, s, o in link]}
+    graphs = [doc, {"nodes": [{"id": "a"}], "links": []}]
+    for name in ("catal-commons", "methanol-synthesis-pre1966"):
+        head, shared = (json.loads((REPO / "graphs" / name / f"{f}.json").read_text()) for f in ("header", "shared"))
+        graphs.append({"graph": head["graph"], "nodes": shared["nodes"], "links": shared["links"]})
+    run = subprocess.run([node, "-e", fn + "let t = ''; process.stdin.on('data', (d) => (t += d)).on('end', () => "
+                          "console.log(JSON.stringify(JSON.parse(t).map((d) => [...stewardRecords(d)].sort()))));"],
+                         input=json.dumps(graphs), capture_output=True, text=True, timeout=60)
+    assert run.returncode == 0, run.stderr
+    assert json.loads(run.stdout) == [sorted(ids[:3]), [], ["scale:org/scale-researchers", "scale:project/catal-commons"],
+                                      ["scale:org/scale-researchers", "scale:project/methanol-synthesis-pre1966"]]
+    drawn = js[js.index("function visible() {"):js.index("// A node's radius depends")]
+    assert "S.kind !== n.label && S.rel !== STEWARD_EDGE" in drawn and "!steward(n)" in drawn
+
+
 def test_the_site_publishes_the_leaderboard_with_how_it_scores(built):
     out, res = built
     board = json.loads((out / "data/leaderboard.json").read_text())
-    assert board["commons"] == "graphs/catal-commons" and board["weights"] == {"nodes": 1 / 3, "rels": 1 / 3, "props": 1 / 3}
-    assert all(0 <= r["score"] <= 1 for r in board["contributors"])
-    assert set(board) == {"commons", "contributors", "recent", "scoring", "weights"} and res["contributors"] == len(board["contributors"])
+    assert board["commons"] == "graphs/catal-commons" and "√facts / 10" in board["formula"]
+    assert all(r["score"] == round(sum(c["score"] for c in r["contributions"]), 4) for r in board["contributors"])
+    assert set(board) == {"commons", "contributors", "recent", "scoring", "formula"} and res["contributors"] == len(board["contributors"])
     assert all(set(r) == {"rank", "github", "score", "nodes", "rels", "props", "first", "last", "contributions"}
                for r in board["contributors"])                   # no level, no count of sources
     # each contribution is named by its paper's title, with its DOI (or patent) as a link, never by its file's slug
@@ -727,11 +755,13 @@ def test_the_site_publishes_the_leaderboard_with_how_it_scores(built):
     assert pillai["title"].startswith("Interpretable design of Ir-free trimetallic") and pillai["url"] == "https://doi.org/10.1038/s41467-023-36322-5"
     assert all(c["title"] != c["source"] and "&hellip;" not in c["title"] for c in rows)
     assert all(c["url"].startswith("https://") and c["ref"] for c in rows if "url" in c)
-    # the card shows each contributor's nodes, rels and props and the weights of the score, and no level
+    # the card shows each contributor's nodes, rels and props and how the score is made, and no level
     js, css = (REPO / "site/explorer.js").read_text(), (REPO / "site/explorer.css").read_text()
     card = js[js.index("let boardData = null"):js.index("$(\"board-curate\").onclick")]
     # one table: rank, user, nodes, rels and props in columns of their own, and the score last
-    assert "<th>Nodes</th><th>Rels</th><th>Props</th><th>Score</th></tr></thead>" in card and "boardData.weights" in card
+    assert "<th>Nodes</th><th>Rels</th><th>Props</th><th>Score</th></tr></thead>" in card and "boardData.formula" in card
+    order = json.loads(re.search(r"const HOW = (\[.*?\]);", card).group(1))       # every rule has its place, the score first
+    assert order[0] == "score" and sorted(order) == sorted(board["scoring"])
     assert 'id="board-curate">Curate a source</button>' in (REPO / "site/index.html").read_text()
     assert "level" not in card and "sources.length" not in card and ".gx-level" not in css
 
@@ -1075,7 +1105,7 @@ def test_curate_a_source_is_one_dialog_for_any_source_and_keeps_the_work(tmp_pat
     assert "fetch(" not in add and "XMLHttpRequest" not in add
     # a publication needs the reader's own key, names the provider its text goes to, and is curated into the private
     # graph chosen; a download reopens as a private graph; a changed reading asks again what was confirmed
-    assert "env.key()" in add and "with your key, and to no" in add and "curateCore(file, el, bound)" in js
+    assert "env.key()" in add and "with your key, and to no" in add and "curateCore(file, el, bound, supporting)" in js
     assert "function reconfirm()" in add
     # what a curated paper is: its DOI read from its first pages, confirmed by Crossref (only the DOI sent), and its
     # PDF's sha256, given to curate.start in the worker (which has no network: the page's Crossref answer is handed
@@ -1182,6 +1212,25 @@ def test_a_batch_takes_up_to_five_papers_and_tables_into_one_private_graph():
                   "console.log(JSON.stringify(['a.PDF', 'b.csv', 'c.xlsx', 'd.txt', 'g.json', 'b.zip', 'o.xls', 'n.md', 'x'].map(refusal)));")
         got = json.loads(subprocess.run([node, "--input-type=module", "-e", script], capture_output=True, text=True, timeout=60).stdout)
         assert got[:4] == [""] * 4 and all("Open a graph or bundle" in x for x in got[4:6]) and all(got[6:])
+
+
+def test_supporting_files_go_with_their_paper_and_silicon_is_not_supporting_information():
+    css = (REPO / "site/explorer.css").read_text(encoding="utf-8")
+    assert "text-overflow: ellipsis" in css[css.index(".gx-keep-list small {"):].split("}")[0]    # a long PDF name fits
+    assert "curating takes longer" in (REPO / "site/addsource.js").read_text(encoding="utf-8")
+    node = node_or_skip()
+    script = (f"import {{ refusal, supportRefusal, namedSupporting }} from {json.dumps((REPO / 'site/addsource.js').as_uri())};\n"
+              "const n = (f, l) => l.map(f);\nconsole.log(JSON.stringify({ takes: n(supportRefusal, ['a.PDF', 'b.docx', 'c.csv', 'd.xlsx', 'e.md', 'f.tsv', 'g.txt']),"
+              " not: n(supportRefusal, ['a.mp4', 'b.png', 'c.zip', 'd.doc', 'e.cif']), alone: n(refusal, ['a.mp4', 'b.docx']),"
+              " si: n(namedSupporting, ['ja4c17915_si_001.pdf', '41467_2022_29926_MOESM1_ESM.pdf', '1-s2.0-S002-mmc1.pdf', 'Supplementary_Materials.pdf', 'Hitt 2021 SI.pdf', 'ESI-2.docx']),"
+              " paper: n(namedSupporting, ['Pt on Si.pdf', 'CO2 on Si-supported Cu.pdf', 'Siahrostami 2020.pdf', 'support effects of TiO2.pdf', 'nature_si.pdf']) }));")
+    run = subprocess.run([node, "--input-type=module", "-e", script], capture_output=True, text=True, timeout=60)
+    assert run.returncode == 0, run.stderr
+    got = json.loads(run.stdout)
+    assert got["takes"] == [""] * 7 and all(got["not"])
+    assert "video" in got["not"][0] and "picture" in got["not"][1] and "unpack" in got["not"][2]
+    assert "video" in got["alone"][0] and "Add supporting files" in got["alone"][1]
+    assert got["si"] == [True] * 6 and got["paper"] == [False] * 5
 
 
 def test_a_private_graph_is_contributed_as_a_public_copy_its_reader_makes():

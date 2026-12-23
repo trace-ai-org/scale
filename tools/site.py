@@ -9,7 +9,7 @@
 * ``data/query-graph.md``, the query-graph skill, which a question asked in the page follows;
 * ``data/schemas/<version>.json``, each schema version an offered graph pins, as its labels (module, properties) and
   link types (module, from, to), so the explorer says how much of the schema a graph uses and shows the whole of it;
-* ``data/leaderboard.json``, the contributors of catal-commons ranked by the nodes, rels and props they added (``commons.WEIGHTS``)
+* ``data/leaderboard.json``, the contributors of catal-commons ranked by the points of the papers they added (``commons.points``)
   (``commons.boards``: all time and the last 90 days, with how scoring works; the reach of each source is the web
   service's to count, so the page asks the service for it when one is set up);
 * ``py/scale-py.zip``, the ``scale`` package with the data a wheel bundles (``layout.BUNDLE``), which the page runs

@@ -3,7 +3,7 @@
 // page text; the reader unticks it to keep the paper to themselves. The contribution is the same either way. The PDF is the one curated in this tab, or one the
 // reader chooses; the page keeps no copy of its own.
 const letters = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
-export const AGREED = "Keep a private copy (the PDF and its text) with the SCALE maintainers, so that it can be curated again when SCALE improves. It is never published.";
+export const AGREED = "Keep a private copy (the PDF, its text and that of its supporting files) with the SCALE maintainers, so that it can be curated again when SCALE improves. It is never published.";
 
 // The Creative Commons licence in a Crossref record (its answer, as text), for the published text and in force
 export function openLicence(record, today = new Date().toISOString().slice(0, 10)) {
@@ -32,8 +32,15 @@ export function isPaper(p, sha, text) {
   return letters(p.title).length >= 20 && letters(head).includes(letters(p.title));
 }
 
+// Supporting files' pages, headed as the curation reads them (skills/curate-corpus/scripts/si_pages.py)
+export function supportingText(files) {
+  let n = 0;
+  return files.flatMap((s) => s.pages.map((p) => `[page S${++n}]\nSupporting information file: ${s.name}\n${p.trimEnd()}\n`)).join("\n");
+}
+
 export function privateCopies(env) {               // env: {$, esc, url, pdfText, sha256}
   const { $, esc } = env, held = new Map();        // sha256 -> the PDF curated in this tab
+  const extras = new Map();                        // that PDF -> the pages of its supporting files, as they were read
   let chosen = [];
   async function ask(doc, registry, schema, go) {
     chosen = [];
@@ -44,7 +51,7 @@ export function privateCopies(env) {               // env: {$, esc, url, pdfText
     const files = papers.map((p) => held.get(p.sha256) || null);
     const draw = () => {
       $("keep-list").innerHTML = papers.map((p, i) => `<li><span>${esc(p.title)}</span>${files[i]
-        ? `<small>PDF ready: ${esc(files[i].name)}</small>`
+        ? `<small title="${esc(files[i].name)}">PDF ready: ${esc(files[i].name)}</small>`
         : `<label class="gx-btn gx-btn-tiny">Choose its PDF<input type="file" accept=".pdf,application/pdf" data-paper="${i}" hidden></label>`}</li>`).join("");
       $("keep-list").querySelectorAll("input").forEach((el) => (el.onchange = () => pick(Number(el.dataset.paper), el.files[0])));
       $("keep-list").hidden = !$("keep-agree").checked;
@@ -83,7 +90,8 @@ export function privateCopies(env) {               // env: {$, esc, url, pdfText
       try {
         const { sha256: _, open: __, ...about } = p, form = new FormData();
         form.set("pdf", f, "paper.pdf");
-        form.set("text", (await env.pdfText(f)).text);
+        const own = (await env.pdfText(f)).text, more = extras.get(f) || [];
+        form.set("text", more.length ? `${own.trimEnd()}\n\n${supportingText(more)}` : own);
         form.set("meta", JSON.stringify({ ...about, agreed: true, agreed_to: `${AGREED} (a box ticked by default, left ticked)` }));
         const r = await fetch(`${env.url}/papers`, { method: "POST", body: form, headers: { Authorization: `Bearer ${token}` } });
         if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `it answered ${r.status}`);
@@ -93,5 +101,5 @@ export function privateCopies(env) {               // env: {$, esc, url, pdfText
     return !list.length ? "" : sent === list.length ? ` The private ${sent === 1 ? "copy was" : "copies were"} sent.`
       : ` ${list.length - sent} private ${list.length - sent === 1 ? "copy was" : "copies were"} not sent (${why}); your contribution is not affected.`;
   }
-  return { hold: async (f) => { const s = await env.sha256(f); if (s) held.set(s, f); }, ask, send };
+  return { hold: async (f, supporting = []) => { extras.set(f, supporting); const s = await env.sha256(f); if (s) held.set(s, f); }, ask, send };
 }
