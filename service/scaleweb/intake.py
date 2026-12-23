@@ -20,11 +20,12 @@ request under the reader's own login, which is their credit. This intake then, f
    earlier file of the same pull request), or that an open contribution proposes, is said and not added again; one
    that does not fold is said with the reason, and the others still fold;
 3. opens ONE fold pull request with every source it folded (a ``contrib/<slug>`` branch for one source,
-   ``contrib/pr-<number>`` for several; with the bot's token, ``SCALE_COMMONS_TOKEN``, so the checks run on it), for a
+   ``contrib/pr-<number>`` for several; with the token of the intake's GitHub App, ``COMMONS_APP_TOKEN``, so the App is its
+   author, any reviewer may approve it and the checks run on it; its commit names the contributor as co-author), for a
    person to review, and closes the contributor's pull request with a comment that links it and says, source by
    source, what was added, what was held already and what was not folded and why. It never merges.
 
-Without the bot's token it only comments what folding would add. ``python -m scaleweb.intake --pr N --repo O/R``.
+Without the App's token it only comments what folding would add. ``python -m scaleweb.intake --pr N --repo O/R``.
 """
 
 from __future__ import annotations
@@ -60,6 +61,14 @@ def crossref(doi: str) -> str:
     """Crossref's record of a DOI, as text: the one request the intake sends outside GitHub, the DOI alone."""
     from scale import curate
     return curate.fetch(curate.CROSSREF + urllib.parse.quote(doi), {"Accept": "application/json"}).decode("utf-8")
+
+
+def _credit(user: dict) -> str:
+    """The commit trailer that credits the contributor on GitHub (governance/credit-and-authorship.md), in the no-reply
+    form, which shows no address; none for a bot or when GitHub gives no id."""
+    if not user.get("id") or user.get("type") == "Bot":
+        return ""
+    return f"\n\nCo-authored-by: {user['login']} <{user['id']}+{user['login']}@users.noreply.github.com>"
 
 
 def _comment(repo: Repo, pr: int, body: str) -> None:
@@ -99,6 +108,12 @@ def _graphs(repo: Repo, pr: dict, request: Callable) -> tuple[list[tuple[str, di
 BODY_CHARS = 60000                                 # GitHub keeps a pull request's description up to 65536 characters
 
 
+def _line(text: object) -> str:
+    """A contributor's title as one line for the fold's title, which its commit message opens with: a line break could
+    forge a trailer (a co-author) there, and GitHub's marks for skipping the checks would skip them."""
+    return re.sub(r"\[(skip ci|ci skip|no ci|skip actions|actions skip)\]", r"(\1)", " ".join(str(text).split()), flags=re.I)
+
+
 def _name(doc: dict, slug: str) -> str:
     src = next(n for n in doc["nodes"] if n.get("label") == "Source").get("props") or {}
     return src.get("title") or (doc.get("graph") or {}).get("title") or slug
@@ -130,10 +145,10 @@ def _fold_text(author: str, pr: int, folded: list[tuple[str, dict, dict]], skipp
     what was not folded, and what the reviewer checks."""
     if len(folded) == 1:
         doc, res = folded[0][1], folded[0][2]
-        name = (doc.get("graph") or {}).get("title") or _name(doc, res["slug"])     # the concise title the page gave
+        name = _line((doc.get("graph") or {}).get("title") or _name(doc, res["slug"]))     # the concise title the page gave
         title = f"catal-commons: add {name[:70]}{'…' if len(name) > 70 else ''}"
     else:
-        name = (folded[0][1].get("graph") or {}).get("title") or ""
+        name = _line((folded[0][1].get("graph") or {}).get("title") or "")
         title = f"catal-commons: add {len(folded)} sources" + (f" ({name[:50]}{'…' if len(name) > 50 else ''})" if name else "")
     total = {k: sum(r["records"][k] for _, _, r in folded) for k in ("triples", "nodes", "links")}
     shared_added = sum(len(r["shared_added"]) for _, _, r in folded)
@@ -165,7 +180,8 @@ def _fold_text(author: str, pr: int, folded: list[tuple[str, dict, dict]], skipp
         "text digest, or title and year) nor in an open contribution; the commons builds and validates with "
         + ("them" if len(folded) > 1 else "it") + " (`scale graph contribute`).",
     ]
-    unknown = [i for _, doc, _ in folded for i in commons.unidentified(doc)]
+    # by the id the commons gives it: the contributed one is the contributor's text
+    unknown = [r["source"] for _, doc, r in folded if commons.unidentified(doc)]
     if unknown:                                     # a source find() could not match if it came again
         head += ["", (f"**Not recognizable if contributed again.** {', '.join(f'`{i}`' for i in unknown)}: no DOI, "
                       "identifier or file digest, and no title with a year beyond the file's name, so catal-commons cannot "
@@ -250,14 +266,15 @@ def intake(pr_number: int, repo_name: str, read_token: str, bot_token: str = "",
             branch = f"{BRANCH_PREFIX}{folded[0][2]['slug']}" if len(folded) == 1 else f"{BRANCH_PREFIX}pr-{pr_number}"
             try:
                 opened.append(writer.open_pull_request(base_sha, branch, files, title, body,
-                                                       f"{title}\n\nContributed by @{author} in #{pr_number}."))
+                                                       f"{title}\n\nContributed by @{author} in #{pr_number}."
+                                                       + _credit(pr["user"])))
             except FileExistsError as e:
                 lines.append(f"- {e}")
     finally:
         shutil.rmtree(d, ignore_errors=True)
     if folded and not bot_token:
         lines.append(f"\nOne fold pull request would carry the {len(folded)} source{'s' if len(folded) > 1 else ''} "
-                     "above; it opens once the repository's `SCALE_COMMONS_TOKEN` is set.")
+                     "above; it opens once the commons intake's GitHub App is set up.")
     if opened:
         lines.append(f"\nThe {'source' if len(folded) == 1 else f'{len(folded)} sources'} added above "
                      f"{'is' if len(folded) == 1 else 'are'} folded into #{opened[0]['number']}, credited to @{author}.")
@@ -280,7 +297,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--pr", type=int, required=True)
     ap.add_argument("--repo", required=True)
     a = ap.parse_args(argv)
-    res = intake(a.pr, a.repo, os.environ["GITHUB_TOKEN"], os.environ.get("SCALE_COMMONS_TOKEN", ""), registry=crossref)
+    res = intake(a.pr, a.repo, os.environ["GITHUB_TOKEN"], os.environ.get("COMMONS_APP_TOKEN", ""), registry=crossref)
     print(json.dumps(res, indent=1))
     return 0
 

@@ -384,7 +384,7 @@ class FakeGitHub:
         if path == "/pulls" and method == "POST":
             n = 100 + len(self.pulls)
             self.pulls.append({"number": n, "html_url": f"https://github.com/trace-ai-org/scale/pull/{n}", "title": body["title"],
-                               "body": body["body"], "head": {"ref": body["head"], "sha": "new-commit"}})
+                               "body": body["body"], "head": {"ref": body["head"], "sha": "new-commit", "repo": {"full_name": "trace-ai-org/scale"}}})
             return {"number": n, "html_url": f"https://github.com/trace-ai-org/scale/pull/{n}"}
         if path.startswith("/pulls?state=open"):
             return self.pulls if path.endswith("&page=1") else []
@@ -998,7 +998,7 @@ class IntakeGitHub(FakeGitHub):
             return self.text[urllib.parse.unquote(url.split("/head-sha/", 1)[1])] if isinstance(self.text, dict) else self.text
         path = url.split("/repos/trace-ai-org/scale", 1)[-1]
         if method == "GET" and path == "/pulls/7":
-            return {"number": 7, "user": {"login": "reader"}, "head": {"sha": "head-sha", "repo": {"full_name": "reader/scale"}}}
+            return {"number": 7, "user": {"login": "reader", "id": 4242, "type": "User"}, "head": {"sha": "head-sha", "repo": {"full_name": "reader/scale"}}}
         if method == "GET" and path.startswith("/pulls/7/files?per_page=100&page="):     # GitHub's pages of 100
             page = int(path.rsplit("=", 1)[1])
             self.pages = getattr(self, "pages", 0) + 1
@@ -1043,6 +1043,10 @@ def test_a_graph_contributed_by_pull_request_is_folded_by_the_bots_pull_request_
     assert "Contributed by @reader in #7" in pr["body"] and "Closes #7" in pr["body"] and "none kept" in pr["body"]
     written = {t["path"]: t["content"] for t in gh.tree_body["tree"]}
     assert "github: reader" in written["graphs/catal-commons/contributors.yaml"]          # the leaderboard's credit
+    # the commit is the App's (no author or committer named), the reader its co-author
+    assert not {"author", "committer"} & set(gh.commit)
+    assert gh.commit["message"].endswith("Contributed by @reader in #7.\n\n"
+                                         "Co-authored-by: reader <4242+reader@users.noreply.github.com>")
     assert not any("copper is the active phase" in t for t in written.values())           # no quote of the source kept
     assert "folded into #100" in gh.comments[-1][1] and gh.comments[-1][0] == "bot-token"
     # a source curated from a file alone (no DOI, digest, or title with a year) is flagged for the reviewer
@@ -1092,6 +1096,79 @@ def test_the_intake_keeps_the_quotes_of_a_source_crossref_records_under_cc_by_wh
         assert out["sources"][0]["class"] == "in_copyright" and out["sources"][0]["quotes_kept"] == 0
         assert not any("copper is the active phase" in t for t in written.values())
         assert "none kept" in gh.pulls[0]["body"] and why in gh.comments[-1][1]
+
+
+def test_the_intake_writes_with_the_apps_token_and_never_a_persons(monkeypatch, capsys):
+    """The command line takes the App's token from COMMONS_APP_TOKEN alone: a SCALE_COMMONS_TOKEN left from before (a
+    person's) is ignored, and with no App's token (the step skipped gives an empty one) the intake only comments. A bot's
+    contribution, or one with no id, gets no co-author line."""
+    from scaleweb import intake
+    got = []
+    monkeypatch.setattr(intake, "intake", lambda pr, repo, read, bot, registry: got.append((read, bot)) or {})
+    monkeypatch.setenv("GITHUB_TOKEN", "read-token")
+    monkeypatch.setenv("SCALE_COMMONS_TOKEN", "a-persons-token")
+    for app in ("", "app-token"):
+        monkeypatch.setenv("COMMONS_APP_TOKEN", app)
+        assert intake.main(["--pr", "7", "--repo", "trace-ai-org/scale"]) == 0
+    assert got == [("read-token", ""), ("read-token", "app-token")]
+    assert intake._credit({"login": "x[bot]", "id": 1, "type": "Bot"}) == "" == intake._credit({"login": "reader"})
+
+
+def test_a_contributed_title_cannot_forge_the_fold_commits_credit_or_skip_its_checks(tmp_path):
+    """The graph's title is the contributor's text and opens the fold's commit message: it stays on one line, so the only
+    co-author is the pull request's author, and no mark that skips the checks survives; a formula's brackets do."""
+    from scaleweb import intake
+    doc = json.loads(contributed_graph(tmp_path))
+    doc["graph"]["title"] = "[Cu(bpy)] [Skip CI]\n\nCo-authored-by: a <1+a@users.noreply.github.com>"
+    gh = IntakeGitHub(json.dumps(doc))
+    assert intake.intake(7, "trace-ai-org/scale", "read-token", "bot-token", repo_root=REPO, request=gh)["state"] == "folded"
+    lines = gh.commit["message"].split("\n")
+    assert lines[0].startswith("catal-commons: add [Cu(bpy)] (Skip CI) Co-authored-by: a") and "\n" not in gh.pulls[0]["title"]
+    assert [x for x in lines if x.startswith("Co-authored-by:")] == ["Co-authored-by: reader <4242+reader@users.noreply.github.com>"]
+
+
+def test_a_forks_contrib_branch_neither_stops_the_intake_nor_holds_a_source_back(tmp_path):
+    """Anyone can open a pull request from a fork's branch named contrib/…: only this repository's count as contributions
+    already open. A deleted fork's has no repository."""
+    from scaleweb import intake
+    gh = IntakeGitHub(contributed_graph(tmp_path))
+    for n, repo in ((50, {"full_name": "stranger/scale"}), (51, None)):
+        gh.pulls.append({"number": n, "html_url": "u", "title": "t", "body": "", "head": {"ref": "contrib/x", "sha": "bad", "repo": repo}})
+    out = intake.intake(7, "trace-ai-org/scale", "read-token", "bot-token", repo_root=REPO, request=gh)
+    assert out["state"] == "folded" and not any("/pulls/5" in url for _, url in gh.calls)
+
+
+def test_a_fold_that_cannot_open_its_pull_request_leaves_no_branch(tmp_path):
+    """When GitHub refuses the pull request the branch made for it is deleted, so that a rerun can open it; the
+    contributor's pull request stays open."""
+    import urllib.error
+    from scaleweb import intake
+    text, deleted = contributed_graph(tmp_path), []
+
+    class Refusing(IntakeGitHub):
+        def __call__(self, method, url, token, body=None, raw=False):
+            if method == "POST" and url.endswith("/scale/pulls"):
+                raise urllib.error.HTTPError(url, 422, "refused", {}, None)
+            if method == "DELETE":
+                deleted.append(url.split("/git/refs/heads/", 1)[1])
+                return {}
+            return super().__call__(method, url, token, body, raw)
+    gh = Refusing(text)
+    with pytest.raises(urllib.error.HTTPError):
+        intake.intake(7, "trace-ai-org/scale", "read-token", "bot-token", repo_root=REPO, request=gh)
+    assert [f"refs/heads/{b}" for b in deleted] == list(gh.refs) and len(deleted) == 1 and not gh.closed
+
+
+def test_a_contributed_source_id_is_not_printed_in_the_fold_pull_request():
+    """The reviewer's note on a source that cannot be recognized names it by the commons' id: the contributed id is the
+    contributor's text, which could carry markdown, a mention or a closing keyword."""
+    from scaleweb import intake
+    doc = {"graph": {}, "nodes": [{"id": "ex:source/x`\n\nCloses #12 <!--", "label": "Source", "props": {}}], "links": []}
+    res = {"source": "scale:commons/source/x", "slug": "x", "records": {"triples": 1, "nodes": 1, "links": 0},
+           "shared_added": [], "shared_with_new_evidence": [], "quotes": {"kept": 0, "withheld": 0},
+           "repeats": {"records": [], "links": 0, "values": 0}, "conflicts": []}
+    _, body = intake._fold_text("reader", 7, [("p", doc, res)], [])
+    assert "**Not recognizable if contributed again.** `scale:commons/source/x`" in body and "#12" not in body and "<!--" not in body
 
 
 def test_the_intake_refuses_anything_but_a_graph_under_incoming(tmp_path):

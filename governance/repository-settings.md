@@ -78,7 +78,8 @@ gh api -X PUT repos/$OWNER/$REPO/actions/permissions/workflow -f default_workflo
 ```
 
 The workflow token is read-only unless a workflow asks for more in its `permissions:`; no workflow asks for
-`contents: write`, and none opens or approves pull requests. No workflow uses `pull_request_target`.
+`contents: write` except `reviewers`, whose merge job merges an approved pull request, and none opens or approves pull
+requests with it. Only `commons-intake` uses `pull_request_target`: it runs main's code and reads the contribution as data.
 
 | workflow | runs | needs |
 |---|---|---|
@@ -86,6 +87,7 @@ The workflow token is read-only unless a workflow asks for more in its `permissi
 | `triage` | weekly, or started by hand | nothing (it opens a digest issue with the workflow token, `issues: write`) |
 | `scale-agents` | every new issue, comment and pull-request review by a collaborator (`author_association` OWNER, MEMBER or COLLABORATOR; not a bot's, and not an approval with no text), or by hand from `main` | the secret `CLAUDE_CODE_OAUTH_TOKEN` (or `ANTHROPIC_API_KEY`) and the Claude GitHub App (below) |
 | `reviewers` | every submitted review and every push to a pull request from this repository | nothing (the workflow token, `pull-requests: write`: withdraws or renews review requests, comments) |
+| `commons-intake` | a pull request that adds a graph to `graphs/catal-commons/incoming/` | the variable `COMMONS_APP_CLIENT_ID` and the commons intake's App (below); no secret |
 | `publish` | a published GitHub release | the `pypi` environment and the trusted publisher (section 6); configured, first used for v0.2.0 |
 
 ## 4. Secrets
@@ -134,6 +136,36 @@ commenting, opening the pull request), and they would stop without a reply. The 
 comment text read as data, and minimal permissions; the job's workflow token only reads the contents. Each run's
 summary shows what the agents did (`display_report`). For a public repository, consider the action's own GitHub tools
 in place of `gh`, so that the scrub can stay on.
+
+### The commons intake's App
+
+The commons intake (`.github/workflows/commons-intake.yml`) opens the fold pull requests under a GitHub App of its own,
+so that a contribution never carries a person's name who did not make it and every reviewer may approve it. The
+contributor is credited in `contributors.yaml`, in the pull request and as the commit's co-author. No key is stored: the
+App trusts the workflow's OIDC identity (GitHub's workload federation, a public preview since December 2026, which needs an
+App that is private and owned by the organization). An owner of the organization sets it up, before the
+workflow that uses it merges:
+
+1. **Register the App** (organization Settings → Developer settings → GitHub Apps → New GitHub App). Name: for example
+   `scale-commons-intake`; homepage: `https://github.com/trace-ai-org/scale`; no callback URL, no user authorization;
+   **Webhook → Active off**, no event. Repository permissions: **Contents: read and write**, **Pull requests: read
+   and write** (Metadata: read-only comes with them); no other, `Workflows` and `Administration` above all. Installable
+   **only on this account**. Generate no private key and no client secret.
+2. **Trust the workflow** (the App → Credentials → Workload federation → New policy): repository `trace-ai-org/scale`,
+   workflow file `.github/workflows/commons-intake.yml`, branch `main`, selected events: `pull_request_target` alone.
+3. **Install it** on the organization, *Only select repositories*: `scale`.
+4. **Name it to the workflow**, by its client ID (not a secret):
+   `gh variable set COMMONS_APP_CLIENT_ID --repo trace-ai-org/scale`.
+5. After its first fold pull request, delete the secret `SCALE_COMMONS_TOKEN` that the intake used before, and revoke
+   that token in the account that made it.
+
+`pull_request_target` runs the workflow file of `main`, whoever opens the pull request, and the policy names that file and
+branch, so neither a fork nor a branch with a changed workflow gets the App's token. The App is no reviewer and never approves
+or merges.
+
+A contributor who is also a reviewer could approve the fold of their own contribution, since GitHub sees the App as its
+author, and it would merge: nothing enforces the rule that another reviewer approves it
+([GOVERNANCE.md](GOVERNANCE.md): never its author).
 
 ## 5. Branch ruleset for `main`
 
@@ -225,6 +257,7 @@ writes only to Pages; no secret is needed.
 - [ ] `codeowners/errors` returns no errors
 - [ ] workflow token read-only; Actions may not approve pull requests
 - [ ] `CLAUDE_CODE_OAUTH_TOKEN` (or `ANTHROPIC_API_KEY`) and the Claude GitHub App only when the agents are used
+- [ ] the commons intake's App registered, trusted, installed and named (section 4); `SCALE_COMMONS_TOKEN` deleted
 - [x] `main` ruleset applied (one approval, no code-owner requirement, required checks, no bypass actor)
 - [x] `v*` tag ruleset; `pypi` environment; PyPI trusted publisher (the environment's required reviewers and
       `v*` tag policy once the repository is public: GitHub offers them free only on public repositories)

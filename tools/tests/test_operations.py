@@ -78,6 +78,32 @@ def test_every_reviewer_is_asked_and_one_approval_withdraws_the_other_requests(t
     assert "pull_request_target" not in wf.read_text() and "review.body" not in wf.read_text()
 
 
+def test_the_commons_intake_opens_pull_requests_as_its_app_with_no_stored_credential():
+    """The fold pull request is the intake App's, so any reviewer may approve it: its token is minted for the run from
+    the job's OIDC identity, for contents and pull requests alone; no secret is read, no job token writes contents, the
+    actions are pinned to commits (each step could ask for the identity), and only main's code runs."""
+    import re
+    wf = REPO / ".github/workflows/commons-intake.yml"
+    doc = load_yaml(wf)
+    assert "secrets." not in wf.read_text() and "SCALE_COMMONS_TOKEN" not in wf.read_text()
+    assert list(doc["on"]) == ["pull_request_target"] and doc["permissions"] == {"contents": "read"}
+    job = doc["jobs"]["intake"]
+    assert job["permissions"] == {"contents": "read", "pull-requests": "write", "id-token": "write"}
+    uses = [s["uses"] for s in job["steps"] if "uses" in s]
+    assert uses and all(re.fullmatch(r"[\w./-]+@[0-9a-f]{40}", u) for u in uses), uses
+    checkout = next(s for s in job["steps"] if s.get("uses", "").startswith("actions/checkout@"))
+    assert checkout["with"] == {"persist-credentials": False}                  # main's code: no ref of the pull request
+    uv = next(s for s in job["steps"] if s.get("uses", "").startswith("astral-sh/setup-uv@"))
+    assert uv["with"]["version"] and uv["with"]["enable-cache"] is False
+    app = next(s for s in job["steps"] if s.get("id") == "app")
+    assert app["uses"].startswith("actions/create-github-app-token@") and app["if"] == "vars.COMMONS_APP_CLIENT_ID != ''"
+    assert app["with"] == {"client-id": "${{ vars.COMMONS_APP_CLIENT_ID }}", "permission-contents": "write",
+                           "permission-pull-requests": "write"}               # no private key, this repository only
+    fold = job["steps"][-1]
+    assert fold["env"]["COMMONS_APP_TOKEN"] == "${{ steps.app.outputs.token }}" and job["steps"][-2] is app
+    assert "${{" not in fold["run"]
+
+
 def test_who_may_start_the_agents_and_what_workflows_may_write():
     """@scale-agents start on their own on every new issue, comment and review (no label or tag), never on a bot's
     event, and by hand only from main; the job token only reads the contents (the team pushes with the Claude GitHub
