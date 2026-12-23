@@ -142,3 +142,18 @@ def test_every_sentence_and_span_is_found_by_the_verbatim_check():
         assert match_text(ix.span(ix.ids(page))[1]) in whole
     assert ix.get(ix.ids("3")[-1]).endswith("calcined The effect of Cu-Zn is clear.")    # a table runs on: no stop
     assert ix.get("3.1").startswith("Table 2. Catalysts & rates")
+
+
+def test_long_supplementary_pages_are_read_a_few_at_a_time_and_short_ones_follow_the_last_page(tmp_path):
+    ct = started(tmp_path)
+    assert "[page S1]" in ct.call("read_pages", {"first": 2, "last": 2})
+    one = ct.call("read_pages", {"first": 1, "last": 1, "supplementary": True})
+    assert one.startswith("[page S1]\n") and "Calcined at 500 °C" in one and "[page 2]" not in one
+    assert ids(ct.call("read_pages", {"first": 1, "last": 9, "supplementary": True, "sentences": True})) == ["S1.1", "S1.2"]
+    assert "S1-S1" in ct.call("read_pages", {"first": 5, "last": 6, "supplementary": True})
+    ct.FOLLOW_CHARS = 10
+    for by_sentence in (False, True):
+        last = ct.call("read_pages", {"first": 2, "last": 2, "sentences": by_sentence})
+        assert "[page 2]" in last and "[page S1]" not in last and "supplementary: true" in last
+        assert "supplementary: true" not in ct.call("read_pages", {"first": 1, "last": 1, "sentences": by_sentence})
+    assert "supplementary pages S1-S1" in ct.first()

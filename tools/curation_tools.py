@@ -73,12 +73,41 @@ class CurationTools:
             self._index = (text, sentences.SentenceIndex(text))
         return self._index[1]
 
+    #: supplementary pages up to this length follow the last page; more are read a few at a time (supplementary: true)
+    FOLLOW_CHARS = 40_000
+
+    def supplementary(self) -> dict[int, str]:
+        """The supplementary pages (S1 …) of the page texts, by number."""
+        chunks = re.split(r"^\[page S(\d+)\]\n", self._text() or "", flags=re.M)[1:]
+        return {int(chunks[i]): chunks[i + 1] for i in range(0, len(chunks), 2)}
+
+    def supplementary_pages(self, first: int, last: int, by_sentence: bool = False) -> str:
+        have = self.supplementary()
+        keep = [n for n in sorted(have) if first <= n <= last]
+        if not keep:
+            return (f"no supplementary pages S{first}-S{last}; the source has S{min(have)}-S{max(have)}" if have
+                    else "the source has no supplementary pages")
+        if by_sentence:
+            return self.index().render([f"S{n}" for n in keep])
+        return "".join(f"[page S{n}]\n{have[n]}" for n in keep)
+
+    def _later(self) -> str:
+        """What stands for the supplementary pages after the last page when they are too long to follow it; else ''."""
+        have = self.supplementary()
+        if sum(len(t) for t in have.values()) <= self.FOLLOW_CHARS:
+            return ""
+        return (f"(Supplementary pages S1-S{max(have)} are not shown here: read them a few at a time with "
+                "supplementary: true.)\n")
+
     def pages(self, first: int, last: int, by_sentence: bool = False) -> str:
         text = self._text()
         if text is None:
             return "no page texts: the source had no readable text"
         if by_sentence:
             return self.sentence_pages(first, last)
+        later = self._later()
+        if later:
+            text = re.split(r"^\[page S\d+\]\n", text, maxsplit=1, flags=re.M)[0] + later
         chunks = re.split(r"^\[page (\d+)\]\n", text, flags=re.M)[1:]
         pages = {int(chunks[i]): chunks[i + 1] for i in range(0, len(chunks), 2)}
         keep = [f"[page {p}]\n{pages[p]}" for p in sorted(pages) if first <= p <= last]
@@ -92,11 +121,13 @@ class CurationTools:
         if not main:
             return "no page texts: the source had no readable text"
         keep = [p for p in main if first <= int(p) <= last]
-        if last >= max(int(p) for p in main):
+        at_end = last >= max(int(p) for p in main)
+        later = self._later() if at_end else ""
+        if at_end and not later:
             keep += [p for p in ix.order if not p.isdigit()]
         if not keep:
             return f"no pages {first}-{last}; the source has pages {main[0]}-{main[-1]}"
-        return ix.render(keep)
+        return ix.render(keep) + later
 
     def page_count(self) -> int:
         return self.info.get("read", {}).get("pages") or len(re.findall(r"^\[page \d+\]$", self.pages(0, 10**6), re.M))
@@ -233,11 +264,14 @@ class CurationTools:
         prefix = self.info["source_id"].replace("/source/", "/")
         return [
             _tool("read_pages", "The source's page texts, pages first to last (inclusive); supplementary pages (S1 …) "
-                  "follow the last page. Quote evidence verbatim from them. With sentences: true each sentence is "
+                  "follow the last page when they are short, and with supplementary: true, first and last count them "
+                  "(1 is S1). Quote evidence verbatim from them. With sentences: true each sentence is "
                   "given on a line of its own after its id (7.3 is the third sentence of page 7, S12.4 the fourth of "
                   "supplementary page 12), which an evidence item can cite instead of writing the quote.",
                   {"first": {"type": "integer"}, "last": {"type": "integer"},
-                   "sentences": {"type": "boolean", "description": "number the sentences (default false)"}},
+                   "sentences": {"type": "boolean", "description": "number the sentences (default false)"},
+                   "supplementary": {"type": "boolean", "description": "read supplementary pages S<first> to S<last> "
+                                     "(default false)"}},
                   ["first", "last"]),
             _tool("describe", "The schema: labels and edge types with their properties and the catalysis checklist "
                   "(scale describe). No names: an overview of every label and edge type.",
@@ -269,7 +303,8 @@ class CurationTools:
         """Run one tool; an unknown name or a bad input raises, and the caller hands the error to the model."""
         a = a or {}
         if name == "read_pages":
-            return self.pages(int(a["first"]), int(a["last"]), bool(a.get("sentences")))
+            read = self.supplementary_pages if a.get("supplementary") else self.pages
+            return read(int(a["first"]), int(a["last"]), bool(a.get("sentences")))
         if name == "describe":
             return self.kit.call("describe", {"names": a.get("names") or [], "domain": "catalysis"})
         if name == "graph_summary":
@@ -292,7 +327,12 @@ class CurationTools:
                 "and fix what it reports, then call `done`.")
 
     def first(self) -> str:
-        return (self.folder / "BRIEF.md").read_text(encoding="utf-8") + f"\n\nThe source has {self.page_count()} pages of text."
+        have = self.supplementary()
+        names = list(dict.fromkeys(m for t in have.values() for m in re.findall(r"\ASupporting information file: (.+)", t)))
+        more = (f" Its supporting information follows as supplementary pages S1-S{max(have)} ({'; '.join(names)}): read "
+                "them too. What they report belongs to this source's record, cited by its page (p. S3)." if have else "")
+        return ((self.folder / "BRIEF.md").read_text(encoding="utf-8")
+                + f"\n\nThe source has {self.page_count()} pages of text.{more}")
 
 
 def as_json(obj) -> str:

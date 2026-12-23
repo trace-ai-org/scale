@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -26,7 +27,7 @@ import shutil
 from contextlib import contextmanager
 from pathlib import Path
 
-from . import __version__, addsource, datamatch, pgraph
+from . import __version__, addsource, datamatch, layout, pgraph
 from .util import ScaleError, find_repo_root, load_doc, write_canonical
 
 GRAPH = "graph.json"
@@ -149,6 +150,56 @@ def detect(base: str | Path, name: str | None = None, data_b64: str | None = Non
         shutil.rmtree(scratch, ignore_errors=True)
     det.pop("path", None)
     return {"detected": det, "name": name, "sha256": sha256(data), "bytes": len(data)}
+
+
+#: the most text of one data or office file the model is given to read; a longer one is a dataset, added as a table of its own
+SUPPORTING_CHARS = 200_000
+
+
+def _si_pages(repo: Path | None = None):
+    """The curation skill's reader of supporting information, so that a page and the command line read a file alike."""
+    path = Path(repo or find_repo_root()) / layout.SKILLS / "curate-corpus" / "scripts" / "si_pages.py"
+    spec = importlib.util.spec_from_file_location("scale_si_pages", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def supporting(base: str | Path, name: str, data_b64: str, repo: Path | None = None) -> dict:
+    """A paper's supporting file (its name and bytes; a PDF is read by the page itself) as the pages the model reads:
+    ``{name, sha256, pages}``, or ``why`` it cannot be read. Read in a scratch folder and not kept."""
+    data = base64.b64decode(data_b64 or "")
+    scratch = Path(base) / ".supporting"
+    shutil.rmtree(scratch, ignore_errors=True)
+    scratch.mkdir(parents=True)
+    p = scratch / safe_name(name)
+    p.write_bytes(data)
+    try:
+        pages, why = _si_pages(repo).pages_of(p)
+    finally:
+        shutil.rmtree(scratch, ignore_errors=True)
+    chars = sum(len(x) for x in pages)
+    if not why and not any(x.strip() for x in pages):
+        why = "it holds no text"
+    if not why and chars > SUPPORTING_CHARS:
+        why = (f"too long to read as text ({chars:,} characters; {SUPPORTING_CHARS:,} at most): keep the part the paper "
+               "uses, or curate a table on its own")
+    return {"name": name, "sha256": sha256(data), "chars": chars, **({"why": why} if why else {"pages": pages})}
+
+
+def add_supporting(texts_file: str | Path, files: list[dict], repo: Path | None = None) -> list[dict]:
+    """A paper's supporting files (``{name, sha256, pages}``) after its page texts, as pages S1, S2 …, the way the
+    curation skill appends them; returns each file's name, sha256 and pages."""
+    si, n, chunks, out = _si_pages(repo), 0, [], []
+    for f in files:
+        got = si.headed(f["name"], f["pages"], n)
+        out.append({"file": f["name"], "sha256": f.get("sha256"),
+                    "pages": f"S{n + 1}-S{n + len(got)}" if len(got) > 1 else f"S{n + 1}"})
+        chunks += got
+        n += len(got)
+    if chunks:
+        si.join(texts_file, chunks)
+    return out
 
 
 def drop(base: str | Path, gid: str) -> dict:

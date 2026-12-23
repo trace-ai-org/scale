@@ -3,10 +3,12 @@ page by the code of ``scale add-source``, kept as a folder its download carries,
 the command line byte for byte. Offline: the tables are the public synthetic examples of the built-in mappings."""
 
 import base64
+import hashlib
 import json
 import re
 import shlex
 import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -362,3 +364,36 @@ def test_a_public_copy_is_made_anew_with_the_sources_the_reader_chose(tmp_path, 
     with pytest.raises(ScaleError, match="another id"):
         pagelab.public_copy(base, "mine", "mine", [2], repo=REPO)
     assert not (base / "nope").exists()
+
+
+def test_a_papers_supporting_files_are_read_as_its_pages_s1_s2_and_a_table_keeps_its_columns(tmp_path):
+    import io
+    import zipfile
+    b64 = lambda b: base64.b64encode(b).decode()  # noqa: E731
+    csv = pagelab.supporting(tmp_path, "rates.csv", b64(b"catalyst,T,rate\nPt/C,300,\n"), repo=REPO)
+    assert csv["pages"] == ["catalyst,T,rate\nPt/C,300,\n"] and csv["sha256"] == hashlib.sha256(b"catalyst,T,rate\nPt/C,300,\n").hexdigest()
+    ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:                # B2 is empty, so Excel leaves it out
+        z.writestr("xl/worksheets/sheet1.xml", f"<worksheet {ns}><sheetData>"
+                   '<row><c r="A1" t="inlineStr"><is><t>catalyst</t></is></c><c r="B1" t="inlineStr"><is><t>T</t></is></c>'
+                   '<c r="C1" t="inlineStr"><is><t>rate</t></is></c></row>'
+                   '<row><c r="A2" t="inlineStr"><is><t>Pt/C</t></is></c><c r="C2"><v>4.2</v></c></row></sheetData></worksheet>')
+    xlsx = pagelab.supporting(tmp_path, "rates.xlsx", b64(buf.getvalue()), repo=REPO)
+    assert xlsx["pages"] == ["## sheet1\ncatalyst | T | rate\nPt/C |  | 4.2"]
+    assert "too long" in pagelab.supporting(tmp_path, "big.csv", b64(b"1,2\n" * 60_000), repo=REPO)["why"]
+    assert pagelab.supporting(tmp_path, "film.mp4", b64(b"x"), repo=REPO)["why"]
+    assert pagelab.supporting(tmp_path, "broken.xlsx", b64(b"not a zip"), repo=REPO)["why"].startswith("unreadable")
+    assert pagelab.supporting(tmp_path, "blank.txt", b64(b" "), repo=REPO)["why"] == "it holds no text"
+    assert not (tmp_path / ".supporting").exists()
+    text = tmp_path / "p.txt"
+    text.write_text("[page 1]\nThe paper.\n", encoding="utf-8")
+    got = pagelab.add_supporting(text, [{"name": "si.pdf", "sha256": "a", "pages": ["one", "two"]}, csv], repo=REPO)
+    assert [f["pages"] for f in got] == ["S1-S2", "S3"]
+    # the same text as the page sends with a private copy (site/privatecopy.js)
+    node = shutil.which("node")
+    if node:
+        script = (f"import {{ supportingText }} from {json.dumps((REPO / 'site/privatecopy.js').as_uri())};\n"
+                  f"process.stdout.write(supportingText({json.dumps([{'name': 'si.pdf', 'pages': ['one', 'two']}, csv])}));")
+        page = subprocess.run([node, "--input-type=module", "-e", script], capture_output=True, text=True, timeout=60)
+        assert text.read_text(encoding="utf-8") == "[page 1]\nThe paper.\n\n" + page.stdout, page.stderr
