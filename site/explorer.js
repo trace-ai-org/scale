@@ -286,18 +286,17 @@ async function openCurate() {
     if (h.inbox && token) showInbox();
   } catch (e) { $("curate-schema").innerHTML = `<span class="gx-err">The service did not answer: ${esc(e.message)}</span>`; }
 }
-// The leaderboard: catal-commons' contributors ranked by one score from 0 to 1, a fixed weighting of the nodes, rels
-// and props each one added, each scaled by the board's largest total of it (tools/commons.py, WEIGHTS); the site's copy is data/leaderboard.json, the service's /leaderboard.
+// The leaderboard: catal-commons' contributors ranked by their score, the sum of the points of each paper they
+// added (tools/commons.py, points and SCORING); the nodes, rels and props are shown, not scored. The site's copy is data/leaderboard.json, the service's /leaderboard.
 let boardData = null, boardTab = "contributors";
 const BOARD_TOP = 20;
 const num = (x) => Number(x || 0).toLocaleString();
-const BOARD_KEYS = ["nodes", "rels", "props"];
-const frac = (w) => (Math.abs(w - 1 / 3) < 1e-9 ? "⅓" : Number(w).toFixed(2));
-const score2 = (s) => Number(s || 0).toFixed(2);   // a score is 0 to 1
-function boardWeights() {                         // "⅓ × nodes / most nodes + …", from the published weights
-  const w = boardData.weights || {};
-  return BOARD_KEYS.map((k) => `${frac(Number(w[k] || 0))} × ${k} / most ${k}`).join(" + ");
-}
+// the rules in reading order (the published file sorts them by name); one not named here comes last
+const HOW = ["score", "1 point", "facts", "completeness", "example", "counted", "nodes, rels, props", "recent"];
+const howAt = (k) => (HOW.includes(k) ? HOW.indexOf(k) : HOW.length);
+const score1 = (s) => Number(s || 0).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+// a paper's points in words, on its score: what they come from
+const pointsOf = (c) => `${num(c.facts)} facts, completeness ${Number(c.completeness || 0).toFixed(2)}`;
 // a contributed source: its title, and its DOI or patent number as a link to it
 function boardSource(c) {
   const link = /^https?:\/\//.test(c.url || "") ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.ref || c.url)}</a>` : "";
@@ -307,12 +306,12 @@ function boardSource(c) {
 function boardRow(r) {
   const mine = login && r.github.toLowerCase() === login.toLowerCase();
   const sources = (r.contributions || []).map((c) => `<tr><td>${boardSource(c)}</td><td>${esc(c.added)}</td>
-    <td>${num(c.nodes)}</td><td>${num(c.rels)}</td><td>${num(c.props)}</td><td>${score2(c.score)}</td></tr>`).join("");
+    <td>${num(c.nodes)}</td><td>${num(c.rels)}</td><td>${num(c.props)}</td><td title="${esc(pointsOf(c))}">${score1(c.score)}</td></tr>`).join("");
   return `<tr class="gx-board-row${mine ? " is-me" : ""}" tabindex="0" aria-expanded="false" title="Show their sources">
       <td class="gx-board-rank">${esc(r.rank)}</td>
       <td class="gx-board-who"><a href="https://github.com/${esc(r.github)}" target="_blank" rel="noopener"><img src="https://github.com/${esc(r.github)}.png?size=40" alt="" loading="lazy">${esc(r.github)}</a>${mine ? ` <span class="gx-board-you">you</span>` : ""}</td>
       <td>${num(r.nodes)}</td><td>${num(r.rels)}</td><td>${num(r.props)}</td>
-      <td class="gx-board-score" title="${esc(boardWeights())}">${score2(r.score)}</td></tr>
+      <td class="gx-board-score" title="${esc(boardData.formula || "")}">${score1(r.score)}</td></tr>
     <tr class="gx-board-more" hidden><td colspan="6"><table class="gx-board-sources"><tr><th>Source</th><th>Merged</th><th>Nodes</th><th>Rels</th><th>Props</th><th>Score</th></tr>${sources}</table></td></tr>`;
 }
 function drawBoard() {
@@ -323,7 +322,7 @@ function drawBoard() {
   }
   const top = rows.slice(0, BOARD_TOP);
   const me = login && rows.find((r, i) => i >= BOARD_TOP && r.github.toLowerCase() === login.toLowerCase());
-  $("board").innerHTML = `<p class="gx-board-formula">Score (0 to 1) = ${esc(boardWeights())}</p>
+  $("board").innerHTML = `<p class="gx-board-formula">Score = ${esc(boardData.formula || "")}</p>
     <table class="gx-board-table"><thead><tr><th class="gx-board-rank">#</th><th class="gx-board-who">User</th><th>Nodes</th><th>Rels</th><th>Props</th><th>Score</th></tr></thead>
     <tbody>${top.map(boardRow).join("")}${me ? `<tr class="gx-board-gap"><td colspan="6">…</td></tr>${boardRow(me)}` : ""}</tbody></table>`
     + (rows.length > BOARD_TOP && !me ? `<p class="gx-subtle">${rows.length - BOARD_TOP} more contributors.</p>` : "");
@@ -347,7 +346,7 @@ $("board-open").onclick = async () => {
   try {
     try { boardData = await call("GET", "/leaderboard"); } catch { boardData = await (await fetch("data/leaderboard.json")).json(); }
     const s = boardData.scoring || {};
-    $("board-how").innerHTML = Object.entries(s).map(([k, v]) => `<dt>${esc(k.replace(/_/g, " "))}</dt><dd>${esc(v)}</dd>`).join("");
+    $("board-how").innerHTML = Object.entries(s).sort(([a], [b]) => howAt(a) - howAt(b)).map(([k, v]) => `<dt>${esc(k.replace(/_/g, " "))}</dt><dd>${esc(v)}</dd>`).join("");
     drawBoard();
   } catch { $("board").innerHTML = `<p class="gx-muted">The leaderboard is published with the site.</p>`; }
 };

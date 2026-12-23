@@ -1,7 +1,7 @@
 """The HTTP routes (standard library only, as ``scale serve``).
 
 * ``GET  /health``                 liveness, the schema version and the contact for a rights holder
-* ``GET  /leaderboard``            catal-commons' contributors ranked by the nodes, rels and props they added (commons.WEIGHTS)
+* ``GET  /leaderboard``            catal-commons' contributors ranked by the points of the papers they added (commons.points)
 * ``GET  /auth/login?return=URL&nonce=N``  sign in with GitHub, back to the page at URL (one of the site origins);
   N is the page's random nonce for this sign-in, returned with the answer
 * ``GET  /auth/callback``          GitHub's return; to the page with ``#token=…&nonce=N`` (allowlisted logins only)
@@ -184,7 +184,7 @@ class Service:
         return res
 
     def _leaderboard(self) -> dict:
-        """The commons' boards (commons.boards: the nodes, rels and props added, scored by fixed weights); the commons
+        """The commons' boards (commons.boards: the points of the papers added); the commons
         is read from GitHub when contributions are set up (at most every ten minutes), else from the service's copy."""
         if self._board and time.time() - self._board[0] < 600:
             folder = self._board[1]

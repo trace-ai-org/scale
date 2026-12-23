@@ -185,7 +185,7 @@ def test_the_command_line_holds_a_source_to_the_commons_licence_rule(tmp_path, f
 
 def test_a_credited_contribution_joins_the_ledger_and_the_leaderboard_ranks_it(tmp_path, folder):
     """Credit is a file the pull request changes: contributors.yaml gains who, which source, the day and the counts;
-    the leaderboard ranks by one score from 0 to 1, a fixed weighting of the nodes, rels and props added, then by login."""
+    the leaderboard ranks by the points of the papers added, then by login."""
     assert commons.contributions(folder) == [] and commons.leaderboard(folder) == []
     for name, doi, who, day in (("a", "10.9999/a.1", "Ada", "2026-10-20"), ("b", "10.9999/b.2", "bob", "2026-10-21"),
                                 ("c", "10.9999/c.3", "ada", "2026-10-25")):
@@ -209,8 +209,8 @@ def test_a_credited_contribution_joins_the_ledger_and_the_leaderboard_ranks_it(t
         f"10.9999-{x}": (f"Copper catalysts for methanol synthesis, part {x[0]}", f"10.9999/{x}", f"https://doi.org/10.9999/{x}")
         for x in ("a.1", "c.3")}
     assert commons._names(folder, "no-such-part") == {"title": "no-such-part"}
-    most = {k: max(b[k] for b in board) for k in commons.KEYS}
-    assert board[0]["score"] == commons.score(board[0], most) and all(0 <= b["score"] <= 1 for b in board)
+    assert [b["score"] for b in board] == [round(sum(commons.points(r["triples"], r["completeness"]) for r in rows
+                                                     if r["github"].lower() == b["github"].lower()), 4) for b in board]
     held = load_yaml(folder / "rights.yaml")                    # an open access source is credited, never counted
     bob = next(s for s in held["sources"] if s.endswith("/10.9999-b.2"))
     for free in ({"class": "open", "licence": "CC BY 4.0"}, {"class": "public_domain", "licence": "a US patent"},
@@ -223,7 +223,7 @@ def test_a_credited_contribution_joins_the_ledger_and_the_leaderboard_ranks_it(t
         (folder / "rights.yaml").write_text(text)
     ledger = folder / "contributors.yaml"                       # one rich paper outranks two thin ones
     data = load_yaml(ledger)
-    data["contributions"][1].update(records=10000, links=10000, props=100000)
+    data["contributions"][1].update(triples=90000)
     ledger.write_text(dump_yaml(data))
     assert [b["github"] for b in commons.leaderboard(folder)] == ["bob", "Ada"]
     w, g, sid = one_source(tmp_path, "d", doi="10.9999/d.4", title="Copper catalysts for methanol synthesis, part d")
@@ -252,42 +252,41 @@ def test_triples_count_evidence_backed_statements_not_bookkeeping():
     assert commons.triples(nodes, links) == 2 + 2      # temperature, test_kind; USES_CATALYST and its role
 
 
-def test_the_score_is_a_fixed_weighting_of_nodes_rels_and_props_and_the_boards_show_the_last_90_days(tmp_path):
-    """Score = ⅓ nodes / most nodes + ⅓ rels / most rels + ⅓ props / most props, each a contributor's total over
-    their contributions and the board's largest total: 0 to 1, 1 only for leading in all three, however large the
-    commons grows; ties are ranked by login; no level, no count of sources, no use weight. A row written before the
-    ledger kept props has them counted from its part; one whose part is missing counts none."""
-    assert commons.WEIGHTS == {"nodes": 1 / 3, "rels": 1 / 3, "props": 1 / 3}
-    most = {"nodes": 10, "rels": 20, "props": 40}
-    assert commons.score({"nodes": 10, "rels": 20, "props": 40}, most) == 1
-    assert commons.score({"nodes": 5, "rels": 0, "props": 40}, most) == 0.5
-    assert commons.score({"nodes": 0, "rels": 0, "props": 0}, {"nodes": 0, "rels": 0, "props": 0}) == 0
-    part = {"nodes": [{"id": "n1", "props": {"a": 1, "b": 2}}, {"id": "n2"}],
-            "links": [{"id": "l1", "props": {"c": 3}}]}
+def test_the_score_adds_up_each_papers_points_and_the_boards_show_the_last_90_days(tmp_path):
+    """A paper's points = 1 (from 25 facts on) + √facts / 10 + completeness, and a score is their sum: nobody else's
+    contribution changes it, and two papers earn more than one with the facts of both. Nodes, rels and props are shown,
+    not scored; ties are ranked by login. A row written before the ledger kept props or triples has them counted from its
+    part; one whose part is missing counts none."""
+    assert commons.points(225, 0.4) == 2.9 and commons.points(100, None) == 2 and commons.points(0, None) == 0
+    assert commons.points(24, 0) < 0.5 and commons.points(25, 0) == 1.5
+    assert 2 * commons.points(200, 0.5) > commons.points(400, 0.5)
+    ev = [{"quote": "q"}]
+    part = {"nodes": [{"id": "n1", "props": {"a": 1, "evidence": ev}}, {"id": "n2"}],
+            "links": [{"id": "l1", "type": "ABOUT", "props": {"c": 3, "evidence": ev}}]}
     (tmp_path / "sources").mkdir(parents=True)
     (tmp_path / "sources/old.json").write_text(json.dumps(part))
+    ada = {"github": "ada", "source": "big", "added": "2026-01-02", "records": 50, "links": 200, "props": 800,
+           "triples": 900, "completeness": 0.5}
+    bob = [{"github": "bob", "source": "new", "added": "2026-10-01", "records": 40, "links": 150, "props": 700,
+            "triples": 400, "completeness": 1.0},
+           {"github": "bob", "source": "old", "added": "2025-01-01", "records": 2, "links": 1}]
     (tmp_path / "contributors.yaml").write_text(dump_yaml({"contributions": [
-        {"github": "ada", "source": "big", "added": "2026-01-02", "records": 50, "links": 200, "props": 800,
-         "triples": 900, "completeness": 0.5},
-        {"github": "bob", "source": "new", "added": "2026-10-01", "records": 40, "links": 150, "props": 700},
-        {"github": "bob", "source": "old", "added": "2025-01-01", "records": 2, "links": 1, "triples": 100},
-        {"github": "cy", "source": "gone", "added": "2026-10-02", "records": 1, "links": 0},
-        {"github": "Ab", "source": "tie", "added": "2026-10-03", "records": 1, "links": 0, "props": 0}]}))
+        ada, *bob, {"github": "cy", "source": "gone", "added": "2026-10-02", "records": 1, "links": 0},
+        {"github": "Ab", "source": "tie", "added": "2026-10-03", "records": 1, "links": 0, "props": 0, "triples": 0}]}))
     board = commons.boards(tmp_path, today="2026-10-25")
     top = board["contributors"]
     assert [(b["github"], b["score"], b["nodes"], b["rels"], b["props"]) for b in top] == [
-        ("ada", 1, 50, 200, 800), ("bob", round((42 / 50 + 151 / 200 + 703 / 800) / 3, 4), 42, 151, 703),
-        ("Ab", round(1 / 150, 4), 1, 0, 0), ("cy", round(1 / 150, 4), 1, 0, 0)]   # a tie: by login, any case
+        ("ada", 4.5, 50, 200, 800), ("bob", 4.1732, 42, 151, 704), ("Ab", 0, 1, 0, 0), ("cy", 0, 1, 0, 0)]   # a tie: by login
     old = top[1]["contributions"][1]
-    assert {k: old[k] for k in ("source", "nodes", "rels", "props")} == {"source": "old", "nodes": 2, "rels": 1,
-                                                                        "props": 3}   # props counted from its part
-    assert old["score"] == round((2 / 50 + 1 / 200 + 3 / 800) / 3, 4)    # on the contributor's scale
-    # the last 90 days is its own board, scaled by its own leaders
-    assert board["recent"][0]["github"] == "bob" and board["recent"][0]["score"] == 1
-    assert not {"level", "sources", "reach", "triples", "completeness"} & set(top[1])
-    assert [b["github"] for b in board["recent"]] == ["bob", "Ab", "cy"] and board["recent"][0]["nodes"] == 40
-    assert board["scoring"] is commons.SCORING and board["weights"] is commons.WEIGHTS
-    assert set(board) == {"scoring", "weights", "contributors", "recent"}
+    assert {k: old[k] for k in ("source", "props", "facts", "completeness", "score")} == {
+        "source": "old", "props": 4, "facts": 3, "completeness": None, "score": 0.1732}   # counted from its part
+    # the last 90 days is its own board, of the same points
+    assert [(b["github"], b["score"]) for b in board["recent"]] == [("bob", 4), ("Ab", 0), ("cy", 0)]
+    assert not {"level", "sources", "reach"} & set(top[1])
+    assert board["scoring"] is commons.SCORING and board["formula"] == commons.FORMULA
+    assert set(board) == {"scoring", "formula", "contributors", "recent"}
+    (tmp_path / "contributors.yaml").write_text(dump_yaml({"contributions": bob}))      # without ada, bob's is the same
+    assert commons.leaderboard(tmp_path)[0]["score"] == 4.1732
 
 
 def test_repeats_of_what_the_commons_holds_are_discarded_on_merge_and_never_counted(tmp_path, folder):

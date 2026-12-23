@@ -90,21 +90,18 @@ When a job is done, the page offers **Contribute to the commons**:
 
 ## The leaderboard
 
-`commons.boards` (`tools/commons.py`, `WEIGHTS` and `SCORING`) scores each contributor; the site publishes it
+`commons.boards` (`tools/commons.py`, `points` and `SCORING`) scores each contributor; the site publishes it
 (`data/leaderboard.json`), and `GET /leaderboard` returns the same, read from the commons on main:
 
-- **Score** = ⅓ x nodes / most nodes + ⅓ x rels / most rels + ⅓ x props / most props, between 0 and 1. Each count
-  is a contributor's total over their merged sources (the records, the links and the properties, every key of a
-  record's or a link's properties, as the explorer counts them, that each source's part `sources/<slug>.json`
-  adds), divided by the largest total of that count on the board (all time, or the last 90 days): the score stays
-  between 0 and 1 however large the commons grows, and is 1 only for a contributor who leads in all three. The
-  weights are fixed and equal, so that no one count outweighs the others by its size alone. Ties are ranked by
-  login. There are no levels or titles, and the number of sources is not counted: one rich source can outweigh
-  several thin ones.
+- **Score** = the sum of each paper's points, 1 + √facts / 10 + completeness. The 1 is for adding the paper, once it
+  has at least 25 facts. Facts are its evidence-backed statements (`triples` in `contributors.yaml`); their square root
+  makes a second paper worth more than padding the first. Completeness is the share of the domain checklist it fills,
+  0 to 1. A score only grows, and nobody else's contribution changes it. Ties are ranked by login. There are no levels
+  or titles.
 - **Only sources that are not free to read count.** One that is open access (any Creative Commons licence) or in the
   public domain, by `graphs/catal-commons/rights.yaml`, joins the commons but is neither counted nor listed.
-- Each row shows the contributor's nodes, rels and props and the score, with a bar of the score's three parts; it
-  opens their sources. Boards: all time and the last 90 days. The service still counts, for signed-in people, which
+- Each row shows the contributor's nodes, rels and props (shown for size, not scored) and the score; it opens
+  their sources. Boards: all time and the last 90 days. The service still counts, for signed-in people, which
   sources answered their questions ([`scaleweb/usage.py`](scaleweb/usage.py), only a keyed digest of the login and
   the day, `SCALE_WEB_USAGE`); the score does not use it.
 - The rules are published with the board ("How scoring works") and change by pull request.
