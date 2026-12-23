@@ -436,13 +436,13 @@ export function addSource(env) {
     if (!list.length && !(editable && paper) && !others.length) return "";
     const can = editable && B.items.length < MAX_BATCH;
     const more = list.reduce((n, s) => n + (s.state === "ready" ? s.pages.length : 0), 0);
-    const longer = more ? `${more} more ${more === 1 ? "page" : "pages"} to read: curating takes longer and may cost more.` : "Optional. They make curating take longer.";
+    const longer = more ? `${more} more ${more === 1 ? "page" : "pages"} to read: curating takes longer and may cost more.` : "";
     return `<div class="gx-with">${list.length ? `<ul aria-label="Supporting files of ${esc(it.name)}">${list.map((s) => `<li class="is-${esc(s.state)}">
         <span class="gx-with-name" title="${esc(s.name)}">${esc(s.name)}</span>
         <span class="gx-subtle">${s.state === "reading" ? "reading…" : s.state === "ready" ? `supporting file, ${s.pages.length} ${s.pages.length === 1 ? "page" : "pages"}` : `<span class="gx-err">left out: ${esc(s.why)}</span>`}</span>
         ${can && !refusal(s.name) ? `<button type="button" class="gx-link" data-alone="${esc(s.key)}" title="Curate it as a source of its own">On its own</button>` : ""}
         ${editable ? `<button type="button" class="gx-icon-btn" data-drop="${esc(s.key)}" aria-label="Remove ${esc(s.name)}" title="Remove it">×</button>` : ""}</li>`).join("")}</ul>` : ""}
-      ${editable && paper ? `<label class="gx-link" title="Its SI, data tables or notes: read with the paper and recorded under it">+ Add supporting files<input type="file" multiple accept="${SUPPORTS.join(",")}" data-with="${esc(it.key)}"></label><span class="gx-subtle">${longer}</span>` : ""}
+      ${editable && paper ? `<label class="gx-link" title="Its SI, data tables or notes: read with the paper and recorded under it">+ Add supporting files<input type="file" multiple accept="${SUPPORTS.join(",")}" data-with="${esc(it.key)}"></label>${longer ? `<span class="gx-subtle">${longer}</span>` : ""}` : ""}
       ${others.length ? `<label class="gx-subtle">This file is <select data-of="${esc(it.key)}" aria-label="What ${esc(it.name)} is"><option value="">a source of its own</option>${
         others.map((x) => `<option value="${esc(x.key)}">supporting ${esc(x.name)}</option>`).join("")}</select></label>` : ""}</div>`;
   }
