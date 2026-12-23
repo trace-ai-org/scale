@@ -1,0 +1,2810 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/catalyst/hea-np",
+      "label": "Catalyst",
+      "props": {
+        "name": "PdCuPtNiCo HEA nanoparticles",
+        "catalyst_family": "alloy",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "In this work, we introduce a computational and data-driven framework to overcoming the aforementioned challenges, with our recently reported PdCuPtNiCo HEAs as a specific example.16 The observed discrepancy between experimentally",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "The thickness of this slab is approximately 10 nm, which closely matches the nanoparticle diameter in experiments.16 In the synthesis procedure,16 HEAs are",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "generality": "kind",
+        "nominal_formula": "Pd0.25Cu0.20Pt0.20Ni0.22Co0.13",
+        "scope": "Modeled as an fcc(111) slab (10 × 10 × 50) about 10 nm thick, matching the experimental nanoparticle diameter"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/claim/activity",
+      "label": "Claim",
+      "props": {
+        "name": "HEA ORR activity 2.16 times Pt(111)",
+        "claim_kind": "comparison",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "Notably, numerous sites align near the activity peak, resulting in the HEA’s specific activity being 2.16 times that of Pt(111). This enhancement in activity primarily stems from Pd (1.55 out of 2.16) and Pt (0.60 out of 2.16) sites, with Cu sites contributing minimally (0.01 out of 2.16), suggesting an optimization strategy that reduces Cu to increase the number of active surface sites.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "inference_type": "computational",
+        "statement": "The equilibrium HEA surface has a predicted specific ORR activity 2.16 times that of Pt(111), mainly from Pd and Pt sites with Cu contributing minimally, suggesting reducing Cu to increase the number of active surface sites."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/claim/binding-shift",
+      "label": "Claim",
+      "props": {
+        "name": "OH binding weakened on Cu and Pd sites",
+        "claim_kind": "finding",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "figure",
+            "locator": "p. 6, Figure 4c",
+            "quote": "Interestingly, compared to pure metals, the distribution of Cu and Pd site reactivity exhibits a significant shift toward the weakening side, whereas Pt sites show no systematic shifts.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "inference_type": "computational",
+        "statement": "Relative to the pure metals, OH binding on Cu and Pd sites of the HEA shifts toward weaker binding, while Pt sites show no systematic shift."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/claim/dband-origin",
+      "label": "Claim",
+      "props": {
+        "name": "Strain and ligand effects explain site reactivity",
+        "claim_kind": "mechanism",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "For Cu sites in the HEA, the lattice expansion reative to the pure Cu (see Figure 5a) weakens the orbital coupling and strengthens OH binding. Due to a small rd of Cu compared to its neighboring metals, the increase of interorbital coupling in HEAs weakens OH binding. If the ligand effect dominates, then OH binding on Cu sites shifts to a weakening side.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "For Pd sites, opposite to Cu sites, the lattice compression strengthens orbital coupling and weakens OH binding. However, due to a large rd of Pd compared to its neighboring metals, the decrease of interorbital coupling in HEAs strengthens OH binding. We can postulate that the strain effect dominates in this scenario, which leads to a weakened OH binding distribution as observed in Figure 4c. For Pt sites, the two effects work in the different directions; as a result, no systematic shifts of OH binding were observed on Pt sites.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "inference_type": "theoretical",
+        "statement": "Within d-band theory, the ligand effect (small Cu rd versus its neighbors) weakens OH binding on Cu sites despite lattice expansion; for Pd sites the authors postulate that the strain effect (lattice compression) dominates over the ligand effect, weakening OH binding; on Pt sites the two effects oppose and no systematic shift results."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/claim/fcc-single-phase",
+      "label": "Claim",
+      "props": {
+        "name": "HEA forms an fcc single-phase solid solution",
+        "claim_kind": "finding",
+        "claim_status": "supported",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "As verified by experimental characterization, the Pd0.25Cu0.20Pt0.20Ni0.22Co0.13 HEA system of our interest forms a stable fcc single-phase solid solution, consistent with the decision boundaries in Figure 2.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "inference_type": "theoretical",
+        "statement": "The Pd0.25Cu0.20Pt0.20Ni0.22Co0.13 HEA forms a stable fcc single-phase solid solution, consistent with the δ–Ω decision boundaries and a VEC of 10 above the fcc/bcc boundary of about 8; experimental characterization (prior work) verifies it."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/claim/framework",
+      "label": "Claim",
+      "props": {
+        "name": "Framework captures enhanced HEA ORR activity",
+        "claim_kind": "conclusion",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "This framework successfully captures the enhanced ORR activity of the PdCuPtNiCo HEA nanoparticle system compared to pure Pt as observed in our experiment and elucidates the reactivity origin of HEA surface sites within the framework of the d-band",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "This framework has effectively demonstrated its capability by unraveling the origin of enhanced ORR activity of the PdCuPtNiCo HEA system, as previously observed in our experiment.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "inference_type": "computational",
+        "statement": "The framework captures the enhanced ORR activity of the PdCuPtNiCo HEA nanoparticles over pure Pt observed in the authors' earlier experiment and explains the reactivity origin of HEA surface sites with d-band theory."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/claim/segregation",
+      "label": "Claim",
+      "props": {
+        "name": "Cu and Pd segregate to the HEA surface",
+        "claim_kind": "finding",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "figure",
+            "locator": "p. 4, Figure 3b",
+            "quote": "This analysis revealed a pronounced segregation of Cu and Pd to the surface, with Pt only slightly higher than the bulk concentration, while Co and Ni were preferentially located in the bulk.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "inference_type": "computational",
+        "statement": "At equilibrium after 900 K annealing, Cu and Pd segregate strongly to the surface, Pt is only slightly above its bulk concentration, and Co and Ni stay preferentially in the bulk."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/claim/segregation-origin",
+      "label": "Claim",
+      "props": {
+        "name": "Origin of Cu and Pd segregation",
+        "claim_kind": "mechanism",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "For Cu, with a fully occupied d-band (Nd = 10), its cohesive contribution is minimal, making metallic bonds with Cu energetically less favorable. Consequently, to minimize the system’s internal energy, Cu atoms tend to segregate onto the surface. Pd has only marginally higher cohesive and surface energies compared to Cu,31 which partially contributes to the surface segregation of Pd.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "For the remaining metals�Co, Ni, and Pt�their cohesive energies and surface energies are all larger than those of Cu and Pd,31 which is why they do not exhibit surface segregation.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "inference_type": "theoretical",
+        "statement": "Cu segregates because its filled d-band gives a minimal cohesive contribution, lowering internal energy when at the surface; Pd segregates through its only marginally higher cohesive and surface energies and the drive toward an equimolar bulk that maximizes configurational entropy; Co, Ni and Pt have larger cohesive and surface energies and do not segregate."
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/comp/alignn-eval",
+      "label": "Computation",
+      "props": {
+        "name": "ALIGNN potential training and test evaluation",
+        "computation_kind": "machine_learned",
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "The trained ALIGNN models achieve a mean absolute error (MAE) of 2.664 meV/atom on the test data set.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "id": "e2",
+            "kind": "figure",
+            "locator": "p. 4, Figure 3a",
+            "quote": "Both training and test data sets exhibit mean absolute errors (MAEs) below 5 meV/atom, indicating a balanced model without noticeable underfitting or overfitting.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "To train the ALIGNN models, the whole data set was randomly divided into training and test sets with the split ratio of 9:1.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "experiment_status": "completed",
+        "goal": "validate",
+        "level_of_theory": {
+          "status": "present",
+          "text_value": "ALIGNN potential trained on RPBE energies"
+        },
+        "results": {
+          "mae_test": {
+            "status": "present",
+            "as_reported": "2.664 meV/atom",
+            "definition": "mean absolute error of per-atom energy on the test set",
+            "evidence_ids": [
+              "e1"
+            ],
+            "unit": "meV/atom",
+            "value": 2.664
+          },
+          "mae_train_and_test_bound": {
+            "status": "present",
+            "as_reported": "below 5 meV/atom",
+            "definition": "upper bound on MAE of both training and test sets (Figure 3a parity plot)",
+            "evidence_ids": [
+              "e2"
+            ],
+            "unit": "meV/atom",
+            "value": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/comp/dband",
+      "label": "Computation",
+      "props": {
+        "name": "d-band analysis of strain and ligand effects on surface sites",
+        "computation_kind": "other",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "There are two main factors of the d-band center shift, the strain effect characterized by the bulk lattice constant and the ligand effect governed by the d-orbital radius rd of the neighboring atoms (see Figure",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "The distribution histogram of the average rd of first-nearest neighbors of the three types of surface sites in HEAs are plotted in Figure 5c−e.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "experiment_status": "completed",
+        "goal": "explain",
+        "method": "d-band theory: strain via bulk lattice constant, ligand effect via average d-orbital radius rd of first-nearest neighbors",
+        "unmodeled": [
+          "Figure 5a (lattice constants of HEA, Cu, Pd, Pt) and Figure 5c–e (histograms of average neighbor rd for Cu, Pd and Pt sites) not digitized: page images not available to this curation."
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/comp/dft",
+      "label": "Computation",
+      "props": {
+        "name": "DFT single-point calculations of HEA bulk and slab structures",
+        "charge_treatment": "not_reported",
+        "computation_kind": "electronic_structure",
+        "dispersion": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "2. COMPUTATIONAL METHODS Spin-polarized density functional theory (DFT) calculations for all high-entropy alloy (HEA) systems were conducted using the Vienna Ab initio Simulation Package (VASP).20,21 The",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "id": "e2",
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "projector-augmented wave method was used to describe the electron−core interaction with a kinetic energy cutoff of 500 eV.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "id": "e3",
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "on the energy trend in Monte Carlo simulations, only singlepoint calculations were executed.25 A Monkhorst−Pack mesh of 3 × 3 × 3 and 3 × 3 × 1 k-points was used to sample the Brillouin zone for bulk structures and surface slabs, respectively.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "id": "e4",
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "The Methfessel−Paxton smearing scheme was used with a smearing parameter of 0.1 eV. Electronic energies were extrapolated to kBT = 0 eV.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "id": "e5",
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "Each slab configuration includes a 15 Å vacuum spacing to eliminate interactions between periodic images along the z-axis.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "id": "e6",
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "The lattice constant of the Pd0.25Cu0.20Pt0.20Ni0.22Co0.13 HEA system of interest, 3.74 Å, was estimated based on the bulk composition using Vegard’s law.24 Considering the secondary effect of geometric relaxation",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "The exchange-correlation energy was approximated through the generalized gradient approximation (GGA), adopting the revised Perdew−Burke−Ernzerhof (RPBE) functional.22 In preparation for the training of the deep",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "experiment_status": "completed",
+        "goal": "compute",
+        "level_of_theory": {
+          "status": "present",
+          "as_reported": "revised Perdew−Burke−Ernzerhof (RPBE)",
+          "text_value": "RPBE"
+        },
+        "method": "spin-polarized DFT, PAW, GGA-RPBE, single-point calculations",
+        "settings": {
+          "cutoff_energy": {
+            "status": "present",
+            "as_reported": "500 eV",
+            "evidence_ids": [
+              "e2"
+            ],
+            "unit": "eV",
+            "value": 500
+          },
+          "geometry_relaxation": {
+            "status": "present",
+            "evidence_ids": [
+              "e3"
+            ],
+            "text_value": "none; only single-point calculations"
+          },
+          "kpoints": {
+            "status": "present",
+            "evidence_ids": [
+              "e3"
+            ],
+            "text_value": "3 × 3 × 3 (bulk); 3 × 3 × 1 (slabs), Monkhorst−Pack"
+          },
+          "lattice_constant": {
+            "status": "present",
+            "as_reported": "3.74 Å",
+            "definition": "Vegard's law estimate for Pd0.25Cu0.20Pt0.20Ni0.22Co0.13",
+            "evidence_ids": [
+              "e6"
+            ],
+            "unit": "Å",
+            "value": 3.74
+          },
+          "smearing": {
+            "status": "present",
+            "as_reported": "0.1 eV",
+            "definition": "Methfessel−Paxton smearing; energies extrapolated to kBT = 0 eV",
+            "evidence_ids": [
+              "e4"
+            ],
+            "unit": "eV",
+            "value": 0.1
+          },
+          "vacuum": {
+            "status": "present",
+            "as_reported": "15 Å",
+            "evidence_ids": [
+              "e5"
+            ],
+            "unit": "Å",
+            "value": 15
+          }
+        },
+        "solvation": "not_reported",
+        "spin_treatment": "spin_polarized"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/comp/framework",
+      "label": "Computation",
+      "props": {
+        "name": "Computational and data-driven framework for HEA ORR catalysis",
+        "computation_kind": "other",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "As depicted in Figure 1, our framework encompasses three main components: phase stability evaluation using empirical thermodynamic rules, surface modeling of HEA nanoparticles through large-scale Monte Carlo simulations driven by deep",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "figure",
+            "locator": "p. 2, Figure 1",
+            "quote": "A computational and data-driven framework for the modeling of HEA catalysis.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "experiment_status": "completed",
+        "goal": "explain",
+        "method": "phase stability rules, ML-potential Monte Carlo surface modeling, TinNet reactivity prediction with an electrokinetic model"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/comp/kinetics",
+      "label": "Computation",
+      "props": {
+        "name": "Electrokinetic ORR activity of the equilibrium HEA surface relative to Pt(111)",
+        "computation_kind": "microkinetic",
+        "electrode_potential": {
+          "status": "present",
+          "as_reported": "1.23 V vs RHE",
+          "definition": "equilibrium potential",
+          "evidence_ids": [
+            "e1"
+          ],
+          "unit": "V vs RHE",
+          "value": 1.23
+        },
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "equilibrium potential of 1.23 V vs RHE,* + + * + GO H O e OOH OH2 2 1 (10)* + * + GOOH e O OH 2 (11) Figure 3. (a) The parity plot between DFT-calculated and",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "id": "e2",
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "Notably, numerous sites align near the activity peak, resulting in the HEA’s specific activity being 2.16 times that of Pt(111).",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "id": "e3",
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "This enhancement in activity primarily stems from Pd (1.55 out of 2.16) and Pt (0.60 out of 2.16) sites, with Cu sites contributing minimally (0.01 out of 2.16), suggesting an optimization strategy that",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "In the electrokinetic model to determine ORR activity,36 the four-electron transfer mechanism is adopted, with site-specific reaction rate quantified by the highest thermodynamic barrier among the four elementary electron-transfer steps, at",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "experiment_status": "completed",
+        "goal": "explain",
+        "level_of_theory": {
+          "status": "present",
+          "text_value": "TinNet (pretrained) OH energies with linear scaling"
+        },
+        "reference_scale": "rhe",
+        "results": {
+          "contribution_cu_sites": {
+            "status": "present",
+            "as_reported": "0.01 out of 2.16",
+            "evidence_ids": [
+              "e3"
+            ],
+            "unit": "1",
+            "value": 0.01
+          },
+          "contribution_pd_sites": {
+            "status": "present",
+            "as_reported": "1.55 out of 2.16",
+            "evidence_ids": [
+              "e3"
+            ],
+            "unit": "1",
+            "value": 1.55
+          },
+          "contribution_pt_sites": {
+            "status": "present",
+            "as_reported": "0.60 out of 2.16",
+            "evidence_ids": [
+              "e3"
+            ],
+            "unit": "1",
+            "value": 0.6
+          },
+          "specific_activity_ratio_vs_pt111": {
+            "status": "present",
+            "as_reported": "2.16 times that of Pt(111)",
+            "definition": "HEA specific activity relative to Pt(111)",
+            "evidence_ids": [
+              "e2"
+            ],
+            "unit": "1",
+            "value": 2.16
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/comp/mc",
+      "label": "Computation",
+      "props": {
+        "name": "Canonical (NVT) Monte Carlo simulations of HEA surface segregation",
+        "computation_kind": "other",
+        "conditions": {
+          "hydrogen_included": {
+            "status": "present",
+            "evidence_ids": [
+              "e5"
+            ],
+            "text_value": "no; H2 not incorporated"
+          },
+          "independent_runs": {
+            "status": "present",
+            "as_reported": "10 independent MC simulations",
+            "evidence_ids": [
+              "e3"
+            ],
+            "unit": "1",
+            "value": 10
+          },
+          "mc_steps_to_equilibrium": {
+            "status": "present",
+            "as_reported": "approximately 16,000 steps",
+            "evidence_ids": [
+              "e2"
+            ],
+            "qualifier": "approximate",
+            "unit": "1",
+            "value": 16000
+          },
+          "slab_thickness": {
+            "status": "present",
+            "as_reported": "approximately 10 nm",
+            "evidence_ids": [
+              "e1"
+            ],
+            "qualifier": "approximate",
+            "unit": "nm",
+            "value": 10
+          }
+        },
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "The thickness of this slab is approximately 10 nm, which closely matches the nanoparticle diameter in experiments.16 In the synthesis procedure,16 HEAs are annealed under a H2 gas environment at 900 K.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "id": "e2",
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "To determine the equilibrium surface configurations after high-temperature annealing, canonical Monte Carlo simulations were conducted using the trained deep learning potential, with an equilibrium achieved after approximately 16,000 steps.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "id": "e3",
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "We run 10 independent MC simulations with different randomly sampled initial configurations and obtain the segregation profile by taking the average and standard deviations on the 10 equilibrium surface configurations.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "id": "e4",
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "The canonical MC simulations (NVT) were conducted with the trained deep learning potential to attain equilibrium configurations.25 We used the slab model of fcc(111) with a 10 × 10 × 50 lattice as a representative model of spherical nanoparticles.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "id": "e5",
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "For simplicity, H2 was not incorporated in our simulations because the hydrogen binding strengths are similar Figure 1.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "In each MC step, two atoms are randomly selected and then swapped based on the acceptance probability min(1, e−ΔE/RT) where ΔE is the potential energy difference between the new and old configurations.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "experiment_status": "completed",
+        "goal": "investigate",
+        "level_of_theory": {
+          "status": "present",
+          "text_value": "ALIGNN potential trained on RPBE energies"
+        },
+        "method": "canonical Monte Carlo (NVT) with atom-swap moves accepted with probability min(1, e^(−ΔE/RT)), driven by the ALIGNN potential; fcc(111) slab 10 × 10 × 50",
+        "temperature": {
+          "status": "present",
+          "as_reported": "900 K",
+          "definition": "annealing temperature of the synthesis, used for the simulations",
+          "evidence_ids": [
+            "e1"
+          ],
+          "unit": "K",
+          "value": 900
+        },
+        "unmodeled": [
+          "Figure 3b (surface segregation profile: occurrence probability of each element by layer, mean and SD of 10 runs) not digitized: page images not available to this curation; only the qualitative trend from the text is recorded."
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/comp/phase-stability",
+      "label": "Computation",
+      "props": {
+        "name": "Phase stability evaluation with empirical thermodynamic rules",
+        "computation_kind": "thermodynamic",
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "Additionally, the valence electron concentration (VEC, defined as the average number of valence electrons per atom) rule suggests that fcc solid solutions typically exhibit a higher VEC compared to bcc solid solutions.29 The VEC of our HEA system is 10 which is higher than the fcc/bcc VEC boundary located at around 8.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "Illustrated in Figure 2 is the schematic decision boundary described by δ and Ω that maps numerous multiprincipal-component metallic systems with their respective phases collected from ref 27.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "experiment_status": "completed",
+        "goal": "investigate",
+        "method": "Hume−Rothery rules: atomic radius difference δ and Ω parameter (Miedema mixing enthalpies), VEC rule",
+        "results": {
+          "fcc_bcc_vec_boundary": {
+            "status": "present",
+            "as_reported": "around 8",
+            "evidence_ids": [
+              "e1"
+            ],
+            "qualifier": "approximate",
+            "unit": "1",
+            "value": 8
+          },
+          "valence_electron_concentration": {
+            "status": "present",
+            "as_reported": "10",
+            "evidence_ids": [
+              "e1"
+            ],
+            "unit": "1",
+            "value": 10
+          }
+        },
+        "unmodeled": [
+          "Figure 2 (δ–Ω map of multiprincipal-component alloys colored by VEC) plots alloys collected from ref 27; second-hand data, not digitized; the δ and Ω values of the PdCuPtNiCo HEA are not printed in the text."
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/comp/tinnet",
+      "label": "Computation",
+      "props": {
+        "name": "TinNet prediction of OH adsorption energies at surface sites of the equilibrium HEA slab",
+        "computation_kind": "machine_learned",
+        "conditions": {
+          "oh_coverage": {
+            "status": "present",
+            "evidence_ids": [
+              "e2"
+            ],
+            "text_value": "1/9 (3 × 3 cell), corrected to 1/4"
+          },
+          "sub_slab": {
+            "status": "present",
+            "evidence_ids": [
+              "e1"
+            ],
+            "text_value": "3 × 3 × 4 sub-slabs centred on each surface site, periodic boundary conditions"
+          }
+        },
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "As depicted in Figure 4a, the equilibrium configuration of a large slab (10 × 10 × 50) can be sampled with 3 × 3 × 4 sub-slabs while considering periodic boundary conditions.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "id": "e2",
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "The 1/9 OH coverage on a HEA corresponds to one OH molecule being adsorbed on a 3 × 3 periodic unit cell which better captures the local environment compared to a 2 × 2 unit cell.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "A histogram of the TinNet-predicted OH adsorption free energy difference, with surface sites categorized by elements, is plotted (Figure 4c).",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "experiment_status": "completed",
+        "goal": "compute",
+        "level_of_theory": {
+          "status": "present",
+          "text_value": "TinNet (pretrained, no fine-tuning)"
+        },
+        "unmodeled": [
+          "Figure 4c (histograms of OH adsorption free energy differences by element and the ORR activity map) not digitized: page images not available to this curation."
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/comp/tinnet-validation",
+      "label": "Computation",
+      "props": {
+        "name": "TinNet parity test against DFT changes in OH adsorption energy",
+        "computation_kind": "machine_learned",
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "figure",
+            "locator": "p. 4, Figure 4b",
+            "quote": "The plot demonstrates that a test mean absolute error (MAE) of 0.14 eV on HEAs, though higher than that of training set (0.03 eV) and validation set (0.08 eV) due to the complexity of the multielemental sites on",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "The change in the reactivity descriptor can be accurately predicted using our pretrained TinNet model due to error cancellation.35 This precision is highlighted in the parity plot, which compares DFT-calculated adsorption energies against those predicted by TinNet, presented in Figure 4b.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "experiment_status": "completed",
+        "goal": "validate",
+        "level_of_theory": {
+          "status": "present",
+          "text_value": "TinNet (pretrained, no fine-tuning)"
+        },
+        "results": {
+          "mae_test_hea": {
+            "status": "present",
+            "as_reported": "0.14 eV",
+            "definition": "test MAE on HEAs, changes in OH adsorption energy",
+            "evidence_ids": [
+              "e1"
+            ],
+            "unit": "eV",
+            "value": 0.14
+          },
+          "mae_training": {
+            "status": "present",
+            "as_reported": "0.03 eV",
+            "evidence_ids": [
+              "e1"
+            ],
+            "unit": "eV",
+            "value": 0.03
+          },
+          "mae_validation": {
+            "status": "present",
+            "as_reported": "0.08 eV",
+            "evidence_ids": [
+              "e1"
+            ],
+            "unit": "eV",
+            "value": 0.08
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/dataset/dft-structures",
+      "label": "Dataset",
+      "props": {
+        "name": "DFT single-point energies of 120,085 special quasi-random structures",
+        "availability": "available",
+        "data_kind": "structure",
+        "data_schema": "bulk fcc and {111} slab structures in diverse unit cells, mono- to quinary-component compositions; split 9:1 into training and test sets",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "learning interatomic potential, 120,085 structures were generated via the special quasi-random structure approach.23 This process ensured a comprehensive sampling within the configurational space, incorporating both bulk in the fcc-phase",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "applications in advancing sustainable energy solutions. ■ ASSOCIATED CONTENT Data Availability Statement Currently, all source data along with Jupyter Notebooks for data preprocessing, model development, and post hoc analysis",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "uri": "https://github.com/hlxin/orr-hea"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/dataset/github",
+      "label": "Dataset",
+      "props": {
+        "name": "orr-hea repository: source data and Jupyter notebooks",
+        "availability": "available",
+        "data_kind": "notebook",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "applications in advancing sustainable energy solutions. ■ ASSOCIATED CONTENT Data Availability Statement Currently, all source data along with Jupyter Notebooks for data preprocessing, model development, and post hoc analysis are available from the GitHub repository: https://github.com/ hlxin/orr-hea. ■ AUTHOR INFORMATION Corresponding Author Hongliang Xin − Department of Chemical Engineering, Virginia Polytechnic Institute and State University,",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "uri": "https://github.com/hlxin/orr-hea"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/descriptor/doh",
+      "label": "Descriptor",
+      "props": {
+        "name": "OH adsorption energy at the atop site relative to pure metal / Pt(111)",
+        "definition": "Change in OH adsorption energy at the atop site of a HEA surface site relative to the pure-metal (111) site of the same element, referenced to Pt(111); 1/4 ML coverage approximated from 1/9 ML slabs (eqs 1-4)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "For simplification, the OH adsorption energy at the atop site is designated as the reactivity descriptor, given its stability on the 111 facet of most transition and noble metals, particularly with the consideration of ice",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "The OH adsorption energy difference between HEA and Pt surface under the catalytically relevant OH coverage, 1/ 4, is calculated using surface slabs with 1/9 OH coverage as follows:E E(HEA, 1/4) (Pt, 1/4)DFT DFT (1)E E(HEA, 1/9) (Pt, 1/9)DFT DFT",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "quantity_kind": "adsorption_energy",
+        "reference_state": "Pt(111) at 1/4 OH coverage"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/material/hea",
+      "label": "Material",
+      "props": {
+        "name": "Pd0.25Cu0.20Pt0.20Ni0.22Co0.13 high-entropy alloy",
+        "crystallinity": "crystalline",
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "The lattice constant of the Pd0.25Cu0.20Pt0.20Ni0.22Co0.13 HEA system of interest, 3.74 Å, was estimated based on the bulk composition using Vegard’s law.24 Considering the secondary effect of geometric relaxation",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "id": "e2",
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "system is 10 which is higher than the fcc/bcc VEC boundary located at around 8.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "id": "e3",
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "As verified by experimental characterization, the Pd0.25Cu0.20Pt0.20Ni0.22Co0.13 HEA system of our interest forms a stable fcc single-phase solid solution, consistent with the decision boundaries in Figure 2.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "id": "e4",
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "The thickness of this slab is approximately 10 nm, which closely matches the nanoparticle diameter in experiments.16 In the synthesis procedure,16 HEAs are annealed under a H2 gas environment at 900 K.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "formula": "Pd0.25Cu0.20Pt0.20Ni0.22Co0.13",
+        "generality": "kind",
+        "material_family": "alloy",
+        "nominal_formula": "Pd0.25Cu0.20Pt0.20Ni0.22Co0.13",
+        "properties": {
+          "lattice_constant": {
+            "status": "present",
+            "as_reported": "3.74 Å",
+            "definition": "estimated from the bulk composition using Vegard's law",
+            "evidence_ids": [
+              "e1"
+            ],
+            "unit": "Å",
+            "value": 3.74
+          },
+          "valence_electron_concentration": {
+            "status": "present",
+            "as_reported": "10",
+            "definition": "average number of valence electrons per atom",
+            "evidence_ids": [
+              "e2"
+            ],
+            "unit": "1",
+            "value": 10
+          }
+        },
+        "structure_type": "fcc",
+        "unmodeled": [
+          "The experimental HEA nanoparticles (ref 16, Bueno et al.) were made by annealing colloidally derived core@shell nanoparticles under H2 at 900 K; that synthesis is reported in another work and not curated here as a preparation of this source."
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/material/pt111",
+      "label": "Material",
+      "props": {
+        "name": "Pt(111) (pure Pt reference surface)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "quote": "The ORR activity relative to Pt(111) is defined at the equilibrium potential as ln (r/rPt).",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "formula": "Pt",
+        "generality": "kind",
+        "material_family": "metal",
+        "structure_type": "fcc"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/method/hume-rothery",
+      "label": "Method",
+      "props": {
+        "name": "Hume−Rothery rules (atomic radius difference δ, Ω parameter, VEC rule)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "Phase Stability. To ascertain the phase stability of a HEA system, we utilized the Hume−Rothery rules.27 These foundational principles elucidate the conditions under which a multiprincipal-component metallic system can form a solid",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "method_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/method/paw",
+      "label": "Method",
+      "props": {
+        "name": "projector-augmented wave method",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "projector-augmented wave method was used to describe the electron−core interaction with a kinetic energy cutoff of 500 eV.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "method_kind": "pseudopotential_set"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/method/rpbe",
+      "label": "Method",
+      "props": {
+        "name": "RPBE",
+        "aliases": [
+          "revised Perdew−Burke−Ernzerhof"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "The exchange-correlation energy was approximated through the generalized gradient approximation (GGA), adopting the revised Perdew−Burke−Ernzerhof (RPBE) functional.22 In preparation for the training of the deep",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "functional_class": "gga",
+        "method_kind": "exchange_correlation_functional",
+        "reference": "Hammer, Hansen, Nørskov, Phys. Rev. B 1999, 59, 7413"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/model/alignn",
+      "label": "Model",
+      "props": {
+        "name": "ALIGNN deep learning interatomic potential for PdCuPtNiCo",
+        "architecture": "Atomistic line graph neural network (ALIGNN), a message passing graph neural network predicting potential energy",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "The atomistic line graph neural network (ALIGNN),26 a flavor of message passing graph neural networks, was employed to predict the potential energy of the HEA systems.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "To train the ALIGNN models, the whole data set was randomly divided into training and test sets with the split ratio of 9:1.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "The detailed parameters of the ALIGNN models, such as the number and size of layers, optimizer, and learning rate, can be found in the Data/Code Availability section.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "hyperparameters": {
+          "train_test_split": {
+            "status": "present",
+            "as_reported": "9:1",
+            "text_value": "9:1"
+          }
+        },
+        "model_kind": "machine-learned interatomic potential",
+        "stored_in": "scale:commons/10.1021-acs.jpcc.4c01630/dataset/github",
+        "uncertainty_method": "not_reported",
+        "unmodeled": [
+          "Number and size of layers, optimizer and learning rate are said to be in the Data/Code Availability resources (GitHub), not in the text."
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/model/electrokinetic",
+      "label": "Model",
+      "props": {
+        "name": "descriptor-based electrokinetic ORR model",
+        "assumptions": [
+          "four-electron transfer mechanism; site rate set by the highest thermodynamic barrier of the four electron-transfer steps at 1.23 V vs RHE",
+          "pre-exponential factor the same for all surface sites",
+          "linear scaling: G*OOH = G*OH + 3.2 eV; G*O = 2 G*OH",
+          "zero-point energy and entropy corrections taken from ref 3"
+        ],
+        "equations": [
+          "r = (1/N) Σ A exp(−max(ΔG1, ΔG2, ΔG3, ΔG4)/kBT) (eq 14)",
+          "activity relative to Pt(111) = ln(r/rPt)"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "In the electrokinetic model to determine ORR activity,36 the four-electron transfer mechanism is adopted, with site-specific reaction rate quantified by the highest thermodynamic barrier among the four elementary electron-transfer steps, at",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "The linear scaling relationships are employed in order to represent the free adsorption energy of each ORR intermediate using that of *OH on the same surface s i t e .",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "id": "e3",
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "S p e c i fi c a l l y ,* = * +G G 3.2OOH OH e V ,* = * G G2O OH .2 3.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "On top of the TinNet-predicted OH adsorption energies, zero-point energy corrections and entropic contributions to the free energies were added for electrokinetic models, and the values were taken from ref3.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "quote": "* + + * + GO H O e OH OH2 3(12)* + GOH e OH 4 (13)= = r N A 1 e i N G G G G k T 1 max( , , , )/1 2 3 4 B (14) where N denotes the number of surface sites and A is the preexponential factor which is assumed to be the same for all the surface sites.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "quote": "The ORR activity relative to Pt(111) is defined at the equilibrium potential as ln (r/rPt).",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "id": "e7",
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "equilibrium potential of 1.23 V vs RHE,* + + * + GO H O e OOH OH2 2 1 (10)* + * + GOOH e O OH 2 (11) Figure 3. (a) The parity plot between DFT-calculated and",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "model_kind": "electrokinetic (thermodynamic barrier) model",
+        "parameters": {
+          "equilibrium_potential": {
+            "status": "present",
+            "as_reported": "1.23 V vs RHE",
+            "evidence_ids": [
+              "e7"
+            ],
+            "unit": "V vs RHE",
+            "value": 1.23
+          },
+          "scaling_offset_ooh": {
+            "status": "present",
+            "as_reported": "3.2 eV",
+            "evidence_ids": [
+              "e3"
+            ],
+            "unit": "eV",
+            "value": 3.2
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/model/tinnet",
+      "label": "Model",
+      "props": {
+        "name": "TinNet (theory-infused neural network), pretrained",
+        "architecture": "Theory-infused neural network predicting OH adsorption energies at atop sites",
+        "assumptions": [
+          "trained on ~1000 OH adsorption energies on the top site of fcc(111) metal and bimetallic alloy surfaces"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "The pretrained theory-infused neural network (TinNet) without fine-tuning was used to predict OH adsorption energies.19 The models were trained on ∼1000 OH adsorption energies on the top site of fcc(111) metal and bimetallic alloy surfaces.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "model_kind": "machine-learned reactivity model",
+        "pretraining": "Pretrained model used without fine-tuning (Wang et al., Nat. Commun. 2021, 12, 5288)",
+        "training_objective": "not stated in this source",
+        "uncertainty_method": "not_reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/reaction/orr",
+      "label": "Reaction",
+      "props": {
+        "name": "electrochemical oxygen reduction reaction (ORR), four-electron pathway",
+        "balance_status": "not_reported",
+        "direction": "forward",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "In the electrokinetic model to determine ORR activity,36 the four-electron transfer mechanism is adopted, with site-specific reaction rate quantified by the highest thermodynamic barrier among the four elementary electron-transfer steps, at",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "generality": "kind",
+        "scope": "Four-electron transfer mechanism via *OOH, *O and *OH, evaluated at the equilibrium potential of 1.23 V vs RHE"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/software/vasp",
+      "label": "Software",
+      "props": {
+        "name": "Vienna Ab initio Simulation Package (VASP)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "2. COMPUTATIONAL METHODS Spin-polarized density functional theory (DFT) calculations for all high-entropy alloy (HEA) systems were conducted using the Vienna Ab initio Simulation Package (VASP).20,21 The",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "software_kind": "application"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/species/co",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "cobalt",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "The rd values of Cu, Pd, Pt, Ni, and Co are 0.49, 0.67, 0.79, 0.52, and 0.56 Å, respectively.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "formula": "Co",
+        "properties": {
+          "d_orbital_radius": {
+            "status": "present",
+            "as_reported": "0.56",
+            "unit": "Å",
+            "value": 0.56
+          }
+        },
+        "species_kind": "element"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/species/cu",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "copper",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "The rd values of Cu, Pd, Pt, Ni, and Co are 0.49, 0.67, 0.79, 0.52, and 0.56 Å, respectively.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "formula": "Cu",
+        "properties": {
+          "d_orbital_radius": {
+            "status": "present",
+            "as_reported": "0.49",
+            "unit": "Å",
+            "value": 0.49
+          }
+        },
+        "species_kind": "element"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/species/ni",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "nickel",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "The rd values of Cu, Pd, Pt, Ni, and Co are 0.49, 0.67, 0.79, 0.52, and 0.56 Å, respectively.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "formula": "Ni",
+        "properties": {
+          "d_orbital_radius": {
+            "status": "present",
+            "as_reported": "0.52",
+            "unit": "Å",
+            "value": 0.52
+          }
+        },
+        "species_kind": "element"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/species/o2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "oxygen",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 1",
+            "quote": "At the heart of these energy conversion devices is the oxygen reduction reaction (ORR), whose efficiency is considerably hindered by the dearth of effective electrocatalysts.1,2 Platinum (Pt) stands as the most",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "formula": "O2",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/species/oh",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "hydroxyl (adsorbed *OH)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "We used OH adsorption energies as the surface reactivity descriptor.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "formula": "OH",
+        "species_kind": "radical"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/species/pd",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "palladium",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "The rd values of Cu, Pd, Pt, Ni, and Co are 0.49, 0.67, 0.79, 0.52, and 0.56 Å, respectively.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "formula": "Pd",
+        "properties": {
+          "d_orbital_radius": {
+            "status": "present",
+            "as_reported": "0.67",
+            "note": "rd as used in the ligand-effect analysis",
+            "unit": "Å",
+            "value": 0.67
+          }
+        },
+        "species_kind": "element"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/species/pt",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "platinum",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "The rd values of Cu, Pd, Pt, Ni, and Co are 0.49, 0.67, 0.79, 0.52, and 0.56 Å, respectively.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "formula": "Pt",
+        "properties": {
+          "d_orbital_radius": {
+            "status": "present",
+            "as_reported": "0.79",
+            "unit": "Å",
+            "value": 0.79
+          }
+        },
+        "species_kind": "element"
+      }
+    },
+    {
+      "id": "scale:commons/source/10.1021-acs.jpcc.4c01630",
+      "label": "Source",
+      "props": {
+        "name": "Unraveling Reactivity Origin of Oxygen Reduction at High-Entropy Alloy Electrocatalysts with a Computational and Data-Driven Approach",
+        "kind": "article",
+        "doi": "10.1021/acs.jpcc.4c01630",
+        "licence": "https://creativecommons.org/licenses/by/4.0/",
+        "origin": "curated",
+        "text_sha256": "f5c6ae0e79dbbbebff618113b20b4b031b0c4face6b4dac36d88dc4fde603eb6",
+        "title": "Unraveling Reactivity Origin of Oxygen Reduction at High-Entropy Alloy Electrocatalysts with a Computational and Data-Driven Approach",
+        "url": "https://doi.org/10.1021/acs.jpcc.4c01630",
+        "venue": "The Journal of Physical Chemistry C",
+        "year": 2024
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/catalyst/hea-np/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/catalyst/hea-np",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/claim/activity/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/claim/activity",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/claim/binding-shift/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6, Figure 4c"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/claim/binding-shift",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/claim/dband-origin/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/claim/dband-origin",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/claim/fcc-single-phase/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/claim/fcc-single-phase",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/claim/framework/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/claim/framework",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/claim/segregation-origin/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/claim/segregation-origin",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/claim/segregation/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4, Figure 3b"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/claim/segregation",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/comp/alignn-eval/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 4, Figure 3a"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/alignn-eval",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/comp/dband/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/dband",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/comp/dft/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/dft",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/comp/framework/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 2, Figure 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/framework",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/comp/kinetics/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4",
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/kinetics",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/comp/mc/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 3",
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/mc",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/comp/phase-stability/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/phase-stability",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/comp/tinnet-validation/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4",
+          "p. 4, Figure 4b"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/tinnet-validation",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/comp/tinnet/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3",
+          "p. 4",
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/tinnet",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/dataset/dft-structures/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/dataset/dft-structures",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/dataset/github/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/dataset/github",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/descriptor/doh/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3",
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/descriptor/doh",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/a-act",
+      "type": "ABOUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "Notably, numerous sites align near the activity peak, resulting in the HEA’s specific activity being 2.16 times that of Pt(111).",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/claim/activity",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/catalyst/hea-np"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/a-act-rxn",
+      "type": "ABOUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "3.3. ORR Activity. For equilibrium configurations from Monte Carlo simulations, we aimed to predict the ORR activity of surface sites.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/claim/activity",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/reaction/orr"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/a-dband",
+      "type": "ABOUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "To unravel the reactivity origin of the surface sites, specifically, the d-band theory37 is employed for further analysis.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/claim/dband-origin",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/material/hea"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/a-fw",
+      "type": "ABOUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "This framework has effectively demonstrated its capability by unraveling the origin of enhanced ORR activity of the PdCuPtNiCo HEA system, as previously observed in our experiment.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/claim/framework",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/catalyst/hea-np"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/a-phase",
+      "type": "ABOUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "As verified by experimental characterization, the Pd0.25Cu0.20Pt0.20Ni0.22Co0.13 HEA system of our interest forms a stable fcc single-phase solid solution, consistent with the decision boundaries in Figure 2.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/claim/fcc-single-phase",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/material/hea"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/a-seg",
+      "type": "ABOUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "This analysis revealed a pronounced segregation of Cu and Pd to the surface, with Pt only slightly higher than the bulk concentration, while Co and Ni were preferentially located in the bulk.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/claim/segregation",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/material/hea"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/a-segorigin",
+      "type": "ABOUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "equimolar distribution to maximize the configurational entropy,= = S R x xln( ) i m i iconfig 1 (9) thereby rationalizing the segregation of Pd atoms at the HEA surface as observed in Monte Carlo simulations.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/claim/segregation-origin",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/material/hea"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/a-shift",
+      "type": "ABOUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "Interestingly, compared to pure metals, the distribution of Cu and Pd site reactivity exhibits a significant shift toward the weakening side, whereas Pt sites show no systematic shifts.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/claim/binding-shift",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/material/hea"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/alignn-calib",
+      "type": "EVALUATES",
+      "props": {
+        "evaluation_kind": "calibration",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "To train the ALIGNN models, the whole data set was randomly divided into training and test sets with the split ratio of 9:1.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "scope": "training on 90% of the 120,085 DFT structures"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/alignn-eval",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/model/alignn"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/alignn-data",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "To train the ALIGNN models, the whole data set was randomly divided into training and test sets with the split ratio of 9:1.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "role": "training_data"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/alignn-eval",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/dataset/dft-structures"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/alignn-eval",
+      "type": "EVALUATES",
+      "props": {
+        "criterion": "MAE of per-atom energy on held-out test set (10%)",
+        "evaluation_kind": "validation",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "To train the ALIGNN models, the whole data set was randomly divided into training and test sets with the split ratio of 9:1.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "The trained ALIGNN models achieve a mean absolute error (MAE) of 2.664 meV/atom on the test data set.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "outcome": "passes",
+        "result_refs": [
+          {
+            "path": "/results/mae_test",
+            "record": "scale:commons/10.1021-acs.jpcc.4c01630/comp/alignn-eval"
+          }
+        ],
+        "split_strategy": "random"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/alignn-eval",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/model/alignn"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/alignn-model",
+      "type": "USES_MODEL",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "The trained ALIGNN models achieve a mean absolute error (MAE) of 2.664 meV/atom on the test data set.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/alignn-eval",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/model/alignn"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/c-act",
+      "type": "CONCLUDES",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "Notably, numerous sites align near the activity peak, resulting in the HEA’s specific activity being 2.16 times that of Pt(111).",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/kinetics",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/claim/activity"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/c-dband",
+      "type": "CONCLUDES",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "We can postulate that the strain effect dominates in this scenario, which leads to a weakened OH binding distribution as observed in Figure 4c.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/dband",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/claim/dband-origin"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/c-fw",
+      "type": "CONCLUDES",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "This framework has effectively demonstrated its capability by unraveling the origin of enhanced ORR activity of the PdCuPtNiCo HEA system, as previously observed in our experiment.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/framework",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/claim/framework"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/c-phase",
+      "type": "CONCLUDES",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "As verified by experimental characterization, the Pd0.25Cu0.20Pt0.20Ni0.22Co0.13 HEA system of our interest forms a stable fcc single-phase solid solution, consistent with the decision boundaries in Figure 2.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/phase-stability",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/claim/fcc-single-phase"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/c-seg",
+      "type": "CONCLUDES",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "This analysis revealed a pronounced segregation of Cu and Pd to the surface, with Pt only slightly higher than the bulk concentration, while Co and Ni were preferentially located in the bulk.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/mc",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/claim/segregation"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/c-segorigin",
+      "type": "CONCLUDES",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "The underlying mechanisms driving Cu and Pd segregation can be elucidated through Helmholtz free energy components F = U − TS of canonical ensembles, encompassing internal energy (U) and entropy (S).",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/mc",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/claim/segregation-origin"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/c-shift",
+      "type": "CONCLUDES",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "Interestingly, compared to pure metals, the distribution of Cu and Pd site reactivity exhibits a significant shift toward the weakening side, whereas Pt sites show no systematic shifts.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/tinnet",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/claim/binding-shift"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/cat-hea",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "Moreover, given the abundance of P d i n t h e H E A ’ s b u l k c o m p o s i t i o n (Pd0.25Cu0.20Pt0.20Ni0.22Co0.13 as targeted in our simulations), segregation to the surface occurs as the bulk strives for an",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "role": "active_phase"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/catalyst/hea-np",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/material/hea"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/dband-in",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "To unravel the reactivity origin of the surface sites, specifically, the d-band theory37 is employed for further analysis.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "role": "data"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/dband",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/comp/tinnet"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/dft-out",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "learning interatomic potential, 120,085 structures were generated via the special quasi-random structure approach.23 This process ensured a comprehensive sampling within the configurational space, incorporating both bulk in the fcc-phase",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/dft",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/dataset/dft-structures"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/dft-paw",
+      "type": "USES_METHOD",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "projector-augmented wave method was used to describe the electron−core interaction with a kinetic energy cutoff of 500 eV.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/dft",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/method/paw"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/dft-rpbe",
+      "type": "USES_METHOD",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "The exchange-correlation energy was approximated through the generalized gradient approximation (GGA), adopting the revised Perdew−Burke−Ernzerhof (RPBE) functional.22 In preparation for the training of the deep",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/dft",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/method/rpbe"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/dft-vasp",
+      "type": "USES_SOFTWARE",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "2. COMPUTATIONAL METHODS Spin-polarized density functional theory (DFT) calculations for all high-entropy alloy (HEA) systems were conducted using the Vienna Ab initio Simulation Package (VASP).20,21 The",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/dft",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/software/vasp"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/fw-alignn",
+      "type": "PART_OF",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "To assess the surface stability of our HEA system under annealing conditions, we employed machine learning interatomic potentials based on graph neural networks, particularly the atomistic line graph neural network",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "order": 3
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/alignn-eval",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/comp/framework"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/fw-dband",
+      "type": "PART_OF",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "quote": "To unravel the reactivity origin of the surface sites, specifically, the d-band theory37 is employed for further analysis.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "order": 8
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/dband",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/comp/framework"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/fw-dft",
+      "type": "PART_OF",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "The exchange-correlation energy was approximated through the generalized gradient approximation (GGA), adopting the revised Perdew−Burke−Ernzerhof (RPBE) functional.22 In preparation for the training of the deep",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "order": 2
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/dft",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/comp/framework"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/fw-kin",
+      "type": "PART_OF",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "learning interatomic potentials, and activity prediction via the integration of a pretrained theory-infused neural network (TinNet)19 that accurately predicts the surface reactivity of metal sites with a descriptor-based electrokinetic model.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "order": 7
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/kinetics",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/comp/framework"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/fw-mc",
+      "type": "PART_OF",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "As depicted in Figure 1, our framework encompasses three main components: phase stability evaluation using empirical thermodynamic rules, surface modeling of HEA nanoparticles through large-scale Monte Carlo simulations driven by deep",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "order": 4
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/mc",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/comp/framework"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/fw-phase",
+      "type": "PART_OF",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "As depicted in Figure 1, our framework encompasses three main components: phase stability evaluation using empirical thermodynamic rules, surface modeling of HEA nanoparticles through large-scale Monte Carlo simulations driven by deep",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "order": 1
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/phase-stability",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/comp/framework"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/fw-tinnet",
+      "type": "PART_OF",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "learning interatomic potentials, and activity prediction via the integration of a pretrained theory-infused neural network (TinNet)19 that accurately predicts the surface reactivity of metal sites with a descriptor-based electrokinetic model.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "order": 6
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/tinnet",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/comp/framework"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/fw-tinnetval",
+      "type": "PART_OF",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "learning interatomic potentials, and activity prediction via the integration of a pretrained theory-infused neural network (TinNet)19 that accurately predicts the surface reactivity of metal sites with a descriptor-based electrokinetic model.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "order": 5
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/tinnet-validation",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/comp/framework"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/hea-co",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "As verified by experimental characterization, the Pd0.25Cu0.20Pt0.20Ni0.22Co0.13 HEA system of our interest forms a stable fcc single-phase solid solution, consistent with the decision boundaries in Figure 2.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "Co0.13",
+          "unit": "1",
+          "value": 0.13
+        },
+        "fraction_basis": "atom",
+        "role": "active_component"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/material/hea",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/species/co"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/hea-cu",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "As verified by experimental characterization, the Pd0.25Cu0.20Pt0.20Ni0.22Co0.13 HEA system of our interest forms a stable fcc single-phase solid solution, consistent with the decision boundaries in Figure 2.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "Cu0.20",
+          "unit": "1",
+          "value": 0.2
+        },
+        "fraction_basis": "atom",
+        "role": "active_component"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/material/hea",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/species/cu"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/hea-ni",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "As verified by experimental characterization, the Pd0.25Cu0.20Pt0.20Ni0.22Co0.13 HEA system of our interest forms a stable fcc single-phase solid solution, consistent with the decision boundaries in Figure 2.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "Ni0.22",
+          "unit": "1",
+          "value": 0.22
+        },
+        "fraction_basis": "atom",
+        "role": "active_component"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/material/hea",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/species/ni"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/hea-pd",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "As verified by experimental characterization, the Pd0.25Cu0.20Pt0.20Ni0.22Co0.13 HEA system of our interest forms a stable fcc single-phase solid solution, consistent with the decision boundaries in Figure 2.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "Pd0.25",
+          "unit": "1",
+          "value": 0.25
+        },
+        "fraction_basis": "atom",
+        "role": "active_component"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/material/hea",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/species/pd"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/hea-pt",
+      "type": "HAS_COMPONENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "As verified by experimental characterization, the Pd0.25Cu0.20Pt0.20Ni0.22Co0.13 HEA system of our interest forms a stable fcc single-phase solid solution, consistent with the decision boundaries in Figure 2.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "fraction": {
+          "status": "present",
+          "as_reported": "Pt0.20",
+          "unit": "1",
+          "value": 0.2
+        },
+        "fraction_basis": "atom",
+        "role": "active_component"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/material/hea",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/species/pt"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/kin-desc",
+      "type": "USES_DESCRIPTOR",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "quote": "Employing linear scaling relationships between the adsorption energies of all ORR intermediates and OH yields a volcano-shaped activity function over OH adsorption free energy relative to Pt(111)",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/kinetics",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/descriptor/doh"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/kin-model",
+      "type": "USES_MODEL",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "In the electrokinetic model to determine ORR activity,36 the four-electron transfer mechanism is adopted, with site-specific reaction rate quantified by the highest thermodynamic barrier among the four elementary electron-transfer steps, at",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/kinetics",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/model/electrokinetic"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/kin-pt",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "quote": "The ORR activity relative to Pt(111) is defined at the equilibrium potential as ln (r/rPt).",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "role": "reference_standard"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/kinetics",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/material/pt111"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/kin-rxn",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "In the electrokinetic model to determine ORR activity,36 the four-electron transfer mechanism is adopted, with site-specific reaction rate quantified by the highest thermodynamic barrier among the four elementary electron-transfer steps, at",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "role": "other"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/kinetics",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/reaction/orr"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/kin-tn",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "On top of the TinNet-predicted OH adsorption energies, zero-point energy corrections and entropic contributions to the free energies were added for electrokinetic models, and the values were taken from ref3.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "role": "data"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/kinetics",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/comp/tinnet"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/mc-in",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "Moreover, given the abundance of P d i n t h e H E A ’ s b u l k c o m p o s i t i o n (Pd0.25Cu0.20Pt0.20Ni0.22Co0.13 as targeted in our simulations), segregation to the surface occurs as the bulk strives for an",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/mc",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/material/hea"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/mc-model",
+      "type": "USES_MODEL",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "To determine the equilibrium surface configurations after high-temperature annealing, canonical Monte Carlo simulations were conducted using the trained deep learning potential, with an equilibrium achieved after approximately 16,000 steps.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/mc",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/model/alignn"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/orr-o2",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "equilibrium potential of 1.23 V vs RHE,* + + * + GO H O e OOH OH2 2 1 (10)* + * + GOOH e O OH 2 (11) Figure 3. (a) The parity plot between DFT-calculated and ALIGNNpredicted energies per atom. (b) Surface segregation profile in the",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "role": "reactant"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/reaction/orr",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/species/o2"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/orr-oh",
+      "type": "HAS_PARTICIPANT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "quote": "* + + * + GO H O e OH OH2 3(12)* + GOH e OH 4 (13)= = r N A 1 e i N G G G G k T 1 max( , , , )/1 2 3 4 B (14) where N denotes the number of surface sites and A is the preexponential factor which is assumed to be the same for all the surface sites.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "phase": "adsorbed",
+        "role": "intermediate"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/reaction/orr",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/species/oh"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/phase-in",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "As verified by experimental characterization, the Pd0.25Cu0.20Pt0.20Ni0.22Co0.13 HEA system of our interest forms a stable fcc single-phase solid solution, consistent with the decision boundaries in Figure 2.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/phase-stability",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/material/hea"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/phase-method",
+      "type": "USES_METHOD",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "Phase Stability. To ascertain the phase stability of a HEA system, we utilized the Hume−Rothery rules.27 These foundational principles elucidate the conditions under which a multiprincipal-component metallic system can form a solid",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/phase-stability",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/method/hume-rothery"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/tn-desc",
+      "type": "USES_DESCRIPTOR",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "We used OH adsorption energies as the surface reactivity descriptor.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/tinnet",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/descriptor/doh"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/tn-mc",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "3.3. ORR Activity. For equilibrium configurations from Monte Carlo simulations, we aimed to predict the ORR activity of surface sites.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "role": "data"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/tinnet",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/comp/mc"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/tn-model",
+      "type": "USES_MODEL",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "The pretrained theory-infused neural network (TinNet) without fine-tuning was used to predict OH adsorption energies.19 The models were trained on ∼1000 OH adsorption energies on the top site of fcc(111) metal and bimetallic alloy surfaces.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/tinnet",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/model/tinnet"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/tv-calib",
+      "type": "EVALUATES",
+      "props": {
+        "evaluation_kind": "calibration",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "The plot demonstrates that a test mean absolute error (MAE) of 0.14 eV on HEAs, though higher than that of training set (0.03 eV) and validation set (0.08 eV) due to the complexity of the multielemental sites on",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "The pretrained theory-infused neural network (TinNet) without fine-tuning was used to predict OH adsorption energies.19 The models were trained on ∼1000 OH adsorption energies on the top site of fcc(111) metal and bimetallic alloy surfaces.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "result_refs": [
+          {
+            "path": "/results/mae_training",
+            "record": "scale:commons/10.1021-acs.jpcc.4c01630/comp/tinnet-validation"
+          }
+        ],
+        "scope": "training set MAE 0.03 eV; trained on ~1000 OH adsorption energies on fcc(111) metal and bimetallic surfaces"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/tinnet-validation",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/model/tinnet"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/tv-dft",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "adsorption energies against those predicted by TinNet, presented in Figure 4b.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "role": "validation_data"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/tinnet-validation",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/comp/dft"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/tv-eval",
+      "type": "EVALUATES",
+      "props": {
+        "criterion": "test MAE on HEAs compared with DFT uncertainty of similar magnitude",
+        "evaluation_kind": "validation",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "The plot demonstrates that a test mean absolute error (MAE) of 0.14 eV on HEAs, though higher than that of training set (0.03 eV) and validation set (0.08 eV) due to the complexity of the multielemental sites on HEAs, is relatively small considering the DFT uncertainty at a similar magnitude, underscoring the model’s efficacy in capturing the shifts in reactivity descriptors.",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ],
+        "outcome": "passes",
+        "result_refs": [
+          {
+            "path": "/results/mae_test_hea",
+            "record": "scale:commons/10.1021-acs.jpcc.4c01630/comp/tinnet-validation"
+          }
+        ],
+        "split_strategy": "not_reported"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/tinnet-validation",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/model/tinnet"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/l/tv-model",
+      "type": "USES_MODEL",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "The change in the reactivity descriptor can be accurately predicted using our pretrained TinNet model due to error cancellation.35 This precision is highlighted in the parity plot, which compares DFT-calculated",
+            "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/comp/tinnet-validation",
+      "target": "scale:commons/10.1021-acs.jpcc.4c01630/model/tinnet"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/material/hea/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2",
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/material/hea",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/material/pt111/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/material/pt111",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/method/hume-rothery/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/method/hume-rothery",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/method/paw/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/method/paw",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/method/rpbe/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/method/rpbe",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/model/alignn/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/model/alignn",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/model/electrokinetic/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3",
+          "p. 4",
+          "p. 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/model/electrokinetic",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/model/tinnet/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 3"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/model/tinnet",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/reaction/orr/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/reaction/orr",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/software/vasp/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/software/vasp",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/species/co/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/species/co",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/species/cu/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/species/cu",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/species/ni/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/species/ni",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/species/o2/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 1"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/species/o2",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/species/oh/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/species/oh",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/species/pd/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/species/pd",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    },
+    {
+      "id": "scale:commons/10.1021-acs.jpcc.4c01630/species/pt/reported-in/10.1021-acs.jpcc.4c01630",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acs.jpcc.4c01630/species/pt",
+      "target": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+    }
+  ],
+  "schema_version": "0.8.7",
+  "source": "scale:commons/source/10.1021-acs.jpcc.4c01630"
+}

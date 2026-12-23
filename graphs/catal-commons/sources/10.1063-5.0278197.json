@@ -1,0 +1,2256 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/10.1063-5.0278197/analysis/arrhenius",
+      "label": "Analysis",
+      "props": {
+        "name": "Arrhenius fit of O activation probability against adsorbate temperature",
+        "analysis_kind": "kinetic_fit",
+        "concentration_measure": "not_reported",
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 9, Table I",
+            "note": "quote withheld: sha256:66ae66291aaf5851887d741367c9197ab3c905729b358a0a3d5bede99c4c3ffd chars:27",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 9",
+            "note": "quote withheld: sha256:534bbca1bea1e5e0d025d2321bc52be964b891a5214593203cfccd1b0a662da8 chars:47",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 9",
+            "note": "quote withheld: sha256:44d2f52f69b6cdc14dff1c3d53eb9225117687d5cfbec5223578856751929f92 chars:48",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 9",
+            "note": "quote withheld: sha256:dc43d315e53e5e2c7e9555da8aeb4d9a0478e93776dd1d9162aa1e717bf46606 chars:34",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "limitations": "the apparent barrier reflects the ensemble-averaged activation probability, not the intrinsic single-atom barrier on the static PES",
+        "method": "ln p = −ΔEa/kB · 1/Tads + ln v, with Tads = 2Ekin/3kB from the mean O kinetic energy over all trajectories",
+        "rate_basis": "not_reported",
+        "reactor_model": "not_reported",
+        "results": {
+          "apparent_activation_energy_f100": {
+            "status": "present",
+            "definition": "laser fluence 100 J/m2, Table I",
+            "unit": "eV",
+            "value": 0.404
+          },
+          "apparent_activation_energy_f140": {
+            "status": "present",
+            "as_reported": "0.390",
+            "definition": "laser fluence 140 J/m2, Table I",
+            "unit": "eV",
+            "value": 0.39
+          },
+          "apparent_activation_energy_thermal": {
+            "status": "present",
+            "definition": "adiabatic thermalized process, laser fluence 0 (DFT), Table I",
+            "unit": "eV",
+            "value": 0.696
+          },
+          "frozen_minus_movable_apparent_activation_energy": {
+            "status": "present",
+            "as_reported": "slightly lower on the frozen surface (by ∼0.08 eV)",
+            "qualifier": "approximate",
+            "unit": "eV",
+            "value": -0.08
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/analysis/powerlaw",
+      "label": "Analysis",
+      "props": {
+        "name": "Time-resolved yield–fluence power-law exponent (Y ~ F^n)",
+        "analysis_kind": "statistical",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 9",
+            "note": "quote withheld: sha256:ca48c207afb4ca243a36c031346c84350b691ff854f06bc46ef7768a14d3cf68 chars:56",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 9",
+            "note": "quote withheld: sha256:1a76b787814bffa7b6d9207c8df6297211b964a58036f4dd5b62f2c3980656bf chars:20",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 9",
+            "note": "quote withheld: sha256:56cd6a04e87daa6f7686c02d57c95e9dfa4f519e3d3092f3206e383369e94648 chars:33",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 10",
+            "note": "quote withheld: sha256:7110827d77fbe686d3e51cbb3a179dfa7ae6af9d1c7b7179036882612c98e04e chars:11",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 10",
+            "note": "quote withheld: sha256:7a94b5a3b3ed7df68147a85316a927d856f59850222619aadec61bbaadd79041 chars:5",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "method": "at each time step, hopping probabilities averaged over all trajectories regressed against the four laser fluences",
+        "results": {
+          "exponent_n_after_800fs": {
+            "status": "present",
+            "as_reported": "around 1",
+            "qualifier": "approximate",
+            "unit": "1",
+            "value": 1
+          },
+          "exponent_n_peak": {
+            "status": "present",
+            "as_reported": "a maximum value of over 2",
+            "note": "lower bound; reached at ~300–400 fs",
+            "unit": "1",
+            "value": 2
+          },
+          "ratio_m": {
+            "status": "present",
+            "definition": "m = Ea/Evib = 0.25/0.11",
+            "unit": "1",
+            "value": 2.27
+          },
+          "vibrational_energy_z": {
+            "status": "present",
+            "definition": "vibrational energy of O in the z-direction at the inflection point",
+            "unit": "eV",
+            "value": 0.11
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/claim/barrier_reduction",
+      "label": "Claim",
+      "props": {
+        "name": "Laser lowers the apparent activation barrier",
+        "claim_kind": "comparison",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 9",
+            "note": "quote withheld: sha256:b75a292c1259d0d3acc0d2fff1af53df6736df1e6b6a4fe5796e497fc4c94c0e chars:53",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "inference_type": "computational",
+        "statement": "The apparent activation barrier of laser-induced (nonadiabatic) O activation is much lower than that of the adiabatic thermal process and decreases further with fluence, which the authors read as an electron-driven mechanism."
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/claim/dimet_stages",
+      "label": "Claim",
+      "props": {
+        "name": "DIMET then single-electron regime",
+        "claim_kind": "mechanism",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 9",
+            "note": "quote withheld: sha256:d81db9f958073b4b6d5c9c7e704d521644acda533c2c77233a04cf33a8a33978 chars:52",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 9",
+            "note": "quote withheld: sha256:48e108ccf0da84874b23eb9fef9064bd8311c123ae3f96f72064c83aaf805eca chars:40",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "inference_type": "computational",
+        "statement": "The yield–fluence exponent n > 1 before 800 fs indicates activation through multiple electronic excitation–deexcitation cycles (DIMET); n ≈ 1 after 800 fs indicates a single-electron driven mechanism."
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/claim/electronic_dominates",
+      "label": "Claim",
+      "props": {
+        "name": "Electronic excitation dominates the first 800 fs",
+        "claim_kind": "conclusion",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Abstract",
+            "note": "quote withheld: sha256:a43569a938b6c221ee0ee1a93e9da539d8a4544f137966b2a768bdf1896eb00d chars:66",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "inference_type": "computational",
+        "scope": "O at 0.5 ML on Ru(0001), 400 nm 50 fs pulses, fluences 100–200 J/m2, simulated",
+        "statement": "In the MDEF simulations, strong electronic excitation dominates O activation on Ru(0001) during the first ~800 fs after the laser pulse; afterwards electronic excitation weakens but energy it deposited keeps driving activation."
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/claim/fluence_yield",
+      "label": "Claim",
+      "props": {
+        "name": "Activation rises with fluence; no desorption",
+        "claim_kind": "finding",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 8",
+            "note": "quote withheld: sha256:7fa27cd9d3d71f4da36e2ca632fdafd31d10a3b4f2f4777ad47c70e26c6f902e chars:68",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 8",
+            "note": "quote withheld: sha256:5fe76c11b819319d00ae9b73cc22163edec3f94350c4630c9f924179af453365 chars:50",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "inference_type": "computational",
+        "statement": "Higher laser fluence gives both a faster rise and a higher final O activation probability; no O desorption occurs at any fluence simulated."
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/claim/frozen_barrier",
+      "label": "Claim",
+      "props": {
+        "name": "Lower apparent barrier on the frozen surface",
+        "claim_kind": "causal",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 9",
+            "note": "quote withheld: sha256:8234d27dcf87155db398c8f03aef45e45f2bc6d5fe3c55abf8fe10ca26ed6776 chars:65",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "inference_type": "computational",
+        "statement": "The slightly lower apparent barrier on the frozen surface is attributed to faster frictional dissipation without phonon buffering, giving a short, steep rise of activation probability with temperature."
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/claim/phonon_buffer",
+      "label": "Claim",
+      "props": {
+        "name": "Phonons buffer and redistribute energy",
+        "claim_kind": "causal",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 8",
+            "note": "quote withheld: sha256:df582ae36b3988e3670ab66e7ad3590d0f08d1bc049a66a3a642fcca26e22e61 chars:57",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "inference_type": "computational",
+        "statement": "Phonons act as modulators rather than drivers: substrate motion buffers the adsorbates' energy loss, redistributes kinetic energy from the z-direction into in-plane motion and reduces geometric confinement, so activation keeps rising after 800 fs on the movable surface, unlike on the frozen surface."
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/claim/z_mode",
+      "label": "Claim",
+      "props": {
+        "name": "z-direction vibration is the key activation mode",
+        "claim_kind": "mechanism",
+        "claim_status": "proposed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 10",
+            "note": "quote withheld: sha256:19edb0542f1d9f77faa868c57cbf34e5e50265b5e1cfdcda853f893df179d8a3 chars:70",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "inference_type": "computational",
+        "statement": "The ratio of the activation free energy barrier to the z-direction vibrational quantum (2.27) matches the peak exponent n, so the z-direction (out-of-plane) vibration is the key activation mode for O diffusion and n reflects the number of quanta needed."
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/comp/alignn_train",
+      "label": "Computation",
+      "props": {
+        "name": "Active-learning training of the ALIGNN potential",
+        "computation_kind": "machine_learned",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:969ff32919cd899686337af2cbaaee4608309ca48c5c6d2099833f2cefaff580 chars:22",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:41321ca2033efc88ea5ebdbec3d31c2388908968a034ae79cb484ca2c6bf1be8 chars:34",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "experiment_status": "completed",
+        "goal": "calibrate",
+        "level_of_theory": {
+          "status": "present",
+          "text_value": "BEEF"
+        },
+        "method": "query-by-committee active learning; each iteration's dataset randomly split 95 % training / 5 % testing and ALIGNN models retrained",
+        "results": {
+          "dataset_size": {
+            "status": "present",
+            "as_reported": "39 721 images",
+            "unit": "1",
+            "value": 39721
+          },
+          "rmse_energy": {
+            "status": "present",
+            "definition": "RMSE of the best-trained model",
+            "unit": "meV/atom",
+            "value": 3.606
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/comp/dft",
+      "label": "Computation",
+      "props": {
+        "name": "DFT calculations of O/Ru(0001) (training data, NEB path)",
+        "charge_treatment": "not_reported",
+        "computation_kind": "electronic_structure",
+        "dispersion": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:77b9dba4943ab19dbaad97695e2a3d866e20e8189973132435ab9b1f847a3abc chars:27",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:d44683e9d5ceb09e51b9d1102080358624f84eb4bdb7196e4a5d6d1844de8396 chars:18",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:65615b7a21c8297f10ae24d458cfb89aede20b55b763974d206e4495cf712331 chars:25",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:e1b3384ceac86e08e9118ef43fa02bd5d43f455f1d1f6ddf283d5153f4e2bf40 chars:35",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:7d90d5867bd2466b93deecd71fc962b2ab2f84fbef34c6f29991da60435426ab chars:18",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:1c204fad236e4d1fc74ef399efdd542b6224cf991c67f987e193cf7665f9a97e chars:16",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:9ffdbc3b58973d30057c01152cd3e7c90132406588a641e107b4a5a354c8d285 chars:44",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "experiment_status": "completed",
+        "goal": "compute",
+        "level_of_theory": {
+          "status": "present",
+          "text_value": "BEEF"
+        },
+        "method": "DFT with QUANTUM ESPRESSO, BEEF exchange-correlation functional",
+        "settings": {
+          "kpoints_2x2x3": {
+            "status": "present",
+            "text_value": "6 × 6 × 1 Monkhorst–Pack"
+          },
+          "kpoints_4x4x3": {
+            "status": "present",
+            "text_value": "3 × 3 × 1 Monkhorst–Pack"
+          },
+          "oxygen_coverage": {
+            "status": "present",
+            "as_reported": "0.5 ML",
+            "unit": "ML",
+            "value": 0.5
+          },
+          "pseudopotentials": {
+            "status": "present",
+            "text_value": "ultrasoft"
+          },
+          "smearing": {
+            "status": "present",
+            "definition": "Fermi–Dirac smearing width",
+            "unit": "eV",
+            "value": 0.1
+          },
+          "vacuum": {
+            "status": "present",
+            "unit": "Å",
+            "value": 17
+          }
+        },
+        "solvation": "not_reported",
+        "spin_treatment": "not_reported",
+        "unmodeled": [
+          "slab models: 2 × 2 × 3 unit cell with two O atoms and 4 × 4 × 3 unit cell with eight O atoms (0.5 ML)",
+          "initial data from ab initio Langevin dynamics with a constant friction coefficient (0.002 ps−1) at 2000 K, ~2000 configurations"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/comp/gpr_train",
+      "label": "Computation",
+      "props": {
+        "name": "Training and testing of the GPR friction model",
+        "computation_kind": "machine_learned",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:549ff0b98a290dc13f54c64b99392fa68cfeff2b60b46c75be1e86ce1f84950b chars:47",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "experiment_status": "completed",
+        "goal": "calibrate",
+        "level_of_theory": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "method": "Gaussian process regression on symmetry-function features; dataset randomly split 80 % training / 20 % testing",
+        "unmodeled": [
+          "the model's test-set performance is given in the supplementary material, not examined"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/comp/mdef",
+      "label": "Computation",
+      "props": {
+        "name": "ML-accelerated MDEF simulations of fs-laser-induced O activation on movable Ru(0001)",
+        "computation_kind": "machine_learned",
+        "conditions": {
+          "initial_temperature": {
+            "status": "present",
+            "as_reported": "Tel = Tph = 300 K",
+            "unit": "K",
+            "value": 300
+          },
+          "oxygen_coverage": {
+            "status": "present",
+            "unit": "ML",
+            "value": 0.5
+          },
+          "pulse_width_fwhm": {
+            "status": "present",
+            "definition": "laser pulse FWHM, peaking at t = 0",
+            "unit": "fs",
+            "value": 50
+          },
+          "time_step": {
+            "status": "present",
+            "unit": "fs",
+            "value": 2
+          },
+          "trajectories_per_fluence": {
+            "status": "present",
+            "as_reported": "∼4000",
+            "qualifier": "approximate",
+            "unit": "1",
+            "value": 4000
+          },
+          "trajectory_duration": {
+            "status": "present",
+            "unit": "fs",
+            "value": 3000
+          }
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:75e733356fe0598bc354e29cc0f23d8c9db68416c9da08e4ba3e3fe0d25557de chars:22",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:5ba248bd1021675999e647031ce22c1f3cfc33c1acb8cbdf66e524e3008f005d chars:20",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:6a5c5416ffa3a157943c70952affcdfe4300498dc97d57855868ddaeb0872541 chars:17",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:45d985662b82d2df4e3998b431bc79088d5168e096d2d0e4993adcb9ec51d70e chars:40",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:cba12a49a5bd80d1f546a4271232f4de9b62c39df332f1365991c073a9c9d26e chars:12",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:d2a8f67405877ba06b6c62290d74934d6ca42c3461de87b9e00bc40a86f33c35 chars:26",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "experiment_status": "completed",
+        "goal": "investigate",
+        "level_of_theory": {
+          "status": "present",
+          "text_value": "ALIGNN potential trained on BEEF DFT"
+        },
+        "method": "Langevin dynamics with anisotropic (diagonal ODF) electronic friction for O and constant scalar friction for Ru; forces from ALIGNN, O friction from GPR, electron temperature from the 2TM",
+        "unmodeled": [
+          "4 × 4 × 3 Ru cell with 8 O atoms on fcc and hcp sites in a honeycomb structure; both movable and fixed (frozen) Ru surfaces simulated",
+          "laser fluence is an absorbed fluence driving the 2TM; no Experiment property for a fluence",
+          "activation criterion: O crosses the inflection point of the DFT reaction coordinate from hollow to bridge site",
+          "time profiles of Tel, Tph, activation probability (Fig. 4), O position distributions (Fig. 5) and kinetic energies (Fig. 6) not digitized"
+        ],
+        "wavelength": {
+          "status": "present",
+          "as_reported": "λ = 400 nm",
+          "unit": "nm",
+          "value": 400
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/comp/mdef_f100",
+      "label": "Computation",
+      "props": {
+        "name": "MDEF, F = 100 J/m2",
+        "computation_kind": "machine_learned",
+        "conditions": {
+          "laser_fluence": {
+            "status": "present",
+            "as_reported": "100 J/m2",
+            "unit": "J/m^2",
+            "value": 100
+          }
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 8",
+            "note": "quote withheld: sha256:75a3aefeef1d741f5c0592780cdd632acd710546d38f1a612eb6fd109fc72a00 chars:63",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:941c05a619f3595d20cb8cba738b527349162b6c8d0f2be56ed6fbddd3f50763 chars:50",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "experiment_status": "completed",
+        "level_of_theory": {
+          "status": "present",
+          "text_value": "ALIGNN potential trained on BEEF DFT"
+        },
+        "results": {
+          "activation_probability_final": {
+            "status": "present",
+            "as_reported": "∼10%",
+            "qualifier": "approximate",
+            "unit": "%",
+            "value": 10
+          },
+          "peak_electron_temperature": {
+            "status": "present",
+            "as_reported": "∼5000 K",
+            "definition": "2TM peak electron temperature",
+            "qualifier": "approximate",
+            "unit": "K",
+            "value": 5000
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/comp/mdef_f140",
+      "label": "Computation",
+      "props": {
+        "name": "MDEF, F = 140 J/m2",
+        "computation_kind": "machine_learned",
+        "conditions": {
+          "laser_fluence": {
+            "status": "present",
+            "as_reported": "140 J/m2",
+            "unit": "J/m^2",
+            "value": 140
+          }
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:0d52044456e2088818307490b4a113b09dec6f24003ed731423e6ceb932c7a2a chars:44",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "experiment_status": "completed",
+        "level_of_theory": {
+          "status": "present",
+          "text_value": "ALIGNN potential trained on BEEF DFT"
+        },
+        "results": {
+          "activation_probability_final": {
+            "status": "not_reported",
+            "missing_reason": "not_curated",
+            "note": "shown only in Fig. 4 histograms; not digitized"
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/comp/mdef_f180",
+      "label": "Computation",
+      "props": {
+        "name": "MDEF, F = 180 J/m2",
+        "computation_kind": "machine_learned",
+        "conditions": {
+          "laser_fluence": {
+            "status": "present",
+            "as_reported": "180 J/m2",
+            "unit": "J/m^2",
+            "value": 180
+          }
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:0d52044456e2088818307490b4a113b09dec6f24003ed731423e6ceb932c7a2a chars:44",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "experiment_status": "completed",
+        "level_of_theory": {
+          "status": "present",
+          "text_value": "ALIGNN potential trained on BEEF DFT"
+        },
+        "results": {
+          "activation_probability_final": {
+            "status": "not_reported",
+            "missing_reason": "not_curated",
+            "note": "shown only in Fig. 4 histograms; not digitized"
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/comp/mdef_f200",
+      "label": "Computation",
+      "props": {
+        "name": "MDEF, F = 200 J/m2",
+        "computation_kind": "machine_learned",
+        "conditions": {
+          "laser_fluence": {
+            "status": "present",
+            "as_reported": "200 J/m2",
+            "unit": "J/m^2",
+            "value": 200
+          }
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 8",
+            "note": "quote withheld: sha256:75a3aefeef1d741f5c0592780cdd632acd710546d38f1a612eb6fd109fc72a00 chars:63",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:941c05a619f3595d20cb8cba738b527349162b6c8d0f2be56ed6fbddd3f50763 chars:50",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "experiment_status": "completed",
+        "level_of_theory": {
+          "status": "present",
+          "text_value": "ALIGNN potential trained on BEEF DFT"
+        },
+        "results": {
+          "activation_probability_final": {
+            "status": "present",
+            "as_reported": "25%",
+            "unit": "%",
+            "value": 25
+          },
+          "peak_electron_temperature": {
+            "status": "present",
+            "as_reported": "over 7000 K",
+            "definition": "2TM peak electron temperature",
+            "note": "the source gives a lower bound",
+            "unit": "K",
+            "value": 7000
+          }
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/comp/mdef_frozen",
+      "label": "Computation",
+      "props": {
+        "name": "MDEF on the frozen (fixed) Ru(0001) surface",
+        "computation_kind": "machine_learned",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 8",
+            "note": "quote withheld: sha256:912f39408c9943399dc5814dee4492d6642400987598c9b196b99f4900329d74 chars:24",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "experiment_status": "completed",
+        "level_of_theory": {
+          "status": "present",
+          "text_value": "ALIGNN potential trained on BEEF DFT"
+        },
+        "unmodeled": [
+          "results given in the supplementary material (Figs. S1, S3), not examined"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/comp/neb",
+      "label": "Computation",
+      "props": {
+        "name": "NEB free-energy path of O diffusion fcc to hcp",
+        "charge_treatment": "not_reported",
+        "computation_kind": "electronic_structure",
+        "dispersion": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:ad4c70e821056dd13c359cc4756594c8165b909c709ffd39421f05021b341488 chars:23",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "figure",
+            "locator": "p. 6, Fig. 3 caption",
+            "note": "quote withheld: sha256:44eb479122d2ea07397110720986966243d19080b6165400c04f8f02912a2246 chars:54",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "experiment_status": "completed",
+        "goal": "compute",
+        "level_of_theory": {
+          "status": "not_reported",
+          "missing_reason": "ambiguous_in_source",
+          "note": "the source does not say whether the path was computed with DFT (BEEF) or with the ALIGNN potential; the activation criterion refers to the DFT-calculated reaction coordinate"
+        },
+        "method": "nudged elastic band with entropic corrections, 2 × 2 × 3 unit cell",
+        "results": {
+          "entropy_correction": {
+            "status": "present",
+            "as_reported": "<0.06 eV",
+            "note": "upper bound of the entropy correction along the path at 2000 K",
+            "unit": "eV",
+            "value": 0.06
+          }
+        },
+        "spin_treatment": "not_reported",
+        "temperature": {
+          "status": "present",
+          "definition": "phonon temperature of the Gibbs free energy profile",
+          "unit": "K",
+          "value": 2000
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/comp/odf",
+      "label": "Computation",
+      "props": {
+        "name": "ODF electronic friction tensor calculations",
+        "charge_treatment": "not_reported",
+        "computation_kind": "electronic_structure",
+        "dispersion": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:e7fec2a0de3e6fc1a4f79c1bd4e2d8f27072e28b3900a98604828aa80c9bd537 chars:29",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:c349ae34178a6756cfb887d9850b25100c9ce84ea968d93deab481dd4f693ed0 chars:22",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:152e9a7ea6052b3731299fadeb64498fc397eb96403d1bb552e776a47489907d chars:27",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:f2aa467675b8a5c57975bfcd27527f869663969707be332a0ebd26b54cc4c7b0 chars:13",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "experiment_status": "completed",
+        "goal": "compute",
+        "level_of_theory": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "method": "orbital-dependent friction from time-dependent perturbation theory; setup of Refs. 52 and 53",
+        "results": {
+          "friction_o_xx_fcc": {
+            "status": "present",
+            "as_reported": "0.92 ps−1",
+            "definition": "xx diagonal element of the friction tensor of an O atom at its equilibrium Ru(0001) fcc site",
+            "unit": "1/ps",
+            "value": 0.92
+          },
+          "friction_o_yy_fcc": {
+            "status": "present",
+            "as_reported": "0.92 ps−1",
+            "definition": "yy diagonal element of the friction tensor of an O atom at its equilibrium Ru(0001) fcc site",
+            "unit": "1/ps",
+            "value": 0.92
+          },
+          "friction_o_zz_fcc": {
+            "status": "present",
+            "as_reported": "1.28 ps−1",
+            "definition": "zz diagonal element of the friction tensor of an O atom at its equilibrium Ru(0001) fcc site",
+            "unit": "1/ps",
+            "value": 1.28
+          },
+          "friction_ru": {
+            "status": "present",
+            "as_reported": "0.35 ps−1",
+            "definition": "electronic friction coefficient of Ru, computed with ODF at the bulk Ru equilibrium geometry; used as constant and isotropic",
+            "unit": "1/ps",
+            "value": 0.35
+          }
+        },
+        "spin_treatment": "not_reported",
+        "unmodeled": [
+          "off-diagonal friction elements stated to be two orders of magnitude smaller than the diagonal ones and neglected",
+          "ODF diagonal components 4–7 times the LDFA isotropic coefficient along the hcp→fcc path (Fig. 2, curves not digitized)"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/dataset/friction",
+      "label": "Dataset",
+      "props": {
+        "name": "ODF friction database (~800 configurations)",
+        "availability": "not_reported",
+        "data_kind": "model_output",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:3fb3762312cec836ac14eb3d8e3ddac2d90879d0dcb924cc864f3451fed880f9 chars:29",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/dataset/mlip",
+      "label": "Dataset",
+      "props": {
+        "name": "DFT training set of the ALIGNN potential (39 721 images)",
+        "availability": "not_reported",
+        "data_kind": "structure",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:5b474fb60532ca08233c48d966d348f7f13fab6eadf5f9537b02b72d18d5ceea chars:32",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/material/ru0001",
+      "label": "Material",
+      "props": {
+        "name": "Ru(0001) surface",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:cb6c6a8e2f94f790ecd179ff87b02420e17edc0d30e4a49bf5d18eb7415ed828 chars:47",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "formula": "Ru",
+        "material_family": "metal"
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/method/beef",
+      "label": "Method",
+      "props": {
+        "name": "BEEF",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:2f63b37e38f254f29e2e7d46e4fbebc2ff09ed9343d368a0043fa56a1dec1792 chars:40",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "method_kind": "exchange_correlation_functional"
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/method/ldfa",
+      "label": "Method",
+      "props": {
+        "name": "local density friction approximation (LDFA)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:22aa6dec3eb50726214d4cfa2e32c27a87d4320ab2b2b53e3010adcd02af241e chars:39",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "method_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/method/mdef",
+      "label": "Method",
+      "props": {
+        "name": "molecular dynamics with electronic friction (MDEF, Langevin dynamics)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:0270235e22c907e5a082b1c6f91a4f400eb6b96c6b9b57842a152f526b9b0122 chars:21",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "method_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/method/neb",
+      "label": "Method",
+      "props": {
+        "name": "nudged elastic band (NEB) with entropic corrections",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:aedbbfdd627a4ac87eeb41498f7ffc9046d346bea7118f4b9aa8f07a5bf25249 chars:51",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "method_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/method/odf",
+      "label": "Method",
+      "props": {
+        "name": "orbital-dependent friction (ODF, electronic friction from time-dependent perturbation theory)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:26f0aead104b0ea7422041182303062fd3616af165d092025ae4b6ed11215f5c chars:29",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "method_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/model/2tm",
+      "label": "Model",
+      "props": {
+        "name": "two-temperature model (2TM) of the laser-excited Ru substrate",
+        "assumptions": [
+          "electrons and phonons are two subsystems, each with its own temperature, coupled by electron–phonon coupling"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:d49031a35c87a300b1a35e9842204ff0657ba9429c7aa26fdae68f81f7ec48aa chars:24",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "model_kind": "two-temperature model"
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/model/alignn",
+      "label": "Model",
+      "props": {
+        "name": "ALIGNN machine learning interatomic potential for O/Ru",
+        "architecture": "Atomistic Line Graph Neural Network (ALIGNN): a line graph whose nodes are bonds and whose edges are bond angles, added to the atomistic graph; predicts energies and interatomic forces",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:4c1f8cbf4199e313a19f2743ccc393ff651cbc4826b13b32cdbc01059c9ead63 chars:39",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:af541f6a60224a9ac95e123a2f710f8749abc7ed0ce53253cf48f4b71e3953cc chars:64",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "model_kind": "machine-learned interatomic potential (graph neural network)",
+        "uncertainty_components": "epistemic",
+        "uncertainty_method": "ensemble",
+        "uncertainty_use": "Active learning by query-by-committee: the standard deviation of energies predicted by several GNN models with different hyperparameters decides whether a new MD image gets a DFT calculation and is added to the training set"
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/model/gpr_friction",
+      "label": "Model",
+      "props": {
+        "name": "Gaussian process regression model of the O electronic friction coefficients",
+        "architecture": "Gaussian process regression with symmetry functions of each atom as input features; target the electronic friction coefficients of the oxygen atom",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:101aa9e8ea49d4bb079577cc48c2256cebbcae07d693f3c48d39e22c1da7a7b2 chars:39",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          },
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:aae2013ae8a93af8adcf577d3ba9e0c06e7c2f592b8eba4438154c1e0a695493 chars:46",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "model_kind": "machine-learned regression (Gaussian process)",
+        "uncertainty_method": "not_reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/software/qe",
+      "label": "Software",
+      "props": {
+        "name": "QUANTUM ESPRESSO",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:a5c14f33c875dd209b33c133821910bdd6c53ed63105251035cba04f846f188b chars:50",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "software_kind": "application"
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/species/o",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "oxygen atom (adsorbed O)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 4",
+            "note": "quote withheld: sha256:a75270f7a4682d21ea03829af40a91fc1430f2e42a39214d70b8faf5fdbb6ffe chars:23",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "formula": "O",
+        "species_kind": "atom"
+      }
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/step/o_diffusion",
+      "label": "ElementaryStep",
+      "props": {
+        "name": "O diffusion from fcc to hcp hollow site via bridge on Ru(0001)",
+        "activation_free_energy": {
+          "status": "present",
+          "definition": "Gibbs free energy at the inflection point of the path (activation criterion), relative to the initial state, at 2000 K",
+          "origin": "computed",
+          "produced_by": "scale:commons/10.1063-5.0278197/comp/neb",
+          "unit": "eV",
+          "value": 0.25
+        },
+        "equation": "O*(fcc) -> O*(hcp)",
+        "evidence": [
+          {
+            "kind": "figure",
+            "locator": "p. 6, Fig. 3 caption",
+            "note": "quote withheld: sha256:7575c725bce850a0436b3b374fcd25173317a9b1edd024e081dc598269da5753 chars:33",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "step_kind": "diffusion"
+      }
+    },
+    {
+      "id": "scale:commons/source/10.1063-5.0278197",
+      "label": "Source",
+      "props": {
+        "name": "Unveiling the interplay of electronic and phononic excitations in laser-induced oxygen activation on Ru(0001)",
+        "kind": "article",
+        "doi": "10.1063/5.0278197",
+        "origin": "curated",
+        "text_sha256": "d64551f310bccbc07bb04130de13c288ec4241820b0afddc1b3231f640b49d57",
+        "title": "Unveiling the interplay of electronic and phononic excitations in laser-induced oxygen activation on Ru(0001)",
+        "url": "https://doi.org/10.1063/5.0278197",
+        "venue": "The Journal of Chemical Physics",
+        "year": 2025
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/10.1063-5.0278197/analysis/arrhenius/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 9",
+          "p. 9, Table I"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/analysis/arrhenius",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/analysis/powerlaw/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 10",
+          "p. 9"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/analysis/powerlaw",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/claim/barrier_reduction/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 9"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/claim/barrier_reduction",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/claim/dimet_stages/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 9"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/claim/dimet_stages",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/claim/electronic_dominates/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 2, Abstract"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/claim/electronic_dominates",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/claim/fluence_yield/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 8"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/claim/fluence_yield",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/claim/frozen_barrier/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 9"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/claim/frozen_barrier",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/claim/phonon_buffer/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 8"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/claim/phonon_buffer",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/claim/z_mode/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 10"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/claim/z_mode",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/comp/alignn_train/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/alignn_train",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/comp/dft/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 5",
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/dft",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/comp/gpr_train/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/gpr_train",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/comp/mdef/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/mdef",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/comp/mdef_f100/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6",
+          "p. 8"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/mdef_f100",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/comp/mdef_f140/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/mdef_f140",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/comp/mdef_f180/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/mdef_f180",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/comp/mdef_f200/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6",
+          "p. 8"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/mdef_f200",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/comp/mdef_frozen/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 8"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/mdef_frozen",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/comp/neb/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6",
+          "p. 6, Fig. 3 caption"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/neb",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/comp/odf/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4",
+          "p. 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/odf",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/dataset/friction/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/dataset/friction",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/dataset/mlip/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/dataset/mlip",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/alignn-cal",
+      "type": "EVALUATES",
+      "props": {
+        "evaluation_kind": "calibration",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:a6797b673a5e5619c9f3dc2dc89abc50b5664ffdd2c6b133f7aeb90801116567 chars:32",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/alignn_train",
+      "target": "scale:commons/10.1063-5.0278197/model/alignn"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/alignn-data",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:a6797b673a5e5619c9f3dc2dc89abc50b5664ffdd2c6b133f7aeb90801116567 chars:32",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "role": "training_data"
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/alignn_train",
+      "target": "scale:commons/10.1063-5.0278197/dataset/mlip"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/alignn-val",
+      "type": "EVALUATES",
+      "props": {
+        "criterion": "RMSE of energies on the 5 % test set (3.606 meV/atom for the best model)",
+        "evaluation_kind": "validation",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:969ff32919cd899686337af2cbaaee4608309ca48c5c6d2099833f2cefaff580 chars:22",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "outcome": "not_reported",
+        "split_strategy": "random"
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/alignn_train",
+      "target": "scale:commons/10.1063-5.0278197/model/alignn"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/arr-f100",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 9, Table I",
+            "note": "quote withheld: sha256:66ae66291aaf5851887d741367c9197ab3c905729b358a0a3d5bede99c4c3ffd chars:27",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "role": "data"
+      },
+      "source": "scale:commons/10.1063-5.0278197/analysis/arrhenius",
+      "target": "scale:commons/10.1063-5.0278197/comp/mdef_f100"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/arr-f140",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "table",
+            "locator": "p. 9, Table I",
+            "note": "quote withheld: sha256:66ae66291aaf5851887d741367c9197ab3c905729b358a0a3d5bede99c4c3ffd chars:27",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "role": "data"
+      },
+      "source": "scale:commons/10.1063-5.0278197/analysis/arrhenius",
+      "target": "scale:commons/10.1063-5.0278197/comp/mdef_f140"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/arr-frozen",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 9",
+            "note": "quote withheld: sha256:dc43d315e53e5e2c7e9555da8aeb4d9a0478e93776dd1d9162aa1e717bf46606 chars:34",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "role": "data"
+      },
+      "source": "scale:commons/10.1063-5.0278197/analysis/arrhenius",
+      "target": "scale:commons/10.1063-5.0278197/comp/mdef_frozen"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/c1",
+      "type": "CONCLUDES",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Abstract",
+            "note": "quote withheld: sha256:a43569a938b6c221ee0ee1a93e9da539d8a4544f137966b2a768bdf1896eb00d chars:66",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/mdef",
+      "target": "scale:commons/10.1063-5.0278197/claim/electronic_dominates"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/c1-about",
+      "type": "ABOUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Abstract",
+            "note": "quote withheld: sha256:a43569a938b6c221ee0ee1a93e9da539d8a4544f137966b2a768bdf1896eb00d chars:66",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/claim/electronic_dominates",
+      "target": "scale:commons/10.1063-5.0278197/species/o"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/c2",
+      "type": "CONCLUDES",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 8",
+            "note": "quote withheld: sha256:df582ae36b3988e3670ab66e7ad3590d0f08d1bc049a66a3a642fcca26e22e61 chars:57",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/mdef",
+      "target": "scale:commons/10.1063-5.0278197/claim/phonon_buffer"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/c2-about",
+      "type": "ABOUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 8",
+            "note": "quote withheld: sha256:df582ae36b3988e3670ab66e7ad3590d0f08d1bc049a66a3a642fcca26e22e61 chars:57",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/claim/phonon_buffer",
+      "target": "scale:commons/10.1063-5.0278197/material/ru0001"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/c3",
+      "type": "CONCLUDES",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 9",
+            "note": "quote withheld: sha256:b75a292c1259d0d3acc0d2fff1af53df6736df1e6b6a4fe5796e497fc4c94c0e chars:53",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/analysis/arrhenius",
+      "target": "scale:commons/10.1063-5.0278197/claim/barrier_reduction"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/c4",
+      "type": "CONCLUDES",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 9",
+            "note": "quote withheld: sha256:8234d27dcf87155db398c8f03aef45e45f2bc6d5fe3c55abf8fe10ca26ed6776 chars:65",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/analysis/arrhenius",
+      "target": "scale:commons/10.1063-5.0278197/claim/frozen_barrier"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/c5",
+      "type": "CONCLUDES",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 9",
+            "note": "quote withheld: sha256:48e108ccf0da84874b23eb9fef9064bd8311c123ae3f96f72064c83aaf805eca chars:40",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/analysis/powerlaw",
+      "target": "scale:commons/10.1063-5.0278197/claim/dimet_stages"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/c6",
+      "type": "CONCLUDES",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 10",
+            "note": "quote withheld: sha256:19edb0542f1d9f77faa868c57cbf34e5e50265b5e1cfdcda853f893df179d8a3 chars:70",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/analysis/powerlaw",
+      "target": "scale:commons/10.1063-5.0278197/claim/z_mode"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/c6-about",
+      "type": "ABOUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 10",
+            "note": "quote withheld: sha256:19edb0542f1d9f77faa868c57cbf34e5e50265b5e1cfdcda853f893df179d8a3 chars:70",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/claim/z_mode",
+      "target": "scale:commons/10.1063-5.0278197/step/o_diffusion"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/c7",
+      "type": "CONCLUDES",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 8",
+            "note": "quote withheld: sha256:7fa27cd9d3d71f4da36e2ca632fdafd31d10a3b4f2f4777ad47c70e26c6f902e chars:68",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/mdef",
+      "target": "scale:commons/10.1063-5.0278197/claim/fluence_yield"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/dft-beef",
+      "type": "USES_METHOD",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:2f63b37e38f254f29e2e7d46e4fbebc2ff09ed9343d368a0043fa56a1dec1792 chars:40",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/dft",
+      "target": "scale:commons/10.1063-5.0278197/method/beef"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/dft-out",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:5b474fb60532ca08233c48d966d348f7f13fab6eadf5f9537b02b72d18d5ceea chars:32",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/dft",
+      "target": "scale:commons/10.1063-5.0278197/dataset/mlip"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/dft-qe",
+      "type": "USES_SOFTWARE",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:a5c14f33c875dd209b33c133821910bdd6c53ed63105251035cba04f846f188b chars:50",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/dft",
+      "target": "scale:commons/10.1063-5.0278197/software/qe"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/dft-ru",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:6a4e885f37aa4ac7a113b98c32ca46913c581e057e05997fa731843add7c7125 chars:67",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/dft",
+      "target": "scale:commons/10.1063-5.0278197/material/ru0001"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/f100-part",
+      "type": "PART_OF",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:0d52044456e2088818307490b4a113b09dec6f24003ed731423e6ceb932c7a2a chars:44",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/mdef_f100",
+      "target": "scale:commons/10.1063-5.0278197/comp/mdef"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/f140-part",
+      "type": "PART_OF",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:0d52044456e2088818307490b4a113b09dec6f24003ed731423e6ceb932c7a2a chars:44",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/mdef_f140",
+      "target": "scale:commons/10.1063-5.0278197/comp/mdef"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/f180-part",
+      "type": "PART_OF",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:0d52044456e2088818307490b4a113b09dec6f24003ed731423e6ceb932c7a2a chars:44",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/mdef_f180",
+      "target": "scale:commons/10.1063-5.0278197/comp/mdef"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/f200-part",
+      "type": "PART_OF",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:0d52044456e2088818307490b4a113b09dec6f24003ed731423e6ceb932c7a2a chars:44",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/mdef_f200",
+      "target": "scale:commons/10.1063-5.0278197/comp/mdef"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/frozen-part",
+      "type": "PART_OF",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:a8834e0034ebac51089f9ecccd265c16c90f2e1e63b5bc61a2909c25f529c0ee chars:36",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/mdef_frozen",
+      "target": "scale:commons/10.1063-5.0278197/comp/mdef"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/gpr-cal",
+      "type": "EVALUATES",
+      "props": {
+        "evaluation_kind": "calibration",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:549ff0b98a290dc13f54c64b99392fa68cfeff2b60b46c75be1e86ce1f84950b chars:47",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "split_strategy": "random"
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/gpr_train",
+      "target": "scale:commons/10.1063-5.0278197/model/gpr_friction"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/gpr-data",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:6cf00f55ae46a4ac5fb69da152d0aef5be418b1551b9846e5ce6605beb90d44a chars:51",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "role": "training_data"
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/gpr_train",
+      "target": "scale:commons/10.1063-5.0278197/dataset/friction"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/mdef-2tm",
+      "type": "USES_MODEL",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:4a3183f849569c1f5359377d223ab499a9f2756ac8eac24f1503c5cb902162d4 chars:37",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/mdef",
+      "target": "scale:commons/10.1063-5.0278197/model/2tm"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/mdef-alignn",
+      "type": "USES_MODEL",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:4c1f8cbf4199e313a19f2743ccc393ff651cbc4826b13b32cdbc01059c9ead63 chars:39",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/mdef",
+      "target": "scale:commons/10.1063-5.0278197/model/alignn"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/mdef-gpr",
+      "type": "USES_MODEL",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:a4df79f501bb7c31dfa5ae75bef283b0ae4e4dbbe9f8847c82442a18f155a8af chars:92",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/mdef",
+      "target": "scale:commons/10.1063-5.0278197/model/gpr_friction"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/mdef-method",
+      "type": "USES_METHOD",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:cb6c6a8e2f94f790ecd179ff87b02420e17edc0d30e4a49bf5d18eb7415ed828 chars:47",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/mdef",
+      "target": "scale:commons/10.1063-5.0278197/method/mdef"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/mdef-o",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:700c9ab82b9e56a6bac6a5ed127e83fd789600321e98d04161c035c389ba7c1b chars:39",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/mdef",
+      "target": "scale:commons/10.1063-5.0278197/species/o"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/mdef-ru",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:cb6c6a8e2f94f790ecd179ff87b02420e17edc0d30e4a49bf5d18eb7415ed828 chars:47",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "role": "material"
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/mdef",
+      "target": "scale:commons/10.1063-5.0278197/material/ru0001"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/neb-method",
+      "type": "USES_METHOD",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 6",
+            "note": "quote withheld: sha256:aedbbfdd627a4ac87eeb41498f7ffc9046d346bea7118f4b9aa8f07a5bf25249 chars:51",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/neb",
+      "target": "scale:commons/10.1063-5.0278197/method/neb"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/odf-method",
+      "type": "USES_METHOD",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:f396215fce3e06f89d7c3120b3223bb7582e8ec46d6593f121711c5762c223dc chars:23",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/odf",
+      "target": "scale:commons/10.1063-5.0278197/method/odf"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/odf-out",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 5",
+            "note": "quote withheld: sha256:3fb3762312cec836ac14eb3d8e3ddac2d90879d0dcb924cc864f3451fed880f9 chars:29",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ]
+      },
+      "source": "scale:commons/10.1063-5.0278197/comp/odf",
+      "target": "scale:commons/10.1063-5.0278197/dataset/friction"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/pl-f100",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 9",
+            "note": "quote withheld: sha256:ab6d8a5b911ace6574b31cf34362d362efbd3cf68f7229220cda7156fde35773 chars:44",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "role": "data"
+      },
+      "source": "scale:commons/10.1063-5.0278197/analysis/powerlaw",
+      "target": "scale:commons/10.1063-5.0278197/comp/mdef_f100"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/pl-f140",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 9",
+            "note": "quote withheld: sha256:ab6d8a5b911ace6574b31cf34362d362efbd3cf68f7229220cda7156fde35773 chars:44",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "role": "data"
+      },
+      "source": "scale:commons/10.1063-5.0278197/analysis/powerlaw",
+      "target": "scale:commons/10.1063-5.0278197/comp/mdef_f140"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/pl-f180",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 9",
+            "note": "quote withheld: sha256:ab6d8a5b911ace6574b31cf34362d362efbd3cf68f7229220cda7156fde35773 chars:44",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "role": "data"
+      },
+      "source": "scale:commons/10.1063-5.0278197/analysis/powerlaw",
+      "target": "scale:commons/10.1063-5.0278197/comp/mdef_f180"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/pl-f200",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 9",
+            "note": "quote withheld: sha256:ab6d8a5b911ace6574b31cf34362d362efbd3cf68f7229220cda7156fde35773 chars:44",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "role": "data"
+      },
+      "source": "scale:commons/10.1063-5.0278197/analysis/powerlaw",
+      "target": "scale:commons/10.1063-5.0278197/comp/mdef_f200"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/link/pl-step",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 10",
+            "note": "quote withheld: sha256:678736b882462f7c7c15a46ba8136894ebcd7189f7ede3eb0481ffdf0f616b0f chars:41",
+            "source": "scale:commons/source/10.1063-5.0278197"
+          }
+        ],
+        "role": "parameter"
+      },
+      "source": "scale:commons/10.1063-5.0278197/analysis/powerlaw",
+      "target": "scale:commons/10.1063-5.0278197/step/o_diffusion"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/material/ru0001/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/material/ru0001",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/method/beef/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/method/beef",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/method/ldfa/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/method/ldfa",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/method/mdef/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/method/mdef",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/method/neb/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/method/neb",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/method/odf/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/method/odf",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/model/2tm/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/model/2tm",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/model/alignn/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/model/alignn",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/model/gpr_friction/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 5"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/model/gpr_friction",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/software/qe/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/software/qe",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/species/o/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 4"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/species/o",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    },
+    {
+      "id": "scale:commons/10.1063-5.0278197/step/o_diffusion/reported-in/10.1063-5.0278197",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "p. 6, Fig. 3 caption"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1063-5.0278197/step/o_diffusion",
+      "target": "scale:commons/source/10.1063-5.0278197"
+    }
+  ],
+  "schema_version": "0.8.7",
+  "source": "scale:commons/source/10.1063-5.0278197"
+}
