@@ -1187,6 +1187,9 @@ def test_a_batch_takes_up_to_five_papers_and_tables_into_one_private_graph():
 
 
 def test_supporting_files_go_with_their_paper_and_silicon_is_not_supporting_information():
+    css = (REPO / "site/explorer.css").read_text(encoding="utf-8")
+    assert "text-overflow: ellipsis" in css[css.index(".gx-keep-list small {"):].split("}")[0]    # a long PDF name fits
+    assert "curating takes longer" in (REPO / "site/addsource.js").read_text(encoding="utf-8")
     node = node_or_skip()
     script = (f"import {{ refusal, supportRefusal, namedSupporting }} from {json.dumps((REPO / 'site/addsource.js').as_uri())};\n"
               "const n = (f, l) => l.map(f);\nconsole.log(JSON.stringify({ takes: n(supportRefusal, ['a.PDF', 'b.docx', 'c.csv', 'd.xlsx', 'e.md', 'f.tsv', 'g.txt']),"

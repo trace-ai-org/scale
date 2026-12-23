@@ -51,7 +51,7 @@ export function privateCopies(env) {               // env: {$, esc, url, pdfText
     const files = papers.map((p) => held.get(p.sha256) || null);
     const draw = () => {
       $("keep-list").innerHTML = papers.map((p, i) => `<li><span>${esc(p.title)}</span>${files[i]
-        ? `<small>PDF ready: ${esc(files[i].name)}</small>`
+        ? `<small title="${esc(files[i].name)}">PDF ready: ${esc(files[i].name)}</small>`
         : `<label class="gx-btn gx-btn-tiny">Choose its PDF<input type="file" accept=".pdf,application/pdf" data-paper="${i}" hidden></label>`}</li>`).join("");
       $("keep-list").querySelectorAll("input").forEach((el) => (el.onchange = () => pick(Number(el.dataset.paper), el.files[0])));
       $("keep-list").hidden = !$("keep-agree").checked;

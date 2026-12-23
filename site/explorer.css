@@ -640,6 +640,8 @@ button.gx-add-graph { width: 100%; font: inherit; color: inherit; cursor: pointe
 .gx-public-name { display: flex; flex-direction: column; gap: 4px; }
 .gx-public-name input { width: 100%; box-sizing: border-box; }
 .gx-keep-list { margin: 10px 0 0; padding: 0; list-style: none; font-size: 12.5px; }
-.gx-keep-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); }
-.gx-keep-list small { flex: none; color: var(--green); }
+.gx-keep-list li { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 8px 0; border-top: 1px solid var(--line); }
+.gx-keep-list li > span { overflow-wrap: anywhere; }
+.gx-keep-list small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--green); }   /* a long file name never widens the window */
+#keep-missing, #keep-note { overflow-wrap: anywhere; }
 .gx-keep-list label { flex: none; cursor: pointer; }
