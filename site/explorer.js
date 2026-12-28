@@ -806,9 +806,9 @@ async function curateOwnKey() {
   curateDone({ doc: c.doc, check: c.check, r: c.r, pages: c.pages, secs: c.secs, title: c.title, log: c.st.log });
 }
 // The paper's facts instead of its graph (facts.js): made in this page with the reader's key, kept nowhere, sent to no
-// one but the provider that reads the text. On Anthropic a small model writes and a larger one checks, whatever model
+// one but the provider that reads the text. On Anthropic a small model writes and a larger one checks and reads the tables' pictures, whatever model
 // the key is set to: the text is read many times over, and the check is what finds a wrong value.
-const FACT_MODELS = { write: "claude-haiku-5-5", look: "claude-haiku-5-5", check: "claude-sonnet-5-6" };
+const FACT_MODELS = { write: "claude-haiku-5-5", look: "claude-sonnet-5-6", check: "claude-sonnet-5-6" };
 async function factCall(provider, q) {
   if (q.role !== "look") return factAsk(provider, q);
   try { return await factAsk(provider, q); } catch (e) {   // a model that reads no images: the table is listed as not read

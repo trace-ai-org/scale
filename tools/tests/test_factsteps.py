@@ -161,3 +161,25 @@ def test_the_facts_worker_gets_no_key_and_the_page_says_where_the_text_goes():
     assert "The PDF" in row and "SCALE receives" in row and "do not replace the paper" in row
     facts = js[js.index("async function startFacts("):js.index("// The commons holds the source already")]
     assert "copies" not in facts and "contribute" not in facts                 # nothing is held for a private copy or sent on
+
+
+def test_an_old_table_finders_grid_is_only_a_fallback(folder, monkeypatch):  # noqa: F811
+    (folder / "work/tables").mkdir()
+    (folder / "work/tables/tab1.tsv").write_text("Catalyst\tConversion (%)\nCu\t8\n")
+    m = {"format": "scale-docmap/1", "figures": [], "tables": [{"key": "tab1", "page": "1", "pdf_page": 1, "segments": [{"tsv": "work/tables/tab1.tsv", "page": "1"}]}]}
+    listed = folder / "work/doc_map.json"
+    from scale import factrecord
+    monkeypatch.setattr(factrecord.figurerows, "_pdf_path", lambda *a: folder / "p.pdf")
+    monkeypatch.setattr(factrecord.sourcetext, "render_page", lambda *a: b"png")
+    for finder, said, rows in (2, None, "8"), (1, {"text": "Catalyst\tConversion (%)\nCu\t8\nCu/ZnO\t12.5"}, "8 12.5"), (1, {"error": "no images"}, "8"):
+        listed.write_text(json.dumps(m))
+        (folder / "work/tables/tab1.tsv").write_text("Catalyst\tConversion (%)\nCu\t8\n")
+        monkeypatch.setattr(factsteps, "_finder", lambda: finder)
+        steps = factsteps.Steps(folder)
+        due = steps.step()
+        if said:
+            assert [q["role"] for q in due["ask"]] == ["look"]
+            due = steps.step({due["ask"][0]["id"]: said})
+        assert [q["label"] for q in due["ask"]] == ["names"]
+        t = steps.recorder.inv["tables"]["tab1"]
+        assert " ".join(r[1] for r in t["rows"]) == rows and steps.short == (["tab1"] if said and "error" in said else [])

@@ -16,7 +16,8 @@ depends on nothing but the answers, so the record is the one ``python -m scale.f
 answers.
 
 Only the text and the tables are read; a table whose cells the code cannot find is first transcribed from the page's
-image, as the command does with a figure model. The figures, and the pages without a text layer (:func:`start` has no OCR), are
+image, as the command does with a figure model. PyMuPDF before version 2, the only one built for a browser, misses most
+tables and cuts others short, so with it every table is read from the image, and its own grid serves where that fails. The figures, and the pages without a text layer (:func:`start` has no OCR), are
 listed as not read, and the record is then not marked complete.
 """
 from __future__ import annotations
@@ -30,6 +31,15 @@ from types import SimpleNamespace
 from . import curate, sourcetext
 from .factrecord import Recorder, read_tables
 from .util import ScaleError
+
+
+def _finder() -> int:
+    """The major version of PyMuPDF, whose table finder reads the grids (2 when none is installed: there are no grids)."""
+    try:
+        import pymupdf
+    except ImportError:
+        return 2
+    return int(pymupdf.VersionBind.split(".")[0])
 
 
 class Due(BaseException):
@@ -72,6 +82,8 @@ class Steps:
         self.folder, self.settings, self.recorder = Path(folder), settings, None
         self.looked: list[dict] = []                     # the calls that read a table's image, and those that failed
         self.unseen: list[str] = []
+        self.short: list[str] = []                       # the tables with only the old finder's grid
+        self.finder = _finder()
 
     def _model(self, role: str):
         def call(messages: list[dict]) -> str:
@@ -102,7 +114,12 @@ class Steps:
         if not listed.is_file():
             return
         was, ask, due = listed.read_text(encoding="utf-8"), self._model("look"), []
-        self.looked, self.unseen = [], []
+        grids = {}
+        if self.finder < 2:
+            m = json.loads(was)
+            grids = {t["key"]: t.pop("segments") for t in m.get("tables") or [] if t.get("segments")}
+            listed.write_text(json.dumps(m, indent=1, ensure_ascii=False), encoding="utf-8")
+        self.looked, self.unseen, self.short = [], [], []
 
         def look(messages: list[dict]) -> str:
             try:
@@ -118,6 +135,12 @@ class Steps:
         if due:                                          # nothing of a pass without its answers is kept
             listed.write_text(was, encoding="utf-8")
             raise Due(due)
+        m = json.loads(listed.read_text(encoding="utf-8"))
+        for t in m.get("tables") or []:
+            if t["key"] in grids and not t.get("segments"):
+                t["segments"] = grids[t["key"]]
+                self.short.append(t["key"])
+        listed.write_text(json.dumps(m, indent=1, ensure_ascii=False), encoding="utf-8")
 
     def step(self, answers: dict | None = None) -> dict:
         """``{"ask": [{"id", "label", "role", "system", "user"}]}``, or ``{"record": ...}`` when nothing is due. An
@@ -134,6 +157,9 @@ class Steps:
             rec = run.run()
         except Due as d:
             return {"ask": d.calls}
+        if self.short:
+            rec["not_captured"]["tables_and_figures"] += [f"{k}: rows may be missing (its page image could not be read)" for k in self.short]
+            rec["complete"] = False
         if self.unread:
             rec["not_captured"]["pages_without_text"] = list(self.unread)
             rec["complete"] = False
