@@ -206,6 +206,75 @@ def test_captions_set_above_their_figures_take_the_figure_below(tmp_path):
     assert figs["figS2"]["kind"] == "raster" and figs["figS2"]["region"][1] > figs["figS1"]["region"][3]
 
 
+def mapped(tmp_path, doc):
+    doc.save(tmp_path / "p.pdf")
+    curate.start(tmp_path / "w", pdf=tmp_path / "p.pdf", repo=REPO)
+    return by_key(load_doc(tmp_path / "w" / layout.SOURCE_MAP)["figures"])
+
+
+def head(page):
+    """A running head and its rule, inside the page's margin band's edge, as many journals print it."""
+    w, h = page.rect.width, page.rect.height
+    page.insert_text((60, 0.055 * h), "Journal of Examples", fontsize=7)
+    page.draw_line((60, 0.063 * h), (w - 60, 0.063 * h))
+
+
+def test_a_running_heads_rule_is_never_a_figure_nor_part_of_one(tmp_path):
+    doc = pymupdf.open()
+    for k in (1, 2, 3):
+        p = doc.new_page()
+        head(p)
+        image(p, (330, 60, 530, 260))                            # in the right column
+        p.insert_text((330, 275), f"Figure {k}. A micrograph.", fontsize=8)
+        for i in range(30):
+            p.insert_text((60, 90 + 14 * i), BODY[:45], fontsize=10)
+    figs = mapped(tmp_path, doc)
+    w, h = 595, 842
+    for f in figs.values():
+        x0, y0, x1, y1 = f["region"]
+        assert f["kind"] == "raster" and abs(x0 * w - 330) < 8 and abs(x1 * w - 530) < 8
+        assert abs(y0 * h - 60) < 8 and abs(y1 * h - 260) < 8
+
+
+def test_a_figure_beside_its_caption_is_found(tmp_path):
+    doc = pymupdf.open()
+    for k in (1, 2):
+        p = doc.new_page()
+        head(p)
+        image(p, (220, 80, 440, 300))
+        p.insert_text((60, 95), f"Fig. {k}. Side caption.", fontsize=8)      # in the margin, level with the figure's top
+        p.draw_rect(pymupdf.Rect(490, 785, 530, 795), fill=(0.5, 0.5, 0.5))      # a badge at the foot
+        body(p, 340, 20)
+    figs = mapped(tmp_path, doc)
+    assert [f["kind"] for f in figs.values()] == ["raster", "raster"]
+    assert all(f["region"][1] < 0.11 and f["region"][3] > 0.35 and f["region"][3] < 0.4 for f in figs.values())
+
+
+def test_a_label_set_apart_and_a_framed_page_do_not_hide_a_figure(tmp_path):
+    doc = pymupdf.open()
+    p = doc.new_page()
+    p.draw_rect(pymupdf.Rect(25, 60, 560, 780))                   # a frame around the page
+    image(p, (200, 80, 400, 280))
+    p.insert_text((60, 300), "Fig. 1", fontsize=8)                # the label is a piece of its own, left of the figure
+    p.insert_text((88, 300), "The reactor and the parts that it was built from, as they were put together.", fontsize=8)
+    body(p, 340, 20)
+    f = mapped(tmp_path, doc)["fig1"]
+    assert f["kind"] == "raster" and f["region"][0] > 0.3 and f["region"][2] < 0.7
+
+
+def test_two_figures_side_by_side_keep_their_own_columns(tmp_path):
+    doc = pymupdf.open()
+    p = doc.new_page()
+    image(p, (60, 80, 280, 240))
+    image(p, (320, 80, 540, 200))
+    p.insert_text((60, 255), "Figure 1. The fresh catalyst.", fontsize=8)
+    p.insert_text((320, 215), "Figure 2. The spent catalyst.", fontsize=8)
+    body(p, 300, 20)
+    figs = mapped(tmp_path, doc)
+    assert figs["fig1"]["region"][2] < 0.5 < figs["fig2"]["region"][0]
+    assert figs["fig1"]["images"] == figs["fig2"]["images"] == 1
+
+
 @pytest.mark.parametrize("header, factor", [
     ("i0 (×10⁻⁵ mA cm⁻²)", 1e-5), ("i0 (*10-5 mA/cm2)", 1e-5), ("j / 10⁻³ A cm⁻²", 1e-3), ("D (10−15 cm2 s-1)", 1e-15),
     ("Rate [×10^4 mol/g/h]", 1e4),                                       # with the unit: the unit is scaled
@@ -396,3 +465,82 @@ def test_start_without_pymupdf_writes_the_folder_without_a_map(tmp_path, monkeyp
     m = load_doc(tmp_path / "w" / layout.SOURCE_MAP)
     assert m["pdfs"][0]["page_texts_from"] == "not_checked"
     assert "were not read from this PDF" in (tmp_path / "w" / layout.SOURCE_MAP_SUMMARY).read_text()
+
+
+def test_a_list_of_figures_at_the_front_is_not_taken_for_the_captions(tmp_path):
+    doc = pymupdf.open()
+    p = doc.new_page()
+    for k in range(1, 7):
+        p.insert_text((60, 80 + 20 * k), f"Figure {k}. A micrograph of sample {k}. ........ {k + 1}", fontsize=10)
+    for k in range(1, 7):
+        p = doc.new_page()
+        image(p, (150, 80, 450, 330))
+        p.insert_text((150, 350), f"Figure {k}. A micrograph of sample {k}.", fontsize=10)
+        body(p, 420, 12)
+    figs = mapped(tmp_path, doc)
+    assert [figs[f"fig{k}"]["pdf_page"] for k in range(1, 7)] == [2, 3, 4, 5, 6, 7]
+    assert all(f["kind"] == "raster" for f in figs.values())
+
+
+def test_a_label_in_a_font_of_its_own_opens_a_caption_and_a_sentence_does_not(tmp_path):
+    doc = pymupdf.open()
+    p = doc.new_page()
+    image(p, (150, 80, 450, 330))
+    p.insert_text((150, 350), "Fig. 1", fontsize=10, fontname="tiro")     # another font, no bold flag, no full stop
+    p.insert_text((178, 350), "Decomposition of the electrodes over time", fontsize=10, fontname="helv")
+    p.insert_text((72, 420), "Fig. 2 shows that the electrodes decompose while the current is drawn from them all", fontsize=10)
+    body(p, 434, 14)
+    figs = mapped(tmp_path, doc)
+    assert set(figs) == {"fig1"} and figs["fig1"]["kind"] == "raster"
+
+
+def test_a_figure_of_small_pieces_is_found_whole_with_its_labels(tmp_path):
+    doc = pymupdf.open()
+    p = doc.new_page()
+    for i in range(4):
+        image(p, (150 + 60 * i, 120, 178 + 60 * i, 148))          # icons, each too small to be a picture
+        image(p, (150 + 60 * i, 170, 178 + 60 * i, 198))
+    p.insert_text((120, 160), "Step", fontsize=8)
+    p.insert_text((60, 230), "Figure 1. The steps of the synthesis.", fontsize=8)
+    body(p, 270, 20)
+    f = mapped(tmp_path, doc)["fig1"]
+    x0, y0, x1, y1 = f["region"]
+    assert x0 * 595 <= 121 and x1 * 595 >= 357 and y0 * 842 <= 121 and 197 <= y1 * 842 < 222
+
+
+def test_a_picture_across_a_page_break_goes_only_to_a_caption_at_the_break(tmp_path):
+    doc = pymupdf.open()
+    p = doc.new_page()                                            # 1: a figure whose plain caption opens page 2
+    body(p, 72, 10)
+    image(p, (150, 500, 450, 760))
+    p = doc.new_page()
+    p.insert_text((72, 80), "Figure 1. Drawn on the page before.", fontsize=10)
+    y = body(p, 110, 10)
+    p.insert_text((72, y + 20), "Figure 2. Nothing is drawn for it.", fontsize=8)
+    body(p, y + 50, 10)
+    p = doc.new_page()                                            # 3: a scheme no caption names
+    image(p, (150, 60, 450, 260))
+    body(p, 300, 10)
+    figs = mapped(tmp_path, doc)
+    assert (figs["fig1"]["pdf_page"], figs["fig1"]["kind"]) == (1, "raster")
+    assert figs["fig2"]["kind"] == "unmapped" and figs["fig2"]["region"] is None
+
+
+@pytest.mark.parametrize("strips", [1, 5])
+def test_a_scan_with_margins_or_in_strips_is_no_picture(tmp_path, strips):
+    pix = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 40, 50), 0)
+    pix.clear_with(230)
+    doc = pymupdf.open()
+    for k in (1, 2):
+        p = doc.new_page()
+        top, tall = 30, 780 / strips
+        for i in range(strips):
+            p.insert_image(pymupdf.Rect(25, top + i * tall, 570, top + (i + 1) * tall), pixmap=pix, keep_proportion=False)
+        for i in range(6):
+            ocr(p, 40, 60 + 14 * i, BODY[:90])
+        ocr(p, 200, 420, f"Figure {k}. Conversion versus pressure.", size=8)
+        for i in range(12):
+            ocr(p, 40, 460 + 14 * i, BODY[:90])
+    figs = mapped(tmp_path, doc)
+    assert [(f["pdf_page"], f.get("scanned")) for f in figs.values()] == [(1, True), (2, True)]
+    assert all(f["region"][3] < 0.55 for f in figs.values())

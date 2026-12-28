@@ -18,10 +18,11 @@ A caption is a label opening a line, set in bold or smaller than the body text, 
 several lines open with one number (a body sentence wrapping to "Fig. 2. The ..."), the set-apart one is the caption.
 
 - a figure's region (``x0, y0, x1, y1``, fractions of the page, origin top left, as evidence regions are written) on
-  the page it is drawn on (``page``), which is the caption's page (``caption_page``) unless the figure ends the page
-  before a caption that opens the next; whether the PDF sets its captions below or above its figures
-  (``caption_at``: ``bottom`` or ``top``, read from where drawings are found beside the captions) decides the band
-  searched; its ``kind``: ``vector`` (drawn as paths: values can be read from the drawing), ``raster`` (an embedded
+  the page it is drawn on (``page``), which is the caption's page (``caption_page``) unless a page break parts the two.
+  It is found from the pictures on the page (:mod:`scale.pictures`: images and drawings, less running heads, rules and
+  table grids), each given to the caption nearest it, with the labels beside it; whether the PDF sets its captions below or above its figures
+  (``caption_at``: ``bottom`` or ``top``, read from where drawings are found beside the captions) decides the side
+  looked at first; its ``kind``: ``vector`` (drawn as paths: values can be read from the drawing), ``raster`` (an embedded
   image: read by eye), ``mixed``, or ``unmapped`` (a caption with no drawing or image found beside it: its region is
   ``null``, and the page is read as a whole); on a scanned page (one image covering the page, with or without an OCR
   text layer) nothing is drawn apart from the page itself, so a figure above its caption is the space between the
@@ -38,7 +39,7 @@ Figures and tables are keyed by their printed number (``fig3``, ``figS2``, ``tab
 without S in a supporting-information file reads as S); when two files print the same number (two SI files that both
 start at Figure S1), the key adds the caption's page (``figS1@S9``). The map is written to ``work/doc_map.json``
 with a short ``work/doc_map.md`` for the agent; both are local material, like the page texts. A layout the rules do
-not read (a figure beside its caption, a table without ruling) is listed as unmapped or not at all: the map says
+not read (a table without ruling, a caption printed in a form of its own) is listed as unmapped or not at all: the map says
 where to look first, the curator still reads every page.
 
 **Coverage.** :func:`coverage` reads a curated graph against the map: a figure or table is covered when a present
@@ -56,19 +57,17 @@ import collections
 import re
 from pathlib import Path
 
-from . import layout
+from . import layout, pictures
+from .pictures import BODY_LINE, CAPTION
 from .sourcetext import _SUPER_SUB
 from .util import ScaleError, load_doc, match_text, sha256_file, write_canonical
 
 FORMAT = "scale-docmap/1"
-CAPTION = re.compile(r"^(?P<supp>(?:Supplementary|SUPPLEMENTARY|Supp\.)\s+)?(?P<kind>Fig(?:ure)?\.?|FIG(?:URE)?\.?|"
-                     r"Table|TABLE)\s*(?P<s>S?)(?P<n>\d+|[IVXL]+(?=\s*(?:[.:|—–]|$)))\b(?P<rest>.*)$")
 SEPARATOR = re.compile(r"^\s*([.:|—–]|\(\s*cont|$)", re.I)
 CONTINUED = re.compile(r"^\s*[.:|]?\s*\(?\s*cont(?:inued|\.|'d)?\b", re.I)
 PAGE_HEAD = re.compile(r"^\[page ([^\]]+)\]\s*$", re.M)
 EDGE = 0.06            # the top and bottom bands of a page (running heads, folios): never part of a figure
 SCANNED = 0.8          # images covering at least this fraction of a page make it a scanned page
-BODY_LINE = 40         # characters: a line at least this long in the body font is body text, which separates
 
 
 def _fitz():
@@ -89,10 +88,6 @@ def available() -> bool:
 
 
 # ---------------------------------------------------------------- boxes (x0, y0, x1, y1), in points
-def _union(boxes):
-    return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
-
-
 def _area(b):
     return max(0.0, b[2] - b[0]) * max(0.0, b[3] - b[1])
 
@@ -103,10 +98,6 @@ def _clip(b, c):
 
 def _overlaps_x(a, b, pad=0.0):
     return a[0] < b[2] + pad and a[2] > b[0] - pad
-
-
-def _inside(b, c, pad=2.0):
-    return b[0] >= c[0] - pad and b[1] >= c[1] - pad and b[2] <= c[2] + pad and b[3] <= c[3] + pad
 
 
 def _frac(b, w, h):
@@ -125,9 +116,29 @@ def _lines(page) -> list[dict]:
         for i, ln in enumerate(lines):
             if texts[i]:
                 out.append({"text": texts[i], "box": tuple(ln["bbox"]), "size": max(s["size"] for s in ln["spans"]),
-                            "bold": any(s["flags"] & 16 for s in ln["spans"]),
+                            "bold": any(s["flags"] & 16 for s in ln["spans"]) or _label_font(ln["spans"]),
                             "block": " ".join(t for t in texts[i:] if t)})
     return sorted(out, key=lambda ln: (round(ln["box"][1], 1), ln["box"][0]))
+
+
+def _label_font(spans: list[dict]) -> bool:
+    """Whether a line opens with a caption's label in a font that its text does not go on in: many journals' PDFs set the
+    bold label in a font of its own that no flag calls bold ("Fig. 1" then "Decomposition of ...", without a full stop)."""
+    text, k = "", 0
+    while k < len(spans) and not re.fullmatch(LABEL, text.strip()):
+        text += spans[k]["text"]
+        k += 1
+        if len(text) > 40:
+            return False
+    while k < len(spans) and not re.search(r"\w", spans[k]["text"]):
+        k += 1
+    if k >= len(spans) or not re.fullmatch(LABEL, text.strip()):
+        return False
+    label = {s["font"] for s in spans[:k] if re.search(r"\w", s["text"])}
+    return len(label) == 1 and spans[k]["font"] not in label
+
+
+LABEL = r"(?:Supplementary\s+)?(?:Fig(?:ure)?\.?|FIG(?:URE)?\.?|Table|TABLE|Scheme)\s*S?\d+[.:|]?"
 
 
 def _body_size(doc) -> float:
@@ -182,7 +193,17 @@ def _captions(lines, body, si: bool) -> list[dict]:
 def _chosen(candidates: list[list[dict]]) -> list[list[dict]]:
     """Each page's captions, one per number: of the candidates printing one number, the first styled one (else the
     first), and for a table also the later ones marked continued. A body line that opens with "Fig. 2." is dropped
-    when the real, styled caption exists."""
+    when the real, styled caption exists. A page of contents lists the captions before they come: its candidates give way
+    to those printed again on a later page."""
+    pages: dict[str, set[int]] = {}
+    for pi, caps in enumerate(candidates):
+        for c in caps:
+            pages.setdefault(c["id"], set()).add(pi)
+    candidates = [list(caps) for caps in candidates]
+    for pi, caps in enumerate(candidates):
+        again = [c for c in caps if max(pages[c["id"]]) > pi]
+        if len(caps) >= 5 and len(again) >= 0.7 * len(caps):
+            candidates[pi] = [c for c in caps if max(pages[c["id"]]) == pi]
     first: dict[str, tuple[int, int]] = {}
     for pi, caps in enumerate(candidates):
         for k, c in enumerate(caps):
@@ -209,49 +230,6 @@ def _quotable(text: str, page_text: str | None) -> bool | None:
 
 
 # ---------------------------------------------------------------- figures
-def _figure(page, top: float, bottom: float, lines, body: float, exclude, below: bool = False) -> dict | None:
-    """The drawings and images between ``top`` and ``bottom``, less page furniture, table grids and what body text
-    separates from the caption; None when there is nothing. The caption is at ``bottom`` (a figure above its caption:
-    the band runs from the previous caption, or the page top) or, with ``below``, at ``top`` (a caption above its
-    figure: the band runs to the next caption, or the page bottom)."""
-    w, h = page.rect.width, page.rect.height
-    body_lines = [ln["box"] for ln in lines if len(ln["text"]) >= BODY_LINE and ln["size"] >= body - 0.4
-                  and EDGE * h < ln["box"][1] and ln["box"][3] < (1 - EDGE) * h]
-
-    def separated(b):
-        if below:       # body text between the caption (at top) and the drawing
-            return any(x[1] >= top - 1 and x[3] <= b[1] + 1 and _overlaps_x(x, b, 8) for x in body_lines)
-        return any(x[1] >= b[3] - 1 and x[3] <= bottom + 1 and _overlaps_x(x, b, 8) for x in body_lines)
-
-    def keep(b):
-        if b[3] < EDGE * h or b[1] > (1 - EDGE) * h or (b[2] - b[0]) >= 0.98 * w:
-            return False
-        if b[1] < top - 3 or b[3] > bottom + 3 or any(_inside(b, x) for x in exclude):
-            return False
-        return not separated(b)
-    paths = [(tuple(d["rect"]), len(d.get("items") or [])) for d in page.get_drawings()]
-    paths = [(b, n) for b, n in paths if keep(b)]
-    images = [tuple(i["bbox"]) for i in page.get_image_info()]
-    images = [b for b in images if keep(b)]
-    if not paths and not images:
-        return None
-    region = _union([b for b, _ in paths] + images)
-    # the figure's own text (axis labels, ticks, panel letters, a legend): short lines beside or inside the drawing
-    for ln in lines:
-        b = ln["box"]
-        if len(ln["text"]) <= BODY_LINE and top + 1 <= b[1] and b[3] <= bottom - 1 and b[1] >= region[1] - 0.03 * h \
-                and b[1] <= region[3] + 0.03 * h and _overlaps_x(b, region, 0.1 * w) and not CAPTION.match(ln["text"]) \
-                and not any(_inside(b, x) for x in exclude):
-            region = _union([region, b])
-    region = _clip(region, (0, 0, w, h))
-    items = sum(n for _, n in paths)
-    image_area = sum(_area(_clip(b, region)) for b in images)
-    fraction = min(1.0, image_area / max(_area(region), 1.0))
-    kind = ("raster" if images and fraction >= 0.5 and items < 20 else "vector" if fraction < 0.05 else "mixed")
-    return {"kind": kind, "region": _frac(region, w, h), "drawing_items": items, "images": len(images),
-            "image_fraction": round(fraction, 2)}
-
-
 def _scanned(page) -> bool:
     """Whether the page is a scan: its images cover most of it (a photographed page, perhaps under an OCR text layer)."""
     w, h = page.rect.width, page.rect.height
@@ -288,15 +266,6 @@ def _scanned_figure(page, caps: list[dict], k: int, lines) -> dict | None:
     return {"kind": "raster", "region": _frac((x0, start, x1, cap_box[1]), w, h), "drawing_items": 0, "images": 1,
             "image_fraction": 1.0, "scanned": True,
             "note": "a scanned page: the region is the space between the text above and the caption"}
-
-
-def _bands(caps: list[dict], k: int, h: float) -> tuple[float, float, float, float]:
-    """A caption's band above it (from the previous caption, or the page top) and below it (to the next caption, or
-    the page bottom): above top, caption top, caption bottom, below bottom."""
-    c = caps[k]
-    up = caps[k - 1]["box"][3] if k > 0 else 0.0
-    down = caps[k + 1]["box"][1] if k + 1 < len(caps) else h
-    return up, c["box"][1], c["box"][3], down
 
 
 # ---------------------------------------------------------------- tables
@@ -557,37 +526,26 @@ def _map_pdf(path: Path, labels: list[str], texts: dict, si: bool, index: int) -
                         seg.update(ocr=True, note="rebuilt from the OCR text layer of a scanned page: check each "
                                                   "number against the page image")
                         by_table[c["id"]]["segments"].append(seg)
-        # figures: whether this PDF puts its captions below the figures (the usual) or above them decides the bands
-        figs = [(pi, k) for pi, caps in enumerate(captions) for k, c in enumerate(caps) if c["kind"] == "fig"]
-        above_found = below_found = 0
-        for pi, k in figs:
+        found, side = pictures.locate(fz, doc, [lines for _, lines in pages], body,
+                                      [[c for c in caps if c["kind"] == "fig"] for caps in captions], table_boxes)
+        drawn = {i: (pi, box) for pi, p in enumerate(found) for i, box in p["figures"].items()}
+        for pi, k in [(pi, k) for pi, caps in enumerate(captions) for k, c in enumerate(caps) if c["kind"] == "fig"]:
             page, lines = pages[pi]
-            up, cap_top, cap_bottom, down = _bands(captions[pi], k, page.rect.height)
-            above_found += _figure(page, up, cap_top, lines, body, table_boxes[pi]) is not None
-            below_found += _figure(page, cap_bottom, down, lines, body, table_boxes[pi], below=True) is not None
-        caption_above = below_found > above_found
-        for pi, k in figs:
-            page, lines = pages[pi]
-            c, h = captions[pi][k], page.rect.height
+            c = captions[pi][k]
             entry = {"id": c["id"], "label": c["label"], "caption": _first_sentence(c["text"]),
-                     "caption_page": labels[pi], "pdf": index, "caption_at": "top" if caption_above else "bottom"}
+                     "caption_page": labels[pi], "pdf": index, "caption_at": "top" if side == "above" else "bottom"}
             entry["caption_quotable"] = _quotable(entry["caption"], texts.get(labels[pi]))
-            up, cap_top, cap_bottom, down = _bands(captions[pi], k, h)
-            found = (_figure(page, cap_bottom, down, lines, body, table_boxes[pi], below=True) if caption_above
-                     else _figure(page, up, cap_top, lines, body, table_boxes[pi]))
-            drawn = pi
-            if found is None and not caption_above and k == 0 and cap_top < 0.25 * h and pi > 0:
-                # nothing above a caption that opens the page: the figure ends the page before, after its last caption
-                prev, prev_lines = pages[pi - 1]
-                start = max([x["box"][3] for x in captions[pi - 1]], default=0.0)
-                found = _figure(prev, start, prev.rect.height, prev_lines, body, table_boxes[pi - 1])
-                drawn = pi - 1 if found is not None else pi
-            if found is None and not caption_above and _scanned(page):
-                found = _scanned_figure(page, captions[pi], k, lines)
-            entry.update(page=labels[drawn], pdf_page=drawn + 1)
-            entry.update(found or {"kind": "unmapped", "region": None, "drawing_items": 0, "images": 0,
-                                   "image_fraction": 0.0,
-                                   "note": "no drawing or image found beside its caption: read the page"})
+            at, box = drawn.get(c["id"], (pi, None))
+            on = pages[at][0]
+            got = None
+            if box is not None:
+                got = {**pictures.kind_of(fz, on, box), "region": _frac(tuple(box), on.rect.width, on.rect.height)}
+            elif side == "below" and _scanned(page):
+                got = _scanned_figure(page, captions[pi], k, lines)
+            entry.update(page=labels[at], pdf_page=at + 1)
+            entry.update(got or {"kind": "unmapped", "region": None, "drawing_items": 0, "images": 0,
+                                 "image_fraction": 0.0,
+                                 "note": "no drawing or image found beside its caption: read the page"})
             figures.append(entry)
     return figures, tables
 
