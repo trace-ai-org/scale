@@ -238,6 +238,16 @@
       </label>
     </section>
     <section class="gx-add-step" id="add-step" aria-label="The source" hidden></section>
+    <details class="gx-makefacts" id="facts-row">
+      <summary>Make a paper's facts only (trial)</summary>
+      <p>What the text and tables of one PDF state, as short facts in other words, for you to search and download. The PDF
+        stays in this browser. Its text, and a picture of a table's page when needed, go to <span id="facts-who"></span>, and its DOI to Crossref; SCALE receives
+        nothing. Figures, scanned pages and supporting files are not read yet, so the facts do not replace the paper.</p>
+      <p><label>The PDF <input type="file" id="facts-pdf" accept=".pdf,application/pdf"></label></p>
+      <label class="gx-check"><input type="checkbox" id="facts-attest"> I have lawful access to this PDF (for example through my library)</label>
+      <p><button type="button" class="gx-btn gx-btn-tiny gx-btn-primary" id="facts-start" disabled>Make facts</button></p>
+      <div class="gx-curate-job" id="facts-job" hidden></div>
+    </details>
     <menu><button class="gx-btn" value="cancel" id="add-close">Close</button></menu>
   </form>
 </dialog>

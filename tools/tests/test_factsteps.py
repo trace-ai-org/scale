@@ -1,0 +1,163 @@
+"""The fact record made step by step (tools/factsteps.py) and the page's part of it (site/facts.js)."""
+
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from scale import factsteps
+from scale.factrecord import Recorder
+from scale.tests.test_factrecord import FACTS, Scripted, folder  # noqa: F401
+
+FACTS_JS = Path(__file__).resolve().parents[2] / "site" / "facts.js"
+ANSWERS = dict(names="Cu/ZnO | the catalyst | 1.1", facts=FACTS, gaps="1.1 | C | Cu/ZnO | pressure | 50 | bar | catalytic test",
+               check="0: WRONG not the temperature\nMISSING 1.2 | three hours", fixes="0: keep",
+               lacks="1.2 | C | Cu/ZnO | time on stream | 3 | h | 250 °C")
+
+
+def played(steps, model):
+    """The record, and the labels asked at each step."""
+    asked, due = [], steps.step()
+    while "ask" in due:
+        asked.append([q["label"] for q in due["ask"]])
+        got = {}
+        for q in due["ask"]:
+            try:
+                got[q["id"]] = {"text": model([{"role": "system", "content": q["system"]}, {"role": "user", "content": q["user"]}])}
+            except RuntimeError as e:
+                got[q["id"]] = {"error": str(e)}
+        due = steps.step(got)
+    return due["record"], asked
+
+
+def bare(rec):
+    return {**rec, "calls": [c["label"] for c in rec["calls"]], "tokens": None}
+
+
+def test_the_steps_make_the_recorders_own_record(folder, tmp_path_factory):  # noqa: F811
+    other = tmp_path_factory.mktemp("o") / "s"
+    shutil.copytree(folder, other)
+    whole = Recorder(other, Scripted(**ANSWERS), part=2).run()
+    m = Scripted(**ANSWERS)
+    rec, asked = played(factsteps.Steps(folder, part=2), m)
+    assert bare(rec) == bare(whole)
+    assert asked[0] == ["names"] and asked[1] == ["facts1", "facts2"]          # the parts of a step are due together
+    assert len(m.tasks) == sum(map(len, asked)) == len(whole["calls"])          # and no call is asked for twice
+
+
+def test_a_copied_phrase_is_put_in_other_words_at_the_last_step(folder, tmp_path_factory):  # noqa: F811
+    class Rewords(Scripted):
+        def __call__(self, messages):
+            if messages[0]["content"].startswith("You put short technical statements"):
+                self.tasks.append("reword")
+                return "1. zinc hinders sintering"
+            return super().__call__(messages)
+    copy = FACTS + "\n1.2 | K | Cu/ZnO | which suggests that zinc keeps the copper dispersed | - | - | suggested"
+    answers = {**ANSWERS, "facts": copy, "fixes": "none"}
+    other = tmp_path_factory.mktemp("o") / "s"
+    shutil.copytree(folder, other)
+    whole = Recorder(other, Rewords(**answers)).run()
+    rec, asked = played(factsteps.Steps(folder), Rewords(**answers))
+    assert asked[-1] == ["reword"] and bare(rec) == bare(whole)
+    assert any(f["statement"] == "zinc hinders sintering" for f in rec["facts"])
+
+
+def test_an_empty_answer_is_asked_for_once_more_and_then_named(folder):  # noqa: F811
+    rec, asked = played(factsteps.Steps(folder, gap_parts=0), Scripted(facts=RuntimeError("the model gave no whole answer")))
+    assert asked[1:3] == [["facts1"], ["facts1"]]
+    assert rec["failed_calls"][0].startswith("facts1") and not rec["complete"]
+
+
+def test_figures_are_listed_as_not_read_and_the_record_is_not_complete(folder):  # noqa: F811
+    (folder / "work" / "doc_map.json").write_text(json.dumps({"format": "scale-docmap/1", "figures": [{"key": "fig2", "page": "1"}], "tables": []}))
+    rec, asked = played(factsteps.Steps(folder), Scripted(**ANSWERS))
+    assert rec["not_captured"]["tables_and_figures"] == ["fig2: figures were not read in this run"] and rec["complete"] is False
+    assert not any(x.startswith("layout") for a in asked for x in a)
+
+
+def test_a_table_the_code_cannot_read_is_transcribed_from_the_page_image(tmp_path):
+    fitz = pytest.importorskip("pymupdf")
+    doc = fitz.open()
+    page = doc.new_page()
+    page.insert_text((72, 72), "The two catalysts were tested at 250 C in a fixed-bed reactor for 3 h.")
+    page.insert_text((72, 120), "Table 1. Conversion of the two catalysts.")
+    page.insert_text((72, 140), "Cu 8.1 CuZn 12.5")
+    doc.save(tmp_path / "p.pdf")
+    lines = "1.1 | C | the catalysts | temperature | 250 | °C | -"
+    for said, cells in ({"text": "Catalyst\tConversion (%)\nCu\t8.1\nCuZn\t12.5"}, 2), ({"error": "no images here"}, 0):
+        d = tmp_path / f"s{cells}"
+        steps = factsteps.start(d, tmp_path / "p.pdf")
+        m = json.loads((d / "work/doc_map.json").read_text())
+        assert [t["key"] for t in m["tables"]] == ["tab1"] and not m["tables"][0].get("segments")
+        due = steps.step()["ask"]
+        assert [(q["label"], q["role"]) for q in due] == [("tables", "look")] and due[0]["image"].startswith("iVBOR")
+        assert json.loads((d / "work/doc_map.json").read_text()) == m                    # unanswered: nothing kept
+        due = steps.step({due[0]["id"]: said})
+        assert [q["label"] for q in due["ask"]] == ["names"]
+        script = Scripted(facts=lines)
+
+        def model(messages, script=script):
+            if "say what the columns" in messages[-1]["content"].lower() or "# The tables" in messages[-1]["content"]:
+                return "none"
+            return script(messages)
+        while "ask" in due:
+            due = steps.step({q["id"]: {"text": model([{"role": "user", "content": q["user"]}])} for q in due["ask"]})
+        rec = due["record"]
+        assert rec["counts"]["table_facts"] == cells and bool(rec["failed_calls"]) == (not cells)
+        assert rec["complete"] is bool(cells)
+
+
+def test_a_pdf_is_started_without_a_network_and_its_empty_pages_are_named(tmp_path):
+    fitz = pytest.importorskip("pymupdf")
+    doc = fitz.open()
+    doc.new_page().insert_text((72, 72), "The Cu/ZnO catalyst was tested at 250 C and 50 bar in a fixed-bed reactor.")
+    doc.new_page()
+    doc.save(tmp_path / "p.pdf")
+    steps = factsteps.start(tmp_path / "s", tmp_path / "p.pdf")
+    rec, _ = played(steps, Scripted(facts="1.1 | C | Cu/ZnO | temperature | 250 | °C | -"))
+    assert rec["not_captured"]["pages_without_text"] == [2] and rec["complete"] is False
+    blank = fitz.open()
+    blank.new_page()
+    blank.save(tmp_path / "scan.pdf")
+    with pytest.raises(factsteps.ScaleError, match="no text layer"):
+        factsteps.start(tmp_path / "s2", tmp_path / "scan.pdf")
+
+
+def test_the_page_asks_again_only_when_the_provider_was_busy_and_keeps_what_it_has():
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    script = f"""import {{ answerAll }} from {json.dumps(FACTS_JS.as_uri())};
+const err = (status) => Object.assign(new Error("HTTP " + status), {{ status }});
+const due = ["a", "b", "c", "d", "e", "f"].map((id) => ({{ id }})), waits = [], got = {{}}, tries = {{}};
+let under = 0, most = 0;
+const call = async (q) => {{ tries[q.id] = (tries[q.id] || 0) + 1; most = Math.max(most, ++under); await new Promise((r) => setTimeout(r, 5)); under--;
+  if (q.id === "b" && tries.b < 3) throw err(429); return {{ text: q.id }}; }};
+await answerAll(due, got, call, {{ wait: async (s) => waits.push(s) }});
+const got2 = {{}}, n = {{}}; let why = "";
+const bad = async (q) => {{ n[q.id] = (n[q.id] || 0) + 1; if (q.id === "b" && n.b === 1) throw err(401); return {{ text: q.id }}; }};
+try {{ await answerAll(due, got2, bad); }} catch (e) {{ why = e.message; }}
+const kept = Object.keys(got2).length;
+await answerAll(due, got2, bad);
+let halted = ""; try {{ await answerAll(due, {{}}, bad, {{ stopped: () => true }}); }} catch (e) {{ halted = e.message; }}
+console.log(JSON.stringify({{ all: Object.keys(got).length, b: tries.b, waits, most, why, kept, end: Object.keys(got2).length, n, halted }}));"""
+    run = subprocess.run([node, "--input-type=module", "-e", script], capture_output=True, text=True, timeout=60)
+    assert run.returncode == 0, run.stderr
+    r = json.loads(run.stdout.strip().splitlines()[-1])
+    assert (r["all"], r["b"], r["waits"], r["most"]) == (6, 3, [4, 15], 4)
+    assert r["why"] == "HTTP 401" and 0 < r["kept"] < 6 and r["end"] == 6
+    assert r["n"]["b"] == 2 and all(v == 1 for k, v in r["n"].items() if k != "b")     # nothing answered is paid for twice
+    assert r["halted"].startswith("Stopped")
+
+
+def test_the_facts_worker_gets_no_key_and_the_page_says_where_the_text_goes():
+    site = FACTS_JS.parent
+    js, worker, page = (site / "explorer.js").read_text(), (site / "factsworker.js").read_text(), (site / "index.html").read_text()
+    assert "ownKey" not in worker and "ownKey" not in FACTS_JS.read_text() and "fetch(" not in FACTS_JS.read_text()
+    assert worker.count("fetch(") == 1 and 'fetch("py/scale-py.zip")' in worker
+    row = page[page.index('id="facts-row"'):page.index("</details>", page.index('id="facts-row"'))]
+    assert "The PDF" in row and "SCALE receives" in row and "do not replace the paper" in row
+    facts = js[js.index("async function startFacts("):js.index("// The commons holds the source already")]
+    assert "copies" not in facts and "contribute" not in facts                 # nothing is held for a private copy or sent on
