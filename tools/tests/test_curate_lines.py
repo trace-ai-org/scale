@@ -1,12 +1,13 @@
 """The fixed-call curation driver (tools/curate_lines.py), with a scripted model in place of a real one, over a folder
 started from a small PDF made here."""
 
+import io
 import json
 
 import pytest
 
 from conftest import REPO
-from scale import curate
+from scale import curate, curate_lines
 from scale.build import Builder
 from scale.curate_lines import SECTIONS, curate_folder, fences
 from test_document_map import grid
@@ -160,3 +161,15 @@ def test_completeness_rows_are_placed_by_the_label_of_their_record(folder):
     assert ".faradaic_efficiency[fe_co] = 50 bar" in got and "target=species/co" in got
     assert ".conditions.dp = 50 bar" in got or ".result_values[dp]" in got      # a property the label lacks
     assert "# no record test/none" in got
+
+
+def test_openai_is_told_the_longest_answer_by_the_name_it_takes(monkeypatch):
+    sent = []
+
+    def urlopen(req, timeout):
+        sent.append(json.loads(req.data))
+        return io.BytesIO(b'data: {"choices": [{"delta": {"content": "ok"}, "finish_reason": "stop"}]}\n\ndata: [DONE]\n')
+    monkeypatch.setattr(curate_lines.urllib.request, "urlopen", urlopen)
+    for base in ("https://api.openai.com/v1", "https://eu.api.openai.com/v1", "https://llm.example.edu/v1"):
+        assert curate_lines.chat_client(base, "m", None, max_tokens=5)([{"role": "user", "content": "x"}]) == "ok"
+    assert [("max_tokens" in b, "max_completion_tokens" in b) for b in sent] == [(False, True), (False, True), (True, False)]
