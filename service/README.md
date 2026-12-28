@@ -80,10 +80,10 @@ When a job is done, the page offers **Contribute to the commons**:
   the pull request and never count on the leaderboard; a value that differs from the held one is left out for the
   reviewer.
 - **The pull request** (`POST /contribute`). One commit on `contrib/<slug>`, from main, adds
-  `sources/<slug>.json`, updates `shared.json` and adds the source's entry in `rights.yaml`. Quotes are
+  `sources/<slug>.json`, updates `shared.json` and adds the source's rights as `rights/<slug>.yaml`. Quotes are
   capped under the commons limits: none of a source in copyright. The pull request is opened with the service's
   GitHub token (`SCALE_WEB_GITHUB_TOKEN`), a bot's and never the user's. It credits the contributor by GitHub login
-  and asks the reviewers in `SCALE_WEB_REVIEWERS`. It also adds the contribution to `contributors.yaml` (the login,
+  and asks the reviewers in `SCALE_WEB_REVIEWERS`. It also adds the contribution as `contributors/<slug>.yaml` (the login,
   the source, the day, the records, links and properties it adds, its evidence-backed triples and its checklist
   completeness), from which the leaderboard
   ranks contributors once it is merged. CI and a reviewer check it, and a person approves it; it then merges once the checks pass.
@@ -94,12 +94,12 @@ When a job is done, the page offers **Contribute to the commons**:
 (`data/leaderboard.json`), and `GET /leaderboard` returns the same, read from the commons on main:
 
 - **Score** = the sum of each paper's points, 1 + √facts / 10 + completeness. The 1 is for adding the paper, once it
-  has at least 25 facts. Facts are its evidence-backed statements (`triples` in `contributors.yaml`); their square root
+  has at least 25 facts. Facts are its evidence-backed statements (`triples` in its credit entry); their square root
   makes a second paper worth more than padding the first. Completeness is the share of the domain checklist it fills,
   0 to 1. A score only grows, and nobody else's contribution changes it. Ties are ranked by login. There are no levels
   or titles.
 - **Only sources that are not free to read count.** One that is open access (any Creative Commons licence) or in the
-  public domain, by `graphs/catal-commons/rights.yaml`, joins the commons but is neither counted nor listed.
+  public domain, by its rights entry in `graphs/catal-commons`, joins the commons but is neither counted nor listed.
 - Each row shows the contributor's nodes, rels and props (shown for size, not scored) and the score; it opens
   their sources. Boards: all time and the last 90 days. The service still counts, for signed-in people, which
   sources answered their questions ([`scaleweb/usage.py`](scaleweb/usage.py), only a keyed digest of the login and

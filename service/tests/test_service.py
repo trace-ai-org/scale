@@ -430,9 +430,9 @@ def test_a_curated_graph_is_contributed_by_a_pull_request_once(tmp_path, monkeyp
     assert gh.refs == {"refs/heads/contrib/10.9999-paper.1": "new-commit"} and gh.reviewers == ["mutianyou2013", "diazr04"]
     assert {t["path"] for t in gh.tree_body["tree"]} == {"graphs/catal-commons/sources/10.9999-paper.1.json",
                                                         "graphs/catal-commons/shared.json",
-                                                        "graphs/catal-commons/rights.yaml",
-                                                        "graphs/catal-commons/contributors.yaml"}
-    ledger = next(t for t in gh.tree_body["tree"] if t["path"].endswith("contributors.yaml"))
+                                                        "graphs/catal-commons/rights/10.9999-paper.1.yaml",
+                                                        "graphs/catal-commons/contributors/10.9999-paper.1.yaml"}
+    ledger = next(t for t in gh.tree_body["tree"] if "/contributors/" in t["path"])
     assert "github: ada" in ledger["content"] and "source: 10.9999-paper.1" in ledger["content"]   # the leaderboard's credit
     pr = gh.pulls[0]
     assert pr["title"].startswith("catal-commons: add ") and "Contributed by @ada" in pr["body"]
@@ -504,7 +504,7 @@ def test_a_graph_curated_in_the_readers_browser_is_contributed_with_their_login_
     assert st == 200 and body["new"]["class"] == "in_copyright" and body["new"]["quotes"]["kept"] == 0
     st, body, _ = req("/contribute", curated_in_browser=True)
     assert st == 201 and body["pull_request"]["url"].endswith("/pull/100")
-    ledger = next(t for t in gh.tree_body["tree"] if t["path"].endswith("contributors.yaml"))
+    ledger = next(t for t in gh.tree_body["tree"] if "/contributors/" in t["path"])
     assert "github: ada" in ledger["content"]                             # the reader's login is the credit
     pr = gh.pulls[0]["body"]
     assert "Contributed by @ada, who curated it in their own browser" in pr and "never read the source" in pr
@@ -1042,7 +1042,7 @@ def test_a_graph_contributed_by_pull_request_is_folded_by_the_bots_pull_request_
     assert pr["head"]["ref"].startswith("contrib/") and pr["title"].startswith("catal-commons: add ")
     assert "Contributed by @reader in #7" in pr["body"] and "Closes #7" in pr["body"] and "none kept" in pr["body"]
     written = {t["path"]: t["content"] for t in gh.tree_body["tree"]}
-    assert "github: reader" in written["graphs/catal-commons/contributors.yaml"]          # the leaderboard's credit
+    assert "github: reader" in written[f"graphs/catal-commons/contributors/{out['sources'][0]['slug']}.yaml"]          # the leaderboard's credit
     # the commit is the App's (no author or committer named), the reader its co-author
     assert not {"author", "committer"} & set(gh.commit)
     assert gh.commit["message"].endswith("Contributed by @reader in #7.\n\n"
@@ -1082,7 +1082,7 @@ def test_the_intake_keeps_the_quotes_of_a_source_crossref_records_under_cc_by_wh
     assert got["class"] == "open" and got["quotes_kept"] > 0 and got["quotes_withheld"] == 0
     written = {t["path"]: t["content"] for t in gh.tree_body["tree"]}
     assert any("copper is the active phase" in t for p, t in written.items() if "/sources/" in p)
-    entry = yaml.safe_load(written["graphs/catal-commons/rights.yaml"])["sources"][got["source"]]
+    entry = yaml.safe_load(written[f"graphs/catal-commons/rights/{got['slug']}.yaml"])["sources"][got["source"]]
     assert entry["class"] == "open" and entry["licence"] == cc_by and "(10.9999/paper.1)" in entry["basis"]
     body = gh.pulls[0]["body"]
     assert f"{got['quotes_kept']} quotes are kept" in body and "none kept" not in body
@@ -1203,6 +1203,8 @@ def empty_commons(dest: Path) -> Path:
     shutil.copytree(REPO / "graphs" / "catal-commons", dest)
     for p in (dest / "sources").glob("*.json"):
         p.unlink()
+    for name in ("rights", "contributors"):
+        shutil.rmtree(dest / name, ignore_errors=True)
     s = dest / "shared.json"                         # the shared records of contributed sources go with them
     sh = json.loads(s.read_text(encoding="utf-8"))
     sh["nodes"] = [n for n in sh["nodes"] if not n["id"].startswith("scale:commons/")]
@@ -1318,6 +1320,6 @@ def test_a_bundle_added_in_the_explorer_and_contributed_folds_into_an_empty_comm
     assert len(every) == len(SEED) and {e["class"] for e in every.values()} == {"in_copyright"}
     assert rights.report(built, every)["ok"]
     assert not any(isinstance(ev.get(f), str) and ev[f] for _, _, _, ev in rights.items(built) for f in rights.TEXT_FIELDS)
-    rows = load_yaml(fresh / "contributors.yaml")["contributions"]
+    rows = commons.contributions(fresh)
     assert sorted(r["source"] for r in rows) == sorted(SEED) and {r["github"] for r in rows} == {"reader"}
     assert "folded into #100" in gh.comments[-1][1]

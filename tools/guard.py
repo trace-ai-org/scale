@@ -330,13 +330,22 @@ def _heads(snap: Snapshot, present: set[str], changed: set[str] | None) -> set[s
     return out
 
 
+def _own_rights(path: str) -> str | None:
+    """The folder whose sources ``<folder>/rights/<slug>.yaml`` gives the rights of (``rights.read_rights``); None for
+    any other path."""
+    p = PurePosixPath(path)
+    return str(p.parent.parent) if p.parent.name == rights.RIGHTS_DIR and p.suffix == ".yaml" else None
+
+
 def _rights_for(snap: Snapshot, folder: str, rules: Rules) -> tuple[dict | None, str | None]:
     d = PurePosixPath(folder)
     for cand in [d, *d.parents]:
         rel = str(cand / rights.RIGHTS_FILE) if str(cand) != "." else rights.RIGHTS_FILE
         if snap.has(rel):
             try:
-                return rights.parse_rights(_yaml(snap.data(rel)), rel), rel
+                own = {q: _yaml(snap.data(q)) for q in sorted(snap.entries)
+                       if _own_rights(q) == str(cand) and snap.regular(q)}
+                return rights.parse_rights(rights.join_rights(_yaml(snap.data(rel)), own, rel), rel), rel
             except (ScaleError, ValueError, yaml.YAMLError) as exc:
                 rules.problems.append(_problem("copyright", rel, f"the rights file cannot be read: {exc}"))
                 return {}, rel
@@ -378,8 +387,8 @@ def check_snapshot(snap: Snapshot, changed: set[str] | None = None) -> list[dict
     else:
         targets = set(changed) & present
         for p in changed:
-            if PurePosixPath(p).name == rights.RIGHTS_FILE:
-                base = str(PurePosixPath(p).parent)
+            base = str(PurePosixPath(p).parent) if PurePosixPath(p).name == rights.RIGHTS_FILE else _own_rights(p)
+            if base is not None:
                 targets |= {q for q in present if base == "." or q.startswith(base + "/")}
             folder = _parts_folder(p, heads)
             if folder is not None and any(_parts_folder(q, heads) == folder for q in present):

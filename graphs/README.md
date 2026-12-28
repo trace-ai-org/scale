@@ -19,9 +19,9 @@ adding a source adds one file and never collides with another contribution (`too
 | `shared.json` | the records several sources refer to: species, reactions, people, institutions |
 | `sources/<slug>.json` | one source: its Source record, every record it alone states, and their links |
 | `README.md` | what the graph is, how it was made, how to read it |
-| `rights.yaml` | each source's rights: its class (public domain, open, in copyright), licence and basis |
+| `rights.yaml`, `rights/<slug>.yaml` | each source's rights: its class (public domain, open, in copyright), licence and basis; a contributed source's in a file of its own, read together with `rights.yaml`, which sets the limits |
 | `stewardship.yaml` | who curates the graph, for which project |
-| `contributors.yaml` | who contributed each source (the leaderboard's credit); empty when none is recorded |
+| `contributors.yaml`, `contributors/<slug>.yaml` | who contributed each source (the leaderboard's credit), a new contribution in a file of its own; `contributors.yaml` holds the earlier ones, or none |
 | `questions.yaml` | the graph's own questions, which the graph explorer suggests first (five at most; it makes the rest from the graph's records) |
 | `literature/` | what the graph was curated from or with: a corpus (`sources.json`), a topic vocabulary |
 | `queries/`, `use-cases/` | optional: the graph's questions and use cases as query plans, with pinned answers |

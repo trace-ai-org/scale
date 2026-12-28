@@ -18,7 +18,7 @@ yours. A pull request may hold any number of sources, one file each (the explore
 may be as large as GitHub keeps one (100 MiB). A person reviews and merges the fold pull request; the intake never
 merges. Nothing stays in this folder.
 
-**Your pull request's checks.** Add only your graph here, never an entry to `rights.yaml`: the intake records each
+**Your pull request's checks.** Add only your graph here, never a rights entry: the intake records each
 source's rights when it folds it in. Until then the checks read a graph waiting here as in copyright, with no quote of
 its source kept, unless its Source record names a DOI and states a public-domain or CC BY licence (`licence`), as the
 explorer's *Contribute* writes it after reading Crossref; the intake reads Crossref again and withholds every quote when
@@ -33,4 +33,4 @@ and reopens it.
 kg-bundle --public --with-document`, [docs/kg-bundle-format.md](../../../docs/kg-bundle-format.md)) goes the same
 way: *Open a graph or bundle*, choose the bundle's zip, then *Contribute* on its card. The quotes of its
 public-domain or openly licensed sources are withheld here too, since nobody verified their licences; a person who
-records a source's rights in `rights.yaml` restores them with `scale evidence rehydrate`.
+records a source's rights in `rights/<slug>.yaml` restores them with `scale evidence rehydrate`.
