@@ -96,6 +96,8 @@ def read_figure(folder: Path, m: dict, fig: dict, max_points: int = 200) -> dict
     """One figure: its panels, each read or refused with the reason."""
     out = {"key": fig["key"], "label": fig.get("label"), "caption": fig.get("caption"), "page": fig.get("page"),
            "panels": []}
+    if fig.get("given"):                            # a folder made from a fact record: its points, with no PDF to read
+        return json.loads((folder / fig["given"]).read_text(encoding="utf-8"))
     if not fig.get("region"):
         out["not_read"] = "the document map found no region for it: read it by eye"
         return out
@@ -129,6 +131,11 @@ def read_figure(folder: Path, m: dict, fig: dict, max_points: int = 200) -> dict
         except ScaleError as e:
             entry["refused"] = str(e)
         out["panels"].append(entry)
+    have = {p["panel"] for p in out["panels"] if p["panel"]}
+    gone = [c for c in "abcdefghijklmnopqrstuvwxyz"[:ord(max(have)) - 96] if c not in have] if have else []
+    if gone and not any("refused" in p for p in out["panels"]):      # letters start at a: a gap is a panel nobody would miss
+        out["panels"].append({"panel": "", "region": list(fig["region"]),
+                              "refused": f"panel {', '.join(gone)} was not found on the page: read the figure by eye"})
     return out
 
 

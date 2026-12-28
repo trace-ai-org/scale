@@ -24,13 +24,14 @@ The files are the publisher's content. They stay private with the page texts, an
 from __future__ import annotations
 
 import argparse
+import collections
 import hashlib
 import json
 import re
 import sys
 from pathlib import Path
 
-from . import docmap, pictures, sourcetext
+from . import docmap, layout, pictures, sourcetext
 from .util import ScaleError
 
 CHECK_DPI = 144          # two pixels to a point: files are cut at whole points, so both drawings share their pixels
@@ -47,6 +48,48 @@ def _cut_words(fitz, box, lines) -> int:
     box = fitz.Rect((fitz.Rect(box) + (-2, -2, 2, 2)).round())
     return sum(0.15 < pictures.share(fitz.Rect(x["box"]), box) < 0.9 for x in lines
                if len(x["text"]) < docmap.BODY_LINE and len(x["block"]) < 2 * docmap.BODY_LINE and not docmap.CAPTION.match(x["text"]))
+
+
+def remap(folder: Path, index: dict) -> int:
+    """The document map's figures put where the kept pictures are, and the pictures no caption names added to it (``pic1``),
+    so that the reading of the figures looks at the same pictures; how many entries changed. Pictures that are left
+    unread: a journal's badges on the first page, and a row of small ones alike (portraits)."""
+    path = Path(folder) / layout.SOURCE_MAP
+    m = json.loads(path.read_text(encoding="utf-8"))
+    kept = {f["key"]: f for f in index["figures"]}
+    take = ("page", "pdf_page", "kind", "region", "drawing_items", "images", "image_fraction")
+    changed = 0
+    m["figures"] = [f for f in m["figures"] if not f.get("unnamed")]
+    for f in m["figures"]:
+        k = kept.get(f["key"])
+        if k and f.get("region") != k["region"]:
+            f.update({x: k[x] for x in take})
+            f.pop("note", None)
+            changed += 1
+    size = lambda f: (round((f["region"][2] - f["region"][0]) * 50), round((f["region"][3] - f["region"][1]) * 50))
+    free = [f for f in index["figures"] if not f["label"]]
+    alike = collections.Counter(map(size, free))
+    have = {f["key"] for f in m["figures"]}
+    for f in free:
+        if f["key"] in have or alike[size(f)] >= 4 or f["pdf_page"] == 1 and (f["region"][3] < 0.2 or f["region"][1] > 0.8):
+            continue
+        m["figures"].append({"id": f["key"], "key": f["key"], "label": f"Picture on p. {f['page']}", "caption": "", "unnamed": True,
+                             "caption_page": f["page"], "caption_quotable": None, "pdf": f["pdf"], **{x: f[x] for x in take}})
+        changed += 1
+    path.write_text(json.dumps(m, indent=1, ensure_ascii=False), encoding="utf-8")
+    return changed
+
+
+def keep(folder: Path) -> dict | None:
+    """Keep a folder's pictures and put its map right by them; for the fact record: what is kept, and what is wrong with it.
+    None for a folder with no PDF of its own (page texts alone, or one made from a record)."""
+    folder = Path(folder)
+    if not docmap.available() or not docmap.load(folder) or not (folder / "source.json").is_file() or not docmap.pdfs_of(folder)[0]:
+        return None
+    index = save(folder)
+    remap(folder, index)
+    return {"kept": [{k: f[k] for k in ("key", "label", "page", "file", "sha256")} for f in index["figures"]],
+            "bytes": index["bytes"], "problems": index["problems"]}
 
 
 def only(folder: Path, wanted: list[dict], dropped: list[dict]) -> dict:

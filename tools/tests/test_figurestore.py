@@ -96,6 +96,25 @@ def test_the_check_sees_a_file_that_is_not_the_picture(folder):
         assert good["same"] and not figurestore.checked(fitz, page, box, d / "x.pdf")["same"]
 
 
+def test_the_map_is_put_right_and_can_be_again(folder):
+    m = json.loads((folder / "work" / "doc_map.json").read_text())
+    f1 = next(f for f in m["figures"] if f["key"] == "fig1")
+    f1.update(region=[0.08, 0.05, 0.9, 0.06], pdf_page=1, page="1")        # a rule taken for the figure
+    (folder / "work" / "doc_map.json").write_text(json.dumps(m))
+    kept = figurestore.keep(folder)
+    m = json.loads((folder / "work" / "doc_map.json").read_text())
+    f1 = next(f for f in m["figures"] if f["key"] == "fig1")
+    assert f1["pdf_page"] == 2 and f1["kind"] == "vector" and f1["region"][3] - f1["region"][1] > 0.25
+    assert [f["key"] for f in m["figures"] if f.get("unnamed")] == ["pic1"]
+    again = figurestore.keep(folder)
+    assert [f["key"] for f in again["kept"]] == [f["key"] for f in kept["kept"]] and again["problems"] == kept["problems"]
+
+
+def test_a_folder_without_a_pdf_keeps_nothing(tmp_path):
+    (tmp_path / "source.json").write_text(json.dumps({"slug": "x"}))
+    assert figurestore.keep(tmp_path) is None
+
+
 def test_a_figure_of_small_pieces_is_one_picture(tmp_path):
     doc = fitz.open()
     p = doc.new_page(width=600, height=800)

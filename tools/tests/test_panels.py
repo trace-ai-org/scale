@@ -1,10 +1,14 @@
 """A figure cut into its panels, and the readings of the pieces put together (scale.panels, scale.rasterfigure)."""
+import json
+from pathlib import Path
+
 import pytest
 
 np = pytest.importorskip("numpy")
 
 from conftest import REPO  # noqa: E402
-from scale import curate, panels, rasterfigure  # noqa: E402
+from scale import curate, factrecord, panels, rasterfigure  # noqa: E402
+from scale.factrecord import added  # noqa: E402
 from scale.figurerows import point, read_figures  # noqa: E402
 from scale.lines import FIGPOINT  # noqa: E402
 
@@ -65,8 +69,8 @@ def test_a_second_plot_in_a_panel_does_not_overwrite_the_first():
     assert r["panel_axes"]["e2"]["y"] == "frequency"
 
 
-@pytest.mark.parametrize("reads", [1, 2])
-def test_an_image_of_two_plots_is_read_one_plot_at_a_time_beside_the_whole(tmp_path, reads):
+def two_plots(tmp_path):
+    """A source whose one figure is an image of two plots, side by side."""
     fitz = pytest.importorskip("pymupdf")
     a = sheet()
     plot(a, 100, 60, 540, 800)
@@ -78,6 +82,11 @@ def test_an_image_of_two_plots_is_read_one_plot_at_a_time_beside_the_whole(tmp_p
     p.insert_text((72, 430), "Figure 1. Rate against temperature.", fontsize=8)
     doc.save(tmp_path / "p.pdf")
     curate.start(tmp_path / "w", pdf=tmp_path / "p.pdf", repo=REPO)
+
+
+@pytest.mark.parametrize("reads", [1, 2])
+def test_an_image_of_two_plots_is_read_one_plot_at_a_time_beside_the_whole(tmp_path, reads):
+    two_plots(tmp_path)
     readings = read_figures(tmp_path / "w")
     job, = rasterfigure.jobs(tmp_path / "w", readings)
     assert len(job["pieces"]) == 2
@@ -163,3 +172,65 @@ def test_one_plot_lettered_in_one_reading_only_is_one_plot():
     lettered = rasterfigure.parse(text.format("panel top\n").replace('axes x="t"', 'panel bottom\naxes x="t"'))      # a and b to the first
     got, off = rasterfigure.consensus(lettered, rasterfigure._alike(lettered, two))
     assert [(p["panel"], p["reads"]) for p in got] == [("a", 2), ("a", 2), ("b", 2)] and not off
+
+
+FIRST = 'panel a\naxes x="E" y="j"\nseries s1 "Cu" marker left\ns1: 1 2; 2 3; 3 4\na | O | Cu | rises | - | - | -'
+
+
+def test_a_second_look_adds_what_is_new_and_changes_nothing():
+    more = ('panel a\naxes x="E" y="j"\nseries s2 "Ag" marker left\ns2: 1 5; 2 6\nseries s3 "Cu" marker left\ns3: 1 9; 2 9; 3 9\n'
+            "a | O | Cu | rises | - | - | -\na | O | Ag | lies above Cu | - | - | -")
+    got = added(FIRST, more)
+    assert got.startswith(FIRST) and got.count("lies above Cu") == 1 and got.count("rises") == 1 and "s3:" not in got
+    pts = rasterfigure.parse("\n".join(x for x in got.splitlines() if " | " not in x))["points"]
+    assert [(p["panel"], p["legend"], p["y"]) for p in pts][3:] == [("a", "Ag", 5.0), ("a", "Ag", 6.0)]
+    assert added(FIRST, "complete") == FIRST
+
+
+def test_a_second_look_can_add_an_inset():
+    got = added(FIRST, 'panel a\naxes x="t" y="q"\nseries s2 "inset" curve left\ns2: 0 1; 5 2')
+    pts = rasterfigure.parse("\n".join(x for x in got.splitlines() if " | " not in x))["points"]
+    assert {p["panel"] for p in pts} == {"a", "a2"}
+
+
+def test_a_proof_reading_replaces_the_series_it_writes_again_and_adds_the_rest():
+    first = ('panel b\naxes x="t (h)" y="Yield (%)"\nseries s1 "A" curve left #000000\ns1: 0 1; 1 2\n'
+             'series s2 "B" curve left #ff0000\ns2: 0 5; 1 6')
+    proof = ('panel b\nseries s2 "C" curve left #ff0000\ns2: 0 7; 1 9; 2 11\n'
+             'series s3 "D" marker left #00ff00\ns3: 0 3\nb | O | A | flat after 1 h | - | - | -')
+    got = factrecord.corrected(first, proof)
+    pts = rasterfigure.parse("\n".join(x for x in got.splitlines() if not factrecord.picture_line(x)))["points"]
+    assert [(p["legend"], p["y"]) for p in pts] == [("A", 1), ("A", 2), ("C", 7), ("C", 9), ("C", 11), ("D", 3)]
+    assert "flat after 1 h" in got
+    assert factrecord.corrected(first, "complete") == first
+    unnamed = factrecord.corrected(first, "panel b\nseries s2\ns2: 0 7; 1 9")      # the name read first stays
+    assert [(p["legend"], p["y"]) for p in rasterfigure.parse(unnamed)["points"]] == [("A", 1), ("A", 2), ("B", 7), ("B", 9)]
+    assert factrecord.corrected(first, 'panel b\nseries s2 "C" curve left #ff0000\ns2: not readable') .count("s2: 0 5; 1 6") == 1
+
+
+def test_the_looks_are_set_before_the_figures_are_read(tmp_path, monkeypatch):
+    seen = {}
+    monkeypatch.setattr(factrecord.figurestore, "keep", lambda folder: {})
+    monkeypatch.setattr(factrecord.Recorder, "read_panels", lambda self, *a: seen.update(looks=self.looks, proof=self.proof))
+    monkeypatch.setattr(factrecord, "inventory", lambda folder: {"index": None, "sentences": [], "references": set(), "tables": {}, "figures": {}})
+    closer = object()
+    factrecord.Recorder(tmp_path, lambda m: "", figure_reader=lambda m: "", looks=2, proof=closer)
+    assert seen == {"looks": 2, "proof": closer}
+
+
+def test_the_record_keeps_each_panels_place_and_measures_its_points_once(tmp_path):
+    two_plots(tmp_path)
+    asked = []
+
+    def reader(messages):
+        asked.append(1)
+        name = ("top", "2")[(len(asked) - 1) % 2]        # named, not lettered: the pieces' places give the letters
+        return (f'panel {name}\naxes x="T (K)" y="rate"\nseries s1 "Cu" marker left #000000\ns1: 300 {len(asked)}; 400 {len(asked) + 4}\n'
+                "- | O | Cu | rises with temperature | - | - | -")
+    r = factrecord.Recorder(tmp_path / "w", lambda m: "", figure_reader=reader, workers=1)
+    d = tmp_path / "w" / "work" / "figures" / "raster"
+    job, = json.loads((d / "jobs.json").read_text())
+    kept = rasterfigure._kept(Path(job["png"]), rasterfigure.parse((d / f"{job['job']}.r1.txt").read_text()))
+    assert len(asked) == 2 and sorted(kept["places"]) == ["a", "b"] and [p["y"] for p in kept["points"]] == [1, 5, 2, 6]
+    assert [p["region"] for p in r.inv["figures"]["fig1"]["panels"]] == job["places"]
+    assert [f["picture"][:5] for f in r.pictures] == ["fig1a", "fig1b"]

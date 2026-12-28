@@ -799,12 +799,22 @@ def curate_folder(folder: Path, model: Model, repo: Path | None = None, workers:
 
 
 # ------------------------------------------------------------------------------------------------ models
+class CutAnswer(RuntimeError):
+    """An answer that stopped at the token limit; ``partial`` holds what came before."""
+
+    def __init__(self, message: str, partial: str):
+        super().__init__(message)
+        self.partial = partial
+
+
 def chat_client(base_url: str, model: str, key: str | None, max_tokens: int = 32000, timeout: int = 600,
-                tries: int = 3, extra: dict | None = None) -> Model:
+                tries: int = 3, extra: dict | None = None, whole: bool = False) -> Model:
     """An OpenAI-compatible chat endpoint (``<base_url>/chat/completions``), streamed so that a long answer is not cut
     by a proxy's limit on buffered answers; a 5xx or a dropped stream is tried again. ``extra``: fields the endpoint
     takes beside the standard ones (``{"chat_template_kwargs": {"reasoning_effort": "low"}}``). An answer with no text
-    (a model that spent ``max_tokens`` reasoning) is an error, never an empty answer. The key is never logged."""
+    (a model that spent ``max_tokens`` reasoning) is an error, never an empty answer; with ``whole``, so is one cut at ``max_tokens`` (:class:`CutAnswer`). The
+    key is never logged."""
+    key = key.strip() if key else key                    # a newline read from a file would put the key into an error's text
     url = base_url.rstrip("/") + "/chat/completions"
     # OpenAI's own reasoning models refuse ``max_tokens``; other services may know no other name
     host = urllib.parse.urlparse(url).hostname or ""
@@ -841,6 +851,8 @@ def chat_client(base_url: str, model: str, key: str | None, max_tokens: int = 32
         if not text.strip():
             raise RuntimeError(f"{model} gave no text (finish_reason {finish}): at max_tokens={max_tokens} it may "
                                "have spent the answer reasoning; lower its reasoning effort")
+        if whole and finish == "length":
+            raise CutAnswer(f"{model} gave no whole answer (finish_reason length)", text)
         return text
 
     def call(messages: list[dict]) -> str:
@@ -861,7 +873,7 @@ def chat_client(base_url: str, model: str, key: str | None, max_tokens: int = 32
                     raise
             k += 1
             time.sleep(10 * k)
-    call.last = threading.local()                       # the token use of this thread's last call
+    call.last, call.model = threading.local(), model    # the token use of this thread's last call
     return call
 
 
