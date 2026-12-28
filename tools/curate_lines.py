@@ -43,6 +43,7 @@ import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -805,9 +806,12 @@ def chat_client(base_url: str, model: str, key: str | None, max_tokens: int = 32
     takes beside the standard ones (``{"chat_template_kwargs": {"reasoning_effort": "low"}}``). An answer with no text
     (a model that spent ``max_tokens`` reasoning) is an error, never an empty answer. The key is never logged."""
     url = base_url.rstrip("/") + "/chat/completions"
+    # OpenAI's own reasoning models refuse ``max_tokens``; other services may know no other name
+    host = urllib.parse.urlparse(url).hostname or ""
+    limit = "max_completion_tokens" if host.endswith("api.openai.com") else "max_tokens"
 
     def once(messages: list[dict]) -> str:
-        body = json.dumps({"model": model, "messages": messages, "max_tokens": max_tokens, "stream": True,
+        body = json.dumps({"model": model, "messages": messages, limit: max_tokens, "stream": True,
                            "stream_options": {"include_usage": True}, **(extra or {})}).encode()
         req = urllib.request.Request(url, body, {"Content-Type": "application/json", "Accept": "text/event-stream",
                                                  **({"Authorization": f"Bearer {key}"} if key else {})})
