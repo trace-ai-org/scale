@@ -88,8 +88,9 @@ its answers to the three questions, and `review-values.md`, every number beside 
 shared until you say "approved".
 
 **What is shared.** The records: values with their units and conditions, claims in the curator's words, and where in the
-source each one is stated. The PDF is never published. For an open access paper, Contribute in the explorer offers to send
-the maintainers a private copy of it (the PDF and its text), to curate it again later; untick the box to send none. Quotes are kept only when the source is in the public domain or under
+source each one is stated. SCALE does not collect original papers: the
+PDF and its text are never sent to it. What it can keep to curate a source again later is the paper's facts, in words of
+their own, made in the explorer and sent only when you press the button that says so. Quotes are kept only when the source is in the public domain or under
 CC BY, and withheld otherwise. Contribute only what you may make public; what is on GitHub cannot be fully taken back.
 
 ### How a contribution is checked

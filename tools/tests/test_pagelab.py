@@ -390,10 +390,4 @@ def test_a_papers_supporting_files_are_read_as_its_pages_s1_s2_and_a_table_keeps
     text.write_text("[page 1]\nThe paper.\n", encoding="utf-8")
     got = pagelab.add_supporting(text, [{"name": "si.pdf", "sha256": "a", "pages": ["one", "two"]}, csv], repo=REPO)
     assert [f["pages"] for f in got] == ["S1-S2", "S3"]
-    # the same text as the page sends with a private copy (site/privatecopy.js)
-    node = shutil.which("node")
-    if node:
-        script = (f"import {{ supportingText }} from {json.dumps((REPO / 'site/privatecopy.js').as_uri())};\n"
-                  f"process.stdout.write(supportingText({json.dumps([{'name': 'si.pdf', 'pages': ['one', 'two']}, csv])}));")
-        page = subprocess.run([node, "--input-type=module", "-e", script], capture_output=True, text=True, timeout=60)
-        assert text.read_text(encoding="utf-8") == "[page 1]\nThe paper.\n\n" + page.stdout, page.stderr
+    assert text.read_text(encoding="utf-8").startswith("[page 1]\nThe paper.\n\n[page S1]\nSupporting information file: si.pdf\none\n")

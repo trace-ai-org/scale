@@ -539,9 +539,9 @@ def test_the_explorer_gates_every_request_drawn_from_a_graph_that_is_not_public(
     svc = js[js.index("async function ask(question)"):js.index("// The answer, the query plans")]
     assert svc.index("check()") < svc.index('call("POST", "/ask"')
     contrib = js[js.index("async function contribute(only = null)"):js.index("async function start()")]
-    assert contrib.index("graphLevels()") < contrib.index("contributeAsking(B)") and "{ contribute: true }) : contributeOpened(B)" in contrib
-    # the step that offers a private copy of the paper is reached only from there, after that check
-    assert js.count("contributeAsking(B)") == contrib.count("contributeAsking(B)") + 1       # and its definition
+    assert contrib.index("graphLevels()") < contrib.index("contributeSignedIn(B)") and "{ contribute: true }) : contributeOpened(B)" in contrib
+    # the step that signs in and sends is reached only from there, after that check
+    assert js.count("contributeSignedIn(B)") == contrib.count("contributeSignedIn(B)") + 1   # and its definition
     # approvals live in this page only: never stored
     assert "const egressApprovals = new Set();" in js
     assert not any("egressApprovals" in ln for ln in js.splitlines() if "store." in ln or "Storage" in ln)

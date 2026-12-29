@@ -639,12 +639,6 @@ button.gx-add-graph { width: 100%; font: inherit; color: inherit; cursor: pointe
 .gx-public-steps .gx-subtle { display: block; }
 .gx-public-name { display: flex; flex-direction: column; gap: 4px; }
 .gx-public-name input { width: 100%; box-sizing: border-box; }
-.gx-keep-list { margin: 10px 0 0; padding: 0; list-style: none; font-size: 12.5px; }
-.gx-keep-list li { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 8px 0; border-top: 1px solid var(--line); }
-.gx-keep-list li > span { overflow-wrap: anywhere; }
-.gx-keep-list small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--green); }   /* a long file name never widens the window */
-#keep-missing, #keep-note { overflow-wrap: anywhere; }
-.gx-keep-list label { flex: none; cursor: pointer; }
 
 /* a paper's facts (facts.js) */
 .gx-makefacts { margin: 12px 0; font-size: 13px; }
@@ -654,3 +648,4 @@ button.gx-add-graph { width: 100%; font: inherit; color: inherit; cursor: pointe
 .gx-facts-list table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .gx-facts-list th { position: sticky; top: 0; background: var(--bg-input); text-align: left; }
 .gx-facts-list th, .gx-facts-list td { padding: 4px 6px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+.gx-facts-send { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }

@@ -1,13 +1,15 @@
 # The mailbox for facts and private copies of papers
 
-Curating a paper again, when SCALE's schema or a model improves, needs the paper. catal-commons is public and holds only
-what was derived from it, and the graph explorer keeps no paper. With this mailbox set up, **Contribute** shows a
-box, ticked by default, that lets the maintainers keep a private copy. A contributor who does not want that unticks it;
-the contribution is the same either way.
+Curating a paper again, when SCALE's schema or a model improves, needs the paper or the facts it states. SCALE does not
+collect original papers: catal-commons is public and holds only what was derived from them, and the graph explorer sends
+none. With this mailbox set up, the explorer offers to send a paper's **facts**, once they are made, to the maintainers.
 
     the contributor's browser  ->  this mailbox  <-  the maintainers' computer
-      PDF and page text, after       a private         asks every few minutes, checks and
-      a GitHub sign-in and a tick    bucket            files each paper, then empties it
+      the facts, after a GitHub      a private         asks every few minutes, checks and
+      sign-in and a press            bucket            files each record, then empties it
+
+`POST /papers`, which takes a PDF and its page text, stays for papers sent another way with their contributor's agreement;
+no page of SCALE uses it.
 
 Neither side can reach the other: the page is static, and the computer may sit behind a campus network. No VPN, no
 open port and no campus password is involved.

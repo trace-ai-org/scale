@@ -227,8 +227,8 @@
       tables) go with it: choose <b>Add supporting files</b> under the paper. To open a graph or a bundle you have,
       use <b>Open a graph or bundle</b> in the Graphs panel.</p>
     <p class="gx-add-privacy" id="add-privacy">Private: everything runs in this browser and nothing is uploaded to SCALE;
-      nothing leaves it until you press Contribute, and then only what you choose to make public, after you sign in with GitHub, and,
-      for an open access paper, a private copy for the maintainers unless you untick it. A model reads a paper's text only when you
+      nothing leaves it until you press Contribute, and then only what you choose to make public, after you sign in with GitHub.
+      <b>SCALE does not collect original papers</b>: a PDF and its text are never sent to it. A model reads a paper's text only when you
       curate it, with your own key; the DOI printed in it is looked up at Crossref for its title and year.</p>
     <section class="gx-add-pick" id="add-pick">
       <label class="gx-drop" id="add-drop">
@@ -241,8 +241,8 @@
     <details class="gx-makefacts" id="facts-row">
       <summary>Make a paper's facts only (trial)</summary>
       <p>What the text and tables of one PDF state, as short facts in other words, for you to search and download. The PDF
-        stays in this browser. Its text, and a picture of a table's page when needed, go to <span id="facts-who"></span>, and its DOI to Crossref; SCALE receives
-        nothing. Figures, scanned pages and supporting files are not read yet, so the facts do not replace the paper.</p>
+        stays in this browser. Its text, and a picture of a table's page when needed, go to <span id="facts-who"></span>, and its DOI to Crossref. Figures, scanned pages and supporting files are not read yet, so the facts do not replace the paper.
+        SCALE collects facts, not papers: when they are made, you may send them to the maintainers, and only then does SCALE receive them.</p>
       <p><label>The PDF <input type="file" id="facts-pdf" accept=".pdf,application/pdf"></label></p>
       <label class="gx-check"><input type="checkbox" id="facts-attest"> I have lawful access to this PDF (for example through my library)</label>
       <p><button type="button" class="gx-btn gx-btn-tiny gx-btn-primary" id="facts-start" disabled>Make facts</button></p>
@@ -295,19 +295,6 @@
     <div class="gx-curate-job" id="curate-job" hidden></div>
     <p class="gx-subtle" id="curate-schema"></p>
     <menu><button class="gx-btn" value="cancel">Close</button><button type="button" class="gx-btn gx-btn-primary" id="curate-start">Add</button></menu>
-  </form>
-</dialog>
-<dialog class="gx-dialog" id="keep-dialog">
-  <form method="dialog">
-    <h2>Contribute to catal-commons</h2>
-    <p class="gx-muted">Only the graph is published. Untick this box if the paper itself should stay with you:</p>
-    <label class="gx-check"><input type="checkbox" id="keep-agree" checked> <span id="keep-text"></span></label>
-    <ul class="gx-keep-list" id="keep-list" hidden></ul>
-    <p class="gx-subtle" id="keep-missing"></p>
-    <p class="gx-subtle" id="keep-note" role="status"></p>
-    <p class="gx-subtle">Optional: your contribution is the same either way. Ask for a copy to be deleted by an issue on
-      <a href="https://github.com/trace-ai-org/scale/issues" target="_blank" rel="noopener">the repository</a>.</p>
-    <menu><button class="gx-btn" value="cancel">Cancel</button><button type="button" class="gx-btn gx-btn-primary" id="keep-go">Continue to GitHub</button></menu>
   </form>
 </dialog>
 <dialog class="gx-dialog gx-board" id="board-dialog">

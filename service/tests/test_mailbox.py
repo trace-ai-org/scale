@@ -1,4 +1,4 @@
-"""Private copies of papers: the mailbox (service/source-mailbox/worker.js) and the explorer's question (site/privatecopy.js)
+"""Private copies of papers: the mailbox (service/source-mailbox/worker.js) and what the explorer sends to it (site/sendfacts.js)
 under Node with GitHub, Crossref and the bucket stood in for, and the collector (scaleweb/mailbox.py) offline."""
 
 import csv
@@ -87,14 +87,17 @@ console.log(JSON.stringify(out));
 
 PAGE = r"""
 const A = await import(process.argv[2]);
-const DOI = "10.1234/open.1", record = (u, start = [2020]) => JSON.stringify({ message: { author: [{ given: "Marie", family: "Curie" }], license: [{ URL: u, "content-version": "vor", start: { "date-parts": [start] } }] } });
-const doc = { nodes: [{ id: "x:source/a", label: "Source", props: { title: "Copper as the active phase of methanol synthesis", doi: DOI, year: 2020, kind: "article", text_sha256: "ab" } },
-  { id: "x:source/b", label: "Source", props: { name: "a table", kind: "dataset" } }, { id: "x:c", label: "Catalyst", props: {} }] };
-const [p] = A.papersOf(doc, { [DOI]: record("https://creativecommons.org/licenses/by/4.0/") });
-console.log(JSON.stringify({ n: A.papersOf(doc).length, p, closed: A.papersOf(doc, { [DOI]: record("https://publisher.example/tdm") })[0].open,
-  embargoed: A.papersOf(doc, { [DOI]: record("https://creativecommons.org/licenses/by/4.0/", [2999]) })[0].open,
-  is: [A.isPaper(p, "ab", ""), A.isPaper(p, "cd", "[page 1]\nhttps://doi.org/10.1234/OPEN.1 "), A.isPaper(p, "cd", "Copper as the ac-\ntive phase of methanol synthesis"),
-    A.isPaper(p, "cd", "10.1234/open.12"), A.isPaper(p, "cd", "another paper"), A.isPaper(p, "cd", "[page 1]\nother\n[page 4]\n10.1234/open.1")] }));
+const rec = { format: "scale-fact-record/0", source: { doi: "10.1234/Open.1", slug: "a" }, title: "Copper", facts: [{ id: "f1" }] };
+const crossref = JSON.stringify({ message: { author: [{ given: "Marie", family: "Curie" }], issued: { "date-parts": [[2020, 1]] }, "container-title": ["J. Catal."] } });
+let sent = null, says = { accepts: "open", facts: true }, status = 201;
+globalThis.fetch = async (url, o) => { if (!o?.method) return Response.json(says); sent = { url, o }; return Response.json(status === 201 ? {} : { error: "sign in first" }, { status }); };
+const out = { takes: await A.takesFacts("https://m.example") };
+says = { accepts: "any" }; out.old = await A.takesFacts("https://m.example"); out.none = await A.takesFacts("");
+out.about = A.aboutOf(rec, crossref, "0.8.7"); out.bare = A.aboutOf(rec, "not json");
+await A.sendFacts("https://m.example", rec, out.about, "tok");
+out.sent = { url: sent.url, auth: sent.o.headers.Authorization, fields: [...sent.o.body.keys()], record: JSON.parse(sent.o.body.get("record")), meta: JSON.parse(sent.o.body.get("meta")) };
+status = 401; out.refused = await A.sendFacts("https://m.example", rec, out.about, "bad").catch((e) => e.message);
+console.log(JSON.stringify(out));
 """
 
 
@@ -131,22 +134,22 @@ def test_the_mailbox_takes_facts_of_any_paper_and_pictures_only_of_an_open_one(t
 
 
 @node
-def test_the_page_offers_a_copy_of_open_papers_only_and_knows_the_paper_by_its_first_pages(tmp_path):
-    shutil.copy(REPO / "site/privatecopy.js", tmp_path / "privatecopy.mjs")
-    out = _node(tmp_path, PAGE, tmp_path / "privatecopy.mjs")
-    assert out["n"] == 1 and out["p"]["open"] and not out["closed"] and not out["embargoed"]
-    assert out["p"]["authors"] == ["Marie Curie"] and out["p"]["year"] == 2020 and out["p"]["doi"] == DOI
-    assert out["is"] == [True, True, True, False, False, False]
+def test_the_page_sends_the_facts_and_what_identifies_the_paper_and_nothing_else(tmp_path):
+    shutil.copy(REPO / "site/sendfacts.js", tmp_path / "sendfacts.mjs")
+    out = _node(tmp_path, PAGE, tmp_path / "sendfacts.mjs")
+    assert out["takes"] and not out["old"] and not out["none"]                 # a mailbox that knows no facts is offered none
+    assert out["sent"]["url"] == "https://m.example/facts" and out["sent"]["auth"] == "Bearer tok" and out["sent"]["fields"] == ["record", "meta"]
+    assert out["sent"]["record"]["facts"] == [{"id": "f1"}] and out["sent"]["meta"]["agreed"] is True and "not sent" in out["sent"]["meta"]["agreed_to"]
+    assert out["about"]["doi"] == DOI and out["about"]["authors"] == ["Marie Curie"] and out["about"]["year"] == 2020 and out["about"]["venue"] == "J. Catal."
+    assert out["bare"]["authors"] == [] and out["refused"] == "sign in first"
 
 
-def test_the_page_names_one_https_mailbox_and_its_box_is_plain_and_easy_to_untick():
+def test_the_page_names_one_https_mailbox_and_never_sends_a_paper():
     urls = re.findall(r'^window\.SCALE_MAILBOX_URL = "(.*)";$', (REPO / "site/config.js").read_text(), re.M)
     assert len(urls) == 1 and re.fullmatch(r"https://[a-z0-9.-]+", urls[0])
-    page = (REPO / "site/index.html").read_text()
-    # ticked, plainly said and easy to untick; a missing PDF never holds the contribution up
-    copy = (REPO / "site/privatecopy.js").read_text()
-    assert 'id="keep-agree" checked>' in page and "Untick this box" in page and '$("keep-go").disabled' not in copy
-    assert 'if ($("keep-agree").checked) chosen =' in copy and "ticked by default" in copy
+    pages = {p.name: p.read_text() for p in (REPO / "site").glob("*") if p.suffix in (".js", ".html")}
+    assert not any("/papers`" in t or "/papers\"" in t or "keep-agree" in t for t in pages.values())
+    assert "does not collect original papers" in pages["index.html"]
 
 
 def waiting(title=TITLE, doi=DOI, text=None, login="ada", pdf=b"%PDF-1.7 a paper"):

@@ -1399,8 +1399,7 @@ def test_a_public_private_graph_is_contributed_signed_in_one_file_per_source():
     worker = (REPO / "site/worker.js").read_text()
     add = (REPO / "site/addsource.js").read_text()
     contribute = js[js.index("async function contribute(only = null)"):js.index("async function contribute(only = null)") + 2400]
-    assert "labOf(B.entry)" in contribute and "contributeAsking(B)" in contribute and "!GH_LOGIN" in contribute
-    assert "if (!copies || nothingToAsk === B.entry.id) return contributeSignedIn(B);" in js   # no mailbox: straight on
+    assert "labOf(B.entry)" in contribute and "contributeSignedIn(B)" in contribute and "!GH_LOGIN" in contribute
     assert contribute.index("graphLevels()") < contribute.index("labOf(B.entry)")       # public only, checked first
     assert 'L.prUrl || !GH_LOGIN ? ""' in js
     # every source's file in one commit (trees of a few megabytes built one on another, then the commit and the
