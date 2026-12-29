@@ -129,7 +129,7 @@ def _one_page(data: bytes) -> bool:
 
 def fact_record(raw: bytes) -> dict:
     """The record in ``raw``, or a ValueError for anything ``scale.factrecord`` would not have written: it comes from
-    whoever signed in, and what is not a short fact (a run of a paper's text, a structure without end) is not kept."""
+    whoever signed in, and a text longer than a fact's, wherever it stands, or a structure without end is not kept."""
     if len(raw) > MAX_RECORD:
         raise ValueError("the record is too large")
     try:
@@ -141,12 +141,22 @@ def fact_record(raw: bytes) -> dict:
     def short(x, most=MAX_FIELD) -> bool:
         return x is None or isinstance(x, (bool, int, float)) or isinstance(x, str) and len(x) <= most
 
-    def pairs(x) -> bool:
-        return isinstance(x, list) and all(isinstance(p, list) and len(p) == 2 and all(isinstance(v, (int, float)) for v in p) for p in x)
+    def pairs(x) -> bool:                                 # an axis of categories has words where another has numbers
+        return isinstance(x, list) and all(isinstance(p, list) and len(p) == 2 and all(short(v, 200) for v in p) for p in x)
+
+    def bounded(x) -> bool:
+        todo = [x]
+        while todo:
+            v = todo.pop()
+            if isinstance(v, str) and len(v) > MAX_FIELD:
+                return False
+            todo += [*v, *v.values()] if isinstance(v, dict) else v if isinstance(v, list) else []
+        return True
 
     def fact(f) -> bool:
         return (isinstance(f, dict) and {"type", "cited", "subject", "statement", "value", "unit", "context", "sentences"} <= set(f)
-                and all(isinstance(f[k], str) for k in ("type", "subject", "statement"))
+                and all(isinstance(f[k], str) for k in ("type", "statement"))
+                and (isinstance(f["subject"], str) or isinstance(f["subject"], list) and len(f["subject"]) <= 50 and all(isinstance(s, str) for s in f["subject"]))
                 and isinstance(f["sentences"], list) and len(f["sentences"]) <= 200 and all(isinstance(s, str) and len(s) <= 40 for s in f["sentences"])
                 and all(short(f.get(k), 400) for k in ("unit", "x_unit")) and all(short(f.get(k), 100) for k in ("figure", "table", "picture"))
                 and ("points" not in f or pairs(f["points"]) and {"x", "x_unit"} <= set(f))
@@ -154,7 +164,7 @@ def fact_record(raw: bytes) -> dict:
     if not (isinstance(rec, dict) and str(rec.get("format")).startswith("scale-fact-record/") and isinstance(rec.get("source"), dict)
             and all(short(v) for v in rec["source"].values()) and short(rec.get("title")) and isinstance(rec.get("names"), list)
             and all(isinstance(n, str) and len(n) <= MAX_FIELD for n in rec["names"]) and isinstance(rec.get("facts"), list) and rec["facts"]
-            and all(map(fact, rec["facts"])) and sum(len(f.get("points") or ()) for f in rec["facts"]) <= MAX_POINTS
+            and bounded(rec) and all(map(fact, rec["facts"])) and sum(len(f.get("points") or ()) for f in rec["facts"]) <= MAX_POINTS
             and isinstance(rec.get("figures") or {}, dict) and isinstance((rec.get("figures") or {}).get("kept") or [], list)
             and all(isinstance(k, dict) and {"file", "sha256"} <= set(k) for k in (rec.get("figures") or {}).get("kept") or [])):
         raise ValueError("not a fact record")
@@ -179,7 +189,14 @@ def take_facts(ask: Ask, item: str, archive: Archive) -> dict:
     about = {k: meta.get(k) for k in ("year", "authors", "venue", "source_id", "agreed_to", "agreed_at")}
     doi, own = plain_doi(meta.get("doi")), plain_doi(rec["source"].get("doi"))
     title = _letters(str(meta.get("title") or ""))
-    same = doi == own if doi and own else len(title) >= 20 and title == _letters(str(rec.get("title") or ""))
+    theirs = _letters(str(rec.get("title") or ""))
+    if doi and own:
+        same = doi == own
+    elif doi or own:                                      # one names a DOI the other does not know: the titles have to say
+        same = len(title) >= 20 and title == theirs
+    else:                                                 # a source without a DOI: filed, as long as nothing contradicts it
+        same = not (title and theirs) or title == theirs
+        about["identified"] = bool(title or theirs)
     good, not_one = {}, []
     for n in meta.get("pictures") or []:
         if not (isinstance(n, str) and n in listed):
@@ -207,7 +224,8 @@ def take_facts(ask: Ask, item: str, archive: Archive) -> dict:
     slug = re.sub(r"[^A-Za-z0-9._-]+", "-", str(meta.get("slug") or "source")).strip(".-") or "source"
     licence = str(meta.get("licence") or "")
     entry = {"class": rights.reusable_class(licence) or "in_copyright", "licence": licence or "not verified",
-             "basis": "the licence Crossref records with the DOI" if licence else "no open licence found at Crossref"}
+             "basis": "the licence Crossref records with the DOI" if licence else ("Crossref did not answer when it was sent; the licence is to be looked up"
+                                                                                         if meta.get("licence_checked") is False else "no open licence found at Crossref")}
     with tempfile.TemporaryDirectory(dir=archive.root) as tmp:
         t = Path(tmp)
         (t / f"{slug}.txt").write_text(factrecord.as_text(rec), encoding="utf-8")
