@@ -1633,8 +1633,8 @@ class Recorder:
                                 "reported_missing": [x["statement"] for x in reported],
                                 "running_heads": sum(map(len, heads.values()))},
                "figures": self.kept,                      # the original pictures, kept in work/facts/figures
-               "complete": not self.failed and (self.figures or not self.inv["figures"]),   # False: a call failed twice
-               # or the figures were not opened, so a part is missing; keep the paper
+               "complete": not self.failed and (self.figures or not self.inv["figures"]) and all(t["rows"] for t in self.inv["tables"].values()),
+               # False: a call failed twice, the figures were not opened or a table was not read, so a part is missing; keep the paper
                "set_aside": {**{s: why[s]["statement"] for s in aside},
                              **{s: f"{', '.join(lost[s])}: {why[s]['statement']}" for s in self.explained if s in lost}},
                "counts": {"sentences": len(self.body), "reference_sentences": len(self.inv["references"]),

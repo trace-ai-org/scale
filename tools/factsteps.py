@@ -29,6 +29,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from . import curate, sourcetext
+from .curate_lines import CutAnswer
 from .factrecord import Recorder, read_tables
 from .util import ScaleError
 
@@ -99,9 +100,11 @@ class Steps:
             a = self.answers.get(f"{key}-{n}")
             if a is None:
                 raise Due([{"id": f"{key}-{n}", "role": role, "system": system, "user": user, **({"image": image} if image else {})}])
-            call.last.usage = a.get("usage")
+            tried = [self.answers.get(f"{key}-{k}", {}).get("usage") or {} for k in range(1, n + 1)]
+            call.last.usage = {**(a.get("usage") or {}), **{k: sum(u.get(k) or 0 for u in tried) for k in (
+                "prompt", "cached", "cache_written", "completion") if any(k in u for u in tried)}} or None    # every try is paid for
             if a.get("error"):
-                raise RuntimeError(a["error"])
+                raise CutAnswer(a["error"], a["partial"]) if a.get("partial") else RuntimeError(a["error"])
             if not (a.get("text") or "").strip():
                 raise RuntimeError("the model gave no text")
             return a["text"]
@@ -137,14 +140,18 @@ class Steps:
             raise Due(due)
         m = json.loads(listed.read_text(encoding="utf-8"))
         for t in m.get("tables") or []:
-            if t["key"] in grids and not t.get("segments"):
-                t["segments"] = grids[t["key"]]
+            if t["key"] not in grids:
+                continue
+            read = {s.get("page") for s in t.get("segments") or []}
+            more = [s for s in grids[t["key"]] if s.get("page") not in read]      # all of it, or its further pages
+            if more:
+                t["segments"] = [*(t.get("segments") or []), *more]
                 self.short.append(t["key"])
         listed.write_text(json.dumps(m, indent=1, ensure_ascii=False), encoding="utf-8")
 
     def step(self, answers: dict | None = None) -> dict:
         """``{"ask": [{"id", "label", "role", "system", "user"}]}``, or ``{"record": ...}`` when nothing is due. An
-        answer is ``{"text", "usage"}`` or ``{"error"}``. ``role``: ``write``, ``check`` (another model does better), or
+        answer is ``{"text", "usage"}`` or ``{"error", "usage"}``, with ``partial`` when it was cut. ``role``: ``write``, ``check`` (another model does better), or
         ``look``, whose call has an ``image`` too (a PNG in base64)."""
         self.answers.update(answers or {})
         self.tries.clear()
@@ -161,11 +168,12 @@ class Steps:
         except Due as d:
             return {"ask": d.calls}
         if self.short:
-            rec["not_captured"]["tables_and_figures"] += [f"{k}: rows may be missing (its page image could not be read)" for k in self.short]
+            rec["not_captured"]["tables_and_figures"] += [f"{k}: rows may be missing (not all of it was read from the page image)" for k in self.short]
             rec["complete"] = False
         if self.unread:
             rec["not_captured"]["pages_without_text"] = list(self.unread)
             rec["complete"] = False
+        rec["not_captured"]["supporting_files"] = "none was given to this run"
         return {"record": rec}
 
 

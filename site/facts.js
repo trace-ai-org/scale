@@ -6,19 +6,23 @@ const WAITS = [4, 15, 45];                                // seconds before a ca
 const STEP = { tables: "Reading tables from the page image", names: "Listing the names used", facts: "Writing facts", layout: "Reading the tables", gaps: "Filling the gaps", thin: "Adding details left out",
   check: "Checking the facts against the text", missing: "Adding what the check found", fixes: "Correcting", reword: "Rewording copied phrases" };
 const stepName = (label) => STEP[String(label).replace(/\d.*$/, "")] || "Working";
-export const mayRetry = (e) => e.status === 429 || e.status >= 500 || e instanceof TypeError;   // busy, or the network
+// Busy, or the network; an error inside a reply that began well (status 200) is the provider's too. A provider that was
+// never reached is not waited for: that is said at once (`begun`: a call of this run was answered).
+export const mayRetry = (e, begun = true) => e.status === 429 || e.status >= 500 || e.status === 200 || e instanceof TypeError || (!!e.unreachable && begun);
 
 // Makes the calls, AT_ONCE together, each kept in `got` as it comes, so that a run that stops can go on without asking
 // again. A refusal that asking again would not change (the key, the credit) ends it.
-export async function answerAll(due, got, call, { stopped = () => false, done = () => {}, wait = (s) => new Promise((r) => setTimeout(r, s * 1000)) } = {}) {
+export async function answerAll(due, got, call, { stopped = () => false, done = () => {}, wait = null, begun = () => Object.keys(got).length > 0 } = {}) {
   const left = due.filter((q) => !(q.id in got));
   let failed = null;
+  wait ||= async (s) => { for (let i = 0; i < s && !failed && !stopped(); i++) await new Promise((r) => setTimeout(r, 1000)); };   // Stop ends it
   const one = async () => {
     for (let q; !failed && !stopped() && (q = left.shift());) {
       for (let n = 0; ; n++) {
         try { got[q.id] = await call(q); done(); break; } catch (e) {
-          if (!mayRetry(e) || n >= WAITS.length || stopped()) { failed ||= e; break; }
+          if (!mayRetry(e, begun()) || n >= WAITS.length || stopped()) { failed ||= e; break; }
           await wait(WAITS[n]);
+          if (failed || stopped()) break;
         }
       }
     }
@@ -47,23 +51,30 @@ function rpc(msg, transfer = []) {
 
 // One run: go() makes the record, or throws; when begun() it can be called again and goes on from the answers it has.
 export function makeFacts({ file, name, doi, crossref, version, call, say }) {
-  let due = null, got = {}, calls = 0, halt = false;
+  let due = null, got = {}, calls = 0, halt = false, live = null;
+  const all = {};                                          // every answer of this run: a worker that died is begun again from them
+  async function open() {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const slug = name.replace(/\.pdf$/i, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "source";
+    const first = await rpc({ op: "start", bytes, name: `${slug}.pdf`, doi, crossref, version }, [bytes.buffer]);
+    live = worker;
+    return Object.keys(all).length ? rpc({ op: "step", answers: all }) : first;
+  }
   drop("another paper was started");
   return {
     begun: () => !!due,
     stop: () => { halt = true; },
     async go() {
       halt = false;
-      if (!due) {
+      if (!due || worker !== live) {
         say("Preparing SCALE's reader in this browser (the first time, up to a minute)");
-        const bytes = new Uint8Array(await file.arrayBuffer());
-        const slug = name.replace(/\.pdf$/i, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "source";
-        due = (await rpc({ op: "start", bytes, name: `${slug}.pdf`, doi, crossref, version }, [bytes.buffer]));
+        due = await open();
       }
       while (due.ask) {
         const show = () => { const n = due.ask.filter((q) => q.id in got).length; if (!halt) say(`${stepName(due.ask[0].label)}: ${n} of ${due.ask.length} · ${calls} model calls so far`); };
         show();
-        await answerAll(due.ask, got, call, { stopped: () => halt, done: () => { calls += 1; show(); } });
+        await answerAll(due.ask, got, call, { stopped: () => halt, begun: () => calls > 0, done: () => { calls += 1; show(); } });
+        Object.assign(all, got);
         due = await rpc({ op: "step", answers: got });
         got = {};
       }
@@ -90,6 +101,7 @@ export function factsView(el, rec, { esc, save }) {
     <div class="gx-done-stats">${tile(c.facts, "facts")}${tile(c.numbers, "numbers in the text")}${tile(c.numbers_not_captured, "numbers not captured")}${tile(c.table_facts, "from tables")}</div>
     ${rec.failed_calls?.length ? `<p class="gx-card-warn">${rec.failed_calls.length} model ${rec.failed_calls.length === 1 ? "call" : "calls"} failed, so a part of the paper may be missing.</p>` : ""}
     ${figs.length || scans.length ? `<p class="gx-card-warn">Not read: ${esc([figs.length ? figs.join(", ") : "", scans.length ? `pages without a text layer (${scans.join(", ")})` : ""].filter(Boolean).join("; "))}. These facts do not replace the paper.</p>` : ""}
+    ${no.supporting_files ? '<p class="gx-subtle">Its supporting files, if it has any, were not read.</p>' : ""}
     <label class="gx-facts-find">Find <input type="search" id="facts-find" placeholder="a sample, a property, a value"></label>
     <div class="gx-facts-list"><table><thead><tr><th>Page</th><th>About</th><th>Fact</th><th>Value</th><th>Conditions</th></tr></thead><tbody id="facts-rows"></tbody></table></div>
     <p class="gx-subtle" id="facts-shown"></p>
