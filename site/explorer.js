@@ -812,7 +812,9 @@ const FACT_MODELS = { write: "claude-haiku-5-5", look: "claude-sonnet-5-6", chec
 async function factCall(provider, q) {
   if (q.role !== "look") return factAsk(provider, q);
   try { return await factAsk(provider, q); } catch (e) {   // a model that reads no images: the table is listed as not read
-    if (![400, 404, 413, 415, 422].includes(e.status) || !/image|vision|visual|multi-?modal/i.test(e.message)) throw e;   // the account, the key, the model name: asked again when put right
+    const picture = /image|vision|visual|multi-?modal|must be a string|too (?:long|large)|context/i.test(e.message);
+    const account = /api.?key|credit|billing|quota|balance|permission|model.{0,40}(?:not (?:found|exist)|does not exist)/i.test(e.message);
+    if (account || !e.changeModel && !([400, 404, 413, 415, 422].includes(e.status) && picture)) throw e;   // the key or the model's name: asked again when put right
     return { error: e.message };
   }
 }

@@ -233,12 +233,13 @@ def test_a_cut_answer_keeps_its_whole_lines_and_every_try_is_counted(folder):  #
     assert next(c for c in rec["calls"] if c["label"] == "names")["completion"] == 10
 
 
-def test_stop_ends_a_wait_and_a_dead_worker_is_begun_again_from_the_answers():
+@pytest.mark.parametrize("how", ["error", "answer"])            # the worker dies, or Python in it does
+def test_stop_ends_a_wait_and_a_dead_worker_is_begun_again_from_the_answers(how):
     node = shutil.which("node")
     if not node:
         pytest.skip("node is not installed")
     script = f"""import {{ answerAll, makeFacts, mayRetry }} from {json.dumps(FACTS_JS.as_uri())};
-const out = {{}}; let calls = 0, halt = false;
+const out = {{}}, HOW = {json.dumps(how)}; let calls = 0, halt = false;
 const busy = async () => {{ calls++; setTimeout(() => (halt = true), 20); throw Object.assign(new Error("busy"), {{ status: 429 }}); }};
 const t = Date.now();
 await answerAll([{{ id: "a" }}], {{}}, busy, {{ stopped: () => halt }}).catch((e) => (out.stop = e.message));
@@ -249,7 +250,8 @@ globalThis.Worker = class {{ constructor() {{ born++; this.have = null; }} termi
   postMessage(m) {{ setTimeout(() => {{
     if (m.op === "start") {{ this.have = {{}}; return this.onmessage({{ data: {{ id: m.id, ok: true, result: {{ ask: [{{ id: "a", label: "names" }}] }} }} }}); }}
     Object.assign(this.have, m.answers);
-    if (die && this.have.b) {{ die = false; return this.onerror({{ preventDefault() {{}}, message: "out of memory" }}); }}
+    if (die && this.have.b) {{ die = false; return HOW === "error" ? this.onerror({{ preventDefault() {{}}, message: "out of memory" }})
+      : this.onmessage({{ data: {{ id: m.id, ok: false, error: "out of memory" }} }}); }}
     const next = !this.have.a ? "a" : !this.have.b ? "b" : null;
     this.onmessage({{ data: {{ id: m.id, ok: true, result: next ? {{ ask: [{{ id: next, label: "facts1" }}] }} : {{ record: {{ ok: true }} }} }} }}); }}, 1); }} }};
 const paid = [];
@@ -262,3 +264,19 @@ console.log(JSON.stringify(out));"""
     r = json.loads(run.stdout.strip().splitlines()[-1])
     assert r["stop"].startswith("Stopped") and r["calls"] == 1 and r["secs"] < 3 and r["retry"] == [False, True, False]
     assert "out of memory" in r["died"] and r["begun"] and r["record"] == {"ok": True} and r["paid"] == ["a", "b"] and r["born"] == 2
+
+
+@pytest.mark.parametrize("status, message, change, unread", [
+    (400, "content must be a string", False, True), (400, "this model does not support images", False, True), (None, "maximum context length", True, True),
+    (400, "Your credit balance is too low to access the API", False, False), (404, "The model `x` does not exist", False, False), (401, "invalid x-api-key", False, False)])
+def test_a_refused_picture_is_an_unread_table_and_an_account_error_stops(status, message, change, unread):
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    js = (FACTS_JS.parent / "explorer.js").read_text(encoding="utf-8")
+    code = js[js.index("async function factCall("):js.index("async function factAsk(")]
+    script = f"""const factAsk = async () => {{ throw Object.assign(new Error({json.dumps(message)}), {{ status: {json.dumps(status)}, changeModel: {json.dumps(change)} }}); }};
+{code}
+console.log(await factCall("openai", {{ role: "look" }}).then((a) => !!a.error, () => false));"""
+    run = subprocess.run([node, "--input-type=module", "-e", script], capture_output=True, text=True, timeout=60)
+    assert run.returncode == 0 and run.stdout.strip() == json.dumps(unread), run.stderr
