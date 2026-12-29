@@ -1,0 +1,978 @@
+"""A graph from a fact record in a few calls: the model says which record each fact belongs to, code writes the values.
+
+    python -m scale.factgraph <record folder> --out <graph folder> --model <id> [--base-url ... --key-env VAR]
+
+A fact record (:mod:`scale.factrecord`) already holds every value with its unit, its context and its place, checked
+against the source. Curating it by lines (:mod:`scale.curate_lines`) writes all of that out again, looks for numbers
+left out and checks each value a second time. Here the model answers two questions only:
+
+1. **Records** (one call): the records of the source, their properties in words, their links and its claims. A claim is
+   ``CLAIM <fact> <record> ...``: the claim fact and the records that support it.
+2. **Assignment** (one call per :data:`PART` facts, and one for what it left out): a line per group of facts::
+
+       12,15 test/cu-300 faradaic_efficiency - species/c2h4
+       13-14 test/cu-300 conditions temperature
+       fig2b:s1 test/cu-300 result_values partial_current_density species/co
+       tab1:1..4:3 test/cu-300 result_values conversion species/co2
+       12 test/cu-300 electrode_potential - = -0.9 V vs RHE
+
+   the facts by number (or series, or table cells: rows and column), the record, its property, the key or quantity kind,
+   the species or material it is about, and which number, of a fact that prints several.
+
+Code turns that into the lines :mod:`scale.lines` compiles: number, unit and evidence come from the fact, a Variable is
+made per quantity, a quantity kind the unit does not fit is left off, a species nothing declares is not referred to, and
+a per-product quantity without its product says so. Lines that do not compile go back once for the records (they carry
+the others); an assignment that does not compile is dropped and listed in ``work/lines/summary.json``, as is every
+fact with a number that no record took.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+from . import curate, factrecord
+from .build import Builder
+from .factplace import UNLIKE, Homes, a_condition, at_quantity, other_quantity, printed_beside, printed_label, relative, words
+from .lines import expand, split_top
+from .sentences import numbers
+from .curate_lines import (CARD_LABELS, WHOSE, CallFailed, Model, Run, chat_client, compile_lines, kinds_card,
+                           missing_required, rules, schema_card)
+
+CLAIM_KINDS = ("conclusion", "generalization", "law", "mechanism", "comparison", "causal", "structure_property", "data_quality", "finding")
+KINDS = {"ChemicalSpecies": "species", "CatalyticTest": "test", "Characterization": "char", "Preparation": "prep",
+         "Computation": "calc"}
+LABELS = re.compile(r"\b(?:refs?|references?|tables?|figs?|figures?|schemes?|entr(?:y|ies)|eqs?|section|page|pp?)\b\.?\s*\(?[A-Z]?\d+[a-z]?(?:\s*(?:[,–-]|and|to)\s*[A-Z]?\d+[a-z]?)*|\b(?:19|20)\d\d\b", re.I)
+PART = 70                  # facts, series and table columns assigned in one call
+REVIEWED = 90                                            # values in one review call
+GENERAL = ("fraction", "ratio", "time", "length", "temperature", "pressure", "mass", "volume", "concentration", "electric_potential",
+           "electric_current", "current_density", "electric_charge", "electronic_energy", "reaction_energy", "power", "frequency",
+           "wavenumber", "area", "density", "velocity", "flow_rate", "molar_mass", "specific_surface_area", "electric_resistance",
+           "area_specific_resistance", "capacitance", "viscosity", "production_rate")    # the kind of a quantity by its unit alone
+
+RECORDS = """Write the records of this source from its facts: every species, material, catalyst, sample, preparation,
+characterization, test, computation and electrolyte or reactor the facts are about, and nothing the facts do not say.
+
+- One line per record: `<kind>/<name> <Label> @<fact> | name="..."; <properties in words the schema has>`. Give the
+  properties its label requires. Short names; `{a,b}` for records that differ in one word.
+- **No numbers**: no `.property = value` line, no SERIES or TABLE line, no Variable. The next step attaches every number.
+- One test per sample and set of conditions that the facts report results for; one characterization per sample and
+  technique; one computation per system and method. A species for each product, reactant and adsorbate with a value.
+- Links right under the record: `> TYPE <target> @<fact>`, the ones the schema gives between these records (the test and
+  its sample, the sample and its catalyst and preparation, the characterization and its sample).
+- Then the claims of this work, one line each, at most 30, the main ones when there are more: `CLAIM <claim fact> <finding, mechanism, comparison, causal,
+  structure_property or conclusion> <supporting record> <supporting record>`. Never write a
+  claim's text again; leave out a claim of a cited work.
+- No comments, no headings."""
+
+ASSIGN = """Say which record each fact below belongs to. Code copies the numbers, so write no number and no unit (but see below). Go
+through the series, the tables and then the facts in their order, one line each:
+
+    <facts> <record> <property> <key> <about>
+
+    n,n,n-n test/a result_values faradaic_efficiency species/b
+    figX:s1 test/a result_values partial_current_density species/b
+    tabX:1..4:3 test/a result_values conversion species/b
+
+- <facts>: fact numbers with commas and ranges: neighbours with the same record, property, key and about share ONE line;
+  series (`fig2b:s1,fig2b:s2`); or cells of one table column by data rows and
+  column number (`tab1:1..4:3`).
+- <property>: a property the record's label has (listed below): its own where one fits (`temperature`,
+  `electrode_potential`, `faradaic_efficiency`), `conditions` for other settings, `result_values` for other results.
+  A series or a table column always goes to `result_values`.
+- <key>: in `result_values` the quantity kind from the list below, or a short name in snake_case when none is this quantity;
+  in `conditions` or `properties` a short name in snake_case; else `-`.
+- <about>: the `species/...` or `material/...` a per-product quantity is for; else leave it out.
+
+**Facts with several numbers, and conditions in a fact's context.** Such a line names its number: ` = <number> <unit>` as
+printed in that fact, one line per number:
+
+    31 test/au faradaic_efficiency - species/co = 52.7 %
+    31 test/au faradaic_efficiency - species/hcooh = 13.8 %
+    12 test/cu-300 electrode_potential - = -0.9 V vs RHE
+    12 test/cu-300 conditions electrolyte_concentration = 0.1 M
+
+Every test, characterization and computation gets each condition its facts' contexts print with a number (potential,
+current density, concentration, temperature, pressure, time, flow rate, loading) this way, ONCE per record, not per fact.
+
+Every fact with a number, every series and every table column of this work has one line; leave out only what is about
+none of the records. A result goes on the test, characterization or computation that gave it, never on a sample. No other text."""
+
+
+def _unit_apart(f: dict) -> dict:
+    """A fact whose value holds its unit ("up to 13 %") with the two apart."""
+    m = re.fullmatch(r"((?:[A-Za-z ]+|[~<>≥≤≈]+ ?)?[-−+]?\d[\d.,\u2009\u202f ]*(?:(?:–|-|to|\.\.|±) ?[-−+]?\d[\d.,]*)?) ?([%°A-Za-zµμΩ][^,;()]{0,24})", str(f["value"] or "").strip())
+    if m and not f["unit"] and _num(m.group(1))[1]:
+        return dict(f, value=m.group(1).strip(), unit=m.group(2).strip())
+    return f
+
+
+def _num(value: str) -> tuple[str, bool]:
+    """A fact's value as the lines write it, and whether it is a number."""
+    v = re.sub(r"\s+", " ", str(value)).strip().replace("−", "-").replace("≈", "~").replace("≥", ">=").replace("≤", "<=")
+    v = re.sub(r"(?<=\d)[, ](?=\d{3}\b)", "", v)
+    v = re.sub(r"^(?:up to|at most|less than or equal to) (?=\d)", "<=", v, flags=re.I)
+    v = re.sub(r"^(?:at least|more than|over) (?=\d)", ">", v, flags=re.I)
+    v = re.sub(r"^(?:about|around|approximately|ca\.?|~ ) ?(?=\d)", "~", v, flags=re.I)
+    v = re.sub(r"(\d(?:\.\d+)?) ?[×x] ?10\^?\{?([-+]?\d+)\}?", r"\1e\2", v)
+    n = r"[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?"
+    m = re.fullmatch(rf"({n}) ?(?:–|—|-|to|\.\.) ?({n})", v)
+    if m:
+        return f"{m.group(1)}..{m.group(2)}", True
+    m = re.fullmatch(rf"((?:~|>=|<=|>|<)?) ?({n})(?: ?(±) ?({n}))?", v)
+    if m:
+        return m.group(1) + m.group(2) + (f" ± {m.group(4)}" if m.group(3) else ""), True
+    return v, False
+
+
+def several(value) -> list[tuple[int, int]]:
+    """Where a value prints its numbers: more than one for "CH4 (47%), C2H4 (13%)", one for a range or a tolerance."""
+    text, out = str(value or "").replace("..", "– "), []
+    for a, z, xs in numbers(text):
+        if not xs:
+            continue
+        if out and re.fullmatch(r"\s*[%°A-Za-z]{0,2}\s*(?:\.\.\.?|–|—|-|−|to|±|\+/-)\s*", text[out[-1][1]:a]):
+            out[-1] = (out[-1][0], z)                    # the other end of a range, or a tolerance
+        else:
+            out.append((a, z))
+    return out
+
+
+def beside(value: str, names: list[str]) -> str | None:
+    """The number of a value printed with one of the names: "CO (48.3 %)" or "48.3 % CO"."""
+    at = several(value)
+    for name in names:
+        m = re.search(rf"(?<![A-Za-z0-9]){re.escape(name)}(?![A-Za-z0-9])", value, re.I) if name else None
+        if not m:
+            continue
+        after = next(((a, z) for a, z in at if 0 <= a - m.end() <= 4), None)
+        before = next(((a, z) for a, z in at if 0 <= m.start() - z <= 4), None)
+        got = (after or before) if value[m.end():m.end() + 2].strip(" =:")[:1] in ("(", "") or not before else before
+        if got:
+            unit = "%" if value[got[1]:got[1] + 2].strip().startswith("%") else ""
+            return f"{value[got[0]:got[1]].rstrip('% ').strip()} {unit}".strip()
+    return None
+
+
+REVIEW = """Values were moved from the facts of a paper onto the records of a graph. Each item below gives a fact and where one of its
+values was put: the record's label, name and links, then the quantity and value. Find the ones from which a reader of the graph would learn
+something false:
+
+- the record is of another sample, material, electrode, reactor, instrument, method or condition than the fact's;
+- the quantity's name is not what the number is (a volume called a conductivity, a combined efficiency given to one product, a scale bar or
+  an amount of ink given as a property of the sample, another work's value given as this one's).
+
+A record of the fact's own sample, of the group it belongs to, or of the whole series is right, and so is a more general name of the
+quantity. Most items are right: write nothing for those. For each false one, one line:
+
+`<item> -> <record id>` when a record of the list is the right one;
+`<item> -> new <name of the sample or thing, as the fact has it>` when the list has the kind of record but not of that sample;
+`<item> -> none` when no record fits;
+`<item> as <the quantity's right name>` when only the name is wrong.
+
+`none` alone when every item is right. No other word."""
+
+
+def unit_of(value: str, number: str, units: str | None, said: str | None) -> str | None:
+    """The unit of one number of a fact that states several units ("15% FeCo, 41 (600 °C)" in "wt%, nm"): the one printed
+    after it, else the only one no other number has. ``""`` when that leaves a choice; ``said`` when the fact has one unit."""
+    each = [u.strip() for u in re.split(r",\s+|;\s*|\s+and\s+", units or "") if u.strip()]
+    if len(each) < 2 or number not in value:
+        return said
+    short = {u: re.sub(r"^(?:wt|at|mol|vol)\.?\s*(?=%)", "", u) for u in each}
+    after = {}
+    for m in re.finditer(r"\d+(?:\.\d+)?", re.sub(r"\([^)]*\)", lambda g: " " * len(g.group()), value)):
+        rest = value[m.end():].lstrip()
+        after[m.group()] = next((u for u in each if rest.startswith((u, short[u]))), None)
+    if after.get(number):
+        return after[number]
+    if number not in after:                              # a number in brackets, such as the temperature of the cell's value
+        return said if said and said not in each else ""
+    free = [u for u in each if u not in after.values()]
+    return free[0] if len(free) == 1 else ""
+
+
+def as_rebuilt(facts: list[dict]) -> list[dict]:
+    """The facts with their table cells addressed as the rebuilt tables number them (:func:`factrecord.as_folder`): the
+    rows and columns that hold facts, from 1. A record's own numbers are the source's, where a column that names the
+    samples, or a row without a fact, counts too."""
+    rows: dict[str, set] = {}
+    cols: dict[str, set] = {}
+    for f in facts:
+        if "table" in f:
+            key, i, j = f["table"].rsplit(":", 2)
+            rows.setdefault(key, set()).add(int(i))
+            cols.setdefault(key, set()).add(int(j))
+    row = {k: {i: n for n, i in enumerate(sorted(v), 1)} for k, v in rows.items()}
+    col = {k: {j: n for n, j in enumerate(sorted(v), 1)} for k, v in cols.items()}
+
+    def moved(f: dict) -> dict:
+        key, i, j = f["table"].rsplit(":", 2)
+        return {**f, "table": f"{key}:{row[key][int(i)]}:{col[key][int(j)]}"}
+    return [moved(f) if "table" in f else f for f in facts]
+
+
+class Short(Run):
+    """The records and the assignment of a fact record's facts (module docstring)."""
+
+    def __init__(self, folder: Path, rec: dict, model: Model, repo: Path | None = None, workers: int = 4,
+                 placer: Model | None = None):
+        super().__init__(folder, model, repo, workers, fix_rounds=1, more_parts=0)
+        self.rec = rec
+        self.placer = placer or model                    # the assignment: many short lines, little to think about
+        self.b0 = Builder(self.folder, self.repo)
+        self.ids = self.sentence_ids()               # by the text, which prints the record's own cell addresses
+        self.rec = rec = {**rec, "facts": as_rebuilt(rec["facts"])}
+        self.series = {f["figure"]: f for f in rec["facts"] if "figure" in f}
+        spec = self.b0.spec
+        self.system = ("You turn the facts recorded from one scientific source into the records of a knowledge graph. "
+                       "Write only lines, in one fenced block; never invent anything.\n\n" + WHOSE + "\n\n" + rules(self.repo)
+                       + "\n\n# Schema\n\n" + schema_card(spec, [x for x in CARD_LABELS if x not in ("Variable", "Hypothesis")]))
+        self.context = "# The facts\n\n" + self.facts_text(lambda f: True) + "\n\n" + self.plotted()
+
+    reviewer: Model | None = None                        # the model that reviews the placements (default: the graph's)
+    told: dict[tuple, str] = {}                          # what the review said, set by :meth:`review`
+
+    def sentence_ids(self) -> dict[str, dict]:
+        """Each sentence of the record's text that states a fact: {sentence id: fact}; a fact of several sentences has
+        the one that prints its value."""
+        ix = self.b0.tools.index()
+        squash = lambda s: re.sub(r"\W+", "", s)
+        told = [f for f in self.rec["facts"] if "figure" not in f and ("table" not in f or factrecord.worded(f))]
+        alone = [squash(factrecord.as_text(dict(self.rec, names=[], title="", facts=[f]), drawn=False).split("source.", 1)[1])
+                 for f in told]
+        out: dict[str, dict] = {}
+        at, best = 0, {}
+        for page in ix.order:
+            for sid in ix.ids(page):
+                raw = ix.get(sid)
+                text = squash(raw)
+                k = next((k for k in range(at, min(at + 40, len(told))) if text and text in alone[k]), None)
+                if k is None:
+                    continue
+                at = k
+                value = squash(str(told[k]["value"] or ""))
+                if k not in best or (value and value not in squash(ix.get(best[k])) and value in text):
+                    best[k] = sid
+        for k, sid in best.items():
+            out[sid] = _unit_apart(told[k])
+        return out
+
+    def facts_text(self, keep) -> str:
+        """One line per fact: id, type (* a cited work's), subject | statement | value | context."""
+        out = ["Name: " + re.sub(r"\s*\|\s*[S\d., -]*$", "", n) for n in self.rec["names"]]
+        for sid, f in self.ids.items():
+            if keep(f):
+                out.append(f"{sid} {f['type'][:1].upper()}{'*' if f['cited'] else ''} "
+                           + self.line_of(sid))
+        return "\n".join(out)
+
+    def line_of(self, sid: str) -> str:
+        f = self.ids[sid]
+        return " | ".join(x for x in (f["subject"], f["statement"], f"{f['value'] or ''} {f['unit'] or ''}".strip(), f["context"]) if x)
+
+    def plotted(self) -> str:
+        """The series and tables, without their points and cells."""
+        out = ["# Plotted series (id, subject | quantity (unit) against x | context | values)"]
+        for key, f in self.series.items():
+            ys = [y for _, y in f["points"] if isinstance(y, (int, float))]
+            out.append(f"{key} {f['subject']} | {f['statement']} ({f['unit'] or '1'}) against {f['x']} ({f['x_unit'] or '1'})"
+                       + (f" | {f['context']}" if f["context"] else "") + (f" | {len(ys)}: {min(ys):g}..{max(ys):g}" if ys else ""))
+        out.append("\n# Tables (data rows from 1; columns by number)")
+        for t in (json.loads((self.folder / "work" / "doc_map.json").read_text(encoding="utf-8")) or {}).get("tables") or []:
+            rows = [r.split("\t") for s in t["segments"] for r in (self.folder / s["tsv"]).read_text(encoding="utf-8").splitlines()]
+            out.append(f"{t['key']}: " + " | ".join(f"[{j}] {h}" for j, h in enumerate(rows[0]) if j))
+            out += [f"  row {i}: {r[0]}" for i, r in enumerate(rows[1:], 1)]
+        return "\n".join(out)
+
+    # ---- the records
+    def records(self) -> str:
+        text = self.mend(self.claims(self.tidy(self.ask("records", RECORDS))))
+        problems = [p for p in self.trouble(text) if "(required for a" in p or "is not one of" in p]
+        if len(problems) > 2:                            # what only the source's facts can say goes back once
+            try:
+                text = self.fix("records", text, problems, 1)
+            except CallFailed:
+                pass
+        return self.drop(text)
+
+    def claims(self, text: str) -> str:
+        """``CLAIM`` lines written out from their facts."""
+        out, n, claimed = [], 0, set()
+        for raw in text.splitlines():
+            if not re.match(r"^\s*CLAIM\b", raw):
+                out.append(raw)
+                continue
+            m = re.match(r"^\s*CLAIM\s+@?\s*(S?\d+\.\d+)\S*\s*(.*)$", raw)
+            if not m:                                    # the claim in words: the claim fact that says it
+                own = set(re.findall(r"[a-z0-9]{3,}", raw.lower()))
+                near = {sid: len(own & set(re.findall(r"[a-z0-9]{3,}", f"{f['subject']} {f['statement']} {f['context']}".lower())))
+                        for sid, f in self.ids.items() if f["type"] in ("claim", "result", "observation")}
+                sid = max(near, key=near.get, default=None)
+                if sid is None or near[sid] < 4:
+                    continue
+                m = re.match(r"^()(.*)$", f"{raw.strip()} ")
+            else:
+                sid = m.group(1)
+            f = self.ids.get(sid)
+            if f is None or sid in claimed:
+                continue
+            claimed.add(sid)
+            n += 1
+            kind = next((k for k in CLAIM_KINDS if re.search(rf"\b{k}\b", m.group(2))), "finding")
+            said = ": ".join(x for x in (f["subject"], f["statement"]) if x) + (f" = {f['value']} {f['unit'] or ''}".rstrip() if f["value"] else "")
+            said += f" ({f['context']})" if f["context"] else ""
+            said = said.replace('"', "'").replace(";", ",").replace(" | ", ", ")
+            sure = re.match(r"(shown|suggested|speculated)", f["context"] or "")
+            status = {"suggested": "proposed", "speculated": "proposed"}.get(sure.group(1) if sure else "", "supported")
+            out.append(f'claim/c{n} Claim @{sid} | name="{said[:70]}"; statement="{said}"; claim_kind={kind}; claim_status={status}')
+            out += [f"< SUPPORTS {r} @{sid}" for r in dict.fromkeys(re.findall(r"[\w.-]+/[\w.-]+", m.group(2)))]
+        return "\n".join(out)
+
+    def tidy(self, text: str) -> str:
+        """The answer's lines in the form asked for: a record named without its kind gets one, in its links and claims
+        too, and a link that names its record itself becomes an ``L`` line."""
+        slug = lambda x: re.sub(r"[^a-z0-9]+", "-", x.lower()).strip("-")  # noqa: E731
+        labels, edges = self.b0.spec["nodes"], self.b0.spec["edges"]
+        ids: dict[str, str] = {}
+        rows = []
+        for raw in text.splitlines():
+            s = raw.strip().strip("`").strip()
+            s = re.sub(r"^(?:[-*]|\d+[.)])\s+", "", s)
+            m = re.match(r"^([^|@<>]+?)\s+([A-Z][A-Za-z]+)\s*(?=[@|])", s)
+            if m and m.group(2) in labels and "/" not in m.group(1) and m.group(1).split()[0] not in ("L", "CLAIM"):
+                kind = KINDS.get(m.group(2)) or re.sub(r"(?<!^)(?=[A-Z])", "-", m.group(2)).lower()
+                ids[slug(m.group(1))] = rid = f"{kind}/{slug(m.group(1))}"
+                s = f"{rid} {s[m.start(2):]}"
+            rows.append(s)
+        out = []
+        for s in rows:
+            m = re.match(r"^(?:(\S+)\s+)?([<>])\s*([A-Z_]+)\s+([^@|]+?)\s*(@.*)?$", s)
+            if m and m.group(3) in edges:
+                target = " ".join(ids.get(slug(x), x) for x in (re.split(r"\s*,\s*|\s+(?=\S+/)", m.group(4))))
+                at = f" {m.group(5)}" if m.group(5) else ""
+                if m.group(1):
+                    own = ids.get(slug(m.group(1)), m.group(1))
+                    s = "\n".join(f"L {m.group(3)} " + (f"{own} {t}" if m.group(2) == ">" else f"{t} {own}") + at for t in target.split())
+                else:
+                    s = f"{m.group(2)} {m.group(3)} {target}{at}"
+            elif s.startswith("CLAIM") and ids:
+                s = " ".join(ids.get(slug(t), t) if "/" not in t and k > 2 else t for k, t in enumerate(s.split()))
+            head, bar, rest = s.partition("|")
+            if re.search(r'"\s*,\s*[a-z_]+=', rest):       # properties parted by commas
+                rest = re.sub(r'(?<=["\w\]])\s*,\s*(?=[a-z_]+\s*=)', "; ", rest)
+            if head.count("@") > 1:                      # several citations: the facts among them, in one
+                own = re.findall(r"S?\d+\.\d+", " ".join(re.findall(r"@\S+", head)))
+                head = re.sub(r"\s*@\s*\S+", "", head).strip() + (f" @{','.join(own[:3])} " if own else " ")
+            out.append(head + bar + rest)
+        return "\n".join(out)
+
+    def mend(self, text: str) -> str:
+        """What code can put right in the records without asking: one link per target, a citation of a fact that is not
+        there, a link written from the wrong end or to a record nobody wrote, a claim supported by what it is about."""
+        label, lines = {}, []
+        for raw in text.splitlines():
+            m = re.match(r"^(\S+/\S+)\s+([A-Z]\w*)\b", raw.strip())
+            if m:
+                for rid, _ in expand(m.group(1)):
+                    label.setdefault(rid.lower(), (rid, m.group(2)))
+        words = {sid: set(re.findall(r"[a-z0-9]{2,}", f"{f['subject']} {f['statement']} {f['context']}".lower())) for sid, f in self.ids.items()}
+        cur = ""
+        edges = self.b0.spec["edges"]
+
+        def fits(kind: str, one: tuple, two: tuple) -> bool:
+            return one[1] in (edges[kind].get("from") or [one[1]]) and two[1] in (edges[kind].get("to") or [two[1]])
+
+        def cite(line: str) -> str:
+            m = re.search(r"@\s*([S\d.,\s-]+?)(?=\s*(?:\||$))", line)
+            ids = [x for x in re.findall(r"S?\d+\.\d+", m.group(1)) if self.known_id(x)] if m else []
+            if not ids:                                  # the fact that shares most words with the line
+                own = set(re.findall(r"[a-z0-9]{2,}", (cur + " " + line).lower()))
+                ids = [max(words, key=lambda s: len(words[s] & own) / (4 + len(words[s])))] if words else []
+            line = (line[:m.start()] + line[m.end():]) if m else line
+            head, bar, rest = line.partition("|")
+            return f"{head.strip()} @{','.join(ids[:3])}" + (f" | {rest.strip()}" if bar else "")
+        for raw in text.splitlines():
+            s = raw.strip()
+            if not s or s.startswith("#"):
+                continue
+            if re.match(r"^\S+/\S+\s+[A-Z]\w*\b", s):
+                cur = s.split()[0]
+                lines.append(cite(self.enums(s)))
+                continue
+            kind = next((t for t in s.split() if t in edges), None)
+            if not re.match(r"^(?:[<>]|L\b)", s) or kind is None:
+                if not s.startswith("L ") and s[0] not in "<>":
+                    lines.append(s)
+                continue
+            at = re.search(r"@\S+", s)
+            refs = list(dict.fromkeys(label[x.lower()] for t in re.findall(r"[\w.-]+/[\w.{},-]+", s.split("@")[0])
+                                      for x, _ in expand(t) if x.lower() in label))
+            here = [label[x.lower()] for x, _ in expand(cur) if x.lower() in label] if cur else []
+            if "{" in cur and "{" in s and s[0] != "L" and len(refs) == len(here):
+                pairs = list(zip(here, refs)) if s[0] == ">" else list(zip(refs, here))
+            elif s[0] == "L" or len(refs) > 1 and refs[0] in here:
+                pairs = [(refs[0], r) for r in refs[1:]]
+            else:
+                pairs = [(h, r) if s[0] == ">" else (r, h) for h in here for r in refs]
+            for one, two in pairs:
+                if not fits(kind, one, two):
+                    if fits(kind, two, one):
+                        one, two = two, one
+                    elif kind == "SUPPORTS" and two[1] == "Claim" and fits("ABOUT", two, one):
+                        kind, one, two = "ABOUT", two, one
+                    else:
+                        continue
+                lines.append(cite(f"L {kind} {one[0]} {two[0]} {at.group() if at else ''}"))
+                kind = "SUPPORTS" if kind == "ABOUT" else kind
+        return "\n".join(lines)
+
+    def enums(self, line: str) -> str:
+        """A record line without the words its label does not allow for a property (``other`` where it has that)."""
+        head, bar, rest = line.partition(" | ")
+        lab = self.b0.spec["nodes"].get(head.split()[1]) or {}
+        declared = self.b0._declared(label=head.split()[1]) if lab else {}
+        keep = []
+        for part in split_top(rest, ";"):
+            k, eq, v = part.strip().partition("=")
+            allowed = (declared.get(k.strip()) or {}).get("enum") or (declared.get(k.strip()) or {}).get("values")
+            if k.strip() in (lab.get("fixed") or lab.get("fixes") or {}):
+                continue
+            if eq and isinstance(allowed, (list, dict)) and v.strip().strip('"') not in allowed:
+                if "other" not in allowed:
+                    continue
+                part = f"{k.strip()}=other"
+            if eq and (declared.get(k.strip()) or {}).get("type") in ("map", "object") and not v.strip().startswith("{"):
+                self.dropped.append(f"{head.split()[0]} {part.strip()}"[:160])    # words where named values go
+                continue
+            keep.append(part.strip())
+        return head + (" | " + "; ".join(x for x in keep if x) if bar else "")
+
+    def known_id(self, sid: str) -> bool:
+        try:
+            self.b0.tools.index().span(sid)
+            return True
+        except (ValueError, KeyError):
+            return False
+
+    def trouble(self, text: str) -> list[str]:
+        b = Builder(self.folder, self.repo)
+        return compile_lines(b, text, self.figures) + missing_required(b, text)
+
+    def drop(self, text: str) -> str:
+        """The lines that compile: one bad line costs that line, and a claim that says nothing its record."""
+        b = Builder(self.folder, self.repo)
+        compile_lines(b, text, self.figures)
+        empty = {int(m.group(1)) for p in missing_required(b, text) for m in [re.match(r"line (\d+): claim/", p)] if m}
+        self.dropped += [x[:160] for n, x in enumerate(text.splitlines(), 1) if n in empty]
+        text = "\n".join("" if n in empty else x for n, x in enumerate(text.splitlines(), 1))
+        for _ in range(6):
+            bad = {int(m.group(1)) for p in compile_lines(Builder(self.folder, self.repo), text, self.figures)
+                   for m in [re.match(r"line (\d+):", p)] if m}
+            if not bad:
+                break
+            lines = text.splitlines()
+            self.dropped += [lines[n - 1][:160] for n in sorted(bad) if 0 < n <= len(lines)]
+            text = "\n".join("" if n in bad else x for n, x in enumerate(lines, 1))
+        return text
+
+    # ---- the assignment
+    def assign(self, text: str) -> list[str]:
+        b = Builder(self.folder, self.repo)
+        compile_lines(b, text, self.figures)
+        labels = sorted({n["label"] for n in b.nodes.values()} - {"Claim", "Variable"})
+        shared = None
+        lines = []
+        for label in labels:
+            own = {k for k, d in b._declared(label=label).items()
+                   if d.get("type") == "value" or (d.get("type") in ("list", "map")
+                                                   and ((d.get("items") or {}).get("type") == "value" or (d.get("type") == "map" and k in ("conditions", "properties", "settings", "outcomes"))))}
+            if own:
+                lines.append((label, own))
+                shared = own if shared is None else shared & own
+        props = "\n".join(f"{label}: {', '.join(sorted(own))}" for label, own in lines)
+        built = "\n".join(f"{rid.rsplit('/', 2)[-2]}/{rid.rsplit('/', 1)[-1]} {n['label']} | {str(n['props'].get('name', ''))[:80]}"
+                          for rid, n in b.nodes.items() if n["label"] not in ("Claim", "Variable"))
+        numeric = [sid for sid, f in self.ids.items() if f["type"] not in ("claim", "definition")
+                   and re.search(r"\d", f"{f['value'] or ''} {f['context'] if f['type'] != 'material' else ''}")]
+        self.numeric = numeric
+        head = ("# The records\n\n" + built + "\n\n# The value properties of each label\n\n" + props
+                + kinds_card(b.spec).split(". A result value")[0] + ".")
+        parts = [numeric[i:i + PART] for i in range(0, max(1, len(numeric)), PART)]
+        jobs = []
+        for k, part in enumerate(parts):
+            shown = "\n".join(f"{numeric.index(sid) + 1} {'(another work) ' if self.ids[sid]['cited'] else ''}{self.line_of(sid)}" for sid in part)
+            if shown:
+                jobs.append((f"assign{k + 1}", "# The facts\n\n" + shown))
+        if self.series or "\n  row " in self.plotted():
+            jobs.append(("assign_plots", self.plotted()))
+
+        def one(job):
+            return self.ask(job[0], "", model=self.placer, messages=[{"role": "system", "content": ASSIGN + "\n\n" + head},
+                                                  {"role": "user", "content": job[1] + "\n\n# Now the lines\n\n" + (
+                                                   "This message has no numbered facts, only series and tables. Write a line for every one of: "
+                                                   + ", ".join(self.series) + "".join(f"; the columns of {t}" for t in re.findall(r"(?m)^(tab\w+): ", job[1]))
+                                                   + ". Series of one figure with the same record, key and about share a line. "
+                                                   if job[0] == "assign_plots" else "") + "`<facts> <record> <property> "
+                                                   "<key> <about>`, with ` = <number> <unit>` where a fact prints several. Use only records of the "
+                                                   "list. A fact that fits none gets no line. Start with the first line; no word of explanation."}])
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(self.workers) as pool:
+            got = list(pool.map(lambda j: self._tried(one, j), jobs))
+        got = [g for g in got if not isinstance(g, CallFailed)]
+        self.values(text, got)                           # what no line took goes back once, on its own
+        series = [x for x in self.series if x not in self.taken]
+        open_ = self.unplaced(numeric)
+        if series or len(open_) > 5:
+            plots = "\n".join(x for x in self.plotted().splitlines() if x.split(" ", 1)[0] in series)
+            shown = "\n".join(f"{numeric.index(sid) + 1} {self.line_of(sid)} || not placed: {', '.join(n)}" for sid, n in open_.items())
+            more = self._tried(one, ("assign_rest", "# Not placed yet\n\nPlace each series, and in each fact each number after `not placed:` "
+                                     "with its own line (` = <number> <unit>`); skip a number that is no quantity of the work (an "
+                                     "address, a date, a label).\n\n" + plots + "\n\n" + shown))
+            got += [] if isinstance(more, CallFailed) else [more]
+        return got
+
+    def review(self, text: str) -> None:
+        """A model reads each value beside its fact, and what it finds misplaced goes where it says (``self.told``)."""
+        b = Builder(self.folder, self.repo)
+        compile_lines(b, text, self.figures)
+        built = "\n".join(f"{rid.rsplit('/', 2)[-2]}/{rid.rsplit('/', 1)[-1]} {n['label']} | {str(n['props'].get('name', ''))[:80]}"
+                          for rid, n in b.nodes.items() if n["label"] not in ("Claim", "Variable"))
+        items = list(self.put.items())
+
+        def one(k):
+            part = items[k:k + REVIEWED]
+            shown = "\n\n".join(f"{n}. {x}" for n, (_, x) in enumerate(part, 1))
+            got = self._tried(lambda _: self.ask(f"review{k // REVIEWED + 1}", "", model=self.reviewer, messages=[
+                {"role": "system", "content": REVIEW + "\n\n# The records\n\n" + built}, {"role": "user", "content": "# The items\n\n" + shown
+                 + "\n\n# Now the lines, for the false ones only"}]), None)
+            return part, "" if isinstance(got, CallFailed) else got
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(self.workers) as pool:
+            for part, got in pool.map(one, range(0, len(items), REVIEWED)):
+                for m in re.finditer(r"^\W*(\d+)\W*\s(?:->|→)?\s*(none\b|new [^`\n]+|as [^`\n]+|[\w.-]+/[\w.-]+)", got, re.M):
+                    if 0 < int(m.group(1)) <= len(part):
+                        self.told[part[int(m.group(1)) - 1][0]] = m.group(2).strip().strip("`")
+
+    def unplaced(self, numeric: list[str]) -> dict[str, list[str]]:
+        """The numbers the facts print that no line placed, each with the first fact that prints it."""
+        cited = sum(bool(self.ids[s]["cited"]) for s in numeric)
+        review = cited > 0.5 * len(numeric)              # a review reports what others measured
+        cells = {str(f["value"]) for f in self.rec["facts"] if "table" in f}
+        seen = {x for v in list(self.placed) + list(cells) for _, _, xs in numbers(v) for x in map(abs, xs)}
+        out: dict[str, list[str]] = {}
+        for sid in numeric:
+            f = self.ids[sid]
+            if f["type"] in ("material", "limitation") and not f["unit"] or f["cited"] and not review:
+                continue
+            text = LABELS.sub(" ", f"{f['value'] or ''} {f['unit'] or ''}; {f['context'] or ''}")
+            for a, z, xs in numbers(text):
+                xs = {abs(x) for x in xs}
+                if not xs & seen and not re.match(r"[A-Za-z₀-₉]", text[z:z + 1]) and not re.search(r"[A-Za-z(]$", text[:a]):
+                    out.setdefault(sid, []).append(text[a:z])
+                    seen |= xs
+        return out
+
+    def values(self, text: str, answers: list[str]) -> str:
+        """The assignment as lines (module docstring)."""
+        from . import quantities
+        b = Builder(self.folder, self.repo)
+        compile_lines(b, text, self.figures)
+        contracts = quantities.contracts(b.spec)
+        made: dict[str, str] = {}
+        used: dict[tuple, int] = {}
+        heads, body, rec_ids = [], [], []
+        self.taken: set[str] = set()
+        self.unprinted: list[str] = []
+        self.placed: list[str] = []
+        self.put: dict[tuple, str] = {}                  # {(assignment line, fact): the fact and where its value went}
+
+        def fits(kind: str, unit: str | None) -> bool:
+            if contracts is None or kind not in contracts.kinds:
+                return False
+            vec = contracts.read_unit(unit or "1").vector
+            return vec is None or vec in contracts.kinds[kind]["dimensions"]
+
+        def variable(key: str, unit: str | None, name: str) -> tuple[str, str | None]:
+            kind = key if fits(key, unit) else next((k for k in GENERAL if unit and fits(k, unit)
+                                                     and contracts.read_unit(unit).vector is not None), "ratio" if not unit and fits("ratio", None) else None)
+            vid = "var/" + (key if kind == key else f"{key}-{kind or 'other'}").replace("_", "-")[:60].strip("-")
+            if vid not in made and b.rid(vid) not in b.nodes:
+                made[vid] = kind or ""             # a quantity the schema has no contract for is named as stated, unchecked
+                stated = kind or ("other" if contracts is not None and key in contracts.kinds else key)
+                heads.append(f'{vid} Variable @{at} | name="{name}"; scale=quantitative; quantity_kind={stated}')
+            return vid, kind
+
+        def about_of(about: str, key: str, kind: str | None) -> str:
+            if about and b.rid(about) in b.nodes:
+                return f"target={about}"
+            return ""
+
+        def key_of(x: str) -> str:
+            k = re.sub(r"[^a-z0-9]+", "_", x.lower()).strip("_")
+            k = {"yield": "product_yield", "tof": "turnover_frequency", "ton": "turnover_number", "potential": "electrode_potential"}.get(k, k)
+            return k if re.match(r"[a-z]", k) else f"k_{k}" if k else ""
+
+        def named(key: str, unit: str | None, statement: str, about: str = "", main: bool = True) -> str:
+            """The key, unless the unit says it cannot be (a value in volts is no flow rate and no cell type) or nothing in
+            the fact says it."""
+            known = contracts is not None and key in contracts.kinds
+            sure = [w for w in key.split("_") if len(w) > 2 and w not in UNLIKE] or [w for w in key.split("_") if len(w) > 2]
+            said_there = known or any(w[:5] in about.lower() for w in sure)
+            if key and said_there and not (known and unit and not fits(key, unit)) and not (unit and re.search(r"_(?:type|name|kind|id)$", key)):
+                return key
+            other = key_of(statement)[:40] if main else ""   # a number in the context is not what the fact states
+            if contracts is not None and unit and any(other.startswith(k) and not fits(k, unit) for k in contracts.kinds if len(k) > 5):
+                other = ""
+            if other and other != key and not (contracts is not None and other in contracts.kinds and unit and not fits(other, unit)):
+                return other
+            return next((k for k in GENERAL if unit and fits(k, unit) and contracts.read_unit(unit).vector is not None), other or (key if main else "setting"))
+
+        def unique(rid: str, prop: str, key: str) -> str:
+            n = used[rid, "", key] = used.get((rid, "", key), 0) + 1
+            return key if n == 1 else f"{key}_{n}"
+        first = next(iter(self.ids), "1.1")
+        prefix = b.rid("x/y")[:-3]
+        homes = Homes(b.nodes, [(k["type"], k["source"], k["target"]) for k in b.links], self.rec["names"],
+                      lambda i: i[len(prefix):] if i.startswith(prefix) else i, b.spec["edges"])
+        homes.kept = {k: tuple(v.get("required") or ()) for k, v in b.spec["nodes"].items()}
+        meaning = {}
+        for x in self.rec["names"]:                      # what the source's abbreviations stand for
+            short, _, what = x.partition("|")
+            homes.spelled[words(short)] = short.strip()
+            meaning[short.strip().lower()] = what.split("|")[0].strip()
+        self.homeless: list[str] = []
+
+        def home(rid: str, f: dict, at: str) -> str | None:
+            """The record of the fact's own sample, condition or thing (:mod:`scale.factplace`), its new lines written."""
+            n = len(homes.lines)
+            got = homes.home(b.rid(rid), f)
+            heads.extend(x.replace("{at}", at) for x in homes.lines[n:])
+            if got is None:
+                self.homeless.append(at)
+            return got and homes.short(got)
+
+        def label_of(f: dict, number: str, key: str) -> str:
+            """The key, unless the fact prints the number under another quantity's name."""
+            for part in (str(f["context"] or ""), str(f["value"] or ""), str(f["statement"] or "")):
+                said = printed_label(part, number)
+                if said:
+                    return other_quantity(key, said, meaning.get(said.lower(), "")) or key
+            return key
+        own_work = set()
+        for raw in text.splitlines():
+            m = re.match(r"^(\S+/\S+)\s+[A-Z]\w*\s+@([\d.,S]+)", raw)
+            if m and not all((self.ids.get(x) or {"cited": False})["cited"] for x in m.group(2).split(",")) and not re.search(r"cited|\bref", raw, re.I):
+                own_work |= {rid for rid, _ in expand(m.group(1))}
+        for raw in "\n".join(answers).splitlines():
+            s, said = raw.strip().strip("`"), None
+            if " = " in s and not s.startswith("@"):     # the number meant, of a fact that prints several
+                s, _, said = (x.strip() for x in s.partition(" = "))
+                s = re.sub(r"(\S+ \S+ \S+ \S+) -$", r"\1", s)
+            if s.startswith("@"):
+                names = re.findall(r"[\w.-]+/[\w.{},-]+", s)
+                rec_ids = [r for r in names if b.rid(r) in b.nodes][:1]
+                continue
+            tok = [t for n, t in enumerate(s.split()) if not (n == 1 and re.fullmatch(r"[A-Z]\*?", t))]
+            if len(tok) > 2 and "/" in tok[1] and "/" not in tok[0]:    # the record on the line itself
+                rec_ids = [tok[1]] if b.rid(tok[1]) in b.nodes else []
+                tok = [tok[0], *tok[2:]]
+            if len(tok) < 2 or not rec_ids or s.startswith("#"):
+                continue
+            rid, prop = rec_ids[0], tok[1]
+            key = key_of(tok[2]) if len(tok) > 2 and tok[2] != "-" and "/" not in tok[2] else ""
+            about = next((t for t in tok[2:] if re.match(r"^(species|material)/", t)), "")
+            declared = b._declared(label=b.nodes[b.rid(rid)]["label"])
+            which = [x for x in re.findall(r"tab\w+:[\d.]+:\d+|\w+:s\d+", tok[0])]
+            for a, z in re.findall(r"(?<![\w:.])(\d+)(?:-(\d+))?(?![\w:.])", tok[0]) if not which else []:
+                which += [self.numeric[n - 1] for n in range(int(a), int(z or a) + 1) if 0 < n <= len(self.numeric)]
+            for one in which:
+                at = first
+                if one.startswith("tab"):
+                    t, rows, col = one.split(":")
+                    if "result_values" not in declared:
+                        continue
+                    cells = [f for f in self.rec["facts"] if f.get("table", "").startswith(t + ":") and f["table"].endswith(f":{col}")]
+                    if not cells:
+                        continue
+                    k = key or "value"
+                    a, z = (re.findall(r"\d+", rows) * 2)[:2]
+                    have = sorted(int(f["table"].split(":")[1]) for f in cells if int(a) <= int(f["table"].split(":")[1]) <= int(z)
+                                  and re.search(r"\d", str(f["value"] or "")) and len(several(f["value"])) < 2)
+                    if not have:
+                        continue
+                    extra = f" target={about}" if about and b.rid(about) in b.nodes else ""
+                    of_row = {int(f["table"].split(":")[1]): f for f in cells}
+                    by_home: dict[tuple, list[int]] = {}
+                    for n in have:                       # one column can hold several units, so several quantities
+                        by_home.setdefault((home(rid, of_row[n], at) or rid, of_row[n]["unit"]), []).append(n)
+                    for (to, unit), ns in by_home.items():
+                        wrong = contracts is not None and k in contracts.kinds and unit and not fits(k, unit)
+                        own = named(k, unit, of_row[ns[0]]["statement"]) if wrong else k
+                        vid, kind = variable(own, unit, own.replace("_", " "))
+                        body.append(f"TABLE {t}:{','.join(map(str, ns))} -> {to}.result_values | {col}={vid}{extra if own == k else ''}")
+                    self.taken.add(one)
+                    continue
+                f = self.series.get(one) or self.ids.get(one)
+                if f is None:
+                    continue
+                if one in self.series:
+                    if "result_values" not in declared:
+                        continue
+                    k = key or key_of(f["statement"]) or "value"
+                    vid, kind = variable(k, f["unit"], k.replace("_", " "))
+                    if kind and one in self.taken:
+                        continue
+                    to = home(rid, f, at) or rid
+                    fields = [f"variable={vid}", f"unit={f['unit'] or '1'}", f'x="{f["x"]}"', f'x_unit="{f["x_unit"] or "1"}"',
+                              'note="' + "; ".join(x for x in (f["subject"], f["statement"], f["context"]) if x).replace('"', "'").replace("|", "/")[:200] + '"',
+                              about_of(about, k, kind)]
+                    body.append(f"SERIES {one} -> {to}.result_values | " + "; ".join(x for x in fields if x))
+                    self.taken.add(one)
+                    continue
+                whole = f
+                if re.search(r"\baxis\b.*\b(?:range|limits?|scale)\b|\b(?:range|limits?) of the .*axis\b", f["statement"] or "", re.I):
+                    continue                             # how far a plot's axis goes is no result
+                if about and re.search(r"(?<![A-Za-z])Co(?![A-Za-z])", self.line_of(one)) and about.split("/")[1] == "co" \
+                        and not re.search(r"(?<![A-Za-z])CO(?![A-Za-z])", self.line_of(one)):
+                    about = ""                           # cobalt, not carbon monoxide
+                if re.search(r"\bscale bar\b", f"{f['subject']} {f['statement']}", re.I):
+                    key, prop = "scale_bar", "conditions" if "conditions" in declared else prop
+                if f["cited"] and rid in own_work:       # another work's value on a record of this one
+                    continue
+                if said is None and len(several(f["value"])) > 1:   # which of its numbers: the one beside what the line is about
+                    said = beside(f["value"], [str(b.nodes[b.rid(about)]["props"].get("name", "")), about.split("/")[-1]]) if about and b.rid(about) in b.nodes else None
+                    if said is None:
+                        continue
+                if said:
+                    said = said.split(" = ")[0]
+                    m = re.match(r"((?:~|>=|<=|>|<)?\s*[-−+]?\d[\d.,]*(?:[ \u2009\u202f]\d{3}(?!\d)[\d.]*)*(?:e[-+]?\d+)?(?:\s*(?:±|\.\.|–|-|to)\s*[-−+]?\d[\d.,]*)?)\s*(.*)$", said)
+                    if not m or not re.search(rf"(?<![\d.]){re.escape(re.findall(r'[0-9][0-9.,]*', m.group(1))[0].rstrip('.,'))}(?!\d)",
+                                              f"{f['subject']} {f['statement']} {f['value']} {f['unit']} {f['context']}"):
+                        self.unprinted.append(raw.strip()[:120])
+                        continue
+                    num_said = m.group(1).strip()
+                    if ":" not in said and re.search(rf"(?<![\d.])(?:\d+:{re.escape(num_said)}|{re.escape(num_said)}:\d)(?!\d)",
+                                                     f"{f['value']} {f['context']}") and "ratio" not in f"{key} {prop}":
+                        self.unprinted.append(raw.strip()[:120])   # one side of a ratio is no value
+                        continue
+                    spread = re.search(rf"([-−]?\d[\d.]*)\s*±\s*{re.escape(num_said)}(?![\d.]*\d)", str(f["value"]))
+                    if spread:                           # the uncertainty of a value is not the value
+                        num_said = spread.group()
+                    sign = re.search(rf"([<>≤≥~≈])\s*{re.escape(num_said)}(?!\d)", f"{f['value']}; {f['context']}")
+                    if sign and num_said[0].isdigit():   # "<10" is not 10
+                        num_said = {"≤": "<=", "≥": ">=", "≈": "~"}.get(sign.group(1), sign.group(1)) + num_said
+                    for a, z in several(f["value"]):     # one end of a range is not the value
+                        part = str(f["value"])[a:z].strip()
+                        if part != num_said and part.startswith(num_said) and re.match(r"\s*(?:\.\.|–|—|-|to|±)\s*\d", part[len(num_said):]):
+                            num_said = part
+                    own_unit = unit_of(str(f["value"] or ""), m.group(1).strip(), f["unit"], m.group(2).strip().strip("`") or None)
+                    if own_unit == "":                   # which of the cell's units is this number's, nothing says
+                        self.unprinted.append(raw.strip()[:120])
+                        continue
+                    f = dict(f, value=num_said, unit=own_unit,
+                             statement=(key or prop).replace("_", " "))
+                elif one in self.taken:                  # a fact is one value of one record
+                    continue
+                at = one
+                self.placed.append(str(f["value"] or ""))
+                if said and num_said.lstrip("<>=~ ") not in str(whole["value"] or ""):   # a number given for another sample, in brackets after it
+                    beside_ = printed_beside(f"{whole['statement']}; {whole['context']}", num_said.lstrip("<>=~ "), homes.samples)
+                    if beside_:
+                        whole = dict(whole, subject=next((n for i in homes.of.get(beside_, []) for n in [b.nodes[i]["props"]["name"]]),
+                                                         homes.spelled.get(beside_) or " ".join(beside_)))
+                to = home(rid, whole, at)
+                if to is None and whole["type"] == "material" and whole["subject"]:
+                    to = "material/" + re.sub(r"[^a-z0-9]+", "-", whole["subject"].lower()).strip("-")[:60]
+                    if b.rid(to) not in b.nodes:         # an amount or grade of a thing nobody wrote a record for
+                        name = whole["subject"].replace('"', "'")
+                        b.nodes[b.rid(to)] = {"label": "Material", "props": {"name": name}}
+                        heads.append(f'{to} Material @{at} | name="{name}"')
+                told_ = self.told.get((raw, one))         # what the review said of this value
+                if told_ == "none":
+                    continue
+                if told_ and told_.startswith("new "):
+                    x = words(told_[4:])[:8]
+                    if x and to:
+                        homes.spelled.setdefault(x, told_[4:].strip())
+                        n_lines = len(homes.lines)
+                        near = homes._sibling(b.rid(to), x, homes.own(b.rid(to)), None)
+                        heads.extend(y.replace("{at}", at) for y in homes.lines[n_lines:])
+                        to = homes.short(near)
+                elif told_ and not told_.startswith("as ") and b.rid(told_) in b.nodes:
+                    to = told_
+                if to is None:                           # a value of a thing the graph has no record of
+                    continue
+                if to != rid:
+                    moved = b._declared(label=b.nodes[b.rid(to)]["label"])
+                    rid_, declared_, prop_ = to, moved, prop if prop in moved else next((p for p in ("properties", "conditions", "result_values", "settings") if p in moved), None)
+                    if prop_ is None:
+                        continue
+                else:
+                    rid_, declared_, prop_ = rid, declared, prop
+                num, numeric = _num(f["value"] or "")
+                if not num:
+                    continue
+                d = declared_.get(prop_) or {}
+                kind_of, item = d.get("type"), (d.get("items") or {}).get("type")
+                wrong_unit = kind_of != "map" and f["unit"] and (not fits(prop_, f["unit"]) if contracts and prop_ in contracts.kinds
+                                                                 else re.match(r"(?:pH|pKa)\b", f["unit"]) and "ph" not in prop_ and "pk" not in prop_)
+                if wrong_unit and prop_ != "result_values":  # 6.3 µL is no catalyst loading
+                    key = ""
+                if wrong_unit and prop_ != "result_values" or kind_of == "value" and (rid_, prop_) in used or kind_of not in ("value", "list", "map") or (kind_of == "list" and item != "value"):
+                    alt = next((p for p in ("result_values", "conditions", "properties", "settings") if p in declared_), None)
+                    if alt is None:
+                        continue
+                    key, prop_ = key or key_of(prop_), alt
+                    kind_of = declared_[alt].get("type")
+                unit = f" {f['unit']}" if f["unit"] else " 1"
+                val = f"{num}{unit}" if numeric else '"' + f"{num}{unit if f['unit'] else ''}".replace('"', "'") + '"'
+                fields = [f'as="{(f["value"] + unit.replace(" 1", "")).strip()}"'.replace(";", ",")] if numeric and (num != f["value"] or ".." in num) else []
+                main = not said or num_said.lstrip("<>=~ ") in str(whole["value"] or "")   # the fact's value, or a number beside it
+                context = f"{whole['context'] or ''}; {whole['statement'] or ''}"
+                if not main and prop_ == "result_values" and "conditions" in declared_ and a_condition(context, num_said.lstrip("<>=~ ")):
+                    prop_, kind_of = "conditions", "map"     # the setting a result was measured at
+                printed_as = None                        # the quantity the fact prints the number under, when it is another
+                if said and prop_ not in ("conditions", "settings"):
+                    chosen = (key if kind_of == "map" or prop_ == "result_values" else prop_) or key_of(whole["statement"])
+                    other = label_of(whole, num_said.lstrip("<>=~ "), chosen)
+                    if other != chosen:
+                        printed_as = other
+                        if kind_of != "map" and prop_ != "result_values" and "result_values" in declared_:
+                            prop_, kind_of = "result_values", "list"
+                if main and not printed_as and at_quantity(whole["statement"]) and whole["value"]:
+                    printed_as = key_of(at_quantity(whole["statement"])) or None
+                    if printed_as and kind_of != "map" and "conditions" in declared_:
+                        prop_, kind_of = "conditions", "map"
+                if main and not printed_as:
+                    changed_ = relative((key if kind_of == "map" or prop_ == "result_values" else prop_) or key_of(whole["statement"]), dict(whole, unit=f["unit"]))
+                    if changed_:
+                        printed_as = changed_
+                        if kind_of != "map" and prop_ != "result_values" and "result_values" in declared_:
+                            prop_, kind_of = "result_values", "list"
+                if told_ and told_.startswith("as "):
+                    printed_as = key_of(told_[3:])[:60] or printed_as
+                    if kind_of == "value" or kind_of == "list" and prop_ != "result_values":
+                        alt = next((p for p in ("result_values", "conditions", "properties", "settings") if p in declared_), None)
+                        if alt:
+                            prop_, kind_of = alt, declared_[alt].get("type")
+                key = printed_as or named(key, f["unit"], whole["statement"], f"{whole['subject']} {whole['statement']} {whole['context']}", main) or "value"
+                if kind_of == "value":
+                    used[rid_, prop_] = 1
+                    line = f".{prop_} = {val} @{at}"
+                elif kind_of == "map":
+                    line = f".{prop_}.{unique(rid_, prop_, key)} = {val} @{at}"
+                else:
+                    if not numeric:
+                        continue
+                    vid, kind = variable(key if prop_ == "result_values" else prop_, f["unit"], (key if prop_ == "result_values" else prop_).replace("_", " "))
+                    fields += [f"variable={vid}"] if prop_ == "result_values" else []
+                    if prop_ == "result_values":          # what the fact says it of: a record can be wider than one sample
+                        told = "; ".join(x for x in (whole["subject"], whole["statement"], whole["context"]) if x)
+                        fields.append('note="' + told.replace('"', "'").replace("|", "/")[:200] + '"')
+                    fields += [x for x in [about_of(about, key if prop_ == "result_values" else prop_, kind)] if x]
+                    line = f".{prop_}[{unique(rid_, prop_, key)}] = {val} @{at}"
+                body += [f"USE {rid_}", line + (" | " + "; ".join(fields) if fields else "")]
+                of = b.nodes[b.rid(rid_)]
+                tied = [f"{t} {b.nodes[y]['props'].get('name', '')}" for t, x, y in homes.links if x == b.rid(rid_) and y in b.nodes
+                        and t not in ("SUPPORTS", "ABOUT", "REPORTED_IN", "PART_OF")][:5]
+                self.put[raw, one] = (f"FACT: {self.line_of(one)}\n   PUT ON: {rid_} {of['label']} \"{of['props'].get('name', '')}\""
+                                      f"{' (' + '; '.join(tied) + ')' if tied else ''} | {line.split(' @')[0].lstrip('.')}")
+                self.taken.add(one)
+        return "\n".join(heads + body)
+
+    @staticmethod
+    def unnamed(b: Builder) -> None:
+        """A value of a quantity counted for a species or a reaction, which the fact does not name as one, says so."""
+        from . import quantities
+        c = quantities.contracts(b.spec)
+        narrowed = b.spec.get("context_targets") or {}
+        counted: dict[str, set] = {}                     # kind: the labels of what it is counted for
+        for k, v in (c.kinds if c else {}).items():
+            for e in v["compare_by"]:
+                if e["context"] in narrowed:
+                    t = narrowed[e["context"]]
+                    counted.setdefault(k, set()).update(t["targets"] if isinstance(t, dict) else t)
+        for n in b.nodes.values():
+            for prop, vals in n["props"].items():
+                for v in vals if isinstance(vals, list) else []:
+                    if isinstance(v, dict) and "uncertainty" in v:       # a table's "93.1 ± 4.3" says no more
+                        v.setdefault("uncertainty_kind", "plus_minus_unspecified")
+                    if not isinstance(v, dict) or v.get("unresolved_target"):
+                        continue
+                    var = b.nodes.get(v.get("variable") or "")
+                    kind = var["props"].get("quantity_kind") if var else prop
+                    of = b.nodes.get(v.get("target") or "")
+                    if kind in counted and (of is None or of["label"] not in counted[kind]):
+                        v.pop("target", None)            # a species where a reaction belongs: named in words
+                        v["unresolved_target"] = str(of["props"].get("name") or "") if of else "the fact names none"
+
+    def run(self) -> dict:
+        self.dropped: list[str] = []
+        self.told = {}
+        try:
+            text = self.records()
+        except CallFailed as e:
+            return self._summary({"failed": {"records": str(e)}, "written": False})
+        answers = self.assign(text)
+        self.values(text, answers)
+        self.review(text)
+        n = len(self.dropped)
+        whole = self.drop(text + "\n" + self.values(text, answers))
+        (self.work / "graph.lines").write_text(whole, encoding="utf-8")
+        b = Builder(self.folder, self.repo)
+        compile_lines(b, whole, self.figures)
+        missing_required(b, whole)
+        self.unnamed(b)
+        nodes, links = b.records()
+        left = [s for s in self.numeric if s not in self.taken and re.search(r"\d", str(self.ids[s]["value"] or ""))] + [s for s in self.series if s not in self.taken]
+        out: dict = {"failed": {}, "records": len(nodes), "links": len(links), "dropped_records": self.dropped[:n],
+                     "dropped_values": self.dropped[n:], "not_printed": self.unprinted, "facts": len(self.numeric) + len(self.series), "not_assigned": left,
+                     "reviewed": len(self.put), "moved_by_review": len(self.told), "written": False}
+        if not b.problems and nodes:
+            b.write()
+            out["written"] = True
+            out["check_errors"] = curate.check(self.folder, self.repo, derive_links=True).get("errors") or []
+        else:
+            out["problems"] = b.problems[:20]
+        return self._summary(out)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m scale.factgraph", description=__doc__.split("\n\n")[0])
+    ap.add_argument("record", type=Path, help="the folder of a fact record")
+    ap.add_argument("--out", type=Path, required=True, help="the graph's folder, made from the record alone")
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--base-url")
+    ap.add_argument("--key-env")
+    ap.add_argument("--extra", type=json.loads, default=None, help="extra request fields, JSON")
+    ap.add_argument("--assign-model", help="another model for the assignment (default: --model)")
+    ap.add_argument("--assign-extra", type=json.loads, default=None, help="extra request fields for it, JSON")
+    ap.add_argument("--review-model", help="another model for the review of the placements (default: --model)")
+    ap.add_argument("--effort", help="a Claude model's effort")
+    ap.add_argument("--workers", type=int, default=4)
+    a = ap.parse_args(argv)
+    rec = json.loads((a.record / "work" / "facts" / "record.json").read_text(encoding="utf-8"))
+    model = (chat_client(a.base_url, a.model, os.environ.get(a.key_env) if a.key_env else None, extra=a.extra) if a.base_url
+             else factrecord.claude_client(a.model, a.effort))
+    name = a.assign_model or a.model
+    placer = (chat_client(a.base_url, name, os.environ.get(a.key_env) if a.key_env else None, extra=a.assign_extra or a.extra) if a.base_url
+              else factrecord.claude_client(name, a.effort))
+    if not a.out.is_dir():
+        factrecord.as_folder(rec, a.out)
+    graph = Short(a.out, rec, model, workers=a.workers, placer=placer)
+    if a.review_model:
+        graph.reviewer = (chat_client(a.base_url, a.review_model, os.environ.get(a.key_env) if a.key_env else None, extra=a.extra) if a.base_url
+                          else factrecord.claude_client(a.review_model, a.effort))
+    s = graph.run()
+    print(json.dumps({**{k: s.get(k) for k in ("records", "links", "written", "facts", "tokens", "failed", "problems")},
+                      "check_errors": len(s.get("check_errors") or []), "not_assigned": len(s.get("not_assigned") or []),
+                      "dropped": len(s.get("dropped_values") or [])}, indent=1))
+    return 0 if s["written"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

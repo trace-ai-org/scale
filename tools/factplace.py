@@ -1,0 +1,383 @@
+"""Whose value is it: the checks code makes on the record a model gave a fact of a fact record (:mod:`scale.factgraph`).
+
+A model that places many facts at once slips in three ways that a name or a printed label shows:
+
+- **another sample**: the fact names one sample and the record is of another (often because the fact's sample has no
+  record of that kind). :meth:`Homes.home` gives the record of the same kind for the fact's own sample, made from the
+  chosen one when there is none; a property of a thing goes to that thing, or nowhere.
+- **another condition**: the record's name holds one potential or temperature and the fact was measured at another.
+- **another quantity**: a number printed with its own label ("COCE 81.5 %") filed under a different quantity.
+  :func:`printed_label` reads the label, :func:`other_quantity` says whether it contradicts the one chosen.
+
+Nothing is moved on a doubt: a fact of a group, a general name ("the catalyst"), or a label that says nothing decides nothing.
+"""
+from __future__ import annotations
+
+import re
+
+THINGS = ("Catalyst", "CatalystSample", "Sample", "Material", "Electrode", "Photoelectrode", "CatalystState", "ActiveSite",
+          "ChemicalSpecies", "Electrolyte")              # what a value can be a property of
+TESTED = ("Catalyst", "CatalystSample", "Sample", "Material", "Electrode", "Photoelectrode", "CatalystState")
+RUNS = ("CatalyticTest", "Characterization", "Computation", "Preparation", "Treatment", "Experiment", "Analysis")
+GENERIC = set("sample samples catalyst catalysts electrode electrodes material materials powder film the a an of as and on in for with "
+              "control prepared fresh pristine bare nanoparticles nanoparticle surface".split())
+SAMPLE_WORDS = re.compile(r"catalyst|sample|electrode|material|complex|composite|alloy|oxide|nano|film|powder|photocathode|"
+                          r"photoanode|foil|doped|particle|layer|control", re.I)
+NO_SAMPLE = re.compile(r"product|reference|hydrogen electrode|potential|efficiency|spectroscop|microscop|technique|method|reactor|"
+                       r"\bcell\b|\bgas\b|solvent|electrolyte|\bmodel|current|instrument|reagent|precursor", re.I)
+UNLIKE = set("efficiency rate density current energy potential value number ratio total average content amount size area time "
+             "share fraction temperature loading selectivity yield conversion concentration volume mass result".split())
+NUMBERED = re.compile(r"\b(model|entry|run|experiment|step|stage|site|cell|sample|catalyst|system|case|scenario)s? (?:no\.? ?|#)?(\d{1,3})(?![\d.])", re.I)
+COMPUTED = re.compile(r"\bDFT\b|\btheoretical(?:ly)?\b|\bsimulat|\bcomputed\b|\bfirst[- ]principles\b", re.I)
+CHANGE = re.compile(r"\b(?:increase|improvement|enhancement|decrease|drop|gain|change|decline)s?\b", re.I)
+AT = re.compile(r"(?<![\w.])([-−+]?\d+(?:\.\d+)?)\s*(V|°C|K|bar|MPa|mA cm-2|mA cm−2|W|kV|nm)(?![\w/])")
+
+
+TECHNIQUES = {"ftir": r"FT-?IR|DRIFTS?|infrared", "xps": r"XPS|photoelectron spectro\w+", "xrd": r"XRD|PXRD|diffract\w+",
+              "sem": r"(?:FE-?)?SEM|scanning electron micro\w+", "tem": r"(?:HR-?|HR)?S?TEM|HAADF|transmission electron micro\w+",
+              "edx": r"ED[SX]|energy.dispersive", "bet": r"BET|physisorption|adsorption.desorption", "dls": r"DLS|dynamic light|hydrodynamic",
+              "eis": r"EIS|impedance", "tga": r"TGA?|thermogravi\w+", "nmr": r"\S*NMR|nuclear magnetic", "gc": r"GC(?:-\w+)?|gas chromatogra\w+",
+              "uv": r"UV\S*", "xas": r"XANES|EXAFS|XAS|X-ray absorption", "raman": r"Raman", "icp": r"ICP\S*",
+              "angle": r"contact angle", "dlc": r"double.layer capacitance|Cdl"}
+TECHNIQUES = {k: re.compile(rf"(?<![A-Za-z])(?:{v})(?![A-Za-z])") for k, v in TECHNIQUES.items()}
+
+
+def techniques(text: str) -> set[str]:
+    """The measuring techniques a text names."""
+    return {k for k, v in TECHNIQUES.items() if v.search(text or "")}
+
+
+def words(text: str) -> tuple[str, ...]:
+    """A name as its words: "OD-Cu90Zn10(cubes)" -> od, cu90zn10, cubes; subscripts as digits."""
+    text = str(text or "").translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉−–—", "0123456789---"))
+    text = re.sub(r"(?<![\d.])(\d{1,3})\s?(?::|to|-to-)\s?(\d{1,3})(?![\d.])", r"\1to\2", text)      # 7:1 as 7to1
+    return tuple(re.findall(r"[a-z0-9.]*[a-z0-9]|[α-ω]", text.lower()))
+
+
+def bare(name: str) -> tuple[str, ...]:
+    """A name's words without the general ones at its ends ("Cu(cubes) electrode" -> cu, cubes)."""
+    w = list(words(name))
+    while len(w) > 1 and w[-1] in GENERIC:
+        w.pop()
+    while len(w) > 1 and w[0] in GENERIC:
+        w.pop(0)
+    return tuple(w)
+
+
+def named_in(text: str, names: set[tuple]) -> list[tuple]:
+    """The names a text holds, the longest first at each place, without overlaps, in the order of the text."""
+    w, out, i = words(text), [], 0
+    longest = max(map(len, names), default=0)
+    while i < len(w):
+        hit = next((w[i:i + n] for n in range(min(longest, len(w) - i), 0, -1) if w[i:i + n] in names), None)
+        if hit:
+            out.append(hit)
+            i += len(hit)
+        else:
+            i += 1
+    return list(dict.fromkeys(out))
+
+
+class Homes:
+    """The records of a graph by what they are of (module docstring). ``nodes``: {id: node}; ``links``: (type, source,
+    target); ``listed``: the names list of the fact record; ``short``: an id as the lines write it."""
+
+    def __init__(self, nodes: dict, links: list[tuple], listed: list[str], short, edges: dict):
+        self.nodes, self.short, self.edges = nodes, short, edges
+        self.links = list(links)
+        self.things = {rid: bare(n["props"].get("name", "")) for rid, n in nodes.items() if n["label"] in THINGS}
+        self.of = {}                                     # {name: [the records of that name]}
+        for rid, w in self.things.items():
+            if w and not set(w) <= GENERIC:
+                self.of.setdefault(w, []).append(rid)
+        self.samples = {w for w, ids in self.of.items() if any(nodes[i]["label"] in TESTED for i in ids)}
+        for x in listed:
+            name, _, what = x.partition("|")
+            w = bare(name)
+            if w and not set(w) <= GENERIC and SAMPLE_WORDS.search(what.split("|")[0]) and not NO_SAMPLE.search(what.split("|")[0]) and re.search(r"[A-Z0-9]", name):
+                self.samples.add(w)
+        told = [set(w) for w in self.samples]            # the words that tell the samples apart
+        self.telling = {x for w in told for x in w if sum(x in o for o in told) < len(told)} - GENERIC
+        self.made: dict[tuple, str] = {}
+        self.lines: list[str] = []
+        self.moved = 0
+
+    def own(self, rid: str) -> set[tuple]:
+        """The samples a record is of: those its name says and those it is linked with."""
+        n = self.nodes[rid]
+        out = set(named_in(n["props"].get("name", ""), self.samples))
+        for _, a, b in self.links:
+            for one, other in ((a, b), (b, a)):
+                if one == rid and other in self.things and self.nodes[other]["label"] in TESTED:
+                    out.add(self.things[other])
+        return out
+
+    def subject(self, fact: dict) -> tuple | None:
+        """The one sample a fact is of, as far as its subject says; None for a group or a thing nobody named."""
+        got = named_in(fact["subject"], self.samples)
+        if re.search(r"\b(?:all|both|vs|versus|other|each|every)\b", fact["subject"], re.I) or len(got) > 1:
+            return None
+        said = set(words(fact["subject"])) & self.telling
+        near = sorted(((len(said & set(w)), -len(set(w) - said), w) for w in self.samples if said and said <= set(w)), reverse=True)
+        if near and (not got or len(said) > len(set(got[0]) & self.telling)):   # the sample in other words: "PTFE electrode 3:1"
+            return near[0][2] if len(near) == 1 or near[0][:2] != near[1][:2] else None
+        return got[0] if got else None
+
+    def _group(self, rid: str, fact: dict, own: set[tuple]) -> tuple | None:
+        """The fact's subject when it is a blank or all samples and the record is of one real sample."""
+        blank = r"\b(?:without|blank|empty|unfilled|no (?:catalyst|packing|filling))\b"
+        name = f"{self.nodes[rid]['props'].get('name', '')} {' '.join(' '.join(o) for o in own)}"
+        if re.search(blank, fact["subject"], re.I):
+            return None if re.search(blank, name, re.I) or not own else words(fact["subject"])[:8]
+        if re.match(r"(?:all|both|each|every)\b", fact["subject"].strip(), re.I) and len(own) == 1 and len(self.samples) > 1:
+            return words(fact["subject"])[:8]
+        return None
+
+    def home(self, rid: str, fact: dict) -> str | None:
+        """The record a fact chosen for ``rid`` belongs to; None when it is no value of that thing and has no other."""
+        n = self.nodes[rid]
+        if re.fullmatch(r"row \d+", fact["subject"]) and n["label"] in (*THINGS, "Model"):
+            return None                                  # a table row nobody could name: of which thing is not known
+        numbered = self._numbered(rid, fact)
+        if numbered != rid:
+            return numbered
+        if n["label"] in THINGS:
+            return self._thing(rid, fact)
+        if n["label"] in ("CatalyticTest", "Characterization") and COMPUTED.search(f"{fact['statement']} {fact['context'] or ''}"):
+            of = {self.subject(fact)} - {None} or self.own(rid)
+            calc = [i for i, m in self.nodes.items() if m["label"] == "Computation"]
+            best = max(calc, key=lambda i: len(self.own(i) & of), default=None)
+            if best and (self.own(best) & of or len(calc) == 1):
+                self.moved += 1                          # a computed value is no result of an experiment
+                return best
+        if n["label"] not in RUNS:
+            return rid
+        if n["label"] == "Characterization":             # measured by another technique than the record's
+            mine = techniques(f"{n['props'].get('name') or ''} {n['props'].get('technique') or ''}")
+            theirs = techniques(" ; ".join((fact["subject"], fact["statement"], fact["context"] or "")))
+            if mine and theirs and not mine & theirs:
+                same = [i for i, m in self.nodes.items() if m["label"] == "Characterization" and theirs
+                        & techniques(f"{m['props'].get('name') or ''} {m['props'].get('technique') or ''}")]
+                if not same:
+                    return None
+                x = self.subject(fact)
+                self.moved += 1
+                rid = next((i for i in same if x and x in self.own(i)), same[0])
+                n = self.nodes[rid]
+        own = self.own(rid)
+        wide = self._group(rid, fact, own)
+        if wide:
+            self.spelled.setdefault(wide, " ".join(fact["subject"].split()[:8]))
+            return self._sibling(rid, wide, own, None)
+        x = self._unlisted(fact, own) or self.subject(fact)
+        if x is None and n["label"] == "Characterization":   # a molecule or material measured by itself, in the record of a sample
+            alone = bare(fact["subject"])
+            if alone in self.of and own and not any(set(alone) <= set(o) for o in own):
+                x = alone
+                self.samples.add(x)
+        other = x is not None and bool(own) and x not in own and (x in self.spelled and x not in self.samples
+                                                                  or not any(self._same(x, o) for o in own))
+        at = self._other_condition(rid, fact)
+        if not other and at is None:
+            return rid
+        return self._sibling(rid, x if other else None, own, at)
+
+    def _unlisted(self, fact: dict, own: set[tuple]) -> tuple | None:
+        """The form of a material the record has only in other forms: "CuZn(cubes)" when it is of CuZn(flat)."""
+        m = re.fullmatch(r"\s*([^\s()]+)\s*\(([A-Za-z]{3,})\)\s*", fact["subject"])
+        if not m:
+            return None
+        base, form = words(m.group(1)), words(m.group(2))
+        forms = [o for o in own if o[:len(base)] == base and len(o) > len(base)]
+        if not forms or any(form[0] in o for o in forms):
+            return None
+        self.spelled.setdefault(base + form, fact["subject"].strip())
+        return base + form
+
+    def _numbered(self, rid: str, fact: dict) -> str | None:
+        """The record of the fact's own number ("model 5") when the chosen one's name holds another."""
+        mine = NUMBERED.findall(str(self.nodes[rid]["props"].get("name") or ""))
+        theirs = {(w.lower(), k) for w, k in NUMBERED.findall(f"{fact['subject']}; {fact['statement']}")}
+        if len(mine) != 1 or len(theirs) != 1:
+            return rid
+        (w, k), (w2, k2) = (mine[0][0].lower(), mine[0][1]), next(iter(theirs))
+        if w != w2 or k == k2:
+            return rid
+        return next((i for i, m in self.nodes.items() if m["label"] == self.nodes[rid]["label"]
+                     and [(a.lower(), b) for a, b in NUMBERED.findall(str(m["props"].get("name") or ""))] == [(w2, k2)]), None)
+
+    def _same(self, x: tuple, o: tuple) -> bool:
+        """One name inside the other, unless both are records of their own."""
+        inside = set(x) <= set(o) or set(o) <= set(x)
+        return inside and not (x in self.of and o in self.of)
+
+    def _thing(self, rid: str, fact: dict) -> str | None:
+        name, said = self.things.get(rid) or (), " ".join((fact["subject"], fact["statement"], fact["context"] or ""))
+        here = named_in(fact["subject"], set(self.of))
+        if not here or name in here or any(self._same(name, x) for x in here):
+            sure = set(name) - GENERIC
+            return rid if not sure or sure & set(words(said)) or here else None
+        same = [i for i in self.of[here[0]] if self.nodes[i]["label"] == self.nodes[rid]["label"]] or self.of[here[0]]
+        self.moved += 1
+        return same[0]
+
+    def _other_condition(self, rid: str, fact: dict) -> tuple[str, str] | None:
+        """(the condition in the record's name, the fact's) when both print one value of a unit, and not the same."""
+        name = str(self.nodes[rid]["props"].get("name") or "")
+        mine = AT.findall(name)
+        if len(mine) != 1 or re.search(r"\d\s*(?:-|–|to|and|,)\s*[-−+]?\d", name.replace(mine[0][0], "", 1)) or re.search(r"\bto\b", name):
+            return None
+        v, unit = mine[0]
+        theirs = {a.replace("−", "-") for a, u in AT.findall(f"{fact['context'] or ''}; {fact['subject']}") if u == unit}
+        if len(theirs) != 1 or float(next(iter(theirs))) == float(v.replace("−", "-")):
+            return None
+        return v, next(iter(theirs))
+
+    def _rest(self, name: str, own: set[tuple]) -> set[str]:
+        """What a record's name says beside its samples."""
+        gone = {w for o in own for w in o}
+        return {w for w in words(name) if w not in gone and w not in GENERIC}
+
+    def _sibling(self, rid: str, x: tuple | None, own: set[tuple], at: tuple[str, str] | None) -> str:
+        n = self.nodes[rid]
+        key = (rid, x, at)
+        if key in self.made:
+            return self.made[key]
+        name = str(n["props"].get("name") or rid)
+        want = self._rest(name.replace(at[0], at[1]) if at else name, own)
+        samples = {x} if x else own
+        best, score = None, 0.0
+        for i, m in self.nodes.items():
+            if i == rid or m["label"] != n["label"] or m["props"].get("technique") != n["props"].get("technique"):
+                continue
+            theirs = self.own(i)
+            if not samples & theirs or self._other_condition(i, {"context": f"{at[1]} {AT.search(name).group(2)}" if at else "", "subject": ""}):
+                continue
+            rest = self._rest(m["props"].get("name", ""), theirs)
+            s = (len(want & rest) + 0.5) / (len(want | rest) + 0.5) - 0.1 * (len(theirs) - 1)
+            if s > score:
+                best, score = i, s
+        if best is None or score < 0.34:
+            best = self._make(rid, x, own, at)
+        self.moved += 1
+        self.made[key] = best
+        return best
+
+    def _make(self, rid: str, x: tuple | None, own: set[tuple], at: tuple[str, str] | None) -> str:
+        """A record like ``rid`` for the fact's sample or condition: its label, its own words, and its links except those
+        to its samples; no value goes with it."""
+        n = self.nodes[rid]
+        name = str(n["props"].get("name") or "")
+        if at:
+            name = name.replace(at[0], at[1])
+        if x:
+            shown = next((str(self.nodes[i]["props"]["name"]) for i in self.of.get(x, [])), None) or self.spelled.get(x) or " ".join(x)
+            for o in sorted(own, key=len, reverse=True):
+                name = re.sub(r"[\W_]*".join(map(re.escape, o)) + r"[)\]]*", "", name, flags=re.I) if o in named_in(name, self.samples) else name
+            name = " ".join(name.split()).strip(" ,-/()") or n["label"]
+            name = f"{name}, {shown}"
+            name = re.sub(r"\s*(?:\b(?:on|over|of|for|with))?\s*,", ",", name)
+        kind = self.short(rid).split("/")[0]
+        slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:70]
+        new, k = f"{kind}/{slug}", 2
+        while any(self.short(i) == new for i in self.nodes):
+            new, k = f"{kind}/{slug}-{k}", k + 1
+        nid = rid[:len(rid) - len(self.short(rid))] + new
+        plain = {p: v for p, v in n["props"].items() if isinstance(v, str) and p in self.kept.get(n["label"], ()) or p == "technique"}
+        self.nodes[nid] = {"label": n["label"], "props": {**plain, "name": name}}
+        self.lines.append(f'{new} {n["label"]} @{{at}} | name="{name.replace(chr(34), chr(39))}"' + "".join(f"; {p}={v}" for p, v in plain.items()))
+        for t, a, b in list(self.links):
+            if a != rid or b not in self.nodes or t in ("SUPPORTS", "ABOUT", "REPORTED_IN", "PART_OF"):
+                continue
+            if x and b in self.things and self.nodes[b]["label"] in TESTED and self.things[b] in own:
+                to = self.edges.get(t, {}).get("to") or [self.nodes[b]["label"]]
+                same = [i for i in self.of.get(x, []) if self.nodes[i]["label"] in to]
+                b = next((i for i in same if self.nodes[i]["label"] == self.nodes[b]["label"]), same[0] if same else None)
+            if b and (t, nid, b) not in self.links:
+                self.links.append((t, nid, b))
+                self.lines.append(f"L {t} {new} {self.short(b)} @{{at}}")
+        return nid
+
+    kept: dict[str, tuple] = {}                          # {label: its required words}, set by the caller
+    spelled: dict[tuple, str] = {}                       # {name: as the source spells it}
+
+
+# ------------------------------------------------------------------------------------------------ the quantity
+def printed_label(text: str, number: str) -> str:
+    """The words a text prints right before a number: "COCE 81.5 %" -> COCE; none when they make it a condition."""
+    m = re.search(rf"(?<![\w.]){re.escape(number)}(?!\d)", text)
+    if not m:
+        return ""
+    before = re.split(r"[,;|(\[]|\d\s*(?:%|[A-Za-zµ°/²⁻¹-]+\d*)\s", text[:m.start()])[-1]
+    got = re.search(r"([A-Za-zµΔηα-ω*][\w*{}./-]*(?:[ ][A-Za-z][\w/*-]*){0,3})\s*(?:=|:|is|was|of|about|~|≈|up to)?\s*$", before)
+    said = got.group(1).strip() if got else ""
+    while said and said.split()[0].lower() in ("at", "in", "with", "to", "from", "and", "for", "by", "under", "over", "after", "or", "the", "than", "of", "is", "was"):
+        if said.split()[0].lower() in ("at", "in", "under", "with", "after", "for", "from", "to", "by", "over", "than"):
+            return ""                            # a condition, not the name of the number
+        said = said.partition(" ")[2]
+    return said
+
+
+def printed_beside(text: str, number: str, names: set[tuple]) -> tuple | None:
+    """The sample a text gives a number for: "higher than Al2O3 (0.3056)"."""
+    m = re.search(rf"\(\s*{re.escape(number)}(?!\d)", text)
+    before = words(text[:m.start()]) if m else ()
+    return max((n for n in names if before[-len(n):] == n), key=len, default=None)
+
+
+def at_quantity(statement: str) -> str | None:
+    """The quantity whose value a statement gives when it ends with it: "highest mineralization at RH" -> RH."""
+    m = re.search(r"\b(?:at|at an?|near|around) ([A-Za-z][\w/ -]{0,30})$", statement.strip())
+    return m.group(1).strip() if m and len(m.group(1).split()) <= 3 else None
+
+
+def a_condition(text: str, number: str) -> bool:
+    """Whether a text prints a number as a condition: after "at", "in", "under", "with", "after" or "for"."""
+    m = re.search(rf"(?<![\w.]){re.escape(number)}(?!\d)", text)
+    return bool(m and re.search(r"\b(?:at|in|under|with|after|for)\s+(?:~|≈|about |ca\.? )?$", text[:m.start()], re.I))
+
+
+def relative(key: str, fact: dict) -> str | None:
+    """The name of a change in per cent filed under the quantity that changed ("CO2 conversion increase vs unfilled")."""
+    if not key or CHANGE.search(key.replace("_", " ")) or str(fact.get("unit") or "").strip() != "%":
+        return None
+    m = CHANGE.search(fact["statement"]) or re.search(CHANGE.pattern + r"(?=\s*(?:vs|versus|over|relative|compared))", fact["context"] or "", re.I)
+    return f"{key}_{m.group(0).lower().rstrip('s')}" if m else None
+
+
+def _short_for(letters: str, long: str) -> bool:
+    """Whether an abbreviation can stand for the words: its letters in their order, from the first."""
+    long, at = re.sub(r"[^a-z0-9]", "", long.lower()), 0
+    if not long or letters[0] != long[0]:
+        return False
+    for c in letters:
+        at = long.find(c, at) + 1
+        if not at:
+            return False
+    return True
+
+
+def other_quantity(key: str, said: str, meaning: str = "") -> str | None:
+    """The quantity a printed label names when it is not ``key``; None when it agrees or says too little."""
+    if " " in said and sum(c.isupper() for c in said.split()[0]) >= 2:   # "FE of ethylene", "COCE total"
+        said = said.split()[0]
+    tokens = [w for w in key.lower().split("_") if len(w) > 1]
+    sure = [w for w in tokens if w not in UNLIKE] or tokens
+    abbreviated = " " not in said and (sum(c.isupper() for c in said) >= 2 or len(said) <= 3)
+    told = f"{said} {meaning}".lower()
+    if not said or not re.search(r"[A-Za-z]{2}", said) or not tokens:
+        return None
+    if all(re.search(rf"\b{re.escape(w[:5])}", told) for w in sure):
+        return None
+    if abbreviated:
+        letters = re.sub(r"[^a-z]", "", said.lower())
+        species = re.match(r"(?:co2|co|hcooh|ch4|c2h4|c2\+?|h2|o2)(?=[a-z]{2})", said.lower())
+        forms = [letters] + ([re.sub(r"[^a-z]", "", said[species.end():].lower())] if species else [])
+        if any(f and _short_for(f, "".join(tokens)) for f in forms):
+            return None
+        if not meaning:
+            return re.sub(r"[^a-z0-9]+", "_", said.lower()).strip("_") if sum(c.isupper() for c in said) >= 3 else None
+        return re.sub(r"[^a-z0-9]+", "_", re.split(r"[,;(]", meaning)[0].lower()).strip("_")[:50] or None
+    if any(re.search(rf"\b{re.escape(w[:5])}", told) for w in tokens) or len(said.split()) < 2:
+        return None
+    return re.sub(r"[^a-z0-9]+", "_", said.lower()).strip("_")[:50]
