@@ -17,8 +17,8 @@ answers.
 
 Only the text and the tables are read; a table whose cells the code cannot find is first transcribed from the page's
 image, as the command does with a figure model. PyMuPDF before version 2, the only one built for a browser, misses most
-tables and cuts others short, so with it every table is read from the image, and its own grid serves where that fails. The figures, and the pages without a text layer (:func:`start` has no OCR), are
-listed as not read, and the record is then not marked complete.
+tables and cuts others short, so with it every table is read from the image, and its own grid serves where that fails. The figures, and the pages
+without a text layer (:func:`start` has no OCR), are listed as not read, and the record is then not marked complete.
 """
 from __future__ import annotations
 
@@ -153,6 +153,9 @@ class Steps:
                 self._tables()
                 self.recorder = _Replayed(self.folder, self._model("write"), self._model("check"), figures=False, **self.settings)
             run = copy.copy(self.recorder)
+            for k, v in list(vars(run).items()):               # what a run adds to is its own: the next one starts afresh
+                if isinstance(v, (list, dict, set)):
+                    setattr(run, k, copy.copy(v))
             run.calls, run.failed, run.pictures, run.parts = list(self.looked), list(self.unseen), [], []
             rec = run.run()
         except Due as d:
