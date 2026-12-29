@@ -1,12 +1,17 @@
 // Questions to try on a graph, five at most: the graph's own (graphs/<id>/questions.yaml) first, then questions made
-// from the records the graph holds. A made question names records of this graph (its most tested reaction, the
-// driving force of those tests, the condition and outcome properties they carry values for, a catalyst, an
-// electrolyte, a poison, a component) and carries a graph query plan (`plan`, the plan language of
-// tools/pgraph_query.py and docs/querying.md) that finds the records answering it. The explorer runs that plan in the
-// page before it offers the question and offers it only when the plan returns rows (verifyQuestions); the plan only
-// verifies the question, it is not its answer: asked, the question goes the way a typed one goes (the model writes its
-// own plan, runs it and answers from the rows). No template is offered on the mere presence of a label, no model is
-// called, and the same graph always gives the same questions.
+// from the records the graph holds. A made question follows one of a few directions a catalysis reader asks in, the
+// same for every graph (DIRECTIONS): how a condition changes an outcome, what role a component plays, what makes the
+// catalysts fail, how two kinds of catalyst compare, what the explanations rest on, and, in reserve, how the catalysts
+// were prepared (a graph too small for these is asked what it tested). Each graph fills a direction in with its own records: the reaction, component or poison that the most
+// sources speak of, never the one with the most records, since one long paper would then set the question. A graph of
+// ten sources or more is asked only what at least three of them speak of; a direction it cannot fill is left out.
+//
+// Each made question carries a graph query plan (`plan`, the plan language of tools/pgraph_query.py and
+// docs/querying.md) that groups the records it is about and counts their sources. The explorer runs that plan in the
+// page before it offers the question and offers it only when enough groups come back (`least`, verifyQuestions); the
+// plan only verifies that the graph holds the records, it is not the answer: asked, the question goes the way a typed
+// one goes (the model writes its own plan, runs it and answers from the rows). No model is called, and the same graph
+// always gives the same questions.
 //
 // It reads what the explorer holds: a scale-catal document (a value is a value object with its status) or a bundle's
 // window as site/bundle.js reads it (a quantity is a present value object, a value the export kept as text is
@@ -23,9 +28,10 @@ function nameOf(n) {
 }
 
 // The properties a test's conditions are stated in, by driving force, in the order they are asked about; then its
-// outcomes. A question asks only about those the tests it names carry values for.
+// outcomes, and those asked about only when no other is stated (a fuel cell's tests give the current, not a
+// selectivity). A question asks only about those the tests it names carry values for.
 const CONDITIONS = {
-  electro: ["electrode_potential", "current_density", "cell_voltage", "current"],
+  electro: ["electrode_potential", "current_density", "cell_voltage", "temperature", "relative_humidity", "back_pressure"],
   photo: ["irradiance", "wavelength", "photon_flux"],
   plasma: ["discharge_power", "specific_energy_input", "applied_voltage"],
   electrothermo: ["temperature", "heating_power", "pressure", "space_velocity"],
@@ -34,17 +40,24 @@ const CONDITIONS = {
 const ALL_CONDITIONS = [...new Set(Object.values(CONDITIONS).flat())];
 const OUTCOMES = ["faradaic_efficiency", "partial_current_density", "selectivity", "conversion", "yield", "production_rate",
   "space_time_yield", "apparent_quantum_yield", "quantum_yield", "energy_yield", "photocurrent_density"];
-const FORCE = { thermo: "thermal", electrothermo: "electrothermal", electro: "electrochemical", photo: "photocatalytic", plasma: "plasma" };
-const WORDS = {                         // how a property reads in a question
-  electrode_potential: "electrode potentials", current_density: "current densities", cell_voltage: "cell voltages",
-  current: "currents", irradiance: "irradiances", wavelength: "wavelengths", photon_flux: "photon fluxes",
-  discharge_power: "discharge powers", specific_energy_input: "specific energy inputs", applied_voltage: "applied voltages",
-  temperature: "temperatures", heating_power: "heating powers", pressure: "pressures", space_velocity: "space velocities",
-  flow_rate: "flow rates", time_on_stream: "times on stream", faradaic_efficiency: "Faradaic efficiencies",
-  partial_current_density: "partial current densities", selectivity: "selectivities", conversion: "conversions",
-  yield: "yields", production_rate: "production rates", space_time_yield: "space-time yields",
-  apparent_quantum_yield: "apparent quantum yields", quantum_yield: "quantum yields", energy_yield: "energy yields",
-  photocurrent_density: "photocurrent densities",
+const LAST_OUTCOMES = ["current_density"];
+// conditions that say little of an outcome: a partial current is part of the current, a current against its potential a
+// polarization curve
+const SAME = { partial_current_density: ["current_density", "current"], current_density: ["electrode_potential", "cell_voltage", "current"] };
+const WORDS = {                         // how a property reads in a question, one and several
+  electrode_potential: ["electrode potential", "electrode potentials"], current_density: ["current density", "current densities"],
+  cell_voltage: ["cell voltage", "cell voltages"], relative_humidity: ["relative humidity", "relative humidities"],
+  back_pressure: ["back pressure", "back pressures"], irradiance: ["irradiance", "irradiances"],
+  wavelength: ["wavelength", "wavelengths"], photon_flux: ["photon flux", "photon fluxes"],
+  discharge_power: ["discharge power", "discharge powers"], specific_energy_input: ["specific energy input", "specific energy inputs"],
+  applied_voltage: ["applied voltage", "applied voltages"], temperature: ["temperature", "temperatures"],
+  heating_power: ["heating power", "heating powers"], pressure: ["pressure", "pressures"],
+  space_velocity: ["space velocity", "space velocities"], flow_rate: ["flow rate", "flow rates"],
+  time_on_stream: ["time on stream", "times on stream"], faradaic_efficiency: ["Faradaic efficiency"],
+  partial_current_density: ["partial current density"], selectivity: ["selectivity"], conversion: ["conversion"],
+  yield: ["yield"], production_rate: ["production rate"], space_time_yield: ["space-time yield"],
+  apparent_quantum_yield: ["apparent quantum yield"], quantum_yield: ["quantum yield"], energy_yield: ["energy yield"],
+  photocurrent_density: ["photocurrent density"],
 };
 // the names a bundle gives a value the scale-catal document keeps under one property
 const ALIASES = { pressure: ["pressure", "pressure_gauge"], space_velocity: ["space_velocity", "space_velocity_h2", "space_velocity_exit_gas"] };
@@ -59,6 +72,15 @@ function has(n, prop) {
   }
   return false;
 }
+// a value as text, to tell whether tests differ in it
+function valueOf(n, prop) {
+  for (const k of ALIASES[prop] || [prop]) {
+    const v = n?.props?.[k], text = n?.props?.[`${k}_as_reported`];
+    for (const x of Array.isArray(v) ? v : [v]) if (present(x)) return JSON.stringify([x.value, x.text_value, x.lower, x.upper, x.unit]);
+    if (typeof text === "string" && text.trim()) return text.trim();
+  }
+  return "";
+}
 function forcesOf(n) {
   let f = n?.props?.driving_forces;
   if (typeof f === "string") { try { f = JSON.parse(f); } catch { f = [f]; } }
@@ -68,16 +90,13 @@ function forcesOf(n) {
 // The graph as the questions read it: each record, its links out and in, and each test's reaction and catalyst.
 function graphOf(doc) {
   const nodes = doc?.nodes || [], links = doc?.links || [];
-  const byId = new Map(nodes.map((n) => [n.id, n])), out = new Map(), inn = new Map();
+  const byId = new Map(nodes.map((n) => [n.id, n])), out = new Map();
   for (const e of links) {
     if (!byId.has(e.source) || !byId.has(e.target)) continue;
     (out.get(e.source) || out.set(e.source, []).get(e.source)).push(e);
-    (inn.get(e.target) || inn.set(e.target, []).get(e.target)).push(e);
   }
   const targets = (id, type, label) => (out.get(id) || []).filter((e) => e.type === type).map((e) => byId.get(e.target))
     .filter((t) => !label || t.label === label);
-  const sources = (id, type, label) => (inn.get(id) || []).filter((e) => e.type === type).map((e) => byId.get(e.source))
-    .filter((s) => !label || s.label === label);
   // a test's catalyst, named: the Catalyst its sample is a formulation of (via "sample"), else the record it uses
   // (via "direct"), so that a plan follows the same links
   const catalystOf = (t) => {
@@ -86,171 +105,246 @@ function graphOf(doc) {
       if (c) return { rec: c, via: "sample" };
       if (nameOf(s)) return { rec: s, via: "direct" };
     }
+    const e = targets(t.id, "EXAMINES", "Catalyst").find(nameOf);        // some graphs say only which catalyst a test examines
+    if (e) return { rec: e, via: "examines" };
     return null;
   };
-  return { nodes, targets, sources, catalystOf };
+  return { nodes, byId, targets, links: (id, type) => (out.get(id) || []).filter((e) => e.type === type), catalystOf };
 }
 
-const byCount = (m) => [...m].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
-const group = (items, key) => {
-  const m = new Map();
-  for (const x of items) { const k = key(x); if (k) (m.get(k) || m.set(k, []).get(k)).push(x); }
-  return m;
-};
-// the property, of `props`, that the most of `tests` carry a value for (ties: the first listed), and those tests
-function best(tests, props) {
-  let top = null;
-  for (const p of props) {
-    const with_ = tests.filter((t) => has(t, p));
-    if (with_.length && (!top || with_.length > top.tests.length)) top = { prop: p, tests: with_ };
-  }
-  return top;
-}
 const lower = (s) => (/^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
 const and = (words) => words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`;
 
-// plan pieces: a record by name, the steps from a test to its reaction and to its catalyst
-const named = (value) => ({ where: [{ prop: "name", op: "eq", value }] });
+// ---- names a reader can follow
+// Metals by symbol and name: a catalyst's component is asked about when it is one or holds one, and "Cu" and "copper"
+// are one element when two kinds of catalyst are told apart.
+const METALS = { Li: "lithium", Na: "sodium", Mg: "magnesium", Al: "aluminium", K: "potassium", Ca: "calcium", Sc: "scandium", Ti: "titanium",
+  V: "vanadium", Cr: "chromium", Mn: "manganese", Fe: "iron", Co: "cobalt", Ni: "nickel", Cu: "copper", Zn: "zinc", Ga: "gallium",
+  Ge: "germanium", Sr: "strontium", Y: "yttrium", Zr: "zirconium", Nb: "niobium", Mo: "molybdenum", Ru: "ruthenium", Rh: "rhodium",
+  Pd: "palladium", Ag: "silver", Cd: "cadmium", In: "indium", Sn: "tin", Sb: "antimony", Ba: "barium", La: "lanthanum", Ce: "cerium",
+  Hf: "hafnium", Ta: "tantalum", W: "tungsten", Re: "rhenium", Os: "osmium", Ir: "iridium", Pt: "platinum", Au: "gold", Pb: "lead", Bi: "bismuth" };
+const METAL_NAMES = Object.entries(METALS).map(([s, n]) => [new RegExp(`\\b${n}\\b`, "gi"), s]);
+const symbols = (name) => METAL_NAMES.reduce((s, [re, sym]) => s.replace(re, sym), name);
+const metalsOf = (name) => (symbols(name).match(/[A-Z][a-z]?/g) || []).filter((s) => METALS[s]);
+// A label a paper gives its own sample or batch ("Catalyst No. 1 granular powder"), a note in brackets, a list, an
+// adsorbed state or an ion says little outside its paper.
+const plain = (name) => name.length <= 36 && !/\bno\. ?\d|\d{3}|[,;:*+\u2212]|\(class|as named|not (stated|identified)|unspecified|sample|series|batch|\([^)]{6,}\)/i.test(name);
+const component = (name) => plain(name) && metalsOf(name).length > 0 && !/foam|foil|mesh|paper|cloth|felt|plate|steel/i.test(name);
+// a name as a key: words in one case, a formula in its own (CO is not Co)
+const keyOf = (name) => (/[a-z]{3}/.test(name) ? name.toLowerCase() : name);
+// one name within another ("zinc" and "zinc oxide", "Cu" and "copper oxide"): not two things to tell apart
+const within = (a, b) => { const [x, y] = [symbols(a).toLowerCase(), symbols(b).toLowerCase()]; return x.includes(y) || y.includes(x); };
+// A reaction's name reads in a sentence when it holds a word ("co2rr co" and "her" do not) or is an equation.
+const equation = (name) => /->|\u2192|=/.test(name);
+const sayable = (name) => equation(name) || /[a-z]{5}/i.test(name);
+const saidOf = (name) => (equation(name) ? `the reaction ${name}` : `${/reaction\b/i.test(name) ? "the " : ""}${lower(name)}`);
+// One reaction goes by many names ("CO2 reduction reaction (CO2RR)", "Electrochemical CO2 reduction"): its key.
+const reactionKey = (name) => equation(name) ? name.replace(/\s+/g, "") : name.toLowerCase().replace(/\([^)]*\)/g, " ")
+  .replace(/electro(chemical|catalytic)?(ly)?[- ]?/g, " ").replace(/\b(the|reaction|overall|of)\b/g, " ").replace(/\s+/g, " ").trim();
+
+// ---- plan pieces: a record by one of its names, the steps from a test to its reaction and its catalyst's components,
+// and the sources each group rests on
+const named = (names) => ({ where: [names.length > 1 ? { prop: "name", op: "in", value: names } : { prop: "name", op: "eq", value: names[0] }] });
 const exists = (props) => props.map((prop) => ({ prop, op: "exists" }));
-const reactionStep = (rx) => ({ from: "test", edge: "OF_REACTION", to: "Reaction", as: "reaction", ...named(rx) });
-function catalystSteps(c, name) {
-  const where = name ? named(name) : {};
-  return c?.via === "sample"
-    ? [{ from: "test", edge: "USES_CATALYST", to: "CatalystSample", as: "sample" },
-      { from: "sample", edge: "HAS_FORMULATION", to: "Catalyst", as: "catalyst", ...where }]
-    : [{ from: "test", edge: "USES_CATALYST", ...(c ? { to: c.rec.label } : {}), as: "catalyst", ...where }];
-}
-const testPlan = (props, steps) => ({ match: { label: "CatalyticTest", as: "test", where: exists(props) }, steps,
-  return: ["test.name", "catalyst.name", ...props.map((p) => `test.${p}`)], limit: 50 });
+const reactionStep = (rx) => ({ from: "test", edge: "OF_REACTION", to: "Reaction", as: "reaction", ...named(rx.names) });
+const componentSteps = (via, label, names) => [...(via === "sample"
+  ? [{ from: "test", edge: "USES_CATALYST", to: "CatalystSample", as: "sample" }, { from: "sample", edge: "HAS_FORMULATION", to: "Catalyst", as: "catalyst" }]
+  : [{ from: "test", edge: via === "examines" ? "EXAMINES" : "USES_CATALYST", to: "Catalyst", as: "catalyst" }]),
+{ from: "catalyst", edge: "HAS_COMPONENT", to: label, as: "component", ...named(names) }];
+const bySource = (match, steps, key, from, need) => ({ match, steps: [...steps, { from, edge: "REPORTED_IN", to: "Source", as: "source" }],
+  group_by: [key], aggregate: [{ fn: "count_distinct", var: "source", as: "sources" }], having: [{ prop: "sources", op: "ge", value: need }], limit: 50 });
+
+const MANY = 10, NEED = 3;              // from MANY sources on, a question is one that NEED of them speak of
+const EXPLAINS = ["mechanism", "causal", "structure_property"];
+const CATALYSTS = ["Catalyst", "CatalystSample", "CatalyticTest"];
 
 export function makeQuestions(doc) {
   const g = graphOf(doc);
   if (!g.nodes.length) return [];
-  const out = [];
-  // names: the records' names the question is made from, each said in it as the graph names it; plan: the query that
-  // verifies it
-  const add = (question, kind, plan, names) => {
-    if (!out.some((q) => q.question === question)) out.push({ question, kind, made: true, names, plan });
+  const sourceCount = g.nodes.filter((n) => n.label === "Source").length, need = sourceCount >= MANY ? NEED : 1;
+  const cited = new Map();
+  const sourcesOf = (n) => cited.get(n.id) || cited.set(n.id, g.targets(n.id, "REPORTED_IN", "Source").map((s) => s.id)).get(n.id);
+  // Records gathered under a key, each key with the sources that speak of it, the most sources first. A record shared
+  // by many papers (a merged reaction) would lend its sources to whatever it is linked to, so what is gathered here is
+  // always a paper's own record: a test, a catalyst, a statement.
+  const rank = (pairs) => {
+    const m = new Map();
+    for (const [key, name, rec] of pairs) {
+      const x = m.get(key) || m.set(key, { key, by: new Map(), recs: new Set(), sources: new Set() }).get(key);
+      x.recs.add(rec);
+      const s = x.by.get(name) || x.by.set(name, new Set()).get(name);
+      for (const id of sourcesOf(rec)) { x.sources.add(id); s.add(id); }
+    }
+    return [...m.values()].map((x) => {
+      const names = [...x.by].sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0]));
+      return { key: x.key, name: names[0][0], names: names.map(([n]) => n).slice(0, 20), lead: names[0][1].size, recs: [...x.recs], n: x.sources.size };
+    }).filter((x) => x.n >= need).sort((a, b) => b.n - a.n || b.recs.length - a.recs.length || a.key.localeCompare(b.key));
   };
+  // what the plan asks of a group: the sources its leading name has here, NEED at most (a group is of one name)
+  const atLeast = (x) => Math.max(1, Math.min(need, x.lead));
 
-  // Tests: those of a named reaction that use a named catalyst and carry a value for a condition or an outcome.
-  const tests = g.nodes.filter((n) => n.label === "CatalyticTest" && g.catalystOf(n)
-    && [...ALL_CONDITIONS, ...OUTCOMES].some((p) => has(n, p)));
-  const byReaction = byCount(group(tests, (t) => g.targets(t.id, "OF_REACTION", "Reaction").map(nameOf).find(Boolean)));
-  const [rxName, rxTests] = byReaction[0] || [];
-  if (rxName) {
-    const rx = lower(rxName);
-    const forces = byCount(group(rxTests.flatMap((t) => forcesOf(t).map((f) => ({ f }))), (x) => x.f)).map(([f]) => f);
-    const conds = [...new Set([...forces.flatMap((f) => CONDITIONS[f] || []), ...(forces.length ? [] : ALL_CONDITIONS)])];
-    const force = forces.length === 1 && FORCE[forces[0]] ? ` (${FORCE[forces[0]]} tests)` : "";
-    // the condition most of them state, the outcome most of those state, and a second condition most of those state
-    const c1 = best(rxTests, conds);
-    const o = best(c1 ? c1.tests : rxTests, OUTCOMES);
-    const sel = o ? o.tests : c1?.tests || [];
-    const c2 = best(sel, conds.filter((p) => p !== c1?.prop));
-    const asked = [c1?.prop, c2 && c2.tests.length * 2 >= sel.length ? c2.prop : null].filter(Boolean);
-    const at = asked.length ? `at what ${and(asked.map((p) => WORDS[p]))}` : "";
-    if (sel.length) {
-      const asks = [at, o ? `with what ${WORDS[o.prop]}` : ""].filter(Boolean);
-      add(`Which catalysts were tested for ${rx}${force}, ${asks.length > 1 ? `${asks[0]}, and ${asks[1]}` : `and ${asks[0]}`}?`,
-        "conditions and outcomes", testPlan([...asked, ...(o ? [o.prop] : [])], [reactionStep(rxName), ...catalystSteps(null)]), [rxName]);
+  const used = new Map();                // a reaction already asked about counts half as much each time, so they vary
+  const pick = (list) => [...list].sort((a, b) => b.n / 2 ** (used.get(b.key) || 0) - a.n / 2 ** (used.get(a.key) || 0))[0];
+  const use = (x) => { if (x) used.set(x.key, (used.get(x.key) || 0) + 1); return x; };
+  const reactionsOf = (n, edge) => g.targets(n.id, edge, "Reaction").map(nameOf).filter((r) => r && sayable(r));
+  const byReaction = (recs, edge) => rank(recs.flatMap((r) => reactionsOf(r, edge).map((name) => [reactionKey(name), name, r])));
+
+  const tests = g.nodes.filter((n) => n.label === "CatalyticTest");
+  const statements = g.nodes.filter((n) => n.label === "Claim" || n.label === "Hypothesis");
+  const condsOf = (ts) => { const f = [...new Set(ts.flatMap(forcesOf))].flatMap((x) => CONDITIONS[x] || []); return f.length ? [...new Set(f)] : ALL_CONDITIONS; };
+  // all of them as one group, for a graph whose tests name no reaction
+  const together = (ts) => { const r = rank(ts.map((t) => ["", "", t]))[0]; return r ? [{ ...r, names: [] }] : []; };
+  const ofReaction = (ts) => byReaction(ts, "OF_REACTION");
+  const inRx = (rx) => (rx.names.length ? [reactionStep(rx)] : []);
+  const agree = need > 1 ? ", and do the sources agree" : "";
+  const q = (question, kind, names, plan, least = 1) => ({ question, kind, made: true, names, plan, least });
+
+  // How a condition changes an outcome: the pair the most sources state together for a reaction, the condition varied.
+  function effect() {
+    const found = [];
+    for (const groups of [ofReaction, together]) {
+      for (const outcomes of [OUTCOMES, LAST_OUTCOMES]) {
+        for (const o of found.length ? [] : outcomes) {
+          const withO = tests.filter((t) => has(t, o));
+          for (const c of withO.length ? condsOf(withO) : []) {
+            if (c === o || (SAME[o] || []).includes(c)) continue;
+            for (const rx of groups(withO.filter((t) => has(t, c)))) {
+              if (new Set(rx.recs.map((t) => valueOf(t, c))).size > 1) found.push({ ...rx, c, o });
+            }
+          }
+        }
+      }
     }
-    // one catalyst of them, the most tested, when they name more than one
-    const lead = o || c1, cats = byCount(group(lead ? lead.tests : [], (t) => nameOf(g.catalystOf(t).rec)));
-    if (cats.length > 1) {
-      const [cat, its] = cats[0], c = g.catalystOf(its[0]);
-      const cond = c1 && o && best(its, [c1.prop]);
-      add(o ? `What ${WORDS[o.prop]} did ${cat} give for ${rx}${cond ? `, and at what ${WORDS[c1.prop]}` : ""}?`
-        : `At what ${WORDS[c1.prop]} was ${cat} tested for ${rx}?`, "conditions and outcomes",
-      testPlan([...(cond || !o ? [c1.prop] : []), ...(o ? [o.prop] : [])], [reactionStep(rxName), ...catalystSteps(c, cat)]), [cat, rxName]);
-    }
-    // the electrolyte most of an electrochemical reaction's tests ran in
-    if (o && forces.includes("electro")) {
-      const els = byCount(group(o.tests, (t) => g.targets(t.id, "IN_ELECTROLYTE", "Electrolyte").map(nameOf).find(Boolean)));
-      if (els.length) add(`Which catalysts were tested for ${rx} in ${els[0][0]}, and with what ${WORDS[o.prop]}?`, "conditions and outcomes",
-        testPlan([o.prop], [reactionStep(rxName), { from: "test", edge: "IN_ELECTROLYTE", to: "Electrolyte", as: "electrolyte",
-          ...named(els[0][0]) }, ...catalystSteps(null)]), [rxName, els[0][0]]);
-    }
-    // has it been done: the component of the catalysts of the reaction's tests reported earliest, before the decade after
-    const yearOf = (n) => Math.min(...g.targets(n.id, "REPORTED_IN", "Source").map((s) => Number.parseInt(s.props?.year, 10)).filter(Number.isFinite));
-    const early = [];
-    for (const t of rxTests) {
-      const y = yearOf(t), c = g.catalystOf(t);
-      if (!Number.isFinite(y) || c.rec.label !== "Catalyst") continue;
-      for (const s of g.targets(c.rec.id, "HAS_COMPONENT", "ChemicalSpecies")) if (nameOf(s)) early.push({ part: nameOf(s), y, c });
-    }
-    const years = [...new Set(rxTests.map(yearOf).filter(Number.isFinite))];
-    if (early.length && years.length > 1) {
-      const [part, its] = byCount(group(early, (x) => x.part))[0];
-      const first = its.reduce((a, x) => (x.y < a.y ? x : a)), before = Math.floor(first.y / 10) * 10 + 10;
-      if (before <= Math.max(...years)) add(`Was ${part} reported as a catalyst for ${rx} before ${before}?`, "has this been done",
-        { ...testPlan([], [reactionStep(rxName), ...catalystSteps(first.c),
-          { from: "catalyst", edge: "HAS_COMPONENT", to: "ChemicalSpecies", as: "component", ...named(part) }]),
-        published_before: `${before}-01-01` }, [part, rxName]);
-    }
+    const x = use(pick(found));
+    return x && q(`How does ${WORDS[x.c][0]} change the ${WORDS[x.o][0]} ${x.name ? `in ${saidOf(x.name)}` : "of the catalysts tested"}${agree}?`, "condition effects",
+      x.name ? [x.name] : [], bySource({ label: "CatalyticTest", as: "test", where: exists([x.c, x.o]) }, inRx(x),
+        x.name ? "reaction.name" : "test.test_kind", "test", x.name ? atLeast(x) : 1));
   }
 
-  // A poison: the species most often named as inhibiting a catalyst or a test, and those it inhibits.
-  const inhibited = g.nodes.filter((n) => ["Catalyst", "CatalystSample", "CatalyticTest"].includes(n.label))
-    .flatMap((n) => g.targets(n.id, "INHIBITED_BY").filter(nameOf).map((s) => ({ poison: nameOf(s), label: n.label })));
-  const poison = byCount(group(inhibited, (x) => x.poison))[0];
-  if (poison) add(`What activity losses did the sources attribute to ${poison[0]}, and on which catalysts?`, "what failed and why",
-    { match: { label: "ChemicalSpecies", as: "poison", ...named(poison[0]) },
-      steps: [{ from: "poison", edge: "INHIBITED_BY", direction: "in", as: "inhibited" }],
-      return: ["poison.name", "inhibited.name"], limit: 50 }, [poison[0]]);
-
-  // A component: what the sources say it does (statements about it and about a catalyst that contains it), and how
-  // the catalysts that contain it were prepared (the preparations of their samples).
-  const holders = group(g.nodes.filter((n) => n.label === "Catalyst").flatMap((c) =>
-    g.targets(c.id, "HAS_COMPONENT", "ChemicalSpecies").filter(nameOf).map((s) => ({ c, s }))), (x) => x.s.id);
-  const said = [], made = [];
-  for (const [sid, xs] of holders) {
-    const part = nameOf(xs[0].s), cats = new Set(xs.map((x) => x.c.id));
-    const statements = ["Claim", "Hypothesis"].flatMap((l) => g.sources(sid, "ABOUT", l))
-      .filter((st) => g.targets(st.id, "ABOUT").some((t) => cats.has(t.id)));
-    if (statements.length) said.push([part, statements]);
-    const preps = [...cats].flatMap((c) => g.sources(c, "HAS_FORMULATION", "CatalystSample")).flatMap((s) => g.targets(s.id, "PREPARED_BY", "Preparation"));
-    if (preps.length) made.push([part, preps]);
+  // What harms a catalyst or a test: the poisons the most sources name, three at most; else the tests of stability.
+  const inhibited = g.nodes.filter((n) => CATALYSTS.includes(n.label)).flatMap((n) => g.targets(n.id, "INHIBITED_BY").map(nameOf)
+    .filter((p) => p && plain(p)).map((p) => [keyOf(p), p, n]));
+  const poisons = rank(inhibited);
+  function failure() {
+    const top = [];
+    for (const p of poisons) if (top.length < 3 && !top.some((t) => within(t.name, p.name))) top.push(p);
+    if (top.length) {
+      const names = top.map((p) => p.name), one = names.length < 2;
+      return q(`How ${one ? "does" : "do"} ${and(names)} harm the catalysts, and what do the sources say prevents it?`, "failure and stability", names,
+        bySource({ label: "ChemicalSpecies", as: "poison", ...named(names) }, [{ from: "poison", edge: "INHIBITED_BY", direction: "in", as: "inhibited" }],
+          "poison.name", "inhibited", Math.min(...top.map(atLeast))), names.length);
+    }
+    const aged = tests.filter((t) => t.props?.test_kind === "stability"), byRx = ofReaction(aged);
+    const x = use(pick(byRx.length ? byRx : together(aged)));
+    return x && q(`What makes ${x.name ? `catalysts for ${saidOf(x.name)}` : "these catalysts"} lose activity over time, and what do the sources say prevents it?`,
+      "failure and stability", x.name ? [x.name] : [], bySource({ label: "CatalyticTest", as: "test", where: [{ prop: "test_kind", op: "eq", value: "stability" }] },
+        inRx(x), x.name ? "reaction.name" : "test.test_kind", "test", x.name ? atLeast(x) : need));
   }
-  const top = (list) => list.sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
-  const role = top(said)[0];
-  if (role) add(`What do the sources say ${role[0]} does in the catalysts that contain it?`, "authors' interpretations",
-    { match: { label: "ChemicalSpecies", as: "component", ...named(role[0]) },
-      steps: [{ from: "component", edge: "ABOUT", direction: "in", as: "statement" },
-        { from: "statement", edge: "ABOUT", to: "Catalyst", as: "catalyst" },
-        { from: "catalyst", edge: "HAS_COMPONENT", to: "ChemicalSpecies", as: "held", ...named(role[0]) }],
-      return: ["statement.name", "catalyst.name"], limit: 50 }, [role[0]]);
-  const preps = top(made), prep = preps.find(([p]) => p !== role?.[0]) || preps[0];
-  if (prep) add(`How were the catalysts containing ${prep[0]} prepared?`, "preparation",
-    { match: { label: "ChemicalSpecies", as: "component", ...named(prep[0]) },
-      steps: [{ from: "component", edge: "HAS_COMPONENT", direction: "in", to: "Catalyst", as: "catalyst" },
+
+  // The components of catalysts, by name: those that hold a metal, with the catalysts that hold them.
+  const isPart = (e) => !["support", "binder", "ligand", "adsorbate", "precursor", "other"].includes(e.props?.role);
+  const partsOf = (c, all) => g.links(c.id, "HAS_COMPONENT").filter((e) => all || isPart(e)).map((e) => g.byId.get(e.target))
+    .filter((s) => s && nameOf(s) && component(nameOf(s)));
+  // a component's key says which kind of record it is, since a plan matches one: a species and a material of one name
+  // are gathered apart
+  const partKey = (s) => `${s.label}|${keyOf(nameOf(s))}`, labelOf = (x) => x.key.split("|")[0];
+
+  // The role of a component: one that catalysts hold and the most sources make statements about, not one named a poison.
+  function role() {
+    const held = new Set(g.nodes.filter((n) => n.label === "Catalyst").flatMap((c) => partsOf(c, true).map((s) => keyOf(nameOf(s)))));
+    const bad = new Set(inhibited.map(([k]) => k));
+    const said = rank(statements.flatMap((st) => g.targets(st.id, "ABOUT").filter((s) => ["ChemicalSpecies", "Material"].includes(s.label) && nameOf(s))
+      .filter((s) => held.has(keyOf(nameOf(s))) && !bad.has(keyOf(nameOf(s)))).map((s) => [partKey(s), nameOf(s), st])));
+    const x = said[0];
+    return x && q(`What role do the sources give ${x.name} in the catalysts that contain it, and what evidence supports each explanation?`, "roles and mechanism", [x.name],
+      bySource({ label: labelOf(x), as: "component", ...named(x.names) }, [{ from: "component", edge: "ABOUT", direction: "in", as: "statement" }],
+        "component.name", "statement", atLeast(x)));
+  }
+
+  // Two kinds of catalyst tested for one reaction: the two components the most sources tested, mostly in different catalysts.
+  function comparison() {
+    const found = [];
+    for (const [groups, o] of [ofReaction, together].flatMap((g_) => [...OUTCOMES, ...LAST_OUTCOMES].map((o_) => [g_, o_]))) {
+      const withO = tests.filter((t) => has(t, o));
+      for (const rx of withO.length ? groups(withO) : []) {
+        const cat = new Map(rx.recs.map((t) => [t, g.catalystOf(t)]).filter(([, c]) => c?.rec.label === "Catalyst"));
+        const pairs = [...cat].flatMap(([t, c]) => partsOf(c.rec).map((s) => [partKey(s), nameOf(s), t]));
+        const top = rank(pairs).slice(0, 8);
+        for (let i = 0; i < top.length; i++) for (let j = i + 1; j < top.length; j++) {
+          const [a, b] = [top[i], top[j]], ofA = new Set(a.recs), both = b.recs.filter((t) => ofA.has(t)).length;
+          if (labelOf(a) !== labelOf(b) || within(a.name, b.name) || both * 2 > Math.min(a.recs.length, b.recs.length)) continue;
+          const ways = [...a.recs, ...b.recs].map((t) => cat.get(t).via);
+          const via = ["sample", "examines", "direct"].sort((v, w) => ways.filter((y) => y === w).length - ways.filter((y) => y === v).length)[0];
+          found.push({ ...rx, n: b.n, a, b, o, via, label: labelOf(a) });
+        }
+      }
+      if (found.length) break;             // the first outcome that tells two kinds apart
+    }
+    const x = use(pick(found));
+    if (!x) return compared();
+    const ts = [...new Set([...x.a.recs, ...x.b.recs])], conds = condsOf(ts).filter((c) => c !== x.o && ts.filter((t) => has(t, c)).length * 2 >= ts.length).slice(0, 2);
+    return q(`How do catalysts containing ${x.a.name} compare with those containing ${x.b.name}${x.name ? ` for ${saidOf(x.name)}` : ""}`
+      + `${conds.length ? `, at similar ${and(conds.map((c) => WORDS[c][1]))}` : ", under similar conditions"}?`, "comparison", [x.a.name, x.b.name, ...(x.name ? [x.name] : [])],
+    bySource({ label: "CatalyticTest", as: "test", where: exists([x.o]) }, [...inRx(x), ...componentSteps(x.via, x.label, [x.a.name, x.b.name])],
+      "component.name", "test", Math.min(atLeast(x.a), atLeast(x.b))), 2);
+  }
+
+  // Where the tests do not tell two kinds apart: the comparisons the sources themselves state, of a reaction or at all.
+  function compared() {
+    const stated = statements.filter((s) => s.props?.claim_kind === "comparison"), byRx = byReaction(stated, "ABOUT");
+    const x = use(pick(byRx.length ? byRx : together(stated)));
+    return x && q(`Which catalysts do the sources report as better than others${x.name ? ` for ${saidOf(x.name)}` : ""}, and how do they explain the difference?`, "comparison",
+      x.name ? [x.name] : [], bySource({ label: "Claim", as: "statement", where: [{ prop: "claim_kind", op: "eq", value: "comparison" }] },
+        x.name ? [{ from: "statement", edge: "ABOUT", to: "Reaction", as: "reaction", ...named(x.names) }] : [],
+        x.name ? "reaction.name" : "statement.claim_kind", "statement", x.name ? atLeast(x) : need));
+  }
+
+  // What the explanations of a reaction rest on: the statements that explain it, else any about it.
+  function evidence() {
+    const explains = statements.filter((s) => s.label === "Hypothesis" || EXPLAINS.includes(s.props?.claim_kind));
+    const why = byReaction(explains, "ABOUT"), x = use(pick(why.length ? why : byReaction(statements, "ABOUT")));
+    return x && q(`Which ${why.length ? "explanations of" : "conclusions about"} ${saidOf(x.name)} rest on measurements, which on calculations, and which are only proposed?`, "strength of evidence", [x.name],
+      bySource({ label: "Reaction", as: "reaction", ...named(x.names) }, [{ from: "reaction", edge: "ABOUT", direction: "in", as: "statement" }],
+        "reaction.name", "statement", atLeast(x)));
+  }
+
+  // In reserve, and the main one of a graph of syntheses: how the catalysts that hold a component were prepared.
+  function preparation() {
+    const madeBy = new Map();              // a preparation and its sample are linked from either end
+    for (const p of g.nodes) if (p.label === "Preparation") for (const s of g.targets(p.id, "HAS_OUTPUT", "CatalystSample")) madeBy.set(s, "out");
+    for (const s of g.nodes) if (s.label === "CatalystSample" && g.targets(s.id, "PREPARED_BY", "Preparation").length) madeBy.set(s, "by");
+    const found = ["by", "out"].flatMap((way) => rank([...madeBy].filter(([, w]) => w === way).flatMap(([s]) => g.targets(s.id, "HAS_FORMULATION", "Catalyst")
+      .flatMap((c) => partsOf(c).map((p) => [partKey(p), nameOf(p), s])))).slice(0, 1).map((x) => ({ ...x, way })));
+    const x = found.sort((a, b) => b.n - a.n)[0];
+    return x && q(`How do the ways of preparing catalysts containing ${x.name} differ, and what do the sources say each changes?`, "preparation", [x.name],
+      bySource({ label: labelOf(x), as: "component", ...named(x.names) }, [
+        { from: "component", edge: "HAS_COMPONENT", direction: "in", to: "Catalyst", as: "catalyst" },
         { from: "catalyst", edge: "HAS_FORMULATION", direction: "in", to: "CatalystSample", as: "sample" },
-        { from: "sample", edge: "PREPARED_BY", to: "Preparation", as: "preparation" }],
-      return: ["catalyst.name", "preparation.name", "preparation.method"], limit: 50 }, [prep[0]]);
+        x.way === "by" ? { from: "sample", edge: "PREPARED_BY", to: "Preparation", as: "preparation" }
+          : { from: "sample", edge: "HAS_OUTPUT", direction: "in", to: "Preparation", as: "preparation" }], "component.name", "sample", atLeast(x)));
+  }
 
-  // A comparison: the catalyst compared most often, and those it was compared with.
-  const compared = group(g.nodes.filter((n) => n.label === "Catalyst" && nameOf(n)).flatMap((n) => [
-    ...g.targets(n.id, "COMPARED_WITH"), ...g.sources(n.id, "COMPARED_WITH")].map((m) => ({ n, m }))), (x) => nameOf(x.n));
-  const cmp = byCount(compared)[0];
-  if (cmp) add(`Which catalysts were compared with ${cmp[0]}, and which performed better?`, "comparisons",
-    { match: { label: "Catalyst", as: "catalyst", ...named(cmp[0]) },
-      steps: [{ from: "catalyst", edge: "COMPARED_WITH", direction: "both", as: "other" }],
-      return: ["catalyst.name", "other.name"], limit: 50 }, [cmp[0]]);
+  // What was tested at all: for a small graph (one paper, a few tests) that fills in none of the directions above.
+  function tested() {
+    const x = use(pick(ofReaction(tests)));
+    return x && q(`Which catalysts were tested for ${saidOf(x.name)}, under what conditions and with what results?`, "conditions and outcomes", [x.name],
+      bySource({ label: "CatalyticTest", as: "test" }, inRx(x), "reaction.name", "test", atLeast(x)));
+  }
 
-  // A characterization: the catalyst whose samples were characterized most, and what was found.
-  const chars = group(g.nodes.filter((n) => n.label === "Characterization").flatMap((ch) => g.targets(ch.id, "CHARACTERIZES", "CatalystSample")
-    .flatMap((s) => g.targets(s.id, "HAS_FORMULATION", "Catalyst")).filter(nameOf).map((c) => ({ ch, c: nameOf(c) }))), (x) => x.c);
-  const ch = byCount(chars)[0];
-  if (ch) add(`What did the characterizations of ${ch[0]} show?`, "characterization",
-    { match: { label: "Catalyst", as: "catalyst", ...named(ch[0]) },
-      steps: [{ from: "catalyst", edge: "HAS_FORMULATION", direction: "in", to: "CatalystSample", as: "sample" },
-        { from: "sample", edge: "CHARACTERIZES", direction: "in", to: "Characterization", as: "characterization" }],
-      return: ["characterization.name", "characterization.technique"], limit: 50 }, [ch[0]]);
+  // The directions in the order offered, then a second reaction for those that ask about one, to fill the list of a
+  // graph that leaves a direction out.
+  const out = [];
+  for (const direction of [effect, role, failure, comparison, evidence, preparation, effect, evidence]) {
+    const made = direction();
+    if (made && !out.some((x) => x.question === made.question)) out.push(made);
+  }
+  if (out.length < 2) { const made = tested(); if (made) out.push(made); }
   return out;
 }
 
-// Whether a query result answers a made question: its plan ran and returned rows.
-export const answers = (r) => !!r && !r.error && r.status === "answered" && Number(r.returned?.matched) > 0;
+// Whether a query result answers a made question: its plan ran and returned the groups it needs (`least`: both kinds of
+// catalyst of a comparison, one otherwise).
+export const answers = (r, least = 1) => !!r && !r.error && r.status === "answered" && Number(r.returned?.matched) >= least;
 
 // The list the explorer offers: the graph's own questions first, then the made ones its plans verified, five at most.
 export function questionsFor(entry, verified = []) {
@@ -264,14 +358,16 @@ export function questionsFor(entry, verified = []) {
 }
 
 // The made questions of a graph that its plans verify, run by `query` (the page's SCALE worker, or any runner of the
-// plan language), in order and one at a time. A plan that returns no row, or an error of its own ({error}), leaves its
-// question out; a runner that fails (it throws: SCALE could not read or hold the graph) is no verdict on any question,
-// so it is thrown on to the caller, which offers none and says why, never an empty list that looks like a verdict.
+// plan language), in order and one at a time, until there are five. A plan that returns too few groups, or an error of
+// its own ({error}), leaves its question out; a runner that fails (it throws: SCALE could not read or hold the graph)
+// is no verdict on any question, so it is thrown on to the caller, which offers none and says why, never an empty list
+// that looks like a verdict.
 export async function verifyQuestions(doc, query) {
   const out = [];
   for (const q of makeQuestions(doc)) {
     const r = await query(q.plan);
-    if (answers(r)) out.push(q);
+    if (answers(r, q.least)) out.push(q);
+    if (out.length >= MAX_QUESTIONS) break;
   }
   return out;
 }
