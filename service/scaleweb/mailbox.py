@@ -127,6 +127,9 @@ def _one_page(data: bytes) -> bool:
         return False
 
 
+NOT_WORDS = re.compile(r"[^A-Za-z\u00aa-\uffff]+")            # digits, signs and spaces
+
+
 def fact_record(raw: bytes) -> dict:
     """The record in ``raw``, or a ValueError for anything ``scale.factrecord`` would not have written: it comes from
     whoever signed in, and a text longer than a fact's, wherever it stands, or a structure without end is not kept."""
@@ -148,7 +151,7 @@ def fact_record(raw: bytes) -> dict:
         todo = [x]
         while todo:
             v = todo.pop()
-            if isinstance(v, str) and len(v) > MAX_FIELD:
+            if isinstance(v, str) and len(v) > MAX_FIELD and (len(v) > 20 * MAX_FIELD or len(NOT_WORDS.sub("", v)) > MAX_FIELD):   # a list of numbers is no text
                 return False
             todo += [*v, *v.values()] if isinstance(v, dict) else v if isinstance(v, list) else []
         return True

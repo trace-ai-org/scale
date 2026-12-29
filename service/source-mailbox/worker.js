@@ -97,7 +97,7 @@ async function receive(request, env) {
 function bounded(record) {
   for (const todo = [record]; todo.length;) {
     const v = todo.pop();
-    if (typeof v === "string" && v.length > MAX_FIELD) return false;
+    if (typeof v === "string" && v.length > MAX_FIELD && (v.length > 20 * MAX_FIELD || v.replace(/[^A-Za-z\u00aa-\uffff]+/g, "").length > MAX_FIELD)) return false;   // a list of numbers is no text
     if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) { if (k.length > MAX_FIELD) return false; todo.push(x); }
   }
   return true;

@@ -421,3 +421,22 @@ def test_a_broken_picture_is_replaced_and_a_dropped_paper_stays_gone_with_other_
     longer = f"[page 1]\n{TITLE}\nhttps://doi.org/{DOI}\n\n[page S1]\nmore\n"
     assert mailbox.collect(box(waiting(text=longer, pdf=pdf, login="eve")), archive)["collected"][0]["kept"]
     assert [m["sha256"] for m in archive.entries()] == [key] and archive.pdf(key) is None
+
+
+def test_a_dropped_paper_stays_gone_as_another_download(tmp_path):
+    archive, pdf = Archive(tmp_path / "papers"), paper(tmp_path)
+    mailbox.collect(box(waiting(pdf=pdf)), archive)
+    key = archive.entries()[0]["sha256"]
+    archive.to_facts(key, made(tmp_path, pdf, record(), {}), drop_paper=True)
+    marked = f"[page 1]\n{TITLE}\nhttps://doi.org/{DOI}\nDownloaded by a library\n"
+    for more in ({"pdf": pdf + b"\n% other metadata"}, {"pdf": pdf + b"\n% watermark", "text": marked}):
+        assert mailbox.collect(box(waiting(login="eve", **more)), archive)["collected"][0]["kept"]
+        assert [m["sha256"] for m in archive.entries()] == [key] and archive.pdf(key) is None
+
+
+def test_a_long_list_of_numbers_is_no_text_and_a_long_text_is():
+    rec = record()
+    numbers_ = ", ".join(f"{n}.{n:04d}" for n in range(600))
+    assert mailbox.fact_record(json.dumps({**rec, "set_aside": {"S3.1": numbers_ + ": atomic coordinates"}}).encode())
+    with pytest.raises(ValueError):
+        mailbox.fact_record(json.dumps({**rec, "set_aside": {"S3.1": "a sentence of the paper " * 200}}).encode())

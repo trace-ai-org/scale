@@ -95,9 +95,11 @@ class Archive:
             return None
         text = pages.read_text(encoding="utf-8")
         sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
-        # a paper replaced by its facts does not come back, whatever pages its text has this time
-        gone = next((m["sha256"] for m in self.entries() if (m.get("paper") or {}).get("deleted_at") and m["paper"].get("sha256") == _digest(pdf)),
-                    None) if pdf is not None and pdf.is_file() else None
+        # a paper replaced by its facts does not come back, whatever pages its text has this time and whatever its file
+        dropped = [m for m in self.entries() if (m.get("paper") or {}).get("deleted_at")]
+        digest = _digest(pdf) if pdf is not None and pdf.is_file() else None
+        gone = next((m["sha256"] for m in dropped if m["sha256"] == sha or digest and m["paper"].get("sha256") == digest
+                     or record is None and doi and str(m.get("doi") or "").lower() == str(doi).lower()), None)
         sha = gone or sha
         folder = self.root / sha
         folder.mkdir(parents=True, exist_ok=True)
