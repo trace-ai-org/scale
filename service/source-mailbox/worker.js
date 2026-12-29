@@ -93,6 +93,15 @@ async function receive(request, env) {
 
 // The facts recorded from a paper, of any licence: they are in the record's own words. The pictures beside them are the
 // publisher's, so they are taken as a paper is: under an open licence, or when the maintainers may receive the others.
+// A fact is a few words and a number: a text longer than that, wherever it stands in the record, is none
+function bounded(record) {
+  for (const todo = [record]; todo.length;) {
+    const v = todo.pop();
+    if (typeof v === "string" && v.length > MAX_FIELD) return false;
+    if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) { if (k.length > MAX_FIELD) return false; todo.push(x); }
+  }
+  return true;
+}
 const plainDoi = (d) => String(d || "").trim().toLowerCase().replace(/^(https?:\/\/(dx\.)?doi\.org\/|doi:)/, "");
 async function receiveFacts(request, env) {
   if (Number(request.headers.get("content-length") || 0) > MAX_BYTES) return [413, "the facts are too large (45 MB at most)"];
@@ -107,8 +116,7 @@ async function receiveFacts(request, env) {
   if (pictures.length > MAX_PICTURES || pictures.some((p) => typeof p === "string" || !PICTURE.test(p.name || ""))) return [400, "a picture of a record is a small PDF named in it"];
   const raw = new TextEncoder().encode(text);
   if (raw.length > MAX_RECORD) return [413, "the record is too large (8 MB at most)"];
-  // a fact is a few words and a number: a run of the paper's text is none
-  if (record.facts.some((f) => !f || typeof f !== "object" || Object.values(f).some((v) => typeof v === "string" && v.length > MAX_FIELD))) return [400, "not a fact record"];
+  if (record.facts.some((f) => !f || typeof f !== "object" || Array.isArray(f)) || !bounded(record)) return [400, "not a fact record"];
   if (raw.length + pictures.reduce((n, p) => n + p.size, 0) > MAX_BYTES) return [413, "the facts are too large (45 MB at most)"];
   const listed = new Map((Array.isArray(record.figures?.kept) ? record.figures.kept : []).map((k) => [k?.file, k?.sha256]));
   const meta = details(given), own = plainDoi(record.source?.doi);
@@ -125,7 +133,7 @@ async function receiveFacts(request, env) {
   const sha = await sha256(raw), at = `facts/${login}/${sha}/`, names = Object.keys(files);
   await env.BUCKET.put(at + "record.json", text);
   for (const n of names) await env.BUCKET.put(at + n, files[n]);
-  await env.BUCKET.put(at + "meta.json", JSON.stringify({ ...meta, licence: licence || "", record_sha256: sha, pictures: names, github: login, agreed_at: new Date().toISOString() }));
+  await env.BUCKET.put(at + "meta.json", JSON.stringify({ ...meta, licence: licence || "", licence_checked: licence !== null, record_sha256: sha, pictures: names, github: login, agreed_at: new Date().toISOString() }));
   return [201, { kept: sha, pictures: names.length, not_taken: pictures.length - names.length }];
 }
 

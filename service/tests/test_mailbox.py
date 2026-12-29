@@ -62,7 +62,7 @@ for (const [m, o] of [[{}, { origin: "https://evil.example" }], [{}, { token: "b
   [{}, { pics: [["../a.pdf", PIC]] }], [{}, { pics: [["fig2.pdf", PIC]] }], [{}, { pics: [["fig1a.pdf", PIC + "changed"]] }], [{}, { pics: [["fig1a.pdf", "<html>"]] }]]) out.facts_refused.push((await facts(m, o))[0]);
 out.facts_nothing_stored = store.size === 0;
 const long = { ...RECORD, facts: [{ id: "f1", statement: "word ".repeat(1000) }] };
-out.facts_more = [(await facts({ doi: "10.1234/open.1" }, { record: { ...RECORD, source: { doi: "10.1234/closed" } } }))[0], (await facts({}, { record: long }))[0],
+out.facts_more = [(await facts({ doi: "10.1234/open.1" }, { record: { ...RECORD, source: { doi: "10.1234/closed" } } }))[0], (await facts({}, { record: long }))[0], (await facts({}, { record: { ...RECORD, set_aside: { "1.1": ["word ".repeat(1000)] } } }))[0],
   (await facts({ doi: "10.1234/down" }))[0], (await facts({ doi: "10.1234/down" }, { pics: [] }))[0]];
 store.clear();
 out.facts_open = await facts({}, { record: { ...RECORD, source: { doi: "https://doi.org/10.1234/OPEN.1" } } }); out.facts_closed = await facts({ doi: "10.1234/closed" }, { record: { ...RECORD, title: "closed" } });
@@ -128,7 +128,7 @@ def test_the_mailbox_takes_facts_of_any_paper_and_pictures_only_of_an_open_one(t
     shutil.copy(REPO / "service/source-mailbox/worker.js", tmp_path / "worker.mjs")
     out = _node(tmp_path, WORKER, tmp_path / "worker.mjs")
     assert out["facts_refused"] == [403, 401, 403, 400, 400, 400, 400, 400, 400, 400] and out["facts_nothing_stored"]
-    assert out["facts_more"] == [400, 400, 503, 201]                          # another DOI, running text, no word from Crossref
+    assert out["facts_more"] == [400, 400, 400, 503, 201]                          # another DOI, running text, no word from Crossref
     assert out["facts_open"][0] == 201 and out["facts_open"][1]["pictures"] == 1 and out["facts_open"][1]["not_taken"] == 0
     assert out["facts_closed"][0] == 201 and out["facts_closed"][1]["pictures"] == 0 and out["facts_closed"][1]["not_taken"] == 1
     assert out["facts_listed"] == 2 and out["facts_without_key"] == [401] * 3 and out["facts_apart"] == 0
@@ -287,7 +287,7 @@ def test_a_mailbox_that_knows_no_facts_is_still_emptied_of_its_papers(tmp_path):
 
 @pytest.mark.parametrize("change", [
     {"source": "x"}, {"figures": {"kept": [{"file": 1, "sha256": "a"}]}}, {"figures": {"kept": [{"file": "../a.pdf", "sha256": "a"}]}}, {"facts": [1]},
-    {"facts": [fact(statement="a paper's text " * 1000)]}, {"facts": [{**fact(), "subject": ["x"]}]}, {"title": "\ud800"}, {"names": "Cu"}, "nested",
+    {"facts": [fact(statement="a paper's text " * 1000)]}, {"facts": [{**fact(), "subject": 5}]}, {"title": "\ud800"}, {"names": "Cu"}, "nested", {"more": "a text " * 1000}, {"set_aside": {"1.1": ["a text " * 1000]}},
     {"facts": [{**fact(), "figure": "f" * 5000, "x": "t", "x_unit": "s", "points": [[1, 2]] * 100}]}])
 def test_a_record_no_recorder_wrote_stays_and_holds_no_other_up(tmp_path, change):
     bad = waiting_facts(record(**(change if isinstance(change, dict) else {})), login="eve")
@@ -384,3 +384,37 @@ def test_a_kept_paper_becomes_its_facts_and_does_not_come_back(tmp_path):
     files = waiting(pdf=pdf, login="bob")                                                    # the same paper, sent again
     assert mailbox.collect(box(files), archive)["collected"][0]["kept"] and not files
     assert archive.pdf(key) is None and (folder / "pages.txt").read_text() == text and len(archive.entries()[0]["consents"]) == 2
+
+
+def test_an_axis_of_categories_and_a_legend_of_several_names_are_facts(tmp_path):
+    bars = {**fact(), "subject": ["Cu-1", "Cu-2"], "figure": "fig1a:s1", "x": "catalyst", "x_unit": None, "points": [["Cu-1", 1.2], ["Cu-2", 2.4]]}
+    archive = Archive(tmp_path / "papers")
+    assert mailbox.collect(box(waiting_facts(record(facts=[bars]))), archive)["collected"][0]["kept"]
+    assert "Cu-2" in (archive.root / archive.entries()[0]["sha256"] / "pages.txt").read_text()
+
+
+def test_a_source_without_a_doi_is_filed_and_an_unanswered_licence_is_said(tmp_path):
+    files = waiting_facts(record(source={"slug": "a"}, title=None))
+    key = next(k for k in files if k.endswith("meta.json"))
+    files[key] = json.dumps({**json.loads(files[key]), "doi": "", "title": "", "licence": "", "licence_checked": False}).encode()
+    archive = Archive(tmp_path / "papers")
+    assert mailbox.collect(box(files), archive)["collected"][0]["kept"]
+    [m] = archive.entries()
+    assert "did not answer" in m["rights"]["basis"] and m["about"]["identified"] is False
+
+
+def test_a_broken_picture_is_replaced_and_a_dropped_paper_stays_gone_with_other_pages(tmp_path):
+    good, archive = one_page(), Archive(tmp_path / "papers")
+    rec = record({"fig1a.pdf": good})
+    mailbox.collect(box(waiting_facts(rec, {"fig1a.pdf": good})), archive)
+    at = archive.root / archive.entries()[0]["sha256"] / "pictures/fig1a.pdf"
+    at.write_bytes(good[:20])                                                          # a copy stopped halfway
+    mailbox.collect(box(waiting_facts(rec, {"fig1a.pdf": good}, "bob")), archive)
+    assert at.read_bytes() == good
+    archive, pdf = Archive(tmp_path / "more"), paper(tmp_path)
+    mailbox.collect(box(waiting(pdf=pdf)), archive)
+    key = archive.entries()[0]["sha256"]
+    archive.to_facts(key, made(tmp_path, pdf, record(), {}), drop_paper=True)
+    longer = f"[page 1]\n{TITLE}\nhttps://doi.org/{DOI}\n\n[page S1]\nmore\n"
+    assert mailbox.collect(box(waiting(text=longer, pdf=pdf, login="eve")), archive)["collected"][0]["kept"]
+    assert [m["sha256"] for m in archive.entries()] == [key] and archive.pdf(key) is None

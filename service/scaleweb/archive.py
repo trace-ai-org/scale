@@ -95,11 +95,14 @@ class Archive:
             return None
         text = pages.read_text(encoding="utf-8")
         sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        # a paper replaced by its facts does not come back, whatever pages its text has this time
+        gone = next((m["sha256"] for m in self.entries() if (m.get("paper") or {}).get("deleted_at") and m["paper"].get("sha256") == _digest(pdf)),
+                    None) if pdf is not None and pdf.is_file() else None
+        sha = gone or sha
         folder = self.root / sha
         folder.mkdir(parents=True, exist_ok=True)
         if not (folder / "pages.txt").is_file():
             (folder / "pages.txt").write_text(text, encoding="utf-8")
-        gone = (self._meta(sha).get("paper") or {}).get("deleted_at")          # replaced by its facts: it does not come back
         if pdf is not None and pdf.is_file() and not (folder / "paper.pdf").is_file() and not gone:
             shutil.copyfile(pdf, folder / "paper.pdf")
         if record is not None:
@@ -129,9 +132,11 @@ class Archive:
             (folder / "record.json.part").replace(folder / "record.json")
         listed = kept_pictures(json.loads((folder / "record.json").read_text(encoding="utf-8")))
         for p in pictures:
-            if listed.get(p.name) == _digest(p) and not (folder / "pictures" / p.name).is_file():
-                (folder / "pictures").mkdir(exist_ok=True)
-                shutil.copyfile(p, folder / "pictures" / p.name)
+            to = folder / "pictures" / p.name
+            if listed.get(p.name) == _digest(p) and not (to.is_file() and _digest(to) == listed[p.name]):
+                to.parent.mkdir(exist_ok=True)
+                shutil.copyfile(p, to.with_name(p.name + ".part"))      # whole, or not there
+                to.with_name(p.name + ".part").replace(to)
 
     @staticmethod
     def _put_facts(folder: Path, record: Path, pictures: list[Path]) -> None:
