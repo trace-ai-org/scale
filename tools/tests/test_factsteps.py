@@ -33,6 +33,7 @@ def played(steps, model):
 
 
 def bare(rec):
+    rec = {**rec, "not_captured": {k: v for k, v in rec["not_captured"].items() if k != "supporting_files"}}    # the steps' own note
     return {**rec, "calls": [c["label"] for c in rec["calls"]], "tokens": None}
 
 
@@ -183,3 +184,81 @@ def test_an_old_table_finders_grid_is_only_a_fallback(folder, monkeypatch):  # n
         assert [q["label"] for q in due["ask"]] == ["names"]
         t = steps.recorder.inv["tables"]["tab1"]
         assert " ".join(r[1] for r in t["rows"]) == rows and steps.short == (["tab1"] if said and "error" in said else [])
+
+
+def test_a_table_nobody_read_leaves_the_record_incomplete(folder):  # noqa: F811
+    (folder / "work/doc_map.json").write_text(json.dumps({"format": "scale-docmap/1", "figures": [], "tables": [
+        {"key": "tab1", "page": "1", "pdf_page": 1, "read": "refused"}]}))
+    script = Scripted(**ANSWERS)
+    rec, _ = played(factsteps.Steps(folder), lambda m: "none" if "Say what each table column" in m[-1]["content"] else script(m))
+    assert not rec["failed_calls"] and "tab1" in rec["not_captured"]["tables_and_figures"][0] and rec["complete"] is False
+    assert rec["not_captured"]["supporting_files"]
+
+
+def test_the_further_pages_of_a_table_are_kept_and_named(folder, monkeypatch):  # noqa: F811
+    from scale import factrecord
+    monkeypatch.setattr(factrecord.figurerows, "_pdf_path", lambda *a: folder / "p.pdf")
+    monkeypatch.setattr(factrecord.sourcetext, "render_page", lambda *a: b"png")
+    monkeypatch.setattr(factsteps, "_finder", lambda: 1)
+    (folder / "work/tables").mkdir()
+    segments = []
+    for n, cell in ("1", "8"), ("2", "9"):
+        (folder / f"work/tables/tab1.p{n}.tsv").write_text(f"Catalyst\tConversion (%)\nCu\t{cell}\n")
+        segments.append({"tsv": f"work/tables/tab1.p{n}.tsv", "page": n})
+    (folder / "work/doc_map.json").write_text(json.dumps({"format": "scale-docmap/1", "figures": [], "tables": [
+        {"key": "tab1", "page": "1", "pdf_page": 1, "segments": segments}]}))
+    steps = factsteps.Steps(folder)
+    steps.step({steps.step()["ask"][0]["id"]: {"text": "Catalyst\tConversion (%)\nCu\t8\nCu/ZnO\t12.5"}})
+    assert [r[1] for r in steps.recorder.inv["tables"]["tab1"]["rows"]] == ["8", "12.5", "9"] and steps.short == ["tab1"]
+
+
+def test_a_cut_answer_keeps_its_whole_lines_and_every_try_is_counted(folder):  # noqa: F811
+    use = {"model": "m", "prompt": 10, "completion": 5}
+    due, asked = factsteps.Steps(folder), []
+    step = due.step()
+    script = Scripted(**{**ANSWERS, "check": "none"})
+    while "ask" in step:
+        got = {}
+        for q in step["ask"]:
+            asked.append(q["label"])
+            text = script([{"role": "system", "content": q["system"]}, {"role": "user", "content": q["user"]}])
+            got[q["id"]] = {"text": text, "usage": use}
+            if q["label"].startswith("check"):
+                got[q["id"]] = {"error": "the model gave no whole answer (max_tokens)", "partial": "0: WRONG not the temperature\n1: WR", "usage": use}
+            elif q["label"] == "names" and asked.count("names") == 1:
+                got[q["id"]] = {"error": "the model gave no whole answer (empty)", "usage": use}
+        step = due.step(got)
+    rec = step["record"]
+    assert rec["counts"]["checker_flagged"] == 1 and sum(x.startswith("check") for x in asked) == 1 and not rec["complete"]
+    assert next(c for c in rec["calls"] if c["label"] == "names")["completion"] == 10
+
+
+def test_stop_ends_a_wait_and_a_dead_worker_is_begun_again_from_the_answers():
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is not installed")
+    script = f"""import {{ answerAll, makeFacts, mayRetry }} from {json.dumps(FACTS_JS.as_uri())};
+const out = {{}}; let calls = 0, halt = false;
+const busy = async () => {{ calls++; setTimeout(() => (halt = true), 20); throw Object.assign(new Error("busy"), {{ status: 429 }}); }};
+const t = Date.now();
+await answerAll([{{ id: "a" }}], {{}}, busy, {{ stopped: () => halt }}).catch((e) => (out.stop = e.message));
+out.calls = calls; out.secs = (Date.now() - t) / 1000;
+out.retry = [mayRetry({{ unreachable: true }}, false), mayRetry({{ unreachable: true }}, true), mayRetry({{ status: 400 }})];
+let born = 0, die = true;
+globalThis.Worker = class {{ constructor() {{ born++; this.have = null; }} terminate() {{}}
+  postMessage(m) {{ setTimeout(() => {{
+    if (m.op === "start") {{ this.have = {{}}; return this.onmessage({{ data: {{ id: m.id, ok: true, result: {{ ask: [{{ id: "a", label: "names" }}] }} }} }}); }}
+    Object.assign(this.have, m.answers);
+    if (die && this.have.b) {{ die = false; return this.onerror({{ preventDefault() {{}}, message: "out of memory" }}); }}
+    const next = !this.have.a ? "a" : !this.have.b ? "b" : null;
+    this.onmessage({{ data: {{ id: m.id, ok: true, result: next ? {{ ask: [{{ id: next, label: "facts1" }}] }} : {{ record: {{ ok: true }} }} }} }}); }}, 1); }} }};
+const paid = [];
+const run = makeFacts({{ file: {{ arrayBuffer: async () => new ArrayBuffer(4) }}, name: "p.pdf", call: async (q) => {{ paid.push(q.id); return {{ text: q.id }}; }}, say() {{}} }});
+out.died = await run.go().catch((e) => e.message); out.begun = run.begun();
+out.record = await run.go(); out.paid = paid; out.born = born;
+console.log(JSON.stringify(out));"""
+    run = subprocess.run([node, "--input-type=module", "-e", script], capture_output=True, text=True, timeout=60)
+    assert run.returncode == 0, run.stderr
+    r = json.loads(run.stdout.strip().splitlines()[-1])
+    assert r["stop"].startswith("Stopped") and r["calls"] == 1 and r["secs"] < 3 and r["retry"] == [False, True, False]
+    assert "out of memory" in r["died"] and r["begun"] and r["record"] == {"ok": True} and r["paid"] == ["a", "b"] and r["born"] == 2

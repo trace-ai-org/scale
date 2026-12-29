@@ -812,7 +812,7 @@ const FACT_MODELS = { write: "claude-haiku-5-5", look: "claude-sonnet-5-6", chec
 async function factCall(provider, q) {
   if (q.role !== "look") return factAsk(provider, q);
   try { return await factAsk(provider, q); } catch (e) {   // a model that reads no images: the table is listed as not read
-    if (![400, 404, 415, 422].includes(e.status) && !e.changeModel) throw e;
+    if (![400, 404, 413, 415, 422].includes(e.status) || !/image|vision|visual|multi-?modal/i.test(e.message)) throw e;   // the account, the key, the model name: asked again when put right
     return { error: e.message };
   }
 }
@@ -824,7 +824,8 @@ async function factAsk(provider, q) {
     const u = r.usage || {}, read = u.cache_read_input_tokens || 0, wrote = u.cache_creation_input_tokens || 0;
     const usage = { model: FACT_MODELS[q.role], prompt: (u.input_tokens || 0) + read + wrote, cached: read, cache_written: wrote, completion: u.output_tokens || 0 };
     const text = (r.content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
-    return r.stop_reason === "end_turn" && text.trim() ? { text, usage } : { error: `the model gave no whole answer (${r.stop_reason})`, usage };
+    return r.stop_reason === "end_turn" && text.trim() ? { text, usage }
+      : { error: `the model gave no whole answer (${r.stop_reason})`, usage, ...(r.stop_reason === "max_tokens" ? { partial: text } : {}) };
   }
   const p = PROVIDERS[provider], model = ownModel;
   const r = await chat(provider, { model, messages: [...(q.system ? [{ role: "system", content: q.system }] : []),
@@ -832,7 +833,7 @@ async function factAsk(provider, q) {
   const c = r.choices?.[0] || {}, text = typeof c.message?.content === "string" ? c.message.content : (c.message?.content || []).map((x) => x.text || "").join("");
   const usage = { model, prompt: r.usage?.prompt_tokens || 0, cached: r.usage?.prompt_tokens_details?.cached_tokens || 0, completion: r.usage?.completion_tokens || 0 };
   return text.trim() && !c.message?.refusal && !["length", "content_filter"].includes(c.finish_reason) ? { text, usage }
-    : { error: `the model gave no whole answer (${c.finish_reason || "empty"})`, usage };
+    : { error: `the model gave no whole answer (${c.finish_reason || "empty"})`, usage, ...(c.finish_reason === "length" ? { partial: text } : {}) };
 }
 let factsRun = null, factsBusy = false;                   // the run under way or stopped short, so that it can go on
 function syncFacts() {
@@ -2983,8 +2984,8 @@ async function chat(provider, body) {
   const p = PROVIDERS[provider];
   if (provider !== ownProvider) throw new Error("The key in use was changed while this was running: start it again.");   // never one provider's key to another
   const r = await fetch(p.url, { method: "POST", headers: { "content-type": "application/json", "Authorization": `Bearer ${ownKey}` },
-    body: JSON.stringify(p.stream ? { ...body, stream: true, stream_options: { include_usage: true } } : body) }).catch(() => { throw new Error(`${p.name} could not be reached from this page. It may need a VPN, `
-      + `or not accept requests from web pages${p.here ? " (a model on this computer has to allow this site: for Ollama, its OLLAMA_ORIGINS setting)" : ""}.`); });
+    body: JSON.stringify(p.stream ? { ...body, stream: true, stream_options: { include_usage: true } } : body) }).catch(() => { throw Object.assign(new Error(`${p.name} could not be reached from this page. It may need a VPN, `
+      + `or not accept requests from web pages${p.here ? " (a model on this computer has to allow this site: for Ollama, its OLLAMA_ORIGINS setting)" : ""}.`), { unreachable: true }); });
   const j = r.ok && /event-stream/.test(r.headers.get("content-type") || "") ? await streamed(r, p.name) : await r.json().catch(() => ({}));
   if (r.ok && !j.error) return j;
   const said = j.error?.message || j.error || j.detail || j.message;
