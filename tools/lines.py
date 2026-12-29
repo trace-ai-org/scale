@@ -49,7 +49,7 @@ from .sentences import numbers
 NUM = r"[−\-–+]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][−\-+]?\d+)?"
 VAL = re.compile(r"^(~|≈|>=|<=|>|<|≥|≤)?\s*(" + NUM + r")(?:\s*\.\.\s*(" + NUM + r"))?\s*(.*)$")
 CELL = re.compile(r"^(tab\w*?\d+):(\d+):([^\s]+)\s*(.*)$")
-FIGPOINT = re.compile(r"^[A-Za-z]+S?\d+[a-j]?:s\d+\.[mbc]\d+(?:@[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)?$")
+FIGPOINT = re.compile(r"^[A-Za-z]+S?\d+(?:[a-z]\d*)?:s\d+\.[mbc]\d+(?:@[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)?$")
 SIDS = re.compile(r"^(S?\d+)\.(\d+)(?:-(?:S?\d+\.)?(\d+))?$")
 REFS = ("variable", "target", "produced_by", "normalized_by")
 AUX = {"Variable", "ChemicalSpecies", "Instrument"}
@@ -471,7 +471,7 @@ class Lines:
         name="CO faradaic efficiency"``: one value per point read (markers, bar ends; a curve at each ``at`` x)."""
         from .figurerows import point
         from .util import ScaleError
-        m = re.match(r"^SERIES\s+([A-Za-z]+S?\d+[a-j]?):(s\d+(?:\s*,\s*s\d+)*)\s*->\s*(\S+?)\.([A-Za-z_]\w*)\s*"
+        m = re.match(r"^SERIES\s+([A-Za-z]+S?\d+(?:[a-z]\d*)?):(s\d+(?:\s*,\s*s\d+)*)\s*->\s*(\S+?)\.([A-Za-z_]\w*)\s*"
                      r"(?:@[^|]*)?(?:\|\s*(.*))?$", s)
         if not m:
             self.problem("not a series line, SERIES <fig><panel>:<series> -> <record>.<list> | variable=...; unit=...; "
@@ -501,7 +501,7 @@ class Lines:
         name = str(self.literal(f.pop("name", '""')) or "")
         at = self.literal(f.pop("at", "[]"))
         at = at if isinstance(at, list) else [at]
-        fig0, pnl0 = re.match(r"^([A-Za-z]+S?\d+)([a-j]?)$", panel_key).groups()
+        fig0, pnl0 = re.match(r"^([A-Za-z]+S?\d+)((?:[a-z]\d*)?)$", panel_key).groups()
         p0 = next((p for p in ((self.figures or {}).get(fig0) or {}).get("panels") or []
                    if p["panel"] == pnl0 and "read" in p), None)
         if not unit and p0:                               # the unit the axis prints: "FE (%)"
@@ -536,7 +536,7 @@ class Lines:
             if isinstance(extra.get(k), str) and "/" in extra[k] and ":" not in extra[k]:
                 extra[k] = self.b.rid(extra[k])
         have = {x.get("id") for x in node["props"].get(prop) or [] if isinstance(x, dict)}
-        fig, pnl = re.match(r"^([A-Za-z]+S?\d+)([a-j]?)$", panel_key).groups()
+        fig, pnl = re.match(r"^([A-Za-z]+S?\d+)((?:[a-z]\d*)?)$", panel_key).groups()
         r = (self.figures or {}).get(fig) or {}
         panel = next((p for p in r.get("panels") or [] if p["panel"] == pnl and "read" in p), None)
         if panel is None:

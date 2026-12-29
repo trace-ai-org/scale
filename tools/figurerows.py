@@ -27,9 +27,12 @@ from pathlib import Path
 from . import docmap, sourcetext, vectorfigure
 from .util import ScaleError
 
-POINT = re.compile(r"^(?P<fig>[A-Za-z]+S?\d+)(?P<panel>[a-j]?):(?P<series>s\d+)\.(?P<kind>[mbc])(?P<n>\d+)"
+POINT = re.compile(r"^(?P<fig>[A-Za-z]+S?\d+)(?P<panel>(?:[a-z]\d*)?):(?P<series>s\d+)\.(?P<kind>[mbc])(?P<n>\d+)"
                    r"(?:@(?P<at>[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?))?$")
 MAX_SHOWN = 12            # points of one series shown to the model (a SERIES line takes them all)
+
+
+TICKS = 3        # labels an axis needs before a panel is traced without a person looking on
 
 
 def _letters(page, rect, body: float) -> list[dict]:
@@ -119,6 +122,10 @@ def read_figure(folder: Path, m: dict, fig: dict, max_points: int = 200) -> dict
             continue
         try:
             entry["read"] = vectorfigure.read_panel(pdf, fig["pdf_page"], region, max_points=max_points)
+            few = [ax for ax in ("x", "y") if len(entry["read"]["calibration"][ax]["ticks"]) < TICKS]
+            if few:                                 # two numbers always fit a line: another panel's label passes for a tick
+                del entry["read"]
+                entry["refused"] = f"only two tick labels to calibrate the {' and '.join(few)} axis: read it by eye"
         except ScaleError as e:
             entry["refused"] = str(e)
         out["panels"].append(entry)
