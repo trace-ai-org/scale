@@ -4,7 +4,8 @@
 //
 //   GET /login?origin=<page origin>&nonce=<hex>  ->  GitHub's sign-in, asking the public_repo scope (to fork the
 //                                                    repository and open the pull request under the reader's login);
-//                                                    with &for=identity no scope at all: only whose login it is
+//                                                    with &for=identity no scope is asked: only whose login it
+//                                                    is (GitHub then keeps what this reader gave the app before)
 //   GET /callback?code=…&state=…                 ->  a page that hands the token to the window that opened it (the
 //                                                    explorer, by postMessage to its origin only); the explorer then
 //                                                    shows GitHub's pull request page in this same window
