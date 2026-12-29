@@ -10,6 +10,10 @@ and never sent to a page:
 * any other source only when the contributor agreed when they started the job (``keep_text``), which is recorded with
   their login and the time; they can withdraw it (``forget``), and the source goes when no agreement is left.
 
+A source may be kept as its facts instead (``scale.factrecord``: ``record.json`` and, in ``pictures/``, the few original
+pictures facts cannot stand for). Its ``pages.txt`` is then the record as page texts, in the record's own words, and
+curating it again reads those. ``to_facts`` turns a kept paper into that and deletes the PDF and its text.
+
 Each source is a folder named by the sha256 of its page texts: ``paper.pdf`` (when there was a PDF), ``pages.txt`` (as
 ``scale source start`` writes them) and ``meta.json`` (its DOI and title, its rights entry, why it is kept, who agreed, and every curation of it with the schema
 version it was curated under). ``recurate`` curates the kept sources again under the commons' schema, from the PDF
@@ -20,11 +24,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 import time
 from pathlib import Path
 
 KEPT_BY_LICENCE = ("open", "public_domain")
+SI_PAGE = re.compile(r"^\[page S\d+\]", re.M)               # a page of a supporting file in the page texts
 
 
 class Archive:
@@ -50,12 +56,13 @@ class Archive:
 
     def keep(self, pages: Path, *, doi: str | None, title: str | None, rights: dict, login: str, consent: bool,
              schema_version: str | None, graph_sha256: str | None, pdf: Path | None = None, about: dict | None = None,
-             by_agreement: bool = False) -> str | None:
+             by_agreement: bool = False, record: Path | None = None, pictures: list[Path] | None = None) -> str | None:
         # pages is ``work/texts/<slug>.txt``: the slug is kept so that curating it again gives the same source id
         """Keep a curated source (its PDF, when there was one, and its page texts) when its licence or the contributor's
         agreement allows; returns the key (the sha256 of the texts), or None when nothing was kept. ``about``: what
         else identifies it (year, authors, venue, its record in the commons). ``by_agreement``: kept because the
-        contributor agreed whatever its licence, so that withdrawing it deletes the copy."""
+        contributor agreed whatever its licence, so that withdrawing it deletes the copy. ``record``, ``pictures``: a fact
+        record kept in place of the paper, ``pages`` being its text."""
         if not self.on or not pages.is_file():
             return None
         why = self.why(None if by_agreement else rights.get("class"), consent)
@@ -69,11 +76,15 @@ class Archive:
             (folder / "pages.txt").write_text(text, encoding="utf-8")
         if pdf is not None and pdf.is_file() and not (folder / "paper.pdf").is_file():
             shutil.copyfile(pdf, folder / "paper.pdf")
+        if record is not None:
+            self._put_facts(folder, record, pictures or [])
         meta = self._meta(sha) or {"sha256": sha, "consents": [], "curations": []}
         meta.update({"doi": doi or meta.get("doi"), "title": title or meta.get("title"), "rights": rights,
                      "slug": meta.get("slug") or pages.stem,
                      "kept_because": "open_licence" if why == "open_licence" or meta.get("kept_because") == "open_licence"
                      else "consent"})
+        if record is not None:
+            meta["kept_as"] = "facts"
         if about:
             meta["about"] = {**(meta.get("about") or {}), **{k: v for k, v in about.items() if v not in (None, "", [])}}
         if why == "consent" and not any(c["github"] == login for c in meta["consents"]):
@@ -83,9 +94,63 @@ class Archive:
         self._write(sha, meta)
         return sha
 
+    @staticmethod
+    def _put_facts(folder: Path, record: Path, pictures: list[Path]) -> None:
+        shutil.copyfile(record, folder / "record.json")
+        shutil.rmtree(folder / "pictures", ignore_errors=True)
+        for p in pictures:
+            (folder / "pictures").mkdir(exist_ok=True)
+            shutil.copyfile(p, folder / "pictures" / p.name)
+
+    def facts(self, sha: str) -> Path | None:
+        """The fact record a source is kept as, or None."""
+        p = self.root / sha / "record.json" if self.on else None
+        return p if p is not None and p.is_file() else None
+
+    def to_facts(self, sha: str, made: Path, *, drop_paper: bool = False) -> dict:
+        """Keep the fact record in the folder ``made`` (``python -m scale.factrecord run``) with a kept paper and, with
+        ``drop_paper``, delete the paper: its PDF and its page texts. The record has to be of this very PDF and, for the
+        paper to go, complete, with every picture it lists as kept beside it; anything else raises ValueError and changes
+        nothing."""
+        from scale.factrecord import as_text
+        pdf, folder = self.pdf(sha), self.root / sha
+        if pdf is None or "/" in sha or ".." in sha:
+            raise ValueError(f"{sha}: no kept paper to replace")
+        digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()  # noqa: E731
+        if digest(pdf) not in {digest(p) for p in Path(made).glob("*.pdf")}:
+            raise ValueError(f"{made} was not made from the kept PDF")
+        path = Path(made) / "work" / "facts" / "record.json"
+        rec = json.loads(path.read_text(encoding="utf-8"))
+        pictures = {k["file"]: k["sha256"] for k in (rec.get("figures") or {}).get("kept") or []}
+        files = [path.parent / "figures" / n for n in pictures]
+        why = [f"the picture {f.name} is missing or changed" for f in files if not f.is_file() or digest(f) != pictures[f.name]]
+        if not rec.get("facts"):
+            why.append("it holds no fact")
+        if drop_paper and rec.get("complete") is not True:
+            why.append("the record is not complete")
+        made_from = "\n".join(p.read_text(encoding="utf-8") for p in sorted((Path(made) / "work" / "texts").glob("*.txt")))
+        kept_text = (folder / "pages.txt").read_text(encoding="utf-8")
+        if drop_paper and len(SI_PAGE.findall(kept_text)) > len(SI_PAGE.findall(made_from)):
+            why.append("the kept text has pages of supporting information the record was not made from")
+        if why:
+            raise ValueError(f"{made}: {'; '.join(why)}")
+        text = as_text(rec)
+        self._put_facts(folder, path, files)
+        meta = self._meta(sha)
+        if drop_paper:                                    # the new text is in place before the paper goes
+            part = folder / "pages.txt.part"
+            part.write_text(text, encoding="utf-8")
+            part.replace(folder / "pages.txt")
+            meta["kept_as"] = "facts"
+            meta["paper"] = {"sha256": digest(pdf), "deleted_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+            self._write(sha, meta)
+            pdf.unlink()
+        return {"folder": sha, "facts": len(rec["facts"]), "pictures": len(files), "paper_deleted": drop_paper}
+
     def mine(self, login: str) -> list[dict]:
         """The sources kept because this login agreed: what a contributor sees and can withdraw."""
-        return [{**{k: m.get(k) for k in ("sha256", "doi", "title")}, "pdf": self.pdf(m["sha256"]) is not None}
+        return [{**{k: m.get(k) for k in ("sha256", "doi", "title")}, "pdf": self.pdf(m["sha256"]) is not None,
+                 "facts": m.get("kept_as") == "facts"}
                 for m in self.entries()
                 if any(c["github"] == login for c in m.get("consents") or [])]
 
