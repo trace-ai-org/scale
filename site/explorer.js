@@ -862,7 +862,7 @@ async function startFacts(again = false) {
     const rec = await factsRun.go();
     factsRun = null;
     factsView(job, rec, { esc, save: () => download(recordFile(rec, f.name), new Blob([JSON.stringify(rec, null, 1)], { type: "application/json" })) });
-    if (GH_LOGIN) offerToSend(job, rec, aboutOf(rec, factsWho.crossref, commonsVersion), { esc, url: MAILBOX, signIn: githubSignIn });
+    if (GH_LOGIN && rec.facts.length) offerToSend(job, rec, aboutOf(rec, factsWho.crossref, commonsVersion), { esc, url: MAILBOX, signIn: () => githubSignIn(true) });
   } catch (e) {
     const on = factsRun?.begun();
     job.innerHTML = `<div class="gx-err">${esc(e.message || String(e))}</div>${on ? `<p class="gx-subtle">The answers so far are kept in this tab.</p>
@@ -1047,10 +1047,10 @@ async function contributeOnGitHub() {
 const GH_API = "https://api.github.com";
 const GH_LOGIN = (window.SCALE_GITHUB_LOGIN || "").replace(/\/$/, "");
 let ghToken = "";                                // this contribution's token, forgotten when it ends
-function githubSignIn() {                        // called in the click itself, so that no blocker stops the window
+function githubSignIn(identity = false) {        // identity: only who the reader is, no right to write; called in the click itself, so that no blocker stops the window
   return new Promise((resolve, reject) => {
     const nonce = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
-    const w = window.open(`${GH_LOGIN}/login?origin=${encodeURIComponent(location.origin)}&nonce=${nonce}`, "scale-github", "width=640,height=760");
+    const w = window.open(`${GH_LOGIN}/login?origin=${encodeURIComponent(location.origin)}&nonce=${nonce}${identity ? "&for=identity" : ""}`, "scale-github", "width=640,height=760");
     if (!w) { reject(new Error("your browser blocked the GitHub sign-in window: allow pop-ups for this page")); return; }
     const from = new URL(GH_LOGIN).origin;
     const end = (fn, v) => { window.removeEventListener("message", on); clearInterval(watch); fn(v); };

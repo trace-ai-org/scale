@@ -3,7 +3,8 @@
 // runs a module with a fetch handler); it keeps nothing.
 //
 //   GET /login?origin=<page origin>&nonce=<hex>  ->  GitHub's sign-in, asking the public_repo scope (to fork the
-//                                                    repository and open the pull request under the reader's login)
+//                                                    repository and open the pull request under the reader's login);
+//                                                    with &for=identity no scope at all: only whose login it is
 //   GET /callback?code=…&state=…                 ->  a page that hands the token to the window that opened it (the
 //                                                    explorer, by postMessage to its origin only); the explorer then
 //                                                    shows GitHub's pull request page in this same window
@@ -17,10 +18,10 @@ const unb64url = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(
 const allowed = (env) => (env.ALLOWED_ORIGINS || "").split(",").map((o) => o.trim()).filter(Boolean);
 
 // the page the sign-in window ends on: it hands the outcome to the explorer's origin only, then closes
-function handBack(msg, origin) {
+function handBack(msg, origin, identity = false) {
   const data = JSON.stringify(msg).replace(/</g, "\\u003c"), to = JSON.stringify(origin).replace(/</g, "\\u003c");
   return new Response(`<!doctype html><meta charset="utf-8"><title>SCALE: GitHub sign-in</title>
-<p style="font:14px system-ui;margin:2em">${msg.token ? "Signed in. Preparing your pull request…" : "The sign-in did not finish. You can close this window."}</p>
+<p style="font:14px system-ui;margin:2em">${msg.token ? identity ? "Signed in. You can close this window." : "Signed in. Preparing your pull request…" : "The sign-in did not finish. You can close this window."}</p>
 <script>if (window.opener) window.opener.postMessage(${data}, ${to});</script>`, {
     headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "referrer-policy": "no-referrer" } });
 }
@@ -34,8 +35,9 @@ export default {
       const gh = new URL("https://github.com/login/oauth/authorize");
       gh.searchParams.set("client_id", env.GITHUB_CLIENT_ID);
       gh.searchParams.set("redirect_uri", `${url.origin}/callback`);
-      gh.searchParams.set("scope", "public_repo");
-      gh.searchParams.set("state", b64url(JSON.stringify({ o: origin, n: nonce })));
+      const identity = url.searchParams.get("for") === "identity";
+      gh.searchParams.set("scope", identity ? "" : "public_repo");
+      gh.searchParams.set("state", b64url(JSON.stringify({ o: origin, n: nonce, ...(identity ? { i: 1 } : {}) })));
       return Response.redirect(gh.toString(), 302);
     }
     if (url.pathname === "/callback") {
@@ -49,7 +51,7 @@ export default {
         headers: { Accept: "application/json", "Content-Type": "application/json", "User-Agent": "scale-github-login" },
         body: JSON.stringify({ client_id: env.GITHUB_CLIENT_ID, client_secret: env.GITHUB_CLIENT_SECRET, code, redirect_uri: `${url.origin}/callback` }) });
       const j = await r.json().catch(() => ({}));
-      return handBack(j.access_token ? { ...out, token: j.access_token } : { ...out, error: j.error_description || "GitHub did not sign you in" }, state.o);
+      return handBack(j.access_token ? { ...out, token: j.access_token } : { ...out, error: j.error_description || "GitHub did not sign you in" }, state.o, !!state.i);
     }
     return new Response("SCALE's GitHub sign-in for the graph explorer.", { status: 404 });
   },
