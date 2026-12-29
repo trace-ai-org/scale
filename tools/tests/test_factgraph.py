@@ -6,7 +6,7 @@ import re
 import pytest
 
 from conftest import REPO
-from scale import factgraph
+from scale import factgraph, factplace
 from scale.factrecord import as_folder
 
 
@@ -191,3 +191,101 @@ def test_a_table_without_its_first_column_puts_each_cell_under_its_own_quantity(
     lines = s.values(RECORDS.split("CLAIM")[0].strip("`\n"), ["tab2:1..2:2 test/t1 result_values current_density\ntab2:1..2:3 test/t1 result_values overpotential"])
     tables = [x for x in lines.splitlines() if x.startswith("TABLE")]
     assert tables and all(("2=var/current-density" in x) != ("3=var/overpotential" in x) for x in tables), lines
+
+
+BASE = "\n".join(x for x in RECORDS.split("CLAIM")[0].strip("`\n").splitlines() if "nobody" not in x).replace("@9.99", "@1.2")
+
+
+def placed(tmp_path, facts, answer, records=BASE):
+    """(the values of each record as (value, unit) by its id, the run) after one scripted assignment."""
+    rec = dict(REC, facts=[REC["facts"][0], *facts])
+    s = factgraph.Short(as_folder(rec, tmp_path / "w", REPO), rec, None, REPO)
+    s.numeric, s.dropped, s.told = [i for i, f in s.ids.items() if re.search(r"\d", f"{f['value'] or ''} {f['context']}")], [], {}
+    b = factgraph.Builder(s.folder, REPO)
+    text = s.drop(records + "\n" + s.values(records, [answer]))
+    assert not factgraph.compile_lines(b, text, s.figures)
+    out = {}
+    for rid, n in b.nodes.items():
+        for prop, v in n["props"].items():
+            for x in v if isinstance(v, list) else v.values() if isinstance(v, dict) and "value" not in v else [v]:
+                if isinstance(x, dict) and ("value" in x or "lower" in x):
+                    out.setdefault(rid.rsplit("/", 1)[-1], []).append((x.get("value", (x.get("lower"), x.get("upper"))), x["unit"], prop))
+    return out, s
+
+
+FE = "result_values faradaic_efficiency species/co"
+
+
+@pytest.mark.parametrize("value, unit, context, line, want", [
+    ("52.7", "%", "", f"2 test/t1 {FE} = 52.7", (52.7, "%")), ("52.7", "%", "", f"2 test/t1 {FE} = 52.7 mA", (52.7, "%")),
+    ("CO 47, H2 13", "%", "", f"2 test/t1 {FE}", (47, "%")), ("3–25", "%", "", f"2 test/t1 {FE} = 25 %", ((3, 25), "%")),
+    ("43", "%", "in 0.1 M KHCO3", "2 test/t1 conditions electrolyte_concentration = 0.1", (0.1, "M")),
+    ("1.2 × 10^-3", "cm2 s-1", "", "2 test/t1 result_values diffusion_coefficient = 1.2 × 10^-3 cm2 s-1", (0.0012, "cm2 s-1"))])
+def test_a_named_number_keeps_the_unit_its_fact_gives_it(tmp_path, value, unit, context, line, want):
+    got, s = placed(tmp_path, [fact("result", "Cu-1", "CO faradaic efficiency", value, unit, context)], line)
+    assert [(tuple(v) if isinstance(v, (tuple, list)) else v, u) for v, u, _ in got["t1"]] == [want] and not s.unprinted
+
+
+def test_a_unit_printed_nowhere_in_the_fact_is_refused_and_listed(tmp_path):
+    got, s = placed(tmp_path, [fact("result", "Cu-1", "rate", "52.7", None)], "2 test/t1 result_values rate = 52.7 mA")
+    assert "t1" not in got and len(s.unprinted) == 1
+
+
+def test_a_table_keeps_each_cells_unit_and_no_other_works_row(tmp_path):
+    cell = lambda i, who, v, u, **k: {**fact("result", who, "Current density", v, u, table=f"tab1:{i}:1"), **k}  # noqa: E731
+    cells = [cell(1, "Cu-1", "5", "mA cm-2"), cell(2, "Cu-1", "0.7", "A cm-2"), cell(3, "Au foil", "88", "mA cm-2", cited=True),
+             cell(4, "Cu-1", "9", "mA cm-2")]
+    got, s = placed(tmp_path, cells, "tab1:1..3:1 test/t1 result_values current_density")
+    assert sorted(x[:2] for v in got.values() for x in v if x[2] == "result_values") == [(0.7, "A cm-2"), (5, "mA cm-2")]
+    assert s.cells == {"tab1:1:1", "tab1:2:1"}                                         # the others are listed as not assigned
+
+
+def test_a_spaced_list_of_facts_and_a_list_of_rows_stay_on_their_own_line(tmp_path):
+    facts = [fact("result", "Cu-1", "CO faradaic efficiency", v, "%", context=c) for v, c in (("43", "a"), ("61", "b"))]
+    second = BASE + '\ntest/t2 CatalyticTest @1.2 | name="Stability of Cu-1"; test_kind=stability'
+    got, _ = placed(tmp_path / "a", facts, f"1 catalyst/cu-1 properties loading\n2, 3 test/t2 {FE}", second)
+    assert sorted(x[0] for x in got["t2"]) == [43, 61]
+    cells = [fact("result", "Cu-1", "Current density", str(10 + i), "mA cm-2", table=f"tab1:{i}:1") for i in (1, 2, 3)]
+    got, s = placed(tmp_path / "b", cells, "tab1:1,3:1 test/t1 result_values current_density")
+    assert sorted(x[0] for x in got["t1"]) == [11, 13] and s.cells == {"tab1:1:1", "tab1:3:1"}
+
+
+def test_what_one_fact_of_a_line_changes_is_not_the_next_ones(tmp_path):
+    facts = [fact("result", "Cu-1", "scale bar", "5", "nm"), fact("result", "Cu-1", "particle size", "12", "nm")]
+    got, _ = placed(tmp_path / "a", facts, "2,3 test/t1 result_values particle_size")
+    assert (12, "nm", "result_values") in got["t1"] and (5, "nm", "conditions") in got["t1"]
+    facts = [fact("result", "Cu-1", "products", "CO 47 %, H2 13 %", None), fact("result", "Cu-1", "CO faradaic efficiency", "61", "%")]
+    got, s = placed(tmp_path / "b", facts, f"2,3 test/t1 {FE}")
+    assert sorted(x[0] for x in got["t1"]) == [47, 61]
+    assert ["13"] in s.unplaced(s.numeric).values()                                    # the other number of a placed fact
+
+
+@pytest.mark.parametrize("value, want", [("5 to 7", ("5 to 7", None)), ("3e-5", ("3e-5", None)), ("1.2 x 10^-3", ("1.2 x 10^-3", None)),
+                                         ("up to 13 %", ("up to 13", "%"))])
+def test_a_number_is_not_cut_into_a_number_and_a_unit(value, want):
+    f = factgraph._unit_apart(fact("result", "Cu", "x", value))
+    assert (f["value"], f["unit"]) == want
+
+
+def test_at_least_and_a_raised_power_of_ten():
+    assert factgraph._num("at least 90") == (">=90", True) and factgraph._num("1.2 × 10⁻³") == ("1.2e-3", True)
+
+
+def test_a_failed_call_and_an_untaken_column_are_said(tmp_path):
+    rec = dict(REC, facts=[*REC["facts"][:4], fact("result", "Cu-1", "Overpotential", "0.51", "V", table="tab1:1:1")])
+    s = factgraph.Short(as_folder(rec, tmp_path / "w", REPO), rec, None, REPO)
+
+    def model(m):
+        if "# The items" in m[-1]["content"]:
+            raise RuntimeError("busy")
+        return f"2 test/t1 {FE}" if "# Now the lines" in m[-1]["content"] else f"```\n{BASE}\n```"
+    s.model = s.fixer = s.placer = model
+    s.reviewer = model
+    out = s.run()
+    assert out["written"] and any(k.startswith("review") for k in out["failed"]) and out["reviewed"] == 0
+    assert "tab1:1:1" in out["not_assigned"]
+
+
+def test_a_changed_condition_leaves_the_sample_and_the_molecule_alone():
+    assert factplace._at("CO oxidation on Cu-300 at 300 K", ("300", "350")) == "CO oxidation on Cu-300 at 350 K"
+    assert factplace._at("CO2 electrolysis at 2 V", ("2", "3")) == "CO2 electrolysis at 3 V"

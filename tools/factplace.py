@@ -78,6 +78,11 @@ def named_in(text: str, names: set[tuple]) -> list[tuple]:
     return list(dict.fromkeys(out))
 
 
+def _at(name: str, at: tuple[str, str]) -> str:
+    """A record's name with its condition changed, and nothing else that holds the same digits."""
+    return AT.sub(lambda m: m.group().replace(at[0], at[1], 1) if m.group(1) == at[0] else m.group(), name)
+
+
 class Homes:
     """The records of a graph by what they are of (module docstring). ``nodes``: {id: node}; ``links``: (type, source,
     target); ``listed``: the names list of the fact record; ``short``: an id as the lines write it."""
@@ -99,6 +104,8 @@ class Homes:
         told = [set(w) for w in self.samples]            # the words that tell the samples apart
         self.telling = {x for w in told for x in w if sum(x in o for o in told) < len(told)} - GENERIC
         self.made: dict[tuple, str] = {}
+        self.kept: dict[str, tuple] = {}                 # {label: its required words}, set by the caller
+        self.spelled: dict[tuple, str] = {}              # {name: as the source spells it}
         self.lines: list[str] = []
         self.moved = 0
 
@@ -244,7 +251,7 @@ class Homes:
         if key in self.made:
             return self.made[key]
         name = str(n["props"].get("name") or rid)
-        want = self._rest(name.replace(at[0], at[1]) if at else name, own)
+        want = self._rest(_at(name, at) if at else name, own)
         samples = {x} if x else own
         best, score = None, 0.0
         for i, m in self.nodes.items():
@@ -269,7 +276,7 @@ class Homes:
         n = self.nodes[rid]
         name = str(n["props"].get("name") or "")
         if at:
-            name = name.replace(at[0], at[1])
+            name = _at(name, at)
         if x:
             shown = next((str(self.nodes[i]["props"]["name"]) for i in self.of.get(x, [])), None) or self.spelled.get(x) or " ".join(x)
             for o in sorted(own, key=len, reverse=True):
@@ -297,9 +304,6 @@ class Homes:
                 self.links.append((t, nid, b))
                 self.lines.append(f"L {t} {new} {self.short(b)} @{{at}}")
         return nid
-
-    kept: dict[str, tuple] = {}                          # {label: its required words}, set by the caller
-    spelled: dict[tuple, str] = {}                       # {name: as the source spells it}
 
 
 # ------------------------------------------------------------------------------------------------ the quantity
