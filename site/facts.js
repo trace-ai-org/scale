@@ -75,7 +75,10 @@ export function makeFacts({ file, name, doi, crossref, version, call, say }) {
         show();
         await answerAll(due.ask, got, call, { stopped: () => halt, begun: () => calls > 0, done: () => { calls += 1; show(); } });
         Object.assign(all, got);
-        due = await rpc({ op: "step", answers: got });
+        try { due = await rpc({ op: "step", answers: got }); } catch (e) {
+          if (worker === live) drop(e.message);            // what failed in it (its memory, say) may have broken it: the next go() begins a new one
+          throw e;
+        }
         got = {};
       }
       const { record } = due;
