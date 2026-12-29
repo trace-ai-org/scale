@@ -1,4 +1,5 @@
-// The mailbox for private copies of papers: where the graph explorer leaves the PDF and page text of a paper its
+// The mailbox for what a source is curated again from: where the graph explorer leaves the facts recorded from a paper
+// (tools/factrecord.py: its record and the few pictures facts cannot stand for), or the PDF and page text of a paper its
 // contributor agreed to have kept, until the maintainers' computer collects them (scaleweb/mailbox.py) and empties it.
 // The explorer is a static page and that computer sits behind a university's network, so neither can reach the other;
 // both reach this. Nothing here is public: a paper goes in with a GitHub sign-in and comes out only with the key.
@@ -7,6 +8,7 @@
 // the explorer's origins; ACCEPT, "open" (the default: only a paper Crossref records under a Creative Commons licence)
 // or "any" (once the maintainers know they may receive the others).
 const MAX_BYTES = 45 * 2 ** 20, MAX_WAITING = 50;
+const MAX_PICTURES = 60, PICTURE = /^[A-Za-z0-9_-]{1,80}\.pdf$/;
 const PARTS = { "paper.pdf": "application/pdf", "pages.txt": "text/plain; charset=utf-8", "meta.json": "application/json" };
 const FIELDS = { doi: 300, title: 1000, year: 10, venue: 500, authors: 20000, source_id: 300, slug: 100, schema_version: 20, agreed_to: 1000 };
 const allowed = (env) => (env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
@@ -30,13 +32,43 @@ export async function openLicence(doi, today = new Date().toISOString().slice(0,
     .map((l) => String(l.URL || "")).find((u) => /creativecommons\.org\//i.test(u)) || "";
 }
 
-async function receive(request, env) {
-  if (Number(request.headers.get("content-length") || 0) > MAX_BYTES) return [413, "the paper is too large (45 MB at most)"];
+const isPdf = (bytes) => new TextDecoder("latin1").decode(bytes.slice(0, 1024)).indexOf("%PDF-") >= 0;
+
+// The GitHub login of the request's token; "" when there is none
+async function signedIn(request) {
   const token = (request.headers.get("authorization") || "").replace(/^Bearer /, "");
   const who = token ? await fetch("https://api.github.com/user", { headers: { Authorization: `Bearer ${token}`,
     Accept: "application/vnd.github+json", "User-Agent": "scale-source-mailbox" } }) : null;
   const login = who?.ok ? String((await who.json()).login || "").toLowerCase() : "";
-  if (!/^[a-z0-9-]{1,39}$/.test(login)) return [401, "sign in with GitHub first"];
+  return /^[a-z0-9-]{1,39}$/.test(login) ? login : "";
+}
+
+function details(given) {                          // what identifies a source, and nothing else that was sent
+  const meta = {};
+  for (const [k, max] of Object.entries(FIELDS)) {
+    const v = given[k];
+    if (k === "authors") meta[k] = Array.isArray(v) ? v.filter((x) => typeof x === "string").map((x) => x.slice(0, 200)).slice(0, 500) : [];
+    else if (typeof v === "string" || typeof v === "number") meta[k] = typeof v === "string" ? v.slice(0, max) : v;
+  }
+  return meta;
+}
+
+async function whole(env, prefix) {                // the names of what is there with its details, so wholly sent
+  const names = [];
+  let cursor;
+  do {
+    const page = await env.BUCKET.list({ prefix, cursor });
+    names.push(...page.objects.filter((o) => o.key.endsWith("/meta.json")).map((o) => o.key.slice(0, -"/meta.json".length)));
+    cursor = page.truncated ? page.cursor : undefined;
+  } while (cursor);
+  return names;
+}
+const tooMany = async (env, login) => (await whole(env, `papers/${login}/`)).length + (await whole(env, `facts/${login}/`)).length >= MAX_WAITING;
+
+async function receive(request, env) {
+  if (Number(request.headers.get("content-length") || 0) > MAX_BYTES) return [413, "the paper is too large (45 MB at most)"];
+  const login = await signedIn(request);
+  if (!login) return [401, "sign in with GitHub first"];
   let form;
   try { form = await request.formData(); } catch { return [400, "not a paper"]; }
   const pdf = form.get("pdf"), text = form.get("text");
@@ -46,18 +78,11 @@ async function receive(request, env) {
   if (pdf.size + text.length > MAX_BYTES) return [413, "the paper is too large (45 MB at most)"];
   if (given.agreed !== true) return [403, "its contributor did not agree to a private copy"];
   const bytes = await pdf.arrayBuffer();
-  if (new TextDecoder("latin1").decode(bytes.slice(0, 1024)).indexOf("%PDF-") < 0) return [415, "not a PDF"];
-  const meta = {};
-  for (const [k, max] of Object.entries(FIELDS)) {
-    const v = given[k];
-    if (k === "authors") meta[k] = Array.isArray(v) ? v.filter((x) => typeof x === "string").map((x) => x.slice(0, 200)).slice(0, 500) : [];
-    else if (typeof v === "string" || typeof v === "number") meta[k] = typeof v === "string" ? v.slice(0, max) : v;
-  }
-  const licence = meta.doi ? await openLicence(meta.doi) : "";
+  if (!isPdf(bytes)) return [415, "not a PDF"];
+  const meta = details(given), licence = meta.doi ? await openLicence(meta.doi) : "";
   if (accepts(env) === "open" && !licence) return [403, "only open access papers are kept for now"];
   const sha = await sha256(bytes), at = `papers/${login}/${sha}/`;
-  const waiting = await env.BUCKET.list({ prefix: `papers/${login}/`, limit: 1000 });
-  if (waiting.objects.filter((o) => o.key.endsWith("/meta.json")).length >= MAX_WAITING) return [429, "too many of your papers are waiting to be collected; try again tomorrow"];
+  if (await tooMany(env, login)) return [429, "too many of your papers are waiting to be collected; try again tomorrow"];
   await env.BUCKET.put(at + "paper.pdf", bytes);
   await env.BUCKET.put(at + "pages.txt", text);
   // last, so that a paper with its details is a whole one
@@ -65,26 +90,55 @@ async function receive(request, env) {
   return [201, { kept: sha }];
 }
 
+// The facts recorded from a paper, of any licence: they are in the record's own words. The pictures beside them are the
+// publisher's, so they are taken as a paper is: under an open licence, or when the maintainers may receive the others.
+async function receiveFacts(request, env) {
+  if (Number(request.headers.get("content-length") || 0) > MAX_BYTES) return [413, "the facts are too large (45 MB at most)"];
+  const login = await signedIn(request);
+  if (!login) return [401, "sign in with GitHub first"];
+  let form, given, record;
+  try { form = await request.formData(); } catch { return [400, "not a fact record"]; }
+  const text = form.get("record"), pictures = form.getAll("picture");
+  try { given = JSON.parse(form.get("meta")); record = JSON.parse(text); } catch { return [400, "the record or its details are not readable"]; }
+  if (!given || typeof given !== "object" || !/^scale-fact-record\//.test(record?.format || "") || !Array.isArray(record.facts) || !record.facts.length) return [400, "not a fact record"];
+  if (given.agreed !== true) return [403, "its contributor did not agree to have the facts kept"];
+  if (pictures.length > MAX_PICTURES || pictures.some((p) => typeof p === "string" || !PICTURE.test(p.name || ""))) return [400, "a picture of a record is a small PDF named in it"];
+  const raw = new TextEncoder().encode(text);
+  if (raw.length + pictures.reduce((n, p) => n + p.size, 0) > MAX_BYTES) return [413, "the facts are too large (45 MB at most)"];
+  const listed = new Map((Array.isArray(record.figures?.kept) ? record.figures.kept : []).map((k) => [k?.file, k?.sha256]));
+  const meta = details(given), licence = meta.doi ? await openLicence(meta.doi) : "", take = accepts(env) === "any" || !!licence;
+  const files = {};
+  for (const p of take ? pictures : []) {
+    const bytes = await p.arrayBuffer(), sha = await sha256(bytes);
+    if (!isPdf(bytes) || listed.get(p.name) !== sha) return [400, "a picture is not the one its record lists"];
+    files[p.name] = bytes;
+  }
+  if (await tooMany(env, login)) return [429, "too many of your papers are waiting to be collected; try again tomorrow"];
+  const sha = await sha256(raw), at = `facts/${login}/${sha}/`, names = Object.keys(files);
+  await env.BUCKET.put(at + "record.json", text);
+  for (const n of names) await env.BUCKET.put(at + n, files[n]);
+  await env.BUCKET.put(at + "meta.json", JSON.stringify({ ...meta, licence, record_sha256: sha, pictures: names, github: login, agreed_at: new Date().toISOString() }));
+  return [201, { kept: sha, pictures: names.length, not_taken: pictures.length - names.length }];
+}
+
 async function collect(request, env, path) {
   if (!(await hasKey(request, env))) return new Response("no", { status: 401 });
-  if (path === "/papers" && request.method === "GET") {
-    const papers = [];
-    let cursor;
-    do {
-      const page = await env.BUCKET.list({ prefix: "papers/", cursor });
-      papers.push(...page.objects.filter((o) => o.key.endsWith("/meta.json")).map((o) => o.key.slice("papers/".length, -"/meta.json".length)));
-      cursor = page.truncated ? page.cursor : undefined;
-    } while (cursor);
-    return Response.json({ papers });
-  }
-  const m = path.match(/^\/papers\/([a-z0-9-]{1,39}\/[0-9a-f]{64})(?:\/(paper\.pdf|pages\.txt|meta\.json))?$/);
+  const kind = path.split("/")[1];
+  if (path === `/${kind}` && request.method === "GET") return Response.json({ [kind]: (await whole(env, `${kind}/`)).map((k) => k.slice(kind.length + 1)) });
+  const m = path.match(/^\/(?:papers|facts)\/([a-z0-9-]{1,39}\/[0-9a-f]{64})(?:\/([A-Za-z0-9_-]{1,80}\.(?:pdf|txt|json)))?$/);
   if (!m) return new Response("not found", { status: 404 });
+  const at = `${kind}/${m[1]}/`;
   if (request.method === "DELETE" && !m[2]) {
-    await env.BUCKET.delete(Object.keys(PARTS).map((p) => `papers/${m[1]}/${p}`));
+    let gone = [];
+    do {
+      const page = await env.BUCKET.list({ prefix: at });
+      gone = page.objects.map((o) => o.key);
+      if (gone.length) await env.BUCKET.delete(gone);
+    } while (gone.length);
     return new Response(null, { status: 204 });
   }
-  const o = request.method === "GET" && m[2] ? await env.BUCKET.get(`papers/${m[1]}/${m[2]}`) : null;
-  return o ? new Response(o.body, { headers: { "Content-Type": PARTS[m[2]], "Cache-Control": "no-store" } }) : new Response("not found", { status: 404 });
+  const o = request.method === "GET" && m[2] ? await env.BUCKET.get(at + m[2]) : null;
+  return o ? new Response(o.body, { headers: { "Content-Type": PARTS[m[2]] || (m[2].endsWith(".pdf") ? "application/pdf" : "application/json"), "Cache-Control": "no-store" } }) : new Response("not found", { status: 404 });
 }
 
 export default {
@@ -93,13 +147,13 @@ export default {
     const cors = allowed(env).includes(origin) ? { "Access-Control-Allow-Origin": origin, Vary: "Origin",
       "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "authorization", "Access-Control-Max-Age": "600" } : null;
     if (request.method === "OPTIONS") return new Response(null, { status: cors ? 204 : 403, headers: cors || {} });
-    if (path === "/" && request.method === "GET") return Response.json({ accepts: accepts(env) }, { headers: cors || {} });
-    if (path === "/papers" && request.method === "POST") {
+    if (path === "/" && request.method === "GET") return Response.json({ accepts: accepts(env), facts: true }, { headers: cors || {} });
+    if ((path === "/papers" || path === "/facts") && request.method === "POST") {
       if (!cors) return new Response("not from here", { status: 403 });
       let status, out;
-      try { [status, out] = await receive(request, env); } catch { [status, out] = [502, "the mailbox could not take it"]; }
+      try { [status, out] = await (path === "/facts" ? receiveFacts : receive)(request, env); } catch { [status, out] = [502, "the mailbox could not take it"]; }
       return Response.json(typeof out === "string" ? { error: out } : out, { status, headers: cors });
     }
-    return path.startsWith("/papers") ? collect(request, env, path) : new Response("not found", { status: 404 });
+    return /^\/(papers|facts)(\/|$)/.test(path) ? collect(request, env, path) : new Response("not found", { status: 404 });
   },
 };
