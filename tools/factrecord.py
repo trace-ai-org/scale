@@ -1623,7 +1623,8 @@ class Recorder:
         n_open = sum(map(len, open_.values())) + sum(len(total.get(s, ())) for s in silent)
         n_aside = sum(len(total.get(s, ())) for s in aside if s not in {x for f in facts for x in f["sentences"]})
         n_no = sum(len(lost[s]) for s in self.explained if s in lost)
-        rec = {"format": "scale-fact-record/0", "source": {k: src.get(k) for k in ("doi", "slug")},
+        read = {"pdf_sha256": (src.get("read") or {}).get("pdf_sha256"), "text_sha256": text_sha256(self.folder)}
+        rec = {"format": "scale-fact-record/0", "source": {**{k: src.get(k) for k in ("doi", "slug")}, **{k: v for k, v in read.items() if v}},
                "title": (src.get("metadata") or {}).get("title"), "names": [x["statement"] for x in listed],
                "facts": out,
                "not_captured": {"sentences": silent, "numbers": open_, "tables_and_figures": left + [
@@ -1669,6 +1670,12 @@ def worded(f: dict) -> bool:
     """A table cell that prints more than one number ("CH4 (47%), C2H4 (13%)"): no single value a column can hold."""
     v = str(f.get("value") or "")
     return bool(re.search(r"\d", v)) and not re.fullmatch(r"[~<>≥≤ ]*[-−+]?\d[\d.,\u2009]*(?:\s*(?:±|–|-)\s*\d[\d.,]*)?\s*[%a-zµ°]{0,4}", v.strip())
+
+
+def text_sha256(folder: Path) -> str:
+    """The digest of a curation folder's page texts: which reading of the source, its supporting files included, a
+    record was made from."""
+    return hashlib.sha256("\n".join(p.read_text(encoding="utf-8") for p in sorted((Path(folder) / "work" / "texts").glob("*.txt"))).encode("utf-8")).hexdigest()
 
 
 def as_text(rec: dict, per_page: int = 120, width: int = 230, drawn: bool = True) -> str:

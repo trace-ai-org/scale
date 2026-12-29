@@ -8,7 +8,7 @@
 // the explorer's origins; ACCEPT, "open" (the default: only a paper Crossref records under a Creative Commons licence)
 // or "any" (once the maintainers know they may receive the others).
 const MAX_BYTES = 45 * 2 ** 20, MAX_WAITING = 50;
-const MAX_PICTURES = 60, PICTURE = /^[A-Za-z0-9_-]{1,80}\.pdf$/;
+const MAX_RECORD = 8 * 2 ** 20, MAX_FIELD = 2000, MAX_PICTURES = 60, PICTURE = /^[A-Za-z0-9_-]{1,80}\.pdf$/;
 const PARTS = { "paper.pdf": "application/pdf", "pages.txt": "text/plain; charset=utf-8", "meta.json": "application/json" };
 const FIELDS = { doi: 300, title: 1000, year: 10, venue: 500, authors: 20000, source_id: 300, slug: 100, schema_version: 20, agreed_to: 1000 };
 const allowed = (env) => (env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
@@ -22,10 +22,11 @@ async function hasKey(request, env) {              // compared by digest, so tha
   return (await sha256(enc.encode(given))) === (await sha256(enc.encode(env.MAILBOX_KEY)));
 }
 
-// The Creative Commons licence Crossref records for the DOI's published text, in force today; "" when there is none
+// The Creative Commons licence Crossref records for the DOI's published text, in force today; "" when there is none,
+// null when Crossref could not say
 export async function openLicence(doi, today = new Date().toISOString().slice(0, 10)) {
   const r = await fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`, { headers: { Accept: "application/json", "User-Agent": "scale-source-mailbox" } });
-  if (!r.ok) return "";
+  if (!r.ok) return r.status === 404 ? "" : null;
   const lics = (await r.json()).message?.license || [];
   const start = (l) => ((l.start?.["date-parts"] || [[]])[0] || []).map((n) => String(n).padStart(2, "0")).join("-");
   return lics.filter((l) => ["vor", "unspecified", undefined].includes(l["content-version"]) && start(l) <= today)
@@ -63,7 +64,7 @@ async function whole(env, prefix) {                // the names of what is there
   } while (cursor);
   return names;
 }
-const tooMany = async (env, login) => (await whole(env, `papers/${login}/`)).length + (await whole(env, `facts/${login}/`)).length >= MAX_WAITING;
+const tooMany = async (env, kind, login) => (await whole(env, `${kind}/${login}/`)).length >= MAX_WAITING;
 
 async function receive(request, env) {
   if (Number(request.headers.get("content-length") || 0) > MAX_BYTES) return [413, "the paper is too large (45 MB at most)"];
@@ -82,16 +83,17 @@ async function receive(request, env) {
   const meta = details(given), licence = meta.doi ? await openLicence(meta.doi) : "";
   if (accepts(env) === "open" && !licence) return [403, "only open access papers are kept for now"];
   const sha = await sha256(bytes), at = `papers/${login}/${sha}/`;
-  if (await tooMany(env, login)) return [429, "too many of your papers are waiting to be collected; try again tomorrow"];
+  if (await tooMany(env, "papers", login)) return [429, "too many of your papers are waiting to be collected; try again tomorrow"];
   await env.BUCKET.put(at + "paper.pdf", bytes);
   await env.BUCKET.put(at + "pages.txt", text);
   // last, so that a paper with its details is a whole one
-  await env.BUCKET.put(at + "meta.json", JSON.stringify({ ...meta, licence, pdf_sha256: sha, text_sha256: await sha256(new TextEncoder().encode(text)), github: login, agreed_at: new Date().toISOString() }));
+  await env.BUCKET.put(at + "meta.json", JSON.stringify({ ...meta, licence: licence || "", pdf_sha256: sha, text_sha256: await sha256(new TextEncoder().encode(text)), github: login, agreed_at: new Date().toISOString() }));
   return [201, { kept: sha }];
 }
 
 // The facts recorded from a paper, of any licence: they are in the record's own words. The pictures beside them are the
 // publisher's, so they are taken as a paper is: under an open licence, or when the maintainers may receive the others.
+const plainDoi = (d) => String(d || "").trim().toLowerCase().replace(/^(https?:\/\/(dx\.)?doi\.org\/|doi:)/, "");
 async function receiveFacts(request, env) {
   if (Number(request.headers.get("content-length") || 0) > MAX_BYTES) return [413, "the facts are too large (45 MB at most)"];
   const login = await signedIn(request);
@@ -104,20 +106,26 @@ async function receiveFacts(request, env) {
   if (given.agreed !== true) return [403, "its contributor did not agree to have the facts kept"];
   if (pictures.length > MAX_PICTURES || pictures.some((p) => typeof p === "string" || !PICTURE.test(p.name || ""))) return [400, "a picture of a record is a small PDF named in it"];
   const raw = new TextEncoder().encode(text);
+  if (raw.length > MAX_RECORD) return [413, "the record is too large (8 MB at most)"];
+  // a fact is a few words and a number: a run of the paper's text is none
+  if (record.facts.some((f) => !f || typeof f !== "object" || Object.values(f).some((v) => typeof v === "string" && v.length > MAX_FIELD))) return [400, "not a fact record"];
   if (raw.length + pictures.reduce((n, p) => n + p.size, 0) > MAX_BYTES) return [413, "the facts are too large (45 MB at most)"];
   const listed = new Map((Array.isArray(record.figures?.kept) ? record.figures.kept : []).map((k) => [k?.file, k?.sha256]));
-  const meta = details(given), licence = meta.doi ? await openLicence(meta.doi) : "", take = accepts(env) === "any" || !!licence;
+  const meta = details(given), own = plainDoi(record.source?.doi);
+  if (own && plainDoi(meta.doi) !== own) return [400, "the record is of another DOI than its details give"];
+  const licence = meta.doi ? await openLicence(meta.doi) : "", take = accepts(env) === "any" || !!licence;
+  if (licence === null && pictures.length && !take) return [503, "Crossref did not say whether the paper is open access; try again in a while"];
   const files = {};
   for (const p of take ? pictures : []) {
     const bytes = await p.arrayBuffer(), sha = await sha256(bytes);
     if (!isPdf(bytes) || listed.get(p.name) !== sha) return [400, "a picture is not the one its record lists"];
     files[p.name] = bytes;
   }
-  if (await tooMany(env, login)) return [429, "too many of your papers are waiting to be collected; try again tomorrow"];
+  if (await tooMany(env, "facts", login)) return [429, "too many of your records are waiting to be collected; try again tomorrow"];
   const sha = await sha256(raw), at = `facts/${login}/${sha}/`, names = Object.keys(files);
   await env.BUCKET.put(at + "record.json", text);
   for (const n of names) await env.BUCKET.put(at + n, files[n]);
-  await env.BUCKET.put(at + "meta.json", JSON.stringify({ ...meta, licence, record_sha256: sha, pictures: names, github: login, agreed_at: new Date().toISOString() }));
+  await env.BUCKET.put(at + "meta.json", JSON.stringify({ ...meta, licence: licence || "", record_sha256: sha, pictures: names, github: login, agreed_at: new Date().toISOString() }));
   return [201, { kept: sha, pictures: names.length, not_taken: pictures.length - names.length }];
 }
 
