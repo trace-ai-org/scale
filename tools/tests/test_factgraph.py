@@ -318,3 +318,73 @@ test/t1 > USES_CATALYST sample/cu-1 @1.2""")
     assert [x.split(" @")[0] for x in text.splitlines()] == [
         "char/xrd Characterization", "cell/flow ElectrochemicalCell", "test/t9 CatalyticTest", "analysis/tafel Analysis", "odd/x",
         "test/t1 CatalyticTest", "L USES_CATALYST test/t1 sample/cu-1"]
+
+
+def test_a_value_of_a_group_goes_to_the_sample_its_line_names(tmp_path):
+    records = BASE + '\ncatalyst/au Catalyst @1.2 | name="Au foil"\ntest/t1 > USES_CATALYST catalyst/cu-1 @1.2'
+    got, s = placed(tmp_path, [fact("result", "controls", "maximum CO faradaic efficiency", "85", "%")],
+                    "2 test/t1 result_values faradaic_efficiency catalyst/au", records)
+    assert "t1" not in got and [v[0][:2] for v in got.values()] == [(85, "%")]
+
+
+def test_an_unnamed_record_is_named_by_its_technique_and_sample():
+    got = factgraph.Short.name_runs("""catalyst/cu Catalyst @1.2 | name="Cu foil"
+char/ca-cu Characterization @1.2 | technique="contact angle"
+char/tpr-bimetallic Characterization @1.2 | technique=H2-TPR
+char/xrd Characterization @1.2 | name="XRD"; technique=XRD""").splitlines()
+    assert [x.partition('name=')[2].split('"')[1] for x in got] == ["Cu foil", "contact angle, Cu foil", "H2-TPR", "XRD"]
+
+
+@pytest.mark.parametrize("value, unit, context, line, want", [
+    ("43.5", "%", "at 3 bar", "conditions pressure = 3 bar", (3, "bar")),              # the 3 of 43.5 is not this 3
+    ("5", "%", "for 5 h", "conditions time = 5 h", (5, "h")),
+    ("43", "%", "after 5 h at 5 bar", "conditions pressure = 5 bar", (5, "bar")),
+    ("43", "%", "pH 7 at 300 K", "conditions ph = 7", (7, "1")),
+    ("43", "%", "after 5 h at 5 bar", "conditions pressure = 5", None),
+    ("43", "%", "pH 7 in 0.1 M KHCO3", "conditions ph = 7", (7, "1")),
+    ("43", "%", "at -0.9 V vs RHE", "conditions potential = -0.9 V", (-0.9, "V vs RHE")),
+    ("43", "%", "at -1.1 V vs SCE (-0.9 V vs RHE)", "conditions potential = -1.1 V vs RHE", (-1.1, "V vs SCE")),
+    ("43", "%", "0.5 in KOH", "conditions concentration = 0.5 M", None),
+    ("43", "%", "T = 300; other at 25 °C", "conditions temperature = 300 °C", None),
+    ("43", "%", "at 200, 250 and 300 °C", "conditions temperature = 200 °C", (200, "°C"))])
+def test_a_conditions_unit_is_the_one_printed_after_that_very_number(tmp_path, value, unit, context, line, want):
+    got, s = placed(tmp_path, [fact("result", "Cu-1", "CO faradaic efficiency", value, unit, context)], f"2 test/t1 {line}")
+    values = [(v, u or "1") for v, u, _ in got.get("t1", [])]
+    assert values == ([want] if want else []) and bool(s.unprinted) == (want is None)
+
+
+def test_a_condition_placed_first_does_not_take_the_place_of_the_value(tmp_path):
+    said = "2 test/t1 conditions temperature = 300 K"
+    one = [fact("result", "Cu-1", "CO faradaic efficiency", "43", "%", "at 300 K")]
+    got, _ = placed(tmp_path / "a", one, f"{said}\n2 test/t1 {FE}")
+    assert sorted(v for v, _, _ in got["t1"]) == [43, 300]
+    _, s = placed(tmp_path / "b", one, said)
+    assert "300" not in str(s.main) and not s.main and s.taken                          # listed: its own value has no place
+
+
+@pytest.mark.parametrize("value, want", [("13 %", ("13", "%")), ("5 and 7 nm", None), ("5 nm to 7 nm", None), ("111 facet", None), ("2p3/2", None),
+                                         ("2.5 mL min-1", ("2.5", "mL min-1"))])
+def test_a_value_is_parted_from_its_unit_only_when_the_rest_is_one(value, want):
+    got = factgraph._unit_apart(fact("result", "x", "y", value, None))
+    assert (got["value"], got["unit"]) == (want or (value, None))
+
+
+def test_two_names_never_share_one_id(short):
+    ids = [x.split()[0] for x in short.tidy("""Material/α-Al2O3 @1.2 | name="a"
+Material/β-Al2O3 @1.2 | name="b"
+ChemicalSpecies/CO @1.2 | name="CO"
+ChemicalSpecies/Co @1.2 | name="Co"
+ChemicalSpecies/H+ @1.2 | name="H+"
+ChemicalSpecies/H @1.2 | name="H"
+Material/{Au,Ag} Material @1.2 | name="{Au,Ag}\"""").splitlines()]
+    assert len(set(ids)) == 7 and ids[-1] == "material/{au,ag}" and ids[2] == "species/co"
+
+
+def test_the_review_reads_table_rows_and_series_too(tmp_path):
+    cell = lambda i, who: fact("result", who, "Current density", str(i), "mA cm-2", table=f"tab1:{i}:1")  # noqa: E731
+    cells, line = [cell(1, "work of A"), cell(2, "work of B")], "tab1:1..2:1 test/t1 result_values current_density"
+    got, s = placed(tmp_path / "a", cells, line)
+    assert len(got["t1"]) == 2 and len(s.put) == 2 and all("PUT ON: test/t1" in x for x in s.put.values())
+    s.told = {k: "none" for k, x in s.put.items() if "work of B" in x}
+    text = s.values(BASE, [line])
+    assert "TABLE tab1:1 -> test/t1.result_values" in text and s.cells == {"tab1:1:1"}      # the other is listed as not assigned
