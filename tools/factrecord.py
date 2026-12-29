@@ -1220,7 +1220,8 @@ class Recorder:
         def by_pieces(job: dict, prompt: str) -> str:
             """A figure of several panels, each read on its own and measured on its own image; one text for them all."""
             def one(piece):
-                same = self.answers / f"piece_{hashlib.sha256(f"{prompt}{piece}{getattr(reader, 'model', '')}{getattr(self.proof, 'model', '')}{self.looks}{self.proof_si}".encode() + Path(piece).read_bytes()).hexdigest()[:20]}.txt"
+                asked = f"{prompt}{piece}{getattr(reader, 'model', '')}{getattr(self.proof, 'model', '')}{self.looks}{self.proof_si}"
+                same = self.answers / f"piece_{hashlib.sha256(asked.encode() + Path(piece).read_bytes()).hexdigest()[:20]}.txt"
                 if same.is_file():                       # read whole by an earlier run, of which another piece failed
                     return same.read_text(encoding="utf-8")
                 lost, got = [], look([{"role": "user", "content": rasterfigure.part_content(prompt + PICTURE, Path(job["png"]), Path(piece), openai)}])
