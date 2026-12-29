@@ -129,6 +129,9 @@ s2 "5:1" 2.0 91 2
     assert panels[1]["read"]["axes"]["y"] == "COCE (%)" and len(panels[1]["read"]["series"]) == 2
     assert point(readings, "fig1b:s2.m1")["y"] == 91.0 and point(readings, "fig1a:s1.m1")["y"] == 99.0
     assert "panel fig1b (read by eye" in summary(readings)
+    (d / "fig1.r1.txt").write_text(two + "panel c\nnone \"an equivalent circuit\"\n")      # one panel without a plot
+    readings = rasterfigure.merge(folder, read_figures(folder))
+    assert [p["panel"] for p in readings["fig1"]["panels"]] == ["a", "b"]
 
 
 def test_the_driver_has_the_raster_panels_read_and_their_points_recorded(folder):
@@ -157,3 +160,23 @@ def test_the_driver_has_the_raster_panels_read_and_their_points_recorded(folder)
     v = t["props"]["conditions"]["fe_cu"]
     ev = {e["id"]: e for e in t["props"]["evidence"]}[v["evidence_ids"][0]]
     assert (v["value"], ev["kind"], ev["reading"]) == (52.0, "figure", "vision")
+
+
+def test_a_hash_inside_a_name_is_kept_and_a_comment_or_colour_is_told_apart():
+    r = rasterfigure.parse('axes x="Reaction coordinate" y="Energy (eV)"\n'
+                           'series s1 "Card #04-0836" curve left #cc0000   # a comment\n'
+                           's1: "*CO+#CO" 0; "O*C+C#OH" 1.24; "C2H4" -2.28  # and another')
+    assert [(p["x"], p["y"]) for p in r["points"]] == [("*CO+#CO", 0), ("O*C+C#OH", 1.24), ("C2H4", -2.28)]
+    assert r["points"][0]["legend"] == "Card #04-0836" and r["points"][0]["colour"] == "#cc0000" and not r["problems"]
+
+
+def test_values_without_x_take_the_printed_labels_only_when_the_numbers_agree():
+    head = 'axes x="Sample" y="Yield (%)" xticks="A, B, C" yticks="0 10"\nseries s1 "x" bar left #000000\n'
+    assert [(p["x"], p["y"]) for p in rasterfigure.parse(head + "s1: 1; 2; 3")["points"]] == [("A", 1), ("B", 2), ("C", 3)]
+    r = rasterfigure.parse(head + "s1: 1; 2")
+    assert not r["points"] and len(r["problems"]) == 2
+
+
+def test_a_legend_on_the_points_own_line_is_read():
+    r = rasterfigure.parse('axes x="State" y="Share (%)"\ns1 "Metal": "start, A" 89; "end, A" 38.5')
+    assert [(p["legend"], p["x"], p["y"]) for p in r["points"]] == [("Metal", "start, A", 89), ("Metal", "end, A", 38.5)]

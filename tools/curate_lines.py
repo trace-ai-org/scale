@@ -755,7 +755,9 @@ class Run:
                                                        if p.get("read", {}).get("raster")),
                                            "unconfirmed": {f"{k}{p['panel']}": p["read"]["unconfirmed"]
                                                            for k, r in self.figures.items() for p in r["panels"]
-                                                           if p.get("read", {}).get("unconfirmed")}},
+                                                           if p.get("read", {}).get("unconfirmed")},
+                                           "unused_lines": {k: r["unused_lines"] for k, r in self.figures.items()
+                                                            if r.get("unused_lines")}},
                          "figures_not_read": {k: r.get("not_read") or [f"{k}{p['panel']}: {p['refused'][:120]}"
                                                                       for p in r["panels"] if "refused" in p]
                                               for k, r in self.figures.items()

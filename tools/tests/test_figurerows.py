@@ -80,3 +80,17 @@ cat/x Catalyst @fig1:{sid}.m1 | name="x"
     fig = ev[t["props"]["conditions"]["conversion_250"]["evidence_ids"][0]]
     assert fig["kind"] == "figure" and fig["locator"].startswith("Figure 1") and "m2" in fig["transcription"]
     assert curate.check(folder, REPO, derive_links=True)["errors"] == []
+
+
+def test_an_axis_with_two_labels_is_left_to_a_reading_by_eye(tmp_path):
+    doc = fitz.open()
+    p = doc.new_page()
+    p.insert_text((72, 60), "The conversion over Cu/ZnO rises with the temperature.", fontsize=10)
+    fx, fy = axes(p, [200, 300], [0, 20, 40, 60])
+    for x, y in POINTS.items():
+        shape(p, lambda sh: sh.draw_circle((fx(x), fy(y)), 2.5), color=RED, fill=RED)
+    p.insert_text((72, 340), "Figure 1. Conversion versus temperature over the Cu/ZnO catalyst.", fontsize=8)
+    doc.save(tmp_path / "p.pdf")
+    curate.start(tmp_path / "w", pdf=tmp_path / "p.pdf", repo=REPO)
+    panel = read_figures(tmp_path / "w")["fig1"]["panels"][0]
+    assert "read" not in panel and "two tick labels" in panel["refused"] and "x axis" in panel["refused"]
