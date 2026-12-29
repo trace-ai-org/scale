@@ -305,3 +305,16 @@ sample/cu-1 CatalystSample @1.2 | name="Cu-1"
 def test_a_record_is_not_linked_to_itself():
     text = "material/a Material @1.2\n> HAS_PART material/a @1.2\n> HAS_PART material/b @1.2\nL HAS_PART material/b material/b @1.2"
     assert factgraph.Short.apart(text).splitlines() == ["material/a Material @1.2", "> HAS_PART material/b @1.2"]
+
+
+def test_a_record_without_a_label_the_schema_has_gets_the_one_its_id_says(short):
+    text = short.tidy("""char/xrd @1.2 | name="XRD of Cu-1"; technique=XRD
+cell/flow Electrochemical cell @1.2 | name="flow cell"
+test/t9 CatalystTest placeholder @1.2 | name="a test"
+analysis/tafel Cu-1 Analysis @1.2 | name="Tafel analysis"
+odd/x @1.2 | name="nobody knows"
+test/t1 CatalyticTest @1.2 | name="t"
+test/t1 > USES_CATALYST sample/cu-1 @1.2""")
+    assert [x.split(" @")[0] for x in text.splitlines()] == [
+        "char/xrd Characterization", "cell/flow ElectrochemicalCell", "test/t9 CatalyticTest", "analysis/tafel Analysis", "odd/x",
+        "test/t1 CatalyticTest", "L USES_CATALYST test/t1 sample/cu-1"]

@@ -45,6 +45,12 @@ from .curate_lines import (CARD_LABELS, WHOSE, CallFailed, Model, Run, chat_clie
 CLAIM_KINDS = ("conclusion", "generalization", "law", "mechanism", "comparison", "causal", "structure_property", "data_quality", "finding")
 KINDS = {"ChemicalSpecies": "species", "CatalyticTest": "test", "Characterization": "char", "Preparation": "prep",
          "Computation": "calc"}
+OF_KIND = {"species": "ChemicalSpecies", "chemicalspecies": "ChemicalSpecies", "sp": "ChemicalSpecies", "test": "CatalyticTest", "char": "Characterization",
+           "characterization": "Characterization", "prep": "Preparation", "preparation": "Preparation", "calc": "Computation", "comp": "Computation",
+           "computation": "Computation", "catalyst": "Catalyst", "material": "Material", "sample": "CatalystSample", "catalystsample": "CatalystSample",
+           "reaction": "Reaction", "rxn": "Reaction", "cell": "ElectrochemicalCell", "feed": "Feed", "electrolyte": "Electrolyte", "reactor": "Reactor",
+           "electrode": "Electrode", "inst": "Instrument", "instrument": "Instrument", "analysis": "Analysis", "state": "CatalystState",
+           "model": "Model"}                             # the label an id's kind stands for, when its line gives none the schema has
 LABELS = re.compile(r"\b(?:refs?|references?|tables?|figs?|figures?|schemes?|entr(?:y|ies)|eqs?|section|page|pp?)\b\.?\s*\(?[A-Z]?\d+[a-z]?(?:\s*(?:[,–-]|and|to)\s*[A-Z]?\d+[a-z]?)*|\b(?:19|20)\d\d\b", re.I)
 PART = 70                  # facts, series and table columns assigned in one call
 REVIEWED = 90                                            # values in one review call
@@ -405,6 +411,11 @@ class Short(Run):
                 kind = KINDS.get(m.group(2)) or re.sub(r"(?<!^)(?=[A-Z])", "-", m.group(2)).lower()
                 ids[slug(m.group(1))] = rid = f"{kind}/{slug(m.group(1))}"
                 s = f"{rid} {s[m.start(2):]}"
+            m = re.match(r"^([a-z]+)/([^\s@|]+)([^@|<>]*?)\s*(?=[@|])", s)
+            if m and m.group(3).strip() not in labels:   # no label, or one the schema does not have
+                label = next((w for w in m.group(3).split() if w in labels), OF_KIND.get(m.group(1)))
+                if label in labels:
+                    s = f"{m.group(1)}/{m.group(2)} {label} {s[m.end():]}"
             rows.append(s)
         out = []
         for s in rows:
