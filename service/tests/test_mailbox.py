@@ -36,6 +36,7 @@ const BUCKET = {
 const env = { BUCKET, MAILBOX_KEY: "k".repeat(40), ALLOWED_ORIGINS: "https://trace-ai-org.github.io" };
 globalThis.fetch = async (url, init) => {
   if (url === "https://api.github.com/user") return new Response(JSON.stringify({ login: "Ada" }), { status: init.headers.Authorization === "Bearer good" ? 200 : 401 });
+  if (decodeURIComponent(url).endsWith("10.1234/down")) return new Response("{}", { status: 503 });
   const open = decodeURIComponent(url).endsWith("10.1234/open.1");
   return new Response(JSON.stringify({ message: { license: open ? [{ URL: "https://creativecommons.org/licenses/by/4.0/", "content-version": "vor", start: { "date-parts": [[2020, 1, 1]] } }] : [] } }));
 };
@@ -60,7 +61,11 @@ out.facts_refused = [];
 for (const [m, o] of [[{}, { origin: "https://evil.example" }], [{}, { token: "bad" }], [{ agreed: false }, {}], [{}, { record: "{" }], [{}, { record: { facts: [] } }], [{}, { record: { ...RECORD, format: "x" } }],
   [{}, { pics: [["../a.pdf", PIC]] }], [{}, { pics: [["fig2.pdf", PIC]] }], [{}, { pics: [["fig1a.pdf", PIC + "changed"]] }], [{}, { pics: [["fig1a.pdf", "<html>"]] }]]) out.facts_refused.push((await facts(m, o))[0]);
 out.facts_nothing_stored = store.size === 0;
-out.facts_open = await facts(); out.facts_closed = await facts({ doi: "10.1234/closed" }, { record: { ...RECORD, title: "closed" } });
+const long = { ...RECORD, facts: [{ id: "f1", statement: "word ".repeat(1000) }] };
+out.facts_more = [(await facts({ doi: "10.1234/open.1" }, { record: { ...RECORD, source: { doi: "10.1234/closed" } } }))[0], (await facts({}, { record: long }))[0],
+  (await facts({ doi: "10.1234/down" }))[0], (await facts({ doi: "10.1234/down" }, { pics: [] }))[0]];
+store.clear();
+out.facts_open = await facts({}, { record: { ...RECORD, source: { doi: "https://doi.org/10.1234/OPEN.1" } } }); out.facts_closed = await facts({ doi: "10.1234/closed" }, { record: { ...RECORD, title: "closed" } });
 const at = (await (await ask("GET", "/facts", env.MAILBOX_KEY)).json()).facts;
 out.facts_listed = at.length; out.facts_without_key = [(await ask("GET", "/facts")).status, (await ask("GET", `/facts/${at[0]}/record.json`)).status, (await ask("DELETE", `/facts/${at[0]}`)).status];
 out.facts_picture = await (await ask("GET", `/facts/${at[0]}/fig1a.pdf`, env.MAILBOX_KEY)).text(); out.facts_meta = await (await ask("GET", `/facts/${at[0]}/meta.json`, env.MAILBOX_KEY)).json();
@@ -123,6 +128,7 @@ def test_the_mailbox_takes_facts_of_any_paper_and_pictures_only_of_an_open_one(t
     shutil.copy(REPO / "service/source-mailbox/worker.js", tmp_path / "worker.mjs")
     out = _node(tmp_path, WORKER, tmp_path / "worker.mjs")
     assert out["facts_refused"] == [403, 401, 403, 400, 400, 400, 400, 400, 400, 400] and out["facts_nothing_stored"]
+    assert out["facts_more"] == [400, 400, 503, 201]                          # another DOI, running text, no word from Crossref
     assert out["facts_open"][0] == 201 and out["facts_open"][1]["pictures"] == 1 and out["facts_open"][1]["not_taken"] == 0
     assert out["facts_closed"][0] == 201 and out["facts_closed"][1]["pictures"] == 0 and out["facts_closed"][1]["not_taken"] == 1
     assert out["facts_listed"] == 2 and out["facts_without_key"] == [401] * 3 and out["facts_apart"] == 0
@@ -279,42 +285,102 @@ def test_a_mailbox_that_knows_no_facts_is_still_emptied_of_its_papers(tmp_path):
     assert len(mailbox.collect(ask, Archive(tmp_path / "papers"))["collected"]) == 1
 
 
-def made(tmp_path, rec, pdf=b"%PDF-1.7 a paper", text="[page 1]\nT\n", pictures=None):
+@pytest.mark.parametrize("change", [
+    {"source": "x"}, {"figures": {"kept": [{"file": 1, "sha256": "a"}]}}, {"figures": {"kept": [{"file": "../a.pdf", "sha256": "a"}]}}, {"facts": [1]},
+    {"facts": [fact(statement="a paper's text " * 1000)]}, {"facts": [{**fact(), "subject": ["x"]}]}, {"title": "\ud800"}, {"names": "Cu"}, "nested",
+    {"facts": [{**fact(), "figure": "f" * 5000, "x": "t", "x_unit": "s", "points": [[1, 2]] * 100}]}])
+def test_a_record_no_recorder_wrote_stays_and_holds_no_other_up(tmp_path, change):
+    bad = waiting_facts(record(**(change if isinstance(change, dict) else {})), login="eve")
+    if change == "nested":
+        key, raw = next(k for k in bad if k.endswith("record.json")), b"[" * 200_000 + b"]" * 200_000
+        sha = hashlib.sha256(raw).hexdigest()
+        bad = {f"/facts/eve/{sha}/record.json": raw, f"/facts/eve/{sha}/meta.json": bad[key.replace("record", "meta")]}
+    files, archive = {**bad, **waiting_facts(record(), login="zoe")}, Archive(tmp_path / "papers")
+    res = mailbox.collect(box(files), archive)
+    assert [r["kept"] for r in res["collected"]] == [True] and len(res["failed"]) == 1 and set(files) == set(bad)
+    json.dumps(res).encode()
+
+
+def test_a_picture_that_cannot_be_checked_leaves_the_record_waiting(tmp_path, monkeypatch):
+    good = one_page()
+    files, archive = waiting_facts(record({"fig1a.pdf": good}), {"fig1a.pdf": good}), Archive(tmp_path / "papers")
+    whole = dict(files)
+    files[next(k for k in files if k.endswith("fig1a.pdf"))] = good + b" "
+    assert mailbox.collect(box(files), archive)["failed"] and len(files) == 3
+    monkeypatch.setitem(sys.modules, "pymupdf", None)                                  # not installed
+    assert "PyMuPDF" in mailbox.collect(box(whole), archive)["failed"][0]["why"] and len(whole) == 3 and not archive.entries()
+
+
+def test_a_second_sender_takes_nothing_from_the_record_that_is_kept(tmp_path):
+    good, archive = one_page(), Archive(tmp_path / "papers")
+    first = record({"fig1a.pdf": good})
+    for rec, pics, login in (first, {"fig1a.pdf": good}, "ada"), (record(complete=False), {}, "bob"), (first, {}, "eve"):
+        assert mailbox.collect(box(waiting_facts(rec, pics, login)), archive)["collected"][0]["kept"]
+    [m] = archive.entries()
+    assert json.loads(archive.facts(m["sha256"]).read_text()) == first and (archive.root / m["sha256"] / "pictures/fig1a.pdf").read_bytes() == good
+    assert [c["github"] for c in m["consents"]] == ["ada", "bob", "eve"]
+
+
+def test_pictures_go_with_a_record_that_is_set_aside(tmp_path):
+    good, archive = one_page(), Archive(tmp_path / "papers")
+    res = mailbox.collect(box(waiting_facts(record({"fig1a.pdf": good}, source={"doi": "10.1234/other"}), {"fig1a.pdf": good})), archive)
+    assert (archive.root / res["collected"][0]["folder"] / "pictures/fig1a.pdf").read_bytes() == good
+    same = waiting_facts(record(source={"doi": "https://doi.org/" + DOI.upper()}))
+    assert mailbox.collect(box(same), archive)["collected"][0]["kept"]                 # the same DOI, written as a link
+
+
+def paper(tmp_path, extra=""):
+    pymupdf = pytest.importorskip("pymupdf")
+    d = pymupdf.open()
+    d.new_page().insert_text((50, 72), f"{TITLE}. https://doi.org/{DOI}")
+    d.new_page().insert_text((50, 72), "The Cu-1 catalyst gave 43 percent CO selectivity at 500 K in a fixed bed. " + extra)
+    return d.tobytes()
+
+
+def made(tmp_path, pdf, rec, pictures):
+    """The folder as the commands make it (scale source start, then a record), with ``rec`` over the recorder's own."""
+    from scale import curate, factrecord
     d = tmp_path / "made"
-    shutil.rmtree(d, ignore_errors=True)
+    (tmp_path / "in.pdf").write_bytes(pdf)
+    curate.start(d, pdf=tmp_path / "in.pdf", slug="a")
     (d / "work/facts/figures").mkdir(parents=True)
-    (d / "work/texts").mkdir()
-    (d / "a.pdf").write_bytes(pdf)
-    (d / "work/texts/a.txt").write_text(text)
+    said = {"pdf_sha256": json.loads((d / "source.json").read_text())["read"]["pdf_sha256"], "text_sha256": factrecord.text_sha256(d)}
+    rec["source"] = {**said, **rec["source"]}
     (d / "work/facts/record.json").write_text(json.dumps(rec))
-    for n, b in (pictures or {}).items():
+    for n, b in pictures.items():
         (d / "work/facts/figures" / n).write_bytes(b)
     return d
 
 
 @pytest.mark.parametrize("change, why", [
-    ({"rec": {"complete": False}}, "not complete"), ({"rec": {"facts": []}}, "no fact"), ({"pdf": b"%PDF- another"}, "not made from the kept PDF"),
+    ({"rec": {"complete": False}}, "not complete"), ({"rec": {"facts": []}}, "no fact"), ({"pdf": "another"}, "not made from the kept PDF"),
+    ({"rec": {"source": {"doi": "10.1234/other"}}}, "another DOI"), ({"rec": {"source": {"pdf_sha256": "0" * 64}}}, "not made from the kept PDF"),
+    ({"rec": {"source": {"text_sha256": "0" * 64}}}, "not those the record was made from"),
     ({"pictures": {}}, "missing or changed"), ({"pictures": {"fig1a.pdf": b"changed"}}, "missing or changed"), ({"si": True}, "supporting information")])
 def test_a_paper_is_never_deleted_for_a_record_that_cannot_stand_for_it(tmp_path, change, why):
     text = f"[page 1]\n{TITLE}\nhttps://doi.org/{DOI}\n" + ("\n[page S1]\nmore\n" if change.get("si") else "")
-    archive = Archive(tmp_path / "papers")
-    mailbox.collect(box(waiting(text=text)), archive)
+    archive, pdf = Archive(tmp_path / "papers"), paper(tmp_path)
+    mailbox.collect(box(waiting(text=text, pdf=pdf)), archive)
     key, pics = archive.entries()[0]["sha256"], {"fig1a.pdf": b"%PDF- picture"}
-    d = made(tmp_path, record(pics, **change.get("rec", {})), pdf=change.get("pdf", b"%PDF-1.7 a paper"), pictures=change.get("pictures", pics))
+    d = made(tmp_path, paper(tmp_path, change["pdf"]) if "pdf" in change else pdf, record(pics, **change.get("rec", {})), change.get("pictures", pics))
     with pytest.raises(ValueError, match=why):
         archive.to_facts(key, d, drop_paper=True)
     assert archive.pdf(key) and archive.facts(key) is None and TITLE in (archive.root / key / "pages.txt").read_text()
 
 
-def test_a_kept_paper_becomes_its_facts_and_only_then_goes(tmp_path):
-    archive, pics = Archive(tmp_path / "papers"), {"fig1a.pdf": b"%PDF- picture"}
-    mailbox.collect(box(waiting()), archive)
+def test_a_kept_paper_becomes_its_facts_and_does_not_come_back(tmp_path):
+    archive, pics, pdf = Archive(tmp_path / "papers"), {"fig1a.pdf": b"%PDF- picture"}, paper(tmp_path)
+    mailbox.collect(box(waiting(pdf=pdf)), archive)
     key = archive.entries()[0]["sha256"]
-    d = made(tmp_path, record(pics), pictures=pics)
+    d = made(tmp_path, pdf, record(pics), pics)
     assert not archive.to_facts(key, d)["paper_deleted"] and archive.pdf(key)               # beside the paper first
     assert archive.to_facts(key, d, drop_paper=True)["paper_deleted"]
     folder = archive.root / key
-    assert archive.pdf(key) is None and "CO selectivity = 43 %" in (folder / "pages.txt").read_text() and TITLE + "\nhttps" not in (folder / "pages.txt").read_text()
+    text = (folder / "pages.txt").read_text()
+    assert archive.pdf(key) is None and "CO selectivity = 43 %" in text and "https://doi.org" not in text
     m = archive.entries()[0]
-    assert m["kept_as"] == "facts" and m["paper"]["sha256"] == hashlib.sha256(b"%PDF-1.7 a paper").hexdigest() and (folder / "pictures/fig1a.pdf").is_file()
+    assert m["kept_as"] == "facts" and m["paper"]["sha256"] == hashlib.sha256(pdf).hexdigest() and (folder / "pictures/fig1a.pdf").is_file()
     assert archive.stale("0.9.0")
+    files = waiting(pdf=pdf, login="bob")                                                    # the same paper, sent again
+    assert mailbox.collect(box(files), archive)["collected"][0]["kept"] and not files
+    assert archive.pdf(key) is None and (folder / "pages.txt").read_text() == text and len(archive.entries()[0]["consents"]) == 2

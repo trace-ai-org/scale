@@ -30,7 +30,32 @@ import time
 from pathlib import Path
 
 KEPT_BY_LICENCE = ("open", "public_domain")
+PICTURE = re.compile(r"[A-Za-z0-9_-]{1,80}\.pdf")          # a record's picture: a plain name, never a path
 SI_PAGE = re.compile(r"^\[page S\d+\]", re.M)               # a page of a supporting file in the page texts
+
+
+
+def _digest(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def kept_pictures(rec: dict) -> dict[str, str]:
+    """{file: sha256} of the pictures a record lists as kept."""
+    kept = (rec.get("figures") or {}).get("kept") or []
+    out = {k["file"]: k["sha256"] for k in kept}
+    if not all(isinstance(n, str) and PICTURE.fullmatch(n) and isinstance(h, str) for n, h in out.items()):
+        raise ValueError("a picture of the record has no plain file name or digest")
+    return out
+
+
+def plain_doi(doi: object) -> str:
+    """A DOI as it is compared: without its link or prefix, lowercased; "" for what is none."""
+    from scale.curate import normalize_doi
+    from scale.util import ScaleError
+    try:
+        return normalize_doi(str(doi or ""))
+    except ScaleError:
+        return ""
 
 
 class Archive:
@@ -74,10 +99,11 @@ class Archive:
         folder.mkdir(parents=True, exist_ok=True)
         if not (folder / "pages.txt").is_file():
             (folder / "pages.txt").write_text(text, encoding="utf-8")
-        if pdf is not None and pdf.is_file() and not (folder / "paper.pdf").is_file():
+        gone = (self._meta(sha).get("paper") or {}).get("deleted_at")          # replaced by its facts: it does not come back
+        if pdf is not None and pdf.is_file() and not (folder / "paper.pdf").is_file() and not gone:
             shutil.copyfile(pdf, folder / "paper.pdf")
         if record is not None:
-            self._put_facts(folder, record, pictures or [])
+            self._add_facts(folder, record, pictures or [])
         meta = self._meta(sha) or {"sha256": sha, "consents": [], "curations": []}
         meta.update({"doi": doi or meta.get("doi"), "title": title or meta.get("title"), "rights": rights,
                      "slug": meta.get("slug") or pages.stem,
@@ -95,12 +121,30 @@ class Archive:
         return sha
 
     @staticmethod
-    def _put_facts(folder: Path, record: Path, pictures: list[Path]) -> None:
-        shutil.copyfile(record, folder / "record.json")
-        shutil.rmtree(folder / "pictures", ignore_errors=True)
+    def _add_facts(folder: Path, record: Path, pictures: list[Path]) -> None:
+        """A record sent to a folder. One that is there stays as it is: another sender adds only the pictures it lists
+        and lacks."""
+        if not (folder / "record.json").is_file():
+            shutil.copyfile(record, folder / "record.json.part")
+            (folder / "record.json.part").replace(folder / "record.json")
+        listed = kept_pictures(json.loads((folder / "record.json").read_text(encoding="utf-8")))
         for p in pictures:
-            (folder / "pictures").mkdir(exist_ok=True)
-            shutil.copyfile(p, folder / "pictures" / p.name)
+            if listed.get(p.name) == _digest(p) and not (folder / "pictures" / p.name).is_file():
+                (folder / "pictures").mkdir(exist_ok=True)
+                shutil.copyfile(p, folder / "pictures" / p.name)
+
+    @staticmethod
+    def _put_facts(folder: Path, record: Path, pictures: list[Path]) -> None:
+        """The maintainers' own record, in place of any that is there; whole before the old one goes."""
+        new = folder / "pictures.part"
+        shutil.rmtree(new, ignore_errors=True)
+        new.mkdir()
+        for p in pictures:
+            shutil.copyfile(p, new / p.name)
+        shutil.copyfile(record, folder / "record.json.part")
+        shutil.rmtree(folder / "pictures", ignore_errors=True)
+        new.replace(folder / "pictures")
+        (folder / "record.json.part").replace(folder / "record.json")
 
     def facts(self, sha: str) -> Path | None:
         """The fact record a source is kept as, or None."""
@@ -112,18 +156,21 @@ class Archive:
         ``drop_paper``, delete the paper: its PDF and its page texts. The record has to be of this very PDF and, for the
         paper to go, complete, with every picture it lists as kept beside it; anything else raises ValueError and changes
         nothing."""
-        from scale.factrecord import as_text
+        from scale.factrecord import as_text, text_sha256
         pdf, folder = self.pdf(sha), self.root / sha
         if pdf is None or "/" in sha or ".." in sha:
             raise ValueError(f"{sha}: no kept paper to replace")
-        digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()  # noqa: E731
-        if digest(pdf) not in {digest(p) for p in Path(made).glob("*.pdf")}:
-            raise ValueError(f"{made} was not made from the kept PDF")
-        path = Path(made) / "work" / "facts" / "record.json"
+        path, meta = Path(made) / "work" / "facts" / "record.json", self._meta(sha)
         rec = json.loads(path.read_text(encoding="utf-8"))
-        pictures = {k["file"]: k["sha256"] for k in (rec.get("figures") or {}).get("kept") or []}
+        of, pictures = rec.get("source") or {}, kept_pictures(rec)
         files = [path.parent / "figures" / n for n in pictures]
-        why = [f"the picture {f.name} is missing or changed" for f in files if not f.is_file() or digest(f) != pictures[f.name]]
+        why = [f"the picture {f.name} is missing or changed" for f in files if not f.is_file() or _digest(f) != pictures[f.name]]
+        if of.get("pdf_sha256") != _digest(pdf):          # the record says which PDF it was made from
+            why.append("its record was not made from the kept PDF")
+        if meta.get("doi") and of.get("doi") and plain_doi(meta["doi"]) != plain_doi(of["doi"]):
+            why.append("its record has another DOI")
+        if of.get("text_sha256") != text_sha256(Path(made)):
+            why.append("its page texts are not those the record was made from")
         if not rec.get("facts"):
             why.append("it holds no fact")
         if drop_paper and rec.get("complete") is not True:
@@ -136,13 +183,12 @@ class Archive:
             raise ValueError(f"{made}: {'; '.join(why)}")
         text = as_text(rec)
         self._put_facts(folder, path, files)
-        meta = self._meta(sha)
         if drop_paper:                                    # the new text is in place before the paper goes
             part = folder / "pages.txt.part"
             part.write_text(text, encoding="utf-8")
             part.replace(folder / "pages.txt")
             meta["kept_as"] = "facts"
-            meta["paper"] = {"sha256": digest(pdf), "deleted_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+            meta["paper"] = {"sha256": _digest(pdf), "deleted_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
             self._write(sha, meta)
             pdf.unlink()
         return {"folder": sha, "facts": len(rec["facts"]), "pictures": len(files), "paper_deleted": drop_paper}

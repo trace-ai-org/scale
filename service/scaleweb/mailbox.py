@@ -38,11 +38,11 @@ import urllib.request
 from pathlib import Path
 from typing import Callable
 
-from .archive import Archive
+from .archive import Archive, kept_pictures, plain_doi
 
 ITEM = re.compile(r"[a-z0-9-]{1,39}/[0-9a-f]{64}")
 COLUMNS = ("doi", "title", "year", "authors", "venue", "folder", "source_id", "github", "agreed_at", "pdf_sha256", "kept_as")
-PICTURE = re.compile(r"[A-Za-z0-9_-]{1,80}\.pdf")
+MAX_RECORD, MAX_FIELD, MAX_POINTS = 8 * 2 ** 20, 2000, 400_000      # of a fact record: bytes, characters, plotted points
 Ask = Callable[[str, str], bytes]
 
 
@@ -108,7 +108,7 @@ def take(ask: Ask, item: str, archive: Archive) -> dict:
         key = archive.keep(Path(tmp) / f"{slug}.txt", doi=meta.get("doi"), title=meta.get("title"), rights=entry, login=login,
                            consent=True, schema_version=meta.get("schema_version"), graph_sha256=None,
                            pdf=Path(tmp) / "paper.pdf", about=about, by_agreement=True)
-    if not key or archive.pdf(key) is None:
+    if not key or archive.pdf(key) is None and archive.facts(key) is None:      # one replaced by its facts is not kept again
         raise ValueError(f"{item}: the archive did not keep it; left in the mailbox")
     ask("DELETE", f"/papers/{item}")
     return {"title": meta.get("title"), "kept": True, "folder": key}
@@ -118,10 +118,48 @@ def _one_page(data: bytes) -> bool:
     """A picture of a record is a PDF of one page: a paper sent under a picture's name is not kept."""
     try:
         import pymupdf
+    except ImportError:                                   # nothing is thrown away for want of a reader
+        raise ValueError("its pictures cannot be checked without PyMuPDF (pip install \"scale-catal[pdf]\"); left in the mailbox") from None
+    try:
         with pymupdf.open(stream=data, filetype="pdf") as d:
             return d.page_count == 1
-    except Exception:                                     # no PyMuPDF, or not a PDF: nothing that was not looked at is kept
+    except Exception:
         return False
+
+
+def fact_record(raw: bytes) -> dict:
+    """The record in ``raw``, or a ValueError for anything ``scale.factrecord`` would not have written: it comes from
+    whoever signed in, and what is not a short fact (a run of a paper's text, a structure without end) is not kept."""
+    if len(raw) > MAX_RECORD:
+        raise ValueError("the record is too large")
+    try:
+        rec = json.loads(raw.decode("utf-8"))
+        json.dumps(rec, ensure_ascii=False).encode("utf-8")               # no half of a character, which nothing could print
+    except RecursionError:
+        raise ValueError("the record is nested too deeply") from None
+
+    def short(x, most=MAX_FIELD) -> bool:
+        return x is None or isinstance(x, (bool, int, float)) or isinstance(x, str) and len(x) <= most
+
+    def pairs(x) -> bool:
+        return isinstance(x, list) and all(isinstance(p, list) and len(p) == 2 and all(isinstance(v, (int, float)) for v in p) for p in x)
+
+    def fact(f) -> bool:
+        return (isinstance(f, dict) and {"type", "cited", "subject", "statement", "value", "unit", "context", "sentences"} <= set(f)
+                and all(isinstance(f[k], str) for k in ("type", "subject", "statement"))
+                and isinstance(f["sentences"], list) and len(f["sentences"]) <= 200 and all(isinstance(s, str) and len(s) <= 40 for s in f["sentences"])
+                and all(short(f.get(k), 400) for k in ("unit", "x_unit")) and all(short(f.get(k), 100) for k in ("figure", "table", "picture"))
+                and ("points" not in f or pairs(f["points"]) and {"x", "x_unit"} <= set(f))
+                and all(short(v) or isinstance(v, list) and len(v) <= 200 for k, v in f.items() if k not in ("points", "sentences")))
+    if not (isinstance(rec, dict) and str(rec.get("format")).startswith("scale-fact-record/") and isinstance(rec.get("source"), dict)
+            and all(short(v) for v in rec["source"].values()) and short(rec.get("title")) and isinstance(rec.get("names"), list)
+            and all(isinstance(n, str) and len(n) <= MAX_FIELD for n in rec["names"]) and isinstance(rec.get("facts"), list) and rec["facts"]
+            and all(map(fact, rec["facts"])) and sum(len(f.get("points") or ()) for f in rec["facts"]) <= MAX_POINTS
+            and isinstance(rec.get("figures") or {}, dict) and isinstance((rec.get("figures") or {}).get("kept") or [], list)
+            and all(isinstance(k, dict) and {"file", "sha256"} <= set(k) for k in (rec.get("figures") or {}).get("kept") or [])):
+        raise ValueError("not a fact record")
+    kept_pictures(rec)
+    return rec
 
 
 def take_facts(ask: Ask, item: str, archive: Archive) -> dict:
@@ -134,17 +172,25 @@ def take_facts(ask: Ask, item: str, archive: Archive) -> dict:
     if hashlib.sha256(raw).hexdigest() != sha:
         raise ValueError(f"{item}: the record is not the one that was sent; left in the mailbox")
     try:
-        rec = json.loads(raw)
-        text = factrecord.as_text(rec)
-        listed = {k["file"]: k["sha256"] for k in (rec.get("figures") or {}).get("kept") or []}
-    except (KeyError, TypeError, AttributeError, ValueError) as e:
-        raise ValueError(f"{item}: not a readable fact record ({type(e).__name__}); left in the mailbox") from None
+        rec = fact_record(raw)
+    except ValueError as e:
+        raise ValueError(f"{item}: {e}; left in the mailbox") from None
+    listed = kept_pictures(rec)
     about = {k: meta.get(k) for k in ("year", "authors", "venue", "source_id", "agreed_to", "agreed_at")}
-    doi, own = str(meta.get("doi") or "").lower(), str((rec.get("source") or {}).get("doi") or "").lower()
+    doi, own = plain_doi(meta.get("doi")), plain_doi(rec["source"].get("doi"))
     title = _letters(str(meta.get("title") or ""))
     same = doi == own if doi and own else len(title) >= 20 and title == _letters(str(rec.get("title") or ""))
-    pictures = {n: ask("GET", f"/facts/{item}/{n}") for n in meta.get("pictures") or [] if isinstance(n, str) and PICTURE.fullmatch(n)}
-    good = {n: b for n, b in pictures.items() if hashlib.sha256(b).hexdigest() == listed.get(n) and _one_page(b)}
+    good, not_one = {}, []
+    for n in meta.get("pictures") or []:
+        if not (isinstance(n, str) and n in listed):
+            continue
+        data = ask("GET", f"/facts/{item}/{n}")
+        if hashlib.sha256(data).hexdigest() != listed[n]:
+            raise ValueError(f"{item}: the picture {n} is not the one that was sent; left in the mailbox")
+        if _one_page(data):
+            good[n] = data
+        else:
+            not_one.append(n)
     left = sorted(set(listed) - set(good))
     out = {"title": meta.get("title"), "facts": len(rec["facts"]), "complete": rec.get("complete") is True,
            **({"pictures_not_kept": left} if left else {})}
@@ -152,6 +198,9 @@ def take_facts(ask: Ask, item: str, archive: Archive) -> dict:
         d = archive.root / "unmatched" / f"{login}-{sha[:16]}"
         d.mkdir(parents=True, exist_ok=True)
         (d / "record.json").write_bytes(raw)
+        for n, b in good.items():
+            (d / "pictures").mkdir(exist_ok=True)
+            (d / "pictures" / n).write_bytes(b)
         (d / "sent-as.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
         ask("DELETE", f"/facts/{item}")
         return {**out, "kept": False, "folder": str(d.relative_to(archive.root))}
@@ -161,7 +210,7 @@ def take_facts(ask: Ask, item: str, archive: Archive) -> dict:
              "basis": "the licence Crossref records with the DOI" if licence else "no open licence found at Crossref"}
     with tempfile.TemporaryDirectory(dir=archive.root) as tmp:
         t = Path(tmp)
-        (t / f"{slug}.txt").write_text(text, encoding="utf-8")
+        (t / f"{slug}.txt").write_text(factrecord.as_text(rec), encoding="utf-8")
         (t / "record.json").write_bytes(raw)
         for n, b in good.items():
             (t / n).write_bytes(b)
@@ -204,8 +253,8 @@ def collect(ask: Ask, archive: Archive) -> dict:
     for how, item in waiting:
         try:
             done.append(how(ask, item, archive))
-        except (OSError, ValueError, KeyError) as e:
-            failed.append({"item": item, "why": str(e)})
+        except Exception as e:                            # whatever one item holds, the others are collected
+            failed.append({"item": item, "why": str(e) or type(e).__name__})
     write_index(archive)
     return {"collected": done, "failed": failed}
 
@@ -256,7 +305,7 @@ def main(argv: list[str] | None = None) -> int:
         except OSError as e:                       # offline, or the mailbox does not answer: said, and tried again
             res = {"collected": [], "failed": [{"item": "the mailbox", "why": str(e)}]}
         if res["collected"] or res["failed"] or not a.watch:
-            print(json.dumps(res, ensure_ascii=False), flush=True)
+            print(json.dumps(res), flush=True)
         if not a.watch:
             return 1 if res["failed"] else 0
         time.sleep(max(60, a.watch))
