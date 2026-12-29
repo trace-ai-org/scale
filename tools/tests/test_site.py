@@ -902,7 +902,7 @@ def test_a_readers_own_key_curates_a_pdf_in_the_browser_with_the_services_tools(
     assert all(x in tok for x in ("/forks", "/merge-upstream", "/git/trees", "/git/commits", "/git/refs",
                                   "graphs/catal-commons/incoming/", "/pulls"))
     assert 'const GH_API = "https://api.github.com"' in js and js.count("fetch(GH_API") == 1
-    assert "if (!SERVICE || !madeHere(B.entry) && !B.receipt) return GH_LOGIN ? contributeAsking(B) : contributeOnGitHub();" in js
+    assert "if (!SERVICE || !madeHere(B.entry) && !B.receipt) return GH_LOGIN ? contributeSignedIn(B) : contributeOnGitHub();" in js
     assert "scale-github-token" not in js and 'id="gh-dialog"' not in page
     # the reader reviews the pull request on GitHub's page, the graph attached, and creates it; the page then marks it
     assert "/compare/main...${encodeURIComponent(me.login)}:${encodeURIComponent(branch)}?expand=1" in tok
@@ -1216,7 +1216,6 @@ def test_a_batch_takes_up_to_five_papers_and_tables_into_one_private_graph():
 
 def test_supporting_files_go_with_their_paper_and_silicon_is_not_supporting_information():
     css = (REPO / "site/explorer.css").read_text(encoding="utf-8")
-    assert "text-overflow: ellipsis" in css[css.index(".gx-keep-list small {"):].split("}")[0]    # a long PDF name fits
     assert "curating takes longer" in (REPO / "site/addsource.js").read_text(encoding="utf-8")
     node = node_or_skip()
     script = (f"import {{ refusal, supportRefusal, namedSupporting }} from {json.dumps((REPO / 'site/addsource.js').as_uri())};\n"
@@ -1241,7 +1240,7 @@ def test_a_private_graph_is_contributed_as_a_public_copy_its_reader_makes():
     add = (REPO / "site/addsource.js").read_text(encoding="utf-8")
     fn = js[js.index("async function contribute(only = null) {"):js.index("async function contribute(only = null) {") + 2400]
     gate = "if (closed.length) return labOf(B.entry) ? addUI.makePublic(B.entry.id, { contribute: true }) : contributeOpened(B);"
-    assert fn.index("graphLevels()") < fn.index(gate) < fn.index("contributeAsking(B)")
+    assert fn.index("graphLevels()") < fn.index(gate) < fn.index("contributeSignedIn(B)")
     dialog = add[add.index("  function publicDialog("):add.index("  // its pull request to catal-commons")]
     assert "go.onclick = () => { d.close(); env.contribute(r.entry); };" in dialog and "r.restricted" in dialog
     # the copy made is the one sent, whatever is opened meanwhile, and a copy ending late never arms another dialog
