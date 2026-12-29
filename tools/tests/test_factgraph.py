@@ -289,3 +289,19 @@ def test_a_failed_call_and_an_untaken_column_are_said(tmp_path):
 def test_a_changed_condition_leaves_the_sample_and_the_molecule_alone():
     assert factplace._at("CO oxidation on Cu-300 at 300 K", ("300", "350")) == "CO oxidation on Cu-300 at 350 K"
     assert factplace._at("CO2 electrolysis at 2 V", ("2", "3")) == "CO2 electrolysis at 3 V"
+
+
+def test_a_label_written_before_the_id_or_as_its_kind_is_still_a_record(short):
+    text = short.tidy("""Preparation prep/cu-sputter @1.2 | name="Sputtering of Cu"
+ChemicalSpecies/ethylene Ethylene (C2H4) @1.2 | name="ethylene"; species_kind=molecule
+Material/foil Material @1.2 | name="Cu foil"
+sample/cu-1 CatalystSample @1.2 | name="Cu-1"
+> USES ChemicalSpecies/ethylene @1.2
+> USES_CATALYST prep/cu-sputter @1.2""")
+    assert [x.split(" @")[0] for x in text.splitlines()][:4] == ["prep/cu-sputter Preparation", "species/ethylene ChemicalSpecies",
+                                                                 "material/foil Material", "sample/cu-1 CatalystSample"]
+
+
+def test_a_record_is_not_linked_to_itself():
+    text = "material/a Material @1.2\n> HAS_PART material/a @1.2\n> HAS_PART material/b @1.2\nL HAS_PART material/b material/b @1.2"
+    assert factgraph.Short.apart(text).splitlines() == ["material/a Material @1.2", "> HAS_PART material/b @1.2"]

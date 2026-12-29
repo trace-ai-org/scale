@@ -334,7 +334,20 @@ class Short(Run):
                 text = self.fix("records", text, problems, 1)
             except CallFailed:
                 pass
-        return self.drop(text)
+        return self.drop(self.apart(text))
+
+    @staticmethod
+    def apart(text: str) -> str:
+        """The lines without the links that join a record to itself."""
+        cur, out = "", []
+        for raw in text.splitlines():
+            tok = raw.split("@")[0].split()
+            if len(tok) > 1 and "/" in tok[0] and tok[1][:1].isupper():
+                cur = tok[0]
+            if len(tok) == 4 and tok[0] == "L" and tok[2] == tok[3] or len(tok) == 3 and tok[0] in "<>" and tok[2] == cur:
+                continue
+            out.append(raw)
+        return "\n".join(out)
 
     def claims(self, text: str) -> str:
         """``CLAIM`` lines written out from their facts."""
@@ -379,6 +392,14 @@ class Short(Run):
         for raw in text.splitlines():
             s = raw.strip().strip("`").strip()
             s = re.sub(r"^(?:[-*]|\d+[.)])\s+", "", s)
+            m = re.match(r"^([A-Z]\w+)\s+([\w.-]+/\S+)\s*(?=[@|])", s)
+            if m and m.group(1) in labels:               # the label before the id
+                s = f"{m.group(2)} {m.group(1)} {s[m.end():]}"
+            m = re.match(r"^(([A-Z]\w+)/([^\s@|]+))\s*([^@|<>]*?)\s*(?=[@|])", s)
+            if m and m.group(2) in labels:               # the label as the id's kind, a name where the label belongs
+                kind = KINDS.get(m.group(2)) or re.sub(r"(?<!^)(?=[A-Z])", "-", m.group(2)).lower()
+                ids[slug(m.group(1))] = rid = f"{kind}/{slug(m.group(3))}"
+                s = f"{rid} {m.group(2)} {s[m.end():]}"
             m = re.match(r"^([^|@<>]+?)\s+([A-Z][A-Za-z]+)\s*(?=[@|])", s)
             if m and m.group(2) in labels and "/" not in m.group(1) and m.group(1).split()[0] not in ("L", "CLAIM"):
                 kind = KINDS.get(m.group(2)) or re.sub(r"(?<!^)(?=[A-Z])", "-", m.group(2)).lower()
@@ -397,7 +418,7 @@ class Short(Run):
                 else:
                     s = f"{m.group(2)} {m.group(3)} {target}{at}"
             elif s.startswith("CLAIM") and ids:
-                s = " ".join(ids.get(slug(t), t) if "/" not in t and k > 2 else t for k, t in enumerate(s.split()))
+                s = " ".join(ids.get(slug(t), t) if k > 2 else t for k, t in enumerate(s.split()))
             head, bar, rest = s.partition("|")
             if re.search(r'"\s*,\s*[a-z_]+=', rest):       # properties parted by commas
                 rest = re.sub(r'(?<=["\w\]])\s*,\s*(?=[a-z_]+\s*=)', "; ", rest)
