@@ -198,6 +198,8 @@ def numbers(sentence: str) -> list[tuple[int, int, set[float]]]:
             exp = int(m.group(5).translate(_SUPER)) * (-1 if m.group(4) == "⁻" else 1)
         elif m.group(7) is not None:
             exp = int(m.group(7)) * (-1 if m.group(6) and m.group(6) in "-−–" else 1)
+        if abs(exp) > 300:                               # digits run together, not a power of ten
+            exp = 0
         vals = {sign * v * 10 ** exp for v in _readings(m.group(1))}
         if vals:
             out.append((a, m.end(), vals))

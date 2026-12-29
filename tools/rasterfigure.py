@@ -78,6 +78,33 @@ Answer in lines of these forms only. For each plot in the image:
 """
 
 
+MISSED = """
+
+Someone has read this part already; the reading is below. Compare it with the enlarged image, axis by axis and colour by colour, and write what it lacks:
+
+1. every plotted series, path, reference pattern, inset or second plot that is not in it, and every point missing from a series that is, in the same line forms (`panel`, `axes`, `series`, `s1: x y; x y`), read as carefully as if nobody had read it; begin with the `panel` line, repeat the `axes` line of the plot they belong to, and give new series numbers from {n} up;
+2. then, in the bar form described above, what the image shows besides plotted points and the reading does not say or has wrong.
+
+Do not repeat what the reading has. Write `complete` when it lacks nothing.
+
+# The reading
+
+{reading}"""
+PROOF = """
+
+Someone with weaker eyes has read this part already; the reading is below. Proof-read it against the enlarged image and write corrections only, in the same line forms:
+
+1. Every series that is wrong: read as the wrong colour, symbol or legend entry, on the wrong axis, or with values off by more than about 2 % of the axis where you look closely. Test each one at its start, its end, its highest and lowest point, and in between where it is steep. Write the whole series again, right, under its own panel and its own number (`panel b`, then `series s2 ...`, then `s2: x y; x y`), a curve with as many points as its shape needs (more where it is steep or peaked).
+2. Every plotted series, path, reference pattern, inset or second plot that the reading lacks, numbered on from {n}, with its `panel` and `axes` lines.
+3. Then, in the bar form described above, what else the image shows that the reading has wrong or does not say.
+
+4. One line `unsettled "<what, and why>"` for each part of a plot whose values even the enlarged image does not give: curves that lie on each other, marks too small or too many to tell apart. Not for what you read or corrected.
+
+Say nothing of what is right. Write `complete` when nothing is wrong and nothing lacks.
+
+# The reading
+
+{reading}"""
 PART = """
 
 The first image is the whole figure, small: use it only for the legend, the panel letters and what the panels share. The second image is one part of it, enlarged: read this part only, and everything in it, except what is cut off at its edges and belongs to a neighbour. Begin with `panel <the letter printed for this part>`, or `panel -` when it has none; when the part holds several lettered panels, each after its own `panel` line."""
@@ -182,10 +209,7 @@ def parse(text: str) -> dict:
     "u_y"}], "none": str | None, "problems": [...]}; a ``panel b`` line puts the points after it on panel b."""
     out: dict = {"axes": {}, "points": [], "none": None, "problems": []}
     panel = ""
-    heads = list(dict.fromkeys(m[1].strip("() ").lower() for m in map(PANEL.match, text.splitlines()) if m))
-    odd = [h for h in heads if not re.match(r"^[a-z]$", h)]              # "panel top", "panel 2": named, not lettered
-    free = [c for c in "abcdefghijklmnopqrstuvwxyz" if c not in heads]
-    named_so = {h: "" if len(heads) == 1 else c for h, c in zip(odd, free)}
+    named_so = _letters(text)
     declared: dict[tuple[str, str], dict] = {}
     now: dict[tuple[str, str], str] = {}                 # the id a series goes by, where its own was taken
     for n, raw in enumerate(text.splitlines(), 1):
@@ -258,7 +282,51 @@ def parse(text: str) -> dict:
 
 
 KINDS = ("marker", "curve", "bar", "stack")
-PANEL = re.compile(r"^\s*`?panel\b:?\s*([^=\"`]{1,40}?)`?\s*$", re.I)
+PANEL = re.compile(r"^\s*`?panel\b:?\s*([^\s=\"`|:]{1,24}(?:\s[^\s=\"`|:]{1,24})?|(?!\(?[a-z]\)?\s)(?!.*\b(?:has|have|shows?|is|are|contains?|displays?|plots?)\b)[^\s=\"`|:]{2,24}(?:\s[^\s=\"`|:]{1,24}){2,3}|)\s*:?`?\s*$", re.I)
+ANSWER = re.compile(r"\s*(?:panel\b|axes\b|series\b|stack\b|none\b|unsettled\b|s\d+\b.*?:|\W*\d+\s*[.:)]|\W*MISSING\b|.*\|)", re.I)
+
+
+def unfenced(text: str) -> str:
+    """An answer without the code fences a model may put around it or around its parts: what stands in every fence, and
+    the lines between them that are in an answer's form (not the talk around them)."""
+    if "```" not in text:
+        return text
+    out, inside = [], False
+    for x in text.splitlines():
+        if x.strip().startswith("```"):
+            inside = not inside
+            said = x.strip().strip("`").strip()          # an answer may start or end on the fence's own line
+            if said and ANSWER.match(said):
+                out.append(said)
+        elif inside or ANSWER.match(x):
+            out.append(x)
+    return "\n".join(out) + "\n" if out else ""
+
+
+def _letters(text: str) -> dict[str, str]:
+    """The letters of the panels a reader named by a word or a number ("panel top", "panel 2"): the free ones in their
+    order; none for the only panel."""
+    heads = list(dict.fromkeys(m[1].strip("() ").lower() for m in map(PANEL.match, text.splitlines()) if m))
+    free = [c for c in "abcdefghijklmnopqrstuvwxyz" if c not in heads]
+    return {h: "" if len(heads) == 1 else c for h, c in zip([h for h in heads if not re.match(r"^[a-z]$", h)], free)}
+
+
+def relettered(text: str) -> str:
+    """A reading whose panels are named by letters only (:func:`_letters`), for what looks for them line by line."""
+    to, out, lines = _letters(text), [], text.splitlines()
+    for n, raw in enumerate(lines):
+        m = PANEL.match(raw)
+        said = None if m else re.match(r"\s*`?panel\s*:?\s+\(?([A-Za-z])\)?[\s:,.–-]+\S", raw, re.I)
+        after = next((x for x in lines[n + 1:] if x.strip()), "")
+        if said and re.match(r"\s*`?(?:axes\b|series\s+s\d|s\d+\b)", after):       # `panel (b) XRD of Cu`, and then its points
+            out.append(f"panel {said[1].lower()}")
+        name = m and m[1].strip("() ").lower()
+        if m and name in to:
+            raw = f"panel {to[name] or '-'}"
+        elif m and re.fullmatch(r"[a-z]", name):         # `panel b:`, `panel: (b)`
+            raw = f"panel {name}"
+        out.append(raw)
+    return "\n".join(out)
 
 
 def _uncommented(raw: str) -> str:
@@ -430,7 +498,8 @@ def _joined(png: Path, pieces: list[Path], places: list, texts: list[str], measu
     text = "\n".join(texts)
     whole, parts = parse(text), [parse(t) for t in texts]
     if [(p["x"], p["y"]) for r in parts for p in r["points"]] != [(p["x"], p["y"]) for p in whole["points"]]:
-        return text                                      # read otherwise as one: nothing measured apart belongs to it
+        _keep(png, whole, whole["points"])               # read otherwise as one: what is measured apart is not its points
+        return text
     points, where, n = [], {}, 0
     for piece, place, r in zip(pieces, places, parts):
         same = whole["points"][n:n + len(r["points"])]
@@ -504,7 +573,7 @@ def merge(folder: Path, readings: dict[str, dict]) -> dict[str, dict]:
             continue
         r2 = r2 and _alike(r1, r2)
         places = _kept(Path(job["png"]), r1).get("places") or {}
-        if r2 is None:
+        if r2 is None and job.get("measure", True):
             r1 = dict(r1, points=measured_points(Path(job["png"]), r1))
         points, unconfirmed = consensus(r1, r2)
         reads = 2 if r2 is not None else 1
@@ -530,10 +599,12 @@ def merge(folder: Path, readings: dict[str, dict]) -> dict[str, dict]:
         split = [{"panel": L, "region": places.get(L, panel["region"]), "refused_before": panel.get("refused"),
                   "read": reading_of(dict(job, region=places.get(L, job["region"])), [p for p in points if p["panel"] == L], axes.get(L, {}),
                                      [u for u in problems if mine(u, L)], reads)} for L in letters]
-        traced = {p["panel"]: len((p.get("read") or {}).get("series") or ()) for p in fig["panels"] if p is not panel and p["panel"]}
+        names = lambda read: {re.sub(r"\W", "", str(x)).lower() for s in (read or {}).get("series") or ()
+                              for x in (s["legend"] if isinstance(s.get("legend"), list) else [s.get("legend") or ""])} - {""}
+        traced = {p["panel"]: names(p.get("read")) for p in fig["panels"] if p is not panel and p["panel"]}
         for p in split:                                  # a panel also traced from the drawing: the tracing is exact, but it can
-            n = traced.get(p["panel"])                   # lack series; then the reading stands beside it
-            if n is not None and len(p["read"]["series"]) > n:
+            n = traced.get(p["panel"])                   # lack a series, or its name; then the reading stands beside it
+            if n is not None and (names(p["read"]) - n or len(p["read"]["series"]) > len(n)):
                 p["panel"] = next(f"{p['panel']}{k}" for k in range(2, 99) if f"{p['panel']}{k}" not in letters)
         fig["panels"][at:at + 1] = [p for p in split if p["panel"] not in traced]
     return readings
@@ -570,24 +641,22 @@ def _content(prompt: str, png: Path, openai: bool) -> list[dict]:
             {"type": "text", "text": prompt}]
 
 
-def read(folder: Path, model, reads: int = 2, openai: bool = False, workers: int = 4) -> list[str]:
+def read(folder: Path, model, reads: int = 2, openai: bool = False, workers: int = 4, apart: bool = True) -> list[str]:
     """Each job read ``reads`` times by ``model`` (messages -> text, with the panel image), each reading on its own
     (the second never sees the first); an image of several panels one panel at a time, each enlarged beside the whole
-    figure; a reading already written is kept. Returns the readings written."""
+    figure (``apart`` False: ``model`` sees to the parts itself); a reading already written is kept. Returns the readings written."""
     d = Path(folder) / "work" / "figures" / "raster"
     listed = json.loads((d / "jobs.json").read_text()) if (d / "jobs.json").is_file() else []
     todo = [(j, k) for j in listed for k in range(1, reads + 1) if not (d / f"{j['job']}.r{k}.txt").is_file()]
 
     def ask(content: list[dict]) -> str:
-        text = model([{"role": "user", "content": content}])
-        m = re.search(r"```[^\n]*\n(.*?)(?:```|$)", text, re.S)
-        return m.group(1) if m else text
+        return unfenced(model([{"role": "user", "content": content}]))
 
     def one(item):
         j, k = item
         prompt, png = (d / f"{j['job']}.md").read_text(encoding="utf-8"), Path(j["png"])
         pieces = [Path(p) for p in j.get("pieces") or []]
-        if len(pieces) > 1:
+        if apart and len(pieces) > 1:
             texts = lettered([ask(part_content(prompt, png, p, openai)) for p in pieces])
             text = _joined(png, pieces, j.get("places") or [None] * len(pieces), texts, reads == 1) if k == 1 else "\n".join(texts)
         else:

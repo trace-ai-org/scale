@@ -94,3 +94,22 @@ def test_an_axis_with_two_labels_is_left_to_a_reading_by_eye(tmp_path):
     curate.start(tmp_path / "w", pdf=tmp_path / "p.pdf", repo=REPO)
     panel = read_figures(tmp_path / "w")["fig1"]["panels"][0]
     assert "read" not in panel and "two tick labels" in panel["refused"] and "x axis" in panel["refused"]
+
+
+def test_a_panel_missing_from_a_drawing_is_read_by_eye_beside_the_traced_one(folder, monkeypatch):
+    from scale import figurerows, rasterfigure
+    monkeypatch.setattr(figurerows, "panel_regions", lambda region, letters: [("b", region)])       # no a was found
+    readings = read_figures(folder)
+    traced, gone = readings["fig1"]["panels"]
+    assert "read" in traced and gone["panel"] == "" and "panel a was not found" in gone["refused"]
+    job, = rasterfigure.jobs(folder, readings)
+    text = "".join(f'panel {c}\naxes x="T" y="X"\nseries s1 "Cu" marker left #ff0000\ns1: 200 {y}\n' for c, y in (("a", 5), ("b", 12)))
+    (folder / "work" / "figures" / "raster" / f"{job['job']}.r1.txt").write_text(text)
+    got = {p["panel"]: p["read"] for p in rasterfigure.merge(folder, readings)["fig1"]["panels"]}
+    assert set(got) == {"a", "b", "b2"} and got["b"] is traced["read"]     # the tracing names no series: the reading stands beside it
+    assert got["a"]["series"][0]["markers"][0]["y"] == 5
+    for legend, beside in ((["Cu"], False), (["-1.1 V"], True)):           # named as read: once; by a stray label: both
+        readings["fig1"]["panels"] = [traced, dict(gone)]
+        for s in traced["read"]["series"]:
+            s["legend"] = legend
+        assert ("b2" in {p["panel"] for p in rasterfigure.merge(folder, readings)["fig1"]["panels"]}) == beside
