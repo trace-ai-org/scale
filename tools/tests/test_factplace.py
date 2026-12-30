@@ -382,3 +382,16 @@ def test_a_value_of_cobalt_never_goes_to_carbon_monoxide():
 def test_levels_are_no_change():
     f = {"statement": "FE decreases with contact angle", "value": "14.5 to 5.1", "unit": "%", "context": ""}
     assert relative("faradaic_efficiency", f) is None and relative("faradaic_efficiency", {**f, "value": "12"}) == "faradaic_efficiency_decrease"
+    for statement, value, want in (("FE increase", "5 to 10", "_increase"), ("FE increase over bare Cu", "12, 15, 20", "_increase"), ("FE peaks at 130° and drops at 158°", "86, 83", None),
+                                   ("gains in conversion vs unfilled", "56.7, 68.4", "_gain")):
+        got = relative("faradaic_efficiency", {**f, "statement": statement, "value": value})
+        assert got == (want and "faradaic_efficiency" + want) or want == "_gain" and got is None, (statement, got)
+
+
+def test_a_part_of_a_samples_name_is_not_the_sample():
+    names = {"cat/cu": "Cu", "cat/cuzno": "Cu/ZnO", "cat/foil": "Cu foil", "cat/fe": "Fe", "cat/feceo2": "Fe/CeO2", "species/co": "CO", "material/co": "metallic Co"}
+    h = Homes({i: {"label": "ChemicalSpecies" if i.startswith("species") else "Material" if i.startswith("mat") else "Catalyst", "props": {"name": n}} for i, n in names.items()}, [], [], lambda i: i, {})
+    f = lambda subject, value="5", statement="loading": {"subject": subject, "statement": statement, "value": value, "context": ""}  # noqa: E731
+    assert h.home("cat/cu", f("Cu/ZnO")) == "cat/cuzno" and h.home("cat/cu", f("Cu")) == "cat/cu"
+    assert h.home("cat/fe", f("Fe/CeO2", "217 vs 162", "mass before vs after")) == "cat/feceo2"
+    assert h.home("species/co", f("Co")) == "material/co" == h.home("species/co", f("metallic Co")) and h.home("material/co", f("CO")) == "species/co"

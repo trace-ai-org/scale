@@ -652,7 +652,7 @@ def test_a_number_of_a_list_says_what_the_list_is(short):
     f.update(statement="faradaic efficiency increases, then falls", value="56, 62, 78", unit="%", context="at contact angles 43, 95, 110°")
     got = short.values(BASE, ["2 test/t1 result_values faradaic_efficiency = 62 %"])
     line = next(x for x in got.splitlines() if x.startswith("."))
-    assert "= 56, 62, 78 %" in line and "at contact angles 43, 95, 110" in line and "increase]" not in line and "variable=var/faradaic-efficiency" in line
+    assert "one of: 56, 62, 78 %" in line and "at contact angles 43, 95, 110" in line and "increase]" not in line and "variable=var/faradaic-efficiency" in line
 
 
 @pytest.mark.parametrize("statement, value, said, want", [
@@ -669,3 +669,29 @@ def test_a_group_named_with_the_forms_own_dots_gets_the_names_its_ids_give(short
 
 def test_the_end_of_a_curve_is_no_quantity():
     assert factgraph.at_quantity("stays constant then ticks up at end") is None and factgraph.at_quantity("highest mineralization at RH") == "RH"
+
+
+@pytest.mark.parametrize("text, number, want", [
+    ("at 500−600 °C", "500", "500–600"), ("at 5 to 7 h", "7", "5 to 7"), ("heated at 5 °C min−1 to 500 °C", "500", ""), ("at 100 mA cm−2 to 300 mA cm−2", "300", ""),
+    ("ratio 1:1 to 3:1", "3", ""), ("Cu-1 to 5 mg", "5", ""), ("cooled from 500 to 25 °C", "25", ""), ("flow reduced from 40 to 3 sccm", "3", ""), ("rises from 12 to 45 %", "45", ""),
+    ("on 2024-05-12", "5", ""), ("falls from 50.23 % at 200 mA cm-2 to 39.11 %", "39.11", "")])
+def test_only_a_range_is_taken_for_one(text, number, want):
+    assert factgraph.within_range(text, number) == want
+
+
+def test_a_unit_with_a_slash_and_a_currency_word_are_left_whole():
+    u = lambda v, unit, n, c="": factgraph.own_unit(fact("result", "Cu", "x", v, unit, c), n, None, lambda x: x in ("mol", "cm2", "nm", "kWh-1"))  # noqa: E731
+    assert u("5 / 10", "mol CO / mol Cu", "10") == "mol CO / mol Cu" and u("0.5 / 1.0", "mg Pt / cm2", "1.0") == "mg Pt / cm2"
+    assert u("$300", "USD t-1", "300") == "USD t-1" and "$" not in u("$\\sim$5", "nm", "5")
+    assert u("$0.12–0.20", "kWh-1", "0.20") == "$ kWh-1" and u("€0.12", "kWh-1", "0.12") == "€ kWh-1" and u("low", None, "0.02", "power at $0.02/kWh") == "$/kWh"
+
+
+def test_a_number_beside_a_letter_is_still_one():
+    assert factgraph.prints("0.5V-1.2V vs RHE", "1.2") and factgraph.prints("RT-500K", "500") and factgraph.prints("GDE-5M KOH", "5")
+    assert factgraph.several("10−30 bar") == [(0, 5)]
+
+
+@pytest.mark.parametrize("subject, statement", [("scale bar", "length"), ("SEM", "scale bar of the SEM image"), ("Cu", "scale bar (TEM image)"), ("Cu", "scale bar in Fig. 2a")])
+def test_a_scale_bar_named_in_other_words(subject, statement):
+    assert factgraph.of_scale_bar(fact("result", subject, statement, "20", "nm"), None)
+    assert not factgraph.of_scale_bar(fact("result", subject, "field width estimated from scale bar", "20", "nm"), None)

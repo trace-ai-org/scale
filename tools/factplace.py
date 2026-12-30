@@ -426,13 +426,22 @@ class Homes:
 
     def _thing(self, rid: str, fact: dict) -> str | None:
         name, said = self.things.get(rid) or (), " ".join((fact["subject"], fact["statement"], fact["context"] or ""))
+        letters = re.findall(r"[A-Za-z]+", _name(self.nodes[rid]))
+        clash = [t for t in letters if _clash(t, fact["subject"])]
+        if clash:                                        # the gas CO is not what "Co" names, nor the metal what "CO" does
+            right = [i for i in self.things if i != rid and any(t != c and t.lower() == c.lower() for c in clash for t in re.findall(r"[A-Za-z]+", _name(self.nodes[i])))
+                     and not set(words(_name(self.nodes[i]))) - set(words(fact["subject"])) - GENERIC - {"metallic", "metal"}]
+            self.moved += bool(right)
+            return right[0] if right else None
         core = set(name) - GENERIC - {"metallic", "metal"}
-        if core and core <= set(words(said)) and re.search(r"\d\D{0,12}\b(?:vs|versus)\b\.?\s*\d", str(fact.get("value") or "")):
-            return rid                                   # "217 vs 162", "Co vs Fe": the line says which is whose
-        here = [x for x in named_in(fact["subject"], set(self.of)) if not all(      # the gas CO is not what "Co" names
-            _clash(t, fact["subject"]) for i in self.of[x] for t in re.findall(r"[A-Za-z]+", _name(self.nodes[i])))]
-        if core and core <= set(words(fact["subject"])):
-            return rid
+        here = [x for x in named_in(fact["subject"], set(self.of)) if not all(
+            any(_clash(t, fact["subject"]) for t in re.findall(r"[A-Za-z]+", _name(self.nodes[i]))) for i in self.of[x])]
+        if core and not any(set(x) > core for x in here):
+            if core <= set(words(fact["subject"])):
+                return rid
+            if re.search(r"\d\D{0,12}\b(?:vs|versus)\b\.?\s*\d", str(fact.get("value") or "")) and any(
+                    re.search(rf"\b{re.escape(w)}\s+(?:vs|versus)\b|\b(?:vs\.?|versus)\s+{re.escape(w)}\b", said, re.I) for w in core):
+                return rid                               # "217 vs 162", "Co vs Fe": the line says which is whose
         if not here or name in here or any(self._same(name, x) for x in here):
             sure = set(name) - GENERIC
             return rid if not sure or sure & set(words(said)) or here else None
@@ -646,9 +655,13 @@ def relative(key: str, fact: dict) -> str | None:
     """The name of a change in per cent filed under the quantity that changed ("CO2 conversion increase vs unfilled")."""
     if not key or CHANGE.search(key.replace("_", " ")) or str(fact.get("unit") or "").strip() != "%":
         return None
-    if re.search(r"\d\s*%?\s*(?:to|→|->)\s*\d", str(fact.get("value") or "")):      # "14.5 to 5.1 %" says the levels, not the change
-        return None
-    m = CHANGE.search(fact["statement"]) or re.search(CHANGE.pattern + r"(?=\s*(?:vs|versus|over|relative|compared))", fact["context"] or "", re.I)
+    text = fact["statement"]
+    m = CHANGE.search(text)
+    if m and len(re.findall(r"(?<![\d.])\d+(?:\.\d+)?", re.sub(r"±\s*[\d.]+", "", str(fact.get("value") or "")))) > 1 and not re.match(
+            r"\s*(?:vs\b|versus|over|relative|compared|in\b|of\b)", text[m.end():]) and (
+            re.search(r"(?:s|ed|ell|ose)$", m.group(0), re.I) or re.match(r"\s+(?:\w+ly|at|with|to|from|then|and)\b", text[m.end():])):
+        return None                                      # "decreases with contact angle", 14.5 to 5.1 %: the levels, not the change
+    m = m or re.search(CHANGE.pattern + r"(?=\s*(?:vs|versus|over|relative|compared))", fact["context"] or "", re.I)
     return f"{key}_{m.group(0).lower().rstrip('s')}" if m else None
 
 
