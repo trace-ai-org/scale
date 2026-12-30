@@ -119,7 +119,6 @@ def jobs(folder: Path, readings: dict[str, dict]) -> list[dict]:
     folder = Path(folder)
     d = folder / "work" / "figures" / "raster"
     out = []
-    fitz = sourcetext._fitz()
     drawn = {f.get("key"): f for f in (docmap.load(folder) or {}).get("figures") or []}
     for key, r in readings.items():
         panels = [p for p in r.get("panels") or [] if "refused" in p]
@@ -134,6 +133,7 @@ def jobs(folder: Path, readings: dict[str, dict]) -> list[dict]:
         if not panels or not r.get("pdf"):
             continue
         d.mkdir(parents=True, exist_ok=True)
+        fitz = sourcetext._fitz()
         with fitz.open(r["pdf"]) as doc:
             page = doc[r["pdf_page"] - 1]
             W, H = page.rect.width, page.rect.height

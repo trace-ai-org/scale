@@ -237,9 +237,11 @@ def _near(a: float, b: float) -> bool:
     return abs(a - b) <= 1e-9 * max(1.0, abs(a), abs(b))
 
 
-def figurerows_ok() -> bool:
-    """Figures are read when the PDF reader (the pdf extra) is installed."""
-    return docmap.available()
+def figurerows_ok(folder: Path) -> bool:
+    """Figures are read when the PDF reader (the pdf extra) is installed; a folder made from a fact record has their
+    points already, and needs no reader."""
+    figs = (docmap.load(folder) or {}).get("figures") or []
+    return docmap.available() or bool(figs) and all(f.get("given") for f in figs)
 
 
 def rules(repo: Path) -> str:
@@ -428,7 +430,7 @@ class Run:
                        "below. Write only lines, in one fenced block. Cite sentence ids from the source's text; never "
                        "invent a number, and leave out what the source does not state.\n\n" + WHOSE + "\n\n" + rules(self.repo)
                        + "\n\n# Schema\n\n" + schema_card(b.spec) + kinds_card(b.spec))
-        self.figures = figurerows.read_figures(self.folder, workers) if figurerows_ok() else {}
+        self.figures = figurerows.read_figures(self.folder, workers) if figurerows_ok(self.folder) else {}
         self.raster_jobs: list[dict] = []
         if self.figures:                    # panels the drawing cannot give: cropped, read by eye, then merged
             self.raster_jobs = rasterfigure.jobs(self.folder, self.figures)

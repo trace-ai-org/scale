@@ -2,6 +2,7 @@
   source's graph from its facts alone, without the source. A model says which record each fact belongs to; code copies the
   number, the unit and the evidence from the fact, so no number is written a second time. A second reading reviews
   where each value the text states was put (`--review-model` gives it to another model). What fits no record, and any
-  call that failed, is listed, and `scale source check` reads the result.
+  call that failed, is listed, and `scale source check` reads the result. It needs no PDF reader: the points of a figure
+  come from the record.
 - **Whose value is it (tools).** `scale.factplace` holds the checks made on a placement: a value measured on another
   sample, under another condition, or of another quantity than its printed label says is moved, or left off and listed.

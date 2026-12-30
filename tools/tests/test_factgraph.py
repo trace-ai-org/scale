@@ -70,6 +70,23 @@ def test_the_assignment_gets_its_numbers_units_and_evidence_from_the_facts(short
     assert out["not_assigned"] and len(out["not_assigned"]) == 1  # the loading, which no line took, is listed
 
 
+def test_the_points_of_a_figure_need_no_pdf_reader(tmp_path, monkeypatch):
+    from scale import docmap, sourcetext
+
+    def gone():
+        raise AssertionError("the PDF reader was asked for")
+    monkeypatch.setattr(docmap, "available", lambda: False)
+    monkeypatch.setattr(docmap, "_fitz", gone)
+    monkeypatch.setattr(sourcetext, "_fitz", gone)
+    s = factgraph.Short(as_folder(REC, tmp_path / "w", REPO), REC, None, REPO)
+    s.model = s.fixer = lambda m: RECORDS.split("CLAIM")[0] + "```"
+    s.placer = lambda m: "2,3 test/t1 result_values faradaic_efficiency" if "# The facts" in m[-1]["content"] else "fig2a:s1 test/t1 result_values faradaic_efficiency"
+    s.run()
+    b = json.loads(next(s.folder.glob("*.graph.json")).read_text())
+    test = next(n for n in b["nodes"] if n["label"] == "CatalyticTest")
+    assert {40.0, 43.5} <= {v.get("value") for v in test["props"].get("result_values", [])}
+
+
 def test_a_unit_a_quantity_cannot_have_leaves_that_quantity_kind_off(short):
     model = iter([RECORDS.split("CLAIM")[0] + "```"])
     short.model = short.fixer = lambda m: next(model)
