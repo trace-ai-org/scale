@@ -33,6 +33,7 @@ a record of a source in copyright as private as the source until its rights hold
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import os
@@ -40,6 +41,7 @@ import re
 import sys
 import threading
 import time
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Callable
@@ -281,6 +283,8 @@ def inventory(folder: Path) -> dict:
     for t in (docmap.load(folder) or {}).get("tables") or []:
         page, key, k = t.get("page") or t.get("caption_page"), t["key"], 1
         tables[key] = {"caption": t.get("caption") or "", "page": page, "header": [], "rows": []}
+        if t.get("read") != "by eye" and _run_together(folder, t.get("segments") or []):
+            tables[key]["run_together"] = True
         for s in t.get("segments") or []:
             if not (folder / s["tsv"]).is_file():
                 continue
@@ -318,15 +322,34 @@ def _digits(text: str) -> list[str]:
     return re.findall(r"\d+(?:\.\d+)?", re.sub(r"(?<=\d)[ ,\u2009\u202f](?=\d{3}(?!\d))", "", re.sub(r"[\^{}]", "", text)))
 
 
+def _run_together(folder: Path, segments: list[dict]) -> bool:
+    """Did the document map set several rows of the table in one: two cells of a row with three numbers or more each?"""
+    one = r"[~<>≥≤∼−-]?\d[\d.,]*(?:\s*±\s*[\d.]+)?[a-z*]?"
+    for s in segments:
+        p = folder / s["tsv"]
+        for line in p.read_text(encoding="utf-8").splitlines() if p.is_file() else ():
+            if sum(bool(re.fullmatch(rf"{one}(?:\s+{one}){{2,}}", c.strip())) for c in line.split("\t")) > 1:
+                return True
+    return False
+
+
+def _digits_lost(folder: Path, segments: list[dict], words: list[str]) -> float:
+    """The share of the numbers in the map's cells that a new reading of the table does not have."""
+    had = Counter(d for s in segments if (folder / s["tsv"]).is_file()
+                  for d in _digits((folder / s["tsv"]).read_text(encoding="utf-8").replace("\t", " | ").replace("\n", " | ")))
+    return sum((had - Counter(words)).values()) / max(1, sum(had.values()))
+
+
 def read_tables(folder: Path, look: Model, openai: bool = False) -> None:
-    """The tables whose cells the document map could not read, transcribed from the page image by a vision model and
-    written as the map's cells are. One whose numbers the page text mostly does not print is refused; a single cell it does
+    """The tables whose cells the document map could not read or ran together, transcribed from the page image by a vision model and
+    written as the map's cells are. One whose numbers the page text mostly does not print is refused (the map's cells, if any, stay); a single cell it does
     not print is kept as doubtful. A call that failed leaves the table unread, for the next run."""
     m = docmap.load(folder) or {}
     texts = "\n".join(p.read_text(encoding="utf-8") for p in sorted((folder / "work" / "texts").glob("*.txt")))
     ix, changed = SentenceIndex(texts), False
     for t in m.get("tables") or []:
-        if t.get("segments") or t.get("read") == "refused":
+        old = t.get("segments")
+        if t.get("read") or old and (len(old) > 1 or not _run_together(folder, old)):      # one page is read: not a table of several
             continue
         page, pdf = str(t.get("page") or t.get("caption_page")), figurerows._pdf_path(folder, m, t)
         at = t.get("pdf_page") or (int(page) if page.isdigit() else None)      # an SI page's label is not its number
@@ -353,7 +376,9 @@ def read_tables(folder: Path, look: Model, openai: bool = False) -> None:
             return any(d not in digits for d in _digits(c)) and not (_values(c) and all(_has(v, there) for v in _values(c)))
         if len(rows) < 2 or not words and sum(w in known for w in said) < 0.8 * max(1, len(said)) or words and not there or (sum(_has(v, there) for v in cells) < 0.95 * len(cells)
                                           and sum(d in digits for d in words) < 0.95 * len(words)):
-            t["read"] = "refused"
+            t["read"] = "kept as mapped" if old else "refused"
+        elif old and _digits_lost(folder, old, words) > 0.05:         # a reading that stopped short of the map's cells
+            t["read"] = "kept as mapped"
         else:
             tsv = f"work/tables/{t['key']}.tsv"
             (folder / tsv).write_text("\n".join("\t".join(c.strip() for c in row) for row in rows) + "\n", encoding="utf-8")
@@ -384,6 +409,9 @@ Only what is printed or plainly visible, never what it means, and no plotted poi
 
 <panel letter or -> | <R, C, M or O> | <subject> | <property or statement> | <value or -> | <unit or -> | <context or ->
 
+The subject is the sample, material or system shown, by the name its legend, label or caption gives it (`Cu-300`, `Cu foil`), or
+several of them (`Cu-300, Cu-200`); never a mark, a colour, a line, a peak, a map or `the figure`: those open the statement.
+
 Nothing when there is nothing else."""
 
 
@@ -394,11 +422,16 @@ image again, panel by panel, and write what the notes lack or have wrong, one li
 - for each series of a plot: where it peaks, dips, levels off, starts and ends, with both coordinates, read against the ticks;
 - for each micrograph or map: shape, size and arrangement, and how each panel differs from the others;
 - which sample or series is the highest, the lowest, or unlike the rest, and in what;
-- a line of the notes that the image contradicts, written again as it should be, with `corrects the notes` as its context.
+- a note ([n1], [n2], ...) that the image contradicts, written again in full as it should be, with everything in it that is right,
+  after its number: `[n2] b | O | ...`.
+  Write what is so, never about the notes ("replaces", "not 5 as stated"): only the last form is kept.
 
 Only what is printed or plainly visible, in your own words, with the bars and nothing else:
 
 <panel letter or -> | <R, C, M or O> | <subject> | <property or statement> | <value or -> | <unit or -> | <context or ->
+
+The subject is the sample, material or system shown, by the name its legend, label or caption gives it (`Cu-300`, `Cu foil`), or
+several of them (`Cu-300, Cu-200`); never a mark, a colour, a line, a peak, a map or `the figure`: those open the statement.
 
 `none` when the notes lack nothing.
 
@@ -446,6 +479,41 @@ def added(first: str, more: str) -> str:
                 out += [*head, *named, raw]
                 have += new
     return first.rstrip() + "\n" + "\n".join(out) if out else first
+
+
+def numbered(text: str) -> str:
+    """A reading with a number before each line on what the image shows, for a second look to name the one it puts right."""
+    out, n = [], 0
+    for raw in text.splitlines():
+        n += bool(picture_line(raw))
+        out.append(f"[n{n}] {raw.strip()}" if picture_line(raw) else raw)
+    return "\n".join(out)
+
+
+def rewritten(first: str, more: str) -> tuple[str, str]:
+    """(the first reading, with each note the second look wrote again under its number in the new form; what else it says).
+    A wrong note must not stay beside the right one. A number without a whole note after it changes nothing. The new form is
+    added and the note stays when it is of another panel or shares no word with the note, when the note was already written
+    again, and when it has less than half of a long note's words: the rest of it can be right."""
+    def said(f: list[str]) -> list[str]:
+        return re.findall(r"\w+", " ".join(f[2:]))
+
+    def names(f: list[str]) -> set[str]:
+        return {w.lower() for w in said(f) if len(w) > 3 or re.search(r"[A-Z]", w)}
+    lines, rest, done = first.splitlines(), [], set()
+    at = [i for i, x in enumerate(lines) if picture_line(x)]
+    for raw in more.splitlines():
+        m = re.match(r"[\s|*`>•-]*(?:\d+[.)]\s+)?[\s*`|]*(?:\[n(\d+)\]|n(\d+)(?=\s*[=:|]))((?:[\s,]*\[n\d+\])*)[\s*`=:|]*(.*)$", raw)
+        f = picture_line(m[4]) if m else None
+        n = int(m[1] or m[2]) if m else 0
+        if f and 1 <= n <= len(at) and n not in done:
+            old = picture_line(lines[at[n - 1]])
+            if (f[0] in ("-", "", old[0]) or old[0] in ("-", "")) and names(f) & names(old) and (len(said(old)) <= 15 or 2 * len(said(f)) >= len(said(old))):
+                lines[at[n - 1]] = " | ".join([old[0] if f[0] in ("-", "") else f[0], *f[1:]])
+                done.add(n)
+                continue
+        rest.append(m[4] if m and (f or m[1]) else raw)
+    return "\n".join(lines), "\n".join(rest)
 
 
 def corrected(first: str, proof: str) -> str:
@@ -523,8 +591,28 @@ def picture_line(raw: str) -> list[str] | None:
     return f if len(f) >= 4 and re.fullmatch(r"[RCMO]\*?", f[1]) and not f[0].startswith("<") else None
 
 
+def in_place(f: dict) -> dict:
+    """A fact of a picture whose reader wrote one field too many, so that its number stands where the unit belongs, with
+    each field in its place; any other fact as it is."""
+    number = r"(?:about |~|≈|[<>≤≥])?\s*[-−+]?\d[\d.,]*(?:\s*(?:–|-|to|and|±)\s*[-−+]?\d[\d.,]*)?"
+    letter = re.fullmatch(r"[RCMO]\*?|-|", (f.get("subject") or "").strip())
+    value, unit = str(f.get("value") or "").strip(), str(f.get("unit") or "").strip()
+    if "picture" in f and (f.get("subject") or "").strip() in ("R", "M") and not unit and len(re.findall(r"[^\W\d_]{3,}", value)) >= 3:
+        return {**f, "subject": f["statement"], "statement": value, "value": None}       # the type written twice, and no number
+    if "picture" not in f or unit == "1" or not re.fullmatch(number, unit) or re.search(r"\d", value) and len(re.findall(r"[^\W\d_]{3,}", value)) < 3:
+        return f                                         # a value that is a number stands where it should
+    if letter and re.match(r"\d[spdf]\b|[KLM]\d?\b", f["statement"] or ""):
+        letter = None                                    # the element C or O, not the type of the line
+    unit, _, rest = str(f.get("context") or "").partition(" | ")
+    if len(unit.split()) > 4 or re.search(r"[a-z]{4,}\s+[a-z]{4,}", unit) or re.match(r"(?:at|in|by|near|from|for|on|with)\b", unit):      # a remark, no unit
+        unit, rest = "", str(f["context"])
+    said = str(f.get("value") or "").strip()
+    subject, statement = (f["statement"], said) if letter and said else (f["subject"], f"{f['statement']}: {said}" if said else f["statement"])
+    return {**f, "subject": subject, "statement": statement, "value": f["unit"], "unit": unit.strip(" -") or None, "context": rest}
+
+
 FORM = re.compile(r"\s*(?:panel\b|axes\b|series\b|stack\b|none\b|complete\b|unsettled\b|s\d+\b.*?:|```)", re.I)
-ASIDE = re.compile(r"\b(?:first|second|enlarged|this) image\b|\bcut[- ]off\b|\bneighbou?r|\bnot read\b|\breading note\b|\bthis part\b|"
+ASIDE = re.compile(r"^\W*wait\b|\b(?:first|second|enlarged|this) image\b|\bcut[- ]off\b|\bneighbou?r|\bnot read\b|\breading note\b|\bthis part\b|"
                    r"\bthe (?:crop|reading)\b|\b(?:values?|points?) (?:are|were) read\b", re.I)
 
 
@@ -602,11 +690,142 @@ def picture_facts(answer: str, key: str, page) -> list[dict]:
         panel = m.group(1).lower() if m else ""
         if panel and not re.fullmatch(r"(?:panels?\s*)?\(?[A-Za-z]\)?", f[0], re.I):   # several panels, or a part of one
             f[6] = f"{'' if f[6] == '-' else f[6] + '; '}panels {re.sub(r'(?i)^panels? *', '', f[0])}"
-        out.append({"type": TYPES[f[1][0]], "cited": False, "subject": f[2], "statement": f[3],
+        out.append(in_place({"type": TYPES[f[1][0]], "cited": False, "subject": f[2], "statement": f[3],
                     "value": None if f[4] == "-" else f[4], "unit": None if f[5] == "-" else f[5],
                     "context": "" if f[6] == "-" else " | ".join(f[6:]), "sentences": [], "picture": f"{key}{panel}", "page": page,
-                    "read": "by eye, once"})
+                    "read": "by eye, once"}))
     return out
+
+
+WHOSE = """Each numbered note describes something seen in one figure of a scientific source. Say of which sample, material or system
+of the source each note is, for readers who will never see the figure. One line per note, nothing else:
+
+<number> | <name>
+
+The name is one of the list, or, for a thing not on it (a reference material, a cell, a species), the words the caption, the
+series or the note itself print for it. A foil, a powder or another reference is itself (`Fe foil`), not the sample or phase it
+resembles. Where one sample was treated in several ways or is shown in several states, its name is followed by the one this note
+is of, in the list's or the figure's own words (`Cu-300 reduced`). Several: separate them with ` + `. Go by the panel, its caption and its series; a note on
+every series of the panel is of all of them. Write `<number> | -` when nothing says whose it is, or when the note is of no sample
+(an axis, a scale, a part of a scheme). Never guess."""
+REFERENCE = r"\bfoil\b|\bpowder\b(?! (?:XRD|X-ray|diffraction|pattern))|\b(?:reference|standard)\b(?! (?:line|deviation|error|electrode))"
+NO_SUBJECT = re.compile(r"[-RM]?\*?|(?:the |this )?(?:whole )?(?:figure|image|panel|plot|picture|map|scheme)(?: \(?([a-z])\)?)?", re.I)
+DRAWN = re.compile(r"(?:\W|\b(?:the|a|an|and|of|with|in|line|trace|curve|plot|peak|band|bar|series|symbol|marker|point|label|legend|caption|figure|"
+                   r"image|panel|inset|axis|map|region|area|dashed|dotted|solid|filled|hollow|open|left|right|top|bottom|upper|lower|middle|"
+                   r"first|second|third|main|black|white|gr[ae]y|red|blue|green|orange|yellow|purple|pink|brown)s?\b)+", re.I)      # names no sample
+SAME = str.maketrans("‐‑‒–—−₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻", "------01234567890123456789+-")      # one name, set in two ways
+NOBODY = ("", "-", "–", "—", "none", "n/a", "unknown", "not stated")
+
+
+def _within(name: str, text: str) -> bool:
+    """Is the name printed there as a name of its own: not ``Cu`` in ``Cu-300``, ``Cu/C`` or ``Cu2+``, nor ``Co`` in ``CO``?"""
+    name, text = name.translate(SAME), text.translate(SAME)
+    return name.lower() in text.lower() and re.search(
+        rf"(?<![\w\-/@+·]){re.escape(name)}(?![\w\-/@+·]|[:.]\w)", text, 0 if len(name) < 5 else re.I) is not None
+
+
+def name_samples(facts: list[dict], names: list[str], captions: dict[str, str], drawn: list[dict], ask,
+                 part: int = 60) -> tuple[list[dict], list[str]]:
+    """The facts read from pictures, each with the sample it is of as its subject, and the pictures with notes no answer came
+    for. What the reader wrote there (a peak, a line, ``the figure``) goes to the statement. ``names``: the names list;
+    ``captions``: by figure key. A name that neither the list nor the figure's own words give is not taken, nor one that
+    leaves out a sample the note names itself; the fact then stays as it was read."""
+    lines_ = [(re.sub(r"^(?:[-*•]|\d+[.)])\s+", "", x.strip()).split("|")[0].strip(" `"), x) for x in names]
+    known = [n for n in dict.fromkeys(n for n, _ in lines_) if n]
+    low: dict[str, list[str]] = {}
+    for n in known:
+        low.setdefault(n.translate(SAME).lower(), []).append(n)
+
+    def listed(x: str) -> str | None:
+        same = low.get(x.translate(SAME).lower(), [])
+        return x if x in same else same[0] if len(same) == 1 and len(x) > 3 else None
+
+    def split(x: str, by: str) -> list[str]:
+        """The names of an answer or a subject; one listed name can hold the separator itself."""
+        out: list[str] = []
+        for y in [x] if listed(x) else re.split(by, x):
+            y = y.strip(" `")
+            joined = listed(f"{out[-1]} + {y}") if out else None
+            out[-1:] = [joined] if joined else [*out[-1:], y]
+        return out
+    longest = sorted((n for n in known if len(n) > 1), key=len, reverse=True)
+
+    def parts_of(x: str) -> tuple[list[str], str]:
+        """The listed names in an answer such as ``Cu-300 reduced``, and what else it says."""
+        found = []
+        for n in longest:
+            if _within(n, x):
+                at = x.translate(SAME).lower().index(n.translate(SAME).lower())
+                found.append((at, n))
+                x = x[:at] + " " * len(n) + x[at + len(n):]
+        return [n for _, n in sorted(found)], x
+
+    def said_there(x: str, near: str) -> bool:
+        """Is it a listed name, one with a state the figure's words give, or a name those words print?"""
+        if x in known or len(x) > 1 and _within(x, near):
+            return True
+        found, rest = parts_of(x)
+        own = (near + " \n " + " \n ".join(line for n, line in lines_ if n in found)).translate(SAME).lower()
+        return bool(found) and all(re.search(rf"(?<!\w){re.escape(w)}(?!\w)", own) for w in re.findall(r"[^\s,;:()]+", rest.translate(SAME).lower())
+                                   if re.search(r"\w", w) and w != "and")
+    facts = [in_place(f) for f in facts]
+    by_figure: dict[str, list[int]] = {}
+    for i, f in enumerate(facts):
+        if not all(listed(x) for x in split(f["subject"].strip(), r"\s*,\s+|\s+\+\s+|\s+and\s+")):
+            by_figure.setdefault(re.match(r"[A-Za-z]*S?\d*(?:@S?\d+)?", f["picture"]).group() or f["picture"], []).append(i)
+    words, heads = {}, {}
+    for key in by_figure:
+        series = list(dict.fromkeys("; ".join(x for x in (f["subject"], f["statement"], f["context"]) if x) for f in drawn
+                                    if re.match(rf"{re.escape(key)}(?![\d@])", f.get("figure", ""))))
+        words[key] = " \n ".join([captions.get(key) or "", *series])
+        heads[key] = f"## {key}\n" + (f"Caption (words of its page can follow it): {captions[key]}\n" if captions.get(key) else "") + (
+            "Its series:\n" + "".join(f"- {x}\n" for x in series) if series else "")
+    figure = {i: key for key, those in by_figure.items() for i in those}
+    of: dict[int, str] = {}
+    for again in ("", "b"):                              # what an answer passed over is asked once more
+        todo = [i for i in figure if i not in of]
+        jobs = [todo[k:k + part] for k in range(0, len(todo), part)]
+        tasks = []
+        for n, job in enumerate(jobs, 1):
+            lines, last = [], None
+            for k, i in enumerate(job, 1):
+                f = facts[i]
+                lines += [heads[figure[i]].rstrip("\n")] if figure[i] != last else []
+                last = figure[i]
+                lines.append(f"{k}. [{f['picture']}] " + " | ".join(str(f[x] or "-") for x in ("subject", "statement", "value", "unit", "context")))
+            tasks.append((f"samples{n}{again}", WHOSE + "\n\n# The list\n\n" + "\n".join(names) + "\n\n# The notes\n\n" + "\n".join(lines)))
+        for job, answer in zip(jobs, ask(tasks) if tasks else []):
+            for k, said in re.findall(r"(?m)^\W*(\d+)[ \t]*[|:][ \t]*(\S.*?)[ \t]*$", answer):
+                if 1 <= int(k) <= len(job):              # numbers of this call only
+                    of[job[int(k) - 1]] = said.split(" | ")[0].strip(" `|")
+    whose: dict[int, list[str]] = {}
+    for i, said in of.items():
+        f = facts[i]
+        near = words[figure[i]] + " \n " + " \n ".join(str(f[x] or "") for x in ("subject", "statement", "value", "context"))
+        got = [listed(x) or x for x in split(said, r"\s+\+\s+") if x.lower() not in NOBODY]
+        if got and all(said_there(x, near) and (listed(x) or not DRAWN.fullmatch(x)) for x in got):
+            whose[i] = list(dict.fromkeys(got))
+    # what counts as a sample: the list also holds methods, electrolytes and symbols
+    samples = {n for i, got in whose.items() for x in got for n in (parts_of(x)[0][:1] or [x] * _within(x, words[figure[i]]))}
+    samples |= {n for f in [f for i, f in enumerate(facts) if i not in figure] + drawn for n in parts_of(f["subject"])[0][:1]}
+    out = []
+    for i, f in enumerate(facts):
+        got, old = whose.get(i), f["subject"].strip()
+        apart = got and not any(re.search(REFERENCE, x, re.I) for x in got) and (       # a foil is not the metal on the list
+            re.search(REFERENCE, old, re.I) or re.match(rf"\W*(?:\S+\s+){{0,2}}?(?:{REFERENCE})", f["statement"], re.I))
+        if not got or apart or any(_within(x, old) and not any(_within(x, g) for g in got) for x in samples):
+            out.append(f)
+            continue
+        made_of = re.findall(r"\b[A-Z][\w-]*", old) if re.search(REFERENCE, old, re.I) else []
+        if made_of and not any(_within(x, g) for x in made_of for g in got):      # another reference than its own
+            out.append(f)
+            continue
+        m = NO_SUBJECT.fullmatch(old)
+        if m and (not m.group(1) or f["picture"].endswith(m.group(1).lower())) or old.lower() == ", ".join(got).lower():
+            old = ""
+        statement = f["statement"] if not old else f"{f['statement']} ({old})" if f["value"] else f"{old}: {f['statement']}"
+        out.append({**f, "subject": ", ".join(got), "statement": statement})
+    return out, sorted({facts[i]["picture"] for i in figure if i not in of})
 
 
 def tables_text(tables: dict) -> str:
@@ -914,6 +1133,10 @@ def gaps(inv: dict, facts: list[dict], aside: dict[str, str]) -> tuple[list[str]
 LAYOUT = """Say what each table column and each plotted series holds; code writes the values. Lines, nothing else:
 
 T <table> | subject | [n]                      the column naming each row's sample or system (several: [0]+[1])
+T <table> | row <n> | <name>                   one per row whose own cell in that column is empty: the name it falls under,
+                                               as another row's cell prints it, whole (one name can cover several rows and stand
+                                               beside the first or the middle one); `header` for a row that only continues
+                                               the header or is the header of the rows below it; `-` if the table does not say
 T <table> | cited | [n]                        the column whose entry is a reference: that row is another work's
 T <table> | [n] | <property> | <unit or -> | <context: conditions, target product>      one per other column
 F <figure panel>:<series> | <subject> | <y property> | <y unit> | <x property> | <x unit> | <context>
@@ -948,13 +1171,41 @@ def shape(v: list, n: int = 40) -> list[int]:
     return sorted(keep)
 
 
+@functools.lru_cache(20000)
+def _name_keys(name: str) -> tuple:
+    """A name as it can be compared: without spaces; without a footnote's mark; and, for one whose indices the page's text
+    layer set apart at its end (``CHOH 3`` for CH3OH), (its other characters, those digits)."""
+    name = name.translate(SAME).strip(" `")
+    bare = re.sub(r"(?<=[\])}])\s*[a-z*†‡]$|\s*[*†‡]$", "", name)
+    m = re.fullmatch(r"(\D*[A-Za-z)\]])((?:\s+\d+)+)", bare)
+    return re.sub(r"\s", "", name), re.sub(r"\s", "", bare), m and (re.sub(r"\s", "", m[1]), re.sub(r"\s", "", m[2]))
+
+
+def _printed_as(name: str, cells: list[str]) -> str | None:
+    """The one cell of a column that prints this name (:func:`_name_keys`)."""
+    whole, bare, _ = _name_keys(name)
+    apart = (re.sub(r"\d", "", bare), "".join(re.findall(r"\d", bare)))
+    for same in (lambda k: k[0] == whole, lambda k: k[1] == bare, lambda k: k[2] == apart):
+        hits = [c for c in cells if whole and same(_name_keys(c))]
+        if len(hits) == 1:
+            return hits[0]
+    return None
+
+
 def layout_facts(answer: str, inv: dict) -> tuple[list[dict], list[str]]:
     """The facts of the tables' cells and the figures' points from the layout lines, and what stays unexplained."""
     cols: dict[str, dict] = {}
     series: dict[str, list[str]] = {}
+    under: dict[tuple[str, int], list[str]] = {}
     for raw in answer.splitlines():
         f = [x.strip() for x in SPLIT.split(raw.strip().strip("`"))]
         if f[0].startswith("T ") and len(f) >= 3:
+            if re.match(r"rows?\b", f[1], re.I):          # `row 2`, `rows 2-4`, `rows 2, 3 and 5`
+                for m in re.finditer(r"(\d+)(?:\W*(?:[-–]|\bto\b)\W*(\d+))?", f[1]):
+                    for n in range(int(m[1]), min(int(m[2] or m[1]), int(m[1]) + 200) + 1):
+                        if f[2].strip("` ") not in ("", "-", "–", "—"):
+                            under.setdefault((f[0][2:].strip(), n), []).append(f[2].strip("` "))
+                continue
             c = cols.setdefault(f[0][2:].strip(), {"subject": [], "cited": None, "columns": {}})
             ns = [int(n) for n in re.findall(r"\[(\d+)\]", f[2] if f[1] in ("subject", "cited") else f[1])]
             if f[1] == "subject":
@@ -973,6 +1224,8 @@ def layout_facts(answer: str, inv: dict) -> tuple[list[dict], list[str]]:
             continue
         c = c or {"subject": [0], "cited": None, "columns": {}}
         named = {*c["subject"], *c["columns"], *([] if c["cited"] is None else [c["cited"]])}
+        if t.get("run_together"):
+            left.append(f"{key}: some of its rows are run together: a value there may lack its row")
         left += [f"{key}: row {n}, the first after a page break, may be a header" for n in t.get("unsure", ())]
         wide = max(len(t["header"]), *map(len, t["rows"]))
         header = [*t["header"], *[""] * (wide - len(t["header"]))]       # a row can be wider than its header
@@ -980,10 +1233,31 @@ def layout_facts(answer: str, inv: dict) -> tuple[list[dict], list[str]]:
             if j not in named:                           # its cells are kept under the header as printed
                 c["columns"][j] = [*_label(h or f"column {j}"), "the column's header only; no condition was given"]
                 left.append(f"{key}: column [{j}] {h} was not explained; its cells are kept under its header")
+        printed = {j: list(dict.fromkeys(x for r in t["rows"] if j < len(r) for x in [r[j].strip()] if re.search(r"\w", x))) for j in c["subject"]}
+        nameless, over, top = [], {}, True
         for i, row in enumerate(t["rows"], 1):
             def cell(j):
                 return row[j].strip() if j is not None and j < len(row) else ""
+            said = under.get((key, i), [])
+            filled = [x.strip() for x in row if x.strip()]
+            named_, values = any(map(cell, c["subject"])), sum(bool(re.match(r"[\s~<>≥≤∼±≈+–−(-]*\d|(?:traces?|n\.? ?d\.?)$", x, re.I)) for x in filled)
+            if said and {x.lower() for x in said} == {"header"} and (not values or not named_ and 3 * values < len(filled)):
+                left.append(f"{key}: row {i} is a header: {' | '.join(filled)[:600]}")
+                over.update({} if top else {j: x.strip() for j, x in enumerate(row) if x.strip()})
+                continue
+            top = False
+            whose, source = {j: cell(j) for j in c["subject"]}, None
+            for j in [j for j in c["subject"] if not whose[j]]:      # a name that covers several rows is printed beside one of them
+                hits = [h for x in said for y in (x, *re.split(r"\s*[,+]\s+|\s+\+\s*", x)) for h in [_printed_as(y, printed[j])] if h]
+                if hits:
+                    whose[j] = hits[0]
+                    source = next(n for n, r in enumerate(t["rows"], 1) if j < len(r) and r[j].strip() == hits[0])
+                    from_ = (source, j)
+            if c["subject"] and not whose[c["subject"][0]] and any(cell(j) not in ("", "-", "–", "—") for j in c["columns"]):
+                nameless.append(i)
             ref = cell(c["cited"])
+            if not ref and source and c["cited"] is not None:        # the reference beside the name is the group's
+                ref = (t["rows"][source - 1] + [""] * wide)[c["cited"]].strip()
             cited = bool(re.search(r"\w", ref)) and not re.search(r"this (?:work|study|paper)|present|^n\.?/?a\.?$", ref, re.I)
             for j, (prop, unit, ctx) in c["columns"].items():
                 if cell(j) in ("", "-", "–", "—"):
@@ -991,14 +1265,17 @@ def layout_facts(answer: str, inv: dict) -> tuple[list[dict], list[str]]:
                 h = header[j] if j < len(header) else ""
                 prop = _label(h or f"column {j}")[0] if prop == "-" else prop
                 power = re.search(r"[×x]\s*10", h) and "10" not in f"{prop} {unit} {ctx}"
-                facts.append({"type": "result", "cited": cited, "subject": ", ".join(filter(None, map(cell, c["subject"])))
+                facts.append({"type": "result", "cited": cited, "subject": ", ".join(filter(None, whose.values()))
                               or f"row {i}", "statement": prop, "value": cell(j), "unit": None if unit == "-" else unit,
-                              "context": "; ".join(x for x in (ctx if ctx != "-" else "", f"the column's header prints a power of ten: {h}" if power else "",
+                              "context": "; ".join(x for x in (ctx if ctx != "-" else "", f"in the rows under the header {over[j]}" if j in over else "",
+                                                             f"the column's header prints a power of ten: {h}" if power else "",
                                                              f"ref {ref}" if cited else "") if x),
                               "sentences": [], "table": f"{key}:{i}:{j}", "page": t["page"],
                               **({"ref": ref} if cited else {}), **({"read": "by eye"} if t.get("by_eye") else {}),
                               **({"problem": "read by eye; the page's text does not print it"}
-                                 if {(i, k) for k in (j, *c["subject"])} & set(t.get("doubt", ())) else {})})
+                                 if {*((i, k) for k in (j, *c["subject"])), *([from_] if source else [])} & set(t.get("doubt", ())) else {})})
+        if nameless:
+            left.append(f"{key}: rows {', '.join(map(str, nameless))}: no name of their own, and none was given")
     for key, r in inv["figures"].items():
         if r.get("not_read"):
             left.append(f"{key}: {r['not_read']}")
@@ -1231,9 +1508,10 @@ class Recorder:
                 if self.proof is not None and plotted and (self.proof_si or not str(job.get("page")).startswith("S")):
                     n = max((int(x) for x in re.findall(r"^\s*series\s+s(\d+)", got, re.M)), default=0) + 1
                     said = look([{"role": "user", "content": rasterfigure.part_content(
-                        prompt + PICTURE + rasterfigure.PROOF.replace("{n}", f"s{n}").replace("{reading}", got[:24000]),
+                        prompt + PICTURE + rasterfigure.PROOF.replace("{n}", f"s{n}").replace("{reading}", numbered(got)[:24000]),
                         Path(job["png"]), Path(piece), openai)}], self.proof)
                     lost.append(not said.strip())
+                    got, said = rewritten(got, unfenced(said))
                     got = corrected(got, noted(rasterfigure.relettered(unfenced(said))))
                 elif self.looks > 1 and got.strip():     # the same part once more, for what the first reading passed over
                     n = max((int(x) for x in re.findall(r"^\s*series\s+s(\d+)", got, re.M)), default=0) + 1
@@ -1289,16 +1567,17 @@ class Recorder:
                 j = listed_jobs.get(job, {})
                 self.part_read(j, j.get("panel") or "", j["region"] if j.get("panel") else None, noted(got))
             lines = noted(got).splitlines()
-            other = [x for x in lines if picture_line(x)]
+            first = other = [x for x in lines if picture_line(x)]
             if self.looks > 1 and got.strip() and not pieces:  # the same image once more, with what is already noted
                 again = [c for c in messages[0]["content"] if c["type"] != "text"]
-                more = look([{"role": "user", "content": [*again, {"type": "text", "text": LOOK_AGAIN + got[:24000]}]}])
+                more = look([{"role": "user", "content": [*again, {"type": "text", "text": LOOK_AGAIN + numbered(noted(got))[:24000]}]}])
                 partly.update([] if more.strip() else [job])
-                other += [x for x in more.splitlines() if picture_line(x)]
+                now, more = rewritten("\n".join(other), unfenced(more))
+                other = [*now.splitlines(), *(x for x in more.splitlines() if picture_line(x))]
             self.took(job, "\n".join(other), by_key)
             (self.answers / f"picture_{job}.json").write_text(json.dumps(
                 {"lines": other, "failed": job in partly, "parts": [p for p in self.parts if p.get("job") == job]}, ensure_ascii=False), encoding="utf-8")
-            return "\n".join(x for x in lines if x not in other)
+            return "\n".join(x for x in lines if x not in first)
         rasterfigure.read(self.folder, look_at_all, 1, openai=openai, workers=self.workers, apart=False)
         for p in (self.folder / "work" / "figures" / "raster").glob("*.r1.txt"):
             one = rasterfigure.parse(p.read_text(encoding="utf-8"))
@@ -1339,11 +1618,11 @@ class Recorder:
                 if all(h.strip() for h in halves):       # nothing of the part is missing any more
                     self.failed = [x for x in self.failed if x in failed or re.match(rf"facts{k}[ab]: ", x)]
         drawn, left = layout_facts(said, self.inv)
-        lacking = [x for x in left if "only the axes say" in x or "was not explained" in x]
+        lacking = [x for x in left if "only the axes say" in x or "was not explained" in x or "none was given" in x]
         if lacking:                                      # an answer that stopped short: asked once more, for the rest only
             only = {re.split(r": |:s\d", x)[0] for x in lacking}
             said += "\n" + "\n".join(self.many([(f"{label}b", task + "\n\n# Only these are still to describe\n\n" + "\n".join(
-                x.split(": ")[0] + (f" {x.split(': ', 1)[1]}" if "column" in x else "") for x in lacking
+                x.split(": ")[0] + (f" {x.split(': ', 1)[1]}" if re.search("column|: rows ", x) else "") for x in lacking
                 if re.split(r": |:s\d", x)[0] in only & named)) for label, task, named in self.laid if only & named]))
             drawn, left = layout_facts(said, self.inv)
         facts, aside, bad = parse("\n".join(got), self.known)
@@ -1357,6 +1636,10 @@ class Recorder:
                 if "nothing plotted" in x else x for x in left]
         left += [f"{p['key']}{p['panel']}: not settled: {x}" for p in self.parts for x in p["unsettled"]]
         self.kept = self.key_images()
+        captions = {f["key"]: docmap.caption_text(self.folder, f) for f in (docmap.load(self.folder) or {}).get("figures") or [] if f.get("key")}
+        self.pictures, open_ = name_samples(self.pictures, [x for x in names.splitlines() if "|" in x], captions, drawn, lambda jobs: self.many(
+            [(label, task, None, "You say which sample each note on a figure is of.") for label, task in jobs]))
+        left += [f"{x}: a note on it may lack its sample: no answer said whose it is" for x in open_]
         return self.record(names, facts, drawn + self.pictures, aside, bad, left)
 
     SERIES = 60                                          # series of one layout call: a long list is answered in part
