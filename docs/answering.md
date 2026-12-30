@@ -125,12 +125,27 @@ and checks:
    returns no rows goes back with `scale graph explain`'s diagnostics and the rows each stage kept, at most
    `max_revisions` times (the depth's: 2 at Fast, 4 at Thorough); the model may send the same plan again when the empty result is the answer to the
    question as asked. A plan is never weakened by code.
-4. **The answer, from the rows.** The model reads the first 30 rows (or groups) with their bound ids, values as reported
+4. **The answer, from the rows.** The model reads up to 40 rows (or groups) at Fast and 100 at Thorough, with their bound ids, values as reported
    (a text up to 1,000 characters) and evidence, the result's status, counts, stages, records left out, limitations and access, and writes a lead,
    typed claims (value, relation, interpretation, count, own), each with its sentence (`says`), the claims the lead
    rests on (`lead_claims`) and limits. `render_answer` checks them as `scale graph render-answer` does and writes them
    in the cited form (below); a failed check goes back once with its failures. An answer whose check still fails says
    so at its top.
+   When more rows came back than the model reads, code picks them (`scale.ask.pick_rows`), since a result comes in the
+   graph's order, one source after another, and its first rows are often from a few sources only. A row
+   scores by how many of the returned properties it reports and how many of the question's distinctive words it holds;
+   for a question about an effect, by how much it speaks of change (raises, lowers, an optimum, depends) before that, since
+   a row that only names the condition says nothing of its effect. The best is taken each time, a source's next row
+   counting for less, so that the sources share the rows. A text counts once: a claim that a plan
+   repeats for each test of its source is picked for what it says one time. Of equal rows, the one that adds a value its source has not shown yet comes first. A comparison is
+   read within a source: for a question that asks one, the sources whose catalysts a word of the question tells apart
+   (copper in one, none in the next) come first and give their series (up to a quarter of the rows, 12 at least)
+   before their next row counts for less; a test counts once, and the writer is told which series it reads in part. The writer is told to compare only results of one source, or to say in the same sentence what differs,
+   and to name each catalyst by its composition. This ranks closeness to
+   the question, never how good a source is. A plan with an `order_by`, and a grouped result, keep their order. A plan
+   without an `order_by` whose limit cuts the result, and is above the rows the model reads, runs again with a limit of
+   5,000, so that the rows are picked before the cut. "How it was answered" says how many rows were read, from how many
+   sources, and how many of the different claims they hold.
 5. **Absences, in code.** A final result with no rows is answered without a model: "not found by these routes", an
    absence claim resting on the plan that ran, and the reminder that an absence in the graph is not one in the
    literature. At Thorough a second route runs first (below).

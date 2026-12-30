@@ -2565,6 +2565,7 @@ function citedCard(r, cost) {
       ${attempts.map((a) => `<p class="gx-meta">Plan ${Number(a.n)}: ${esc(a.error ? `did not run (${a.error})` : `${a.status}, ${a.rows ?? 0} rows${a.kept ? "; the same plan again, its result kept" : ""}`)}</p>`).join("")}
       <p class="gx-meta">The query plan, run by SCALE's executor${how.ran ? ` (status ${esc(how.ran.status)}; ${Number(how.ran.row_count ?? how.ran.rows ?? 0)} rows)` : " (it did not run)"}:</p>
       <pre>${esc(JSON.stringify(how.plan, null, 1))}</pre>
+      ${how.read ? `<p class="gx-meta">The answer was written from ${esc(how.read)}.</p>` : ""}
       ${how.search ? `<p class="gx-meta">The evidence search for the question (search: ${esc(how.search.route)}) returned ${Number(how.search.hits || 0)} passages, given to the plan writer as context.</p>` : ""}
       ${how.second ? `<p class="gx-meta gx-cited-second">${esc(how.second)}</p>` : ""}
       ${attempts.length > 1 ? `<details><summary>Every plan tried (${attempts.length})</summary>${attempts.map((a) => `<p class="gx-meta">Plan ${Number(a.n)}</p><pre>${esc(JSON.stringify(a.plan, null, 1))}</pre>`).join("")}</details>` : ""}
@@ -2930,6 +2931,10 @@ async function chat(provider, body) {
   if (r.status === 404 || /model/i.test(why)) throw new Error(`${p.name} answered: ${why}. Check the model name under Your API key.`);
   throw new Error(`${p.name}'s API answered: ${why}`);
 }
+// a plan that states no limit returns up to 1,000 rows here (the executor's own default is 200); a count is checked on the same
+const roomy = (plan) => plan && typeof plan === "object" && !plan.group_by && plan.limit === undefined ? { ...plan, limit: 1000 } : plan;
+const counted = (claims) => Array.isArray(claims) ? claims.map((c) => c && c.kind === "count" && c.plan ? { ...c, plan: roomy(c.plan) } : c) : claims;
+const DEEP_ROWS = 300, DEEP_CHARS = 120000;               // Deep: the rows of one page of a query, and about their characters at most
 let proposeText = null;
 async function ownTool(name, a, plans, charts = []) {
   if (name === "plot") {                        // the chart is drawn in the answer card; the model reads it in pages
@@ -2953,14 +2958,16 @@ async function ownTool(name, a, plans, charts = []) {
   if (name === "ground") return scale("ground", { mention: String(a.mention || ""), ...(a.label ? { label: a.label } : {}), element: !!a.element, limit: Number(a.limit) || 12 });
   if (name === "explain") return scale("explain", { plan: a.plan });
   if (name === "profile") return scale("profile", { ...(a.label ? { label: a.label } : {}), ...(a.edge ? { edge: a.edge } : {}), ...(a.plan ? { plan: a.plan, var: a.var } : {}) });
-  if (name === "render_answer") return scale("render_answer", { claims: a.claims, lead: String(a.lead || ""), ...(a.limits ? { limits: String(a.limits) } : {}) });
-  if (name === "check_answer") return scale("check_answer", { claims: a.claims, ...(a.answer ? { answer: String(a.answer) } : {}) });
+  if (name === "render_answer") return scale("render_answer", { claims: counted(a.claims), lead: String(a.lead || ""), ...(a.limits ? { limits: String(a.limits) } : {}) });
+  if (name === "check_answer") return scale("check_answer", { claims: counted(a.claims), ...(a.answer ? { answer: String(a.answer) } : {}) });
   if (name === "retrieve") return scale("retrieve", { routes: a.routes, ...(a.combine !== undefined ? { combine: a.combine } : {}), ...(a.intent ? { intent: a.intent } : {}) });
   if (name === "pattern") return rpc({ op: "call", tool: "pattern", args: { ...(a.name ? { name: a.name } : {}), ...(a.params ? { params: a.params } : {}) } });
   if (name === "stats") return scale("stats", { ...(Array.isArray(a.labels) ? { labels: a.labels } : {}), ...(Array.isArray(a.properties) ? { properties: a.properties } : {}) });
   if (name === "search") return scale("search", { query: String(a.query || ""), k: Number(a.k) || 10, view: "model", ...(a.published_before ? { published_before: a.published_before } : {}) });
   if (name === "query") {
-    const res = await scale("query", { plan: a.plan, view: a.summary && !a.page ? "summary" : "model", ...(a.page && typeof a.page === "object" ? a.page : {}) });
+    // a page of up to DEEP_ROWS rows, with room for their evidence; the rest is reached by further pages
+    const res = await scale("query", { plan: roomy(a.plan), view: a.summary && !a.page ? "summary" : "model", page_size: DEEP_ROWS, page_chars: DEEP_CHARS,
+      ...(a.page && typeof a.page === "object" ? a.page : {}) });
     if (!a.page) plans.push({ plan: a.plan, status: res.status || res.error, rows: (res.returned && res.returned.matched) || res.row_count || 0,
                                          kind: (res.returned && res.returned.kind) || "rows" });   // a further page is the same plan
     return res;
@@ -3066,9 +3073,9 @@ const accountLine = (r) => `${tokenLine(r.inTok, r.cacheTok, r.outTok)} on your 
 // device; an absence or a failed check offers the next depth in one click.
 const DEPTH_STOPS = [
   { id: "fast", name: "Fast", tip: "Fast (default): the model writes one query plan, the plan runs in this browser, and "
-    + "the model writes the answer, which code checks; up to 2 revisions of the plan. 2 model calls for a clean run, at most 5." },
+    + "the model writes the answer from up to 40 rows picked across the sources, which code checks; up to 2 revisions of the plan. 2 model calls for a clean run, at most 5." },
   { id: "thorough", name: "Thorough", tip: "Thorough: the same loop with more context (16 evidence passages, 5 worked "
-    + "plans) and up to 4 revisions, and a second search over the whole graph before an absence is reported. 2 model "
+    + "plans, up to 100 rows) and up to 4 revisions, and a second search over the whole graph before an absence is reported. 2 model "
     + "calls for a clean run, at most 7." },
   { id: "deep", name: "Deep", tip: "Deep: the model runs the query-graph skill's tools itself, turn after turn (often 10 "
     + "to 30 model calls). Slower and costlier; for discovery, exhaustive lists and proposals." },
