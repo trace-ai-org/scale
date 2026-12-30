@@ -43,11 +43,11 @@ def test_a_value_of_its_own_sample_stays():
 def test_a_sample_without_a_record_gets_one_like_it_once():
     h = homes()
     new = h.home(P + "char/xps", fact("CoTMAP"))
-    assert new == P + "char/xps-cotmap" and h.nodes[new]["props"] == {"technique": "xps", "name": "XPS, CoTMAP"}
-    assert "L CHARACTERIZES char/xps-cotmap catalyst/b @{at}" in h.lines
+    assert new == P + "char/xps-of-cotmap" and h.nodes[new]["props"] == {"technique": "xps", "name": "XPS of CoTMAP"}
+    assert "L CHARACTERIZES char/xps-of-cotmap catalyst/b @{at}" in h.lines
     assert h.home(P + "char/xps", fact("CoTMAP")) == new and len(h.lines) == 2
     other = h.home(P + "char/xps", fact("CoTSPP"))       # on the names list only: no record to link with
-    assert h.nodes[other]["props"]["name"] == "XPS, CoTSPP" and not any("cotspp" in x and x.startswith("L ") for x in h.lines)
+    assert h.nodes[other]["props"]["name"] == "XPS of CoTSPP" and not any("cotspp" in x and x.startswith("L ") for x in h.lines)
 
 
 def test_the_record_of_the_facts_sample_is_used_when_there_is_one():
@@ -160,3 +160,25 @@ def test_a_form_of_a_material_the_record_does_not_have():
     assert h.home(P + "char/eds", fact("CuZn(flat)", "Zn content")) == P + "char/eds"
     dye = h.home(P + "char/xps", fact("CoTMAP", "Co 2p binding energy"))
     assert "CoTMAP" in h.nodes[dye]["props"]["name"] and "Hybrid" not in h.nodes[dye]["props"]["name"]
+
+
+def test_a_copy_for_another_sample_is_named_with_it_where_the_first_stood():
+    def named(name, own, new):
+        nodes = {P + f"sample/{k}": {"label": "CatalystSample", "props": {"name": x}} for k, x in enumerate([*own, new])}
+        nodes[P + "char/a"] = {"label": "Characterization", "props": {"name": name}}
+        h = Homes(nodes, [], [], lambda i: i[len(P):], {"CHARACTERIZES": {"from": ["Characterization"], "to": ["CatalystSample"]}})
+        got = h._make(P + "char/a", bare(new), {bare(o) for o in own}, None)
+        assert any(x.startswith("L CHARACTERIZES") for x in h.lines)      # and tied to it
+        return nodes[got]["props"]["name"]
+    assert named("CO2RR on BiCuSeO in 1 M KOH", ["BiCuSeO"], "Cu2Se") == "CO2RR on Cu2Se in 1 M KOH"
+    assert named("XANES of BiCuSeO and BiCuSeOR", ["BiCuSeO", "BiCuSeOR"], "Cu2Se") == "XANES of Cu2Se"
+    assert named("XANES of BiCuSeOR", ["BiCuSeO"], "Cu2Se") == "XANES of BiCuSeOR, Cu2Se"      # no piece of a longer formula
+    assert named("contact angle of thiol-treated Cu", ["Cu"], "Cu") == "contact angle of Cu"
+
+
+def test_a_sample_is_known_with_its_words_in_another_order():
+    nodes = {P + "state/a": {"label": "CatalystState", "props": {"name": "H2-p FeCo/CeO2"}},
+             P + "sample/a": {"label": "CatalystSample", "props": {"name": "FeCo/CeO2"}},
+             P + "sample/b": {"label": "CatalystSample", "props": {"name": "Fe/CeO2"}}}
+    h = Homes(nodes, [], ["FeCo/CeO2 H2-p | reduced catalyst | 1.1"], lambda i: i[len(P):], {})
+    assert h.subject(fact("FeCo/CeO2 H2-p")) == bare("H2-p FeCo/CeO2")

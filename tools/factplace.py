@@ -28,6 +28,7 @@ NO_SAMPLE = re.compile(r"product|reference|hydrogen electrode|potential|efficien
 UNLIKE = set("efficiency rate density current energy potential value number ratio total average content amount size area time "
              "share fraction temperature loading selectivity yield conversion concentration volume mass result".split())
 NUMBERED = re.compile(r"\b(model|entry|run|experiment|step|stage|site|cell|sample|catalyst|system|case|scenario)s? (?:no\.? ?|#)?(\d{1,3})(?![\d.])", re.I)
+TREATED = re.compile(r"\b[\w-]*(?:treated|modified|coated|functionali[sz]ed|capped|decorated)\b", re.I)
 COMPUTED = re.compile(r"\bDFT\b|\btheoretical(?:ly)?\b|\bsimulat|\bcomputed\b|\bfirst[- ]principles\b", re.I)
 CHANGE = re.compile(r"\b(?:increase|improvement|enhancement|decrease|drop|gain|change|decline)s?\b", re.I)
 AT = re.compile(r"(?<![\w.])([-−+]?\d+(?:\.\d+)?)\s*(V|°C|K|bar|MPa|mA cm-2|mA cm−2|W|kV|nm)(?![\w/])")
@@ -119,6 +120,21 @@ class Homes:
                     out.add(self.things[other])
         return out
 
+    def tied(self, rid: str) -> bool:
+        """Whether a link says what a record is of."""
+        return any(a == rid and b in self.nodes and self.nodes[b]["label"] in (*TESTED, "Model", "StructureModel") and t != "DETECTS"
+                   for t, a, b in self.links)
+
+    def tie(self, rid: str, x: tuple) -> tuple[str, str] | None:
+        """The link that says a record is of a sample: (type, the sample's record)."""
+        label = self.nodes[rid]["label"]
+        for t in ("USES_CATALYST", "CHARACTERIZES", "EXAMINES"):
+            ends = self.edges.get(t) or {}
+            for i in self.of.get(x, []) if label in (ends.get("from") or []) else []:
+                if self.nodes[i]["label"] in (ends.get("to") or []):
+                    return t, i
+        return None
+
     def subject(self, fact: dict) -> tuple | None:
         """The one sample a fact is of, as far as its subject says; None for a group or a thing nobody named."""
         got = named_in(fact["subject"], self.samples)
@@ -127,8 +143,15 @@ class Homes:
         said = set(words(fact["subject"])) & self.telling
         near = sorted(((len(said & set(w)), -len(set(w) - said), w) for w in self.samples if said and said <= set(w)), reverse=True)
         if near and (not got or len(said) > len(set(got[0]) & self.telling)):   # the sample in other words: "PTFE electrode 3:1"
-            return near[0][2] if len(near) == 1 or near[0][:2] != near[1][:2] else None
-        return got[0] if got else None
+            best = [w for *score, w in near if tuple(score) == near[0][:2]]
+            if len({frozenset(w) for w in best}) > 1:
+                return None
+            return self._known(best[0])
+        return self._known(got[0]) if got else None
+
+    def _known(self, x: tuple) -> tuple:
+        """A name as its record has it, when that is the same words in another order."""
+        return x if x in self.of else next((w for w in self.of if len(w) == len(x) and set(w) == set(x)), x)
 
     def _group(self, rid: str, fact: dict, own: set[tuple]) -> tuple | None:
         """The fact's subject when it is a blank or all samples and the record is of one real sample."""
@@ -136,8 +159,10 @@ class Homes:
         name = f"{self.nodes[rid]['props'].get('name', '')} {' '.join(' '.join(o) for o in own)}"
         if re.search(blank, fact["subject"], re.I):
             return None if re.search(blank, name, re.I) or not own else words(fact["subject"])[:8]
-        if re.match(r"(?:all|both|each|every)\b", fact["subject"].strip(), re.I) and len(own) == 1 and len(self.samples) > 1:
-            return words(fact["subject"])[:8]
+        said = re.sub(r"\s*\([^()]*\)\s*$", "", fact["subject"].strip())
+        if (re.match(r"(?:all|both|each|every)\b", said, re.I) or re.search(r"\b(?:catalysts|samples|electrodes)$", said, re.I)
+                and set(words(said)) - GENERIC and not named_in(said, self.samples)) and len(own) == 1 and len(self.samples) > 1:
+            return words(said)[:8]
         return None
 
     def home(self, rid: str, fact: dict) -> str | None:
@@ -182,12 +207,21 @@ class Homes:
             if alone in self.of and own and not any(set(alone) <= set(o) for o in own):
                 x = alone
                 self.samples.add(x)
+        if x is not None and self._plain(rid, x, fact):
+            return self._sibling(rid, x, own - {x} or {x}, None)
         other = x is not None and bool(own) and x not in own and (x in self.spelled and x not in self.samples
                                                                   or not any(self._same(x, o) for o in own))
         at = self._other_condition(rid, fact)
         if not other and at is None:
             return rid
         return self._sibling(rid, x if other else None, own, at)
+
+    def _plain(self, rid: str, x: tuple, fact: dict) -> bool:
+        """Whether a record is named for the treated form of a sample and the fact is of the sample as it was."""
+        name = str(self.nodes[rid]["props"].get("name") or "")
+        m = TREATED.search(name)
+        return bool(m and set(x) & set(words(name[m.end():])) and not TREATED.search(fact["subject"]) and not re.search(r"\b(?:and|vs|versus|with and without)\b", name)
+                    and set(words(fact["subject"])) - GENERIC <= set(x))
 
     def _unlisted(self, fact: dict, own: set[tuple]) -> tuple | None:
         """The form of a material the record has only in other forms: "CuZn(cubes)" when it is of CuZn(flat)."""
@@ -279,11 +313,16 @@ class Homes:
             name = _at(name, at)
         if x:
             shown = next((str(self.nodes[i]["props"]["name"]) for i in self.of.get(x, [])), None) or self.spelled.get(x) or " ".join(x)
+            if not TREATED.search(shown):                # the sample as it was, beside the record of its treated form
+                name = TREATED.sub("", name)
             for o in sorted(own, key=len, reverse=True):
-                name = re.sub(r"[\W_]*".join(map(re.escape, o)) + r"[)\]]*", "", name, flags=re.I) if o in named_in(name, self.samples) else name
-            name = " ".join(name.split()).strip(" ,-/()") or n["label"]
-            name = f"{name}, {shown}"
-            name = re.sub(r"\s*(?:\b(?:on|over|of|for|with))?\s*,", ",", name)
+                name = re.sub(r"(?<![A-Za-z0-9])" + r"[\W_]*".join(map(re.escape, o)) + r"(?![A-Za-z0-9])[)\]]*", "\0", name, flags=re.I)
+            name = re.sub("\0(?:(?:\\s*,|\\s+and|\\s+or|\\s+vs\\.?)+\\s+(?:and\\s+)?\0)+", "\0", name)      # "A, B and C" is one place
+            if "\0" in name:                             # the new sample where the first one stood
+                name = name.replace("\0", shown, 1).replace("\0", "")
+            else:
+                name = f"{name}, {shown}"
+            name = re.sub(r"\s+([,)])", r"\1", " ".join(name.split())).strip(" ,-/") or n["label"]
         kind = self.short(rid).split("/")[0]
         slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:70]
         new, k = f"{kind}/{slug}", 2
@@ -303,10 +342,62 @@ class Homes:
             if b and (t, nid, b) not in self.links:
                 self.links.append((t, nid, b))
                 self.lines.append(f"L {t} {new} {self.short(b)} @{{at}}")
+        got = self.tie(nid, x) if x and not self.tied(nid) else None
+        if got:
+            self.links.append((got[0], nid, got[1]))
+            self.lines.append(f"L {got[0]} {new} {self.short(got[1])} @{{at}}")
         return nid
 
 
 # ------------------------------------------------------------------------------------------------ the quantity
+SAME = (("co", "carbon monoxide"), ("co2", "carbon dioxide"), ("h2", "hydrogen", "her"), ("o2", "oxygen", "oer"), ("ch4", "methane", "methanation"),
+        ("c2h4", "ethylene", "ethene"), ("c2h5oh", "ethanol", "etoh", "ch3ch2oh"), ("ch3oh", "methanol", "meoh"),
+        ("hcooh", "hcoo", "hcoo-", "formate", "formic acid"), ("ch3cooh", "acetate", "acetic acid"), ("h2o", "water"), ("nh3", "ammonia"),
+        ("n2", "nitrogen"), ("c3h7oh", "propanol", "n-propanol"), ("c2h6", "ethane"))
+
+FORMULAS = {g[0] for g in SAME} | {"hcoo", "hcoo-", "c2h5oh", "ch3ch2oh"}
+
+
+def about_said(names: list[str], text: str, meaning: dict[str, str]) -> bool:
+    """Whether a text names a species or material: by a name, its formula or an abbreviation; CO2 is not the ion CO2-, nor CO *CO."""
+    all_ = {y.strip() for x in names for y in (x, *re.split(r"[()\[\]/,;]| or ", x)) if len(y.strip()) > 1}
+    all_ |= {y for x in names for y in re.split(r"[\s()\[\],;]+", x) if len(y) > 1 and (re.search(r"[A-Z].*\d|\d.*[A-Z]", y) or sum(c.isupper() for c in y) > 1)}
+    low = {x.lower() for x in all_}
+    all_ |= {w for g in SAME if low & set(g) for w in g}
+    all_ |= {k for k, v in meaning.items() if v and v.lower() in low} | {meaning[x] for x in low if meaning.get(x)}
+    all_ = {re.sub(r"[a-z]+", lambda m: m.group().upper(), x) if x.lower() in FORMULAS else x for x in all_}
+    plain = str.maketrans("₀₁₂₃₄₅₆₇₈₉−⁻", "0123456789--")
+    said = str(text or "").translate(plain)
+    bound = any(re.search(r"^[*•]|[*•]$|[-+]$", x.translate(plain)) for x in names)
+    for x in all_:
+        x = x.translate(plain).strip()
+        exact = re.fullmatch(r"(?:[A-Z][a-z]?\d*)+", x)      # a formula: Co is not CO
+        for m in re.finditer(rf"(?<![A-Za-z0-9]){re.escape(x)}(?![a-z0-9])", said, 0 if exact else re.I):
+            if bound or not (said[:m.start()].endswith(("*", "•")) or re.match(r"[*•]|[-+](?![\w])", said[m.end():])):
+                return True
+        if exact and re.search(rf"(?<![A-Za-z0-9]){re.escape(x)}(?=R{{1,2}}\b|ER\b)", said):      # CO2RR, CO2ER
+            return True
+    return False
+
+
+EARLIER = (("calcination", r"calcin\w+"), ("activation", r"activat(?:ed|ion)"), ("pretreatment", r"pre-?\s?treat\w+"),
+           ("annealing", r"anneal\w+"), ("reaction", r"spent|post-?(?:reaction|mortem|electrolysis)|after (?:the )?(?:reaction|electrolysis|CO2RR|RWGS)|for \d[\d.]* ?h before"))
+
+
+def earlier_step(text: str, number: str) -> str | None:
+    """The step before a measurement that a number was the setting of: "after calcination at 500 °C" -> calcination."""
+    number = number.lstrip("<>=~ ")
+    m = re.search(rf"(?<![\w.]){re.escape(number)}(?!\d)", text) if number else None
+    if not m:
+        return None
+    clause = next((c for c in re.finditer(r"[^;|]+", text) if c.start() <= m.start() < c.end()), None)
+    near = clause.group() if clause else text
+    for step, how in EARLIER:
+        if re.search(rf"\b(?:{how})", near, re.I) or step in ("reaction", "pretreatment") and re.search(rf"\b(?:{how})", text.split("|")[0], re.I):
+            return step
+    return None
+
+
 def printed_label(text: str, number: str) -> str:
     """The words a text prints right before a number: "COCE 81.5 %" -> COCE; none when they make it a condition."""
     m = re.search(rf"(?<![\w.]){re.escape(number)}(?!\d)", text)

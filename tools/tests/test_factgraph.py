@@ -147,8 +147,11 @@ def test_a_range_written_with_dots_is_one_number():
     assert several("85..105") == [(0, 7)] and len(several("CO 47, H2 13")) == 2
 
 
-def test_the_review_moves_renames_and_drops_values(short):
+@pytest.mark.parametrize("subject, moved", [("the electrode", True), ("Cu-1", False)])      # not away from the sample the fact names
+def test_the_review_moves_renames_and_drops_values(short, subject, moved):
     seen = []
+    for f in short.ids.values():
+        f["subject"] = subject
 
     def model(m):
         if "# The items" not in m[-1]["content"]:
@@ -161,7 +164,7 @@ def test_the_review_moves_renames_and_drops_values(short):
                               if "# The facts" in m[-1]["content"] else "no series")
     short.run()
     tests = [n for n in json.loads(next(short.folder.glob("*.graph.json")).read_text())["nodes"] if n["label"] == "CatalyticTest"]
-    assert seen and any("Cu-9" in n["props"]["name"] and n["props"].get("result_values") for n in tests)
+    assert seen and any("Cu-9" in n["props"]["name"] and bool(n["props"].get("result_values")) for n in tests) is moved
     assert not any("temperature" in (n["props"].get("conditions") or {}) for n in tests)
 
 
@@ -388,3 +391,84 @@ def test_the_review_reads_table_rows_and_series_too(tmp_path):
     s.told = {k: "none" for k, x in s.put.items() if "work of B" in x}
     text = s.values(BASE, [line])
     assert "TABLE tab1:1 -> test/t1.result_values" in text and s.cells == {"tab1:1:1"}      # the other is listed as not assigned
+
+
+def test_a_link_to_several_samples_at_once_keeps_them_all(short):
+    text = ('catalyst/{a,b} Catalyst @1.2 | name="{1}"\nsample/{a,b} CatalystSample @1.2 | name="{1}"; sample_kind=batch\n'
+            '> HAS_FORMULATION catalyst/{a,b} @1.2\nchar/x-{a,b} Characterization @1.2 | name="XRD of {1}"; technique=XRD\n'
+            '> CHARACTERIZES sample/{a,b} @1.2\nchar/y Characterization @1.2 | name="BET"; technique=BET\n> CHARACTERIZES sample/a, sample/b @1.2')
+    got = short.mend(short.tidy(text)).splitlines()
+    links = {" ".join(x.split()[1:4]) for x in got if x.startswith("L ")}
+    assert {"CHARACTERIZES char/x-a sample/a", "CHARACTERIZES char/x-b sample/b", "HAS_FORMULATION sample/a catalyst/a",
+            "CHARACTERIZES char/y sample/a", "CHARACTERIZES char/y sample/b"} <= links
+    assert "CHARACTERIZES char/x-a sample/b" not in links
+
+
+def test_a_run_without_its_sample_is_linked_by_its_name_or_asked_about(short):
+    asked = []
+
+    def model(messages):
+        asked.append(messages[-1]["content"])
+        return "```\nL USES_CATALYST test/two sample/cu-1 @1.2\nL USES_CATALYST test/two sample/nobody @1.2\n```"
+    short.model = model
+    text = ('sample/cu-1 CatalystSample @1.2 | name="Cu-1"; sample_kind=electrode\n'
+            'test/one CatalyticTest @1.2 | name="CO2 electrolysis on Cu-1"; test_kind=activity\n'
+            'test/two CatalyticTest @1.2 | name="long run"; test_kind=stability')
+    got = short.linked(text)
+    assert "L USES_CATALYST test/one sample/cu-1 @1.2" in got and "L USES_CATALYST test/two sample/cu-1 @1.2" in got
+    assert len(asked) == 1 and "nobody" not in got
+    assert "test/two" in asked[0].split("# All records")[0] and "test/one" not in asked[0].split("# All records")[0].split("# The records without")[1]
+
+
+@pytest.mark.parametrize("names, text, said", [
+    (["CO2"], "Raman peak (νsCO2-)", False), (["CO2"], "1540 cm-1 band", False), (["ethylene (C2H4)"], "C2H4 FE", True),
+    (["CO"], "*CO coverage", False), (["*CO"], "*CO coverage", True), (["CO", "co"], "Co loading", False),
+    (["CO2"], "CO2RR rate", True), (["CO"], "CO2-to-CO conversion", True), (["HCOOH"], "FE of HCOO-", True), (["H2"], "CO2 conversion", False)])
+def test_a_value_is_of_a_species_its_fact_names(names, text, said):
+    assert factplace.about_said(names, text, {}) is said
+
+
+@pytest.mark.parametrize("text, number, step", [
+    ("Fe | phases | 17 wt% | after calcination at 500 °C, 4 h", "500", "calcination"),
+    ("spent A | FeCo | 6 % | crystallite size 24 nm; reached 515 °C", "515", "reaction"),
+    ("Cu | FE | 40 % | at -0.9 V vs RHE", "-0.9", None),
+    ("Cu | crystallite size | 17 nm | calcined at 500 °C; XRD at 25 °C", "25", None)])
+def test_the_setting_of_an_earlier_step_is_told_from_the_measurements_own(text, number, step):
+    assert factplace.earlier_step(text, number) == step
+
+
+def test_a_call_that_failed_is_asked_again_in_halves(short, monkeypatch):
+    monkeypatch.setattr(factgraph, "REVIEWED", 2)
+    asked = []
+
+    def model(messages):
+        said = messages[-1]["content"]
+        asked.append(said)
+        if "# Your task" in said:
+            return RECORDS.replace("CLAIMFACT", "1.1")
+        if "# The facts" in said:
+            if "\n2 " in said and "\n4 " in said:
+                raise RuntimeError("no text")
+            return "\n".join(f"{n} test/t1 {p}" for n, p in ((2, "result_values faradaic_efficiency species/co"), (4, "temperature -")) if f"\n{n} " in said)
+        if "# The items" in said and "\n\n2. " in said:
+            raise RuntimeError("no text")
+        return "none"
+    short.model = short.fixer = short.placer = model
+    out = short.run()
+    assert out["written"] and not out["failed"] and out["reviewed"] == len(short.put) >= 2
+    assert {"assign1a", "assign1b"} <= {c["label"] for c in out["calls"]}
+
+
+def test_a_line_for_several_records_names_each(short):
+    got = short.mend('test/t-{a,b} CatalyticTest @1.2 | name="CO2RR on {Cu-A,Cu-B} at pH 7"; test_kind=activity')
+    assert 'test/t-a CatalyticTest @1.2 | name="CO2RR on Cu-A at pH 7"; test_kind=activity' in got
+    assert 'test/t-b CatalyticTest @1.2 | name="CO2RR on Cu-B at pH 7"; test_kind=activity' in got
+
+
+def test_a_material_is_what_a_value_is_about_whatever_its_id_says(short):
+    n = short.numeric = list(short.ids)
+    k = next(i for i, s in enumerate(n, 1) if short.ids[s]["statement"] == "copper loading")
+    text = ('mat/copper Material @1.2 | name="Cu-1 copper"\nsample/cu-1 CatalystSample @1.2 | name="Cu-1"; sample_kind=electrode\n'
+            'char/x Characterization @1.2 | name="XRF of Cu-1"; technique=XRF\nL CHARACTERIZES char/x sample/cu-1 @1.2')
+    got = short.values(text, [f"{k} char/x result_values loading mat/copper"])
+    assert "USE char/x" in got and "target=mat/copper" in got
