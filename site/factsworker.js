@@ -1,6 +1,7 @@
 // The fact record's worker: SCALE's own recorder (scale.factsteps) in Pyodide, on a PDF that stays in this browser. It
 // has a worker of its own because it needs PyMuPDF (page texts and tables as the command line reads them), which only
-// newer Pyodide releases carry, and is loaded only when facts are made. It asks no model and is given no key: a step
+// newer Pyodide releases carry, and is loaded only when facts are made. PyMuPDF is under the GNU AGPL: index.html names
+// the version this Pyodide carries, its licence and its source (NOTICE); change both together. It asks no model and is given no key: a step
 // returns the calls that are due and the page makes them (facts.js).
 // {id, op: "start", bytes, doi, crossref, version} reads the PDF and returns the first calls; {id, op: "step", answers}
 // takes their answers and returns the next, {ask: [...]}, or {record}.

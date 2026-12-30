@@ -6,3 +6,4 @@
   record says so. `scale.factrecord`'s recorder takes `figures=False`, and `curate.start` takes `ocr="never"`. A table read from the
   picture of its page is read by the proof-reading model when one is given, and is no longer refused because the page's
   text layer sets its numbers otherwise (`10^3` as `103`).
+  This part of the page loads PyMuPDF, which is under the GNU AGPL; the page and `NOTICE` say so and link its source.
