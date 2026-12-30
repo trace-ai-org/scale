@@ -95,18 +95,23 @@ A plan:
  "where": [{"var": "t", "prop": "temperature", "op": "le", "value": 250, "unit": "°C"}],
  "return": ["t.name", "t.temperature", "c.name"], "evidence": true}
 
-- A step follows a link (direction: in | both for the reverse); `to` includes the labels that are it; omit `to` for any \
-label; `edge: [A, B]` is either. `optional: true` keeps rows without the link.
+- A step follows a link (direction: in | both for the reverse); `to` is one label (never a list) and includes the labels that are it; omit `to` for any \
+label, as where the digest shows the edge reaching several (a component is a ChemicalSpecies in one source and a \
+Material in the next); `edge: [A, B]` is either. `optional: true` keeps rows without the link.
 - Ops: eq ne in contains matches lt le gt ge exists missing. Text ignores case except formulas (CO is not Co).
-- Words no property holds: "text": {"query": "...", "vars": ["<var>"], "min_score": 0.2} ranks records by their quotes; \
+- Words no property holds: at the plan's top level (beside "match", not in it) "text": {"query": "...", "vars": ["<var>"], "min_score": 0.2} ranks records by their quotes; \
 prefer a structured filter when the digest lists the property.
 - What is or is not there: {"from": "x", "exists": [steps]} / {"from": "x", "absent": [steps]}. Counts and top k: \
 "group_by": ["x"], "aggregate": [{"fn": "count_distinct", "var": "src", "as": "n"}], "order_by": [{"prop": "n", \
 "desc": true}]. A date: "published_before": "1966-01-01".
 
 Rules:
+- A reaction the question names is a Reaction record: reach it by its link (a claim is ABOUT it, a test is OF_REACTION \
+it) and filter by its name in the digest, not by words of the claim. For what is explained or concluded, take every kind \
+of claim: a filter on claim_kind drops most of them.
 - Use only the labels, edge types and properties the digest lists for this graph; a link only between the labels the \
-digest shows it joins.
+digest shows it joins. Where several links lead from one label towards another (a test to its catalyst, through a \
+sample or directly), follow the one with the largest count: the example's route may be rare in this graph.
 - Keep units and bases apart: a numeric filter states its unit (compared only as spelled; "convert": true converts \
 temperature, absolute pressure and time exactly, nothing else).
 - A plan that compares or ranks values takes "comparison": "scientific" (it keeps units, bases, reference scales and \
@@ -117,6 +122,11 @@ selectivity.
 - Return the properties the answer needs and set "evidence": true.
 - Write no limit and no order_by unless the question asks for the highest, lowest, first or latest: when many rows \
 match, code picks the ones the answer is written from, across the sources and closest to the question.
+- A comparison of catalysts is read within each source: match every test of the reaction whose catalyst holds the \
+component they share (not only those that also hold the other), and return the catalyst's name and composition, the \
+conditions, the outcomes and the source, so that a source's series is whole.
+- Every row is one combination of the records the plan binds, so a step only for context (a source's other tests beside \
+its claims) repeats each record once per match: add only the steps the question needs.
 """
 
 REVISE = """The plan {what}. Diagnostics from `scale graph explain` and the rows each stage kept:
@@ -251,7 +261,28 @@ class _Loaded:
 
     def run(self, plan: dict) -> dict:
         from . import pgraph_query
-        return pgraph_query.run(self.doc, self.spec, plan, self.index() if plan.get("text") else None, self.graph)
+        t = plan.get("text")
+        res = pgraph_query.run(self.doc, self.spec, plan, self.index() if t else None, self.graph)
+        if not isinstance(t, dict) or plan.get("group_by") or plan.get("order_by") or not isinstance(t.get("query"), str):
+            return res
+        # a text query reads quotes, and a graph need not hold any for most of its sources (a closed paper's text is not
+        # in it): the records' own words are searched too. The plan then runs on the records either found, by their ids,
+        # so that its counts, coverage and limitations are those of the rows it returns.
+        match = plan.get("match") if isinstance(plan.get("match"), dict) else {}
+        var = (t.get("vars") or [match.get("as", "self")])
+        if len(var) != 1:                           # records of one variable; several are one query over them together
+            return res
+        rest = {k: v for k, v in plan.items() if k != "text"}
+        wide = pgraph_query.run(self.doc, self.spec, {**rest, "limit": WORDED_ROWS}, None, self.graph).get("rows") or []
+        quoted = {str(_bound((r.get("bound") or {}).get(var[0]))) for r in res.get("rows") or []}
+        ids = sorted(quoted | {str(_bound(r["bound"].get(var[0]))) for r in _worded(self, {**t, "vars": var}, wide, set())})
+        if len(ids) <= len(quoted) or any("#" in i or i not in self.graph.nodes for i in ids):
+            return res
+        ran = {**rest, "where": [*(plan.get("where") or []), {"var": var[0], "prop": "id", "op": "in", "value": ids}]}
+        both = pgraph_query.run(self.doc, self.spec, ran, None, self.graph)
+        return {**both, "plan": plan, "ran_as": ran, **({"search": res["search"]} if res.get("search") else {}),
+                "limitations": [*(both.get("limitations") or []),
+                                "The text query was matched to the records' own words as well as to their quotes."]}
 
 
 # ------------------------------------------------------------------------------------------------- context, in code
@@ -284,6 +315,9 @@ def search_hits(loaded: _Loaded, question: str, k: int = SEARCH_K) -> dict:
     return {"query": question, "search": loaded.route(), "hits": hits}
 
 
+REACTIONS = 15                      # the reactions the digest names
+
+
 def schema_digest(loaded: _Loaded) -> dict:
     """What the graph uses of its schema, from ``scale graph stats``: each label with its count, its properties (with
     how many records fill each, the units in use and an enumeration's values), and the link patterns between labels."""
@@ -309,7 +343,14 @@ def schema_digest(loaded: _Loaded) -> dict:
             props[prop] = d
         labels[label] = {"count": n, "properties": props}
     links = [f"{p['source']} -{p['type']}-> {p['target']} ({p['count']})" for p in st["link_patterns"][:LINK_PATTERNS]]
-    return {"graph_id": st.get("graph_id"), "labels": labels, "links": links}
+    # the reactions by name, most linked first: a question names one, and a plan filters by the name the graph gives it
+    linked: dict[str, int] = {}
+    for e in loaded.doc.get("links") or []:
+        if e.get("type") in ("ABOUT", "OF_REACTION") and (loaded.graph.nodes.get(e["target"]) or {}).get("label") == "Reaction":
+            linked[e["target"]] = linked.get(e["target"], 0) + 1
+    names = [str((loaded.graph.nodes[i].get("props") or {}).get("name") or "")[:120] for i in sorted(linked, key=lambda i: (-linked[i], i))]
+    return {"graph_id": st.get("graph_id"), "labels": labels, "links": links,
+            "reactions": list(dict.fromkeys(x for x in names if x))[:REACTIONS]}
 
 
 def _plan_terms(plan: Any, out: set[str] | None = None) -> set[str]:
@@ -530,6 +571,8 @@ def _digest_text(d: dict) -> str:
         lines.append(f"- {label} ({x['count']}): " + "; ".join(parts))
     lines.append("Links (source -EDGE-> target (count)):")
     lines += [f"- {x}" for x in d["links"]]
+    if d.get("reactions"):
+        lines += ["Reactions by name (the most linked):", *(f"- {x}" for x in d["reactions"])]
     return "\n".join(lines)
 
 
@@ -577,6 +620,41 @@ _ASKS_COMPARISON = re.compile(r"\b(compar(?:e|es|ed|ison)|versus|vs|adding|bette
 SERIES = 12                         # rows a source that varies what a comparison asks about gives before its next counts less
 PROSE_WORDS = 6                     # a returned text of this many words says something: read once, it is known
 SHARE = 0.3                         # each row a source has given makes its next one worth less: 1, 1/1.3, 1/1.6, …
+
+
+WORDED_ROWS = 50000                 # the rows whose records' own words a text query is matched to
+TEXT_SHARE = 0.4                    # of a text query's words, by weight, that a record's own words hold to match it
+TEXT_BEST, TEXT_SOME = 200, 0.12    # and the best rows kept under it, with the least they hold: the query ranks, one rare
+#                                     word of a list (sulfur, arsenic, phosphorus) never rules the others' records out
+
+
+def _worded(loaded: _Loaded, text: dict, rows: list[dict], quoted: set[str]) -> list[dict]:
+    """The rows a text query keeps: those whose quotes matched (``quoted``, by their bound ids) and those with a record
+    of its ``vars`` whose own text, with the names of what it is about, holds at least :data:`TEXT_SHARE` of the query's
+    words, or is among the :data:`TEXT_BEST` best where the rows hold most of its words; a rarer word weighs more, one that no row holds as the average."""
+    from .passages import tokens
+    ask = {_stem(w) for w in tokens(text["query"]) if w not in _STOP and w not in _ASKING and len(w) > 1}
+    held: dict[str, set[str]] = {}
+
+    def words(i: Any) -> set[str]:
+        i = str(_bound(i)).split("#")[0]
+        if i not in held:
+            props = (loaded.graph.nodes.get(i) or {}).get("props") or {}
+            about = [(loaded.graph.nodes.get(e["target"]) or {}).get("props") or {}
+                     for e in (getattr(loaded.graph, "out", {}).get(i) or []) if e["type"] in ("ABOUT", "OF_REACTION")]
+            said = [v for v in props.values() if isinstance(v, str)] + [str(p.get("name") or "") for p in about]
+            held[i] = ask & {_stem(w) for v in said for w in tokens(v)}
+        return held[i]
+    has = []
+    for r in rows:
+        bound = r.get("bound") or {}
+        has.append(set().union(*(words(bound[v]) for v in text.get("vars") or list(bound)[:1] if bound.get(v))))
+    weight = {w: math.log(1 + len(rows) / c) for w in ask if (c := sum(w in h for h in has))}
+    whole = sum(weight.values()) * len(ask) / max(len(weight), 1) or 1.0
+    share = [round(sum(weight[w] for w in sorted(h)) / whole, 6) for h in has]
+    known = 2 * len(weight) > len(ask)              # a query most of whose words no row holds is about something else
+    best = set(sorted((i for i, s in enumerate(share) if known and s >= TEXT_SOME), key=lambda i: (-share[i], i))[:TEXT_BEST])
+    return [r for i, r in enumerate(rows) if share[i] >= TEXT_SHARE or i in best or _dump(r.get("bound")) in quoted]
 
 
 # What a test reports, by the name its source uses: one gives a conversion, the next a yield or a rate for the same thing.
@@ -1014,6 +1092,11 @@ def run_plan(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict
     if new is not None:
         new.setdefault("question", question)
         new.setdefault("evidence", True)
+        if isinstance(new.get("match"), dict) and isinstance(new["match"].get("text"), dict):    # written one level down
+            new.setdefault("text", new["match"].pop("text"))
+        for s in new.get("steps") or [] if isinstance(new.get("steps"), list) else []:
+            if isinstance(s, dict) and isinstance(s.get("to"), list):      # one of several labels: any label, as the engine reads it
+                s.pop("to")
         if not new.get("group_by"):
             new.setdefault("limit", PLAN_LIMIT)
         if attempts and new == plan and state["ran"] is not None:      # the same plan again: its empty result stands
@@ -1036,6 +1119,7 @@ def run_plan(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict
                 state["ran"] = {"status": res.get("status"), "rows": _rows(res), "row_count": res.get("row_count"),
                                 "access": res.get("access"), "records": _returned(res),
                                 "display": display_rows(loaded, res),
+                                **({"ran_as": res["ran_as"]} if res.get("ran_as") else {}),    # a text query's, by ids
                                 "result": {k: v for k, v in compact_result(res, 0).items()
                                            if k not in ("rows", "groups", "shown")}}
     t = _lap(state, "run", t)
@@ -1160,7 +1244,10 @@ def finish(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict:
                    and c.get("plan") in (None, "final") else c) for c in claims]
         claims = [_own_path(loaded, c) for c in claims]
         spec["claims"] = claims
-        rendered = answering.render_answer(loaded.doc, claims, spec["lead"], spec.get("limits"), spec=loaded.spec,
+        ran_as = state["ran"].get("ran_as")        # a count is checked on the plan as it ran
+        checked = [{**c, "plan": ran_as} if ran_as and isinstance(c, dict) and c.get("kind") == "count" and c.get("plan") == plan
+                   else c for c in claims]
+        rendered = answering.render_answer(loaded.doc, checked, spec["lead"], spec.get("limits"), spec=loaded.spec,
                                            search=loaded.search, graph=loaded.graph, evidence_index=loaded.index(),
                                            style="cited", result=state["ran"]["result"],
                                            lead_claims=spec.get("lead_claims"), counts=_counts(state["ran"]))

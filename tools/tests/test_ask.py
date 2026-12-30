@@ -490,3 +490,51 @@ def test_a_test_shows_the_outcomes_the_plan_did_not_return():
     assert rows[0]["values"] == {"t.conversion": {"value": 95}}
     assert rows[1]["values"] == {"t.conversion": None, "t.yield": {"value": 18}}
     assert A.compact_result({"rows": rows})["rows"][1]["values"] == {"t.yield": {"value": 18}}
+
+
+def test_a_plan_written_nearly_right_runs_as_meant(tk):
+    """Search words written inside match are the plan's text query, and a list of labels to reach is any label."""
+    plan = {"match": {"label": "Claim", "as": "c", "text": {"query": "temperature equilibrium", "vars": ["c"]}},
+            "steps": [{"from": "c", "edge": "REPORTED_IN", "to": ["Source", "Material"], "as": "src"}],
+            "return": ["c.statement", "src.title"]}
+    r = A.run_plan(str(GRAPH), A.prepare(str(GRAPH), "What is said of temperature?", toolkit=tk)["state"], _block(plan), toolkit=tk)
+    ran = r["state"]["plan"]
+    assert ran["text"]["query"] == "temperature equilibrium" and "text" not in ran["match"] and "to" not in ran["steps"][0]
+    assert r["state"]["stage"] == "answer"
+
+
+def test_a_text_query_matched_to_the_records_words_counts_what_it_returns(tk):
+    """Its rows, counts and coverage are of one run, so a count of them passes the check; it still says which search ran."""
+    plan = {"match": {"label": "Claim", "as": "c"}, "steps": [], "text": {"query": "temperature equilibrium methanol", "vars": ["c"]},
+            "return": ["c.statement"], "limit": A.PLAN_LIMIT}
+    loaded = A._loaded(A._kit(tk), str(GRAPH))
+    from scale import pgraph_query
+    quotes, res = pgraph_query.run(loaded.doc, loaded.spec, plan, loaded.index(), loaded.graph), loaded.run(plan)
+    n = len(res["rows"])
+    assert n > len(quotes["rows"]) and res["plan"] == plan and res["search"] == quotes["search"]
+    assert {r["bound"]["c"] for r in quotes["rows"]} <= {r["bound"]["c"] for r in res["rows"]}
+    assert res["row_count"] == n and res["returned"] == {"kind": "rows", "matched": n, "returned": n}
+    assert not any("narrows nothing" in x for x in res["limitations"]) and any("own words" in x for x in res["limitations"])
+
+    def counted(n):
+        state = A.run_plan(str(GRAPH), A.prepare(str(GRAPH), "What is said of temperature?", toolkit=tk)["state"], _block(plan), toolkit=tk)["state"]
+        said = {"kind": "count", "value": n, "plan": "final", "var": "c", "says": f"The graph holds {n} such statements."}
+        return A.finish(str(GRAPH), state, _block({"lead": f"There are {n} statements.", "claims": [said], "limits": ""}), toolkit=tk)
+    assert counted(n).get("done") and not counted(n + 1).get("done")
+    grouped = {**plan, "group_by": ["c"], "aggregate": [{"fn": "count", "as": "k"}]}
+    assert "ran_as" not in loaded.run(grouped)
+
+
+def test_a_text_query_reads_the_records_own_words_where_no_quote_is_held():
+    nodes = {f"c{i}": {"id": f"c{i}", "label": "Claim", "props": {"name": f"c{i}", "statement": s}} for i, s in enumerate(
+        ["A higher temperature lowers the equilibrium yield of methanol.", "Copper is poisoned by sulfur.",
+         "The apparatus is described.", "Methanol was made."])}
+    loaded = type("L", (), {"graph": type("G", (), {"nodes": nodes, "links": {}})()})()
+    rows = [{"bound": {"c": c}} for c in nodes]
+    text = {"query": "effect of temperature on methanol equilibrium", "vars": ["c"]}
+    assert [r["bound"]["c"] for r in A._worded(loaded, text, rows, set())] == ["c0", "c3"]
+    assert [r["bound"]["c"] for r in A._worded(loaded, text, rows, {A._dump({"c": "c2"})})] == ["c0", "c2", "c3"]   # its quote
+    listed = {"query": "arsenic phosphorus sulfur poisoned copper", "vars": ["c"]}       # words no record holds rule none out
+    assert [r["bound"]["c"] for r in A._worded(loaded, listed, rows, set())] == ["c1"]
+    assert A._worded(loaded, {"query": "photocatalytic apparatus splitting", "vars": ["c"]}, rows, set()) == []
+    assert A._worded(loaded, {"query": "zeolite cracking", "vars": ["c"]}, rows, set()) == []

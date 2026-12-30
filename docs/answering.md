@@ -114,17 +114,22 @@ and checks:
 
 1. **Context, in code.** An evidence search for the question (the graph's evidence index, hybrid or keyword-only), a
    digest of what the graph uses of its schema (each label with its count and its properties, how many records fill
-   each, the units in use and an enumeration's values; the link patterns between labels, from `scale graph stats`), and
+   each, the units in use and an enumeration's values; the link patterns between labels, from `scale graph stats`; its most
+   linked reactions by name), and
    the worked plans (three at Fast, five at Thorough) whose questions share the most words with the question (the catalysis competency questions,
    and for a graph kept as a folder its `queries/` and `use-cases/`), weighted by how much of what each plan names the
    graph holds. Each is a deterministic function of the graph and the question.
 2. **One plan.** The model writes one query plan, under the rules that matter for plans: a numeric filter states its
    unit, units and bases are kept apart, a plan that compares or ranks values takes `comparison: scientific`, and a
-   question about one result binds it with an `entries` step.
+   question about one result binds it with an `entries` step. A text query on one variable, in a plan that neither groups
+   nor orders, also matches the records' own words (a claim's statement, the names of what it is about), since a graph
+   holds no quotes of a closed paper; the result's limitations say so. Two slips are read as meant: a `text` written inside `match`, and a list of labels in `to`, which becomes any
+   label.
 3. **Run and revise.** SCALE's executor runs the plan (on the toolkit's cached graph). A plan that cannot run or
    returns no rows goes back with `scale graph explain`'s diagnostics and the rows each stage kept, at most
    `max_revisions` times (the depth's: 2 at Fast, 4 at Thorough); the model may send the same plan again when the empty result is the answer to the
-   question as asked. A plan is never weakened by code.
+   question as asked. A plan is never weakened by code, but for that
+   list of labels.
 4. **The answer, from the rows.** The model reads up to 40 rows (or groups) at Fast and 100 at Thorough, with their bound ids, values as reported
    (a text up to 1,000 characters) and evidence, the result's status, counts, stages, records left out, limitations and access, and writes a lead,
    typed claims (value, relation, interpretation, count, own), each with its sentence (`says`), the claims the lead
