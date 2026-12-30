@@ -365,6 +365,15 @@ def test_made_questions_follow_what_several_sources_say_in_names_a_reader_knows(
     assert qs["roles and mechanism"]["names"] == ["Cu"]
     assert sorted(qs["comparison"]["names"][:2]) == ["Co", "Cu"]
     assert not any("No. 1" in q["question"] or "thanol oxidation" in q["question"] for q in qs.values())
+    # "a potential catalyst" says nothing of an electrode potential, and "Carbon" holds no calcium
+    for k in range(4):
+        add(f"p{k}", "Claim", statement="Copper is a potential catalyst for this reaction.")
+        link(f"p{k}", "ABOUT", "rx2"), link(f"p{k}", "REPORTED_IN", f"s{k}")
+    add("carbon", "ChemicalSpecies", name="Carbon")
+    link("cat-cu", "HAS_COMPONENT", "carbon")
+    path.write_text(json.dumps({"nodes": nodes, "links": links}))
+    again = made_questions(node, [path])[0]["qs"]
+    assert not any("conclude about" in q["question"] or "Carbon" in q["question"] for q in again)
     # two components that catalysts hold together, under other names of the one: what adding it does, never one kind against the other
     add("cuo", "ChemicalSpecies", name="copper(II) oxide"), add("cat-both", "Catalyst", name="a mixed oxide " + "of cobalt and copper " * 4)
     link("cat-both", "HAS_COMPONENT", "cuo"), link("cat-both", "HAS_COMPONENT", "cobalt")

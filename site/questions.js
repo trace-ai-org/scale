@@ -59,8 +59,8 @@ const WORDS = {                         // how a property reads in a question, o
   apparent_quantum_yield: ["apparent quantum yield"], quantum_yield: ["quantum yield"], energy_yield: ["energy yield"],
   photocurrent_density: ["photocurrent density"],
 };
-// the word a statement names a condition by, where one word is enough to tell it
-const STATED = { temperature: "temperature", pressure: "pressure", space_velocity: "space velocity", electrode_potential: "potential",
+// the words a statement names a condition by, where they are enough to tell it ("a potential catalyst" names no potential)
+const STATED = { temperature: "temperature", pressure: "pressure", space_velocity: "space velocity", electrode_potential: "electrode potential",
   current_density: "current density", relative_humidity: "humidity", flow_rate: "flow rate" };
 // the names a bundle gives a value the scale-catal document keeps under one property
 const ALIASES = { pressure: ["pressure", "pressure_gauge"], space_velocity: ["space_velocity", "space_velocity_h2", "space_velocity_exit_gas"] };
@@ -116,7 +116,9 @@ function graphOf(doc) {
   return { nodes, byId, targets, links: (id, type) => (out.get(id) || []).filter((e) => e.type === type), catalystOf };
 }
 
-const lower = (s) => (/^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
+// a name's first word in lower case inside a sentence, but not a person's (Fischer-Tropsch, Sabatier)
+const PERSONS = /^([A-Z][a-z]+[-\u2013][A-Z][a-z]|(Boudouard|Deacon|Guerbet|Haber|Heck|Knoevenagel|Sabatier|Sonogashira|Suzuki|Ullmann)\b)/;
+const lower = (s) => (/^[A-Z][a-z]/.test(s) && !PERSONS.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
 const and = (words) => words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`;
 
 // ---- names a reader can follow
@@ -129,7 +131,8 @@ const METALS = { Li: "lithium", Na: "sodium", Mg: "magnesium", Al: "aluminium", 
   Hf: "hafnium", Ta: "tantalum", W: "tungsten", Re: "rhenium", Os: "osmium", Ir: "iridium", Pt: "platinum", Au: "gold", Pb: "lead", Bi: "bismuth" };
 const METAL_NAMES = Object.entries(METALS).map(([s, n]) => [new RegExp(`\\b${n}\\b`, "gi"), s]);
 const symbols = (name) => METAL_NAMES.reduce((s, [re, sym]) => s.replace(re, sym), name);
-const metalsOf = (name) => (symbols(name).match(/[A-Z][a-z]?/g) || []).filter((s) => METALS[s]);
+// a symbol is no part of a word: "Carbon" holds no Ca
+const metalsOf = (name) => (symbols(name).match(/[A-Z][a-z]?(?![a-z])/g) || []).filter((s) => METALS[s]);
 // A label a paper gives its own sample or batch ("Catalyst No. 1 granular powder"), a note in brackets, a list, an
 // adsorbed state or an ion says little outside its paper.
 const plain = (name) => name.length <= 36 && !/\bno\. ?\d|\d{3}|[,;:*+\u2212]|\(class|as named|not (stated|identified)|unspecified|sample|series|batch|\([^)]{6,}\)/i.test(name);

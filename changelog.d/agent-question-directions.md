@@ -5,5 +5,5 @@
   seldom compare), what role a component plays, what harms the catalysts, how two kinds compare (or, of two components
   that many catalysts hold together, what adding the one changes; counted by the papers that tested both themselves), what
   the explanations rest on, and how the catalysts were prepared. Each graph fills them in with its own records, those the
-  most sources speak of (three at least in a graph of ten sources or more, counted by the query that verifies the
-  question). A graph's own `questions.yaml` still comes first.
+  most sources speak of (in a graph of ten sources or more, three, or two that tested both kinds a comparison names),
+  and a question is offered only when its query returns results. A graph's own `questions.yaml` still comes first.
