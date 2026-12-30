@@ -365,6 +365,17 @@ def test_made_questions_follow_what_several_sources_say_in_names_a_reader_knows(
     assert qs["roles and mechanism"]["names"] == ["Cu"]
     assert sorted(qs["comparison"]["names"][:2]) == ["Co", "Cu"]
     assert not any("No. 1" in q["question"] or "thanol oxidation" in q["question"] for q in qs.values())
+    # two components that catalysts hold together, under other names of the one: what adding it does, never one kind against the other
+    add("cuo", "ChemicalSpecies", name="copper(II) oxide"), add("cat-both", "Catalyst", name="a mixed oxide " + "of cobalt and copper " * 4)
+    link("cat-both", "HAS_COMPONENT", "cuo"), link("cat-both", "HAS_COMPONENT", "cobalt")
+    links[:] = [e for e in links if e["target"] != "cat-cu"]
+    for source, rx in (("s1", "rx1"), ("s2", "rx2"), ("s3", "rx2")):
+        for _ in range(2):
+            test_of(source, rx, "cat-both")
+    path.write_text(json.dumps({"nodes": nodes, "links": links}))
+    x = next(q for q in made_questions(node, [path])[0]["qs"] if q["kind"] == "comparison")
+    assert x["question"] == ("How does adding copper(II) oxide to catalysts containing Co change their activity and selectivity for "
+                             "electrochemical CO2 reduction within each study, and how much of it is best?")
 
 
 def test_an_offered_question_takes_the_route_a_typed_one_takes():

@@ -1,7 +1,7 @@
 // Questions to try on a graph, five at most: the graph's own (graphs/<id>/questions.yaml) first, then questions made
 // from the records the graph holds. A made question follows one of a few directions a catalysis reader asks in, the
 // same for every graph (DIRECTIONS): how a condition changes an outcome, what role a component plays, what makes the
-// catalysts fail, how two kinds of catalyst compare, what the explanations rest on, and, in reserve, how the catalysts
+// catalysts fail, how two kinds of catalyst compare or what adding a component changes, what the explanations rest on, and, in reserve, how the catalysts
 // were prepared (a graph too small for these is asked what it tested). Each graph fills a direction in with its own records: the reaction, component or poison that the most
 // sources speak of, never the one with the most records, since one long paper would then set the question. A graph of
 // ten sources or more is asked only what at least three of them speak of; a direction it cannot fill is left out.
@@ -101,14 +101,15 @@ function graphOf(doc) {
   const targets = (id, type, label) => (out.get(id) || []).filter((e) => e.type === type).map((e) => byId.get(e.target))
     .filter((t) => !label || t.label === label);
   // a test's catalyst, named: the Catalyst its sample is a formulation of (via "sample"), else the record it uses
-  // (via "direct"), so that a plan follows the same links
-  const catalystOf = (t) => {
+  // (via "direct"), so that a plan follows the same links; `any` takes one whose name is too long for a question
+  const catalystOf = (t, any = false) => {
+    const named = (n) => any || nameOf(n);
     for (const s of targets(t.id, "USES_CATALYST")) {
-      const c = s.label === "CatalystSample" ? targets(s.id, "HAS_FORMULATION", "Catalyst").find(nameOf) : null;
+      const c = s.label === "CatalystSample" ? targets(s.id, "HAS_FORMULATION", "Catalyst").find(named) : null;
       if (c) return { rec: c, via: "sample" };
-      if (nameOf(s)) return { rec: s, via: "direct" };
+      if (named(s)) return { rec: s, via: "direct" };
     }
-    const e = targets(t.id, "EXAMINES", "Catalyst").find(nameOf);        // some graphs say only which catalyst a test examines
+    const e = targets(t.id, "EXAMINES", "Catalyst").find(named);        // some graphs say only which catalyst a test examines
     if (e) return { rec: e, via: "examines" };
     return null;
   };
@@ -291,32 +292,61 @@ export function makeQuestions(doc) {
         "component.name", "statement", atLeast(x)));
   }
 
-  // Two kinds of catalyst tested for one reaction: the two components the most sources tested, mostly in different catalysts.
+  // Two kinds of catalyst tested for one reaction. Values of different papers seldom compare, so what counts is the
+  // papers that tested both kinds themselves. Of two components that mostly stay in different catalysts, how the kinds
+  // compare; of two that many catalysts hold together ("copper" and "zinc oxide"), what adding the one to the other does.
   function comparison() {
     const found = [];
-    for (const [groups, o] of [ofReaction, together].flatMap((g_) => [...OUTCOMES, ...LAST_OUTCOMES].map((o_) => [g_, o_]))) {
-      const withO = tests.filter((t) => has(t, o));
-      for (const rx of withO.length ? groups(withO) : []) {
-        const cat = new Map(rx.recs.map((t) => [t, g.catalystOf(t)]).filter(([, c]) => c?.rec.label === "Catalyst"));
-        const pairs = [...cat].flatMap(([t, c]) => partsOf(c.rec).map((s) => [partKey(s), nameOf(s), t]));
-        const top = rank(pairs).slice(0, 8);
-        for (let i = 0; i < top.length; i++) for (let j = i + 1; j < top.length; j++) {
-          const [a, b] = [top[i], top[j]], ofA = new Set(a.recs), both = b.recs.filter((t) => ofA.has(t)).length;
-          if (labelOf(a) !== labelOf(b) || within(a.name, b.name) || both * 2 > Math.min(a.recs.length, b.recs.length)) continue;
-          const ways = [...a.recs, ...b.recs].map((t) => cat.get(t).via);
-          const via = ["sample", "examines", "direct"].sort((v, w) => ways.filter((y) => y === w).length - ways.filter((y) => y === v).length)[0];
-          found.push({ ...rx, n: b.n, a, b, o, via, label: labelOf(a) });
-        }
+    for (const groups of [ofReaction, together]) {
+      for (const outcomes of [OUTCOMES, LAST_OUTCOMES]) {
+        if (found.length) continue;
+        const withO = tests.filter((t) => outcomes.some((o) => has(t, o)) || t.props?.results?.length);
+        for (const rx of withO.length ? groups(withO) : []) found.push(...kinds(rx, outcomes));
       }
-      if (found.length) break;             // the first outcome that tells two kinds apart
     }
     const x = use(pick(found));
     if (!x) return compared();
-    const ts = [...new Set([...x.a.recs, ...x.b.recs])], conds = condsOf(ts).filter((c) => c !== x.o && ts.filter((t) => has(t, c)).length * 2 >= ts.length).slice(0, 2);
-    return q(`How do catalysts containing ${x.a.name} compare with those containing ${x.b.name}${x.name ? ` for ${saidOf(x.name)}` : ""}`
-      + `${conds.length ? `, at similar ${and(conds.map((c) => WORDS[c][1]))}` : ", under similar conditions"}?`, "comparison", [x.a.name, x.b.name, ...(x.name ? [x.name] : [])],
-    bySource({ label: "CatalyticTest", as: "test", where: exists([x.o]) }, [...inRx(x), ...componentSteps(x.via, x.label, [x.a.name, x.b.name])],
+    const of = x.name ? ` for ${saidOf(x.name)}` : "", names = [x.a.name, x.b.name, ...(x.name ? [x.name] : [])];
+    if (x.added) {
+      return q(`How does adding ${x.a.name} to catalysts containing ${x.b.name} change their activity and selectivity${of} within each study, and how much of it is best?`,
+        "comparison", names, bySource({ label: "CatalyticTest", as: "test" }, [...inRx(x), ...componentSteps(x.via, x.label, x.a.names),
+          { from: "catalyst", edge: "HAS_COMPONENT", to: x.label, as: "base", ...named(x.b.names) }],
+        x.name ? "reaction.name" : "test.test_kind", "test", Math.min(need, x.studies)));
+    }
+    const conds = condsOf(x.ts).filter((c) => !x.outcomes.includes(c) && x.ts.filter((t) => has(t, c)).length * 2 >= x.ts.length).slice(0, 2);
+    return q(`How do catalysts containing ${x.a.name} compare with those containing ${x.b.name}${of}`
+      + `${conds.length ? `, at similar ${and(conds.map((c) => WORDS[c][1]))}` : ", under similar conditions"}?`, "comparison", names,
+    bySource({ label: "CatalyticTest", as: "test" }, [...inRx(x), ...componentSteps(x.via, x.label, [x.a.name, x.b.name])],
       "component.name", "test", Math.min(atLeast(x.a), atLeast(x.b))), 2);
+  }
+
+  // The pairs of components a reaction's tests tell apart, each with the sources that show it (n): "Cu", "copper" and
+  // "CuO" are one metal here, so that a catalyst of copper oxide and zinc oxide is not taken for one without copper.
+  function kinds(rx, outcomes) {
+    const cat = new Map(rx.recs.map((t) => [t, g.catalystOf(t, true)]).filter(([, c]) => c?.rec.label === "Catalyst"));
+    const metals = new Map([...cat].map(([t, c]) => [t, new Set(g.links(c.rec.id, "HAS_COMPONENT").map((e) => nameOf(g.byId.get(e.target))).flatMap(metalsOf))]));
+    const parts = rank([...cat].flatMap(([t, c]) => partsOf(c.rec).map((s) => [partKey(s), nameOf(s), t])));
+    const out = [], top = parts.slice(0, 8), metal = (x) => { const m = [...new Set(metalsOf(x.name))]; return m.length === 1 ? m[0] : ""; };
+    const holding = (yes, no) => [...metals].filter(([, m]) => m.has(yes) && !m.has(no)).map(([t]) => t);
+    const by = (ts) => new Set(ts.flatMap(sourcesOf));
+    for (let i = 0; i < top.length; i++) for (let j = i + 1; j < top.length; j++) {
+      let [a, b] = [top[i], top[j]];
+      const [ma, mb] = [metal(a), metal(b)];
+      if (labelOf(a) !== labelOf(b) || within(a.name, b.name) || !ma || !mb || ma === mb) continue;
+      let [onlyA, onlyB] = [holding(ma, mb), holding(mb, ma)];
+      const both = [...metals].filter(([, m]) => m.has(ma) && m.has(mb)).map(([t]) => t);
+      const added = both.length * 2 > Math.min(onlyA.length, onlyB.length);
+      if (added && onlyA.length > onlyB.length) [a, b, onlyA, onlyB] = [b, a, onlyB, onlyA];       // the base is the one tested alone
+      const [x, y] = added ? [by(both), by(onlyB)] : [by(onlyA), by(onlyB)], n = [...x].filter((id) => y.has(id)).length;
+      if (n < (need > 1 ? 2 : 1) || (!added && (a.n < need || b.n < need))) continue;
+      // the names a plan matches a metal's records by; a plan matches one kind of record
+      const names = (m, z) => [...new Set([...z.names, ...parts.filter((p) => labelOf(p) === labelOf(z) && metal(p) === m).flatMap((p) => p.names)])].slice(0, 20);
+      const ts = added ? [...both, ...onlyB] : [...onlyA, ...onlyB], ways = ts.map((t) => cat.get(t).via);
+      const via = ["sample", "examines", "direct"].sort((v, w) => ways.filter((w_) => w_ === w).length - ways.filter((w_) => w_ === v).length)[0];
+      out.push({ ...rx, n, studies: x.size, added, ts, outcomes, via, label: labelOf(a), a: added ? { ...a, names: names(metal(a), a) } : a,
+        b: added ? { ...b, names: names(metal(b), b) } : b });
+    }
+    return out;
   }
 
   // Where the tests do not tell two kinds apart: the comparisons the sources themselves state, of a reaction or at all.
