@@ -1,7 +1,6 @@
 """The fact record (tools/factrecord.py): what code accounts for, with a scripted model in place of a real one."""
 
 import json
-import threading
 
 import pytest
 
@@ -365,7 +364,7 @@ def test_the_second_look_sees_the_image_and_the_notes(tmp_path, monkeypatch):
     from scale import factrecord as fr
     asked, r = [], fr.Recorder.__new__(fr.Recorder)
     r.folder, r.work, r.workers, r.measure, r.calls, r.failed, r.pictures, r.looks = tmp_path, tmp_path, 1, True, [], [], [], 2
-    r.guard, r.turns = threading.Lock(), {}
+    r.guard, r.turns = fr.threading.Lock(), {}
     (tmp_path / "work/figures/raster").mkdir(parents=True)
     monkeypatch.setattr(fr, "read_tables", lambda *a: None)
     monkeypatch.setattr(fr.rasterfigure, "jobs", lambda *a: None)
