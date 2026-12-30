@@ -75,8 +75,11 @@ first sentence or claim is written. Claims check what was found; they never stan
    source and locator are evidence of that record (of that entry, for a result entry) and a quoted phrase is in that
    item; a quote withheld for copyright is unverifiable, not failed. A record that a result returned only in a plan or
    an exclusion supports nothing. Given the answer's text (`--answer`), it also lists every number and cited record the
-   text states that no claim backs (`coverage`: years, pages, tables, figures, examples and patent numbers aside); each
-   is claimed, labelled as the writer's own computation (`own: {text, note}`, never checked), or dropped. It lists too
+   text states that no claim backs (`coverage`: years, pages, tables, figures, examples and patent numbers aside). A
+   number is backed by a value, a count, an own computation, a condition or the catalyst composition recorded for the
+   result a claim names (never another outcome of that test: its conversion is claimed as one), or the statement of a claim or hypothesis that an interpretation names; the interpretation's own sentence is held to that statement, not to another one's.
+   A value with decimals may be told rounded to a whole number (15.2 as 15). Each
+   listed one is claimed, labelled as the writer's own computation (`own: {text, note}`, never checked), or dropped. It lists too
    every sentence that says what the graph or its records do not hold ("the graph records only the year", "these links
    carry no outcome", "no test records the comparison", "none of the 83 values qualify"): each needs a claim whose
    `says` quotes it (an absence with its retrieval, a value whose status says it), or the wording "not found by these
@@ -123,7 +126,7 @@ and checks:
    `max_revisions` times (the depth's: 2 at Fast, 4 at Thorough); the model may send the same plan again when the empty result is the answer to the
    question as asked. A plan is never weakened by code.
 4. **The answer, from the rows.** The model reads the first 30 rows (or groups) with their bound ids, values as reported
-   and evidence, the result's status, counts, stages, records left out, limitations and access, and writes a lead,
+   (a text up to 1,000 characters) and evidence, the result's status, counts, stages, records left out, limitations and access, and writes a lead,
    typed claims (value, relation, interpretation, count, own), each with its sentence (`says`), the claims the lead
    rests on (`lead_claims`) and limits. `render_answer` checks them as `scale graph render-answer` does and writes them
    in the cited form (below); a failed check goes back once with its failures. An answer whose check still fails says

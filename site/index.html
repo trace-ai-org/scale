@@ -242,7 +242,12 @@
       <summary>Make a paper's facts only (trial)</summary>
       <p>What the text and tables of one PDF state, as short facts in other words, for you to search and download. The PDF
         stays in this browser. Its text, and a picture of a table's page when needed, go to <span id="facts-who"></span>, and its DOI to Crossref. Figures, scanned pages and supporting files are not read yet, so the facts do not replace the paper.
-        SCALE collects facts, not papers: when they are made, you may send them to the maintainers, and only then does SCALE receive them.</p>
+        SCALE collects facts, not papers, and it receives the finished facts only if you press a button that says it sends them.</p>
+      <p class="gx-subtle">To read the PDF, this part loads <a href="https://github.com/pymupdf/PyMuPDF/tree/1.26.3" target="_blank" rel="noopener">PyMuPDF 1.26.3</a>
+        (with <a href="https://github.com/ArtifexSoftware/mupdf" target="_blank" rel="noopener">MuPDF</a>, by Artifex Software) as
+        <a href="https://github.com/pyodide/pyodide-recipes" target="_blank" rel="noopener">Pyodide</a> distributes it. It is free software under the
+        <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPL, version 3</a>, without any warranty, and so is this part of the
+        page as it runs with it. SCALE's own code, <a href="https://github.com/trace-ai-org/scale" target="_blank" rel="noopener">all of it here</a>, stays under the MIT licence.</p>
       <p><label>The PDF <input type="file" id="facts-pdf" accept=".pdf,application/pdf"></label></p>
       <label class="gx-check"><input type="checkbox" id="facts-attest"> I have lawful access to this PDF (for example through my library)</label>
       <p><button type="button" class="gx-btn gx-btn-tiny gx-btn-primary" id="facts-start" disabled>Make facts</button></p>

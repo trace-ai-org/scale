@@ -338,3 +338,22 @@ def test_the_command_refuses_deep(capsys):
     from scale.cli import main
     assert main(["--repo", str(REPO), "ask", str(GRAPH), "Which catalysts were tested?", "--depth", "deep"]) == 2
     assert "query-graph skill" in capsys.readouterr().err
+
+
+def test_the_writer_reads_a_statement_whole_and_a_quote_cut():
+    said, quote = "raising the temperature " * 30, "x" * 900
+    row = A.compact_result({"rows": [{"bound": {"c": "c1"}, "values": {"c.statement": said, "c.notes": "y" * 5000},
+                                      "evidence": [{"record": "c1", "quote": quote}]}]})["rows"][0]
+    assert row["values"]["c.statement"] == said and len(row["values"]["c.notes"]) == A.VALUE_CHARS
+    assert len(row["evidence"][0]["quote"]) == A.TEXT_CHARS
+
+
+def test_a_value_claim_may_name_its_path_as_the_rows_do():
+    loaded = type("L", (), {"graph": type("G", (), {"nodes": {"t": {"props": {"yield": {"value": 3}}}}})()})()
+    claim = {"kind": "value", "record": "t", "path": "test.yield", "value": {"value": 3, "note": "read from a plot", "qualifier": "approximate"}}
+    assert A._own_path(loaded, claim) == {"kind": "value", "record": "t", "path": "yield", "value": {"value": 3}}
+    assert A._own_path(loaded, {**claim, "path": "test.other"})["path"] == "test.other"
+    loaded.graph.nodes["t"]["props"]["fe"] = [{"value": 34, "unit": "%"}, {"value": 60, "unit": "%"}]        # a list of values
+    for value in ({"value": 60, "unit": "%"}, [{"value": 60, "unit": "%"}]):
+        assert A._own_path(loaded, {**claim, "path": "test.fe", "value": value})["path"] == "fe.1"
+    assert A._own_path(loaded, {**claim, "path": "test.fe", "value": {"value": 61}})["path"] == "fe"           # none reported so

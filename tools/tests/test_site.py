@@ -197,16 +197,21 @@ def run_plans(doc_path, qs, tmp_path):
     return [kit.call("query", {"path": "g.json", "plan": q["plan"], "view": "summary"}) for q in qs]
 
 
+DIRECTIONS = {"condition effects", "roles and mechanism", "failure and stability", "comparison", "strength of evidence", "preparation",
+              "conditions and outcomes"}
+
+
 def offered(doc, qs, results, where):
-    """Each made question names records of this graph as the graph names them, and its plan runs; the questions the
-    page offers are those whose plan returns rows (verifyQuestions), returned here."""
+    """Each made question follows one of the directions, the records it names are this graph's, as the graph names them,
+    and its plan runs; the questions the page can offer are those whose plan returns the groups it needs
+    (verifyQuestions, which stops at five), returned here."""
     names = {n["props"].get("name") for n in doc["nodes"]}
     out = []
     for q, r in zip(qs, results, strict=True):
-        assert q["made"] and q["question"].endswith("?") and q["names"] and "records" not in q, (where, q)
+        assert q["made"] and q["question"].endswith("?") and q["kind"] in DIRECTIONS and "records" not in q, (where, q)
         assert all(n.lower() in q["question"].lower() and n in names for n in q["names"]), (where, q)   # named from its records
         assert not r.get("error") and r.get("status"), (where, q["question"], r.get("error"))           # a plan that runs
-        if r["status"] == "answered" and r["returned"]["matched"] > 0:
+        if r["status"] == "answered" and r["returned"]["matched"] >= q["least"]:
             out.append(q)
     return out
 
@@ -252,7 +257,7 @@ def test_every_graph_offers_its_own_questions_first_then_made_ones_its_plans_ver
                   "const verified = await verifyQuestions(d, async () => answers[i++]);\n"
                   "console.log(JSON.stringify([questionsFor(e, verified), questionsFor(e, verified), verified.map((q) => q.question)]));")
         qs, again, verified = run_node(node, script, 120)
-        assert verified == [q["question"] for q in verified_here if q is not made["qs"][0]]   # none without rows
+        assert verified == [q["question"] for q in verified_here if q is not made["qs"][0]][:5]   # none without rows
         assert qs == again and 1 <= len(qs) <= 5, (e["id"], qs)                # the same each time, five at most
         assert len({q["question"] for q in qs}) == len(qs) and all(q["question"].endswith("?") for q in qs)
         own = [q["question"] for q in e.get("questions") or []][:5]
@@ -261,10 +266,10 @@ def test_every_graph_offers_its_own_questions_first_then_made_ones_its_plans_ver
 
 
 def test_made_questions_are_each_graphs_own_and_verified_by_their_plans(tmp_path):
-    """Questions are made from what each graph holds: its reaction, the driving force of its tests and the properties
-    they carry values for, and each one's plan returns rows on that graph. An electrochemical graph is asked about
-    potentials and Faradaic efficiencies, never about temperatures and pressures it does not record; a thermal graph
-    about what its tests state; a graph whose tests carry no values gets no question about them."""
+    """The same directions, each graph's own records: an electrochemical graph is asked how the potential changes the
+    Faradaic efficiency and how its two metals compare, never about temperatures and pressures it does not record; a
+    thermal graph about what its tests state; a graph whose tests carry no values gets no question about them, and a
+    question whose records rest on a retracted source is made but not offered."""
     node = node_or_skip()
     methanol = tmp_path / "methanol.json"
     methanol.write_text(json.dumps(gp.build_folder(REPO / "graphs/methanol-synthesis-pre1966")))
@@ -273,35 +278,113 @@ def test_made_questions_are_each_graphs_own_and_verified_by_their_plans(tmp_path
         for k in ("electrode_potential", "current_density", "faradaic_efficiency"):
             n["props"].pop(k, None)
     (tmp_path / "bare.json").write_text(json.dumps(bare))
-    paths = [methanol, ELECTRO, tmp_path / "bare.json", *public_example_documents()]
+    # the lifecycle example with only the test of its retracted source left
+    gone = json.loads((REPO / "domain/examples/scale-catal/source-lifecycle/retracted-source.json").read_text())
+    kept = "ex:exmpl/lifecycle-example/test/zno"
+    gone["nodes"] = [n for n in gone["nodes"] if n["id"] != kept]
+    gone["links"] = [e for e in gone["links"] if kept not in (e["source"], e["target"])]
+    (tmp_path / "gone.json").write_text(json.dumps(gone))
+    paths = [methanol, ELECTRO, tmp_path / "bare.json", tmp_path / "gone.json", *public_example_documents()]
     got = dict(zip(paths, made_questions(node, paths)))
     asked = {}
     for p, made in got.items():
         assert made["qs"] == made["again"], p                          # the same graph, the same questions
         asked[p] = [q["question"] for q in offered(json.loads(p.read_text()), made["qs"], run_plans(p, made["qs"], tmp_path), p.name)]
-    # a question made from records whose plan finds no row is not offered: the ZnCr2O4 test rests on a retracted source
-    retracted = next(p for p in paths if p.name == "retracted-source.json")
-    zncr = "What conversions did ZnCr2O4 give for CO + 2 H2 -> CH3OH, and at what temperatures?"
-    assert zncr in [q["question"] for q in got[retracted]["qs"]] and zncr not in asked[retracted]
+    tested = "Which catalysts were tested for the reaction CO + 2 H2 -> CH3OH, under what conditions and with what results?"
+    assert tested in [q["question"] for q in got[tmp_path / "gone.json"]["qs"]] and tested not in asked[tmp_path / "gone.json"]
     # each graph its own: the methanol graph, the electro fixture and the thermal example share no question
     trio = [methanol, ELECTRO, REPO / "domain/examples/scale-catal/example.json"]
     assert all(asked[p] for p in trio)
     for a, b in ((0, 1), (1, 2), (0, 2)):
         assert not set(asked[trio[a]]) & set(asked[trio[b]])
-    # the electrochemical graph: its reaction, catalyst and electrolyte by name, its potentials and Faradaic
-    # efficiencies, and no temperature or pressure (its tests record none)
+    # one source: nothing is asked about sources agreeing
     electro = asked[ELECTRO]
-    assert electro[0] == ("Which catalysts were tested for CO2 reduction to CO (electrochemical tests), at what electrode "
-                          "potentials and current densities, and with what Faradaic efficiencies?")
-    assert any("Ag nanoparticles" in q for q in electro) and any("0.1 M KHCO3" in q for q in electro)
+    assert electro[0] == "How does electrode potential change the Faradaic efficiency in CO2 reduction to CO?"
+    assert ("How do catalysts containing Ag compare with those containing Au for CO2 reduction to CO, at similar electrode "
+            "potentials and current densities?") in electro
     assert not any(re.search(r"temperature|pressure", q, re.I) for q in electro)
     plan = got[ELECTRO]["qs"][0]["plan"]          # the plan that verified it asks for the values the question names
-    assert {f["prop"] for f in plan["match"]["where"]} == {"electrode_potential", "current_density", "faradaic_efficiency"}
-    # the thermal graph is asked about the conditions its tests state, never about Faradaic efficiencies
-    assert any(re.search(r"temperatures|pressures", q) for q in asked[methanol])
-    assert not any("Faradaic" in q for q in asked[methanol])
+    assert {f["prop"] for f in plan["match"]["where"]} == {"electrode_potential", "faradaic_efficiency"}
+    # the methanol graph fills in every direction, each question resting on three sources or more
+    pairs = {q["kind"]: q for q in got[methanol]["qs"]}
+    assert set(pairs) == DIRECTIONS - {"conditions and outcomes"} and all(q["plan"]["having"][0]["value"] == 3 for q in pairs.values())
+    assert any(re.search(r"temperature|pressure", q) for q in asked[methanol]) and not any("Faradaic" in q for q in asked[methanol])
+    # a condition's effect is asked of what the sources conclude, where several state it
+    assert pairs["condition effects"]["question"] == ("What do the sources conclude about the effect of temperature on methanol "
+                                                      "synthesis from carbon monoxide, and where do they disagree?")
+    assert pairs["condition effects"]["plan"]["match"]["label"] == "Claim"
     # tests with no values: no question about them
-    assert not any("tested" in q or " give " in q for q in asked[tmp_path / "bare.json"])
+    assert not any(q["kind"] in ("condition effects", "comparison") for q in got[tmp_path / "bare.json"]["qs"])
+
+
+def test_made_questions_follow_what_several_sources_say_in_names_a_reader_knows(tmp_path):
+    """In a graph of ten sources or more a question is about what three of them speak of, not what one long paper
+    repeats; a reaction's names count as one reaction; a paper's own sample label is never asked about; carbon monoxide
+    (CO) is not cobalt (Co)."""
+    node = node_or_skip()
+    nodes, links = [], []
+
+    def add(i, label, **props):
+        nodes.append({"id": i, "label": label, "props": {"name": i, **props}})
+
+    def link(a, t, b):
+        links.append({"source": a, "type": t, "target": b})
+    for k in range(12):
+        add(f"s{k}", "Source")
+    add("rx1", "Reaction", name="CO2 reduction reaction (CO2RR)")
+    add("rx2", "Reaction", name="Electrochemical CO2 reduction")
+    add("rx3", "Reaction", name="Ethanol oxidation")
+    for i, name in (("co", "CO"), ("cobalt", "Co"), ("cu", "Cu"), ("label", "Catalyst No. 1 zinc powder")):
+        add(i, "ChemicalSpecies", name=name)
+        add(f"cat-{i}", "Catalyst")
+        if i != "co":
+            link(f"cat-{i}", "HAS_COMPONENT", i)
+    n = 0
+
+    def test_of(source, rx, cat):
+        nonlocal n
+        n += 1
+        add(f"t{n}", "CatalyticTest", test_kind="activity", driving_forces=["electro"],
+            electrode_potential={"status": "present", "value": -n / 10, "unit": "V"}, faradaic_efficiency={"status": "present", "value": n, "unit": "%"})
+        link(f"t{n}", "OF_REACTION", rx), link(f"t{n}", "USES_CATALYST", cat), link(f"t{n}", "REPORTED_IN", source)
+    for _ in range(30):                                        # one paper, thirty tests of a reaction and a labelled sample
+        test_of("s0", "rx3", "cat-label")
+    for source, rx in (("s1", "rx1"), ("s2", "rx2"), ("s3", "rx2")):
+        for _ in range(2):                                     # each catalyst at two potentials: a trend within the paper
+            test_of(source, rx, "cat-cu"), test_of(source, rx, "cat-cobalt")
+    for k, about in enumerate(["co"] * 5 + ["cu"] * 3 + ["label"] * 4):
+        add(f"c{k}", "Claim", claim_kind="mechanism")
+        link(f"c{k}", "ABOUT", about), link(f"c{k}", "REPORTED_IN", f"s{k}")
+    path = tmp_path / "several.json"
+    path.write_text(json.dumps({"nodes": nodes, "links": links}))
+    qs = {q["kind"]: q for q in made_questions(node, [path])[0]["qs"]}
+    effect = qs["condition effects"]
+    assert effect["question"] == ("How does electrode potential change the Faradaic efficiency in electrochemical "
+                                  "CO2 reduction within each study, and do the studies agree on the trend?")
+    assert effect["plan"]["steps"][0]["where"] == [{"prop": "name", "op": "in", "value": ["Electrochemical CO2 reduction", "CO2 reduction reaction (CO2RR)"]}]
+    assert qs["roles and mechanism"]["names"] == ["Cu"]
+    assert sorted(qs["comparison"]["names"][:2]) == ["Co", "Cu"]
+    assert not any("No. 1" in q["question"] or "thanol oxidation" in q["question"] for q in qs.values())
+    # "a potential catalyst" says nothing of an electrode potential, and "Carbon" holds no calcium
+    for k in range(4):
+        add(f"p{k}", "Claim", statement="Copper is a potential catalyst for this reaction.")
+        link(f"p{k}", "ABOUT", "rx2"), link(f"p{k}", "REPORTED_IN", f"s{k}")
+    add("carbon", "ChemicalSpecies", name="Carbon")
+    link("cat-cu", "HAS_COMPONENT", "carbon")
+    path.write_text(json.dumps({"nodes": nodes, "links": links}))
+    again = made_questions(node, [path])[0]["qs"]
+    assert not any("conclude about" in q["question"] or "Carbon" in q["question"] for q in again)
+    # two components that catalysts hold together, under other names of the one: what adding it does, never one kind against the other
+    add("cuo", "ChemicalSpecies", name="copper(II) oxide"), add("cat-both", "Catalyst", name="a mixed oxide " + "of cobalt and copper " * 4)
+    link("cat-both", "HAS_COMPONENT", "cuo"), link("cat-both", "HAS_COMPONENT", "cobalt")
+    links[:] = [e for e in links if e["target"] != "cat-cu"]
+    for source, rx in (("s1", "rx1"), ("s2", "rx2"), ("s3", "rx2")):
+        for _ in range(2):
+            test_of(source, rx, "cat-both")
+    path.write_text(json.dumps({"nodes": nodes, "links": links}))
+    x = next(q for q in made_questions(node, [path])[0]["qs"] if q["kind"] == "comparison")
+    assert x["question"] == ("How does adding copper(II) oxide to catalysts containing Co change their activity and selectivity for "
+                             "electrochemical CO2 reduction within each study, and how much of it is best?")
 
 
 def test_an_offered_question_takes_the_route_a_typed_one_takes():

@@ -3920,7 +3920,7 @@ function showExamples() {
   if (!qs.length || $("search-input").value.trim() || box.dataset.closed) { box.hidden = true; return; }
   box.innerHTML = `<div class="gx-examples-head">Try a question this graph answers</div>` + qs.map((q, i) =>
     `<button type="button" class="gx-example" role="option" data-i="${i}">${esc(q.question)}${q.kind ? `<span class="gx-example-kind">${esc(q.kind)}</span>` : ""}</button>`).join("")
-    + `<div class="gx-examples-note">Best for what the sources report: conditions and outcomes, preparations, what failed and why. A question that chains reasoning across many sources works better asked in parts.</div>`;
+    + `<div class="gx-examples-note">Answered from what the sources of this graph report. For a fuller answer, narrow a question to one catalyst, condition or reaction, or ask it in parts.</div>`;
   box.querySelectorAll(".gx-example").forEach((b) => (b.onclick = () => {           // a click, Enter or Space asks it
     $("search-input").value = qs[Number(b.dataset.i)].question;
     box.hidden = true;

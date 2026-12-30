@@ -282,3 +282,13 @@ def test_a_refused_picture_is_an_unread_table_and_an_account_error_stops(status,
 console.log(await factCall("openai", {{ role: "look" }}).then((a) => !!a.error, () => false));"""
     run = subprocess.run([node, "--input-type=module", "-e", script], capture_output=True, text=True, timeout=60)
     assert run.returncode == 0 and run.stdout.strip() == json.dumps(unread), run.stderr
+
+
+def test_the_page_names_the_licence_and_the_source_of_the_pdf_reader_it_loads():
+    site = FACTS_JS.parent
+    page, notice = (site / "index.html").read_text(encoding="utf-8"), (site.parent / "NOTICE").read_text(encoding="utf-8")
+    assert '"pymupdf"' in (site / "factsworker.js").read_text(encoding="utf-8")
+    part = page[page.index('id="facts-row"'):page.index('id="facts-start"')]
+    for said in ("GNU AGPL", "https://github.com/pymupdf/PyMuPDF/tree/", "https://github.com/ArtifexSoftware/mupdf", "github.com/trace-ai-org/scale"):
+        assert said in part
+    assert "PyMuPDF" in notice and "GNU AGPL" in notice
