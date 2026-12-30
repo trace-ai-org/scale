@@ -115,21 +115,32 @@ class Homes:
         self.nodes, self.short, self.edges = nodes, short, edges
         self.links = list(links)
         self.things = {rid: bare(n["props"].get("name", "")) for rid, n in nodes.items() if n["label"] in THINGS}
+        self.spelled: dict[tuple, str] = {}              # {name: as the source spells it}
         self.of = {}                                     # {name: [the records of that name]}
         for rid, w in self.things.items():
             if w and not set(w) <= GENERIC:
                 self.of.setdefault(w, []).append(rid)
+        for w, ids in self.of.items():                   # CO is not Co: the gas goes where a material has the same letters
+            solid = [i for i in ids if nodes[i]["label"] != "ChemicalSpecies"]
+            if solid and any(set(re.findall(r"[A-Za-z]+", _name(nodes[i]))).isdisjoint(t for k in solid for t in re.findall(r"[A-Za-z]+", _name(nodes[k]))) for i in ids if i not in solid):
+                self.of[w] = solid
         self.samples = {w for w, ids in self.of.items() if any(nodes[i]["label"] in TESTED for i in ids)}
         for x in listed:
             name, _, what = x.partition("|")
             w = bare(name)
             if w and not set(w) <= GENERIC and SAMPLE_WORDS.search(what.split("|")[0]) and not NO_SAMPLE.search(what.split("|")[0]) and re.search(r"[A-Z0-9]", name):
                 self.samples.add(w)
+                ids = self.of.get(w, [])                 # the metal Co is listed, the gas CO has the record
+                if ids and all(nodes[i]["label"] == "ChemicalSpecies" for i in ids) and any(_clash(t, name) for i in ids for t in re.findall(r"[A-Za-z]+", _name(nodes[i]))):
+                    same = [i for i, v in self.things.items() if nodes[i]["label"] != "ChemicalSpecies" and set(w) == set(v) - GENERIC - {"metallic", "metal"}]
+                    self.of.pop(w)
+                    self.spelled.setdefault(w, name.strip(" `"))
+                    if same:
+                        self.of[w] = same
         told = [set(w) for w in self.samples]            # the words that tell the samples apart
         self.telling = {x for w in told for x in w if sum(x in o for o in told) < len(told)} - GENERIC
         self.made: dict[tuple, str] = {}
         self.kept: dict[str, tuple] = {}                 # {label: its required words}, set by the caller
-        self.spelled: dict[tuple, str] = {}              # {name: as the source spells it}
         self.beside: set[tuple] = set()                  # reference materials measured beside the samples
         self.lines: list[str] = []
         self.moved = 0
@@ -415,7 +426,13 @@ class Homes:
 
     def _thing(self, rid: str, fact: dict) -> str | None:
         name, said = self.things.get(rid) or (), " ".join((fact["subject"], fact["statement"], fact["context"] or ""))
-        here = named_in(fact["subject"], set(self.of))
+        core = set(name) - GENERIC - {"metallic", "metal"}
+        if core and core <= set(words(said)) and re.search(r"\d\D{0,12}\b(?:vs|versus)\b\.?\s*\d", str(fact.get("value") or "")):
+            return rid                                   # "217 vs 162", "Co vs Fe": the line says which is whose
+        here = [x for x in named_in(fact["subject"], set(self.of)) if not all(      # the gas CO is not what "Co" names
+            _clash(t, fact["subject"]) for i in self.of[x] for t in re.findall(r"[A-Za-z]+", _name(self.nodes[i])))]
+        if core and core <= set(words(fact["subject"])):
+            return rid
         if not here or name in here or any(self._same(name, x) for x in here):
             sure = set(name) - GENERIC
             return rid if not sure or sure & set(words(said)) or here else None
@@ -615,7 +632,8 @@ def printed_beside(text: str, number: str, names: set[tuple]) -> tuple | None:
 def at_quantity(statement: str) -> str | None:
     """The quantity whose value a statement gives when it ends with it: "highest mineralization at RH" -> RH."""
     m = re.search(r"\b(?:at|at an?|near|around) ([A-Za-z][\w/ -]{0,30})$", statement.strip())
-    return m.group(1).strip() if m and len(m.group(1).split()) <= 3 else None
+    return m.group(1).strip() if m and len(m.group(1).split()) <= 3 and not re.fullmatch(
+        r"(?:the )?(?:very )?(?:end|start|beginning|onset|first|last|both|all|each|same|top|bottom|left|right|middle|cent(?:er|re))(?: \w+){0,2}", m.group(1).strip(), re.I) else None
 
 
 def a_condition(text: str, number: str) -> bool:
@@ -627,6 +645,8 @@ def a_condition(text: str, number: str) -> bool:
 def relative(key: str, fact: dict) -> str | None:
     """The name of a change in per cent filed under the quantity that changed ("CO2 conversion increase vs unfilled")."""
     if not key or CHANGE.search(key.replace("_", " ")) or str(fact.get("unit") or "").strip() != "%":
+        return None
+    if re.search(r"\d\s*%?\s*(?:to|→|->)\s*\d", str(fact.get("value") or "")):      # "14.5 to 5.1 %" says the levels, not the change
         return None
     m = CHANGE.search(fact["statement"]) or re.search(CHANGE.pattern + r"(?=\s*(?:vs|versus|over|relative|compared))", fact["context"] or "", re.I)
     return f"{key}_{m.group(0).lower().rstrip('s')}" if m else None

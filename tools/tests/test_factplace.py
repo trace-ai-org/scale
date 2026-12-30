@@ -362,3 +362,23 @@ def test_the_usual_pretreatment_names_no_other_sample(subject):
 def test_a_name_with_two_edges_is_of_both():
     h = runs({"char/x": ("Cu and Zn K-edge XANES of CuZn", "CuZn"), "char/y": ("Cu K-edge EXAFS of CuZn", "CuZn")}, ["CuZn"])
     assert h.home(P + "char/x", fact("CuZn", "white line", "Cu K-edge")) == P + "char/x"
+
+
+def test_a_value_of_cobalt_never_goes_to_carbon_monoxide():
+    gas = {"species/co": {"label": "ChemicalSpecies", "props": {"name": "CO"}}, "species/h2": {"label": "ChemicalSpecies", "props": {"name": "H2"}}}
+    metal = {"material/co": {"label": "Material", "props": {"name": "metallic Co"}}}
+    listed = ["Co | catalyst, metallic cobalt"]
+    h = Homes({**gas, **metal}, [], listed, lambda i: i, {})
+    assert h.of[("co",)] == ["material/co"] and h.of[("h2",)] == ["species/h2"]
+    assert ("co",) not in Homes(gas, [], listed, lambda i: i, {}).of                    # no record of the metal: not the gas's
+    fe = {"material/fe": {"label": "Material", "props": {"name": "metallic Fe"}}}
+    h = Homes({**gas, **metal, **fe}, [], [], lambda i: i, {})
+    f = {"subject": "Co", "statement": "mass magnetization", "value": "217 vs 162", "context": "Co vs Fe"}
+    assert h.home("material/co", f) == "material/co" and h.home("material/fe", f) == "material/fe"
+    assert h.home("species/co", {**f, "value": "3", "subject": "CO", "context": ""}) == "species/co"
+    assert Homes(gas, [], ["CO | catalyst"], lambda i: i, {}).of[("co",)] == ["species/co"]
+
+
+def test_levels_are_no_change():
+    f = {"statement": "FE decreases with contact angle", "value": "14.5 to 5.1", "unit": "%", "context": ""}
+    assert relative("faradaic_efficiency", f) is None and relative("faradaic_efficiency", {**f, "value": "12"}) == "faradaic_efficiency_decrease"

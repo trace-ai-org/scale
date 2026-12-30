@@ -166,6 +166,7 @@ def _num(value: str) -> tuple[str, bool]:
     v = re.sub(r"^(?:about|around|approximately|ca\.?|~ ) ?(?=\d)", "~", v, flags=re.I)
     v = re.sub(r"^between (\S+) and (?=[-+]?\d)", r"\1 to ", v, flags=re.I)
     v = re.sub(r"(\d(?:\.\d+)?) ?[×x] ?10\^?\{?([-+]?\d+)\}?", r"\1e\2", v)
+    v = re.sub(r"(?<![\d.])10\^\{?([-+]?\d+)\}?", r"1e\1", v)
     n = r"[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?"
     m = re.fullmatch(rf"({n}) ?(?:–|—|-|to|\.\.) ?(?:~|about |ca\.? )?({n})", v)
     if m:
@@ -176,9 +177,14 @@ def _num(value: str) -> tuple[str, bool]:
     return v, False
 
 
+def as_range(text: str) -> str:
+    """A text with the minus sign between two numbers ("18−20 nm") as a dash; the one of a power ("10−3") stays."""
+    return re.sub(r"(?<=\d)−(?=\d)", lambda m: "−" if re.search(r"(?<![\d.])10$", text[:m.start()]) else "–", text)
+
+
 def several(value) -> list[tuple[int, int]]:
     """Where a value prints its numbers: more than one for "CH4 (47%), C2H4 (13%)", one for a range or a tolerance."""
-    text, out = str(value or "").replace("..", "– "), []
+    text, out = as_range(str(value or "")).replace("..", "– "), []
     for a, z, xs in numbers(text):
         if not xs:
             continue
@@ -187,6 +193,18 @@ def several(value) -> list[tuple[int, int]]:
         else:
             out.append((a, z))
     return out
+
+
+def of_scale_bar(f: dict, said: str | None) -> bool:
+    """Whether the number a line gives is the length of a scale bar, not another one of an image that has a scale bar."""
+    n = re.search(r"\d[\d.]*", str(said or f["value"] or ""))
+    text = " ; ".join(plain(f[k]) for k in ("subject", "statement", "value", "context"))
+    if not n or not re.search(r"\b(?:scale bar|intensity scale)\b", text, re.I):
+        return False
+    n = rf"(?<![\d.]){re.escape(n.group())}(?![\d]|\.\d)"
+    label = re.fullmatch(r"(?!.*\bwith\b)(?:[\w-]+ ){0,4}scale bar(?: \w+){0,2}", str(f["statement"] or "").strip(), re.I)
+    return bool(label and (said is None or prints(f["value"], said.split()[0]))
+                or re.search(rf"\b(?:scale bar|intensity scale)s?\b[^\d;,]{{0,14}}{n}|{n}\s?[a-zµ.]{{1,4}}\s(?:scale bar|intensity scale)\b", text, re.I))
 
 
 def beside(value: str, names: list[str]) -> str | None:
@@ -269,10 +287,10 @@ def _exponent(text: str, m: re.Match) -> bool:
 
 
 def prints(text, number: str) -> list[re.Match]:
-    """Where a text prints a number, as a whole one: 5 is not in "43.5"."""
+    """Where a text prints a number, as a whole one: 5 is not in "43.5", and 7 not in "Cu-7C"."""
     n = re.escape(plain(number).lstrip("<>=~ "))
     return [m for m in re.finditer(rf"(?<![\d.])(?<!\d,){n}(?!\d|\.\d|,\d{{3}}(?!\d))", plain(text))
-            if not _exponent(plain(text), m)] if n else []
+            if not _exponent(plain(text), m) and not re.search(r"[A-Z][a-z]?-$", plain(text)[:m.start()] + "|" * (not re.match(r"[A-Z]", plain(text)[m.end():])))] if n else []
 
 
 def unit_after(text: str, m: re.Match, real) -> tuple[str | None, list[str]]:
@@ -300,7 +318,10 @@ def unit_after(text: str, m: re.Match, real) -> tuple[str | None, list[str]]:
 def own_unit(f: dict, number: str, said: str | None, real) -> str | None:
     """As ``_own_unit`` says, with 10³ read as 10^3, not 103, and the fact's own unit given back as the fact writes it."""
     raised = lambda t: re.sub(r"(?<![\d.])10(?=[⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹])", "10^", t) if isinstance(t, str) else t  # noqa: E731
-    got = _own_unit({**f, **{k: raised(f.get(k)) for k in ("value", "context", "statement", "subject", "unit")}}, number, raised(said), real)
+    got = _own_unit({**f, **{k: raised(f.get(k)) for k in ("value", "context", "statement", "subject", "unit")}}, raised(number), raised(said), real)
+    before = [t[:m.start()] for k in ("value", "context", "statement") for t in [plain(raised(f.get(k)))] for m in prints(t, raised(number))]
+    if got and "$" not in got and before and all(re.search(r"\$\s?$", x) for x in before):
+        got = f"$ {got}"                                 # "$0.12 kWh-1": the sign stands before the number
     return f["unit"] if got and got == raised(f["unit"]) else got
 
 
@@ -311,6 +332,12 @@ def _own_unit(f: dict, number: str, said: str | None, real) -> str | None:
     said = re.sub(r"\s+", " ", plain(said)).strip() or None
     said = None if said in ("1", "-") or re.match(r"[~<>=≈]*\s*[-+]?(?!10(?:\^|[-+]\d))[\d.]", said or "") else said      # another number is no unit
     units = f["unit"]
+    each, parts = (re.split(r"\s+/\s+", str(f[k] or "").strip()) for k in ("unit", "value"))
+    at = [k for k, x in enumerate(parts) if prints(x, number)]
+    if len(each) == len(parts) > 1 and len(at) == 1:     # "4 / 8" in "cm-1 / -": each number has its own
+        mine = each[at[0]].strip()
+        if not real(units) or any(unit_after(plain(f[k]), m, real)[0] == plain(mine) for k in ("context", "statement") for m in prints(f[k], number)):
+            return None if mine in ("-", "–", "—", "1") else mine
     texts = [plain(f[k]) for k in ("value", "context", "statement", "subject")]
     whole = " ; ".join([*texts, plain(units)])
     references = set(re.findall(r"\b(?:vs\.?|versus)\s+(\S+?)(?=[\s,;()]|$)", whole))
@@ -586,6 +613,11 @@ class Short(Run):
             elif s.startswith("CLAIM") and ids:
                 s = " ".join((ids.get(t) or ids.get(slug(t), t)) if k > 2 else t for k, t in enumerate(s.split()))
             head, bar, rest = s.partition("|")
+            group = re.match(r"([a-z]+)/([^\s{}]*)\{([^{}]+)\}(\S*)", head)
+            if group and re.search(r'\bname="\{\s*(?:\.\.\.|…)\s*\}"', rest):     # the form copied, not filled in: the names the ids give
+                gas = {"ar": "Ar", "he": "He", "ne": "Ne", "kr": "Kr", "xe": "Xe"}
+                said_ = [(gas.get(x, x.upper()) if group[1] == "species" and re.fullmatch(r"[a-z\d]{1,8}", group[2] + x + group[4]) else group[2] + x + group[4]) for x in map(str.strip, group[3].split(","))]
+                rest = re.sub(r'\bname="\{\s*(?:\.\.\.|…)\s*\}"', lambda _: 'name="{' + ",".join(said_) + '}"', rest)
             if re.search(r'"\s*,\s*[a-z_]+=', rest):       # properties parted by commas
                 rest = re.sub(r'(?<=["\w\]])\s*,\s*(?=[a-z_]+\s*=)', "; ", rest)
             if head.count("@") > 1:                      # several citations: the facts among them, in one
@@ -1098,7 +1130,7 @@ class Short(Run):
                     continue                             # what a figure looks like is no value of the work
                 if re.search(r"\berror bars?$", (f["subject"] or "").strip(), re.I) or re.search(r"^(?:[\w-]+ )?error bars?\b|\((?![^()]*\b(?:with|no|without|excluding|including)\b)[^()]*\berror bars?\)$", f["statement"] or "", re.I):
                     key, prop = "error_bar", "result_values" if "result_values" in declared else prop
-                if re.search(r"\bscale bar\b", f"{f['subject']} {f['statement']}", re.I):
+                if of_scale_bar(f, said):
                     key, prop = "scale_bar", "conditions" if "conditions" in declared else prop
                 if f["cited"] and rid in own_work:       # another work's value on a record of this one
                     continue
@@ -1108,10 +1140,14 @@ class Short(Run):
                         continue
                 if said:
                     said = said.split(" = ")[0]
-                    m = re.match(r"((?:~|>=|<=|>|<)?\s*[-−+]?\d[\d.,]*(?:[ \u2009\u202f]\d{3}(?!\d)[\d.]*)*(?:e[-+]?\d+|\s*[×x]\s*10(?:\^?\{?[-−+]?\d+\}?|[⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+))?(?:\s*(?:±|\.\.|–|-|to)\s*[-−+]?\d[\d.,]*)?)\s*(.*)$", said)
+                    m = re.match(r"((?:~|>=|<=|>|<)?\s*[-−+]?\d[\d.,]*(?:[ \u2009\u202f]\d{3}(?!\d)[\d.]*)*(?:e[-+]?\d+|\s*[×x]\s*10(?:\^?\{?[-−+]?\d+\}?|[⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)|(?<=10)(?:\^\{?[-−+]?\d+\}?|[⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+))?(?:\s*(?:±|\.\.|–|-|to)\s*[-−+]?\d[\d.,]*)?)\s*(.*)$", said)
                     if not m or not re.search(rf"(?<![\d.]){re.escape(re.findall(r'[0-9][0-9.,]*', m.group(1))[0].rstrip('.,'))}(?!\d)",
                                               f"{f['subject']} {f['statement']} {f['value']} {f['unit']} {f['context']}"):
                         self.unprinted.append(raw.strip()[:120])
+                        continue
+                    first_ = re.findall(r"\d[\d.,]*", m.group(1))[0].rstrip(".,")
+                    if not any(prints(f[k], first_) for k in ("subject", "statement", "value", "unit", "context")) and re.search(rf"[A-Z][a-z]?[-−]{re.escape(first_)}[A-Z]", self.line_of(one)):
+                        self.unprinted.append(raw.strip()[:120])   # the 7 of "Cu-7C"
                         continue
                     num_said = m.group(1).strip()
                     if ":" not in said and re.search(rf"(?<![\d.])(?:\d+:{re.escape(num_said)}|{re.escape(num_said)}:\d)(?!\d)",
@@ -1130,11 +1166,16 @@ class Short(Run):
                         num_said = {"≤": "<=", "≥": ">=", "≈": "~"}.get(sign.group(1), sign.group(1)) + num_said
                     num_said = bounded(f, num_said) + num_said      # "below 10" neither
                     for a, z in several(f["value"]):     # one end of a range is not the value
-                        part = str(f["value"])[a:z].strip()
+                        part = as_range(str(f["value"]))[a:z].strip()
                         if part != num_said and part.startswith(num_said) and re.match(r"\s*(?:\.\.|–|—|-|to|±)\s*(?:about |~|≈)?\d", part[len(num_said):]):
                             num_said = part
                         elif part != num_said and re.search(rf"\d\s*(?:\.\.|–|—|-|to)\s*(?:about |~|≈)?{re.escape(num_said)}$", part):
                             num_said = part
+                    if re.fullmatch(r"\d[\d.]*", num_said) and sum(len(prints(f[k], num_said)) for k in ("value", "statement", "context")) == 1:
+                        for text_ in (f["statement"], f["context"]):      # "at 500–600 °C"
+                            part = next((as_range(str(text_))[a:z].strip() for a, z in several(text_) if prints(str(text_)[a:z], num_said)), "")
+                            if re.fullmatch(r"\d[\d.]*\s*(?:\.\.|–|—|to)\s*\d[\d.]*", part):
+                                num_said = part
                     unit_ = own_unit(f, m.group(1).strip(), m.group(2).strip().strip("`") or None, real)
                     if unit_ == "":                   # which of the cell's units is this number's, nothing says
                         self.unprinted.append(raw.strip()[:120])
@@ -1200,7 +1241,7 @@ class Short(Run):
                     printed_as = key_of(at_quantity(whole["statement"])) or None
                     if printed_as and kind_of != "map" and "conditions" in declared_:
                         prop_, kind_of = "conditions", "map"
-                if main and not printed_as:
+                if main and not printed_as and len(several(whole["value"])) < 2:      # several numbers are levels, not one change
                     changed_ = relative((key if kind_of == "map" or prop_ == "result_values" else prop_) or key_of(whole["statement"]), dict(whole, unit=f["unit"]))
                     if changed_:
                         printed_as = changed_
@@ -1220,7 +1261,8 @@ class Short(Run):
                     prop_, kind_of = "conditions", "map"     # what the sample went through before is not how it was measured
                 key = printed_as or named(key, f["unit"], whole["statement"], f"{whole['subject']} {whole['statement']} {whole['context']}", main) or "value"
                 # what the fact says it of, on every value: a record can be wider than one sample, and `time_4` says nothing
-                told = "; ".join(x for x in (whole["subject"], whole["statement"], whole["context"]) if x)
+                all_ = f"{whole['value'] or ''} {whole['unit'] or ''}".strip() if said and len(several(whole["value"])) > 1 else ""
+                told = "; ".join(x for x in (whole["subject"], f"{whole['statement'] or ''} = {all_}" if all_ else whole["statement"], whole["context"]) if x)
                 fields.append('note="' + told.replace('"', "'").replace("|", "/")[:NOTE] + '"')
                 if kind_of == "value":
                     used[rid_, prop_] = 1

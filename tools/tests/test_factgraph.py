@@ -624,3 +624,48 @@ def test_only_an_error_bar_is_one():
     for text, is_one in (("error bar: half-length", 1), ("FE error bars", 1), ("half-length (FE error bar)", 1), ("half-length (error bars)", 1), ("half-length (C2H4 FE error bar)", 1), ("FE (size of the error bar)", 1),
                          ("mean rate (with error bars)", 0), ("rate (no error bar)", 0), ("rate without error bars", 0)):
         assert bool(re.search(rule, text, re.I)) == bool(is_one), text
+
+
+@pytest.mark.parametrize("value, unit, context, line, want", [
+    ("18−20", "nm", "", "2 test/t1 result_values size = 18 nm", ((18, 20), "nm")), ("≤2", "%", "at 500−600 °C", "2 test/t1 conditions temperature = 500 °C", ((500, 600), "°C")),
+    ("138 mA cm⁻² from 10⁻⁷ to about 10⁻³ $ mg⁻¹", None, "", "2 test/t1 conditions catalyst_cost = 10⁻³ $ mg⁻¹", (0.001, None)),
+    ("4 / 8", "cm-1 / -", "", "2 test/t1 conditions spectral_resolution = 4", (4, "cm-1")), ("100 / 5 × 5", "µL / mm2", "100 µL of 1 M KOH", "2 test/t1 conditions volume = 100", (100, "µL")),
+    ("0.24", "V / µm", "", "2 test/t1 result_values ratio = 0.24", (0.24, "V / µm"))])
+def test_a_range_a_power_and_a_pair_of_units_are_taken_whole(tmp_path, value, unit, context, line, want):
+    got, s = placed(tmp_path, [fact("result", "Cu-1", "a result", value, unit, context)], line)
+    v, u, _ = got["t1"][0]
+    assert len(got["t1"]) == 1 and v == want[0] and want[1] in (None, u), (got, s.unprinted)
+
+
+def test_a_price_keeps_its_currency():
+    f = fact("condition", "", "all calculations assumed CE = $0.12 kWh-1")
+    assert factgraph.own_unit(f, "0.12", "kWh-1", lambda u: u in ("kWh-1", "$ kWh-1")) == "$ kWh-1"
+    assert factgraph.own_unit(fact("condition", "", "x", "0.12", "$ kWh-1"), "0.12", "$ kWh-1", lambda u: "kWh" in u) == "$ kWh-1"
+    assert factgraph.own_unit(fact("result", "", "x", "23.8-53.7", "%"), "23.8-53.7", None, lambda u: u == "%") == "%"
+    assert factgraph.own_unit(fact("result", "Cu-7C", "x", "26.5", "%"), "7", "C", lambda u: True) != "$ C"
+    assert not factgraph.prints("Cu-7C and Cu-12C", "7") and factgraph.prints("Cu-7 and 7 C", "7") and factgraph.prints("pH-7 cell", "7")
+
+
+def test_a_number_of_a_list_says_what_the_list_is(short):
+    short.numeric = list(short.ids)
+    f = short.ids[short.numeric[1]]
+    f.update(statement="faradaic efficiency increases, then falls", value="56, 62, 78", unit="%", context="at contact angles 43, 95, 110°")
+    got = short.values(BASE, ["2 test/t1 result_values faradaic_efficiency = 62 %"])
+    line = next(x for x in got.splitlines() if x.startswith("."))
+    assert "= 56, 62, 78 %" in line and "at contact angles 43, 95, 110" in line and "increase]" not in line and "variable=var/faradaic-efficiency" in line
+
+
+@pytest.mark.parametrize("statement, value, said, want", [
+    ("scale bar", "5", None, True), ("HRTEM scale bar and layer", "10", None, True), ("SEM image, scale bar 20 µm", "20", None, True), ("20 µm scale bar", None, "20 µm", True),
+    ("simulation with a white scale bar", "CA:156", "156 °", False), ("z-axis decay distance", "1.16", None, False), ("scale bar", "5", "0.1", False)])
+def test_only_the_length_of_a_scale_bar_is_one(statement, value, said, want):
+    assert factgraph.of_scale_bar(fact("result", "Cu", statement, value, context="0.1 M KOH; scale bar 10 nm" if "white" in statement else ""), said) is want
+
+
+def test_a_group_named_with_the_forms_own_dots_gets_the_names_its_ids_give(short):
+    got = short.tidy('species/{co2,ch4,ar} ChemicalSpecies @1.2 | name="{...}"\ncatalyst/{cu-1,cu-2} CatalystBatch @1.2 | name="{…}"')
+    assert 'name="{CO2,CH4,Ar}"' in got and 'name="{cu-1,cu-2}"' in got
+
+
+def test_the_end_of_a_curve_is_no_quantity():
+    assert factgraph.at_quantity("stays constant then ticks up at end") is None and factgraph.at_quantity("highest mineralization at RH") == "RH"
