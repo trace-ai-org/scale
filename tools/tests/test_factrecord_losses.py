@@ -421,3 +421,35 @@ def test_a_run_without_a_reader_keeps_what_was_seen_and_what_failed(folder):  # 
 def test_what_is_missing_keeps_its_sign_and_its_number(folder):  # noqa: F811
     m = Scripted(facts=FACTS, check="MISSING 1.3 | -0.8 V as the bias\nMISSING 1.3, 3.5 nm particles")
     assert fr.Recorder(folder, m).run()["not_captured"]["reported_missing"] == ["1.3: -0.8 V as the bias", "1.3: 3.5 nm particles"]
+
+
+def test_a_call_a_busy_service_refused_is_made_again_and_the_record_is_whole(folder, monkeypatch):
+    slept, left = [], {"facts": 2}
+    monkeypatch.setattr(fr.time, "sleep", slept.append)
+
+    class Busy(Scripted):
+        def __call__(self, messages):
+            if "Write the facts of sentences" in messages[-1]["content"] and left["facts"]:
+                left["facts"] -= 1
+                raise RuntimeError("https://x: HTTP 429: b'busy'")
+            return super().__call__(messages)
+    rec = fr.Recorder(folder, Busy(facts=FACTS), gap_parts=0).run()
+    assert rec["complete"] and rec["facts"] and slept == [60, 120]
+
+
+def test_a_service_that_stays_closed_is_waited_for_once_and_another_error_not_at_all(folder, monkeypatch):
+    slept = []
+    monkeypatch.setattr(fr.time, "sleep", slept.append)
+
+    def says(code):
+        def model(messages):
+            raise RuntimeError(f"https://x: HTTP {code}: b'no'")
+        return model
+    r = fr.Recorder(folder, says(429))
+    for _ in range(3):
+        with pytest.raises(RuntimeError, match="429"):
+            r.patient(r.model, [])
+    assert slept == [60, 120, 300]
+    with pytest.raises(RuntimeError, match="400"):
+        fr.Recorder(folder, says(400)).patient(says(400), [])
+    assert slept == [60, 120, 300]

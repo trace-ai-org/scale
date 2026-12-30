@@ -1042,6 +1042,9 @@ def layout_facts(answer: str, inv: dict) -> tuple[list[dict], list[str]]:
 
 
 # ------------------------------------------------------------------------------------------------ the run
+BUSY = re.compile(r"\(HTTP (?:429|503|529)\)")
+
+
 def failure(e: Exception) -> str:
     """What a record may say of a failed call: its kind, never its text, which can hold a key or the source's words."""
     code = getattr(e, "status_code", None) or next(iter(re.findall(r"HTTP (\d{3})", str(e))), None)
@@ -1067,6 +1070,7 @@ class Recorder:
             p.replace(self.answers / p.name)
         self.calls: list[dict] = []
         self.failed: list[str] = []
+        self.turn = threading.Lock()                     # calls a busy service refused wait here and go one at a time
         self.pictures, self.parts = [], []
         self.images = images
         self.kept = figurestore.keep(self.folder)        # the original pictures, and the map put right by them
@@ -1093,12 +1097,36 @@ class Recorder:
         d.mkdir(parents=True, exist_ok=True)
         return d
 
+    closed = False
+    waits = (60, 120, 300)                               # seconds before each further try of a refused call
+
+    def patient(self, model: Model, messages: list[dict]) -> str:
+        """A model's answer; a call the service was too busy for (HTTP 429, 503, 529) is tried again after a wait, one such call
+        at a time, so that a busy hour does not leave a record incomplete."""
+        try:
+            return model(messages)
+        except Exception as e:
+            if not BUSY.search(failure(e)):
+                raise
+            last = e
+        with self.turn:
+            for wait in () if self.closed else self.waits:
+                time.sleep(wait)
+                try:
+                    return model(messages)
+                except Exception as e:
+                    if not BUSY.search(failure(e)):
+                        raise
+                    last = e
+            self.closed = True                           # refused to the last: the calls behind it do not wait as long again
+        raise last
+
     def ask(self, label: str, task: str, model: Model | None = None, system: str | None = None) -> str:
         m, t = model or self.model, time.time()
         messages = [{"role": "system", "content": system or self.source}, {"role": "user", "content": task}]
         for again in (True, False):
             try:
-                answer = m(messages)
+                answer = self.patient(m, messages)
                 break
             except Exception as e:                       # an empty answer is asked for once more; one failed call never costs the rest
                 answer = getattr(e, "partial", "")
@@ -1201,7 +1229,7 @@ class Recorder:
         def look(messages, by: Model | None = None):
             by, t = by or reader, time.time()
             try:
-                return by(messages)
+                return self.patient(by, messages)
             except Exception as e:                       # an unread panel is listed as unread, not a failed run
                 self.failed.append(f"figure: {failure(e)}")
                 return ""
