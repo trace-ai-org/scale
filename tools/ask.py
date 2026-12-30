@@ -69,7 +69,8 @@ WIDE_COMMON = 0.05                  # a question's word in more passages than th
 ROWS_SENT = 30                      # rows (or groups) shown to the answer writer
 ROWS_SHOWN = 100                    # rows (or groups) in the answer's "Data" table
 EVIDENCE_PER_ROW = 3
-TEXT_CHARS = 300                    # a quote or a long text value shown to a model, cut here
+TEXT_CHARS = 300                    # a quote shown to a model, cut here
+VALUE_CHARS = 1000                  # a returned text value (a claim's statement) shown to a model: whole in nearly every case
 LABEL_PROPS = 24                    # properties listed per label in the digest
 LINK_PATTERNS = 80                  # link patterns listed in the digest
 
@@ -125,7 +126,7 @@ Every fact comes from the rows given; never add a value, a record, a reason or a
 with one JSON object in a ```json block:
 
 {"lead": "one to three prose sentences of your own that answer the question from the rows",
- "lead_claims": [<the indexes of the claims the lead rests on>],
+ "lead_claims": [<the indexes of the claims the lead rests on, the first claim being 0>],
  "claims": [ ...typed claims, each checked by code against the graph... ],
  "limits": "one or two sentences: what the result does not cover, from its status, coverage and limitations"}
 
@@ -135,7 +136,7 @@ claims named in lead_claims. Never write citation numbers, brackets, source ids 
 the limits.
 
 Claims, each with "says": one or two prose sentences for its bullet:
-- {"kind": "value", "record": "<an id from a row's bound>", "path": "<the property, e.g. temperature>", "value": \
+- {"kind": "value", "record": "<an id from a row's bound>", "path": "<the property without its variable, e.g. temperature>", "value": \
 {<the row's value object, its value/lower/upper/unit/status/as_reported/basis copied exactly>}, "cite": "auto", \
 "says": "..."}. For a bound result entry, record is the "<record>#<entry>" the row gives.
 - {"kind": "relation", "from": "<id>", "edge": "<EDGE>", "to": "<id>", "cite": "auto", "says": "..."}: a link one of \
@@ -146,14 +147,18 @@ statement, in your words, framed as theirs>"}: what the authors read their resul
 - {"kind": "count", "value": N, "plan": "final", "var": "<a variable of the plan>", "says": "..."}: distinct records \
 of a variable in the plan's rows (only when the limit did not cut them).
 - {"kind": "own", "text": "...", "note": "how it was computed"}: your own computation, shown apart and labelled as yours.
+A result is one value claim: its says names the catalyst with its composition and the conditions (temperature, pressure), \
+which need no claims of their own. Write at most 16 claims, those that carry the answer, each says readable by itself.
 Claims that make one point share a "point" number (one bullet: their sentences joined, their citations together).
 
 Writing: plain prose sentences, no tables or headings. Give values as reported, with their units as written (the \
 as_reported text), keeping units and bases apart. Frame what a source states or concludes as the source's ("the 1927 \
 patent says ...", "the authors propose ..."), never as a finding of yours or of SCALE; say when a record is a report \
-of earlier work. Every number in the lead or limits is a value of a claim (or write it in words). Never write that the \
+of earlier work. Every number in the lead or limits is one a claim holds: a value, a condition or composition of the \
+result it names, a count, or a number of the statement an interpretation names. A number in an interpretation's says is one of its own statement, written in digits \
+as there. A text that ends in "…" was cut: use what it says before the cut and never complete it. Never write that the \
 graph lacks something: a part of the question the rows do not answer goes in limits as "not found by these routes". \
-Code adds the result's counts to the Limits line and the reminder that an absence is an absence in this graph, not in \
+Code adds the result's counts to the Limits line, so write none, and the reminder that an absence is an absence in this graph, not in \
 the literature. Your own extrapolation, if any, is an own claim."""
 
 REPAIR = """The code check of your answer failed:
@@ -524,10 +529,10 @@ def _bound(b: Any) -> Any:
 
 def _value(v: Any) -> Any:
     if isinstance(v, dict):
-        return {k: _cut(x) for k, x in v.items() if k not in ("evidence_ids", "evidence")}
+        return {k: _cut(x, VALUE_CHARS) for k, x in v.items() if k not in ("evidence_ids", "evidence")}
     if isinstance(v, list):
         return [_value(x) for x in v[:10]]
-    return _cut(v)
+    return _cut(v, VALUE_CHARS)
 
 
 def compact_result(res: dict, rows: int = ROWS_SENT) -> dict:
@@ -876,6 +881,34 @@ def run_plan(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict
     return {"state": state, "messages": state["answer_conv"]}
 
 
+def _own_path(loaded: _Loaded, c: Any) -> Any:
+    """A value claim as a row gives it, read as meant: its path without the plan's variable ("test.conversion"), its value without
+    the fields that are not the value (a curator's note, a qualifier)."""
+    from .answering import IDENTITY_FIELDS, VALUE_FIELDS
+    if isinstance(c, dict) and isinstance(c.get("value"), list) and len(c["value"]) == 1:
+        c = {**c, "value": c["value"][0]}
+    if isinstance(c, dict) and c.get("kind") == "value" and isinstance(c.get("value"), dict):    # copied whole from a row:
+        c = {**c, "value": {k: v for k, v in c["value"].items() if k in VALUE_FIELDS or k in IDENTITY_FIELDS}}
+    if isinstance(c, dict) and c.get("kind") == "value" and isinstance(c.get("path"), str) and "." in c["path"]:
+        props = (loaded.graph.nodes.get(str(c.get("record")).split("#")[0]) or {}).get("props") or {}
+        first, rest = c["path"].split(".", 1)
+        if first not in props and rest.split(".")[0].split("[")[0] in props:
+            c = {**c, "path": rest}
+    if isinstance(c, dict) and c.get("kind") == "value" and isinstance(c.get("value"), dict):    # one entry of a list, unnamed
+        had = ((loaded.graph.nodes.get(str(c.get("record")).split("#")[0]) or {}).get("props") or {}).get(c.get("path"))
+        if isinstance(had, list):
+            same = [i for i, x in enumerate(had) if isinstance(x, dict) and all(x.get(k) == v for k, v in c["value"].items())]
+            if len(same) == 1:
+                c = {**c, "path": f"{c['path']}.{same[0]}"}
+    return c
+
+
+def _counts(ran: dict) -> set[float]:
+    """The numbers of the result itself, that an answer's Limits may state: its rows, its sources and those shown."""
+    found = [v for d in (ran.get("picked") or {}, ran.get("result") or {}, ran) for v in d.values()]
+    return {float(v) for v in found if isinstance(v, (int, float)) and not isinstance(v, bool)}
+
+
 def finish(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict:
     """Step 3, code only: render the answer's typed claims in the model's ``reply`` and check them against the graph.
     Returns ``done`` with the result, or, once, the repair prompt listing the check's failures."""
@@ -895,11 +928,12 @@ def finish(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict:
             raise ScaleError("the answer is {lead, claims (a non-empty list), limits}")
         claims = [({**c, "plan": plan} if isinstance(c, dict) and c.get("kind") == "count"
                    and c.get("plan") in (None, "final") else c) for c in claims]
+        claims = [_own_path(loaded, c) for c in claims]
         spec["claims"] = claims
         rendered = answering.render_answer(loaded.doc, claims, spec["lead"], spec.get("limits"), spec=loaded.spec,
                                            search=loaded.search, graph=loaded.graph, evidence_index=loaded.index(),
                                            style="cited", result=state["ran"]["result"],
-                                           lead_claims=spec.get("lead_claims"))
+                                           lead_claims=spec.get("lead_claims"), counts=_counts(state["ran"]))
         check = rendered.get("check")
         if not (check and check.get("passes")):
             failures = [f"claim {f['index']} ({f['kind']}): {'; '.join(f.get('reasons') or [])}"

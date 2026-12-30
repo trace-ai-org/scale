@@ -1,4 +1,4 @@
-# The mailbox for private copies of papers
+# The mailbox for facts and private copies of papers
 
 Curating a paper again, when SCALE's schema or a model improves, needs the paper. catal-commons is public and holds only
 what was derived from it, and the graph explorer keeps no paper. With this mailbox set up, **Contribute** shows a
@@ -20,6 +20,18 @@ open port and no campus password is involved.
   asks GitHub who it is and neither stores nor logs it.
 - **What is kept**: the PDF, its page text, DOI, title, year, authors, journal, licence, digests, the login, and the
   words agreed to with the time.
+
+## Facts instead of the paper
+
+`POST /facts` takes a fact record (`tools/factrecord.py`: what a source states, in short facts of the record's own words) and
+the few pictures it lists as kept, each a one-page PDF. The paper does not come with it.
+
+- **Any licence for the record**, which is written in words of its own and stays as private as a paper here; **the pictures only where a paper would be taken**: they
+  are the publisher's, so without an open licence, and with `ACCEPT` at `open`, they are left out and the answer says how many.
+- **Checked twice.** The mailbox compares each picture with the digest in the record; the computer that collects it does so
+  again and keeps no picture of more than one page, so that a paper cannot come in under a picture's name.
+- **A mailbox deployed earlier** does not know `/facts`; `GET /` says `facts: true` when it does. Deploy it again
+  (`npx wrangler deploy`) before a page sends any.
 
 ## Setting it up (done by a person)
 
@@ -47,5 +59,19 @@ cd service && python -m scaleweb.mailbox --watch 300
 
 [`scaleweb/mailbox.py`](../scaleweb/mailbox.py) files each paper in the archive that `--recurate` reads
 ([`scaleweb/archive.py`](../scaleweb/archive.py)) and lists them in `index.csv` (DOI, title, year, authors, journal,
-folder), to match them to an index of the literature. `--forget FOLDER --by LOGIN` deletes a copy whose contributor asks.
+folder, and whether the paper or its facts are kept), to match them to an index of the literature. `--forget FOLDER --by LOGIN` deletes a copy whose contributor asks.
 A second copy elsewhere (a cluster's project folder) is a copy of that folder, `rsync -a`.
+
+### Turning kept papers into facts
+
+```bash
+scale source start --pdf ~/scale-papers/KEY/paper.pdf --doi DOI --out PAPER_FOLDER
+scale source map PAPER_FOLDER
+python -m scale.factrecord run PAPER_FOLDER --model MODEL --figure-model VISION_MODEL
+python -m scaleweb.mailbox --facts KEY --from PAPER_FOLDER                    # keep the record beside the paper
+python -m scaleweb.mailbox --facts KEY --from PAPER_FOLDER --drop-paper       # and delete the paper: this cannot be undone
+```
+
+The paper is deleted only when the record was made from this very PDF, is marked complete, has every picture it lists, and
+was made with the supporting information when the kept text has any. "Complete" says that no step failed, not that nothing
+was missed: read `not_captured` in the record first. A backup of the folder keeps its own copy of the paper.
