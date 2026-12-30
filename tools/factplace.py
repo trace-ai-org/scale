@@ -28,7 +28,19 @@ NO_SAMPLE = re.compile(r"product|reference|hydrogen electrode|potential|efficien
 UNLIKE = set("efficiency rate density current energy potential value number ratio total average content amount size area time "
              "share fraction temperature loading selectivity yield conversion concentration volume mass result".split())
 NUMBERED = re.compile(r"\b(model|entry|run|experiment|step|stage|site|cell|sample|catalyst|system|case|scenario)s? (?:no\.? ?|#)?(\d{1,3})(?![\d.])", re.I)
-TREATED = re.compile(r"(?<![\w-])(?!un|non-|as-)[\w-]*(?:treated|modified|coated|functionali[sz]ed|capped|decorated)\b", re.I)
+TREATED = re.compile(r"(?<![\w-])(?!un|non-|as-|pre|surface|heat|thermal|nafion|ionomer|(?:H2|O2|Ar|N2|CO2|air|He|NH3|steam)-(?:pre)?treated)[\w-]{2,}(?:treated|modified|coated|functionali[sz]ed|capped|decorated)\b", re.I)
+ELEMENTS = set("H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd "
+               "Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Th U".split())
+REFERENCE = re.compile(r"(?<![\w/@.-])((?:[A-Z][a-z]?\d*)+)(?:\s+(foil|powder))?(?=\s+(?:reference|standard)\b|(?<=foil)(?!\s+(?:substrate|electrode|support|current|"
+                       r"cathode|anode))|(?<=powder)(?!\s+(?:pattern|diffraction|catalyst|electrode)))(?!\s+(?:reference|standard) (?:electrode|potential|state))")
+XAS = re.compile(r"\b(?:XANES|EXAFS|XAFS|XAS|wavelet)\b|[- ]edge\b", re.I)
+CALLED = r"(?:\s*(?:catalysts?|samples?|activated|activation|treated|treatment|reduced)\b)"      # what follows the name of a treatment
+BEFORE = r"^\s*(?:(?:the|a|an|after|spent|used|fresh|reduced|calcined|activated)\s+){0,3}"          # and all that stands before it
+SHOWN = set("reference standard metal metallic bulk commercial spectrum spectra trace map curve line plot data signal label pattern peak main first second third shell "
+            "minor major maximum minimum maxima minima feature shoulder edge pre white xanes exafs xafs xas ft wavelet transform the of in for r k l1 l2 l3".split())    # of its picture
+UNDER_IT = set("carbon paper cloth foil foam mesh felt fiber fibre glassy gde".split())       # what an electrode is made on
+EDGE = re.compile(r"\b([A-Z][a-z]?)[ -](K|L\s?[1-3I]{0,3}(?:,\s?[23])?)[ -]?edge", re.I)
+COMPARED = re.compile(r"\b(?:no|not|than|vs|versus|unlike|whereas|while|but|compared|relative|without|except)\b", re.I)
 COMPUTED = re.compile(r"\bDFT\b|\btheoretical(?:ly)?\b|\bsimulat|\bcomputed\b|\bfirst[- ]principles\b", re.I)
 CHANGE = re.compile(r"\b(?:increase|improvement|enhancement|decrease|drop|gain|change|decline)s?\b", re.I)
 AT = re.compile(r"(?<![\w.])([-−+]?\d+(?:\.\d+)?)\s*(V|°C|K|bar|MPa|mA cm-2|mA cm−2|W|kV|nm)(?![\w/])")
@@ -91,6 +103,10 @@ def _clash(symbol: str, text: str) -> bool:
     return bool(other and whole(other) and not whole(symbol) and not whole(symbol.lower()))
 
 
+def _name(node: dict) -> str:
+    return str(node["props"].get("name") or "")
+
+
 class Homes:
     """The records of a graph by what they are of (module docstring). ``nodes``: {id: node}; ``links``: (type, source,
     target); ``listed``: the names list of the fact record; ``short``: an id as the lines write it."""
@@ -114,6 +130,7 @@ class Homes:
         self.made: dict[tuple, str] = {}
         self.kept: dict[str, tuple] = {}                 # {label: its required words}, set by the caller
         self.spelled: dict[tuple, str] = {}              # {name: as the source spells it}
+        self.beside: set[tuple] = set()                  # reference materials measured beside the samples
         self.lines: list[str] = []
         self.moved = 0
 
@@ -152,6 +169,9 @@ class Homes:
         got = self.named(fact["subject"])
         if re.search(r"\b(?:all|both|vs|versus|other|each|every)\b", fact["subject"], re.I) or len(got) > 1:
             return None
+        m = TREATED.search(fact["subject"])
+        if m and got and not TREATED.search(" ".join(got[0])) and set(got[0]) <= set(words(fact["subject"][m.end():])):
+            return None                                  # "thiol-treated Cu" is not Cu
         said = set(words(fact["subject"])) & self.telling
         near = sorted(((len(said & set(w)), -len(set(w) - said), w) for w in self.samples if said and said <= set(w)), reverse=True)
         if near and (not got or len(said) > len(set(got[0]) & self.telling)):   # the sample in other words: "PTFE electrode 3:1"
@@ -164,6 +184,122 @@ class Homes:
     def _known(self, x: tuple) -> tuple:
         """A name as its record has it, when that is the same words in another order."""
         return x if x in self.of else next((w for w in self.of if len(w) == len(x) > 2 and sorted(w) == sorted(x) and not any(t.isdigit() for t in x)), x)
+
+    def _reference(self, rid: str, fact: dict, own: set[tuple]) -> tuple | None:
+        """The reference material a fact is of ("Cu foil", "FeO reference") when the measurement's record is not of it."""
+        n = self.nodes[rid]
+        m = REFERENCE.search(fact["subject"]) if n["label"] in ("Characterization", "Analysis") and own else None
+        text = f"{fact['subject']} {fact['statement']} {fact['context'] or ''}"
+        rest = words(fact["subject"][:m.start()] + " " + fact["subject"][m.end():]) if m else ()
+        if not m or not {w for w in rest if not w.isdigit()} <= SHOWN or re.search(r"[,;/&+]", fact["subject"]) or not m.group(2) and m.group(1) in ("As", "In", "No", "I", "Be", "He"):
+            return None                                  # it names something else too: "Fe/CeO2 vs Fe foil", "CuO nanowires on Cu foil"
+        if not set(re.findall(r"[A-Z][a-z]?", m.group(1))) <= ELEMENTS or m.group(1).lower() in FORMULAS \
+                or not (XAS.search(_name(n)) or re.search(r"\b(?:reference|standard)\b(?! deviation)", text)):
+            return None
+        shown = f"{m.group(1)} {m.group(2) or ''}".strip()
+        x = words(shown)
+        said = [set(words(_name(n))), *map(set, own)]
+        if any(set(x) <= w or set(bare(shown)) == w - GENERIC for w in said):
+            return None
+        kind = {"reference", "standard", "powder"}
+        x = next((k for k in self.of if k != x and set(k) & kind and set(k) - kind == set(x) - kind), x) if x not in self.of else x     # "FeO reference" is there
+        if x not in self.of:                             # its record, so that the new one can be linked to it
+            slug, start = "material/" + "-".join(x), rid[:len(rid) - len(self.short(rid))]
+            if start + slug not in self.nodes:
+                self.nodes[start + slug] = {"label": "Material", "props": {"name": shown}}
+                self.lines.append(f'{slug} Material @{{at}} | name="{shown.replace(chr(34), chr(39))}"')
+            self.things[start + slug] = x
+            self.of[x] = [start + slug]                  # not one of the samples: "Fe/CeO2" is not short for "Fe foil"
+        self.beside.add(x)
+        return x
+
+    def reference(self, rid: str, name: str) -> str | None:
+        """The record like ``rid`` of a reference material somebody names; ``rid`` when it is of that one already."""
+        own = self.own(rid)
+        if any(o in self.beside and set(o) <= set(words(name)) for o in own):
+            return rid
+        x = self._reference(rid, {"subject": name, "statement": "", "context": ""}, own)
+        return self._sibling(rid, x, own, None, 0.6) if x else None
+
+    def _variant(self, fact: dict, own: set[tuple]) -> tuple | None:
+        """The same material after another treatment, when the fact says that one and not the record's: "spent CO2-p
+        catalyst" on the record of the H2-p one."""
+        text = " ; ".join(str(fact.get(k) or "") for k in ("subject", "statement", "value", "context"))
+        subject = set(words(fact["subject"]))
+        parts = [x for x in re.split(r"[;|,]", text) if not COMPARED.search(x)]      # "no such marks on Cu-12C" is of another
+        head = fact["subject"]
+
+        def marks(a: tuple, b: tuple) -> list[str]:      # what a has and b has not, a gas or a short word with the next one
+            out = []
+            for k, w in enumerate(a):
+                if w in b or w in GENERIC:
+                    continue
+                if (w in FORMULAS or len(w) < 2) and k + 1 == len(a):
+                    return []
+                out.append(w + a[k + 1] if w in FORMULAS or len(w) < 2 else w)
+            return out
+
+        def told(ms: list[str], where: list[str], after: str = "", before: str = "") -> bool:
+            return bool(ms) and all(any(re.search(before + r"(?<![A-Za-z0-9])" + r"[\W_]{0,2}".join(map(re.escape, m)) + r"(?![A-Za-z0-9])" + after, x, re.I)
+                                        for x in where) for m in ms)
+        found = {}
+        for o in own:
+            for s in self.samples & set(self.of):
+                same = [w for w in s if w in o]
+                here, there = marks(o, s), marks(s, o)
+                if same and set(same) - GENERIC and set(same) - GENERIC <= subject and here and there and len(here) == len(there) == 1 \
+                        and re.search(r"[a-z]", there[0]) and (told(there, [head]) or told(there, parts, CALLED, BEFORE)) and not told(here, [text]):
+                    found[frozenset(s)] = s
+        return next(iter(found.values())) if len(found) == 1 and next(iter(found.values())) not in own else None
+
+    def _treated(self, rid: str, fact: dict, own: set[tuple]) -> tuple | None:
+        """The treated form a fact is of ("hydrophobic-treated Cu") when the record is of the material as it was."""
+        m = TREATED.search(fact["subject"])
+        base = set(words(fact["subject"][m.end():])) - GENERIC if m else set()
+        name = str(self.nodes[rid]["props"].get("name") or "")
+        if not base or len(own) != 1 or TREATED.search(name) or re.search(r"\b(?:and|vs|versus|with and without)\b", fact["subject"]):
+            return None
+        by = [w for w in words(re.sub(r"(?:treated|modified|coated|functionali[sz]ed|capped|decorated)$", "", m.group(), flags=re.I)) if len(w) > 1 or w == "c"]
+        by += ["c"] if "carbon" in by else []
+
+        def of_it(s: tuple) -> bool:                     # "Pt-decorated TiO2" is Pt/TiO2, "alkanethiol-treated Cu" Cu-12C-thiol
+            rest = set(s) - base - GENERIC
+            return base <= set(s) and any(w == t or min(len(w), len(t)) > 3 and (w in t or t in w) for w in by for t in rest)
+        o = next(iter(own))
+        known = {s for s in self.samples if of_it(s)}
+        if not base <= set(o) or o in known or set(o) - base - GENERIC - UNDER_IT:
+            return None
+        if known:
+            return next(iter(known)) if len(known) == 1 else None
+        x = words(fact["subject"])[:8]
+        if x in own:
+            return None
+        self.spelled.setdefault(x, " ".join(fact["subject"].split()[:8]))
+        return x
+
+    def _edge(self, rid: str, fact: dict) -> str:
+        """The record of the absorption edge a fact says, when the chosen one is of another edge."""
+        n = self.nodes[rid]
+        read = lambda t: {(a.capitalize(), re.sub(r"\W", "", b).upper()) for a, b in EDGE.findall(t or "")} | {       # noqa: E731
+            (a, re.sub(r"\W", "", b).upper()) for a, b in re.findall(r"\b([A-Z][a-z]?)(?: and |, |/)[A-Z][a-z]? (K|L\d?)[- ]edge", t or "")}
+        mine, theirs = read(n["props"].get("name")), read(" ; ".join((fact["subject"], fact["statement"], fact["context"] or "")))
+        if re.search(r"calibrat|energy scale|\bE0\b.*\bfoil", " ".join((fact["statement"], fact["context"] or "")), re.I):
+            return rid                                   # the edge the energy was set by, not the one measured
+        of = REFERENCE.search(fact["subject"])           # a foil is measured at its own element's edge
+        if not theirs and mine and of and re.fullmatch(r"[A-Z][a-z]?", of.group(1) or "") and of.group(1) not in {a for a, _ in mine}:
+            theirs = next((e for m in self.nodes.values() if m["label"] in (n["label"], "Characterization") for e in [read(m["props"].get("name"))]
+                           if {a for a, _ in e} == {of.group(1)}), set())
+        if len(theirs) != 1 or not mine or theirs & mine or {a for a, _ in theirs} == {a for a, _ in mine}:
+            return rid
+        x = self.subject(fact)
+        kinds = {n["label"], "Characterization"} if n["label"] == "Analysis" else {n["label"]}
+        same = [i for i, m in self.nodes.items() if m["label"] in kinds and read(m["props"].get("name")) == theirs]
+        best = max(same, key=lambda i: (bool(x and x in self.own(i)), len(self.own(i) & self.own(rid)),
+                                        len(self._rest(_name(self.nodes[i]), set()) & self._rest(_name(n), set()))), default=None)
+        if best is None or not of and self.own(rid) and not self.own(best) & ({x} if x else self.own(rid)):
+            return rid                                   # that edge was measured on another sample only
+        self.moved += 1
+        return best
 
     def _group(self, rid: str, fact: dict, own: set[tuple]) -> tuple | None:
         """The fact's subject when it is a blank or all samples and the record is of one real sample."""
@@ -209,7 +345,12 @@ class Homes:
                 self.moved += 1
                 rid = next((i for i in same if x and x in self.own(i)), same[0])
                 n = self.nodes[rid]
+        rid = self._edge(rid, fact)
+        n = self.nodes[rid]
         own = self.own(rid)
+        other_form = self._reference(rid, fact, own) or self._variant(fact, own) or self._treated(rid, fact, own)
+        if other_form:
+            return self._sibling(rid, other_form, own, self._other_condition(rid, fact), 0.6)
         wide = self._group(rid, fact, own)
         if wide:
             self.spelled.setdefault(wide, " ".join(fact["subject"].split()[:8]))
@@ -299,7 +440,9 @@ class Homes:
         gone = {w for o in own for w in o}
         return {w for w in words(name) if w not in gone and w not in GENERIC}
 
-    def _sibling(self, rid: str, x: tuple | None, own: set[tuple], at: tuple[str, str] | None) -> str:
+    def _sibling(self, rid: str, x: tuple | None, own: set[tuple], at: tuple[str, str] | None,
+                 least: float = 0.34) -> str:
+        """The record like ``rid`` of ``x`` or at ``at``: the one of the nearest name, ``least`` alike, else a new one."""
         n = self.nodes[rid]
         key = (rid, x, at)
         if key in self.made:
@@ -318,7 +461,10 @@ class Homes:
             s = (len(want & rest) + 0.5) / (len(want | rest) + 0.5) - 0.1 * (len(theirs) - 1)
             if s > score:
                 best, score = i, s
-        if best is None or score < 0.34:
+        if best and x in self.beside and techniques(name) == techniques(_name(self.nodes[best])):
+            edges = [{e for e, _ in EDGE.findall(t)} for t in (name, _name(self.nodes[best]))]
+            least = 0.34 if not all(edges) or edges[0] & edges[1] else least      # "XANES of Fe foil" is its Fe K-edge XANES
+        if best is None or score < least:
             best = self._make(rid, x, own, at)
         self.moved += 1
         self.made[key] = best
@@ -333,19 +479,33 @@ class Homes:
             name = _at(name, at)
         if x:
             shown = next((str(self.nodes[i]["props"]["name"]) for i in self.of.get(x, [])), None) or self.spelled.get(x) or " ".join(x)
-            for o in sorted(own, key=len, reverse=True):
+            if x in self.beside:                         # of the reference alone, whatever samples the name lists
+                head, of_, tail = name.rpartition(" of ")
+                cut = of_ and not EDGE.search(tail) and not techniques(tail) and any(set(o) & set(words(tail)) for o in own)
+                name = f"{head} of {shown}" if cut else name
+                edges = {a.capitalize() for a, _ in EDGE.findall(name)}
+                if edges and not edges & set(re.findall(r"[A-Z][a-z]?", shown)):       # a foil has only its own edges
+                    name = " ".join(EDGE.sub("", name).split())
+            for o in [] if x in self.beside and cut else sorted(own, key=len, reverse=True):
                 said = next((str(self.nodes[i]["props"].get("name") or "") for i in self.of.get(o, [])), "") or self.spelled.get(o, "")
                 name = re.sub(r"(?<![\w/@.-])" + r"[\W_]*".join(map(re.escape, o)) + r"(?![\w/@-])[)\]]*(?!\s+(?:\d[spdf]\b|[KLM]\d?(?:,\d)?[- ]edge|LMM|foil))",
                               lambda m: m.group() if any(_clash(t, m.group()) for t in re.findall(r"[A-Za-z]+", said)) else "\0", name, flags=re.I)
-            if not TREATED.search(shown):                # the sample as it was, beside the record of its treated form
+            if x not in self.beside and not TREATED.search(shown):       # the sample as it was, beside the record of its treated form
                 name = TREATED.sub("", name)
             name = re.sub("\0(?:(?:\\s*,|\\s+and|\\s+or|\\s+vs\\.?)+\\s+(?:and\\s+)?\0)+", "\0", name)      # "A, B and C" is one place
-            if "\0" in name:                             # the new sample where the old one stood last
+            if x in self.beside and cut:
+                pass
+            elif "\0" in name:                           # the new sample where the old one stood last
                 head, _, tail = name.rpartition("\0")
                 name = head.replace("\0", "") + shown + tail
             else:
-                name = f"{name}, {shown}"
+                name = f"{name}, {shown}" if x not in self.beside else f"{name} of {shown}"
             name = re.sub(r"\s+([,)])", r"\1", " ".join(name.split())).strip(" ,-/") or n["label"]
+            name += ")" * (name.count("(") - name.count(")"))
+        if x in self.beside:                             # one record for one measurement of it, from whatever sample's it was made
+            got = next((i for i, m in self.nodes.items() if m["label"] == n["label"] and m["props"].get("name") == name and self.own(i) == {x}), None)
+            if got:
+                return got
         kind = self.short(rid).split("/")[0]
         slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:70]
         new, k = f"{kind}/{slug}", 2

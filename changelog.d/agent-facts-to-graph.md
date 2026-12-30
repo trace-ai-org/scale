@@ -6,3 +6,6 @@
   come from the record.
 - **Whose value is it (tools).** `scale.factplace` holds the checks made on a placement: a value measured on another
   sample, under another condition, or of another quantity than its printed label says is moved, or left off and listed.
+- **A value keeps the words of its fact (tools).** Each value a fact gives carries the fact's subject, statement and context as
+  its note, so that a price or a time says of what. A reference material gets a record of its own, a treated sample is
+  told from the untreated one, a unit is kept whole and a bound stays a bound.

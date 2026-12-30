@@ -70,6 +70,16 @@ def test_the_assignment_gets_its_numbers_units_and_evidence_from_the_facts(short
     assert out["not_assigned"] and len(out["not_assigned"]) == 1  # the loading, which no line took, is listed
 
 
+def test_every_value_says_what_its_fact_says(short):
+    short.numeric = list(short.ids)
+    at = {short.ids[s]["statement"]: k for k, s in enumerate(short.numeric, 1)}
+    f = short.ids[short.numeric[at["copper loading"] - 1]]
+    got = short.values(RECORDS.split("CLAIM")[0].strip("`\n"), [f"{at['copper loading']} test/t1 conditions setting = 1.5 mg cm-2",
+                                                               f"{at['temperature']} test/t1 temperature -"])
+    lines = [x for x in got.splitlines() if x.startswith(".")]
+    assert len(lines) == 2 and all('note="' in x for x in lines) and f["statement"] in lines[0] and "temperature" in lines[1]
+
+
 def test_the_points_of_a_figure_need_no_pdf_reader(tmp_path, monkeypatch):
     from scale import docmap, sourcetext
 
@@ -538,3 +548,79 @@ def test_brace_lists_of_different_things_are_joined_all_to_all(short):
                      'char/{xrd,tem} Characterization @1.2 | name="{1}"; technique=XRD\n> CHARACTERIZES sample/{a,b} @1.2')
     assert sum(x.startswith("L CHARACTERIZES") for x in got.splitlines()) == 4
 
+
+
+@pytest.mark.parametrize("context, number, unit", [
+    ("WHSV 11.5 L CO2 gcat-1 h-1, 1 bar", "11.5", "L CO2 gcat-1 h-1"), ("30 mL min-1 of gas", "30", "mL min-1"), ("5 % H2/Ar", "5", "%"),
+    ("held 1 h generates metal", "1", "h"), ("1 M KOH at -1.2 V", "1", "M"), ("rate 3 mol h⁻¹ gcat⁻¹", "3", "mol h-1 gcat-1"),
+    ("50 mL ZSM-5", "50", "mL"), ("5 % H2 /Ar", "5", "%"), ("20 % Pt /C", "20", "%"), ("1 M KOH Cu-1", "1", "M"), ("3 h Cu-2", "3", "h"),
+    ("0 V-1 V", "1", "V"), ("1 h-3 h", "3", "h")])
+def test_a_unit_is_taken_whole(context, number, unit):
+    f = {"subject": "Cu", "statement": "conditions", "value": "47 mT", "unit": None, "context": context}
+    real = lambda u: u in ("L", "mL min-1", "mL", "%", "h", "M", "V", "mol h-1", "mol", "bar")  # noqa: E731
+    assert factgraph.own_unit(f, number, unit.split()[0], real) == unit
+
+
+def test_an_exponent_is_no_number_and_a_number_no_unit():
+    assert not factgraph.prints("50 L gcat-1 h-1", "1")
+    assert factgraph.prints("held 1 h", "1") and factgraph.prints("at -1 V", "-1")
+    f = {"subject": "R", "statement": "highest value at -0.9 V", "value": "~93.5", "unit": "%", "context": ""}
+    assert factgraph.own_unit(f, "-0.9", "~93.5", lambda u: u == "V") == "V"
+
+
+@pytest.mark.parametrize("value, out", [("1 to about 4", "1..4"), ("below 10", "<10"), ("above 90", ">90"), ("at least 3", ">=3"), ("4", "4"),
+                                         ("no more than 11", "<=11"), ("not less than 12", ">=12"), ("below -0.5", "<-0.5"), ("below about 10", "<10")])
+def test_bounds_and_ranges_stay_what_they_are(value, out):
+    assert factgraph._num(value) == (out, True)
+    assert len(factgraph.several(value)) == 1
+
+
+@pytest.mark.parametrize("statement, context, n, out", [
+    ("pressure", "300 °C, under 30 bar", "30 bar", "= 30 bar"), ("conversion no more than 11 %", "", "11 %", "= <=11 %"),
+    ("conversion not less than 12 %", "", "12 %", "= >=12 %"), ("stays below 7 mbar", "", "7 mbar", "= <7 mbar"),
+    ("yield 6 %", "stable above 6 bar", "6 %", "= 6 %")])
+def test_only_a_number_said_to_be_a_bound_is_one(short, statement, context, n, out):
+    m = short.numeric = list(short.ids)
+    k = next(i for i, s in enumerate(m, 1) if short.ids[s]["statement"] == "CO faradaic efficiency")
+    short.ids[m[k - 1]].update(statement=statement, context=context, value=None, unit=None)
+    assert out in short.values(RECORDS.split("CLAIM")[0].strip("`\n"), [f"{k} test/t1 result_values quantity = {n}"])
+
+
+def test_a_power_of_ten_can_open_a_unit():
+    f = {"subject": "Cu", "statement": "rate (10^-6 mol s-1)", "value": "3.2", "unit": None, "context": ""}
+    assert factgraph.own_unit(f, "3.2", "10^-6 mol s-1", lambda u: False) == "10^-6 mol s-1"
+
+
+@pytest.mark.parametrize("statement, number, sign", [
+    ("stays below 7 mbar", "7", "<"), ("conversion no more than 11 %", "11", "<="), ("held at least 5 h", "5", ">="),
+    ("did not drop below 90 %", "90", ""), ("stays without falling below 90 %", "90", ""), ("never more than 5 %", "5", ""), ("no loss of more than 5 %", "5", ""),
+    ("61 %, above 43 % for bare Cu", "43", ""), ("50 mV above 1.23 V vs RHE", "1.23", ""), ("30 mV less than 80 mV on Pt/C", "80", ""),
+    ("stable for at least 3 to 5 h", "3", ""), ("under 30 bar", "30", "")])
+def test_a_bound_is_read_only_where_it_is_plain(statement, number, sign):
+    assert factgraph.bounded({"value": None, "statement": statement, "context": ""}, number) == sign
+
+
+def test_the_end_of_a_range_in_another_unit_is_a_number():
+    assert factgraph.prints("aged 30 min-2 h", "2") and factgraph.prints("300 K-3 h", "3")
+    assert not factgraph.prints("5 mol min-1 h", "1") and not factgraph.prints("20 J mol-1 K-1", "1")
+
+
+def test_a_raised_power_of_ten_stays_one():
+    f = {"subject": "Cu", "statement": "turnover frequency (10³ h⁻¹)", "value": "3.2", "unit": None, "context": ""}
+    assert factgraph.own_unit(f, "3.2", "10³ h⁻¹", lambda u: False) == "10^3 h-1"
+    f = {"subject": "map", "statement": "CO2", "value": "0 to 10", "unit": "×10⁻¹¹ mol/m³", "context": ""}
+    assert factgraph.own_unit(f, "0 to 10", None, lambda u: False) == "×10⁻¹¹ mol/m³"
+
+
+@pytest.mark.parametrize("value, out", [("at least about 3", ">=3"), ("no more than about 11", "<=11"), ("greater than 90", ">90"), ("between 5 and 10", "5..10"),
+                                        ("up to about 61", "<=61")])
+def test_a_value_in_words_is_a_number(value, out):
+    assert factgraph._num(value) == (out, True)
+
+
+def test_only_an_error_bar_is_one():
+    import inspect
+    rule = re.search(r're\.search\(r"(\^\(\?:.*?error bars.*?)", f\["statement"\]', inspect.getsource(factgraph)).group(1)
+    for text, is_one in (("error bar: half-length", 1), ("FE error bars", 1), ("half-length (FE error bar)", 1), ("half-length (error bars)", 1), ("half-length (C2H4 FE error bar)", 1), ("FE (size of the error bar)", 1),
+                         ("mean rate (with error bars)", 0), ("rate (no error bar)", 0), ("rate without error bars", 0)):
+        assert bool(re.search(rule, text, re.I)) == bool(is_one), text

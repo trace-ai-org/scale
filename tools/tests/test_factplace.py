@@ -1,4 +1,6 @@
 """Whose value is it (tools/factplace.py)."""
+import pytest
+
 from scale.factplace import (Homes, a_condition, at_quantity, bare, named_in, other_quantity, printed_beside, printed_label,
                              relative, words)
 
@@ -219,3 +221,144 @@ def test_a_plural_description_of_a_sample_moves_nothing():
 def test_two_names_of_the_same_words_are_two_samples_when_the_order_says_so():
     nodes = {P + "sample/a": {"label": "CatalystSample", "props": {"name": "Cu/ZnO"}}}
     assert Homes(nodes, [], [], lambda i: i[len(P):], {})._known(bare("ZnO/Cu")) == bare("ZnO/Cu")
+
+
+def runs(names, samples, label="Characterization", tied=0):
+    """A graph of samples and of runs, each linked to one sample: names = {id: (name, sample's name)}."""
+    nodes = {P + f"sample/{k}": {"label": "CatalystSample", "props": {"name": x}} for k, x in enumerate(samples)}
+    links = []
+    for k, (name, of) in names.items():
+        nodes[P + k] = {"label": label, "props": {"name": name}}
+        links.append(("CHARACTERIZES", P + k, P + f"sample/{samples.index(of)}"))
+    edges = {"CHARACTERIZES": {"from": [label], "to": ["CatalystSample", "Material"]}}
+    return Homes(nodes, links, [], lambda i: i[len(P):], edges)
+
+
+def test_a_reference_material_has_a_record_of_its_own():
+    h = runs({"char/x": ("Fe K-edge XANES of Fe/CeO2", "Fe/CeO2")}, ["Fe/CeO2", "Fe/Al2O3"])
+    got = h.home(P + "char/x", fact("Fe foil reference", "pre-edge shoulder", "Fe K-edge"))
+    assert h.nodes[got]["props"]["name"] == "Fe K-edge XANES of Fe foil"
+    assert ("CHARACTERIZES", got, P + "material/fe-foil") in h.links
+    assert h.home(P + "char/x", fact("Fe foil", "main peak")) == got
+    for subject in ("Fe/CeO2", "Fe/CeO 2", "reference electrode", "Fe metal fraction"):      # none of these is the foil
+        assert h.home(P + "char/x", fact(subject, "edge position")) == P + "char/x"
+
+
+def test_a_foil_goes_to_the_record_of_its_own_edge():
+    h = runs({"char/bi": ("Bi L3-edge EXAFS of BiCuSeO", "BiCuSeO"), "char/cu": ("Cu K-edge EXAFS of BiCuSeO", "BiCuSeO")}, ["BiCuSeO"])
+    assert h.nodes[h.home(P + "char/bi", fact("Cu foil map", "main maximum"))]["props"]["name"] == "Cu K-edge EXAFS of Cu foil"
+    assert h.home(P + "char/bi", fact("BiCuSeO", "first shell", "Cu K-edge")) == P + "char/cu"
+    assert h.home(P + "char/bi", fact("BiCuSeO", "first shell", "Bi L3-edge")) == P + "char/bi"
+
+
+def test_another_treatment_of_one_catalyst_is_another_sample():
+    names = {"char/h": ("XRD of FeCo-CeO2-H2p", "FeCo-CeO2-H2p"), "char/c": ("XRD of FeCo-CeO2-CO2p", "FeCo-CeO2-CO2p")}
+    h = runs(names, ["FeCo-CeO2-H2p", "FeCo-CeO2-CO2p"])
+    f = lambda context: h.home(P + "char/h", fact("FeCo/CeO2", "crystallite size", context))  # noqa: E731
+    assert f("spent CO2-p catalyst after RWGS") == P + "char/c"
+    assert f("spent H2-p catalyst") == P + "char/h"
+    assert f("larger than the CO2-p one") == P + "char/h"                   # a comparison is no name
+    assert f("feed CO2/H2/Ar, 1 bar") == P + "char/h"                       # nor is a gas
+
+
+def test_a_treated_form_leaves_the_record_of_the_plain_one():
+    h = runs({"char/a": ("LSV in 1 M KOH of Cu", "Cu"), "char/b": ("LSV in 1 M KOH of Cu-12C", "Cu-12C")}, ["Cu", "Cu-12C"])
+    assert "hydrophobic-treated Cu" in h.nodes[h.home(P + "char/a", fact("hydrophobic-treated Cu", "LSV current"))]["props"]["name"]
+    assert h.home(P + "char/b", fact("alkanethiol-treated Cu", "LSV current")) == P + "char/b"
+
+
+@pytest.mark.parametrize("sample, name, subject, context", [
+    ("Cu/ZnO/Al2O3", "XRD of Cu/ZnO/Al2O3", "Cu/ZnO/Al2O3 powder", ""), ("Pt/C", "XRD of Pt/C", "Pt/C powder", ""),
+    ("g-C3N4", "XRD of g-C3N4", "g-C3N4 powder", ""), ("Cu2O nanocubes", "XRD of Cu2O nanocubes", "Cu2O powder", ""),
+    ("Ni/CeO2", "XRD of Ni/CeO2", "The standard deviation", ""), ("Ni/CeO2", "XRD of Ni/CeO2", "The reference catalyst", ""),
+    ("Ni/CeO2", "XRD of Ni/CeO2", "JCPDS standard card", ""), ("Ni/CeO2", "XRD of Ni/CeO2", "XRD powder pattern", ""),
+    ("Ni/CeO2", "XANES of Ni/CeO2", "XANES standard", ""), ("Ni/CeO2", "LSV of Ni/CeO2", "RHE reference", ""),
+    ("Cu nanowires", "SEM of Cu nanowires", "Cu foil substrate", "thickness")])
+def test_a_powder_or_an_ordinary_word_is_no_reference(sample, name, subject, context):
+    h = runs({"char/x": (name, sample)}, [sample])
+    assert h.home(P + "char/x", fact(subject, "x", context)) == P + "char/x" and not h.lines
+
+
+@pytest.mark.parametrize("own, other, subject, context", [
+    ("Ni/CeO2", "Cu/CeO2", "CeO2", "(111) reflection, Cu Kα radiation"), ("Cu/CeO2", "Cu/Al2O3", "Cu", "diluted with Al2O3"),
+    ("Cu/ZnO", "Cu/ZrO2", "Cu", "ZrO2 internal standard"), ("Cu-KCl", "Cu-KOH", "Cu", "1 M KOH"), ("Au/TiO2", "Pt/TiO2", "TiO2", "Pt counter electrode"),
+    ("CeO2-air", "CeO2-Ar", "CeO2", "cooled in Ar"), ("NiFe-LDH", "NiFe-foam", "NiFe", "on Ni foam")])
+def test_a_word_of_the_setup_names_no_other_sample(own, other, subject, context):
+    h = runs({"char/a": (f"XRD of {own}", own), "char/b": (f"XRD of {other}", other)}, [own, other])
+    assert h.home(P + "char/a", fact(subject, "peak", context)) == P + "char/a"
+
+
+@pytest.mark.parametrize("sample, subject", [("Pt/TiO2", "Pt-decorated TiO2"), ("Ag/ZnO", "Ag-modified ZnO"), ("Fe3O4@C", "carbon-coated Fe3O4"),
+                                             ("Cu-PTFE", "PTFE-coated Cu"), ("TiO2-PDA", "PDA-modified TiO2"), ("Pd/C", "acid-treated C")])
+def test_a_composite_in_other_words_is_itself(sample, subject):
+    h = runs({"char/a": (f"XRD of {sample}", sample)}, [sample])
+    assert h.home(P + "char/a", fact(subject, "peak")) == P + "char/a"
+    base = subject.split()[-1]
+    if sample != "Pd/C":                                 # and leaves the record of its base for its own
+        h = runs({"char/a": (f"XRD of {sample}", sample), "char/b": (f"XRD of {base}", base)}, [sample, base])
+        assert h.home(P + "char/b", fact(subject, "peak")) == P + "char/a"
+
+
+def test_an_edge_moves_no_value_to_another_sample():
+    h = runs({"char/a": ("Fe K-edge XANES of FeCu-A", "FeCu-A"), "char/b": ("Cu K-edge XANES of FeCu-B", "FeCu-B"),
+              "char/c": ("Cu K-edge XANES of FeCu-A", "FeCu-A")}, ["FeCu-A", "FeCu-B"])
+    assert h.home(P + "char/a", fact("FeCu-A", "E0 shift", "energy calibrated to the Cu K-edge of a foil")) == P + "char/a"
+    assert h.home(P + "char/a", fact("FeCu-A", "white line", "Cu K-edge")) == P + "char/c"
+    h = runs({"char/a": ("Fe K-edge XANES of FeCu-A", "FeCu-A"), "char/b": ("Cu K-edge XANES of FeCu-B", "FeCu-B")}, ["FeCu-A", "FeCu-B"])
+    assert h.home(P + "char/a", fact("the catalyst", "white line", "Cu K-edge")) == P + "char/a"
+
+
+def test_a_reference_named_by_the_review_gets_the_same_record():
+    h = runs({"char/x": ("Cu K-edge XANES of BiCuSeO and BiCuSeOR", "BiCuSeO")}, ["BiCuSeO"])
+    got = h.reference(P + "char/x", "Cu foil")
+    assert h.nodes[got]["props"]["name"] == "Cu K-edge XANES of Cu foil"
+    assert h.reference(got, "Cu foil reference") == got == h.home(P + "char/x", fact("Cu foil", "main peak"))
+    assert h.reference(P + "char/x", "Cu2Se nanosheets") is None
+
+
+def test_a_reference_record_drops_the_sample_named_before_the_edge():
+    h = runs({"char/x": ("operando XANES of Fe/CeO2 at Fe K-edge", "Fe/CeO2")}, ["Fe/CeO2"])
+    assert h.nodes[h.home(P + "char/x", fact("Fe foil", "main peak"))]["props"]["name"] == "operando XANES of Fe foil at Fe K-edge"
+
+
+@pytest.mark.parametrize("sample, name, subject, context", [
+    ("Fe/CeO2", "Fe K-edge XANES of Fe/CeO2", "Fe/CeO2 vs Fe foil", ""), ("Fe/CeO2", "Fe K-edge XANES of Fe/CeO2", "Fe/CeO2 (Fe foil calibrated)", ""),
+    ("La-Cu", "Cu K-edge XANES of La-Cu", "Cu foil, La-Cu", "shoulder"), ("plasma-activated Cu", "XANES of plasma-activated Cu", "O2-plasma-treated Cu foil", ""),
+    ("CuO nanowires", "XANES of CuO nanowires", "CuO nanowires on Cu foil", ""), ("SnO2", "XPS of SnO2", "SnO2 on Cu foil", "C 1s reference 284.8 eV"),
+    ("Fe/CeO2", "Fe K-edge XANES of Fe/CeO2", "As reference", "")])
+def test_a_foil_beside_something_else_moves_nothing(sample, name, subject, context):
+    h = runs({"char/x": (name, sample)}, [sample])
+    h.home(P + "char/x", fact(subject, "shoulder", context))
+    assert not any("material/" in i for i in h.nodes)
+
+
+@pytest.mark.parametrize("name, out", [
+    ("XAS, Fe/CeO2", "XAS, Fe foil"), ("Fe/CeO2 Fe K-edge XANES", "Fe foil Fe K-edge XANES"), ("Fe K-edge XANES (Fe/CeO2)", "Fe K-edge XANES (Fe foil)"),
+    ("XANES on Fe/CeO2", "XANES on Fe foil"), ("Fe K-edge XANES of Fe/CeO2 at 400 °C", "Fe K-edge XANES of Fe foil")])
+def test_a_reference_stands_where_the_sample_stood(name, out):
+    h = runs({"char/x": (name, "Fe/CeO2")}, ["Fe/CeO2"])
+    assert h.nodes[h.home(P + "char/x", fact("Fe foil", "main peak"))]["props"]["name"] == out
+
+
+def test_a_reference_has_one_record():
+    h = runs({"char/x": ("Fe K-edge XANES of Fe/CeO2 at 400 °C", "Fe/CeO2"), "char/y": ("Fe K-edge XANES of Fe/CeO2 after reduction in H2", "Fe/CeO2")}, ["Fe/CeO2"])
+    assert h.home(P + "char/x", fact("Fe foil", "main peak")) == h.home(P + "char/y", fact("Fe foil", "main peak"))
+    h = runs({"char/x": ("Fe K-edge XANES of Fe/CeO2", "Fe/CeO2"), "char/r": ("Fe K-edge XANES of FeO reference", "FeO reference")}, ["Fe/CeO2", "FeO reference"])
+    assert h.home(P + "char/x", fact("FeO reference", "main peak")) == P + "char/r"
+
+
+@pytest.mark.parametrize("context", ["similar to the CO2-p catalyst", "as in the CO2-p sample", "close to that of the CO2-p catalyst", "larger on the CO2-p catalyst"])
+def test_a_sample_only_compared_with_takes_no_value(context):
+    h = runs({"char/h": ("XRD of FeCo-CeO2-H2p", "FeCo-CeO2-H2p"), "char/c": ("XRD of FeCo-CeO2-CO2p", "FeCo-CeO2-CO2p")}, ["FeCo-CeO2-H2p", "FeCo-CeO2-CO2p"])
+    assert h.home(P + "char/h", fact("FeCo/CeO2", "crystallite size", context)) == P + "char/h"
+
+
+@pytest.mark.parametrize("subject", ["pretreated Ni/CeO2", "H2-pretreated Ni/CeO2 catalyst", "H2-treated Ni/CeO2", "treated Ni/CeO2", "Nafion-coated Ni/CeO2 electrode"])
+def test_the_usual_pretreatment_names_no_other_sample(subject):
+    h = runs({"char/x": ("XRD of Ni/CeO2", "Ni/CeO2")}, ["Ni/CeO2"])
+    assert h.home(P + "char/x", fact(subject, "peak")) == P + "char/x"
+
+
+def test_a_name_with_two_edges_is_of_both():
+    h = runs({"char/x": ("Cu and Zn K-edge XANES of CuZn", "CuZn"), "char/y": ("Cu K-edge EXAFS of CuZn", "CuZn")}, ["CuZn"])
+    assert h.home(P + "char/x", fact("CuZn", "white line", "Cu K-edge")) == P + "char/x"
