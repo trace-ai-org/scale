@@ -59,6 +59,9 @@ const WORDS = {                         // how a property reads in a question, o
   apparent_quantum_yield: ["apparent quantum yield"], quantum_yield: ["quantum yield"], energy_yield: ["energy yield"],
   photocurrent_density: ["photocurrent density"],
 };
+// the word a statement names a condition by, where one word is enough to tell it
+const STATED = { temperature: "temperature", pressure: "pressure", space_velocity: "space velocity", electrode_potential: "potential",
+  current_density: "current density", relative_humidity: "humidity", flow_rate: "flow rate" };
 // the names a bundle gives a value the scale-catal document keeps under one property
 const ALIASES = { pressure: ["pressure", "pressure_gauge"], space_velocity: ["space_velocity", "space_velocity_h2", "space_velocity_exit_gas"] };
 
@@ -196,27 +199,54 @@ export function makeQuestions(doc) {
   const together = (ts) => { const r = rank(ts.map((t) => ["", "", t]))[0]; return r ? [{ ...r, names: [] }] : []; };
   const ofReaction = (ts) => byReaction(ts, "OF_REACTION");
   const inRx = (rx) => (rx.names.length ? [reactionStep(rx)] : []);
-  const agree = need > 1 ? ", and do the sources agree" : "";
   const q = (question, kind, names, plan, least = 1) => ({ question, kind, made: true, names, plan, least });
 
-  // How a condition changes an outcome: the pair the most sources state together for a reaction, the condition varied.
-  function effect() {
+  // How a condition changes a reaction: what the sources state of it where several do, else what their tests measured.
+  const effect = () => concluded() || measured();
+
+  // The statements about a reaction that name a condition its tests state. Tests of different papers differ in more than
+  // that condition (catalyst, pressure, what a rate is given per), so their values seldom show its effect side by side;
+  // what each paper concludes does. Of the conditions many speak of, the first in the order of CONDITIONS.
+  function concluded() {
     const found = [];
+    for (const c of condsOf(tests)) {
+      const word = STATED[c];
+      if (word && tests.some((t) => has(t, c))) {
+        for (const rx of byReaction(statements.filter((s) => s.label === "Claim" && String(s.props?.statement || "").toLowerCase().includes(word)), "ABOUT")) {
+          if (rx.lead >= NEED) found.push({ ...rx, c, word });
+        }
+      }
+    }
+    const top = pick(found), x = use(top && found.find((f) => f.key === top.key && f.n * 2 >= top.n));
+    return x && q(`What do the sources conclude about the effect of ${WORDS[x.c][0]} on ${saidOf(x.name)}, and where do they disagree?`, "condition effects", [x.name],
+      bySource({ label: "Claim", as: "statement", where: [{ prop: "statement", op: "contains", value: x.word }] },
+        [{ from: "statement", edge: "ABOUT", to: "Reaction", as: "reaction", ...named(x.names) }], "reaction.name", "statement", atLeast(x)));
+  }
+
+  // The outcome measured at several values of the condition: in a graph of many sources, by a source on one catalyst.
+  function measured() {
+    const found = [];
+    const series = (ts, c) => {
+      if (sourceCount < MANY) return ts;
+      const m = new Map(), key = (t) => `${sourcesOf(t).join()}|${g.catalystOf(t)?.rec.id || ""}`;
+      for (const t of ts) (m.get(key(t)) || m.set(key(t), new Set()).get(key(t))).add(valueOf(t, c));
+      return ts.filter((t) => m.get(key(t)).size > 1);
+    };
     for (const groups of [ofReaction, together]) {
       for (const outcomes of [OUTCOMES, LAST_OUTCOMES]) {
         for (const o of found.length ? [] : outcomes) {
           const withO = tests.filter((t) => has(t, o));
           for (const c of withO.length ? condsOf(withO) : []) {
             if (c === o || (SAME[o] || []).includes(c)) continue;
-            for (const rx of groups(withO.filter((t) => has(t, c)))) {
+            for (const rx of groups(series(withO.filter((t) => has(t, c)), c))) {
               if (new Set(rx.recs.map((t) => valueOf(t, c))).size > 1) found.push({ ...rx, c, o });
             }
           }
         }
       }
     }
-    const x = use(pick(found));
-    return x && q(`How does ${WORDS[x.c][0]} change the ${WORDS[x.o][0]} ${x.name ? `in ${saidOf(x.name)}` : "of the catalysts tested"}${agree}?`, "condition effects",
+    const x = use(pick(found)), trend = need > 1 ? " within each study, and do the studies agree on the trend" : "";
+    return x && q(`How does ${WORDS[x.c][0]} change the ${WORDS[x.o][0]} ${x.name ? `in ${saidOf(x.name)}` : trend ? "" : "of the catalysts tested"}${trend}?`.replace("  ", " "), "condition effects",
       x.name ? [x.name] : [], bySource({ label: "CatalyticTest", as: "test", where: exists([x.c, x.o]) }, inRx(x),
         x.name ? "reaction.name" : "test.test_kind", "test", x.name ? atLeast(x) : 1));
   }

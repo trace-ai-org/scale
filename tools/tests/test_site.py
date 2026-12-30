@@ -309,6 +309,10 @@ def test_made_questions_are_each_graphs_own_and_verified_by_their_plans(tmp_path
     pairs = {q["kind"]: q for q in got[methanol]["qs"]}
     assert set(pairs) == DIRECTIONS - {"conditions and outcomes"} and all(q["plan"]["having"][0]["value"] == 3 for q in pairs.values())
     assert any(re.search(r"temperature|pressure", q) for q in asked[methanol]) and not any("Faradaic" in q for q in asked[methanol])
+    # a condition's effect is asked of what the sources conclude, where several state it
+    assert pairs["condition effects"]["question"] == ("What do the sources conclude about the effect of temperature on methanol "
+                                                      "synthesis from carbon monoxide, and where do they disagree?")
+    assert pairs["condition effects"]["plan"]["match"]["label"] == "Claim"
     # tests with no values: no question about them
     assert not any(q["kind"] in ("condition effects", "comparison") for q in got[tmp_path / "bare.json"]["qs"])
 
@@ -346,7 +350,8 @@ def test_made_questions_follow_what_several_sources_say_in_names_a_reader_knows(
     for _ in range(30):                                        # one paper, thirty tests of a reaction and a labelled sample
         test_of("s0", "rx3", "cat-label")
     for source, rx in (("s1", "rx1"), ("s2", "rx2"), ("s3", "rx2")):
-        test_of(source, rx, "cat-cu"), test_of(source, rx, "cat-cobalt")
+        for _ in range(2):                                     # each catalyst at two potentials: a trend within the paper
+            test_of(source, rx, "cat-cu"), test_of(source, rx, "cat-cobalt")
     for k, about in enumerate(["co"] * 5 + ["cu"] * 3 + ["label"] * 4):
         add(f"c{k}", "Claim", claim_kind="mechanism")
         link(f"c{k}", "ABOUT", about), link(f"c{k}", "REPORTED_IN", f"s{k}")
@@ -355,7 +360,7 @@ def test_made_questions_follow_what_several_sources_say_in_names_a_reader_knows(
     qs = {q["kind"]: q for q in made_questions(node, [path])[0]["qs"]}
     effect = qs["condition effects"]
     assert effect["question"] == ("How does electrode potential change the Faradaic efficiency in electrochemical "
-                                  "CO2 reduction, and do the sources agree?")
+                                  "CO2 reduction within each study, and do the studies agree on the trend?")
     assert effect["plan"]["steps"][0]["where"] == [{"prop": "name", "op": "in", "value": ["Electrochemical CO2 reduction", "CO2 reduction reaction (CO2RR)"]}]
     assert qs["roles and mechanism"]["names"] == ["Cu"]
     assert sorted(qs["comparison"]["names"][:2]) == ["Co", "Cu"]
