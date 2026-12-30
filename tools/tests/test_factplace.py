@@ -182,3 +182,40 @@ def test_a_sample_is_known_with_its_words_in_another_order():
              P + "sample/b": {"label": "CatalystSample", "props": {"name": "Fe/CeO2"}}}
     h = Homes(nodes, [], ["FeCo/CeO2 H2-p | reduced catalyst | 1.1"], lambda i: i[len(P):], {})
     assert h.subject(fact("FeCo/CeO2 H2-p")) == bare("H2-p FeCo/CeO2")
+
+
+def test_a_copys_name_keeps_what_is_not_the_sample():
+    def named(name, own, new):
+        nodes = {P + f"sample/{k}": {"label": "CatalystSample", "props": {"name": x}} for k, x in enumerate([*own, new])}
+        nodes[P + "char/a"] = {"label": "Characterization", "props": {"name": name}}
+        h = Homes(nodes, [], [], lambda i: i[len(P):], {})
+        return nodes[h._make(P + "char/a", bare(new), {bare(o) for o in own}, None)]["props"]["name"]
+    assert named("Cu 2p XPS of Cu", ["Cu"], "Cu2O") == "Cu 2p XPS of Cu2O"
+    assert named("CO oxidation on Co", ["Co"], "Ni") == "CO oxidation on Ni"
+    assert "Ag/ZnO" not in named("XRD of Cu/ZnO", ["Cu"], "Ag")
+    assert named("XRD of PTFE-coated Cu", ["PTFE-coated Cu"], "Cu2O") == "XRD of Cu2O"
+
+
+def test_the_plain_sample_of_a_treated_record_goes_to_no_other_treated_one():
+    nodes = {P + "sample/cu": {"label": "CatalystSample", "props": {"name": "Cu"}}}
+    for k in ("thiol-treated", "plasma-treated", "untreated"):
+        nodes[P + "char/" + k] = {"label": "Characterization", "props": {"name": f"contact angle of {k} Cu"}}
+    edges = {"CHARACTERIZES": {"from": ["Characterization"], "to": ["CatalystSample"]}}
+    links = [("CHARACTERIZES", i, P + "sample/cu") for i in nodes if "/char/" in i]
+    h = Homes(nodes, links, [], lambda i: i[len(P):], edges)
+    assert h.home(P + "char/untreated", fact("Cu")) == P + "char/untreated"
+    assert h.home(P + "char/thiol-treated", fact("Cu")) == P + "char/untreated"
+    del nodes[P + "char/untreated"]
+    h = Homes(nodes, [x for x in links if x[1] in nodes], [], lambda i: i[len(P):], edges)
+    assert nodes[h.home(P + "char/thiol-treated", fact("Cu"))]["props"]["name"] == "contact angle of Cu"
+
+
+def test_a_plural_description_of_a_sample_moves_nothing():
+    h = homes()
+    assert h.home(P + "test/cubes", fact("copper nanowire electrodes")) == P + "test/cubes"
+    assert h.home(P + "test/cubes", fact("bimetallic catalysts")) != P + "test/cubes"
+
+
+def test_two_names_of_the_same_words_are_two_samples_when_the_order_says_so():
+    nodes = {P + "sample/a": {"label": "CatalystSample", "props": {"name": "Cu/ZnO"}}}
+    assert Homes(nodes, [], [], lambda i: i[len(P):], {})._known(bare("ZnO/Cu")) == bare("ZnO/Cu")

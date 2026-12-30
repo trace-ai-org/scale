@@ -409,7 +409,7 @@ class Short(Run):
             if homes.tied(i):
                 continue
             own = homes.own(i) or set(named_in(homes.short(i).split("/")[1], homes.samples))
-            got = [t for x in own for t in [homes.tie(i, x)] if t]
+            got = [t for x in sorted(own) for t in [homes.tie(i, x)] if t and b.nodes[t[1]]["label"] != "Material"]      # a binder is named too
             more += [f"L {t} {homes.short(i)} {homes.short(o)} @{at.get(homes.short(i), next(iter(self.ids), '1.1'))}" for t, o in got]
             if not got:
                 open_.append(i)
@@ -423,7 +423,8 @@ class Short(Run):
                          if re.match(r"\W*L [A-Z_]+ \S+/\S+ \S+/\S+", y))])).splitlines() if x.startswith("L ")]
             except CallFailed as e:
                 self.failures["links"] = str(e)
-        return "\n".join(dict.fromkeys(text.splitlines() + more))
+        have = set(text.splitlines())
+        return "\n".join([text, *(x for x in dict.fromkeys(more) if x not in have)])
 
     @staticmethod
     def apart(text: str) -> str:
@@ -571,16 +572,21 @@ class Short(Run):
         def fits(kind: str, one: tuple, two: tuple) -> bool:
             return one[1] in (edges[kind].get("from") or [one[1]]) and two[1] in (edges[kind].get("to") or [two[1]])
 
+        def alongside(one: str, two: str) -> bool:
+            """Whether two brace lists go item by item: each names the other's ("{a,b}", "{cu-a,cu-b}")."""
+            x, y = ([w.strip().lower() for w in m.group(1).split(",")] if m else [] for m in (re.search(r"\{([^{}]*)\}", t) for t in (one, two)))
+            return len(x) == len(y) and all(a in b or b in a for a, b in zip(x, y))
+
         def one_each(line: str) -> list[str]:
             """A line for several records whose names are written in braces too, as a line for each."""
             head, bar, rest = line.partition("|")
             ids = expand(head.split()[0])
             group = re.compile(r"\{([^{}:\"]*,[^{}:\"]*)\}")
-            if len(ids) < 2 or not any(m.group(1).count(",") + 1 == len(ids) for m in group.finditer(rest)):
+            if len(ids) < 2 or "{1}" in rest or not any(m.group(1).count(",") + 1 == len(ids) for m in group.finditer(rest)):
                 return [line]
             pick = lambda k: lambda m: m.group(1).split(",")[k].strip() if m.group(1).count(",") + 1 == len(ids) else m.group()  # noqa: E731
-            return [" ".join([rid, *head.split()[1:]]) + f" | {re.sub(r'[{](1)[}]', parts[0], group.sub(pick(k), rest)).strip()}"
-                    for k, (rid, parts) in enumerate(ids)]
+            return [" ".join([rid, *head.split()[1:]]) + f" | {group.sub(pick(k), rest).strip()}"
+                    for k, (rid, _) in enumerate(ids)]
 
         def cite(line: str) -> str:
             m = re.search(r"@\s*([S\d.,\s-]+?)(?=\s*(?:\||$))", line)
@@ -608,7 +614,7 @@ class Short(Run):
             refs = list(dict.fromkeys(label[x.lower()] for t in re.findall(r"[\w.-]+/[\w.{},-]+", s.split("@")[0])
                                       for x, _ in expand(t) if x.lower() in label))
             here = [label[x.lower()] for x, _ in expand(cur) if x.lower() in label] if cur else []
-            if "{" in cur and "{" in s and s[0] != "L" and len(refs) == len(here):
+            if "{" in cur and "{" in s and s[0] != "L" and len(refs) == len(here) and alongside(cur, s):
                 pairs = list(zip(here, refs)) if s[0] == ">" else list(zip(refs, here))
             elif s[0] == "L" or len(refs) > 1 and refs[0] in here:
                 pairs = [(refs[0], r) for r in refs[1:]]
@@ -893,7 +899,7 @@ class Short(Run):
             mine = homes.subject(f) if to else None      # a value on its own sample's record goes to no other sample's
             if mine and told and mine in homes.own(b.rid(to)) and not told.startswith("as "):
                 there = {words(told[4:])} if told.startswith("new ") else homes.own(b.rid(told)) if b.rid(told) in b.nodes else set()
-                if there and not any(set(mine) & homes.telling & set(o) for o in there):
+                if there and not any(set(mine) <= set(o) for o in there):
                     return to
             if told and told.startswith("new ") and to and b.nodes[b.rid(to)]["label"] not in RUNS:
                 known = homes.of.get(bare(told[4:]))
@@ -993,7 +999,7 @@ class Short(Run):
                     by_home: dict[tuple, list[int]] = {}
                     for n in have:                       # one column can hold several units, so several quantities
                         to = home(rid, of_row[n], at)
-                        to = reviewed(to, (t, n, to), of_row[n], k, at)      # once for a row and a record, whatever the column
+                        to = reviewed(to, (t, n, rid), of_row[n], k, at)     # once for a row and a record, whatever the column
                         if to is not None:               # a cell of a thing without a record is listed
                             by_home.setdefault((to, of_row[n]["unit"]), []).append(n)
                     for (to, unit), ns in by_home.items():
@@ -1037,7 +1043,7 @@ class Short(Run):
                     about = ""                           # a band or a row is not a species' because the line says so
                 if re.fullmatch(r"(?:the |this )?(?:figure|plot|panel|image|legend)s?", (f["subject"] or "").strip(), re.I) and not f["unit"]:
                     continue                             # what a figure looks like is no value of the work
-                if re.search(r"\berror bars?\b", f"{f['subject']} {f['statement']}", re.I):
+                if re.search(r"\berror bars?$", (f["subject"] or "").strip(), re.I) or re.match(r"(?:[\w-]+ )?error bars?\b", f["statement"] or "", re.I):
                     key, prop = "error_bar", "result_values" if "result_values" in declared else prop
                 if re.search(r"\bscale bar\b", f"{f['subject']} {f['statement']}", re.I):
                     key, prop = "scale_bar", "conditions" if "conditions" in declared else prop
@@ -1059,7 +1065,7 @@ class Short(Run):
                                                      f"{f['value']} {f['context']}") and "ratio" not in f"{key} {prop}":
                         self.unprinted.append(raw.strip()[:120])   # one side of a ratio is no value
                         continue
-                    if re.search(rf"\b(?:replac(?:es|ing)|instead of|rather than|not)(?: the)?(?: earlier| first)?(?: values?)?(?: of)?(?: about| near)? {re.escape(num_said)}(?![\d.]*\d)",
+                    if re.search(rf"\b(?:replaces|instead of|rather than|not)(?: the)?(?: earlier| first)?(?: values?)?(?: of)?(?: about| near)? {re.escape(num_said)}(?![\d.]*\d)",
                                  f"{f['value']}; {f['context']}; {f['statement']}"):
                         self.unprinted.append(raw.strip()[:120])   # a reading the record itself corrects
                         continue
@@ -1152,7 +1158,8 @@ class Short(Run):
                         alt = next((p for p in ("result_values", "conditions", "properties", "settings") if p in declared_), None)
                         if alt:
                             prop_, kind_of = alt, declared_[alt].get("type")
-                before_ = earlier_step(self.line_of(one), num_said if said else str(f["value"] or "")) if (
+                before_ = earlier_step(self.line_of(one), num_said if said else str(f["value"] or ""),
+                                       bool(re.search(r"potential|current|voltage", f"{prop_} {key}"))) if (
                     b.nodes[b.rid(rid_)]["label"] in RUNS and (prop_ == "conditions" or prop_ in SETTINGS or key in SETTINGS)) else None
                 if before_ and "conditions" in declared_ and before_ not in str(b.nodes[b.rid(rid_)]["props"].get("name", "")).lower():
                     printed_as = f"{before_}_{(key if kind_of == 'map' or prop_ == 'result_values' else prop_) or 'setting'}"

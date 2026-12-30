@@ -423,7 +423,9 @@ def test_a_run_without_its_sample_is_linked_by_its_name_or_asked_about(short):
 @pytest.mark.parametrize("names, text, said", [
     (["CO2"], "Raman peak (νsCO2-)", False), (["CO2"], "1540 cm-1 band", False), (["ethylene (C2H4)"], "C2H4 FE", True),
     (["CO"], "*CO coverage", False), (["*CO"], "*CO coverage", True), (["CO", "co"], "Co loading", False),
-    (["CO2"], "CO2RR rate", True), (["CO"], "CO2-to-CO conversion", True), (["HCOOH"], "FE of HCOO-", True), (["H2"], "CO2 conversion", False)])
+    (["CO2"], "CO2RR rate", True), (["CO"], "CO2-to-CO conversion", True), (["HCOOH"], "FE of HCOO-", True), (["H2"], "CO2 conversion", False),
+    (["CO"], "Cu-1 | jCO", True), (["CO"], "FECO", True), (["C2H4"], "FEC2H4", True), (["H2"], "jH2", True), (["alcohol"], "alcohols", True),
+    (["olefins"], "olefin yield", True), (["C2+ products"], "multicarbon FE", True), (["n-propanol"], "n-PrOH rate", True), (["CO"], "jCo", False)])
 def test_a_value_is_of_a_species_its_fact_names(names, text, said):
     assert factplace.about_said(names, text, {}) is said
 
@@ -432,7 +434,10 @@ def test_a_value_is_of_a_species_its_fact_names(names, text, said):
     ("Fe | phases | 17 wt% | after calcination at 500 °C, 4 h", "500", "calcination"),
     ("spent A | FeCo | 6 % | crystallite size 24 nm; reached 515 °C", "515", "reaction"),
     ("Cu | FE | 40 % | at -0.9 V vs RHE", "-0.9", None),
-    ("Cu | crystallite size | 17 nm | calcined at 500 °C; XRD at 25 °C", "25", None)])
+    ("Cu | crystallite size | 17 nm | calcined at 500 °C; XRD at 25 °C", "25", None),
+    ("pretreated Cu-1 | reaction temperature | 523 K", "523", None), ("Cu | rate | 3 | over activated carbon at 300 °C", "300", None),
+    ("Cu | activation energy at 300 °C | 50 kJ/mol", "300", None), ("spent Cu | XRD | 3 | measured at 25 °C", "25", None),
+    ("Cu | rate | 3 | calcined at 300 °C; reaction at 300 °C", "300", None)])
 def test_the_setting_of_an_earlier_step_is_told_from_the_measurements_own(text, number, step):
     assert factplace.earlier_step(text, number) == step
 
@@ -472,3 +477,47 @@ def test_a_material_is_what_a_value_is_about_whatever_its_id_says(short):
             'char/x Characterization @1.2 | name="XRF of Cu-1"; technique=XRF\nL CHARACTERIZES char/x sample/cu-1 @1.2')
     got = short.values(text, [f"{k} char/x result_values loading mat/copper"])
     assert "USE char/x" in got and "target=mat/copper" in got
+
+
+def test_a_potential_on_an_annealed_sample_is_the_tests_own():
+    assert factplace.earlier_step("Cu-1 | CO FE | 43 % | annealed Cu-1 at -0.9 V vs RHE", "-0.9", True) is None
+    assert factplace.earlier_step("ECSA pre-treatment | CO2 electroreduction | -1.2 V", "-1.2", True) == "pretreatment"
+
+
+@pytest.mark.parametrize("statement, key", [("CO faradaic efficiency (error bars from three runs)", "CO faradaic efficiency"), ("error bar half-length", "error bar")])
+def test_only_the_size_of_an_error_bar_is_one(short, statement, key):
+    n = short.numeric = list(short.ids)
+    k = next(i for i, s in enumerate(n, 1) if short.ids[s]["statement"] == "CO faradaic efficiency")
+    short.ids[n[k - 1]]["statement"] = statement
+    got = short.values(RECORDS.split("CLAIM")[0].strip("`\n"), [f"{k} test/t1 result_values faradaic_efficiency species/co"])
+    assert ("[error_bar]" in got) is (key == "error bar")
+
+
+TWO_RUNS = ('species/co ChemicalSpecies @1.2 | name="CO"; formula="CO"; species_kind=molecule\n'
+            'sample/cu-1 CatalystSample @1.2 | name="Cu-1"; sample_kind=electrode\n'
+            'test/t1 CatalyticTest @1.2 | name="CO2 electrolysis on Cu-1"; test_kind=activity\nL USES_CATALYST test/t1 sample/cu-1 @1.2\n'
+            'test/t2 CatalyticTest @1.2 | name="long run on Cu-1"; test_kind=stability\nL USES_CATALYST test/t2 sample/cu-1 @1.2')
+
+
+def test_the_review_can_move_a_value_between_runs_of_one_sample(short):
+    n = short.numeric = list(short.ids)
+    k = next(i for i, s in enumerate(n, 1) if short.ids[s]["statement"] == "CO faradaic efficiency")
+    line = f"{k} test/t1 result_values faradaic_efficiency species/co"
+    short.told = {(line, n[k - 1]): "test/t2"}
+    assert "USE test/t2" in short.values(TWO_RUNS, [line])
+
+
+def test_names_that_are_no_sample_of_a_run_are_not_linked_to_it(short):
+    short.model = lambda m: "none"
+    got = short.linked('catalyst/co Catalyst @1.2 | name="Co"\ncatalyst/cu Catalyst @1.2 | name="Cu nanowires"\n'
+                       'material/nafion Material @1.2 | name="Nafion"\n'
+                       'test/a CatalyticTest @1.2 | name="CO electrolysis, long run"; test_kind=activity\n'
+                       'test/b CatalyticTest @1.2 | name="CO reduction on Cu nanowires with Nafion binder"; test_kind=activity')
+    assert [x for x in got.splitlines() if x.startswith("L ")] == ["L EXAMINES test/b catalyst/cu @1.2"]
+
+
+def test_brace_lists_of_different_things_are_joined_all_to_all(short):
+    got = short.mend('sample/{a,b} CatalystSample @1.2 | name="{1}"; sample_kind=batch\n'
+                     'char/{xrd,tem} Characterization @1.2 | name="{1}"; technique=XRD\n> CHARACTERIZES sample/{a,b} @1.2')
+    assert sum(x.startswith("L CHARACTERIZES") for x in got.splitlines()) == 4
+
