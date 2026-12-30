@@ -42,6 +42,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Callable
 
 from . import docmap, figurerows, figurestore, rasterfigure, sourcetext
@@ -1047,7 +1048,8 @@ BUSY = re.compile(r"\(HTTP (?:429|503|529)\)")
 
 def failure(e: Exception) -> str:
     """What a record may say of a failed call: its kind, never its text, which can hold a key or the source's words."""
-    code = getattr(e, "status_code", None) or next(iter(re.findall(r"HTTP (\d{3})", str(e))), None)
+    code = {"overloaded_error": 529, "rate_limit_error": 429}.get(getattr(e, "type", None))     # said inside a stream: status 200
+    code = code or getattr(e, "status_code", None) or next(iter(re.findall(r"HTTP (\d{3})", str(e))), None)
     why = re.search(r"(?:finish|stop)_reason (\w+)", str(e))
     return type(e).__name__ + (f" (HTTP {code})" if code else f" ({why[1]})" if why else "")
 
@@ -1070,7 +1072,7 @@ class Recorder:
             p.replace(self.answers / p.name)
         self.calls: list[dict] = []
         self.failed: list[str] = []
-        self.turn = threading.Lock()                     # calls a busy service refused wait here and go one at a time
+        self.guard, self.turns = threading.Lock(), {}    # per model: the line in which calls a busy service refused wait
         self.pictures, self.parts = [], []
         self.images = images
         self.kept = figurestore.keep(self.folder)        # the original pictures, and the map put right by them
@@ -1097,29 +1099,45 @@ class Recorder:
         d.mkdir(parents=True, exist_ok=True)
         return d
 
-    closed = False
     waits = (60, 120, 300)                               # seconds before each further try of a refused call
+    patience = 1800                                      # seconds waited for one model in all, so that a run still ends
 
     def patient(self, model: Model, messages: list[dict]) -> str:
         """A model's answer; a call the service was too busy for (HTTP 429, 503, 529) is tried again after a wait, one such call
-        at a time, so that a busy hour does not leave a record incomplete."""
+        at a time for each model, so that a busy hour does not leave a record incomplete. A model that refused to the last is
+        not waited for again until it answers a call."""
+        with self.guard:
+            state = self.turns.setdefault(id(model), SimpleNamespace(turn=threading.Lock(), closed=False, left=self.patience))
+
+        def tried() -> tuple[str, Exception | None]:
+            try:
+                got = model(messages)
+            except Exception as e:
+                if not BUSY.search(failure(e)):
+                    raise
+                return "", e
+            state.closed = False
+            return got, None
+        got, refused = tried()
+        if refused is None:
+            return got
+        queued = not state.turn.acquire(blocking=False)
+        if queued:
+            state.turn.acquire()
         try:
-            return model(messages)
-        except Exception as e:
-            if not BUSY.search(failure(e)):
-                raise
-            last = e
-        with self.turn:
-            for wait in () if self.closed else self.waits:
-                time.sleep(wait)
-                try:
-                    return model(messages)
-                except Exception as e:
-                    if not BUSY.search(failure(e)):
-                        raise
-                    last = e
-            self.closed = True                           # refused to the last: the calls behind it do not wait as long again
-        raise last
+            for wait in ((0,) if queued else ()) + self.waits:   # who stood in line has waited already: first try at once
+                if state.closed or wait > state.left:
+                    break
+                if wait:
+                    state.left -= wait
+                    time.sleep(wait)
+                got, refused = tried()
+                if refused is None:
+                    return got
+            state.closed = True
+        finally:
+            state.turn.release()
+        raise refused
 
     def ask(self, label: str, task: str, model: Model | None = None, system: str | None = None) -> str:
         m, t = model or self.model, time.time()

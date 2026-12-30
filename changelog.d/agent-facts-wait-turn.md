@@ -1,3 +1,4 @@
-- **A fact record waits for a busy service (tools; no schema change).** A call refused because the service is busy is made
-  again after a wait, one such call at a time, where it was given up before and left the record incomplete. When the
-  service refuses to the last, the calls behind it are not waited for again, and the record says which calls failed.
+- **A fact record waits for a busy service (tools; no schema change).** A call still refused as busy after the client's own
+  retries is made again after longer waits, one such call at a time for each model, so that a busy hour no longer leaves the
+  record incomplete. A model that refuses to the last is not waited for again until it answers a call, the waiting has a
+  limit, and the record lists the failed calls. An overload reported inside a streamed answer counts as busy too.
