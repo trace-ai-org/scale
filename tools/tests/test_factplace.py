@@ -441,7 +441,9 @@ def test_a_list_for_several_samples_is_put_on_none_alone():
     assert h.of_several(fact("Cu-1, Cu-2", value="H2:CO2 = 3:1; 1 bar; 320 °C", unit=None), 4) == []      # what all were run at
     xs = h.of_several(many, 4)
     assert len(xs) == 2 and h.of_several(many, 2) == [] and h.of_several(fact("Cu-1", value="1, 2, 3", unit="eV"), 3) == []
+    assert h.of_several(fact("Cu-1 coated with Cu-2", value="1, 2, 3", unit="eV"), 3) == []
     new = h.for_all(P + "char/x", xs)
+    assert {x for x in h.lines if x.startswith("L ")} == {f"L CHARACTERIZES {new[len(P):]} catalyst/{c} @{{at}}" for c in "ab"}
     assert h.nodes[new]["props"]["name"] == "XPS of Cu-1 and Cu-2" and h.for_all(P + "char/x", xs) == new
 
 
@@ -450,6 +452,10 @@ def test_a_list_for_several_samples_is_put_on_none_alone():
     ("Overpotential for ethanol", "0.48", "V", "in KCl at -0.4 V vs RHE", "-0.4", "V vs RHE", "overpotential", "applied_potential"),
     ("charge-transfer resistance", "2.1", "Ω", "lower than the plain film (5.9 Ω)", "5.9", "Ω", "resistance", "resistance_of_plain_film"),
     ("cross-section feature position", "10.25", "eV", "rapid rise above 10.3 eV", "10.3", "eV", "feature_position", ""),
+    ("onset potential", "0.95", "V", "half-wave potential 0.85 V vs RHE", "0.85", "V vs RHE", "half_wave_potential", ""),
+    ("overpotential for CO", "0.48", "V", "at -0.6 V vs RHE", "-0.6", "V vs RHE", "electrode_potential", ""),
+    ("T50", "180", "°C", "full conversion window 250-400 °C", "250-400", "°C", "full_conversion_temperature", ""),
+    ("double-layer current", "1", "V", "CV potential window 0.2-1.2 V", "0.2-1.2", "V", "potential_window", ""),
     ("CO faradaic efficiency", "94", "%", "30 % CO2 in the feed", "30", "%", "co2_share", ""),
     ("CO faradaic efficiency", "94", "%", "with 30 % CO2", "30", "%", "faradaic_efficiency", ""),
     ("CO faradaic efficiency", None, None, "94 % at first", "94", "%", "faradaic_efficiency", ""),
@@ -462,7 +468,9 @@ def test_a_number_beside_the_value_is_not_the_value(statement, value, unit, cont
     ("activation_free_energy", "Free-energy levels on the H2 path", "eV", "DFT", "free_energy_level"), ("activation_free_energy", "maximum free energy change ΔGmax, H2 pathway", "eV", "DFT", "free_energy_change"),
     ("activation_free_energy", "free energy barrier level", "eV", "DFT", None),
     ("electron_binding_energy", "peaks labelled pyridinic N", "eV", "N K-edge XANES", "photon_energy"), ("electron_binding_energy", "N 1s peak", "eV", "XPS", None),
-    ("nitrate_amount", "co-precipitation with molar ratios of 9:1", ":1", "", "molar_ratio"), ("nitrate_amount", "used", "g", "", None)])
+    ("nitrate_amount", "co-precipitation with molar ratios of 9:1", ":1", "", "molar_ratio"), ("nitrate_amount", "used", "g", "", None),
+    ("activation_energy", "apparent Eₐ of CO oxidation; Langmuir-Hinshelwood pathway", "kJ mol-1", "", None), ("activation_energy", "E_a on the energy diagram", "eV", "", None),
+    ("electron_binding_energy", "valence band maximum referenced to the Fermi edge", "eV", "UPS", None)])
 def test_a_key_says_no_more_than_the_fact(key, statement, unit, record, want):
     assert said_kind(key, fact("Cu", statement), unit, record) == want
 
@@ -471,3 +479,22 @@ def test_what_happens_as_something_else_falls_is_no_fall():
     f = fact("Er SAC", "FE remains above 90% as CO2 flow rate decreases", value="94", unit="%")
     assert relative("faradaic_efficiency", f) is None
     assert relative("faradaic_efficiency", fact("Er SAC", "FE decrease after 10 h", value="4", unit="%")) == "faradaic_efficiency_decrease"
+    assert relative("co_selectivity", fact("Cu", "CO selectivity with K as promoter, increase", value="15", unit="%")) == "co_selectivity_increase"
+    assert relative("co2_conversion", fact("Cu", "CO2 conversion while keeping selectivity, improvement over Cu-2", value="15", unit="%")) == "co2_conversion_improvement"
+
+
+@pytest.mark.parametrize("catalyst, listed, subject", [
+    ("Cu2O NCs", ["Cu2O | oxide catalyst"], "Cu2O"), ("Fe SAs/N-C", ["Fe/N-C | catalyst"], "Fe/N-C"), ("Pd1/CeO2", ["Pd1 | single-atom catalyst"], "Pd1"),
+    ("Ru/activated carbon", [], "fresh Ru catalyst")])
+def test_the_short_name_of_a_sample_is_that_sample(catalyst, listed, subject):
+    h = graph([("catalyst/a", "Catalyst", catalyst), ("test/x", "CatalyticTest", f"CO2RR on {catalyst}")], [("USES_CATALYST", "test/x", "catalyst/a")],
+              [f"{catalyst} | catalyst", *listed])
+    h.spelled.update({bare(x.partition(" |")[0]): x.partition(" |")[0] for x in [catalyst, *listed]})
+    assert h.home(P + "test/x", fact(subject)) == P + "test/x" and h.lines == []
+
+
+def test_a_precursor_in_a_runs_name_is_not_its_sample():
+    h = graph([("catalyst/a", "Catalyst", "Fe-N-C-900"), ("catalyst/z", "Catalyst", "ZIF-8"), ("test/x", "CatalyticTest", "CO2RR on ZIF-8-derived Fe-N-C")],
+              [("USES_CATALYST", "test/x", "catalyst/a")])
+    h.tie_named()
+    assert h.lines == []

@@ -728,12 +728,32 @@ char/a Characterization @1.1 | name="x"; note="see test/cpe"
     got = factgraph.two_parts(text)
     assert "test/cpe-{cu-1,cu-2} CatalyticTest" in got and "L USES_CATALYST test/cpe-cu-1 sample/s-cu-1" in got
     assert 'name="Pt/C/test/cpe"' in got and factgraph.two_parts(got) == got
+    assert factgraph.two_parts('-test/cpe/cu-1 CatalyticTest @1.2 | name="x"').startswith("-test/cpe-cu-1 ")
 
 
 def test_a_range_of_series_is_all_of_them_and_an_unknown_record_is_reported(short):
     assert factgraph.series_named("fig2:s1,fig2:s3..s5,fig2:s7-s8,fig4b:s2..fig4b:s3") == [
         "fig2:s1", "fig2:s3", "fig2:s4", "fig2:s5", "fig2:s7", "fig2:s8", "fig4b:s2", "fig4b:s3"]
-    assert factgraph.series_named("fig2:s5..s2") == ["fig2:s5..s2"] and factgraph.series_named("1,2-4") == []
+    assert factgraph.series_named("fig2:s5..s2") == ["fig2:s5"] and factgraph.series_named("1,2-4") == []
+    assert factgraph.series_named("fig2a:s1;fig2a:s2") == ["fig2a:s1", "fig2a:s2"] == factgraph.series_named("fig2a:s1..fig2a:s2")
+    assert factgraph.series_named("fig2a:s1:") == ["fig2a:s1"] and factgraph.series_named("tab1:1:2,fig2a:s1") == ["fig2a:s1"]
     short.numeric = list(short.ids)
     short.values(BASE, ["2 test/nobody result_values faradaic_efficiency"])
     assert short.unknown == ["2 test/nobody result_values faradaic_efficiency"]
+
+
+@pytest.mark.parametrize("told, want", [(None, "0.48"), ("as half-wave potential", "half_wave_potential")])
+def test_the_review_can_name_a_number_beside_the_value(short, told, want):
+    short.numeric = list(short.ids)
+    one = short.numeric[1]
+    short.ids[one].update(statement="Overpotential for CO", value="0.48", unit="V", context="KCl; -0.4 V vs RHE")
+    line = "2 test/t1 result_values overpotential = -0.4 V vs RHE"
+    short.told = {(line, one): told} if told else {}
+    got = next(x for x in short.values(BASE, [line]).splitlines() if x.startswith("."))
+    assert ("applied_potential" if told is None else want) in got
+
+
+def test_the_value_of_the_sample_compared_with_keeps_its_name(tmp_path):
+    got, _ = placed(tmp_path, [fact("result", "Cu-1", "CO faradaic efficiency", "43", "%", "higher than Cu-1 (30 %)")],
+                    "2 test/t1 result_values faradaic_efficiency = 30 %")
+    assert len(got["t1"]) == 1 and got["t1"][0][0] == 30

@@ -405,21 +405,23 @@ def as_rebuilt(facts: list[dict]) -> list[dict]:
 def two_parts(text: str) -> str:
     """The records' ids with one slash, as every later step reads them: "test/cpe/cu-1" is test/cpe-cu-1, in its links too."""
     deep = set(re.findall(r"(?m)^[\s`*-]*(?:[A-Z]\w+\s+)?([a-z]\w*/[\w.-]+/)(?=[\w.{-]+[\w.{},/-]*\s)", text))
+    changed = False
     for x in sorted(deep, key=len, reverse=True):
-        text = re.sub(rf"(?<![\w/.-]){re.escape(x)}(?=[\w.{{-])", x[:-1] + "-", text)
-    return two_parts(text) if deep else text
+        text, before = re.sub(rf"(?:(?<![\w/.-])|(?m:(?<=^-))){re.escape(x)}(?=[\w.{{-])", x[:-1] + "-", text), text
+        changed |= text != before
+    return two_parts(text) if changed else text
 
 
 def series_named(text: str) -> list[str]:
     """The series and cells an assignment's first word names: "fig2:s1,fig2:s3..s5" is four."""
     out = []
-    for part in re.split(r",\s*", text):
+    for part in re.split(r"[,;]\s*", text):
         m = re.fullmatch(r"(\w+):s(\d+)(?:\.\.|-|–)(?:\1:)?s?(\d+)", part)
         if m and int(m[2]) <= int(m[3]) < int(m[2]) + 200:
             out += [f"{m[1]}:s{n}" for n in range(int(m[2]), int(m[3]) + 1)]
         else:
-            out += [part] if ":s" in part else []
-    return out
+            out += re.findall(r"\w+:s\d+", part)
+    return list(dict.fromkeys(out))
 
 
 class Short(Run):
@@ -872,7 +874,7 @@ class Short(Run):
                     and not (f["type"] in ("material", "limitation") and not f["unit"]):
                 open_[sid] = [str(f["value"])]
         rest = [("", series[k:k + CURVES]) for k in range(0, len(series), CURVES)]
-        if len(open_) > 5:
+        if open_ and (series or len(open_) > 5):
             rest += [(k, []) for k in range(0, len(open_), PART)]
         told = ("# Not placed yet\n\nPlace each series, and in each fact each number after `not placed:` with its own line (` = <number> <unit>`); "
                 "skip a number that is no quantity of the work (an address, a date, a label).\n\n")
@@ -1105,7 +1107,7 @@ class Short(Run):
             tok = [t for n, t in enumerate(s.split()) if not (n == 1 and re.fullmatch(r"[A-Z]\*?", t))]
             if len(tok) > 2 and "/" in tok[1] and "/" not in tok[0]:    # the record on the line itself
                 rec_ids = [tok[1]] if b.rid(tok[1]) in b.nodes else []
-                if not rec_ids:
+                if not rec_ids and re.match(r"[\d,:.-]+$|\w+:", tok[0]):
                     self.unknown.append(raw.strip()[:120])
                 tok = [tok[0], *tok[2:]]
             elif any(b.rid(t) in b.nodes and b.nodes[b.rid(t)]["label"] not in ("ChemicalSpecies", "Material") for t in tok[1:] if "/" in t):
@@ -1118,7 +1120,7 @@ class Short(Run):
             about = next((t for t, lab in of_ if lab in ("ChemicalSpecies", "Material")), "")      # by its label, whatever its id's kind
             whose = next((t for t, lab in of_ if lab in TESTED and lab != "Material"), "")
             declared = b._declared(label=b.nodes[b.rid(rid)]["label"])
-            which = re.findall(r"tab\w+:[\d.,]+:\d+", tok[0]) or [x for x in series_named(tok[0]) if re.fullmatch(r"\w+:s\d+", x)]
+            which = re.findall(r"tab\w+:[\d.,]+:\d+", tok[0]) + series_named(tok[0])
             for a, z in re.findall(r"(?<![\w:.])(\d+)(?:-(\d+))?(?![\w:.])", tok[0]) if ":" not in tok[0] else []:
                 which += [self.numeric[n - 1] for n in range(int(a), int(z or a) + 1) if 0 < n <= len(self.numeric)]
             named_ = [str(v) for v in (b.nodes[b.rid(about)]["props"].get("name"), b.nodes[b.rid(about)]["props"].get("formula"),
@@ -1253,11 +1255,12 @@ class Short(Run):
                 if said and not of_value:   # a number given for another sample, in brackets after it
                     beside_ = printed_beside(f"{whole['statement']}; {whole['context']}", num_said.lstrip("<>=~ "), homes.samples)
                     if beside_:
+                        aside = ""                       # it goes to that sample's record, under its own name
                         whole = dict(whole, subject=next((n for i in homes.of.get(beside_, []) for n in [b.nodes[i]["props"]["name"]]),
                                                          homes.spelled.get(beside_) or " ".join(beside_)))
                 if said and of_value:
                     of_all = homes.of_several(whole, len(several(whole["value"])))
-                    if of_all and b.nodes[b.rid(rid)]["label"] in RUNS and len(homes.own(b.rid(rid))) == 1:
+                    if of_all and not whose and b.nodes[b.rid(rid)]["label"] in RUNS and len(homes.own(b.rid(rid))) == 1:
                         n_ = len(homes.lines)            # which of the samples a number is of, the fact does not say
                         to = homes.short(homes.for_all(b.rid(rid), of_all))
                         heads.extend(x.replace("{at}", at) for x in homes.lines[n_:])
@@ -1329,7 +1332,7 @@ class Short(Run):
                     printed_as = right
                     if kind_of != "map" and prop_ != "result_values" and "result_values" in declared_:
                         prop_, kind_of = "result_values", "list"
-                if told_ and told_.startswith("as ") and not (aside if said else ""):
+                if told_ and told_.startswith("as ") and not (said and aside == "applied_potential" and "overpotential" in told_):
                     printed_as = key_of(told_[3:])[:60] or printed_as
                     if kind_of == "value" or kind_of == "list" and prop_ != "result_values":
                         alt = next((p for p in ("result_values", "conditions", "properties", "settings") if p in declared_), None)
