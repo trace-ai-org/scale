@@ -1,0 +1,2371 @@
+{
+  "nodes": [
+    {
+      "id": "ex:pub/source/10.1002-adfm.202408848",
+      "label": "Source",
+      "props": {
+        "name": "Formation of Core-Shell Ir@TiO2 Nanoparticles through Hydrogen Treatment as Acidic Oxygen Evolution Reaction Catalysts",
+        "kind": "article",
+        "doi": "10.1002/adfm.202408848",
+        "licence": "http://creativecommons.org/licenses/by/4.0/",
+        "origin": "curated",
+        "title": "Formation of Core-Shell Ir@TiO2 Nanoparticles through Hydrogen Treatment as Acidic Oxygen Evolution Reaction Catalysts",
+        "venue": "Advanced Functional Materials",
+        "year": 2024
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/1",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 1: dissolve",
+        "action": "dissolve",
+        "description": "Dissolve TiOSO4·xH2O + H2SO4 (1.38 g) in ethylene glycol (200 mL) at 60 °C under constant stirring in a three-neck flask in a heating mantle to make a transparent solution.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "TiOSO4⋅xH2O + H2SO4 (1.38 g, Thermo Fisher Scientific) was dissolved in ethylene glycol (200 mL, 99.8%, Sigma-Aldrich) at 60 °C under constant stirring using a three-neck flask in a heating mantle to make a transparent solution.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "method": "stirring: constant",
+        "origin": "reported",
+        "temperature": {
+          "status": "present",
+          "unit": "°C",
+          "value": 60
+        }
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/12",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 12: reduce",
+        "action": "reduce",
+        "atmosphere": "not stated",
+        "description": "Seal the solution and stir in an oil bath at 80 °C for 20 h, during which the pH changed from 1–2 to 7–8 after urea reduction.",
+        "duration": {
+          "status": "present",
+          "unit": "h",
+          "value": 20
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The solution was then sealed and stirred in an oil bath at 80 °C for 20 h. During the stirring, the pH value of the solution changed from pH 1 – 2 to pH 7 – 8 after urea reduction.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "gas_flow_mode": "not_reported",
+        "method": "stirring: constant; reducing agent (dataset): urea",
+        "origin": "reported",
+        "ph": {
+          "status": "present",
+          "text_value": "1-2 to 7-8"
+        },
+        "ramp_rate": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "temperature": {
+          "status": "present",
+          "unit": "°C",
+          "value": 80
+        }
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/inter/1/7",
+      "label": "Sample",
+      "props": {
+        "name": "dried powder",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The slurry was then collected via vacuum filtration and dried overnight at 60 °C in an oven.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently, the gel-like sample was dried in an oven at 60 °C for 24 h.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/inter/1/11",
+      "label": "Sample",
+      "props": {
+        "name": "mixture",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "When the salt was fully dissolved, TiO2 NPs (250 mg) prepared by the polyol method were added to the solution.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/inter/1/16",
+      "label": "Sample",
+      "props": {
+        "name": "fine powder",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Using an agate mortar and pestle, the sample was ground to a fine powder and then annealed in a 3% H2/balanced N2 atmosphere at 500 °C for 2 h in a tube furnace (denoted as Core-shell Ir@TiO2).",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/shared/instrument/oven-c534ed",
+      "label": "Instrument",
+      "props": {
+        "name": "oven",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The slurry was then collected via vacuum filtration and dried overnight at 60 °C in an oven.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "instrument_kind": "oven",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/inter/1/13",
+      "label": "Sample",
+      "props": {
+        "name": "centrifuged solid",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After the process, centrifugation and filtration were carried out repeatedly to remove any unreacted species.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/16",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 16: mix",
+        "action": "mix",
+        "description": "Grind the sample to a fine powder using an agate mortar and pestle.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Using an agate mortar and pestle, the sample was ground to a fine powder and then annealed in a 3% H2/balanced N2 atmosphere at 500 °C for 2 h in a tube furnace (denoted as Core-shell Ir@TiO2).",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/inter/1/3",
+      "label": "Sample",
+      "props": {
+        "name": "slurry",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently, the solution was heated and refluxed at 125 °C (polyol method) for 3 h under constant stirring in the heating mantle.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/9",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 9: add",
+        "action": "add",
+        "description": "Add IrCl3·xH2O (313.5 mg) and urea (631 mg) to Type I Ultrapure water (25 mL).",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "First, IrCl3·xH2O (313.5 mg, 99.9%, Sigma-Aldrich) and urea (631 mg, Sigma-Aldrich) were added to Type I Ultrapure water (25 mL).",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/3",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 3: reflux",
+        "action": "reflux",
+        "description": "Heat and reflux the solution at 125 °C for 3 h under constant stirring in the heating mantle.",
+        "duration": {
+          "status": "present",
+          "unit": "h",
+          "value": 3
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently, the solution was heated and refluxed at 125 °C (polyol method) for 3 h under constant stirring in the heating mantle.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "method": "stirring: constant",
+        "origin": "reported",
+        "temperature": {
+          "status": "present",
+          "unit": "°C",
+          "value": 125
+        }
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/inter/1/4",
+      "label": "Sample",
+      "props": {
+        "name": "collected slurry",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After cooling the solution to room temperature, the slurry was collected by centrifugation and thoroughly washed using Type I Ultrapure water (> 18.2 MΩ cm, Millipore) several times.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/2",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 2: add",
+        "action": "add",
+        "conditions": {
+          "cooling": {
+            "status": "present",
+            "text_value": "cooled to room temperature"
+          }
+        },
+        "cooling_mode": "natural",
+        "description": "Cool the solution to room temperature, then add 1.0 M NaOH until a pH of 11 is achieved.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After cooling the solution down to room temperature, 1.0 м NaOH (97%, Sigma-Aldrich) was added to the solution until a pH of 11 was achieved as indicated by a digital pH meter.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "method": "addition: until pH 11",
+        "origin": "reported",
+        "ph": {
+          "status": "present",
+          "unit": "1",
+          "value": 11
+        }
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/phase/1",
+      "label": "Material",
+      "props": {
+        "name": "Ir (metallic Ir (FCC) + anatase TiO2)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "not located; extracted from this paper by machine, no passage recorded",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "material_family": "metal",
+        "origin": "reported",
+        "structure_type": "metallic Ir (FCC) + anatase TiO2"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/inter/1/10",
+      "label": "Sample",
+      "props": {
+        "name": "clear solution",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "When the salt was fully dissolved, TiO2 NPs (250 mg) prepared by the polyol method were added to the solution.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/17",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 17: anneal",
+        "action": "anneal",
+        "atmosphere": "3% H2/balanced N2",
+        "description": "Anneal the powder in a 3% H2/balanced N2 atmosphere at 500 °C for 2 h in a tube furnace with a ramp rate of 5 °C/min, yielding Core-shell Ir@TiO2.",
+        "duration": {
+          "status": "present",
+          "unit": "h",
+          "value": 2
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the sample was ground to a fine powder and then annealed in a 3% H2/balanced N2 atmosphere at 500 °C for 2 h in a tube furnace (denoted as Core-shell Ir@TiO2).",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "gas_flow_mode": "not_reported",
+        "method": "reducing agent (dataset): H2",
+        "origin": "reported",
+        "ramp_rate": {
+          "status": "present",
+          "unit": "°C/min",
+          "value": 5
+        },
+        "temperature": {
+          "status": "present",
+          "unit": "°C",
+          "value": 500
+        }
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/inter/1/6",
+      "label": "Sample",
+      "props": {
+        "name": "filtered slurry",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The slurry was then collected via vacuum filtration and dried overnight at 60 °C in an oven.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/inter/1/2",
+      "label": "Sample",
+      "props": {
+        "name": "solution at pH 11",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After cooling the solution down to room temperature, 1.0 м NaOH (97%, Sigma-Aldrich) was added to the solution until a pH of 11 was achieved as indicated by a digital pH meter.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/inter/1/9",
+      "label": "Sample",
+      "props": {
+        "name": "solution",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "First, IrCl3·xH2O (313.5 mg, 99.9%, Sigma-Aldrich) and urea (631 mg, Sigma-Aldrich) were added to Type I Ultrapure water (25 mL).",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/inter/1/12",
+      "label": "Sample",
+      "props": {
+        "name": "Ir-coated TiO2 (Amorphous Ir/Ti-Ox)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The solution was then sealed and stirred in an oil bath at 80 °C for 20 h. During the stirring, the pH value of the solution changed from pH 1 – 2 to pH 7 – 8 after urea reduction.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/inter/1/8",
+      "label": "Sample",
+      "props": {
+        "name": "fine powder of TiO2 NPs",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Finally, the dried powder was ground vigorously for 20 to 30 min using an agate mortar and pestle, resulting in a fine powder of TiO2 NPs.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Using an agate mortar and pestle, the sample was ground to a fine powder and then annealed in a 3% H2/balanced N2 atmosphere at 500 °C for 2 h in a tube furnace (denoted as Core-shell Ir@TiO2).",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/4",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 4: centrifuge",
+        "action": "centrifuge",
+        "conditions": {
+          "cooling": {
+            "status": "present",
+            "text_value": "cooled to room temperature"
+          }
+        },
+        "cooling_mode": "natural",
+        "description": "Cool to room temperature, then collect the slurry by centrifugation.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After cooling the solution to room temperature, the slurry was collected by centrifugation and thoroughly washed using Type I Ultrapure water (> 18.2 MΩ cm, Millipore) several times.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/6",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 6: filter",
+        "action": "filter",
+        "description": "Collect the slurry via vacuum filtration.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The slurry was then collected via vacuum filtration and dried overnight at 60 °C in an oven.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/inter/1/the-solution-85bdb1",
+      "label": "Sample",
+      "props": {
+        "name": "the solution",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "When the salt was fully dissolved, TiO2 NPs (250 mg) prepared by the polyol method were added to the solution.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/sample/1",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Ir100/TiO2, recipe 1",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "not located; extracted from this paper by machine, no passage recorded",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "batch"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/instrument/sealed-oil-bath-e4a415",
+      "label": "Instrument",
+      "props": {
+        "name": "sealed, oil bath",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The solution was then sealed and stirred in an oil bath at 80 °C for 20 h. During the stirring, the pH value of the solution changed from pH 1 – 2 to pH 7 – 8 after urea reduction.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "instrument_kind": "bath",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/13",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 13: centrifuge",
+        "action": "centrifuge",
+        "description": "Carry out centrifugation repeatedly to remove unreacted species.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After the process, centrifugation and filtration were carried out repeatedly to remove any unreacted species.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "method": "addition: repeatedly",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/15",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 15: dry",
+        "action": "dry",
+        "description": "Dry the gel-like sample in an oven at 60 °C for 24 h.",
+        "duration": {
+          "status": "present",
+          "unit": "h",
+          "value": 24
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently, the gel-like sample was dried in an oven at 60 °C for 24 h.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "temperature": {
+          "status": "present",
+          "unit": "°C",
+          "value": 60
+        }
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/10",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 10: dissolve",
+        "action": "dissolve",
+        "description": "Allow the salt to fully dissolve.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "When the salt was fully dissolved, TiO2 NPs (250 mg) prepared by the polyol method were added to the solution.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "method": "stirring: until fully dissolved",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/catalyst/1",
+      "label": "Catalyst",
+      "props": {
+        "name": "Ir100/TiO2 (monometallic)",
+        "catalyst_family": "metal",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "not located; extracted from this paper by machine, no passage recorded",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "nominal_formula": "Ir100/TiO2",
+        "note": "Composition as given in the machine extraction: the metal phase only, support excluded; nominal and measured compositions are not told apart.",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/inter/1/15",
+      "label": "Sample",
+      "props": {
+        "name": "dried gel-like sample",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently, the gel-like sample was dried in an oven at 60 °C for 24 h.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/7",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 7: dry",
+        "action": "dry",
+        "description": "Dry the filtered slurry overnight at 60 °C in an oven.",
+        "duration": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The slurry was then collected via vacuum filtration and dried overnight at 60 °C in an oven.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently, the gel-like sample was dried in an oven at 60 °C for 24 h.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "temperature": {
+          "status": "present",
+          "unit": "°C",
+          "value": 60
+        }
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/shared/instrument/heating-mantle-be1e95",
+      "label": "Instrument",
+      "props": {
+        "name": "heating mantle",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently, the solution was heated and refluxed at 125 °C (polyol method) for 3 h under constant stirring in the heating mantle.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "instrument_kind": "other",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/shared/instrument/agate-mortar-and-pestle-68b0e7",
+      "label": "Instrument",
+      "props": {
+        "name": "agate mortar and pestle",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Finally, the dried powder was ground vigorously for 20 to 30 min using an agate mortar and pestle, resulting in a fine powder of TiO2 NPs.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "instrument_kind": "other",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/inter/1/1",
+      "label": "Sample",
+      "props": {
+        "name": "transparent solution",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "TiOSO4⋅xH2O + H2SO4 (1.38 g, Thermo Fisher Scientific) was dissolved in ethylene glycol (200 mL, 99.8%, Sigma-Aldrich) at 60 °C under constant stirring using a three-neck flask in a heating mantle to make a transparent solution.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/11",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 11: add",
+        "action": "add",
+        "description": "Add TiO2 NPs (250 mg) prepared by the polyol method to the solution.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "When the salt was fully dissolved, TiO2 NPs (250 mg) prepared by the polyol method were added to the solution.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/8",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 8: mix",
+        "action": "mix",
+        "description": "Grind the dried powder vigorously for 20 to 30 min using an agate mortar and pestle, resulting in a fine powder of TiO2 NPs.",
+        "duration": {
+          "status": "present",
+          "unit": "min",
+          "value": 25
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Finally, the dried powder was ground vigorously for 20 to 30 min using an agate mortar and pestle, resulting in a fine powder of TiO2 NPs.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Using an agate mortar and pestle, the sample was ground to a fine powder and then annealed in a 3% H2/balanced N2 atmosphere at 500 °C for 2 h in a tube furnace (denoted as Core-shell Ir@TiO2).",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/shared/instrument/vacuum-filtration-b5f675",
+      "label": "Instrument",
+      "props": {
+        "name": "vacuum filtration",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The slurry was then collected via vacuum filtration and dried overnight at 60 °C in an oven.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "instrument_kind": "other",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/instrument/three-neck-flask-in-a-heating-ma-b2b6fd",
+      "label": "Instrument",
+      "props": {
+        "name": "three-neck flask in a heating mantle",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "TiOSO4⋅xH2O + H2SO4 (1.38 g, Thermo Fisher Scientific) was dissolved in ethylene glycol (200 mL, 99.8%, Sigma-Aldrich) at 60 °C under constant stirring using a three-neck flask in a heating mantle to make a transparent solution.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "instrument_kind": "flask",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/inter/1/5",
+      "label": "Sample",
+      "props": {
+        "name": "washed slurry",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the slurry was collected by centrifugation and thoroughly washed using Type I Ultrapure water (> 18.2 MΩ cm, Millipore) several times.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/14",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 14: filter",
+        "action": "filter",
+        "description": "Carry out filtration repeatedly to remove unreacted species.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After the process, centrifugation and filtration were carried out repeatedly to remove any unreacted species.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "method": "addition: repeatedly",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/state/1",
+      "label": "CatalystState",
+      "props": {
+        "name": "Ir100/TiO2, as prepared",
+        "architecture": [
+          "supported"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "not located; extracted from this paper by machine, no passage recorded",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "morphology": "morphology: round-like nanoparticles; shape: round-like",
+        "note": "From the machine extraction, which mixes what the authors aimed at and what they observed; not tied to a characterization.",
+        "origin": "reported",
+        "particle_shape": [
+          "sphere"
+        ],
+        "properties": {
+          "particle_size": {
+            "status": "present",
+            "definition": "particle size as given in the machine extraction (technique and statistic not recorded)",
+            "unit": "nm",
+            "value": 97.2
+          }
+        },
+        "state_kind": "as_prepared",
+        "unmodeled": [
+          "material class: monometallic",
+          "structural motif (metals in composition order): M1, read as Ir"
+        ]
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/prep/1",
+      "label": "Preparation",
+      "props": {
+        "name": "Preparation 1: Ir100/TiO2",
+        "description": "Prepare TiO2 nanoparticles by a polyol method: dissolve TiOSO4·xH2O + H2SO4 (1.38 g) in ethylene glycol (200 mL) at 60 °C under constant stirring in a three-neck flask in a heating mantle to make a transparent solution. Cool to room temperature, then add 1.0 M NaOH until pH 11. Heat and reflux the solution at 125 °C for 3 h under constant stirring. Cool to room temperature, collect the slurry by centrifugation and wash several times with Type I Ultrapure water, then collect via vacuum filtration and dry overnight at 60 °C in an oven. Grind the dried powder vigorously for 20–30 min using an agate mortar and pestle to yield fine TiO2 NPs. For Ir coating, add IrCl3·xH2O (313.5 mg) and urea (631 mg) to Type I Ultrapure water (25 mL); when fully dissolved, add TiO2 NPs (250 mg). Seal the solution and stir in an oil bath at 80 °C for 20 h, during which the pH changed from 1–2 to 7–8. After the process, carry out centrifugation and filtration repeatedly to remove unreacted species. Dry the gel-like sample in an oven at 60 °C for 24 h, then grind to a fine powder using an agate mortar and pestle. Finally, anneal the powder in a 3% H2/balanced N2 atmosphere at 500 °C for 2 h in a tube furnace with a ramp rate of 5 °C/min, yielding core-shell Ir@TiO2 nanoparticles with a TiO2 core of ~97 nm and an Ir-rich shell, containing 20–30 wt% Ir (target 25 wt%).",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "method": "polyol + urea reduction + annealing",
+        "note": "precursor classes: metal sulfate, metal chloride; solvent class: polyol (ethylene glycol) and water; reducing agent: urea, H2",
+        "origin": "reported",
+        "preparation_methods": [
+          "polyol"
+        ]
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/inter/1/14",
+      "label": "Sample",
+      "props": {
+        "name": "filtered solid",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After the process, centrifugation and filtration were carried out repeatedly to remove any unreacted species.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/shared/instrument/tube-furnace-987b9f",
+      "label": "Instrument",
+      "props": {
+        "name": "tube furnace",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the sample was ground to a fine powder and then annealed in a 3% H2/balanced N2 atmosphere at 500 °C for 2 h in a tube furnace (denoted as Core-shell Ir@TiO2).",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "instrument_kind": "tube furnace",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/inter/1/the-cooled-solution-de1b65",
+      "label": "Sample",
+      "props": {
+        "name": "the cooled solution",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After cooling the solution down to room temperature, 1.0 м NaOH (97%, Sigma-Aldrich) was added to the solution until a pH of 11 was achieved as indicated by a digital pH meter.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/inter/1/the-collected-slurry-dff224",
+      "label": "Sample",
+      "props": {
+        "name": "the collected slurry",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the slurry was collected by centrifugation and thoroughly washed using Type I Ultrapure water (> 18.2 MΩ cm, Millipore) several times.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/5",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 5: wash",
+        "action": "wash",
+        "description": "Wash the slurry thoroughly using Type I Ultrapure water several times.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the slurry was collected by centrifugation and thoroughly washed using Type I Ultrapure water (> 18.2 MΩ cm, Millipore) several times.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "method": "addition: several times",
+        "origin": "reported"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0001-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "TiOSO4⋅xH2O + H2SO4 (1.38 g, Thermo Fisher Scientific) was dissolved in ethylene glycol (200 mL, 99.8%, Sigma-Aldrich) at 60 °C under constant stirring using a three-neck flask in a heating mantle to make a transparent solution.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/1",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/inter/1/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0002-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 2,
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/2",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/prep/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0003-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After cooling the solution down to room temperature, 1.0 м NaOH (97%, Sigma-Aldrich) was added to the solution until a pH of 11 was achieved as indicated by a digital pH meter.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "note": "what the step's inputs were added to",
+        "origin": "reported",
+        "role": "material"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/2",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/inter/1/the-cooled-solution-de1b65"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0004-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After cooling the solution down to room temperature, 1.0 м NaOH (97%, Sigma-Aldrich) was added to the solution until a pH of 11 was achieved as indicated by a digital pH meter.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/2",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/inter/1/2"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0005-uses_instrument",
+      "type": "USES_INSTRUMENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently, the solution was heated and refluxed at 125 °C (polyol method) for 3 h under constant stirring in the heating mantle.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "role": "other"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/3",
+      "target": "ex:pub/10.1002-adfm.202408848/shared/instrument/heating-mantle-be1e95"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0006-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 3,
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/3",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/prep/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0007-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently, the solution was heated and refluxed at 125 °C (polyol method) for 3 h under constant stirring in the heating mantle.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/3",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/inter/1/3"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0008-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 4,
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/4",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/prep/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0009-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After cooling the solution to room temperature, the slurry was collected by centrifugation and thoroughly washed using Type I Ultrapure water (> 18.2 MΩ cm, Millipore) several times.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/4",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/inter/1/4"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0010-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 5,
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/5",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/prep/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0011-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the slurry was collected by centrifugation and thoroughly washed using Type I Ultrapure water (> 18.2 MΩ cm, Millipore) several times.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "note": "what the step's inputs were added to",
+        "origin": "reported",
+        "role": "material"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/5",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/inter/1/the-collected-slurry-dff224"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0012-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the slurry was collected by centrifugation and thoroughly washed using Type I Ultrapure water (> 18.2 MΩ cm, Millipore) several times.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/5",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/inter/1/5"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0013-uses_instrument",
+      "type": "USES_INSTRUMENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The slurry was then collected via vacuum filtration and dried overnight at 60 °C in an oven.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "role": "other"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/6",
+      "target": "ex:pub/10.1002-adfm.202408848/shared/instrument/vacuum-filtration-b5f675"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0014-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 6,
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/6",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/prep/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0015-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The slurry was then collected via vacuum filtration and dried overnight at 60 °C in an oven.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/6",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/inter/1/6"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0016-uses_instrument",
+      "type": "USES_INSTRUMENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The slurry was then collected via vacuum filtration and dried overnight at 60 °C in an oven.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently, the gel-like sample was dried in an oven at 60 °C for 24 h.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "role": "other"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/7",
+      "target": "ex:pub/10.1002-adfm.202408848/shared/instrument/oven-c534ed"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0017-has_formulation",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/sample/1",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/catalyst/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0018-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 7,
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/7",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/prep/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0019-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The slurry was then collected via vacuum filtration and dried overnight at 60 °C in an oven.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently, the gel-like sample was dried in an oven at 60 °C for 24 h.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/7",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/inter/1/7"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0020-uses_instrument",
+      "type": "USES_INSTRUMENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Finally, the dried powder was ground vigorously for 20 to 30 min using an agate mortar and pestle, resulting in a fine powder of TiO2 NPs.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Using an agate mortar and pestle, the sample was ground to a fine powder and then annealed in a 3% H2/balanced N2 atmosphere at 500 °C for 2 h in a tube furnace (denoted as Core-shell Ir@TiO2).",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "role": "other"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/8",
+      "target": "ex:pub/10.1002-adfm.202408848/shared/instrument/agate-mortar-and-pestle-68b0e7"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0021-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 8,
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/8",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/prep/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0022-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Finally, the dried powder was ground vigorously for 20 to 30 min using an agate mortar and pestle, resulting in a fine powder of TiO2 NPs.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Using an agate mortar and pestle, the sample was ground to a fine powder and then annealed in a 3% H2/balanced N2 atmosphere at 500 °C for 2 h in a tube furnace (denoted as Core-shell Ir@TiO2).",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/8",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/inter/1/8"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0023-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 9,
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/9",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/prep/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0024-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "First, IrCl3·xH2O (313.5 mg, 99.9%, Sigma-Aldrich) and urea (631 mg, Sigma-Aldrich) were added to Type I Ultrapure water (25 mL).",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/9",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/inter/1/9"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0025-state_of",
+      "type": "STATE_OF",
+      "props": {
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/state/1",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/sample/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0026-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 10,
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/10",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/prep/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0027-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "When the salt was fully dissolved, TiO2 NPs (250 mg) prepared by the polyol method were added to the solution.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/10",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/inter/1/10"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0028-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 11,
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/11",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/prep/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0029-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "When the salt was fully dissolved, TiO2 NPs (250 mg) prepared by the polyol method were added to the solution.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "note": "what the step's inputs were added to",
+        "origin": "reported",
+        "role": "material"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/11",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/inter/1/the-solution-85bdb1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0030-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "When the salt was fully dissolved, TiO2 NPs (250 mg) prepared by the polyol method were added to the solution.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/11",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/inter/1/11"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0031-uses_instrument",
+      "type": "USES_INSTRUMENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The solution was then sealed and stirred in an oil bath at 80 °C for 20 h. During the stirring, the pH value of the solution changed from pH 1 – 2 to pH 7 – 8 after urea reduction.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "role": "other"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/12",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/instrument/sealed-oil-bath-e4a415"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0032-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 12,
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/12",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/prep/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0033-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The solution was then sealed and stirred in an oil bath at 80 °C for 20 h. During the stirring, the pH value of the solution changed from pH 1 – 2 to pH 7 – 8 after urea reduction.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/12",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/inter/1/12"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0034-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 13,
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/13",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/prep/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0035-reached_by",
+      "type": "REACHED_BY",
+      "props": {
+        "origin": "reported",
+        "timing": "after"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/state/1",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/prep/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0036-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After the process, centrifugation and filtration were carried out repeatedly to remove any unreacted species.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/13",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/inter/1/13"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0037-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 14,
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/14",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/prep/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0038-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After the process, centrifugation and filtration were carried out repeatedly to remove any unreacted species.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/14",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/inter/1/14"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0039-uses_instrument",
+      "type": "USES_INSTRUMENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently, the gel-like sample was dried in an oven at 60 °C for 24 h.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "role": "other"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/15",
+      "target": "ex:pub/10.1002-adfm.202408848/shared/instrument/oven-c534ed"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0040-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 15,
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/15",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/prep/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0041-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently, the gel-like sample was dried in an oven at 60 °C for 24 h.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/15",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/inter/1/15"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0042-uses_instrument",
+      "type": "USES_INSTRUMENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Using an agate mortar and pestle, the sample was ground to a fine powder and then annealed in a 3% H2/balanced N2 atmosphere at 500 °C for 2 h in a tube furnace (denoted as Core-shell Ir@TiO2).",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "role": "other"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/16",
+      "target": "ex:pub/10.1002-adfm.202408848/shared/instrument/agate-mortar-and-pestle-68b0e7"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0043-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 16,
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/16",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/prep/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0044-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Using an agate mortar and pestle, the sample was ground to a fine powder and then annealed in a 3% H2/balanced N2 atmosphere at 500 °C for 2 h in a tube furnace (denoted as Core-shell Ir@TiO2).",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/16",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/inter/1/16"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0045-uses_instrument",
+      "type": "USES_INSTRUMENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the sample was ground to a fine powder and then annealed in a 3% H2/balanced N2 atmosphere at 500 °C for 2 h in a tube furnace (denoted as Core-shell Ir@TiO2).",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "role": "other"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/17",
+      "target": "ex:pub/10.1002-adfm.202408848/shared/instrument/tube-furnace-987b9f"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0046-has_phase",
+      "type": "HAS_PHASE",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "not located; extracted from this paper by machine, no passage recorded",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/state/1",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/phase/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0047-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 17,
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/17",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/prep/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0048-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the sample was ground to a fine powder and then annealed in a 3% H2/balanced N2 atmosphere at 500 °C for 2 h in a tube furnace (denoted as Core-shell Ir@TiO2).",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "note": "machine extraction: produces Core-shell Ir@TiO2",
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/17",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/sample/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0049-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/sample/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0050-uses_instrument",
+      "type": "USES_INSTRUMENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "TiOSO4⋅xH2O + H2SO4 (1.38 g, Thermo Fisher Scientific) was dissolved in ethylene glycol (200 mL, 99.8%, Sigma-Aldrich) at 60 °C under constant stirring using a three-neck flask in a heating mantle to make a transparent solution.",
+            "source": "ex:pub/source/10.1002-adfm.202408848"
+          }
+        ],
+        "origin": "reported",
+        "role": "other"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/1",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/instrument/three-neck-flask-in-a-heating-ma-b2b6fd"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0051-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 1,
+        "origin": "reported"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/1",
+      "target": "ex:pub/10.1002-adfm.202408848/syn/prep/1"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0052-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/shared/instrument/oven-c534ed",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0053-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/shared/instrument/tube-furnace-987b9f",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0054-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/shared/instrument/vacuum-filtration-b5f675",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0055-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/shared/instrument/agate-mortar-and-pestle-68b0e7",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0056-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/shared/instrument/heating-mantle-be1e95",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0057-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "not located; extracted from this paper by machine, no passage recorded"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/catalyst/1",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0058-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/instrument/sealed-oil-bath-e4a415",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0059-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/instrument/three-neck-flask-in-a-heating-ma-b2b6fd",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0060-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/inter/1/1",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0061-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/inter/1/10",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0062-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/inter/1/11",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0063-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/inter/1/12",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0064-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/inter/1/13",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0065-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/inter/1/14",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0066-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/inter/1/15",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0067-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/inter/1/16",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0068-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/inter/1/2",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0069-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/inter/1/3",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0070-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/inter/1/4",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0071-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/inter/1/5",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0072-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/inter/1/6",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0073-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/inter/1/7",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0074-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/inter/1/8",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0075-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/inter/1/9",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0076-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/inter/1/the-collected-slurry-dff224",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0077-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/inter/1/the-cooled-solution-de1b65",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0078-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/inter/1/the-solution-85bdb1",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0079-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "not located; extracted from this paper by machine, no passage recorded"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/phase/1",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0080-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0081-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/1",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0082-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/10",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0083-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/11",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0084-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/12",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0085-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/13",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0086-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/14",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0087-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/15",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0088-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/16",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0089-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/17",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0090-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/2",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0091-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/3",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0092-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/4",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0093-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/5",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0094-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/6",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0095-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/7",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0096-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/8",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0097-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/prep/1/step/9",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0098-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "not located; extracted from this paper by machine, no passage recorded"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/sample/1",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    },
+    {
+      "id": "ex:pub/10.1002-adfm.202408848/link/0099-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "not located; extracted from this paper by machine, no passage recorded"
+        ],
+        "origin": "curated"
+      },
+      "source": "ex:pub/10.1002-adfm.202408848/syn/state/1",
+      "target": "ex:pub/source/10.1002-adfm.202408848"
+    }
+  ],
+  "directed": true,
+  "graph": {
+    "data_status": "research_data",
+    "follows_domains": [
+      "catalysis"
+    ],
+    "graph_id": "ex:pub/graph/10.1002-adfm.202408848",
+    "schema": "scale-catal",
+    "schema_version": "0.8.7",
+    "stewardship": {
+      "access": "public"
+    },
+    "title": "Formation of Core-Shell Ir@TiO2 Nanoparticles through Hydrogen Treatment as Acidic Oxygen Evolution Reaction Catalysts"
+  },
+  "multigraph": true
+}
