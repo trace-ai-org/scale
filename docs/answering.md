@@ -75,8 +75,11 @@ first sentence or claim is written. Claims check what was found; they never stan
    source and locator are evidence of that record (of that entry, for a result entry) and a quoted phrase is in that
    item; a quote withheld for copyright is unverifiable, not failed. A record that a result returned only in a plan or
    an exclusion supports nothing. Given the answer's text (`--answer`), it also lists every number and cited record the
-   text states that no claim backs (`coverage`: years, pages, tables, figures, examples and patent numbers aside); each
-   is claimed, labelled as the writer's own computation (`own: {text, note}`, never checked), or dropped. It lists too
+   text states that no claim backs (`coverage`: years, pages, tables, figures, examples and patent numbers aside). A
+   number is backed by a value, a count, an own computation, a condition or the catalyst composition recorded for the
+   result a claim names (never another outcome of that test: its conversion is claimed as one), or the statement of a claim or hypothesis that an interpretation names; the interpretation's own sentence is held to that statement, not to another one's.
+   A value with decimals may be told rounded to a whole number (15.2 as 15). Each
+   listed one is claimed, labelled as the writer's own computation (`own: {text, note}`, never checked), or dropped. It lists too
    every sentence that says what the graph or its records do not hold ("the graph records only the year", "these links
    carry no outcome", "no test records the comparison", "none of the 83 values qualify"): each needs a claim whose
    `says` quotes it (an absence with its retrieval, a value whose status says it), or the wording "not found by these
@@ -111,23 +114,43 @@ and checks:
 
 1. **Context, in code.** An evidence search for the question (the graph's evidence index, hybrid or keyword-only), a
    digest of what the graph uses of its schema (each label with its count and its properties, how many records fill
-   each, the units in use and an enumeration's values; the link patterns between labels, from `scale graph stats`), and
+   each, the units in use and an enumeration's values; the link patterns between labels, from `scale graph stats`; its most
+   linked reactions by name), and
    the worked plans (three at Fast, five at Thorough) whose questions share the most words with the question (the catalysis competency questions,
    and for a graph kept as a folder its `queries/` and `use-cases/`), weighted by how much of what each plan names the
    graph holds. Each is a deterministic function of the graph and the question.
 2. **One plan.** The model writes one query plan, under the rules that matter for plans: a numeric filter states its
    unit, units and bases are kept apart, a plan that compares or ranks values takes `comparison: scientific`, and a
-   question about one result binds it with an `entries` step.
+   question about one result binds it with an `entries` step. A text query on one variable, in a plan that neither groups
+   nor orders, also matches the records' own words (a claim's statement, the names of what it is about), since a graph
+   holds no quotes of a closed paper; the result's limitations say so. Two slips are read as meant: a `text` written inside `match`, and a list of labels in `to`, which becomes any
+   label.
 3. **Run and revise.** SCALE's executor runs the plan (on the toolkit's cached graph). A plan that cannot run or
    returns no rows goes back with `scale graph explain`'s diagnostics and the rows each stage kept, at most
    `max_revisions` times (the depth's: 2 at Fast, 4 at Thorough); the model may send the same plan again when the empty result is the answer to the
-   question as asked. A plan is never weakened by code.
-4. **The answer, from the rows.** The model reads the first 30 rows (or groups) with their bound ids, values as reported
-   and evidence, the result's status, counts, stages, records left out, limitations and access, and writes a lead,
+   question as asked. A plan is never weakened by code, but for that
+   list of labels.
+4. **The answer, from the rows.** The model reads up to 40 rows (or groups) at Fast and 100 at Thorough, with their bound ids, values as reported
+   (a text up to 1,000 characters) and evidence, the result's status, counts, stages, records left out, limitations and access, and writes a lead,
    typed claims (value, relation, interpretation, count, own), each with its sentence (`says`), the claims the lead
    rests on (`lead_claims`) and limits. `render_answer` checks them as `scale graph render-answer` does and writes them
    in the cited form (below); a failed check goes back once with its failures. An answer whose check still fails says
    so at its top.
+   When more rows came back than the model reads, code picks them (`scale.ask.pick_rows`), since a result comes in the
+   graph's order, one source after another, and its first rows are often from a few sources only. A row
+   scores by how many of the returned properties it reports and how many of the question's distinctive words it holds;
+   for a question about an effect, by how much it speaks of change (raises, lowers, an optimum, depends) before that, since
+   a row that only names the condition says nothing of its effect. The best is taken each time, a source's next row
+   counting for less, so that the sources share the rows. A text counts once: a claim that a plan
+   repeats for each test of its source is picked for what it says one time. Of equal rows, the one that adds a value its source has not shown yet comes first. A comparison is
+   read within a source: for a question that asks one, the sources whose catalysts a word of the question tells apart
+   (copper in one, none in the next) come first and give their series (up to a quarter of the rows, 12 at least)
+   before their next row counts for less; a test counts once, and the writer is told which series it reads in part. The writer is told to compare only results of one source, or to say in the same sentence what differs,
+   and to name each catalyst by its composition. This ranks closeness to
+   the question, never how good a source is. A plan with an `order_by`, and a grouped result, keep their order. A plan
+   without an `order_by` whose limit cuts the result, and is above the rows the model reads, runs again with a limit of
+   5,000, so that the rows are picked before the cut. "How it was answered" says how many rows were read, from how many
+   sources, and how many of the different claims they hold.
 5. **Absences, in code.** A final result with no rows is answered without a model: "not found by these routes", an
    absence claim resting on the plan that ran, and the reminder that an absence in the graph is not one in the
    literature. At Thorough a second route runs first (below).

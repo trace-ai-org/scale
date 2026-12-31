@@ -1,9 +1,11 @@
 """The fact record (tools/factrecord.py): what code accounts for, with a scripted model in place of a real one."""
 
 import json
+import re
 
 import pytest
 
+from scale import factrecord
 from scale.factrecord import (Recorder, _label, as_folder, as_text, changed, cite_again, copied, fact_line, gaps, in_tables,
                               inventory, key_parts, layout_facts, main, noted, parse, picture_facts, printed, problem,
                               reference_list, reword, running_heads)
@@ -364,6 +366,7 @@ def test_the_second_look_sees_the_image_and_the_notes(tmp_path, monkeypatch):
     from scale import factrecord as fr
     asked, r = [], fr.Recorder.__new__(fr.Recorder)
     r.folder, r.work, r.workers, r.measure, r.calls, r.failed, r.pictures, r.looks = tmp_path, tmp_path, 1, True, [], [], [], 2
+    r.guard, r.turns = fr.threading.Lock(), {}
     (tmp_path / "work/figures/raster").mkdir(parents=True)
     monkeypatch.setattr(fr, "read_tables", lambda *a: None)
     monkeypatch.setattr(fr.rasterfigure, "jobs", lambda *a: None)
@@ -495,3 +498,151 @@ def test_a_table_read_from_its_picture_is_taken_with_its_numbers_set_otherwise_a
     monkeypatch.setattr(fr.sourcetext, "render_page", lambda *a: b"png")
     fr.read_tables(tmp_path, lambda messages: said)
     assert json.loads((tmp_path / "work/doc_map.json").read_text())["tables"][0]["read"] == read
+
+
+def test_a_picture_note_with_a_field_too_many_is_put_in_place():
+    f = factrecord.picture_facts("f | O | R | Cu-Se peak | maximum (red) | 2.2 | Å", "fig4", 6)[0]
+    assert (f["subject"], f["statement"], f["value"], f["unit"], f["context"]) == ("Cu-Se peak", "maximum (red)", "2.2", "Å", "")
+    f = factrecord.picture_facts("a | O | scheme | layer thickness | drawn to scale | 30 | µm", "fig1", 2)[0]
+    assert (f["subject"], f["statement"], f["value"], f["unit"]) == ("scheme", "layer thickness: drawn to scale", "30", "µm")
+    for line in ("a | O | O | label | red sphere | - | -", "a | R | Cu | size | 5 | nm | by eye", "a | R | Cu | size | 5 | 10 | -"):
+        f = factrecord.picture_facts(line, "fig1", 2)[0]
+        assert factrecord.in_place(f) == f and f["subject"] in ("O", "Cu")
+    for value in ("3e5", "1:3", "below 1", "(111)", "47 (CO), 12 (CH4)"):    # "1" is how a reader writes no unit
+        f = factrecord.picture_facts(f"a | R | Cu | conductivity | {value} | 1 | at 300 K", "fig1", 2)[0]
+        assert (f["value"], f["unit"]) == (value, "1")
+    f = factrecord.picture_facts("a | R | C | 1s peak | main | 284.8 | eV", "fig1", 2)[0]
+    assert (f["subject"], f["value"], f["unit"]) == ("C", "284.8", "eV")
+    f = factrecord.picture_facts("a | R | Cu | peak | maximum | 2.2 | dashed line", "fig1", 2)[0]
+    assert (f["value"], f["unit"], f["context"]) == ("2.2", None, "dashed line")
+
+
+def picture(subject, statement, value=None, unit=None, context="", key="fig2a"):
+    return {"type": "observation", "cited": False, "subject": subject, "statement": statement, "value": value, "unit": unit,
+            "context": context, "sentences": [], "picture": key, "page": "3", "read": "by eye, once"}
+
+
+NAMES = ("Cu-300 | a catalyst | 1.1", "Cu-200 | a catalyst | 1.2", "Fe0 | iron metal | 1.3", "CuO + ZnO | a mixture | 1.4", "Co | cobalt | 1.5",
+         "CO | a gas | 1.6", "Cu/C | a catalyst | 1.7")
+
+
+def named(facts, *answers, names=NAMES, captions=None, drawn=()):
+    asked, left = [], list(answers)
+
+    def ask(jobs):
+        asked.append(jobs)
+        return [left.pop(0) if left else "" for _ in jobs]
+    got, open_ = factrecord.name_samples(facts, list(names), {"fig2": "XANES of Cu-300 and Bi powder; Bi3+ peak"} if captions is None else captions,
+                                         list(drawn), ask)
+    return got, asked, open_
+
+
+def test_a_picture_note_gets_the_sample_it_is_of():
+    facts = [picture("the figure", "peaks near 40"), picture("dashed line", "highest value", "5", "eV"), picture("Cu-300", "smooth"),
+             picture("upper trace", "flat"), picture("left peak", "sharp"), picture("O", "distribution", "even"), picture("top", "dark"),
+             picture("Cu-300, Cu-200", "both flat")]
+    got, asked, open_ = named(facts, "1 | Cu-300\n2 | cu-300 + Cu-200\n3 | Bi powder\n4 | Ni foam\n5 | Cu-200\n6 | -")
+    assert [(f["subject"], f["statement"]) for f in got] == [
+        ("Cu-300", "peaks near 40"), ("Cu-300, Cu-200", "highest value (dashed line)"), ("Cu-300", "smooth"),
+        ("Bi powder", "upper trace: flat"), ("left peak", "sharp"),       # Ni foam stands nowhere: not taken
+        ("Cu-200", "distribution (O)"), ("top", "dark"), ("Cu-300, Cu-200", "both flat")]
+    assert got[1]["value"] == "5" and not open_ and len(asked) == 1
+    assert "smooth" not in asked[0][0][1] and "both flat" not in asked[0][0][1]       # a note that names its samples is not asked
+
+
+@pytest.mark.parametrize("subject, statement, answer", [
+    ("Fe foil reference", "edge", "Fe0"), ("dashed line", "Fe foil reference", "Fe0"), ("trace", "flat", "none"), ("trace", "flat", "caption"),
+    ("trace", "flat", "Bi3"), ("trace", "flat", "Cu"), ("trace", "CO adsorption", "Co2"), ("trace", "flat", "XANES of")])
+def test_a_name_that_is_not_the_notes_own_is_not_taken(subject, statement, answer):
+    got, _, _ = named([picture(subject, statement)], f"1 | {answer}")
+    assert (got[0]["subject"], got[0]["statement"]) == (subject, statement) or answer == "XANES of" and got[0]["subject"] == "XANES of"
+
+
+def test_a_sample_the_note_names_is_never_dropped():
+    facts = [picture("Cu-300 (dashed)", "flat"), picture("left", "a"), picture("right", "b")]
+    got, _, _ = named(facts, "1 | Cu-200\n2 | Cu-300\n3 | Cu-200")
+    assert [f["subject"] for f in got] == ["Cu-300 (dashed)", "Cu-300", "Cu-200"]
+
+
+def test_a_listed_name_wins_as_it_is_written():
+    got, _, _ = named([picture("a", "x"), picture("b", "y"), picture("standard deviation bar", "z")], "1 | CuO + ZnO\n2 | CO\n3 | Cu-300")
+    assert [f["subject"] for f in got] == ["CuO + ZnO", "CO", "Cu-300"]
+
+
+def test_a_panel_the_picture_does_not_carry_is_kept():
+    got, _, _ = named([picture("panel b", "flat", key="fig2"), picture("panel b", "flat", key="fig2b")], "1 | Cu-300\n2 | Cu-300")
+    assert [f["statement"] for f in got] == ["panel b: flat", "flat"]
+
+
+def test_an_answer_counts_for_its_own_call_only_and_a_gap_is_asked_again():
+    facts = [picture("line", f"note {i}", key=f"fig{i // 40 + 1}") for i in range(61)]
+    got, asked, open_ = named(facts, "\n".join(f"{k} | Cu-300" for k in range(1, 60)) + "\n60 |\n61 | Cu-200", "1 | Cu-200", "1 | Cu-200")
+    assert [f["subject"] for f in got] == ["Cu-300"] * 59 + ["Cu-200"] * 2 and not open_
+    assert [len(x) for x in asked] == [2, 1] and len({label for x in asked for label, _ in x}) == 3
+    got, _, open_ = named(facts[:2], "1 | Cu-300")
+    assert open_ == ["fig1"] and got[1]["subject"] == "line"
+
+
+def test_the_series_of_another_figure_are_not_this_ones():
+    drawn = [{"figure": k, "subject": n, "statement": "rate", "context": ""} for k, n in
+             (("fig2a:s1", "own-1"), ("fig2@S1a:s1", "si-1"), ("fig21a:s1", "far-1"))]
+    got, asked, _ = named([picture("x", "1a"), picture("y", "2b"), picture("z", "3c")], "1 | own-1\n2 | si-1\n3 | far-1", drawn=drawn)
+    assert [f["subject"] for f in got] == ["own-1", "y", "z"]
+
+
+def test_no_notes_ask_nothing():
+    assert named([picture("Cu-300", "smooth")])[1] == [] and named([])[0] == []
+
+
+def test_a_sample_in_one_of_its_states_is_a_name():
+    facts = [picture("the figure", "rate falls after reduction"), picture("left", "a"), picture("right", "b"), picture("Cu-300 trace", "c")]
+    got, _, _ = named(facts, "1 | Cu-300 H2-p\n2 | Cu-300 reduction\n3 | Cu-300 melted\n4 | Cu-300 H2-p + Cu-200 H2-p", names=(*NAMES, "H2-p | reduced in H2 | 2.1"))
+    assert [f["subject"] for f in got] == ["Cu-300 H2-p", "left", "right", "Cu-300 H2-p, Cu-200 H2-p"]      # no figure word says melted
+
+
+@pytest.mark.parametrize("subject, answer, caption", [
+    ("Cu-300 (dashed)", "Cu-200", ""), ("Cu–300 (dashed)", "Cu-200", ""), ("Fe foil", "Cu foil", "Fe foil, Cu foil"),
+    ("trace", "Cu", "rates of Cu‐300"), ("trace", "Cu", "rates of Cu−300"), ("trace", "Cu", "Cu·300"), ("the figure", "dashed line", "a dashed line")])
+def test_what_the_note_or_the_figure_says_is_not_overruled(subject, answer, caption):
+    facts = [picture("Cu-300", "smooth"), picture(subject, "flat with a dashed line")]      # the first says that Cu-300 is a sample
+    got, _, _ = named(facts, f"1 | {answer}", captions={"fig2": caption}, names=(*NAMES, "- `Ni-1` | a catalyst | 1.8"))
+    assert (got[1]["subject"], got[1]["statement"]) == (subject, "flat with a dashed line")
+
+
+@pytest.mark.parametrize("answer, caption, subject", [
+    ("Cu-300 used", "Used and fresh Cu-300", "Cu-300 used"), ("Cu-300 reduced", "H2-reduced Cu-300", "Cu-300 reduced"),
+    ("Cu-300: reduced", "reduced Cu-300", "Cu-300: reduced"), ("Cu-300 and Cu-200", "", "Cu-300 and Cu-200"),
+    ("CuO + ZnO + Cu-300", "", "CuO + ZnO, Cu-300"), ("Cu-300 | from the legend", "", "Cu-300"), ("Ni-1", "", "Ni-1"), ("cu–300", "", "Cu-300"),
+    ("Cu-200 annealed", "", "Cu-200 annealed")])
+def test_a_right_answer_is_taken_however_it_is_written(answer, caption, subject):
+    names = (*(n for n in NAMES if "Cu-200" not in n), "Cu-200 | a catalyst annealed at 300 | 1.2", "- `Ni-1` | a catalyst | 1.8")
+    got, _, _ = named([picture("the figure", "powder XRD pattern is flat")], f"1 | {answer}", captions={"fig2": caption}, names=names)
+    assert got[0]["subject"] == subject
+
+
+def test_a_note_written_again_takes_the_place_of_the_wrong_one():
+    first = "panel a\ns1: 1 2; 3 4\na | O | Cu-300 | peak | 5 | eV | -\nb | O | Cu-200 | flat | - | - | -"
+    assert factrecord.numbered(first).splitlines()[2:] == ["[n1] a | O | Cu-300 | peak | 5 | eV | -", "[n2] b | O | Cu-200 | flat | - | - | -"]
+    now, rest = factrecord.rewritten(first, "[n1] - | O | Cu-300 | peak | 7 | eV | -\n- [n2]: b | O | Cu-200 | rises | - | - | -\n"
+                                     "[n9] b | O | Ni | new | - | - | -\nn1 is wrong\ns2: 1 1; 2 2\nc | O | Co | more | - | - | -")
+    assert now.splitlines() == ["panel a", "s1: 1 2; 3 4", "a | O | Cu-300 | peak | 7 | eV | -", "b | O | Cu-200 | rises | - | - | -"]
+    assert rest.splitlines() == ["b | O | Ni | new | - | - | -", "n1 is wrong", "s2: 1 1; 2 2", "c | O | Co | more | - | - | -"]
+    assert factrecord.rewritten("", "s1: 1 2") == ("", "s1: 1 2")
+    long = "a | O | Cu-300 | three peaks at 1, 2 and 3 eV, the first the highest, and a flat tail from 4 to 9 eV | - | - | -"
+    assert factrecord.rewritten(long, "[n1] a | O | Cu-300 | the second is the highest | - | - | -") == (
+        long, "a | O | Cu-300 | the second is the highest | - | - | -")
+
+
+def test_a_rewritten_note_never_costs_another_one():
+    first = "a | O | Cu-300 | peak | 5 | eV | -\nb | O | Ag | flat | - | - | -"
+    now, rest = factrecord.rewritten(first, "[n1] a | O | Cu-300 | peak | 7 | eV | -\n[n1] a | O | Cu-300 | shoulder | 9 | eV | -\n"
+                                     "[n2] c | R | Au | scale bar | 5 | nm | -")
+    assert now.splitlines() == ["a | O | Cu-300 | peak | 7 | eV | -", "b | O | Ag | flat | - | - | -"]
+    assert rest.splitlines() == ["a | O | Cu-300 | shoulder | 9 | eV | -", "c | R | Au | scale bar | 5 | nm | -"]
+
+
+@pytest.mark.parametrize("form", ["| [n1] | {} |", "**[n1]** {}", "1. [n1] {}", "[n1], [n2] {}", "- [n1]: {}", "n1 = {}", "`[n1] {}`"])
+def test_a_numbered_note_is_read_in_the_forms_models_write(form):
+    now, rest = factrecord.rewritten("a | O | Cu-300 | peak | 5 | eV | -", form.format("a | O | Cu-300 | peak | 7 | eV | -"))
+    assert now.startswith("a | O | Cu-300 | peak | 7 | eV | -") and not rest
+    assert factrecord.rewritten("a | O | Cu | x | - | - | -", "[n1] The bar reads 7 nm")[1] == "The bar reads 7 nm"

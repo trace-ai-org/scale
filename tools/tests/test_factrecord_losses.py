@@ -3,6 +3,7 @@
 import http.server
 import json
 import threading
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
@@ -63,6 +64,75 @@ def test_a_failed_call_is_named_without_its_text(folder):  # noqa: F811
     with pytest.raises(Exception) as e:
         m([{"role": "user", "content": "x"}])
     assert "SECRET" not in str(e.value)
+
+
+def test_a_call_a_busy_service_refused_is_made_again_and_the_record_is_whole(folder, monkeypatch):
+    slept, left = [], {"facts": 2}
+    monkeypatch.setattr(fr.time, "sleep", slept.append)
+
+    class Busy(Scripted):
+        def __call__(self, messages):
+            if "Write the facts of sentences" in messages[-1]["content"] and left["facts"]:
+                left["facts"] -= 1
+                raise RuntimeError("https://x: HTTP 429: b'busy'")
+            return super().__call__(messages)
+    rec = fr.Recorder(folder, Busy(facts=FACTS), gap_parts=0).run()
+    assert rec["complete"] and rec["facts"] and slept == [60, 120]
+
+
+def test_a_service_that_stays_closed_is_waited_for_once_until_it_answers(folder, monkeypatch):
+    slept, says = [], {"code": 429}
+    monkeypatch.setattr(fr.time, "sleep", slept.append)
+
+    def model(messages):
+        if says["code"]:
+            raise RuntimeError(f"https://x: HTTP {says['code']}: b'no'")
+        return "yes"
+
+    def other(messages):
+        return model(messages)
+    r = fr.Recorder(folder, model)
+
+    def refused(m, code):
+        with pytest.raises(RuntimeError, match=code):
+            r.patient(m, [])
+    for _ in range(3):
+        refused(model, "429")
+    assert slept == [60, 120, 300]
+    refused(other, "429")                                # another model has a line of its own
+    assert slept == [60, 120, 300] * 2
+    says["code"] = 0
+    assert r.patient(model, []) == "yes"
+    says["code"] = 429
+    refused(model, "429")                                # it answered in between: waited for again
+    assert slept == [60, 120, 300] * 3
+    says["code"] = 400
+    refused(model, "400")
+    r.patience, r.turns, says["code"] = 100, {}, 429
+    refused(model, "429")                                # no longer than the run's patience
+    assert slept == [60, 120, 300] * 3 + [60]
+
+
+def test_a_refusal_said_inside_a_stream_is_one_too():
+    e = RuntimeError("Overloaded")
+    e.status_code, e.type = 200, "overloaded_error"
+    assert fr.failure(e) == "RuntimeError (HTTP 529)" and fr.BUSY.search(fr.failure(e))
+
+
+def test_calls_refused_together_do_not_each_wait_anew(folder, monkeypatch):
+    slept, left, all_in = [], [4], threading.Barrier(4)
+    monkeypatch.setattr(fr.time, "sleep", lambda s: (slept.append(s), threading.Event().wait(0.3)))
+
+    def model(messages):
+        if left[0] > 0:
+            left[0] -= 1
+            all_in.wait(5)
+            raise RuntimeError("https://x: HTTP 429: b'busy'")
+        return "yes"
+    r = fr.Recorder(folder, model)
+    with ThreadPoolExecutor(4) as pool:
+        assert list(pool.map(lambda _: r.patient(model, []), range(4))) == ["yes"] * 4
+    assert slept == [60]
 
 
 def test_an_answer_cut_at_the_limit_is_not_a_whole_one():
@@ -421,3 +491,85 @@ def test_a_run_without_a_reader_keeps_what_was_seen_and_what_failed(folder):  # 
 def test_what_is_missing_keeps_its_sign_and_its_number(folder):  # noqa: F811
     m = Scripted(facts=FACTS, check="MISSING 1.3 | -0.8 V as the bias\nMISSING 1.3, 3.5 nm particles")
     assert fr.Recorder(folder, m).run()["not_captured"]["reported_missing"] == ["1.3: -0.8 V as the bias", "1.3: 3.5 nm particles"]
+
+
+GROUPED = "Product\tPrice ($)\tV\n\t[$]\t[V]\n\t0.8\t4.7\nCO\t1.2\t6.9\n\t1.5\t9.1\n\t0.3\t0.4\nCHOH 3\t0.5\t0.6\n"
+
+
+def test_a_row_without_a_name_gets_the_one_it_falls_under(paper):
+    inv = fr.inventory(paper("Text.", segments=[GROUPED]))
+    base = "T tab1 | subject | [0]\nT tab1 | [1] | price | $ | -\nT tab1 | [2] | voltage | V | -\n"
+    facts, left = fr.layout_facts(base + "T tab1 | row 1 | header\nT tab1 | row 2 | CO\nT tab1 | rows 4-4 | CO\nT tab1 | row 5 | CH3OH", inv)
+    assert [(f["subject"], f["value"]) for f in facts if f["statement"] == "price"] == [
+        ("CO", "0.8"), ("CO", "1.2"), ("CO", "1.5"), ("CHOH 3", "0.3"), ("CHOH 3", "0.5")]
+    assert left == ["tab1: row 1 is a header: [$] | [V]"]
+
+
+def test_a_row_is_never_given_a_name_the_table_does_not_print_nor_dropped_as_a_header(paper):
+    inv = fr.inventory(paper("Text.", segments=[GROUPED]))
+    facts, left = fr.layout_facts("T tab1 | subject | [0]\nT tab1 | row 2 | Cu\nT tab1 | row 4 | header\nT tab1 | row 5 | -", inv)
+    assert [f["subject"] for f in facts if f["statement"] == "V"] == ["row 1", "row 2", "CO", "row 4", "row 5", "CHOH 3"]
+    assert "tab1: rows 1, 2, 4, 5: no name of their own, and none was given" in left
+
+
+def test_the_missing_part_of_a_name_in_two_columns_is_filled(paper):
+    inv = fr.inventory(paper("Text.", segments=["Cat\tE\tFE\nCu\t1.0\t40\n\t2.0\t50\n"]))
+    facts, _ = fr.layout_facts("T tab1 | subject | [0]+[1]\nT tab1 | [2] | FE | % | -\nT tab1 | row 2 | Cu", inv)
+    assert [f["subject"] for f in facts] == ["Cu, 1.0", "Cu, 2.0"]
+
+
+def test_a_table_with_rows_run_together_is_read_from_the_page_and_kept_if_that_fails(paper):
+    ran = "S\tj\tFE\nCu\t1.5\t10\nAg Au Pt\t2.5 3.5 4.5\t20 30 40\n"
+    good = "S\tj\tFE\nCu\t1.5\t10\nAg\t2.5\t20\nAu\t3.5\t30\nPt\t4.5\t40"
+    page = "Table 1 1.5 2.5 3.5 4.5 10 20 30 40"
+    for said, rows in ((good, 4), ("S\tj\nCu\t77.7\nAg\t88.8", 2), ("", 2)):
+        d = paper(page, segments=[ran])
+        fr.read_tables(d, lambda m, said=said: said)
+        assert len(fr.inventory(d)["tables"]["tab1"]["rows"]) == rows
+    d = paper(page, segments=[ran])
+    fr.read_tables(d, lambda m: "S\tj\tFE\nCu\t1.5\t10")                       # a reading that stopped short
+    assert len(fr.inventory(d)["tables"]["tab1"]["rows"]) == 2 and any("run together" in x for x in fr.layout_facts("", fr.inventory(d))[1])
+    d = paper(page, segments=[ran, "S\tj\tFE\nNi\t7.5\t70\n"])                    # a table of two pages is not read from one
+    fr.read_tables(d, lambda m: good)
+    assert "Ni" in [f["subject"] for f in fr.layout_facts("", fr.inventory(d))[0]]
+    d, asked = paper(page, segments=["S\tj\nCu\t1.5 2.5 3.5\n"]), []         # one such cell is a list, not rows
+    fr.read_tables(d, lambda m: asked.append(m) or "")
+    assert not asked
+
+
+def test_a_header_among_the_rows_is_said_with_the_cells_below_it_and_a_name_may_carry_a_footnotes_mark(paper):
+    inv = fr.inventory(paper("Text.", segments=["Method\tNi(L)\tCo(L)\nX-ray\t1\t2\n\tNi(M)\tCo(M)\nDFT\t3\t4\n",
+                                                "Cat\tFE\n[Co(L)]b\t5\n\t6\n"]))
+    facts, left = fr.layout_facts("T tab1 | subject | [0]\nT tab1 | row 2 | header", inv)
+    assert [(f["value"], "under the header" in f["context"] and f["context"].split("header ")[-1]) for f in facts if f["table"].startswith("tab1:")][:4] == [
+        ("1", False), ("2", False), ("3", "Ni(M)"), ("4", "Co(M)")]
+    assert fr._printed_as("[Co(L)]", ["[Co(L)]b", "[Co(M)]"]) == "[Co(L)]b" and fr._printed_as("Cu", ["Cua", "Ag"]) is None
+
+
+@pytest.mark.parametrize("name, cells, printed", [
+    ("Cu-120", ["Cu-210"], None), ("Cu2Ni1", ["Cu1Ni2"], None), ("0.5", ["-0.5"], None), ("A-1.5", ["A-15"], None), ("Cu+", ["Cu2+", "Cu-"], None),
+    ("CH3OH", ["CHOH 3", "CH 4"], "CHOH 3"), ("C2H5OH", ["CHOH 3", "CHOH 2 5"], "CHOH 2 5"), ("CH₄", ["CH 4", "CH 2 4"], "CH 4"),
+    ("Fe4Co1/CeO2", ["FeCo/CeO 4 1 2", "FeCo/CeO 3 1 2"], "FeCo/CeO 4 1 2"), ("Fe1Co4/CeO2", ["FeCo/CeO 4 1 2"], None), ("", ["Cu"], None)])
+def test_a_rows_name_is_the_one_printed_and_no_other(name, cells, printed):
+    assert fr._printed_as(name, cells) == printed
+
+
+def test_the_rows_an_answer_names_are_read_however_they_are_listed(paper):
+    inv = fr.inventory(paper("Text.", segments=["Cat\tFE\nCu\t1\n\t2\n\t3\n\t4\n\t5\n"]))
+    for rows in ("rows [2], [3], [4], [5]", "rows 2-5", "Rows 2 to 5", "rows 2, 3 and 4-5"):
+        facts, left = fr.layout_facts(f"T tab1 | subject | [0]\nT tab1 | [1] | FE | % | -\nT tab1 | {rows} | Cu\nT tab1 | row 3 | -", inv)
+        assert [(f["subject"], f["statement"]) for f in facts] == [("Cu", "FE")] * 5 and not left, rows
+
+
+def test_a_data_row_is_no_header_whatever_the_answer_says(paper):
+    inv = fr.inventory(paper("Text.", segments=["Cat\tE\tFE\n\t–0.7\t–0.8\n\t+0.7\t(0.8)\nAg\tfcc\ttrace\nAu\t1\tx\n"]))
+    facts, _ = fr.layout_facts("T tab1 | subject | [0]\n" + "\n".join(f"T tab1 | row {n} | header" for n in range(1, 5)), inv)
+    assert len(facts) == 8
+
+
+def test_two_blank_names_are_both_filled_and_the_groups_reference_goes_with_its_name(paper):
+    inv = fr.inventory(paper("Text.", segments=["Cat\tSalt\tFE\tRef\nCu\tKOH\t40\t12\n\t\t50\t\nAg\t\t60\t\n"]))
+    base = "T tab1 | subject | [0]+[1]\nT tab1 | [2] | FE | % | -\nT tab1 | cited | [3]\n"
+    for said in ("T tab1 | row 2 | Cu\nT tab1 | row 2 | KOH", "T tab1 | row 2 | Cu, KOH", "T tab1 | row 2 | Cu + KOH"):
+        facts, left = fr.layout_facts(base + said, inv)
+        assert [(f["subject"], f["cited"]) for f in facts] == [("Cu, KOH", True), ("Cu, KOH", True), ("Ag", False)] and not left

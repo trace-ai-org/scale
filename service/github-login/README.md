@@ -27,6 +27,8 @@ page, where the reader drops it.
    Any other host that runs a JavaScript module with a `fetch` handler works too.
 3. **The page.** Set `window.SCALE_GITHUB_LOGIN` in `site/config.js` to the worker's URL, by a pull request.
 
-The sign-in asks the `public_repo` scope: the page forks the repository and adds the graph on a branch of the fork;
+Sending a paper's facts asks no scope (`&for=identity`): the mailbox needs only the login. (GitHub gives a reader who
+has contributed a graph before a token with the right they gave then.) To contribute a graph, the
+sign-in asks the `public_repo` scope: the page forks the repository and adds the graph on a branch of the fork;
 the reader creates the pull request on GitHub's page. Only the origins in `ALLOWED_ORIGINS` can start a sign-in or
 receive its token, which goes to the window that opened the sign-in and nowhere else.

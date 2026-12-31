@@ -308,6 +308,70 @@ def test_coverage_lists_the_numbers_and_records_no_claim_backs(doc, spec):  # no
     assert [c["verdict"] for c in res["claims"]] == ["pass", "own", "pass"]
 
 
+def test_a_number_of_the_conclusion_an_interpretation_names_is_backed(doc, spec):  # noqa: F811
+    import copy
+    d = copy.deepcopy(doc)
+    h = next(n for n in d["nodes"] if n["id"] == "ex:r/hypothesis/h1")
+    h["props"]["statement"] = "The yield peaks at 318-320 °C and 2 atm."
+    d["nodes"].append({**copy.deepcopy(h), "id": "ex:r/hypothesis/h9", "props": {**h["props"], "statement": "It starts at 260 °C."}})
+
+    def gaps(lead, *says):
+        cs = [{"kind": "interpretation", "record": f"ex:r/hypothesis/{r}", "status": "proposed", "says": t} for r, t in says]
+        return answering.coverage("\n\n".join([lead, *(c["says"] for c in cs)]), cs, d)["numbers_not_claimed"]
+    peak, start = ("h1", "The authors put the peak at 318–320 °C and 2 atm."), ("h9", "They see it start at 260 °C.")
+    assert gaps("It starts at 260 °C and peaks near 320 °C.", peak, start) == []
+    assert gaps("It peaks at 330 °C.", peak) == ["330"]                              # no conclusion named holds it
+    assert gaps("It starts at 260 °C.", peak) == ["260"]                             # one that is not named does not back it
+    assert gaps("It has a peak.", ("h1", "The peak is at 260 °C."), start) == ["260"]    # nor does another one's number
+    assert gaps("It has a peak.", ("h0", "The peak is at 320 °C.")) == ["320"]          # no such record
+
+
+def test_the_conditions_and_composition_of_a_result_named_are_backed():
+    def q(v, u):
+        return {"status": "present", "value": v, "unit": u, "as_reported": f"{v} {u}"}
+    d = {"nodes": [
+        {"id": "ex:r/test/t", "label": "CatalyticTest", "props": {"name": "t", "temperature": q(275, "°C"), "yield": q(95, "%")}},
+        {"id": "ex:r/test/u", "label": "CatalyticTest", "props": {"name": "u", "temperature": q(345, "°C"), "yield": q(30, "%")}},
+        {"id": "ex:r/sample/s", "label": "CatalystSample", "props": {"name": "s"}},
+        {"id": "ex:r/catalyst/c", "label": "Catalyst", "props": {"name": "copper-zinc oxide (Cu/Zn = 9.5)"}},
+        {"id": "ex:r/species/zno", "label": "ChemicalSpecies", "props": {"name": "zinc oxide"}}],
+        "links": [{"source": "ex:r/test/t", "type": "USES_CATALYST", "target": "ex:r/sample/s"},
+                  {"source": "ex:r/sample/s", "type": "HAS_FORMULATION", "target": "ex:r/catalyst/c"},
+                  {"source": "ex:r/catalyst/c", "type": "HAS_COMPONENT", "target": "ex:r/species/zno",
+                   "props": {"fraction": q(0.1, "atom per atom Cu")}}]}
+    claim = {"kind": "value", "record": "ex:r/test/t", "path": "yield", "value": q(95, "%")}
+    said = "With 0.1 atom Zn per atom Cu (Cu/Zn = 9.5) it gave 95 % at 275 °C"
+    assert answering.coverage(said, [claim], d)["numbers_not_claimed"] == []
+    assert answering.coverage(said + ", and 30 % at 345 °C", [claim], d)["numbers_not_claimed"] == ["30", "345"]    # another test's
+    # nor does another outcome of the same test stand without its claim: its conversion is no yield
+    d["nodes"][0]["props"].update(conversion=q(88, "%"), result_values=[{"key": "s", "value": q(41, "%")}])
+    assert answering.coverage("The yield was 88 % or 41 %, at 275 °C", [claim], d)["numbers_not_claimed"] == ["41", "88"]
+
+
+def test_labels_rounding_and_a_values_basis_are_not_unclaimed_numbers():
+    d = {"nodes": [{"id": "ex:r/test/t", "label": "CatalyticTest", "props": {"name": "t"}}], "links": []}
+    claim = {"kind": "value", "record": "ex:r/test/t", "path": "yield",
+             "value": {"value": 15.2, "unit": "%", "basis": "rate constant at 330 °C"}}
+    said = "In expt. 15 and over catalyst 863, Cu(211) gave about 15 % (15.2 %) at 330 °C"
+    assert answering.coverage(said, [claim], d)["numbers_not_claimed"] == []
+    assert answering.coverage("It gave 16 % after 40 runs at 331 °C", [claim], d)["numbers_not_claimed"] == ["16", "331", "40"]
+    for measured in ("With this catalyst 62.5 % was converted", "With this catalyst 62.5 mol% was converted", "With catalyst 62 mol% was converted",
+                     "With this catalyst 62 percent was converted", "With this catalyst 62 per cent was converted", "Over the sample 480 K was needed",
+                     "On Cu (450) K was needed"):
+        assert len(answering.coverage(measured, [claim], d)["numbers_not_claimed"]) == 1, measured
+
+
+def test_the_results_own_counts_may_stand_in_the_limits_only(doc, spec):  # noqa: F811
+    d = doc
+    s = next(n for n in d["nodes"] if n["label"] == "Source")
+    claims = [{"kind": "own", "text": "A remark.", "note": "none"}]
+    def check(lead, limits):
+        return answering.render_answer(d, claims, lead, limits, spec=spec, style="cited", counts={345.0, 28.0})["check"]["own_words"]["numbers_not_claimed"]
+    assert s and check("A lead.", "28 sources of 345 rows were read") == []
+    assert check("It gave 345 units.", "345 rows were read") == ["345"]
+    assert check("A lead.", "It reached 346 units") == ["346"]
+
+
 def test_a_range_and_thousands_are_numbers_as_written(doc, spec):  # noqa: F811
     cov = answering.coverage("ran at 340–400 °C and 2,000 lb/in2", [{"kind": "own", "text": "340 400 2000", "note": "x"}], doc)
     assert cov["numbers_not_claimed"] == []

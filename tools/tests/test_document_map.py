@@ -544,3 +544,29 @@ def test_a_scan_with_margins_or_in_strips_is_no_picture(tmp_path, strips):
     figs = mapped(tmp_path, doc)
     assert [(f["pdf_page"], f.get("scanned")) for f in figs.values()] == [(1, True), (2, True)]
     assert all(f["region"][3] < 0.55 for f in figs.values())
+
+
+def test_the_whole_caption_comes_from_the_pages_text(tmp_path):
+    d = tmp_path / docmap.layout.SOURCE_TEXTS
+    d.mkdir(parents=True)
+    (d / "a.txt").write_text("[page 1]\nFig. 2 shows it.\n\n[page 2]\nFig. 2 | Rates of the cata-\nlysts. a Cu-300 and b Cu-200 at\n20 °C.\n"
+                             "Fig. 3 | Other. a Ni.\n\n[page 3]\nmore\n", encoding="utf-8")
+    fig = {"caption": "Fig. 2 | Rates of the", "caption_page": "2"}
+    assert docmap.caption_text(tmp_path, fig) == "Fig. 2 | Rates of the catalysts. a Cu-300 and b Cu-200 at 20 °C."
+    assert docmap.caption_text(tmp_path, {**fig, "caption_page": "9"}) == fig["caption"]
+    assert docmap.caption_text(tmp_path, {"caption": "", "page": "2"}) == ""
+
+
+def test_a_caption_starts_at_its_own_label_and_ends_before_the_next(tmp_path):
+    (tmp_path / "work/texts").mkdir(parents=True)
+    page = tmp_path / "work/texts/p.txt"
+
+    def text(body, caption):
+        page.write_text(f"[page 2]\n{body}\n", encoding="utf-8")
+        return docmap.caption_text(tmp_path, {"caption": caption, "caption_page": "2"})
+    assert text("As in (Fig. 21) and Fig. 2, body.\nFig. 2\nRates of as-\nprepared NiFe-\nlayered cata-\nlysts.", "Fig. 2") == \
+        "Fig. 2 Rates of as-prepared NiFe-layered catalysts."
+    for nxt in ("Fig. 3 Other title", "Figure 3\nOther", "Scheme 1. Other", "Supp. Fig. 3. Other", "Table II. Other", "Extended Data Fig. 3 | Other"):
+        assert text(f"Fig. 2. Rates. a, Cu.\n{nxt}", "Fig. 2. Rates.") == "Fig. 2. Rates. a, Cu."
+    for word in ("same as in", "compared with", "(same as", "as shown,"):
+        assert text(f"Fig. 2. Rates. a, {word}\nFig. 1. b, Cu-300.", "Fig. 2. Rates.").endswith("b, Cu-300."), word
