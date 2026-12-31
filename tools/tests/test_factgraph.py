@@ -447,6 +447,26 @@ def test_a_run_without_its_sample_is_linked_by_its_name_or_asked_about(short):
     assert "test/two" in asked[0].split("# All records")[0] and "test/one" not in asked[0].split("# All records")[0].split("# The records without")[1]
 
 
+def test_the_runs_of_a_long_source_are_asked_about_in_parts_with_the_facts_they_cite(short, monkeypatch):
+    monkeypatch.setattr(factgraph, "LONG", 10)
+    monkeypatch.setattr(factgraph, "ASKED", 1)
+    asked = {}
+
+    def ask(label, task, context=None, **k):
+        asked[label] = (task, context)
+        if label == "links2":
+            raise factgraph.CallFailed("links2: no answer")
+        return "L USES_CATALYST test/two sample/cu-1 @1.2"
+    monkeypatch.setattr(short, "ask", ask)
+    got = short.linked('sample/cu-1 CatalystSample @1.2 | name="Cu-1"; sample_kind=electrode\n'
+                       'test/two CatalyticTest @1.2 | name="long run"; test_kind=stability\n'
+                       'test/three CatalyticTest @1.1 | name="short run"; test_kind=activity')
+    assert "L USES_CATALYST test/two sample/cu-1 @1.2" in got and set(asked) == {"links1", "links2"}
+    assert set(short.failures) == {"links2"}
+    task, context = asked["links1"]
+    assert "test/three" not in task.split("# All records")[0] and re.search(r"(?m)^1\.2 ", context) and len(context) < len(short.context)
+
+
 @pytest.mark.parametrize("names, text, said", [
     (["CO2"], "Raman peak (νsCO2-)", False), (["CO2"], "1540 cm-1 band", False), (["ethylene (C2H4)"], "C2H4 FE", True),
     (["CO"], "*CO coverage", False), (["*CO"], "*CO coverage", True), (["CO", "co"], "Co loading", False),
@@ -966,3 +986,53 @@ def test_the_client_takes_no_cut_answer(monkeypatch):
     monkeypatch.setattr(curate_lines, "chat_client", lambda *a, **k: said.update(k))
     factrecord.client("http://x/v1", "m", None, {})
     assert said["whole"] is True
+
+
+TWO = """sample/{cu-1,cu-2} CatalystSample @1.1 | name="{Cu one,Cu two}"
+test/{cu-1,cu-2} CatalyticTest @1.1 | name="{run one,run two}"; test_kind=activity"""
+
+
+def linked_lines(text):
+    return [x.rsplit(" @", 1)[0] for x in text.splitlines() if x.startswith("L ")]
+
+
+def test_brace_lists_in_another_order_pair_the_same_names(short):
+    got = linked_lines(short.mend(TWO + "\nL USES_CATALYST test/{cu-1,cu-2} sample/{cu-2,cu-1} @1.1"))
+    assert sorted(got) == ["L USES_CATALYST test/cu-1 sample/cu-1", "L USES_CATALYST test/cu-2 sample/cu-2"]
+
+
+@pytest.mark.parametrize("said, want", [("@1.1, 1.2", "@1.1,1.2"), ("@1.1 1.2", "@1.1,1.2"), ("@1.1;1.2", "@1.1,1.2"), ("@1.2.", "@1.2"), ("@1.1,", "@1.1")])
+def test_a_citation_is_read_however_it_is_punctuated(short, said, want):
+    got = short.mend(f'sample/z CatalystSample {said} | name="Z"\n' + TWO + f"\nL USES_CATALYST test/cu-1 sample/z {said}").splitlines()
+    assert got[0] == f'sample/z CatalystSample {want} | name="Z"' and got[-1] == f"L USES_CATALYST test/cu-1 sample/z {want}"
+
+
+@pytest.mark.parametrize("by", ["test/cu-1, test/cu-2", "test/cu-1,test/cu-2", "test/{cu-1,cu-2}", "test/cu-1 test/cu-2."])
+def test_the_records_of_a_claim_line_may_have_commas(short, by):
+    claim = next(sid for sid, f in short.ids.items() if f["type"] == "claim")
+    got = linked_lines(short.mend(short.claims(TWO + f"\nCLAIM {claim} finding {by}")))
+    assert got == ["L SUPPORTS test/cu-1 claim/c1", "L SUPPORTS test/cu-2 claim/c1"]
+
+
+def test_the_supports_of_a_claim_left_out_go_to_no_other(short):
+    short.dropped = []
+    claim = next(sid for sid, f in short.ids.items() if f["type"] == "claim")
+    text = short.mend(short.claims(TWO + f"\nCLAIM {claim} finding test/cu-1\nCLAIM 9.9 finding\n< SUPPORTS test/cu-2 @1.1"))
+    assert linked_lines(text) == ["L SUPPORTS test/cu-1 claim/c1"] and "USE" not in text
+    assert sum("SUPPORTS test/cu-2" in x for x in short.dropped) == 1
+    text = short.mend(short.claims(TWO + f"\nCLAIM {claim} finding test/cu-1\nCLAIM {claim} finding\n< SUPPORTS test/cu-2 @1.1"))
+    assert "L SUPPORTS test/cu-2 claim/c1" in linked_lines(text)
+
+
+def test_what_a_claim_is_about_goes_for_every_item(short):
+    claim = next(sid for sid, f in short.ids.items() if f["type"] == "claim")
+    text = short.claims(TWO + f"\nCLAIM {claim} finding") + "\nL SUPPORTS sample/{cu-1,cu-2} claim/c1 @1.1"
+    assert [x.split()[1] for x in linked_lines(short.mend(text))] == ["ABOUT", "ABOUT"]
+
+
+@pytest.mark.parametrize("line", ["> EXAMINES species/{co,h2} @1.1", "L EXAMINES probe/{co,h2} species/{co,h2} @1.1"])
+def test_a_listed_species_under_another_id_keeps_brace_lists_in_step(short, line):
+    have = 'gas/co ChemicalSpecies @1.1 | name="CO"; formula="CO"'
+    said = 'species/{co,h2} ChemicalSpecies @1.1 | name="{CO,H2}"; formula="{CO,H2}"\nprobe/{co,h2} Characterization @1.1 | name="{CO,H2} TPD"\n' + line
+    got = linked_lines(short.next_stretch(have, said))
+    assert got == ["L EXAMINES probe/co gas/co", "L EXAMINES probe/h2 species/h2"]
