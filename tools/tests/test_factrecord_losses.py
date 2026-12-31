@@ -3,6 +3,7 @@
 import http.server
 import json
 import threading
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
@@ -63,6 +64,75 @@ def test_a_failed_call_is_named_without_its_text(folder):  # noqa: F811
     with pytest.raises(Exception) as e:
         m([{"role": "user", "content": "x"}])
     assert "SECRET" not in str(e.value)
+
+
+def test_a_call_a_busy_service_refused_is_made_again_and_the_record_is_whole(folder, monkeypatch):
+    slept, left = [], {"facts": 2}
+    monkeypatch.setattr(fr.time, "sleep", slept.append)
+
+    class Busy(Scripted):
+        def __call__(self, messages):
+            if "Write the facts of sentences" in messages[-1]["content"] and left["facts"]:
+                left["facts"] -= 1
+                raise RuntimeError("https://x: HTTP 429: b'busy'")
+            return super().__call__(messages)
+    rec = fr.Recorder(folder, Busy(facts=FACTS), gap_parts=0).run()
+    assert rec["complete"] and rec["facts"] and slept == [60, 120]
+
+
+def test_a_service_that_stays_closed_is_waited_for_once_until_it_answers(folder, monkeypatch):
+    slept, says = [], {"code": 429}
+    monkeypatch.setattr(fr.time, "sleep", slept.append)
+
+    def model(messages):
+        if says["code"]:
+            raise RuntimeError(f"https://x: HTTP {says['code']}: b'no'")
+        return "yes"
+
+    def other(messages):
+        return model(messages)
+    r = fr.Recorder(folder, model)
+
+    def refused(m, code):
+        with pytest.raises(RuntimeError, match=code):
+            r.patient(m, [])
+    for _ in range(3):
+        refused(model, "429")
+    assert slept == [60, 120, 300]
+    refused(other, "429")                                # another model has a line of its own
+    assert slept == [60, 120, 300] * 2
+    says["code"] = 0
+    assert r.patient(model, []) == "yes"
+    says["code"] = 429
+    refused(model, "429")                                # it answered in between: waited for again
+    assert slept == [60, 120, 300] * 3
+    says["code"] = 400
+    refused(model, "400")
+    r.patience, r.turns, says["code"] = 100, {}, 429
+    refused(model, "429")                                # no longer than the run's patience
+    assert slept == [60, 120, 300] * 3 + [60]
+
+
+def test_a_refusal_said_inside_a_stream_is_one_too():
+    e = RuntimeError("Overloaded")
+    e.status_code, e.type = 200, "overloaded_error"
+    assert fr.failure(e) == "RuntimeError (HTTP 529)" and fr.BUSY.search(fr.failure(e))
+
+
+def test_calls_refused_together_do_not_each_wait_anew(folder, monkeypatch):
+    slept, left, all_in = [], [4], threading.Barrier(4)
+    monkeypatch.setattr(fr.time, "sleep", lambda s: (slept.append(s), threading.Event().wait(0.3)))
+
+    def model(messages):
+        if left[0] > 0:
+            left[0] -= 1
+            all_in.wait(5)
+            raise RuntimeError("https://x: HTTP 429: b'busy'")
+        return "yes"
+    r = fr.Recorder(folder, model)
+    with ThreadPoolExecutor(4) as pool:
+        assert list(pool.map(lambda _: r.patient(model, []), range(4))) == ["yes"] * 4
+    assert slept == [60]
 
 
 def test_an_answer_cut_at_the_limit_is_not_a_whole_one():

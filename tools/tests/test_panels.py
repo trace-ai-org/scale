@@ -212,7 +212,7 @@ def test_the_looks_are_set_before_the_figures_are_read(tmp_path, monkeypatch):
     seen = {}
     monkeypatch.setattr(factrecord.figurestore, "keep", lambda folder: {})
     monkeypatch.setattr(factrecord.Recorder, "read_panels", lambda self, *a: seen.update(looks=self.looks, proof=self.proof))
-    monkeypatch.setattr(factrecord, "inventory", lambda folder: {"index": None, "sentences": [], "references": set(), "tables": {}, "figures": {}})
+    monkeypatch.setattr(factrecord, "inventory", lambda folder, *a: {"index": None, "sentences": [], "references": set(), "tables": {}, "figures": {}})
     closer = object()
     factrecord.Recorder(tmp_path, lambda m: "", figure_reader=lambda m: "", looks=2, proof=closer)
     assert seen == {"looks": 2, "proof": closer}

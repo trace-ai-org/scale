@@ -44,6 +44,7 @@ import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Callable
 
 from . import docmap, figurerows, figurestore, rasterfigure, sourcetext
@@ -272,8 +273,9 @@ def _heads(rows: list[list[str]], old: list[str]) -> bool | None:
     return True if 2 * sum(_label(c)[1] != "-" for c in cells) >= len(cells) else None
 
 
-def inventory(folder: Path) -> dict:
-    """{"index", "sentences": [(id, text)], "references": {id}, "tables": {key: {...}}, "figures": readings}."""
+def inventory(folder: Path, figures: bool = True) -> dict:
+    """{"index", "sentences": [(id, text)], "references": {id}, "tables": {key: {...}}, "figures": readings}. Without
+    ``figures`` no figure is opened: each the map lists is said not to be read."""
     texts = sorted((folder / "work" / "texts").glob("*.txt"))
     if not texts:
         raise RecordError(f"{folder}: no page texts (scale source start)")
@@ -303,10 +305,12 @@ def inventory(folder: Path) -> dict:
             have["rows"] += rows
             if t.get("read") == "by eye":
                 have["by_eye"], have["doubt"] = True, {tuple(x) for x in t.get("doubt") or []}
-    figures = figurerows.read_figures(folder) if docmap.available() else {}
     if figures:
-        figures = rasterfigure.merge(folder, figures)
-    return {"index": ix, "sentences": sents, "references": reference_list(sents), "heads": running_heads(sents), "tables": tables, "figures": figures,
+        read = figurerows.read_figures(folder) if docmap.available() else {}
+        read = rasterfigure.merge(folder, read) if read else read
+    else:
+        read = {f["key"]: {"not_read": "figures were not read in this run"} for f in (docmap.load(folder) or {}).get("figures") or []}
+    return {"index": ix, "sentences": sents, "references": reference_list(sents), "heads": running_heads(sents), "tables": tables, "figures": read,
             "in_tables": in_tables(sents, tables)}
 
 
@@ -1319,9 +1323,13 @@ def layout_facts(answer: str, inv: dict) -> tuple[list[dict], list[str]]:
 
 
 # ------------------------------------------------------------------------------------------------ the run
+BUSY = re.compile(r"\(HTTP (?:429|503|529)\)")
+
+
 def failure(e: Exception) -> str:
     """What a record may say of a failed call: its kind, never its text, which can hold a key or the source's words."""
-    code = getattr(e, "status_code", None) or next(iter(re.findall(r"HTTP (\d{3})", str(e))), None)
+    code = {"overloaded_error": 529, "rate_limit_error": 429}.get(getattr(e, "type", None))     # said inside a stream: status 200
+    code = code or getattr(e, "status_code", None) or next(iter(re.findall(r"HTTP (\d{3})", str(e))), None)
     why = re.search(r"(?:finish|stop)_reason (\w+)", str(e))
     return type(e).__name__ + (f" (HTTP {code})" if code else f" ({why[1]})" if why else "")
 
@@ -1332,7 +1340,7 @@ class Recorder:
     def __init__(self, folder: Path, model: Model, checker: Model | None = None, workers: int = 4, part: int = PART,
                  gap_parts: int = 3, figure_reader: Model | None = None, openai: bool = False, reads: int = 1,
                  second_claims: bool = False, measure: bool = True, proof: Model | None = None, looks: int = 1,
-                 proof_si: bool = False, images: str = "all"):
+                 proof_si: bool = False, images: str = "all", figures: bool = True):
         self.measure, self.proof, self.looks, self.proof_si = measure, proof, looks, proof_si
         self.second_claims = second_claims
         self.folder, self.model, self.checker = Path(folder), model, checker or model
@@ -1344,14 +1352,16 @@ class Recorder:
             p.replace(self.answers / p.name)
         self.calls: list[dict] = []
         self.failed: list[str] = []
+        self.guard, self.turns = threading.Lock(), {}    # per model: the line in which calls a busy service refused wait
         self.pictures, self.parts = [], []
         self.images = images
-        self.kept = figurestore.keep(self.folder)        # the original pictures, and the map put right by them
+        self.figures = figures                           # False: the text and the tables only, and the record says so
+        self.kept = figurestore.keep(self.folder) if figures else None   # the original pictures, and the map put right by them
         if figure_reader is not None:                    # panels only an image shows, read by eye before the inventory
             self.read_panels(figure_reader, openai, reads)
-        else:
+        elif figures:
             self.seen_before()
-        self.inv = inventory(self.folder)
+        self.inv = inventory(self.folder, figures)
         self.ix = self.inv["index"]
         self.body = [(s, t) for s, t in self.inv["sentences"] if s not in self.inv["references"]]
         self.known = {s for s, _ in self.inv["sentences"]}
@@ -1370,12 +1380,52 @@ class Recorder:
         d.mkdir(parents=True, exist_ok=True)
         return d
 
+    waits = (60, 120, 300)                               # seconds before each further try of a refused call
+    patience = 1800                                      # seconds waited for one model in all, so that a run still ends
+
+    def patient(self, model: Model, messages: list[dict]) -> str:
+        """A model's answer; a call the service was too busy for (HTTP 429, 503, 529) is tried again after a wait, one such call
+        at a time for each model, so that a busy hour does not leave a record incomplete. A model that refused to the last is
+        not waited for again until it answers a call."""
+        with self.guard:
+            state = self.turns.setdefault(id(model), SimpleNamespace(turn=threading.Lock(), closed=False, left=self.patience))
+
+        def tried() -> tuple[str, Exception | None]:
+            try:
+                got = model(messages)
+            except Exception as e:
+                if not BUSY.search(failure(e)):
+                    raise
+                return "", e
+            state.closed = False
+            return got, None
+        got, refused = tried()
+        if refused is None:
+            return got
+        queued = not state.turn.acquire(blocking=False)
+        if queued:
+            state.turn.acquire()
+        try:
+            for wait in ((0,) if queued else ()) + self.waits:   # who stood in line has waited already: first try at once
+                if state.closed or wait > state.left:
+                    break
+                if wait:
+                    state.left -= wait
+                    time.sleep(wait)
+                got, refused = tried()
+                if refused is None:
+                    return got
+            state.closed = True
+        finally:
+            state.turn.release()
+        raise refused
+
     def ask(self, label: str, task: str, model: Model | None = None, system: str | None = None) -> str:
         m, t = model or self.model, time.time()
         messages = [{"role": "system", "content": system or self.source}, {"role": "user", "content": task}]
         for again in (True, False):
             try:
-                answer = m(messages)
+                answer = self.patient(m, messages)
                 break
             except Exception as e:                       # an empty answer is asked for once more; one failed call never costs the rest
                 answer = getattr(e, "partial", "")
@@ -1478,7 +1528,7 @@ class Recorder:
         def look(messages, by: Model | None = None):
             by, t = by or reader, time.time()
             try:
-                return by(messages)
+                return self.patient(by, messages)
             except Exception as e:                       # an unread panel is listed as unread, not a failed run
                 self.failed.append(f"figure: {failure(e)}")
                 return ""
@@ -1605,7 +1655,7 @@ class Recorder:
                     "of the source), and only of those; every one of them is on a fact line or a `- ` line. Copy each id "
                     "exactly from the sentence's own line. Lines only.")
         jobs = [write(f"facts{k}", p) for k, p in enumerate(parts, 1)]
-        if self.inv["tables"] or self.inv["figures"]:
+        if self.inv["tables"] or self.figures and self.inv["figures"]:
             jobs += self.layouts(names)
         got = self.many(jobs)
         said = "\n".join(got[len(parts):])
@@ -1650,7 +1700,7 @@ class Recorder:
         for k, t in self.inv["tables"].items():
             if t["rows"]:
                 groups[0][1][k] = t
-        for k, r in self.inv["figures"].items():
+        for k, r in self.inv["figures"].items() if self.figures else ():
             ids = [f"{k}{p['panel']}:{s['id']}" for p in r.get("panels") or [] for s in (p.get("read") or {}).get("series", [])]
             if groups[-1][2] and len(groups[-1][2]) + len(ids) > self.SERIES:
                 groups.append(({}, {}, []))
@@ -1912,7 +1962,8 @@ class Recorder:
                                 "reported_missing": [x["statement"] for x in reported],
                                 "running_heads": sum(map(len, heads.values()))},
                "figures": self.kept,                      # the original pictures, kept in work/facts/figures
-               "complete": not self.failed,               # False: a call failed twice, so a part may be missing; keep the paper
+               "complete": not self.failed and (self.figures or not self.inv["figures"]) and all(t["rows"] for t in self.inv["tables"].values()),
+               # False: a call failed twice, the figures were not opened or a table was not read, so a part is missing; keep the paper
                "set_aside": {**{s: why[s]["statement"] for s in aside},
                              **{s: f"{', '.join(lost[s])}: {why[s]['statement']}" for s in self.explained if s in lost}},
                "counts": {"sentences": len(self.body), "reference_sentences": len(self.inv["references"]),

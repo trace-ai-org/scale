@@ -478,6 +478,14 @@ _NOT_FINDINGS = re.compile(r"(?:\b(?:p|pp|page|pages|table|tables|fig|figs|figur
 _NUMBER = re.compile(r"(?<![\w./#:-])[-−]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?![\w/#:-]*\])")
 _UNIT_AFTER = re.compile(r"\s*(?:%|°|K\b|atm|bar|MPa|kPa|psi|lb|kg|g\b|mg|L\b|l\b|ml|mL|cc|h\b|hr|min|s\b|mol|"
                          r"mmol|µ|μ|kcal|kJ|eV|cm|mm|nm|Å|m2|m²|ppm)")
+# what a result was measured at: these stand beside its value without a claim of their own; another outcome of the test
+# (its conversion beside its yield) never does
+_CONDITIONS = frozenset(("temperature", "pressure", "pressure_gauge", "electrode_potential", "electric_potential", "applied_voltage",
+                         "cell_voltage", "space_velocity", "space_time", "flow_rate", "feed_ratio", "ph", "irradiance", "wavelength",
+                         "relative_humidity", "back_pressure", "rotational_frequency", "duration", "time_on_stream"))
+# a label a source gives an experiment or a catalyst ("expt. 15", "catalyst 863"): never a decimal or a number with a unit
+_LABELLED = re.compile(r"\b(?:expts?|experiments?|runs?|catalysts?|samples?)\.?\s*(?:no\.?\s*)?(\d+)\b(?![.,]\d)", re.I)
+_PERCENT = re.compile(r"\s*per\s?cent\b", re.I)
 _IDS = re.compile(r"(?:ex|scale|[a-z][a-z0-9-]*):[A-Za-z0-9_.\/#()\-–]+[A-Za-z0-9_)]")
 
 
@@ -535,41 +543,21 @@ def _numbers_of(v: Any) -> set[float]:
         for k in ("value", "lower", "upper"):
             if pgraph_query._is_number(v.get(k)):
                 out.add(float(v[k]))
-        if isinstance(v.get("as_reported"), str):
-            out |= {float(x.replace(",", "")) for x in re.findall(r"\d+(?:\.\d+)?", v["as_reported"].replace(",", ""))}
+        for k in ("as_reported", "basis", "definition"):       # what it was measured at is told in its basis
+            if isinstance(v.get(k), str):
+                out |= {float(x) for x in re.findall(r"\d+(?:\.\d+)?", v[k].replace(",", ""))}
     elif pgraph_query._is_number(v):
         out.add(float(v))
     return out
 
 
-def coverage(answer: str, claims: list[dict], doc: dict) -> dict:
-    """What an answer's text states that no typed claim backs: the record ids it cites that no claim names, and the
-    numbers it reports (not years, pages, tables, figures, examples or patent numbers) that no value, count or own claim
-    holds. Each is listed; an answer whose every finding is claimed has none. It reads numbers, not their meaning: a
-    number written another way (1.2 for 1,200) is listed, for the writer to claim or say is their own."""
-    named: set[str] = set()
-    nums: set[float] = set()
-    for c in claims or []:
-        if not isinstance(c, dict):
-            continue
-        for k in ("record", "from", "to", "attributed_to"):
-            if isinstance(c.get(k), str):
-                named.add(c[k].split("#")[0])
-        for ct in c.get("cite") or []:
-            if isinstance(ct, dict) and isinstance(ct.get("source"), str):
-                named.add(ct["source"])
-        if c.get("kind") == "value":
-            nums |= _numbers_of(c.get("value"))
-        elif c.get("kind") == "count" and pgraph_query._is_number(c.get("value")):
-            nums.add(float(c["value"]))
-        elif c.get("kind") == "own" and isinstance(c.get("text"), str):
-            nums |= {float(x) for x in re.findall(r"\d+(?:\.\d+)?", c["text"].replace(",", ""))}
-            nums |= {float(c["value"])} if pgraph_query._is_number(c.get("value")) else set()
-    ids_in_doc = {n["id"] for n in doc.get("nodes") or []}
-    text = answer or ""
-    cited = sorted({m.group(0).rstrip(".,;") for m in _IDS.finditer(text)} & ids_in_doc)
+def _numbers_in(text: str, small: bool = False) -> list[tuple[str, float]]:
+    """The numbers a text reports, as written and read: not ids, years, pages, tables, patent numbers or list markers,
+    nor (unless ``small``) a small count or ordinal without a unit."""
     plain = _IDS.sub(" ", text)
     plain = _NOT_FINDINGS.sub(" ", plain)
+    plain = _LABELLED.sub(lambda m: m.group(0) if _UNIT_AFTER.match(plain, m.end()) or _PERCENT.match(plain, m.end()) else " ", plain)
+    plain = re.sub(r"\b([A-Z][a-z]?)\([0-3]{3,4}\)", r"\1 ", plain)                       # a crystal face, Cu(211)
     plain = re.sub(r"\b(?:US|GB|DE|FR)\s*\d[\d, ]{4,}\w*", " ", plain)              # patent numbers
     plain = re.sub(r"\b10\.\d{4,9}[-/][^\s\]),;]+", " ", plain)                      # DOIs and source ids from them
     plain = re.sub(r"(?m)^\s*(?:\d+[.)]|[-*])\s", " ", plain)                          # list markers
@@ -583,15 +571,88 @@ def coverage(answer: str, claims: list[dict], doc: dict) -> dict:
             continue
         if raw.isdigit() and len(raw) == 4 and 1700 <= x <= 2100:                     # a year
             continue
-        if raw.isdigit() and x < 10 and not _UNIT_AFTER.match(plain, m.end()):         # a small count or ordinal
+        if not small and raw.isdigit() and x < 10 and not _UNIT_AFTER.match(plain, m.end()):   # a small count or ordinal
             continue
         found.append((raw, x))
-    uncovered = sorted({raw for raw, x in found if not any(abs(abs(x) - abs(y)) <= 1e-9 * max(1, abs(y)) for y in nums)})
+    return found
+
+
+def _setting_numbers(nodes: dict, out: dict, rid: str) -> set[float]:
+    """The numbers a record's result is told with: its own conditions (:data:`_CONDITIONS`: a test's temperature and pressure, never another outcome of it) and the
+    composition of the catalyst it is of or used (the fraction each component's link states, and the catalyst's name)."""
+    nums: set[float] = set()
+    props = (nodes.get(rid) or {}).get("props") or {}
+    for k, v in props.items():
+        if k in _CONDITIONS:
+            for x in v if isinstance(v, list) else [v]:
+                if isinstance(x, dict):
+                    nums |= _numbers_of(x)
+    seen, todo = {rid}, [rid]
+    while todo:
+        i = todo.pop()
+        if (nodes.get(i) or {}).get("label") in ("Catalyst", "CatalystSample"):
+            nums |= {x for _, x in _numbers_in(str((nodes[i].get("props") or {}).get("name") or ""), small=True)}
+        for e in out.get(i) or []:
+            if e["type"] == "HAS_COMPONENT":
+                nums |= _numbers_of((e.get("props") or {}).get("fraction"))
+            elif e["type"] in ("USES_CATALYST", "EXAMINES", "HAS_FORMULATION") and e["target"] not in seen:
+                seen.add(e["target"])
+                todo.append(e["target"])
+    return nums
+
+
+def coverage(answer: str, claims: list[dict], doc: dict) -> dict:
+    """What an answer's text states that no typed claim backs: the record ids it cites that no claim names, and the
+    numbers it reports (not years, pages, tables, figures, examples or patent numbers) that no value, count or own claim
+    holds, nor the statement of the claim or hypothesis an interpretation names (read from the graph, never from the
+    answer), nor the conditions and catalyst composition recorded for the result a value or relation claim names. An
+    interpretation's own sentence is held to its own statement. Each is listed; an answer whose every
+    finding is claimed has none. It reads numbers, not their meaning: a number written another way (1.2 for 1,200) is
+    listed, for the writer to claim or say is their own."""
+    named: set[str] = set()
+    nums: set[float] = set()
+    stated: list[tuple[str, set[float]]] = []         # each interpretation's sentence, and the numbers of its statement
+    nodes = {n["id"]: n for n in doc.get("nodes") or []}
+    out: dict[str, list[dict]] = {}
+    for e in doc.get("links") or []:
+        out.setdefault(e["source"], []).append(e)
+    for c in claims or []:
+        if not isinstance(c, dict):
+            continue
+        if c.get("kind") in ("value", "relation"):
+            nums |= _setting_numbers(nodes, out, str(c.get("record") or c.get("from")).split("#")[0])
+        if c.get("kind") == "interpretation":
+            said = ((nodes.get(str(c.get("record"))) or {}).get("props") or {}).get("statement")
+            stated.append((c["says"] if isinstance(c.get("says"), str) else "",
+                           {x for _, x in _numbers_in(said, small=True)} if isinstance(said, str) else set()))
+        for k in ("record", "from", "to", "attributed_to"):
+            if isinstance(c.get(k), str):
+                named.add(c[k].split("#")[0])
+        for ct in c.get("cite") or []:
+            if isinstance(ct, dict) and isinstance(ct.get("source"), str):
+                named.add(ct["source"])
+        if c.get("kind") == "value":
+            nums |= _numbers_of(c.get("value"))
+        elif c.get("kind") == "count" and pgraph_query._is_number(c.get("value")):
+            nums.add(float(c["value"]))
+        elif c.get("kind") == "own" and isinstance(c.get("text"), str):
+            nums |= {float(x) for x in re.findall(r"\d+(?:\.\d+)?", c["text"].replace(",", ""))}
+            nums |= {float(c["value"])} if pgraph_query._is_number(c.get("value")) else set()
+    text = answer or ""
+    cited = sorted({m.group(0).rstrip(".,;") for m in _IDS.finditer(text)} & set(nodes))
+    found = _numbers_in(text)
+
+    def backed(x: float, by: set[float]) -> bool:
+        return any(abs(abs(x) - abs(y)) <= 1e-9 * max(1, abs(y))
+                   or (x >= 10 and x == int(x) and y != int(y) and x == round(abs(y))) for y in by)    # 15.2 told as 15
+    # a sentence about a conclusion is held to that conclusion: another one's number does not back it
+    uncovered = {raw for raw, x in found if not backed(x, nums | set().union(*(own for _, own in stated)))}
+    uncovered |= {raw for says, own in stated for raw, x in _numbers_in(says) if not backed(x, nums | own)}
     unnamed = sorted(i for i in cited if i not in named)
     says = [c["says"] for c in claims or [] if isinstance(c, dict) and isinstance(c.get("says"), str)]
     negs = negative_sentences(text)
     unbacked = [n for n in negs if not any(_backs(x, n) for x in says)]
-    return {"numbers": len(found), "numbers_not_claimed": uncovered, "records_cited": len(cited),
+    return {"numbers": len(found), "numbers_not_claimed": sorted(uncovered), "records_cited": len(cited),
             "records_not_claimed": unnamed, "negative_statements": len(negs),
             "negative_statements_not_claimed": unbacked,
             "complete": not uncovered and not unnamed and not unbacked,
@@ -803,7 +864,7 @@ def _cites(c: dict, prefix: str | None, rid: str | None = None) -> str:
 def render_answer(doc: dict, claims: list[dict], lead: str, limits: str | None = None, short_ids: bool = False,
                   spec: dict | None = None, search: Callable[..., dict] | None = None, graph=None,
                   evidence_index=None, style: str = "table", result: dict | None = None,
-                  lead_claims: list | None = None) -> dict:
+                  lead_claims: list | None = None, counts: set | None = None) -> dict:
     """An answer written from its typed claims, so each fact is written once: the lead (the writer's own sentences),
     then the values as one table (record, what, the value as reported, its citation), the relations and counts, the
     authors' readings, what is missing (each absence in the wording its claim states) and the writer's own
@@ -816,7 +877,8 @@ def render_answer(doc: dict, claims: list[dict], lead: str, limits: str | None =
 
     ``style="cited"`` writes the same claims in the cited form instead (:func:`cited_answer`): a prose lead, one bullet
     per point, a Limits line whose counts come from ``result`` and numbered sources; it returns {markdown, cited,
-    check}, ``cited`` being the structure a page renders. The default, ``"table"``, is the form above."""
+    check}, ``cited`` being the structure a page renders. ``counts`` are the numbers of the result itself (its rows and
+    sources), which the Limits may state without a claim. The default, ``"table"``, is the form above."""
     if style not in ("table", "cited"):
         raise ScaleError(f"style is table or cited, not {style!r}")
     if not isinstance(claims, list) or not isinstance(lead, str) or not lead.strip():
@@ -829,6 +891,12 @@ def render_answer(doc: dict, claims: list[dict], lead: str, limits: str | None =
         own_words = [lead, limits or ""] + [c["says"] for c in claims if isinstance(c, dict) and isinstance(c.get("says"), str)
                                             and c.get("kind") != "own"]
         cov = coverage("\n\n".join(x for x in own_words if x), claims, doc)
+        if counts and limits:                      # the result's own counts, in the Limits only
+            rest = coverage("\n\n".join(x for x in [lead, *own_words[2:]] if x), claims, doc)["numbers_not_claimed"]
+            cov["numbers_not_claimed"] = [x for x in cov["numbers_not_claimed"]
+                                          if x in rest or float(x.replace(",", "")) not in counts]
+            cov["complete"] = not any(cov[k] for k in ("numbers_not_claimed", "records_not_claimed",
+                                                       "negative_statements_not_claimed"))
         check = {"summary": rep["summary"],
                  "failures": [{k: r[k] for k in ("index", "kind", "verdict", "reasons") if k in r}
                               for r in rep["claims"] if r["verdict"] in ("fail", "unverifiable")],

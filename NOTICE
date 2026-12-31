@@ -20,6 +20,14 @@ Third-party material
   no text of them is reproduced. The exporter for the knowledge-graph bundle format (kg-bundle,
   tools/kgbundle.py) is SCALE code; no code or text of the format's specification is included.
 
+  PyMuPDF and MuPDF (Artifex Software, Inc.; GNU AGPL version 3, or a commercial licence from Artifex) are used
+  and not included: no file of the repository holds their code. The command line uses PyMuPDF when a person
+  installs the `pdf` extra. The graph explorer's "Make facts" (site/factsworker.js) loads it into the reader's
+  browser from Pyodide's distribution, unchanged by SCALE; that part of the page, as it runs with PyMuPDF, is
+  offered under the GNU AGPL version 3, and the page says so with links to the sources. SCALE's own files stay
+  under the licences above. Whoever offers that part under other terms needs a licence from Artifex.
+  Sources: https://github.com/pymupdf/PyMuPDF and https://github.com/ArtifexSoftware/mupdf
+
 Project data
   Curated project data that is not cleared for publication is never committed: every committed document
   states access public, and `scale check` verifies it. Such data stays with its project, under the
