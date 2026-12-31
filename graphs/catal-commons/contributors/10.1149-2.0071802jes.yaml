@@ -1,0 +1,9 @@
+contributions:
+- github: hlxin
+  source: 10.1149-2.0071802jes
+  added: '2026-12-31'
+  records: 100
+  links: 382
+  props: 1432
+  triples: 524
+  completeness: 0.617

@@ -1,0 +1,1563 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/shared/instrument/beaker-8e1080",
+      "label": "Instrument",
+      "props": {
+        "name": "beaker",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The dissolution of the metal precursors was pumped at 0.25, 0.5, and 1.0 mL min−1 (KD Scientific, KDS-200 syringe pump) into a beaker containing 200 mL of Milli-Q water at 65 °C and under constant stirring (350 rpm).",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "instrument_kind": "beaker",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/shared/instrument/flask-e8439a",
+      "label": "Instrument",
+      "props": {
+        "name": "flask",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Next, a 1.4 M basic solution of a precipitating agent (NaOH, Sigma-Aldrich, >98%) was pipetted into the flask in order to keep the pH constant at 6.5.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "instrument_kind": "flask",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/shared/instrument/muffle-furnace-e7353a",
+      "label": "Instrument",
+      "props": {
+        "name": "muffle furnace",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The resulting solid was calcined in a muffle furnace as follows: from 25 to 200 °C (2 °C min−1; dwell time: 1 h), from 200 to 360 °C (2 °C min−1; dwell time: 1 h), and finally held at 360 °C for 9 h.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "instrument_kind": "muffle furnace",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/catalyst/1",
+      "label": "Catalyst",
+      "props": {
+        "name": "Cu70Zn30/ZnO (monometallic)",
+        "catalyst_family": "metal",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "not located; extracted from this paper by machine, no passage recorded",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "nominal_formula": "Cu70Zn30/ZnO",
+        "note": "Composition as given in the machine extraction: the metal phase only, support excluded; nominal and measured compositions are not told apart.",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/1",
+      "label": "Sample",
+      "props": {
+        "name": "an aqueous Cu/Zn nitrate solution with a Cu:Zn molar ratio of 70:30",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "8.50 g of Cu(NO3)2·3H2O (Sigma-Aldrich, puriss. p.a., 99−104%) and 4.37 g of Zn(NO3)2·6H2O (Sigma-Aldrich, reagent grade, 98%) were dissolved in 45.36 g of Milli-Q water.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/2",
+      "label": "Sample",
+      "props": {
+        "name": "the Cu/Zn nitrate solution dispersed in 200 mL of hot water, ready for precipitation",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The dissolution of the metal precursors was pumped at 0.25, 0.5, and 1.0 mL min−1 (KD Scientific, KDS-200 syringe pump) into a beaker containing 200 mL of Milli-Q water at 65 °C and under constant stirring (350 rpm).",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "dispersion"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/3",
+      "label": "Sample",
+      "props": {
+        "name": "a suspension of mixed Cu-Zn hydroxycarbonate/hydroxide precipitate held at pH 6.5",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Next, a 1.4 M basic solution of a precipitating agent (NaOH, Sigma-Aldrich, >98%) was pipetted into the flask in order to keep the pH constant at 6.5.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "dispersion"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/4",
+      "label": "Sample",
+      "props": {
+        "name": "an aged mixed Cu-Zn precipitate suspension",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Next, the suspension was aged under stirring at 65 °C for 2 h.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "dispersion"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/5",
+      "label": "Sample",
+      "props": {
+        "name": "a filtered precipitate; the mother liquor (water with dissolved NaNO3) is separated and discarded",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The precipitate was then filtered, washed with warm deionized water to pH = 7, and dried overnight at 100 °C to give a dark-brown solid (for 0.25 mL min−1, light brown).",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/6",
+      "label": "Sample",
+      "props": {
+        "name": "a precipitate free of residual sodium species; the wash water is discarded",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The precipitate was then filtered, washed with warm deionized water to pH = 7, and dried overnight at 100 °C to give a dark-brown solid (for 0.25 mL min−1, light brown).",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/7",
+      "label": "Sample",
+      "props": {
+        "name": "a dry light-brown solid precursor, with the residual water removed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The precipitate was then filtered, washed with warm deionized water to pH = 7, and dried overnight at 100 °C to give a dark-brown solid (for 0.25 mL min−1, light brown).",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/8",
+      "label": "Sample",
+      "props": {
+        "name": "a dark mixed CuO/ZnO solid; the hydroxycarbonate/nitrate residues are decomposed and released as gases",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The resulting solid was calcined in a muffle furnace as follows: from 25 to 200 °C (2 °C min−1; dwell time: 1 h), from 200 to 360 °C (2 °C min−1; dwell time: 1 h), and finally held at 360 °C for 9 h.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/aged-cu-zn-precipitate-suspensio-7a30ef",
+      "label": "Sample",
+      "props": {
+        "name": "aged Cu-Zn precipitate suspension",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The precipitate was then filtered, washed with warm deionized water to pH = 7, and dried overnight at 100 °C to give a dark-brown solid (for 0.25 mL min−1, light brown).",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "dispersion"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/calcined-cuo-zno-solid-b839b1",
+      "label": "Sample",
+      "props": {
+        "name": "calcined CuO/ZnO solid",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently, they were subjected to a reduction treatment in hydrogen gas at 200 °C for 3 h.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/cu-zn-nitrate-solution-a0362a",
+      "label": "Sample",
+      "props": {
+        "name": "Cu/Zn nitrate solution",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The dissolution of the metal precursors was pumped at 0.25, 0.5, and 1.0 mL min−1 (KD Scientific, KDS-200 syringe pump) into a beaker containing 200 mL of Milli-Q water at 65 °C and under constant stirring (350 rpm).",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/cu-zn-precipitate-suspension-8ab4c7",
+      "label": "Sample",
+      "props": {
+        "name": "Cu-Zn precipitate suspension",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Next, the suspension was aged under stirring at 65 °C for 2 h.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "dispersion"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/dried-cu-zn-precursor-4a01d9",
+      "label": "Sample",
+      "props": {
+        "name": "dried Cu-Zn precursor",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The resulting solid was calcined in a muffle furnace as follows: from 25 to 200 °C (2 °C min−1; dwell time: 1 h), from 200 to 360 °C (2 °C min−1; dwell time: 1 h), and finally held at 360 °C for 9 h.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/the-filtered-precipitate-7607d4",
+      "label": "Sample",
+      "props": {
+        "name": "the filtered precipitate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The precipitate was then filtered, washed with warm deionized water to pH = 7, and dried overnight at 100 °C to give a dark-brown solid (for 0.25 mL min−1, light brown).",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/the-stirred-cu-zn-nitrate-soluti-7b7643",
+      "label": "Sample",
+      "props": {
+        "name": "the stirred Cu/Zn nitrate solution at 65 °C",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Next, a 1.4 M basic solution of a precipitating agent (NaOH, Sigma-Aldrich, >98%) was pipetted into the flask in order to keep the pH constant at 6.5.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/washed-cu-zn-precipitate-3b4ee9",
+      "label": "Sample",
+      "props": {
+        "name": "washed Cu-Zn precipitate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The precipitate was then filtered, washed with warm deionized water to pH = 7, and dried overnight at 100 °C to give a dark-brown solid (for 0.25 mL min−1, light brown).",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1",
+      "label": "Preparation",
+      "props": {
+        "name": "Preparation 1: Cu70Zn30/ZnO",
+        "description": "Dissolve 8.50 g of Cu(NO3)2·3H2O and 4.37 g of Zn(NO3)2·6H2O (Cu:Zn = 70:30 molar) in 45.36 g of Milli-Q water. Pump the resulting metal precursor solution at 0.25 mL min−1 into a beaker containing 200 mL of Milli-Q water held at 65 °C under constant stirring at 350 rpm. Pipette 1.4 M aqueous NaOH solution into the flask to keep the pH constant at 6.5, precipitating the mixed Cu‐Zn hydroxycarbonate/hydroxide. Age the suspension under stirring at 65 °C for 2 h. Filter the precipitate, wash with warm deionized water to pH = 7, and dry overnight at 100 °C, giving a light-brown solid. Calcine the solid in a muffle furnace from 25 to 200 °C at 2 °C min−1 with a 1 h dwell, then from 200 to 360 °C at 2 °C min−1 with a 1 h dwell, and finally hold at 360 °C for 9 h, giving a dark solid. Reduce the calcined solid in hydrogen at 200 °C for 3 h, yielding a Cu/ZnO catalyst with a Cu:Zn molar ratio of 70:30, consisting of metallic Cu nanoparticles of about 15-25 nm coexisting with highly dispersed Cu(I) oxo clusters anchored on the ZnO support. Run the same protocol using NH4HCO3 (0.5 mL min−1) or NH4OH (0.25 mL min−1) as the precipitating agent to obtain the corresponding CuZn‐X‐Y samples.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "method": "co-precipitation",
+        "note": "precursor classes: metal nitrate; solvent class: water; reducing agent: H2; metal loading: 70 mol% Cu/(Cu+Zn); machine extraction flags: {\"spec_defect\": \"motif_arity\", \"spec_defects\": [\"motif_arity\", \"non_canonical_motif\", \"class_motif_incompatible\"]}",
+        "origin": "reported",
+        "preparation_methods": [
+          "coprecipitation"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/1",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 1: dissolve",
+        "action": "dissolve",
+        "description": "Dissolve 8.50 g of Cu(NO3)2·3H2O and 4.37 g of Zn(NO3)2·6H2O in 45.36 g of Milli-Q water.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "8.50 g of Cu(NO3)2·3H2O (Sigma-Aldrich, puriss. p.a., 99−104%) and 4.37 g of Zn(NO3)2·6H2O (Sigma-Aldrich, reagent grade, 98%) were dissolved in 45.36 g of Milli-Q water.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/2",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 2: add",
+        "action": "add",
+        "agitation": "stirred",
+        "description": "Pump the metal precursor solution at 0.25 mL min−1 into a beaker containing 200 mL of Milli-Q water at 65 °C under constant stirring at 350 rpm.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The dissolution of the metal precursors was pumped at 0.25, 0.5, and 1.0 mL min−1 (KD Scientific, KDS-200 syringe pump) into a beaker containing 200 mL of Milli-Q water at 65 °C and under constant stirring (350 rpm).",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "method": "addition: pumped at 0.25 mL min−1 with a syringe pump",
+        "origin": "reported",
+        "stirring_rate": {
+          "status": "present",
+          "unit": "rpm",
+          "value": 350
+        },
+        "temperature": {
+          "status": "present",
+          "unit": "°C",
+          "value": 65
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/3",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 3: precipitate",
+        "action": "precipitate",
+        "agitation": "stirred",
+        "description": "Pipette 1.4 M aqueous NaOH solution into the flask to keep the pH constant at 6.5, precipitating the mixed Cu‐Zn hydroxycarbonate/hydroxide.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Next, a 1.4 M basic solution of a precipitating agent (NaOH, Sigma-Aldrich, >98%) was pipetted into the flask in order to keep the pH constant at 6.5.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "method": "addition: pipetted into the flask to keep the pH constant",
+        "origin": "reported",
+        "ph": {
+          "status": "present",
+          "unit": "1",
+          "value": 6.5
+        },
+        "stirring_rate": {
+          "status": "present",
+          "unit": "rpm",
+          "value": 350
+        },
+        "temperature": {
+          "status": "present",
+          "unit": "°C",
+          "value": 65
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/4",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 4: age",
+        "action": "age",
+        "description": "Age the suspension under stirring at 65 °C for 2 h.",
+        "duration": {
+          "status": "present",
+          "unit": "h",
+          "value": 2
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Next, the suspension was aged under stirring at 65 °C for 2 h.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "temperature": {
+          "status": "present",
+          "unit": "°C",
+          "value": 65
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/5",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 5: filter",
+        "action": "filter",
+        "description": "Filter the precipitate from the aged suspension.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The precipitate was then filtered, washed with warm deionized water to pH = 7, and dried overnight at 100 °C to give a dark-brown solid (for 0.25 mL min−1, light brown).",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/6",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 6: wash",
+        "action": "wash",
+        "description": "Wash the precipitate with warm deionized water until the washings reach pH = 7.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The precipitate was then filtered, washed with warm deionized water to pH = 7, and dried overnight at 100 °C to give a dark-brown solid (for 0.25 mL min−1, light brown).",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "ph": {
+          "status": "present",
+          "unit": "1",
+          "value": 7
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/7",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 7: dry",
+        "action": "dry",
+        "description": "Dry the washed precipitate overnight at 100 °C to give a light-brown solid.",
+        "duration": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The precipitate was then filtered, washed with warm deionized water to pH = 7, and dried overnight at 100 °C to give a dark-brown solid (for 0.25 mL min−1, light brown).",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "temperature": {
+          "status": "present",
+          "unit": "°C",
+          "value": 100
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/8",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 8: calcine",
+        "action": "calcine",
+        "atmosphere": "not stated",
+        "description": "Calcine the dried solid in a muffle furnace from 25 to 200 °C at 2 °C min−1 with a 1 h dwell, then from 200 to 360 °C at 2 °C min−1 with a 1 h dwell, and finally hold at 360 °C for 9 h.",
+        "duration": {
+          "status": "present",
+          "unit": "h",
+          "value": 9
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The resulting solid was calcined in a muffle furnace as follows: from 25 to 200 °C (2 °C min−1; dwell time: 1 h), from 200 to 360 °C (2 °C min−1; dwell time: 1 h), and finally held at 360 °C for 9 h.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "gas_flow_mode": "not_reported",
+        "origin": "reported",
+        "ramp_rate": {
+          "status": "present",
+          "unit": "°C min−1",
+          "value": 2
+        },
+        "temperature": {
+          "status": "present",
+          "unit": "°C",
+          "value": 360
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/9",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 9: reduce",
+        "action": "reduce",
+        "atmosphere": "hydrogen",
+        "description": "Reduce the calcined solid in hydrogen gas at 200 °C for 3 h.",
+        "duration": {
+          "status": "present",
+          "unit": "h",
+          "value": 3
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently, they were subjected to a reduction treatment in hydrogen gas at 200 °C for 3 h.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "gas_flow_mode": "not_reported",
+        "origin": "reported",
+        "ramp_rate": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "temperature": {
+          "status": "present",
+          "unit": "°C",
+          "value": 200
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/sample/1",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Cu70Zn30/ZnO, recipe 1",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "not located; extracted from this paper by machine, no passage recorded",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "batch"
+      }
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/syn/state/1",
+      "label": "CatalystState",
+      "props": {
+        "name": "Cu70Zn30/ZnO, as prepared",
+        "architecture": [
+          "supported"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "not located; extracted from this paper by machine, no passage recorded",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "note": "From the machine extraction, which mixes what the authors aimed at and what they observed; not tied to a characterization.",
+        "origin": "reported",
+        "state_kind": "as_prepared",
+        "unmodeled": [
+          "material class: monometallic",
+          "structural motif (metals in composition order): M1/support, read as Cu/support"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/source/10.1021-acscatal.6c02907",
+      "label": "Source",
+      "props": {
+        "name": "Copper(I) Oxo Species in Cu/ZnO Catalysts and Its Role in the Methanol Synthesis from CO2 Hydrogenation",
+        "kind": "article",
+        "doi": "10.1021/acscatal.6c02907",
+        "licence": "https://creativecommons.org/licenses/by/4.0/",
+        "origin": "curated",
+        "title": "Copper(I) Oxo Species in Cu/ZnO Catalysts and Its Role in the Methanol Synthesis from CO2 Hydrogenation",
+        "venue": "ACS Catalysis",
+        "year": 2026
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0001-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "8.50 g of Cu(NO3)2·3H2O (Sigma-Aldrich, puriss. p.a., 99−104%) and 4.37 g of Zn(NO3)2·6H2O (Sigma-Aldrich, reagent grade, 98%) were dissolved in 45.36 g of Milli-Q water.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/1",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/1"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0002-uses_instrument",
+      "type": "USES_INSTRUMENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The dissolution of the metal precursors was pumped at 0.25, 0.5, and 1.0 mL min−1 (KD Scientific, KDS-200 syringe pump) into a beaker containing 200 mL of Milli-Q water at 65 °C and under constant stirring (350 rpm).",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "role": "other"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/2",
+      "target": "scale:commons/10.1021-acscatal.6c02907/shared/instrument/beaker-8e1080"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0003-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 2,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/2",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0004-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "addition_mode": "continuous",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The dissolution of the metal precursors was pumped at 0.25, 0.5, and 1.0 mL min−1 (KD Scientific, KDS-200 syringe pump) into a beaker containing 200 mL of Milli-Q water at 65 °C and under constant stirring (350 rpm).",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "role": "material",
+        "synthesis_function": [
+          "metal_precursor"
+        ]
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/2",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/cu-zn-nitrate-solution-a0362a"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0005-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The dissolution of the metal precursors was pumped at 0.25, 0.5, and 1.0 mL min−1 (KD Scientific, KDS-200 syringe pump) into a beaker containing 200 mL of Milli-Q water at 65 °C and under constant stirring (350 rpm).",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/2",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/2"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0006-uses_instrument",
+      "type": "USES_INSTRUMENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Next, a 1.4 M basic solution of a precipitating agent (NaOH, Sigma-Aldrich, >98%) was pipetted into the flask in order to keep the pH constant at 6.5.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "role": "other"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/3",
+      "target": "scale:commons/10.1021-acscatal.6c02907/shared/instrument/flask-e8439a"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0007-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 3,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/3",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0008-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Next, a 1.4 M basic solution of a precipitating agent (NaOH, Sigma-Aldrich, >98%) was pipetted into the flask in order to keep the pH constant at 6.5.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "note": "what the step's inputs were added to",
+        "origin": "reported",
+        "role": "material"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/3",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/the-stirred-cu-zn-nitrate-soluti-7b7643"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0009-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Next, a 1.4 M basic solution of a precipitating agent (NaOH, Sigma-Aldrich, >98%) was pipetted into the flask in order to keep the pH constant at 6.5.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/3",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/3"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0010-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 4,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/4",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0011-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Next, the suspension was aged under stirring at 65 °C for 2 h.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "note": "role: precursor",
+        "origin": "reported",
+        "role": "material"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/4",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/cu-zn-precipitate-suspension-8ab4c7"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0012-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Next, the suspension was aged under stirring at 65 °C for 2 h.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/4",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/4"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0013-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 5,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/5",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0014-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The precipitate was then filtered, washed with warm deionized water to pH = 7, and dried overnight at 100 °C to give a dark-brown solid (for 0.25 mL min−1, light brown).",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "note": "role: precursor",
+        "origin": "reported",
+        "role": "material"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/5",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/aged-cu-zn-precipitate-suspensio-7a30ef"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0015-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The precipitate was then filtered, washed with warm deionized water to pH = 7, and dried overnight at 100 °C to give a dark-brown solid (for 0.25 mL min−1, light brown).",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/5",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/5"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0016-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 6,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/6",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0017-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The precipitate was then filtered, washed with warm deionized water to pH = 7, and dried overnight at 100 °C to give a dark-brown solid (for 0.25 mL min−1, light brown).",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "note": "what the step's inputs were added to",
+        "origin": "reported",
+        "role": "material"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/6",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/the-filtered-precipitate-7607d4"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0018-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The precipitate was then filtered, washed with warm deionized water to pH = 7, and dried overnight at 100 °C to give a dark-brown solid (for 0.25 mL min−1, light brown).",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/6",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/6"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0019-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 7,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/7",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0020-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The precipitate was then filtered, washed with warm deionized water to pH = 7, and dried overnight at 100 °C to give a dark-brown solid (for 0.25 mL min−1, light brown).",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "note": "role: precursor",
+        "origin": "reported",
+        "role": "material"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/7",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/washed-cu-zn-precipitate-3b4ee9"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0021-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The precipitate was then filtered, washed with warm deionized water to pH = 7, and dried overnight at 100 °C to give a dark-brown solid (for 0.25 mL min−1, light brown).",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/7",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/7"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0022-uses_instrument",
+      "type": "USES_INSTRUMENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The resulting solid was calcined in a muffle furnace as follows: from 25 to 200 °C (2 °C min−1; dwell time: 1 h), from 200 to 360 °C (2 °C min−1; dwell time: 1 h), and finally held at 360 °C for 9 h.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported",
+        "role": "other"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/8",
+      "target": "scale:commons/10.1021-acscatal.6c02907/shared/instrument/muffle-furnace-e7353a"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0023-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 8,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/8",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0024-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The resulting solid was calcined in a muffle furnace as follows: from 25 to 200 °C (2 °C min−1; dwell time: 1 h), from 200 to 360 °C (2 °C min−1; dwell time: 1 h), and finally held at 360 °C for 9 h.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "note": "role: precursor",
+        "origin": "reported",
+        "role": "material"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/8",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/dried-cu-zn-precursor-4a01d9"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0025-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The resulting solid was calcined in a muffle furnace as follows: from 25 to 200 °C (2 °C min−1; dwell time: 1 h), from 200 to 360 °C (2 °C min−1; dwell time: 1 h), and finally held at 360 °C for 9 h.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/8",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/8"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0026-has_formulation",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/sample/1",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/catalyst/1"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0027-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 9,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/9",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0028-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently, they were subjected to a reduction treatment in hydrogen gas at 200 °C for 3 h.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "note": "role: precursor",
+        "origin": "reported",
+        "role": "material"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/9",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/calcined-cuo-zno-solid-b839b1"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0029-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently, they were subjected to a reduction treatment in hydrogen gas at 200 °C for 3 h.",
+            "source": "scale:commons/source/10.1021-acscatal.6c02907"
+          }
+        ],
+        "note": "machine extraction: produces the final Cu/ZnO catalyst: metallic Cu nanoparticles of about 15-25 nm coexisting with highly dispersed Cu(I) oxo clusters anchored on the ZnO support",
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/9",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/sample/1"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0030-state_of",
+      "type": "STATE_OF",
+      "props": {
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/state/1",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/sample/1"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0031-reached_by",
+      "type": "REACHED_BY",
+      "props": {
+        "origin": "reported",
+        "timing": "after"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/state/1",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0032-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/sample/1"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0033-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 1,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/1",
+      "target": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0034-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/shared/instrument/muffle-furnace-e7353a",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0035-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/shared/instrument/flask-e8439a",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0036-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/shared/instrument/beaker-8e1080",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0037-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "not located; extracted from this paper by machine, no passage recorded"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/catalyst/1",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0038-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/1",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0039-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/2",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0040-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/3",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0041-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/4",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0042-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/5",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0043-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/6",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0044-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/7",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0045-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/8",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0046-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/aged-cu-zn-precipitate-suspensio-7a30ef",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0047-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/calcined-cuo-zno-solid-b839b1",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0048-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/cu-zn-nitrate-solution-a0362a",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0049-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/cu-zn-precipitate-suspension-8ab4c7",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0050-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/dried-cu-zn-precursor-4a01d9",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0051-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/the-filtered-precipitate-7607d4",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0052-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/the-stirred-cu-zn-nitrate-soluti-7b7643",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0053-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/inter/1/washed-cu-zn-precipitate-3b4ee9",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0054-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0055-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/1",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0056-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/2",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0057-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/3",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0058-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/4",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0059-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/5",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0060-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/6",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0061-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/7",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0062-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/8",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0063-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/prep/1/step/9",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0064-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "not located; extracted from this paper by machine, no passage recorded"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/sample/1",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    },
+    {
+      "id": "scale:commons/10.1021-acscatal.6c02907/link/0065-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "not located; extracted from this paper by machine, no passage recorded"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1021-acscatal.6c02907/syn/state/1",
+      "target": "scale:commons/source/10.1021-acscatal.6c02907"
+    }
+  ],
+  "schema_version": "0.8.7",
+  "source": "scale:commons/source/10.1021-acscatal.6c02907"
+}

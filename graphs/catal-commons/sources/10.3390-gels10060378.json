@@ -1,0 +1,1857 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/10.3390-gels10060378/shared/instrument/sealed-container-12d210",
+      "label": "Instrument",
+      "props": {
+        "name": "sealed container",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the mixture was stirred in a sealed container for 0.5 h until uniform and stable clear solutions were formed",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "instrument_kind": "other",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/catalyst/1",
+      "label": "Catalyst",
+      "props": {
+        "name": "Ag100/BaTiO3 aerogel (monometallic)",
+        "catalyst_family": "metal",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "not located; extracted from this paper by machine, no passage recorded",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "nominal_formula": "Ag100/BaTiO3 aerogel",
+        "note": "Composition as given in the machine extraction: the metal phase only, support excluded; nominal and measured compositions are not told apart.",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/instrument/four-glass-bottles-with-a-capaci-77ee59",
+      "label": "Instrument",
+      "props": {
+        "name": "four glass bottles with a capacity of 20 mL each",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the mixture was transferred into four glass bottles with a capacity of 20 mL each",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "dried under supercritical C 2 H 5 OH (10 MPa, 270 °C) conditions for 2 h to produce BaTiO 3 aerogels",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "instrument_kind": "bottle",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/inter/1/1",
+      "label": "Sample",
+      "props": {
+        "name": "a solution of barium alkoxide in ethanol",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "6 mmol of barium metal (the oxide film of barium metal must be eliminated prior to the experiment) was dissolved in 25 mL of alcohol (methanol, ethanol, or isopropanol) to generate a solution of metal alkoxide.",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/inter/1/10",
+      "label": "Sample",
+      "props": {
+        "name": "washed sample",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The deposited samples were collected and washed three times with deionized water at 5000 rpm using centrifugation to remove any residual solution",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/inter/1/11",
+      "label": "Sample",
+      "props": {
+        "name": "collected solid",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "washed three times with deionized water at 5000 rpm using centrifugation",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/inter/1/2",
+      "label": "Sample",
+      "props": {
+        "name": "a mixture of barium and titanium precursors in ethanol/toluene",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Then, 6 mmol of titanium isopropoxide and 35 mL of toluene were added",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/inter/1/3",
+      "label": "Sample",
+      "props": {
+        "name": "a uniform and stable clear solution",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the mixture was stirred in a sealed container for 0.5 h until uniform and stable clear solutions were formed",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/inter/1/4",
+      "label": "Sample",
+      "props": {
+        "name": "a hydrolyzed solution",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently, hydrolysis was induced by adding 0.4 g of deionized water.",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/inter/1/5",
+      "label": "Sample",
+      "props": {
+        "name": "a slightly milky wet gel",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The resulting solution was left at room temperature with continuous stirring for at least 12 h until it transformed into a slightly milky wet gel",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/inter/1/6",
+      "label": "Sample",
+      "props": {
+        "name": "wet gel distributed in four glass bottles",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the mixture was transferred into four glass bottles with a capacity of 20 mL each",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "dried under supercritical C 2 H 5 OH (10 MPa, 270 °C) conditions for 2 h to produce BaTiO 3 aerogels",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/inter/1/7",
+      "label": "Sample",
+      "props": {
+        "name": "BaTiO3 aerogel (BTO-2)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "dried under supercritical C 2 H 5 OH (10 MPa, 270 °C) conditions for 2 h to produce BaTiO 3 aerogels",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/inter/1/8",
+      "label": "Sample",
+      "props": {
+        "name": "a suspension of BaTiO3 aerogel in AgNO3 solution",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "An amount of 100 mg of the obtained aerogel was added to 10 mL of a solution of AgNO 3 with a certain concentration (0.001 M, 0.003 M, and 0.005 M)",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "dispersion"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/inter/1/9",
+      "label": "Sample",
+      "props": {
+        "name": "Ag nanoparticles deposited on BaTiO3 aerogel",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "then continuously stirred under a 500 W ultraviolet lamp for 1 h for photochemical deposition",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/inter/1/deposited-sample-15f352",
+      "label": "Sample",
+      "props": {
+        "name": "deposited sample",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The deposited samples were collected and washed three times with deionized water at 5000 rpm using centrifugation to remove any residual solution",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/inter/1/four-glass-bottles-20-ml-each-8f1f67",
+      "label": "Sample",
+      "props": {
+        "name": "four glass bottles (20 mL each)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the mixture was transferred into four glass bottles with a capacity of 20 mL each",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "dried under supercritical C 2 H 5 OH (10 MPa, 270 °C) conditions for 2 h to produce BaTiO 3 aerogels",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/inter/1/hydrolyzed-solution-f8cf64",
+      "label": "Sample",
+      "props": {
+        "name": "hydrolyzed solution",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The resulting solution was left at room temperature with continuous stirring for at least 12 h until it transformed into a slightly milky wet gel",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/inter/1/reaction-mixture-5d52aa",
+      "label": "Sample",
+      "props": {
+        "name": "reaction mixture",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the mixture was stirred in a sealed container for 0.5 h until uniform and stable clear solutions were formed",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/inter/1/suspension-066b4e",
+      "label": "Sample",
+      "props": {
+        "name": "suspension",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "then continuously stirred under a 500 W ultraviolet lamp for 1 h for photochemical deposition",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "dispersion"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/inter/1/the-barium-alkoxide-solution-84599e",
+      "label": "Sample",
+      "props": {
+        "name": "the barium alkoxide solution",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Then, 6 mmol of titanium isopropoxide and 35 mL of toluene were added",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/inter/1/the-clear-solution-003e9c",
+      "label": "Sample",
+      "props": {
+        "name": "the clear solution",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently, hydrolysis was induced by adding 0.4 g of deionized water.",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/inter/1/wet-gel-4f9c95",
+      "label": "Sample",
+      "props": {
+        "name": "wet gel",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the mixture was transferred into four glass bottles with a capacity of 20 mL each",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "dried under supercritical C 2 H 5 OH (10 MPa, 270 °C) conditions for 2 h to produce BaTiO 3 aerogels",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/prep/1",
+      "label": "Preparation",
+      "props": {
+        "name": "Preparation 1: Ag100/BaTiO3 aerogel",
+        "description": "First, remove the oxide film from the barium metal. Dissolve 6 mmol of barium metal in 25 mL of ethanol to form a barium alkoxide solution. Add 6 mmol of titanium isopropoxide and 35 mL of toluene, and stir the mixture in a sealed container for 0.5 h until a uniform and stable clear solution forms. Induce hydrolysis by adding 0.4 g of deionized water, then leave the solution at room temperature with continuous stirring for at least 12 h until it transforms into a slightly milky wet gel. Transfer the mixture into four glass bottles (20 mL each) and dry under supercritical ethanol (10 MPa, 270 °C) for 2 h to produce BaTiO3 aerogel. Add 100 mg of the aerogel to 10 mL of 0.005 M AgNO3 solution and stir continuously under a 500 W ultraviolet lamp for 1 h for photochemical deposition. Collect the sample, wash three times with deionized water by centrifugation at 5000 rpm, and dry at 80 °C for 1 h, yielding Ag nanoparticles deposited on the BaTiO3 aerogel surface.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "method": "photochemical deposition",
+        "note": "precursor classes: barium metal, titanium isopropoxide, silver nitrate; solvent class: ethanol/toluene binary solvent; reducing agent: UV light",
+        "origin": "reported",
+        "preparation_methods": [
+          "other"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/prep/1/step/1",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 1: dissolve",
+        "action": "dissolve",
+        "description": "Dissolve 6 mmol of barium metal in 25 mL of ethanol to generate a solution of metal alkoxide.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "6 mmol of barium metal (the oxide film of barium metal must be eliminated prior to the experiment) was dissolved in 25 mL of alcohol (methanol, ethanol, or isopropanol) to generate a solution of metal alkoxide.",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/prep/1/step/10",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 10: wash",
+        "action": "wash",
+        "description": "Wash the deposited sample three times with deionized water.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The deposited samples were collected and washed three times with deionized water at 5000 rpm using centrifugation to remove any residual solution",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/prep/1/step/11",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 11: centrifuge",
+        "action": "centrifuge",
+        "agitation": "stirred",
+        "description": "Centrifuge at 5000 rpm to collect the solid.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "washed three times with deionized water at 5000 rpm using centrifugation",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "stirring_rate": {
+          "status": "present",
+          "unit": "rpm",
+          "value": 5000
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/prep/1/step/12",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 12: dry",
+        "action": "dry",
+        "description": "Dry the collected solid at 80 °C for 1 h.",
+        "duration": {
+          "status": "present",
+          "unit": "h",
+          "value": 1
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "followed by drying at a temperature of 80 °C for 1 h",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "temperature": {
+          "status": "present",
+          "unit": "°C",
+          "value": 80
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/prep/1/step/2",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 2: add",
+        "action": "add",
+        "description": "Add 6 mmol of titanium isopropoxide and 35 mL of toluene to the barium alkoxide solution.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Then, 6 mmol of titanium isopropoxide and 35 mL of toluene were added",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/prep/1/step/3",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 3: stir",
+        "action": "stir",
+        "description": "Stir the mixture in a sealed container for 0.5 h until a uniform and stable clear solution forms.",
+        "duration": {
+          "status": "present",
+          "unit": "h",
+          "value": 0.5
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the mixture was stirred in a sealed container for 0.5 h until uniform and stable clear solutions were formed",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/prep/1/step/4",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 4: add",
+        "action": "add",
+        "description": "Add 0.4 g of deionized water to induce hydrolysis.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently, hydrolysis was induced by adding 0.4 g of deionized water.",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/prep/1/step/5",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 5: stir",
+        "action": "stir",
+        "description": "Leave the solution at room temperature with continuous stirring for at least 12 h until it transforms into a slightly milky wet gel.",
+        "duration": {
+          "status": "present",
+          "unit": "h",
+          "value": 12
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The resulting solution was left at room temperature with continuous stirring for at least 12 h until it transformed into a slightly milky wet gel",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/prep/1/step/6",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 6: add",
+        "action": "add",
+        "description": "Transfer the mixture into four glass bottles with a capacity of 20 mL each.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the mixture was transferred into four glass bottles with a capacity of 20 mL each",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "dried under supercritical C 2 H 5 OH (10 MPa, 270 °C) conditions for 2 h to produce BaTiO 3 aerogels",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/prep/1/step/7",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 7: dry",
+        "action": "dry",
+        "description": "Dry the wet gel under supercritical ethanol conditions (10 MPa, 270 °C) for 2 h to produce BaTiO3 aerogel.",
+        "duration": {
+          "status": "present",
+          "unit": "h",
+          "value": 2
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "dried under supercritical C 2 H 5 OH (10 MPa, 270 °C) conditions for 2 h to produce BaTiO 3 aerogels",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "temperature": {
+          "status": "present",
+          "unit": "°C",
+          "value": 270
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/prep/1/step/8",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 8: add",
+        "action": "add",
+        "description": "Add 100 mg of the BaTiO3 aerogel to 10 mL of 0.005 M AgNO3 solution.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "An amount of 100 mg of the obtained aerogel was added to 10 mL of a solution of AgNO 3 with a certain concentration (0.001 M, 0.003 M, and 0.005 M)",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/prep/1/step/9",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 9: deposit",
+        "action": "deposit",
+        "description": "Stir the suspension continuously under a 500 W ultraviolet lamp for 1 h for photochemical deposition of Ag nanoparticles.",
+        "duration": {
+          "status": "present",
+          "unit": "h",
+          "value": 1
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "then continuously stirred under a 500 W ultraviolet lamp for 1 h for photochemical deposition",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "method": "reducing agent (dataset): UV light (500 W)",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/sample/1",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Ag100/BaTiO3 aerogel, recipe 1",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "not located; extracted from this paper by machine, no passage recorded",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "batch"
+      }
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/syn/state/1",
+      "label": "CatalystState",
+      "props": {
+        "name": "Ag100/BaTiO3 aerogel, as prepared",
+        "architecture": [
+          "nanoparticles",
+          "supported"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "not located; extracted from this paper by machine, no passage recorded",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "morphology": "morphology: nanoparticles",
+        "note": "From the machine extraction, which mixes what the authors aimed at and what they observed; not tied to a characterization.",
+        "origin": "reported",
+        "state_kind": "as_prepared",
+        "unmodeled": [
+          "material class: monometallic",
+          "structural motif (metals in composition order): M1, read as Ag"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/source/10.3390-gels10060378",
+      "label": "Source",
+      "props": {
+        "name": "Ag Nanoparticles Deposited onto BaTiO 3 Aerogel for Highly Efficient Photodegradation.",
+        "kind": "article",
+        "doi": "10.3390/gels10060378",
+        "licence": "https://creativecommons.org/licenses/by/4.0/",
+        "origin": "curated",
+        "title": "Ag Nanoparticles Deposited onto BaTiO 3 Aerogel for Highly Efficient Photodegradation.",
+        "venue": "Gels (Basel, Switzerland)",
+        "year": 2024
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0001-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "6 mmol of barium metal (the oxide film of barium metal must be eliminated prior to the experiment) was dissolved in 25 mL of alcohol (methanol, ethanol, or isopropanol) to generate a solution of metal alkoxide.",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/1",
+      "target": "scale:commons/10.3390-gels10060378/syn/inter/1/1"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0002-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 2,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/2",
+      "target": "scale:commons/10.3390-gels10060378/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0003-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Then, 6 mmol of titanium isopropoxide and 35 mL of toluene were added",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "note": "what the step's inputs were added to",
+        "origin": "reported",
+        "role": "material"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/2",
+      "target": "scale:commons/10.3390-gels10060378/syn/inter/1/the-barium-alkoxide-solution-84599e"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0004-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Then, 6 mmol of titanium isopropoxide and 35 mL of toluene were added",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/2",
+      "target": "scale:commons/10.3390-gels10060378/syn/inter/1/2"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0005-uses_instrument",
+      "type": "USES_INSTRUMENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the mixture was stirred in a sealed container for 0.5 h until uniform and stable clear solutions were formed",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "role": "other"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/3",
+      "target": "scale:commons/10.3390-gels10060378/shared/instrument/sealed-container-12d210"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0006-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 3,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/3",
+      "target": "scale:commons/10.3390-gels10060378/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0007-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the mixture was stirred in a sealed container for 0.5 h until uniform and stable clear solutions were formed",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "role": "material",
+        "synthesis_function": [
+          "solvent"
+        ]
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/3",
+      "target": "scale:commons/10.3390-gels10060378/syn/inter/1/reaction-mixture-5d52aa"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0008-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the mixture was stirred in a sealed container for 0.5 h until uniform and stable clear solutions were formed",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/3",
+      "target": "scale:commons/10.3390-gels10060378/syn/inter/1/3"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0009-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 4,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/4",
+      "target": "scale:commons/10.3390-gels10060378/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0010-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently, hydrolysis was induced by adding 0.4 g of deionized water.",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "note": "what the step's inputs were added to",
+        "origin": "reported",
+        "role": "material"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/4",
+      "target": "scale:commons/10.3390-gels10060378/syn/inter/1/the-clear-solution-003e9c"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0011-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently, hydrolysis was induced by adding 0.4 g of deionized water.",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/4",
+      "target": "scale:commons/10.3390-gels10060378/syn/inter/1/4"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0012-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 5,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/5",
+      "target": "scale:commons/10.3390-gels10060378/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0013-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The resulting solution was left at room temperature with continuous stirring for at least 12 h until it transformed into a slightly milky wet gel",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "role": "material",
+        "synthesis_function": [
+          "solvent"
+        ]
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/5",
+      "target": "scale:commons/10.3390-gels10060378/syn/inter/1/hydrolyzed-solution-f8cf64"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0014-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The resulting solution was left at room temperature with continuous stirring for at least 12 h until it transformed into a slightly milky wet gel",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/5",
+      "target": "scale:commons/10.3390-gels10060378/syn/inter/1/5"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0015-uses_instrument",
+      "type": "USES_INSTRUMENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the mixture was transferred into four glass bottles with a capacity of 20 mL each",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "dried under supercritical C 2 H 5 OH (10 MPa, 270 °C) conditions for 2 h to produce BaTiO 3 aerogels",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "role": "other"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/6",
+      "target": "scale:commons/10.3390-gels10060378/syn/instrument/four-glass-bottles-with-a-capaci-77ee59"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0016-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 6,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/6",
+      "target": "scale:commons/10.3390-gels10060378/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0017-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the mixture was transferred into four glass bottles with a capacity of 20 mL each",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "dried under supercritical C 2 H 5 OH (10 MPa, 270 °C) conditions for 2 h to produce BaTiO 3 aerogels",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "role": "material",
+        "synthesis_function": [
+          "solvent"
+        ]
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/6",
+      "target": "scale:commons/10.3390-gels10060378/syn/inter/1/wet-gel-4f9c95"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0018-has_formulation",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/sample/1",
+      "target": "scale:commons/10.3390-gels10060378/syn/catalyst/1"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0019-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the mixture was transferred into four glass bottles with a capacity of 20 mL each",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "dried under supercritical C 2 H 5 OH (10 MPa, 270 °C) conditions for 2 h to produce BaTiO 3 aerogels",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "note": "what the step's inputs were added to",
+        "origin": "reported",
+        "role": "material"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/6",
+      "target": "scale:commons/10.3390-gels10060378/syn/inter/1/four-glass-bottles-20-ml-each-8f1f67"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0020-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "the mixture was transferred into four glass bottles with a capacity of 20 mL each",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "dried under supercritical C 2 H 5 OH (10 MPa, 270 °C) conditions for 2 h to produce BaTiO 3 aerogels",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/6",
+      "target": "scale:commons/10.3390-gels10060378/syn/inter/1/6"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0021-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 7,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/7",
+      "target": "scale:commons/10.3390-gels10060378/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0022-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "dried under supercritical C 2 H 5 OH (10 MPa, 270 °C) conditions for 2 h to produce BaTiO 3 aerogels",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "role": "material",
+        "synthesis_function": [
+          "solvent"
+        ]
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/7",
+      "target": "scale:commons/10.3390-gels10060378/syn/inter/1/wet-gel-4f9c95"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0023-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "dried under supercritical C 2 H 5 OH (10 MPa, 270 °C) conditions for 2 h to produce BaTiO 3 aerogels",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/7",
+      "target": "scale:commons/10.3390-gels10060378/syn/inter/1/7"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0024-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 8,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/8",
+      "target": "scale:commons/10.3390-gels10060378/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0025-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "An amount of 100 mg of the obtained aerogel was added to 10 mL of a solution of AgNO 3 with a certain concentration (0.001 M, 0.003 M, and 0.005 M)",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/8",
+      "target": "scale:commons/10.3390-gels10060378/syn/inter/1/8"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0026-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 9,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/9",
+      "target": "scale:commons/10.3390-gels10060378/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0027-state_of",
+      "type": "STATE_OF",
+      "props": {
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/state/1",
+      "target": "scale:commons/10.3390-gels10060378/syn/sample/1"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0028-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "then continuously stirred under a 500 W ultraviolet lamp for 1 h for photochemical deposition",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "role": "material",
+        "synthesis_function": [
+          "solvent"
+        ]
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/9",
+      "target": "scale:commons/10.3390-gels10060378/syn/inter/1/suspension-066b4e"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0029-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "then continuously stirred under a 500 W ultraviolet lamp for 1 h for photochemical deposition",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/9",
+      "target": "scale:commons/10.3390-gels10060378/syn/inter/1/9"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0030-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 10,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/10",
+      "target": "scale:commons/10.3390-gels10060378/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0031-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The deposited samples were collected and washed three times with deionized water at 5000 rpm using centrifugation to remove any residual solution",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "note": "what the step's inputs were added to",
+        "origin": "reported",
+        "role": "material"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/10",
+      "target": "scale:commons/10.3390-gels10060378/syn/inter/1/deposited-sample-15f352"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0032-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The deposited samples were collected and washed three times with deionized water at 5000 rpm using centrifugation to remove any residual solution",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/10",
+      "target": "scale:commons/10.3390-gels10060378/syn/inter/1/10"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0033-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 11,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/11",
+      "target": "scale:commons/10.3390-gels10060378/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0034-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "washed three times with deionized water at 5000 rpm using centrifugation",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "role": "material",
+        "synthesis_function": [
+          "solvent"
+        ]
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/11",
+      "target": "scale:commons/10.3390-gels10060378/syn/inter/1/10"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0035-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "washed three times with deionized water at 5000 rpm using centrifugation",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/11",
+      "target": "scale:commons/10.3390-gels10060378/syn/inter/1/11"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0036-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 12,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/12",
+      "target": "scale:commons/10.3390-gels10060378/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0037-reached_by",
+      "type": "REACHED_BY",
+      "props": {
+        "origin": "reported",
+        "timing": "after"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/state/1",
+      "target": "scale:commons/10.3390-gels10060378/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0038-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "followed by drying at a temperature of 80 °C for 1 h",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "origin": "reported",
+        "role": "material",
+        "synthesis_function": [
+          "solvent"
+        ]
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/12",
+      "target": "scale:commons/10.3390-gels10060378/syn/inter/1/11"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0039-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "followed by drying at a temperature of 80 °C for 1 h",
+            "source": "scale:commons/source/10.3390-gels10060378"
+          }
+        ],
+        "note": "machine extraction: produces Ag nanoparticles deposited on BaTiO3 aerogel",
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/12",
+      "target": "scale:commons/10.3390-gels10060378/syn/sample/1"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0040-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1",
+      "target": "scale:commons/10.3390-gels10060378/syn/sample/1"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0041-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 1,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/1",
+      "target": "scale:commons/10.3390-gels10060378/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0042-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/shared/instrument/sealed-container-12d210",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0043-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "not located; extracted from this paper by machine, no passage recorded"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/catalyst/1",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0044-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/instrument/four-glass-bottles-with-a-capaci-77ee59",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0045-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/inter/1/1",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0046-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/inter/1/10",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0047-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/inter/1/11",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0048-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/inter/1/2",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0049-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/inter/1/3",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0050-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/inter/1/4",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0051-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/inter/1/5",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0052-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/inter/1/6",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0053-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/inter/1/7",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0054-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/inter/1/8",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0055-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/inter/1/9",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0056-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/inter/1/deposited-sample-15f352",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0057-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/inter/1/four-glass-bottles-20-ml-each-8f1f67",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0058-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/inter/1/hydrolyzed-solution-f8cf64",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0059-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/inter/1/reaction-mixture-5d52aa",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0060-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/inter/1/suspension-066b4e",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0061-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/inter/1/the-barium-alkoxide-solution-84599e",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0062-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/inter/1/the-clear-solution-003e9c",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0063-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/inter/1/wet-gel-4f9c95",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0064-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0065-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/1",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0066-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/10",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0067-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/11",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0068-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/12",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0069-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/2",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0070-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/3",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0071-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/4",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0072-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/5",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0073-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/6",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0074-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/7",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0075-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/8",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0076-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/prep/1/step/9",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0077-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "not located; extracted from this paper by machine, no passage recorded"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/sample/1",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    },
+    {
+      "id": "scale:commons/10.3390-gels10060378/link/0078-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "not located; extracted from this paper by machine, no passage recorded"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3390-gels10060378/syn/state/1",
+      "target": "scale:commons/source/10.3390-gels10060378"
+    }
+  ],
+  "schema_version": "0.8.7",
+  "source": "scale:commons/source/10.3390-gels10060378"
+}

@@ -1,0 +1,1241 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/shared/instrument/conical-flask-1f5b6a",
+      "label": "Instrument",
+      "props": {
+        "name": "conical flask",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "0.4 M citrus pectin solution was made with 200 mL of distilled water",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "instrument_kind": "flask",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/catalyst/1",
+      "label": "Catalyst",
+      "props": {
+        "name": "Cu50Fe50 (multimetallic_other)",
+        "catalyst_family": "other",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "not located; extracted from this paper by machine, no passage recorded",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "nominal_formula": "Cu50Fe50",
+        "note": "Composition as given in the machine extraction: the metal phase only, support excluded; nominal and measured compositions are not told apart.",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/instrument/conical-flask-on-a-hot-plate-wit-13ef5d",
+      "label": "Instrument",
+      "props": {
+        "name": "conical flask on a hot plate with magnetic stirrer",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "and stirred for 30 min at 60°C in the hot plate using a magnetic stirrer",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "instrument_kind": "flask",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/instrument/glass-crucible-in-a-drying-oven-661b85",
+      "label": "Instrument",
+      "props": {
+        "name": "glass crucible in a drying oven",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The precipitates were kept in a drying oven for 6 h in a glass crucible for drying at 100°C.",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "instrument_kind": "oven",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/0-4-m-citrus-pectin-solution-in-f5224e",
+      "label": "Sample",
+      "props": {
+        "name": "0.4 M citrus pectin solution in the conical flask",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "0.1 M FeCl3 (15 mL), and 0.1 M CuSO4 (15 mL) were added in a conical flask",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/1",
+      "label": "Sample",
+      "props": {
+        "name": "0.4 M citrus pectin solution in 200 mL distilled water",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "0.4 M citrus pectin solution was made with 200 mL of distilled water",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "0.1 M FeCl3 (15 mL), and 0.1 M CuSO4 (15 mL) were added in a conical flask",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "NaOH solution was added to the mixture to obtain pH 3.5–4. As a result, the solution became concentrated, and a light greenish-brown jelly-type solution formed, indicating the formation of P1@Cu/FeNPs nanocomposite",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/2",
+      "label": "Sample",
+      "props": {
+        "name": "aqueous pectin solution containing Cu2+ and Fe3+ at a 1:1 metal ratio",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "0.1 M FeCl3 (15 mL), and 0.1 M CuSO4 (15 mL) were added in a conical flask",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/3",
+      "label": "Sample",
+      "props": {
+        "name": "homogenized, heated pectin–Cu/Fe solution",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "and stirred for 30 min at 60°C in the hot plate using a magnetic stirrer",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/4",
+      "label": "Sample",
+      "props": {
+        "name": "concentrated light greenish-brown jelly-type precipitate of P1@Cu/FeNPs",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "NaOH solution was added to the mixture to obtain pH 3.5–4. As a result, the solution became concentrated, and a light greenish-brown jelly-type solution formed, indicating the formation of P1@Cu/FeNPs nanocomposite",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/5",
+      "label": "Sample",
+      "props": {
+        "name": "dried P1@Cu/FeNPs solid, water removed",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The precipitates were kept in a drying oven for 6 h in a glass crucible for drying at 100°C.",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/citrus-pectin-cu2-fe3-mixture-c838ed",
+      "label": "Sample",
+      "props": {
+        "name": "citrus pectin/Cu2+/Fe3+ mixture",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "and stirred for 30 min at 60°C in the hot plate using a magnetic stirrer",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/dried-p1-cu-fenps-1fece5",
+      "label": "Sample",
+      "props": {
+        "name": "dried P1@Cu/FeNPs",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After drying, the precipitates were calcinated above 100 °C (300–500°C) for 3 h",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/p1-cu-fenps-precipitate-190160",
+      "label": "Sample",
+      "props": {
+        "name": "P1@Cu/FeNPs precipitate",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The precipitates were kept in a drying oven for 6 h in a glass crucible for drying at 100°C.",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/stirred-pectincu-fe-solution-3c5607",
+      "label": "Sample",
+      "props": {
+        "name": "stirred pectin–Cu/Fe solution",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "NaOH solution was added to the mixture to obtain pH 3.5–4. As a result, the solution became concentrated, and a light greenish-brown jelly-type solution formed, indicating the formation of P1@Cu/FeNPs nanocomposite",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/phase/1",
+      "label": "Material",
+      "props": {
+        "name": "Cu-Fe (cubic spinel magnetite (Fe3O4) and CuO)",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "not located; extracted from this paper by machine, no passage recorded",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "material_family": "alloy",
+        "origin": "reported",
+        "structure_type": "cubic spinel magnetite (Fe3O4) and CuO"
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1",
+      "label": "Preparation",
+      "props": {
+        "name": "Preparation 1: Cu50Fe50",
+        "description": "Dissolve citrus pectin at 0.4 M in 200 mL of distilled water in a conical flask. Add 15 mL of 0.1 M FeCl3 and 15 mL of 0.1 M CuSO4 to this pectin solution in the conical flask and stir the mixture for 30 min at 60 °C on a hot plate using a magnetic stirrer. Add NaOH solution to the mixture to obtain pH 3.5–4, whereupon the solution becomes concentrated and a light greenish-brown jelly-type solution forms, indicating formation of the P1@Cu/FeNPs nanocomposite. Keep the precipitates in a drying oven for 6 h in a glass crucible for drying at 100 °C. After drying, calcine the precipitates above 100 °C (300–500 °C) for 3 h, yielding pectin-stabilized, unsupported Cu/Fe bimetallic oxide nanoparticles (Cu:Fe = 50:50) of irregular spherical and hexagonal shape with a particle size of 150–35 nm.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "method": "co-precipitation",
+        "note": "precursor classes: metal chloride, metal sulfate; solvent class: aqueous; reducing agent: none stated (pH-driven precipitation; pectin acts as stabilizer)",
+        "origin": "reported",
+        "preparation_methods": [
+          "coprecipitation"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/1",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 1: dissolve",
+        "action": "dissolve",
+        "description": "Dissolve citrus pectin at 0.4 M in 200 mL of distilled water in a conical flask.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "0.4 M citrus pectin solution was made with 200 mL of distilled water",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "0.1 M FeCl3 (15 mL), and 0.1 M CuSO4 (15 mL) were added in a conical flask",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "NaOH solution was added to the mixture to obtain pH 3.5–4. As a result, the solution became concentrated, and a light greenish-brown jelly-type solution formed, indicating the formation of P1@Cu/FeNPs nanocomposite",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/2",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 2: add",
+        "action": "add",
+        "description": "Add 15 mL of 0.1 M FeCl3 and 15 mL of 0.1 M CuSO4 to the pectin solution in the conical flask.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "0.1 M FeCl3 (15 mL), and 0.1 M CuSO4 (15 mL) were added in a conical flask",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/3",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 3: stir",
+        "action": "stir",
+        "description": "Stir the mixture for 30 min at 60 °C on a hot plate using a magnetic stirrer.",
+        "duration": {
+          "status": "present",
+          "unit": "min",
+          "value": 30
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "and stirred for 30 min at 60°C in the hot plate using a magnetic stirrer",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported",
+        "temperature": {
+          "status": "present",
+          "unit": "°C",
+          "value": 60
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/4",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 4: precipitate",
+        "action": "precipitate",
+        "description": "Add NaOH solution to the mixture to obtain pH 3.5–4, producing a concentrated light greenish-brown jelly-type solution that indicates formation of the P1@Cu/FeNPs nanocomposite.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "NaOH solution was added to the mixture to obtain pH 3.5–4. As a result, the solution became concentrated, and a light greenish-brown jelly-type solution formed, indicating the formation of P1@Cu/FeNPs nanocomposite",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported",
+        "ph": {
+          "status": "present",
+          "unit": "1",
+          "value": 3.5
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/5",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 5: dry",
+        "action": "dry",
+        "description": "Keep the precipitates in a drying oven for 6 h in a glass crucible for drying at 100 °C.",
+        "duration": {
+          "status": "present",
+          "unit": "h",
+          "value": 6
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The precipitates were kept in a drying oven for 6 h in a glass crucible for drying at 100°C.",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported",
+        "temperature": {
+          "status": "present",
+          "unit": "°C",
+          "value": 100
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/6",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 6: calcine",
+        "action": "calcine",
+        "atmosphere": "not stated",
+        "description": "After drying, calcine the precipitates above 100 °C (300–500 °C) for 3 h.",
+        "duration": {
+          "status": "present",
+          "unit": "h",
+          "value": 3
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After drying, the precipitates were calcinated above 100 °C (300–500°C) for 3 h",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "gas_flow_mode": "not_reported",
+        "origin": "reported",
+        "ramp_rate": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "temperature": {
+          "status": "present",
+          "unit": "°C",
+          "value": 300
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/sample/1",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Cu50Fe50, recipe 1",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "not located; extracted from this paper by machine, no passage recorded",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "batch"
+      }
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/syn/state/1",
+      "label": "CatalystState",
+      "props": {
+        "name": "Cu50Fe50, as prepared",
+        "architecture": [
+          "unsupported"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "not located; extracted from this paper by machine, no passage recorded",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "morphology": "morphology: irregular spherical and hexagonal; shape: irregular spherical and hexagonal",
+        "note": "From the machine extraction, which mixes what the authors aimed at and what they observed; not tied to a characterization.",
+        "origin": "reported",
+        "particle_shape": [
+          "sphere",
+          "irregular"
+        ],
+        "state_kind": "as_prepared",
+        "unmodeled": [
+          "material class: multimetallic_other",
+          "structural motif (metals in composition order): M1M2, read as CuFe"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/source/10.3389-fsufs.2024.1395730",
+      "label": "Source",
+      "props": {
+        "name": "Pectin functionalized with Cu/Fe nanoparticles for enhanced degradation of methylene blue from wastewater",
+        "kind": "article",
+        "doi": "10.3389/fsufs.2024.1395730",
+        "licence": "https://creativecommons.org/licenses/by/4.0/",
+        "origin": "curated",
+        "title": "Pectin functionalized with Cu/Fe nanoparticles for enhanced degradation of methylene blue from wastewater",
+        "venue": "Frontiers in Sustainable Food Systems",
+        "year": 2024
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0001-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "0.4 M citrus pectin solution was made with 200 mL of distilled water",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "0.1 M FeCl3 (15 mL), and 0.1 M CuSO4 (15 mL) were added in a conical flask",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "NaOH solution was added to the mixture to obtain pH 3.5–4. As a result, the solution became concentrated, and a light greenish-brown jelly-type solution formed, indicating the formation of P1@Cu/FeNPs nanocomposite",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/1",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/1"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0002-uses_instrument",
+      "type": "USES_INSTRUMENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "0.1 M FeCl3 (15 mL), and 0.1 M CuSO4 (15 mL) were added in a conical flask",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported",
+        "role": "other"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/2",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/shared/instrument/conical-flask-1f5b6a"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0003-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 2,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/2",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0004-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "0.1 M FeCl3 (15 mL), and 0.1 M CuSO4 (15 mL) were added in a conical flask",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "note": "what the step's inputs were added to",
+        "origin": "reported",
+        "role": "material"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/2",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/0-4-m-citrus-pectin-solution-in-f5224e"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0005-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "0.1 M FeCl3 (15 mL), and 0.1 M CuSO4 (15 mL) were added in a conical flask",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/2",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/2"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0006-uses_instrument",
+      "type": "USES_INSTRUMENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "and stirred for 30 min at 60°C in the hot plate using a magnetic stirrer",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported",
+        "role": "other"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/3",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/instrument/conical-flask-on-a-hot-plate-wit-13ef5d"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0007-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 3,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/3",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0008-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "and stirred for 30 min at 60°C in the hot plate using a magnetic stirrer",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "note": "role: additive",
+        "origin": "reported",
+        "role": "material"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/3",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/citrus-pectin-cu2-fe3-mixture-c838ed"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0009-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "and stirred for 30 min at 60°C in the hot plate using a magnetic stirrer",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/3",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/3"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0010-uses_instrument",
+      "type": "USES_INSTRUMENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "NaOH solution was added to the mixture to obtain pH 3.5–4. As a result, the solution became concentrated, and a light greenish-brown jelly-type solution formed, indicating the formation of P1@Cu/FeNPs nanocomposite",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported",
+        "role": "other"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/4",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/shared/instrument/conical-flask-1f5b6a"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0011-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 4,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/4",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0012-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "NaOH solution was added to the mixture to obtain pH 3.5–4. As a result, the solution became concentrated, and a light greenish-brown jelly-type solution formed, indicating the formation of P1@Cu/FeNPs nanocomposite",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "note": "what the step's inputs were added to",
+        "origin": "reported",
+        "role": "material"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/4",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/stirred-pectincu-fe-solution-3c5607"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0013-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "NaOH solution was added to the mixture to obtain pH 3.5–4. As a result, the solution became concentrated, and a light greenish-brown jelly-type solution formed, indicating the formation of P1@Cu/FeNPs nanocomposite",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/4",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/4"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0014-uses_instrument",
+      "type": "USES_INSTRUMENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The precipitates were kept in a drying oven for 6 h in a glass crucible for drying at 100°C.",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported",
+        "role": "other"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/5",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/instrument/glass-crucible-in-a-drying-oven-661b85"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0015-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 5,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/5",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0016-has_formulation",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/sample/1",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/catalyst/1"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0017-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The precipitates were kept in a drying oven for 6 h in a glass crucible for drying at 100°C.",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "note": "role: additive",
+        "origin": "reported",
+        "role": "material"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/5",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/p1-cu-fenps-precipitate-190160"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0018-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The precipitates were kept in a drying oven for 6 h in a glass crucible for drying at 100°C.",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/5",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/5"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0019-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 6,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/6",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0020-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After drying, the precipitates were calcinated above 100 °C (300–500°C) for 3 h",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "note": "role: additive",
+        "origin": "reported",
+        "role": "material"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/6",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/dried-p1-cu-fenps-1fece5"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0021-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After drying, the precipitates were calcinated above 100 °C (300–500°C) for 3 h",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "note": "machine extraction: produces calcined P1@Cu/FeNPs nanocomposite (Cu/Fe bimetallic oxide nanoparticles, irregular spherical and hexagonal, 150–35 nm)",
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/6",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/sample/1"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0022-state_of",
+      "type": "STATE_OF",
+      "props": {
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/state/1",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/sample/1"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0023-reached_by",
+      "type": "REACHED_BY",
+      "props": {
+        "origin": "reported",
+        "timing": "after"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/state/1",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0024-has_phase",
+      "type": "HAS_PHASE",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "not located; extracted from this paper by machine, no passage recorded",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/state/1",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/phase/1"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0025-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/sample/1"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0026-uses_instrument",
+      "type": "USES_INSTRUMENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "0.4 M citrus pectin solution was made with 200 mL of distilled water",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "0.1 M FeCl3 (15 mL), and 0.1 M CuSO4 (15 mL) were added in a conical flask",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "NaOH solution was added to the mixture to obtain pH 3.5–4. As a result, the solution became concentrated, and a light greenish-brown jelly-type solution formed, indicating the formation of P1@Cu/FeNPs nanocomposite",
+            "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+          }
+        ],
+        "origin": "reported",
+        "role": "other"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/1",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/shared/instrument/conical-flask-1f5b6a"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0027-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 1,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/1",
+      "target": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0028-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/shared/instrument/conical-flask-1f5b6a",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0029-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "not located; extracted from this paper by machine, no passage recorded"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/catalyst/1",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0030-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/instrument/conical-flask-on-a-hot-plate-wit-13ef5d",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0031-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/instrument/glass-crucible-in-a-drying-oven-661b85",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0032-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/0-4-m-citrus-pectin-solution-in-f5224e",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0033-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/1",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0034-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/2",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0035-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/3",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0036-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/4",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0037-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/5",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0038-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/citrus-pectin-cu2-fe3-mixture-c838ed",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0039-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/dried-p1-cu-fenps-1fece5",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0040-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/p1-cu-fenps-precipitate-190160",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0041-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/inter/1/stirred-pectincu-fe-solution-3c5607",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0042-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "not located; extracted from this paper by machine, no passage recorded"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/phase/1",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0043-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0044-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/1",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0045-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/2",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0046-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/3",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0047-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/4",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0048-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/5",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0049-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/prep/1/step/6",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0050-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "not located; extracted from this paper by machine, no passage recorded"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/sample/1",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    },
+    {
+      "id": "scale:commons/10.3389-fsufs.2024.1395730/link/0051-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "not located; extracted from this paper by machine, no passage recorded"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.3389-fsufs.2024.1395730/syn/state/1",
+      "target": "scale:commons/source/10.3389-fsufs.2024.1395730"
+    }
+  ],
+  "schema_version": "0.8.7",
+  "source": "scale:commons/source/10.3389-fsufs.2024.1395730"
+}

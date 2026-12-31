@@ -1620,6 +1620,1537 @@
       }
     },
     {
+      "id": "scale:commons/species/1-propanol",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "1-propanol",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 3,
+          "H": 8,
+          "O": 1
+        },
+        "evidence": [
+          {
+            "id": "ev-prep-ink-1",
+            "kind": "text",
+            "locator": "p. 5, Experimental Section, Sample Preparation",
+            "quote": "A catalyst ink was prepared by dispersing Ag nanoparticles (Iolitec nanomaterials, 50–60 nm 200 mg) in 1-propanol (3 g).",
+            "source": "scale:commons/source/10.1002-aenm.202000488"
+          },
+          {
+            "id": "as2",
+            "kind": "figure",
+            "locator": "Experimental methods; p. 8",
+            "quote": "Formate, acetate, and 1-propanol were detected by high performance liquid chromatography (HPLC, Shimadzu Prominence, Duis- burg, Germany) with a NUCLEOGEL SUGAR 810 column with a refractive index detector (RID).",
+            "reading": "text_layer",
+            "source": "scale:commons/source/10.1039-d1ta11089f"
+          }
+        ],
+        "formula": "C3H7OH",
+        "object_kind": "thing",
+        "origin": "curated",
+        "smiles": "CCCO",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/13-CO2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "13CO2",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 1,
+          "O": 2
+        },
+        "evidence": [
+          {
+            "id": "ev5",
+            "kind": "text",
+            "locator": "p. 3",
+            "note": "quote withheld: sha256:32ee7a6736ebf4da992196d874730af79de6a9b4f2c3486937d910c8c023cee0 chars:148",
+            "source": "scale:commons/source/10.1039-d2sc04729b"
+          }
+        ],
+        "formula": "13CO2",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/2-propanol",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "isopropanol",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 3,
+          "H": 8,
+          "O": 1
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Experimental, Materials",
+            "note": "quote withheld: sha256:51a5d9ff1d0e4f99c3d2ae6ff95acf35b18dcf8453299d42e80c16766429ca91 chars:87",
+            "source": "scale:commons/source/10.1039-c4ta00558a"
+          }
+        ],
+        "formula": "C3H8O",
+        "identifiers": {
+          "cas": "67-63-0"
+        },
+        "object_kind": "thing",
+        "origin": "curated",
+        "smiles": "CC(C)O",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/Ac2O2Pd",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "Pd(OAc)2",
+        "charge": 0,
+        "elemental_composition": {
+          "Pd": 1
+        },
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "we subsequently compared the\ncatalytic performance of BaPd2/C with that of Pd(OAc)2,\na precursor of Pd2, deposited on a gas-diﬀusion carbon elec-\ntrode in a similar manner to the other catalysts, at the same Pd\ncontent",
+            "source": "scale:commons/source/10.1039-d4sc04304a"
+          }
+        ],
+        "formula": "Pd(OAc)2",
+        "origin": "curated",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/Ag",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "Ag",
+        "charge": 0,
+        "elemental_composition": {
+          "Ag": 1
+        },
+        "formula": "Ag",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "element"
+      }
+    },
+    {
+      "id": "scale:commons/species/Ba-p2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "Ba2+",
+        "charge": 2,
+        "elemental_composition": {
+          "Ba": 1
+        },
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "cation exchange was performed by\nimmersing TBAPd2/C in an acetone solution containing tri-\nuoromethanesulfonate salts of Cs+, Sr2+, and Ba2+ to obtain\nCsPd2/C, SrPd2/C, and BaPd2/C, respectively",
+            "source": "scale:commons/source/10.1039-d4sc04304a"
+          }
+        ],
+        "formula": "Ba2+",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "ion"
+      }
+    },
+    {
+      "id": "scale:commons/species/C",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "C",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 1
+        },
+        "evidence": [
+          {
+            "id": "ev_co2_c",
+            "kind": "text",
+            "evidence_type": "ECO:0007672",
+            "locator": "p. 7, section 3.1",
+            "quote": "Na2CO3 + CO further react with CO on the RuO2 substrate leading to Na2CO3 + C + CO2 with a free energy change of −2.32 eV. Hence, Na2CO3 + C is identied as the nal discharge product in our work when using RuO2 (211) as a catalyst.",
+            "source": "scale:commons/source/10.1039-d5ta09674j"
+          }
+        ],
+        "formula": "C",
+        "identifiers": {
+          "cas": "7440-44-0"
+        },
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "element"
+      }
+    },
+    {
+      "id": "scale:commons/species/CH4",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "CH4",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 1,
+          "H": 4
+        },
+        "evidence": [
+          {
+            "id": "fe_cap",
+            "kind": "figure",
+            "locator": "Fig. 2 caption; p. 4",
+            "note": "FE values read from the printed white segment labels of the stacked bars in Fig. 2b (as printed; sums 98-99%); error bars are the standard deviation over three samples and are not recorded here.",
+            "quote": "(b) FE of H2 and CO2RR products including CO, CH4, C2H4, HCOO\u0003 and oxygenates. The reaction was conducted in iodide-free and CO2-saturated 0.1 M KHCO3 at \u00031.0 VRHE for 1 hour.",
+            "reading": "vision_ocr",
+            "source": "scale:commons/source/10.1039-d1ta11089f"
+          },
+          {
+            "id": "m166_e1",
+            "kind": "text",
+            "locator": "p. 7",
+            "quote": "The final hydrogenation of CH3 yields methane (CH4) (CH3* + H+ + e−→CH4*), which desorbs from the catalyst surface (CH4* →CH4 + *).",
+            "source": "scale:commons/source/10.3390-inorganics13050146"
+          }
+        ],
+        "formula": "CH4",
+        "object_kind": "thing",
+        "origin": "curated",
+        "smiles": "C",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/CH4N2O",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "urea",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 1,
+          "H": 4,
+          "N": 2,
+          "O": 1
+        },
+        "formula": "CH4N2O",
+        "inchi": "InChI=1S/CH4N2O/c2-1(3)4/h(H4,2,3,4)",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/CHKO3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "KHCO3",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 1,
+          "H": 1,
+          "K": 1,
+          "O": 3
+        },
+        "evidence": [
+          {
+            "id": "ev-co2rr",
+            "kind": "text",
+            "locator": "p. 3, Section 2.4",
+            "quote": "Electrochemical carbon dioxide reduction was conducted in the \naforementioned Raman cell by saturating the 0.5 M KHCO3 electrolyte \nwith CO2 for 2 hrs at room temperature.",
+            "source": "scale:commons/source/10.1016-j.electacta.2026.149795"
+          },
+          {
+            "id": "fe_cap",
+            "kind": "figure",
+            "locator": "Fig. 2 caption; p. 4",
+            "note": "FE values read from the printed white segment labels of the stacked bars in Fig. 2b (as printed; sums 98-99%); error bars are the standard deviation over three samples and are not recorded here.",
+            "quote": "(b) FE of H2 and CO2RR products including CO, CH4, C2H4, HCOO\u0003 and oxygenates. The reaction was conducted in iodide-free and CO2-saturated 0.1 M KHCO3 at \u00031.0 VRHE for 1 hour.",
+            "reading": "vision_ocr",
+            "source": "scale:commons/source/10.1039-d1ta11089f"
+          },
+          {
+            "id": "m351_e1",
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "CO2RR was conducted\nusing a gas-diﬀusion ow electrolysis cell containing a 1 M\npotassium bicarbonate (KHCO3) aqueous solution",
+            "source": "scale:commons/source/10.1039-d4sc04304a"
+          }
+        ],
+        "formula": "KHCO3",
+        "inchi": "InChI=1S/CH2O3.K/c2-1(3)4;/h(H2,2,3,4);/q;+1/p-1",
+        "object_kind": "thing",
+        "origin": "curated",
+        "smiles": "[K+].C(=O)([O-])O",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/CHO2-m",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "formate",
+        "charge": -1,
+        "elemental_composition": {
+          "C": 1,
+          "H": 1,
+          "O": 2
+        },
+        "evidence": [
+          {
+            "id": "fe_cap",
+            "kind": "figure",
+            "locator": "Fig. 2 caption; p. 4",
+            "note": "FE values read from the printed white segment labels of the stacked bars in Fig. 2b (as printed; sums 98-99%); error bars are the standard deviation over three samples and are not recorded here.",
+            "quote": "(b) FE of H2 and CO2RR products including CO, CH4, C2H4, HCOO\u0003 and oxygenates. The reaction was conducted in iodide-free and CO2-saturated 0.1 M KHCO3 at \u00031.0 VRHE for 1 hour.",
+            "reading": "vision_ocr",
+            "source": "scale:commons/source/10.1039-d1ta11089f"
+          },
+          {
+            "id": "m218_e1",
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "We also conrmed that CO and HCOO−were not\nproduced in reactions using an electrode without Pd2 deposi-\ntion or in reactions conducted in an Ar atmosphere (Table S5†)",
+            "source": "scale:commons/source/10.1039-d4sc04304a"
+          }
+        ],
+        "formula": "HCOO-",
+        "identifiers": {
+          "cas": "71-47-6"
+        },
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "ion"
+      }
+    },
+    {
+      "id": "scale:commons/species/CK2O3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "K2CO3",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 1,
+          "K": 2,
+          "O": 3
+        },
+        "evidence": [
+          {
+            "id": "ev-test-elyte",
+            "kind": "text",
+            "locator": "p. 5, Experimental Section, Sample Preparation",
+            "quote": "The GDE was operated in 1 m K2CO3 at progressively increasing current densities up to 500 mA cm−2.",
+            "source": "scale:commons/source/10.1002-aenm.202000488"
+          }
+        ],
+        "formula": "K2CO3",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/CNa2O3",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "Na2CO3",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 1,
+          "Na": 2,
+          "O": 3
+        },
+        "evidence": [
+          {
+            "id": "ev_eq2",
+            "kind": "text",
+            "evidence_type": "ECO:0007672",
+            "locator": "p. 4, eqn 2",
+            "quote": "2Na (s) + 2CO2 (g) # Na2CO3 (s) + CO (g) (2)",
+            "source": "scale:commons/source/10.1039-d5ta09674j"
+          }
+        ],
+        "formula": "Na2CO3",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/CNaO2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "NaCO2",
+        "elemental_composition": {
+          "C": 1,
+          "Na": 1,
+          "O": 2
+        },
+        "evidence": [
+          {
+            "id": "ev_nc_bulk",
+            "kind": "text",
+            "evidence_type": "ECO:0007672",
+            "locator": "p. 8, section 3.3",
+            "quote": "The N–C bond cleavage, which produces RNH2 and NaCO2, is slightly exothermic in the elec- trolyte bulk (−0.6 eV)",
+            "source": "scale:commons/source/10.1039-d5ta09674j"
+          }
+        ],
+        "formula": "NaCO2",
+        "origin": "curated",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/CO",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "CO",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 1,
+          "O": 1
+        },
+        "evidence": [
+          {
+            "id": "ev-mech",
+            "kind": "text",
+            "locator": "p. 7, Section 3.3",
+            "quote": "CO2RR on Au \nproduces CO by initially reducing CO2 on the metal surface as a \ncarboxylate anion (*COO−), then protonating to form the *COOH in­\ntermediate. *COOH is then reduced to *CO before desorbing from the \nsurface to produce CO [29,75,79].",
+            "source": "scale:commons/source/10.1016-j.electacta.2026.149795"
+          },
+          {
+            "id": "m207_e",
+            "kind": "text",
+            "locator": "p. 12, Results",
+            "note": "quote withheld: sha256:63aa52336790bdf1aac19e9a0baa7d59aff64512e85e1073d253f0b24dee68ab chars:163",
+            "source": "scale:commons/source/10.1021-acsenergylett.5c01589"
+          },
+          {
+            "id": "fe_cap",
+            "kind": "figure",
+            "locator": "Fig. 2 caption; p. 4",
+            "note": "FE values read from the printed white segment labels of the stacked bars in Fig. 2b (as printed; sums 98-99%); error bars are the standard deviation over three samples and are not recorded here.",
+            "quote": "(b) FE of H2 and CO2RR products including CO, CH4, C2H4, HCOO\u0003 and oxygenates. The reaction was conducted in iodide-free and CO2-saturated 0.1 M KHCO3 at \u00031.0 VRHE for 1 hour.",
+            "reading": "vision_ocr",
+            "source": "scale:commons/source/10.1039-d1ta11089f"
+          },
+          {
+            "id": "m744_e1",
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "TBAPd2/C exhibited\na faradaic eﬃciency for CO production (FECO) of 40.5 ± 7.7%",
+            "source": "scale:commons/source/10.1039-d4sc04304a"
+          },
+          {
+            "id": "ev-r3",
+            "kind": "text",
+            "evidence_type": "ECO:0007672",
+            "locator": "p. 8, eqns (3)-(5)",
+            "note": "quote withheld: sha256:7657223b925d6a223ccc1f04c2bd279d15caa95a831047a23275e07dad3ed537 chars:48",
+            "source": "scale:commons/source/10.1039-d5ra08046k"
+          },
+          {
+            "id": "ev_eq2",
+            "kind": "text",
+            "evidence_type": "ECO:0007672",
+            "locator": "p. 4, eqn 2",
+            "quote": "2Na (s) + 2CO2 (g) # Na2CO3 (s) + CO (g) (2)",
+            "source": "scale:commons/source/10.1039-d5ta09674j"
+          },
+          {
+            "id": "m382_e1",
+            "kind": "text",
+            "locator": "p. 7",
+            "quote": "The hydroxyl group binds a hydrogen ion to generate H2O and desorb (OCOH* + H+ + e−→CO* + H2O), producing a CO intermediate adsorbed on the Pd site of the catalyst.",
+            "source": "scale:commons/source/10.3390-inorganics13050146"
+          }
+        ],
+        "formula": "CO",
+        "identifiers": {
+          "inchikey": "UGFAIRIUMAVXCW-UHFFFAOYSA-N"
+        },
+        "inchi": "InChI=1S/CO/c1-2",
+        "object_kind": "thing",
+        "origin": "curated",
+        "smiles": "[C-]#[O+]",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/CO2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "CO2",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 1,
+          "O": 2
+        },
+        "evidence": [
+          {
+            "id": "m1709_ev-sp-co2",
+            "kind": "text",
+            "locator": "p. 1",
+            "quote": "electrochemical CO2RR enables direct power-to-X technology",
+            "source": "scale:commons/source/10.1002-aenm.202000488"
+          },
+          {
+            "id": "ev-co2rr",
+            "kind": "text",
+            "locator": "p. 3, Section 2.4",
+            "quote": "Electrochemical carbon dioxide reduction was conducted in the \naforementioned Raman cell by saturating the 0.5 M KHCO3 electrolyte \nwith CO2 for 2 hrs at room temperature.",
+            "source": "scale:commons/source/10.1016-j.electacta.2026.149795"
+          },
+          {
+            "id": "m271_e",
+            "kind": "text",
+            "locator": "p. 21, Figure 3 caption",
+            "note": "quote withheld: sha256:ad6283bfb9c1efc33175b531f4f2917f2e2e5b961f02602b2fe846bad5d67e8b chars:25",
+            "source": "scale:commons/source/10.1021-acsenergylett.5c01589"
+          },
+          {
+            "id": "m212_ev_co2",
+            "kind": "figure",
+            "locator": "Experimental methods; p. 8",
+            "quote": "the electrolyte was saturated with CO2 (99.95%, Air Liquide Germany",
+            "reading": "text_layer",
+            "source": "scale:commons/source/10.1039-d1ta11089f"
+          },
+          {
+            "id": "m959_e1",
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "we evaluated their\ncatalytic performance in the electrochemical CO2RR using",
+            "source": "scale:commons/source/10.1039-d4sc04304a"
+          },
+          {
+            "id": "ev-r3",
+            "kind": "text",
+            "evidence_type": "ECO:0007672",
+            "locator": "p. 8, eqns (3)-(5)",
+            "note": "quote withheld: sha256:7657223b925d6a223ccc1f04c2bd279d15caa95a831047a23275e07dad3ed537 chars:48",
+            "source": "scale:commons/source/10.1039-d5ra08046k"
+          },
+          {
+            "id": "ev_eq2",
+            "kind": "text",
+            "evidence_type": "ECO:0007672",
+            "locator": "p. 4, eqn 2",
+            "quote": "2Na (s) + 2CO2 (g) # Na2CO3 (s) + CO (g) (2)",
+            "source": "scale:commons/source/10.1039-d5ta09674j"
+          },
+          {
+            "id": "m485_e1",
+            "kind": "text",
+            "locator": "p. 5",
+            "quote": "The effective activation of CO2 molecules is a key step for the subsequent reduction reaction.",
+            "source": "scale:commons/source/10.3390-inorganics13050146"
+          }
+        ],
+        "formula": "CO2",
+        "identifiers": {
+          "inchikey": "CURLTUGMZLYXDI-UHFFFAOYSA-N"
+        },
+        "inchi": "InChI=1S/CO2/c2-1-3",
+        "object_kind": "thing",
+        "origin": "curated",
+        "smiles": "O=C=O",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/Cl4K2Pt",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "K2PtCl4",
+        "elemental_composition": {
+          "Cl": 4,
+          "K": 2,
+          "Pt": 1
+        },
+        "evidence": [
+          {
+            "id": "ev-sp-k2pt",
+            "kind": "text",
+            "locator": "p. 2, section 2.1",
+            "quote": "Ketjen EC300J (BET surface area 800 m2/g, Lion Specialty Chemicals Co., Ltd.) was dispersed in deionized water and a range of pH buffers in the alkaline range (pH from 8.0 to 12.0) at 90 °C; then, K2PtCl4 was added slowly to the solution, and the mixture was stirred overnight.",
+            "source": "scale:commons/source/10.1021-acsaem.3c01706"
+          }
+        ],
+        "formula": "K2PtCl4",
+        "origin": "curated",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/ClK",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "KCl",
+        "charge": 0,
+        "elemental_composition": {
+          "Cl": 1,
+          "K": 1
+        },
+        "evidence": [
+          {
+            "id": "ev-orc",
+            "kind": "text",
+            "locator": "p. 3, Section 2.1",
+            "quote": "The Au \nwas electrochemically roughened through cyclic voltammetry in 0.1 M \nKCl.",
+            "source": "scale:commons/source/10.1016-j.electacta.2026.149795"
+          }
+        ],
+        "formula": "KCl",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/ClO4-m",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "ClO4−",
+        "charge": -1,
+        "elemental_composition": {
+          "Cl": 1,
+          "O": 4
+        },
+        "evidence": [
+          {
+            "id": "ev-fig2cap",
+            "kind": "text",
+            "locator": "p. 5, Figure 2 caption",
+            "quote": "Fig. 2. Background-corrected Raman spectra of 0.1 M perchlorate on uncleaned, plasma cleaned, and piranha cleaned roughened Au substrates.",
+            "source": "scale:commons/source/10.1016-j.electacta.2026.149795"
+          }
+        ],
+        "formula": "ClO4-",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "ion"
+      }
+    },
+    {
+      "id": "scale:commons/species/Cs-p",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "Cs+",
+        "charge": 1,
+        "elemental_composition": {
+          "Cs": 1
+        },
+        "evidence": [
+          {
+            "id": "e",
+            "kind": "text",
+            "locator": "p. 21, Figure 3 caption",
+            "note": "quote withheld: sha256:725fdf1949cb1b1085c0df2843e74ea6fb3ed2c88a641b70fb895f0b9b737f1f chars:77",
+            "source": "scale:commons/source/10.1021-acsenergylett.5c01589"
+          },
+          {
+            "id": "m16_e1",
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "cation exchange was performed by\nimmersing TBAPd2/C in an acetone solution containing tri-\nuoromethanesulfonate salts of Cs+, Sr2+, and Ba2+ to obtain\nCsPd2/C, SrPd2/C, and BaPd2/C, respectively",
+            "source": "scale:commons/source/10.1039-d4sc04304a"
+          }
+        ],
+        "formula": "Cs+",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "ion"
+      }
+    },
+    {
+      "id": "scale:commons/species/H-p",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "H+",
+        "charge": 1,
+        "elemental_composition": {
+          "H": 1
+        },
+        "evidence": [
+          {
+            "id": "ev-bubbles",
+            "kind": "text",
+            "locator": "p. 3, Section 2.3",
+            "quote": "Further negative poten­\ntials were not possible due to large amounts of gas bubble evolution, for \nexample, from hydrogen evolution.",
+            "source": "scale:commons/source/10.1016-j.electacta.2026.149795"
+          },
+          {
+            "id": "ev-r3",
+            "kind": "text",
+            "evidence_type": "ECO:0007672",
+            "locator": "p. 8, eqns (3)-(5)",
+            "note": "quote withheld: sha256:7657223b925d6a223ccc1f04c2bd279d15caa95a831047a23275e07dad3ed537 chars:48",
+            "source": "scale:commons/source/10.1039-d5ra08046k"
+          }
+        ],
+        "formula": "H+",
+        "identifiers": {
+          "formula": "H+"
+        },
+        "object_kind": "thing",
+        "origin": "curated",
+        "smiles": "[H+]",
+        "species_kind": "ion"
+      }
+    },
+    {
+      "id": "scale:commons/species/H2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "H2",
+        "charge": 0,
+        "elemental_composition": {
+          "H": 2
+        },
+        "evidence": [
+          {
+            "id": "ev-bubbles",
+            "kind": "text",
+            "locator": "p. 3, Section 2.3",
+            "quote": "Further negative poten­\ntials were not possible due to large amounts of gas bubble evolution, for \nexample, from hydrogen evolution.",
+            "source": "scale:commons/source/10.1016-j.electacta.2026.149795"
+          },
+          {
+            "id": "m819_ev-sp-h2",
+            "kind": "text",
+            "locator": "p. 3, section 2.3",
+            "quote": "the cell temperature was maintained at 80 ± 1 °C, and H2 and O2/air-gas (stoichiometric ratio set at 1.4/1.75) were supplied to the anode and cathode, respectively. Applied gas and back-pressure were at ambient pressure.",
+            "source": "scale:commons/source/10.1021-acsaem.3c01706"
+          },
+          {
+            "id": "fe_cap",
+            "kind": "figure",
+            "locator": "Fig. 2 caption; p. 4",
+            "note": "FE values read from the printed white segment labels of the stacked bars in Fig. 2b (as printed; sums 98-99%); error bars are the standard deviation over three samples and are not recorded here.",
+            "quote": "(b) FE of H2 and CO2RR products including CO, CH4, C2H4, HCOO\u0003 and oxygenates. The reaction was conducted in iodide-free and CO2-saturated 0.1 M KHCO3 at \u00031.0 VRHE for 1 hour.",
+            "reading": "vision_ocr",
+            "source": "scale:commons/source/10.1039-d1ta11089f"
+          },
+          {
+            "id": "m718_e1",
+            "kind": "text",
+            "locator": "p. 1",
+            "quote": "TBAPd2/C produced CO and hydrogen (H2) with\nmoderate selectivity (ca. 40% for CO and ca. 60% for H2)",
+            "source": "scale:commons/source/10.1039-d4sc04304a"
+          },
+          {
+            "id": "m1363_e1",
+            "kind": "text",
+            "locator": "p. 3, section 2.2",
+            "quote": "The cell was supplied with ultra-pure hydrogen (H₂) at the anode, medical-grade oxygen (O₂) as oxidant at the cathode and nitrogen (N₂) as purge gas during start-up and shutdown phases.",
+            "source": "scale:commons/source/10.1051-e3sconf-202672003001"
+          },
+          {
+            "id": "m723_ev_h2",
+            "kind": "text",
+            "locator": "p. 3, section 2.1",
+            "quote": "The fuel used in operating in the fuel cell is hydrogen",
+            "source": "scale:commons/source/10.1088-1742-6596-1566-1-012024"
+          }
+        ],
+        "formula": "H2",
+        "identifiers": {
+          "formula": "H2"
+        },
+        "inchi": "InChI=1S/H2/h1H",
+        "object_kind": "thing",
+        "origin": "curated",
+        "smiles": "[H][H]",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/H2O",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "H2O",
+        "charge": 0,
+        "elemental_composition": {
+          "H": 2,
+          "O": 1
+        },
+        "evidence": [
+          {
+            "id": "ev-sp-aqueous",
+            "kind": "text",
+            "locator": "p. 4",
+            "quote": "In the case of full \nflooding, diffusive transport must take place at the much lower \naqueous rate (1.92 × 10−5 cm2 s−1).",
+            "source": "scale:commons/source/10.1002-aenm.202000488"
+          },
+          {
+            "id": "ev-refcal",
+            "kind": "text",
+            "locator": "p. 3, Section 2.4",
+            "quote": "A leakless Ag/AgCl calibrated against RHE was used as reference electrode and Pt wire was used as counter electrode.",
+            "source": "scale:commons/source/10.1016-j.electacta.2026.149795"
+          },
+          {
+            "id": "m791_ev-sp-h2o",
+            "kind": "text",
+            "locator": "p. 2, section 2.2",
+            "quote": "the catalyst ink was prepared from K-1, an ionomer (Nafion D521, Sigma-Aldrich), H2O, and ethanol.",
+            "source": "scale:commons/source/10.1021-acsaem.3c01706"
+          },
+          {
+            "id": "m179_e",
+            "kind": "text",
+            "locator": "p. 10, Results",
+            "note": "quote withheld: sha256:1bf30a460f0792850510a4fa2fa73e55c924a2aa73fd2d0d91624d4148f61588 chars:137",
+            "source": "scale:commons/source/10.1021-acsenergylett.5c01589"
+          },
+          {
+            "id": "ins3",
+            "kind": "figure",
+            "locator": "Main text; p. 4",
+            "quote": "the Cu islands were stable in Milli-Q water at open circuit potential (OCP, 0.15 VRHE).",
+            "reading": "text_layer",
+            "source": "scale:commons/source/10.1039-d1ta11089f"
+          },
+          {
+            "id": "ev-r3",
+            "kind": "text",
+            "evidence_type": "ECO:0007672",
+            "locator": "p. 8, eqns (3)-(5)",
+            "note": "quote withheld: sha256:7657223b925d6a223ccc1f04c2bd279d15caa95a831047a23275e07dad3ed537 chars:48",
+            "source": "scale:commons/source/10.1039-d5ra08046k"
+          },
+          {
+            "id": "m1308_e1",
+            "kind": "text",
+            "locator": "p. 2, section 1",
+            "quote": "While the hydrogen oxidation reaction (HOR) at the anode is fast and nearly activation-free, the oxygen reduction reaction (ORR) at the cathode is sluggish and often limits overall performance",
+            "source": "scale:commons/source/10.1051-e3sconf-202672003001"
+          },
+          {
+            "id": "m704_ev_water",
+            "kind": "text",
+            "locator": "p. 3, section 2.1",
+            "quote": "The proton and electron of the hydrogen combine, react with the oxygen provided, and produce water and heat",
+            "source": "scale:commons/source/10.1088-1742-6596-1566-1-012024"
+          },
+          {
+            "id": "m341_e1",
+            "kind": "text",
+            "locator": "p. 7",
+            "quote": "The hydroxyl group binds a hydrogen ion to generate H2O and desorb (OCOH* + H+ + e−→CO* + H2O), producing a CO intermediate adsorbed on the Pd site of the catalyst.",
+            "source": "scale:commons/source/10.3390-inorganics13050146"
+          }
+        ],
+        "formula": "H2O",
+        "identifiers": {
+          "formula": "H2O"
+        },
+        "inchi": "InChI=1S/H2O/h1H2",
+        "object_kind": "thing",
+        "origin": "curated",
+        "smiles": "O",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/H2O2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "H2O2",
+        "charge": 0,
+        "elemental_composition": {
+          "H": 2,
+          "O": 2
+        },
+        "evidence": [
+          {
+            "id": "ev-piranha",
+            "kind": "text",
+            "locator": "p. 3, Section 2.2",
+            "quote": "The piranha treatment was conducted by sub­\nmerging Au films in a 1:3 mixture of H2O2: H2SO4 for 90 min then \nsubsequently rinsed with 18.2 MΩ Millipore water rigorously.",
+            "source": "scale:commons/source/10.1016-j.electacta.2026.149795"
+          }
+        ],
+        "formula": "H2O2",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/H2O4S",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "H2SO4",
+        "charge": 0,
+        "elemental_composition": {
+          "H": 2,
+          "O": 4,
+          "S": 1
+        },
+        "evidence": [
+          {
+            "id": "ev-piranha",
+            "kind": "text",
+            "locator": "p. 3, Section 2.2",
+            "quote": "The piranha treatment was conducted by sub­\nmerging Au films in a 1:3 mixture of H2O2: H2SO4 for 90 min then \nsubsequently rinsed with 18.2 MΩ Millipore water rigorously.",
+            "source": "scale:commons/source/10.1016-j.electacta.2026.149795"
+          }
+        ],
+        "formula": "H2SO4",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/H3N",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "NH3",
+        "charge": 0,
+        "elemental_composition": {
+          "H": 3,
+          "N": 1
+        },
+        "evidence": [
+          {
+            "id": "m59_ev-sp-nh3",
+            "kind": "text",
+            "locator": "p. 2, section 2.1",
+            "quote": "The catalyst was then treated in an ammonia atmosphere (100%) at the temperature at which ammonia decomposition reaction occurs (500 °C, 5 h)",
+            "source": "scale:commons/source/10.1021-acsaem.3c01706"
+          }
+        ],
+        "formula": "NH3",
+        "object_kind": "thing",
+        "origin": "curated",
+        "smiles": "N",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/HO4P-m2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "HPO4^2-",
+        "charge": -2,
+        "elemental_composition": {
+          "H": 1,
+          "O": 4,
+          "P": 1
+        },
+        "evidence": [
+          {
+            "id": "e",
+            "kind": "text",
+            "locator": "p. 14, Results",
+            "note": "quote withheld: sha256:e059f3ae8e7e8bd77929bcea10d28a2eef86f1471661185f8ea67a169fc1a8f2 chars:154",
+            "source": "scale:commons/source/10.1021-acsenergylett.5c01589"
+          }
+        ],
+        "formula": "HPO4^2-",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "ion"
+      }
+    },
+    {
+      "id": "scale:commons/species/I-m",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "I−",
+        "charge": -1,
+        "elemental_composition": {
+          "I": 1
+        },
+        "evidence": [
+          {
+            "id": "sed1",
+            "kind": "figure",
+            "locator": "Main text; p. 6",
+            "quote": "KI-treated samples suﬀer a 25–30% atomic percentage fall of the iodine content, and any residual iodide was below the EDX detection limit aer CO2RR. The inability to pick up a signal of residual iodide with SEM- EDX is, however, not surprising because recent XPS work had sugg",
+            "reading": "text_layer",
+            "source": "scale:commons/source/10.1039-d1ta11089f"
+          }
+        ],
+        "formula": "I-",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "ion"
+      }
+    },
+    {
+      "id": "scale:commons/species/IK",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "KI",
+        "charge": 0,
+        "elemental_composition": {
+          "I": 1,
+          "K": 1
+        },
+        "evidence": [
+          {
+            "id": "iod1",
+            "kind": "figure",
+            "locator": "Experimental methods, 'Cu electrode preparation using anodization'; p. 8",
+            "quote": "Iodide treated-Cu was prepared using anodization in KI solu- tion. The templated Cu electrodes were immersed in the KI solutions (0.01, 0.05, and 0.1 mM) for 10 minutes for condi- tioning. The anodic potential was applied from 0 to 0.45 V (where the rst adsorption peak appeared) against the OCP with a scanning rate of 10 mV s\u00031.",
+            "reading": "text_layer",
+            "source": "scale:commons/source/10.1039-d1ta11089f"
+          }
+        ],
+        "formula": "KI",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/K-p",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "K+",
+        "charge": 1,
+        "elemental_composition": {
+          "K": 1
+        },
+        "evidence": [
+          {
+            "id": "e",
+            "kind": "text",
+            "locator": "p. 21, Figure 3 caption",
+            "note": "quote withheld: sha256:725fdf1949cb1b1085c0df2843e74ea6fb3ed2c88a641b70fb895f0b9b737f1f chars:77",
+            "source": "scale:commons/source/10.1021-acsenergylett.5c01589"
+          }
+        ],
+        "formula": "K+",
+        "identifiers": {
+          "inchi": "InChI=1S/K/q+1"
+        },
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "ion"
+      }
+    },
+    {
+      "id": "scale:commons/species/Li-p",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "Li+",
+        "charge": 1,
+        "elemental_composition": {
+          "Li": 1
+        },
+        "evidence": [
+          {
+            "id": "e",
+            "kind": "text",
+            "locator": "p. 21, Figure 3 caption",
+            "note": "quote withheld: sha256:725fdf1949cb1b1085c0df2843e74ea6fb3ed2c88a641b70fb895f0b9b737f1f chars:77",
+            "source": "scale:commons/source/10.1021-acsenergylett.5c01589"
+          }
+        ],
+        "formula": "Li+",
+        "identifiers": {
+          "inchi": "InChI=1S/Li/q+1"
+        },
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "ion"
+      }
+    },
+    {
+      "id": "scale:commons/species/N2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "N2",
+        "charge": 0,
+        "elemental_composition": {
+          "N": 2
+        },
+        "evidence": [
+          {
+            "id": "m344_ev-sp-n2",
+            "kind": "text",
+            "locator": "p. 3, section 2.3",
+            "quote": "The cell voltage was maintained at 450 mV for 15 min, and then, a sinusoidal peak-to-peak perturbation voltage of 2 mV was imposed. The range of frequency was from 0.5 Hz to 100 kHz. In this process, H2/N2 gas was supplied to the anode and cathode, respectively, and its humidity was varied from 30% to 120%.",
+            "source": "scale:commons/source/10.1021-acsaem.3c01706"
+          },
+          {
+            "id": "m552_e1",
+            "kind": "text",
+            "locator": "p. 3, section 2.2",
+            "quote": "The cell was supplied with ultra-pure hydrogen (H₂) at the anode, medical-grade oxygen (O₂) as oxidant at the cathode and nitrogen (N₂) as purge gas during start-up and shutdown phases.",
+            "source": "scale:commons/source/10.1051-e3sconf-202672003001"
+          },
+          {
+            "id": "m306_ev_air",
+            "kind": "text",
+            "locator": "p. 3, section 2.2",
+            "quote": "air enters the blower with discharge pressure 1.2 Bars and enters the heat exchanger to increase temperature needed, 80 oC, and then air enters the separator to separate between oxygen and nitrogen. 32.5% of Oxygen comes the cathode, and the rest one plus nitrogen enters the burner",
+            "source": "scale:commons/source/10.1088-1742-6596-1566-1-012024"
+          }
+        ],
+        "formula": "N2",
+        "identifiers": {
+          "cas": "7727-37-9"
+        },
+        "inchi": "InChI=1S/N2/c1-2",
+        "object_kind": "thing",
+        "origin": "curated",
+        "smiles": "N#N",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/Na-p",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "Na+",
+        "charge": 1,
+        "elemental_composition": {
+          "Na": 1
+        },
+        "evidence": [
+          {
+            "id": "e",
+            "kind": "text",
+            "locator": "p. 21, Figure 3 caption",
+            "note": "quote withheld: sha256:725fdf1949cb1b1085c0df2843e74ea6fb3ed2c88a641b70fb895f0b9b737f1f chars:77",
+            "source": "scale:commons/source/10.1021-acsenergylett.5c01589"
+          },
+          {
+            "id": "ev_eq2",
+            "kind": "text",
+            "evidence_type": "ECO:0007672",
+            "locator": "p. 4, eqn 2",
+            "quote": "2Na (s) + 2CO2 (g) # Na2CO3 (s) + CO (g) (2)",
+            "source": "scale:commons/source/10.1039-d5ta09674j"
+          }
+        ],
+        "formula": "Na+",
+        "identifiers": {
+          "inchi": "InChI=1S/Na/q+1"
+        },
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "ion"
+      }
+    },
+    {
+      "id": "scale:commons/species/Nb",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "Nb",
+        "charge": 0,
+        "elemental_composition": {
+          "Nb": 1
+        },
+        "evidence": [
+          {
+            "id": "m3_e1",
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "Capitalizing on this principle, we engineered a novel ferroelectric DAC system by anchoring niobium (Nb) and palladium (Pd) single atoms onto an",
+            "source": "scale:commons/source/10.3390-inorganics13050146"
+          }
+        ],
+        "formula": "Nb",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "element"
+      }
+    },
+    {
+      "id": "scale:commons/species/O2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "O2",
+        "charge": 0,
+        "elemental_composition": {
+          "O": 2
+        },
+        "evidence": [
+          {
+            "id": "m331_ev-sp-o2",
+            "kind": "text",
+            "locator": "p. 3, section 2.3",
+            "quote": "the cell temperature was maintained at 80 ± 1 °C, and H2 and O2/air-gas (stoichiometric ratio set at 1.4/1.75) were supplied to the anode and cathode, respectively. Applied gas and back-pressure were at ambient pressure.",
+            "source": "scale:commons/source/10.1021-acsaem.3c01706"
+          },
+          {
+            "id": "m545_e1",
+            "kind": "text",
+            "locator": "p. 3, section 2.2",
+            "quote": "The cell was supplied with ultra-pure hydrogen (H₂) at the anode, medical-grade oxygen (O₂) as oxidant at the cathode and nitrogen (N₂) as purge gas during start-up and shutdown phases.",
+            "source": "scale:commons/source/10.1051-e3sconf-202672003001"
+          },
+          {
+            "id": "m290_ev_o2",
+            "kind": "text",
+            "locator": "p. 3, section 2.1",
+            "quote": "oxygen is supplied through the cathode side flow plate",
+            "source": "scale:commons/source/10.1088-1742-6596-1566-1-012024"
+          }
+        ],
+        "formula": "O2",
+        "identifiers": {
+          "inchikey": "MYMOFISGONYOTK-UHFFFAOYSA-N"
+        },
+        "object_kind": "thing",
+        "origin": "curated",
+        "smiles": "O=O",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/O4S-m2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "SO42−",
+        "charge": -2,
+        "elemental_composition": {
+          "O": 4,
+          "S": 1
+        },
+        "evidence": [
+          {
+            "id": "e",
+            "kind": "text",
+            "locator": "p. 14, Results",
+            "note": "quote withheld: sha256:e059f3ae8e7e8bd77929bcea10d28a2eef86f1471661185f8ea67a169fc1a8f2 chars:154",
+            "source": "scale:commons/source/10.1021-acsenergylett.5c01589"
+          }
+        ],
+        "formula": "SO4^2-",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "ion"
+      }
+    },
+    {
+      "id": "scale:commons/species/Pd",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "Pd",
+        "charge": 0,
+        "elemental_composition": {
+          "Pd": 1
+        },
+        "evidence": [
+          {
+            "id": "m21_e1",
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "Capitalizing on this principle, we engineered a novel ferroelectric DAC system by anchoring niobium (Nb) and palladium (Pd) single atoms onto an",
+            "source": "scale:commons/source/10.3390-inorganics13050146"
+          }
+        ],
+        "formula": "Pd",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "element"
+      }
+    },
+    {
+      "id": "scale:commons/species/Pt",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "Pt",
+        "charge": 0,
+        "elemental_composition": {
+          "Pt": 1
+        },
+        "evidence": [
+          {
+            "id": "m72_ev-sp-pt",
+            "kind": "text",
+            "locator": "p. 2, section 2.1",
+            "quote": "We prepared three types of 50% Pt/C catalysts that differed in surface hydrophilicity: K-1, K-2, and K-3.",
+            "source": "scale:commons/source/10.1021-acsaem.3c01706"
+          }
+        ],
+        "formula": "Pt",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "element"
+      }
+    },
+    {
+      "id": "scale:commons/species/Sr-p2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "Sr2+",
+        "charge": 2,
+        "elemental_composition": {
+          "Sr": 1
+        },
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 3",
+            "quote": "cation exchange was performed by\nimmersing TBAPd2/C in an acetone solution containing tri-\nuoromethanesulfonate salts of Cs+, Sr2+, and Ba2+ to obtain\nCsPd2/C, SrPd2/C, and BaPd2/C, respectively",
+            "source": "scale:commons/source/10.1039-d4sc04304a"
+          }
+        ],
+        "formula": "Sr2+",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "ion"
+      }
+    },
+    {
+      "id": "scale:commons/species/Ti",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "Ti",
+        "charge": 0,
+        "elemental_composition": {
+          "Ti": 1
+        },
+        "evidence": [
+          {
+            "id": "ev-defs1",
+            "kind": "text",
+            "evidence_type": "ECO:0007672",
+            "locator": "p. 3, section 3.1",
+            "note": "quote withheld: sha256:7a059c468d025a46a0963aa9e06838171d7b088b7c81081dcffec7de93e8f5df chars:174",
+            "source": "scale:commons/source/10.1039-d5ra08046k"
+          }
+        ],
+        "formula": "Ti",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "element"
+      }
+    },
+    {
+      "id": "scale:commons/species/acetate-m",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "acetate",
+        "charge": -1,
+        "elemental_composition": {
+          "C": 2,
+          "H": 3,
+          "O": 2
+        },
+        "evidence": [
+          {
+            "id": "as2",
+            "kind": "figure",
+            "locator": "Experimental methods; p. 8",
+            "quote": "Formate, acetate, and 1-propanol were detected by high performance liquid chromatography (HPLC, Shimadzu Prominence, Duis- burg, Germany) with a NUCLEOGEL SUGAR 810 column with a refractive index detector (RID).",
+            "reading": "text_layer",
+            "source": "scale:commons/source/10.1039-d1ta11089f"
+          }
+        ],
+        "formula": "CH3COO-",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "ion"
+      }
+    },
+    {
+      "id": "scale:commons/species/ads-CH2N2O2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "*NOCONH2 intermediate",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 1,
+          "H": 2,
+          "N": 2,
+          "O": 2
+        },
+        "evidence": [
+          {
+            "kind": "curation_note",
+            "locator": "whole paper",
+            "note": "The original graph ties this record to the paper without quoting a passage.",
+            "source": "scale:commons/source/10.1038-s41467-022-33258-0"
+          }
+        ],
+        "formula": "CH2N2O2",
+        "origin": "curated",
+        "species_kind": "radical"
+      }
+    },
+    {
+      "id": "scale:commons/species/ads-CH2NO",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "*NCONH2 intermediate",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 1,
+          "H": 2,
+          "N": 1,
+          "O": 1
+        },
+        "evidence": [
+          {
+            "kind": "curation_note",
+            "locator": "whole paper",
+            "note": "The original graph ties this record to the paper without quoting a passage.",
+            "source": "scale:commons/source/10.1038-s41467-022-33258-0"
+          }
+        ],
+        "formula": "CH2NO",
+        "origin": "curated",
+        "species_kind": "radical"
+      }
+    },
+    {
+      "id": "scale:commons/species/ads-CHNO",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "*OCNH",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 1,
+          "H": 1,
+          "N": 1,
+          "O": 1
+        },
+        "evidence": [
+          {
+            "kind": "curation_note",
+            "locator": "whole paper",
+            "note": "The original graph ties this record to the paper without quoting a passage.",
+            "source": "scale:commons/source/10.1038-s41467-022-33258-0"
+          }
+        ],
+        "formula": "CHNO",
+        "origin": "curated",
+        "species_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/species/ads-CNO",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "*OCN",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 1,
+          "N": 1,
+          "O": 1
+        },
+        "evidence": [
+          {
+            "kind": "curation_note",
+            "locator": "whole paper",
+            "note": "The original graph ties this record to the paper without quoting a passage.",
+            "source": "scale:commons/source/10.1038-s41467-022-33258-0"
+          }
+        ],
+        "formula": "CNO",
+        "origin": "curated",
+        "species_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/species/ads-CNO2",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "*OCNO",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 1,
+          "N": 1,
+          "O": 2
+        },
+        "evidence": [
+          {
+            "kind": "curation_note",
+            "locator": "whole paper",
+            "note": "The original graph ties this record to the paper without quoting a passage.",
+            "source": "scale:commons/source/10.1038-s41467-022-33258-0"
+          }
+        ],
+        "formula": "CNO2",
+        "origin": "curated",
+        "species_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/species/ads-COO-m",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "*COO- intermediate",
+        "charge": -1,
+        "elemental_composition": {
+          "C": 1,
+          "O": 2
+        },
+        "evidence": [
+          {
+            "id": "ev-mech",
+            "kind": "text",
+            "locator": "p. 7, Section 3.3",
+            "quote": "CO2RR on Au \nproduces CO by initially reducing CO2 on the metal surface as a \ncarboxylate anion (*COO−), then protonating to form the *COOH in­\ntermediate. *COOH is then reduced to *CO before desorbing from the \nsurface to produce CO [29,75,79].",
+            "source": "scale:commons/source/10.1016-j.electacta.2026.149795"
+          }
+        ],
+        "formula": "*COO-",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "ion"
+      }
+    },
+    {
+      "id": "scale:commons/species/ads-COOH",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "*COOH",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 1,
+          "H": 1,
+          "O": 2
+        },
+        "evidence": [
+          {
+            "id": "ev-mech",
+            "kind": "text",
+            "locator": "p. 7, Section 3.3",
+            "quote": "CO2RR on Au \nproduces CO by initially reducing CO2 on the metal surface as a \ncarboxylate anion (*COO−), then protonating to form the *COOH in­\ntermediate. *COOH is then reduced to *CO before desorbing from the \nsurface to produce CO [29,75,79].",
+            "source": "scale:commons/source/10.1016-j.electacta.2026.149795"
+          },
+          {
+            "id": "ev-r3",
+            "kind": "text",
+            "evidence_type": "ECO:0007672",
+            "locator": "p. 8, eqns (3)-(5)",
+            "note": "quote withheld: sha256:7657223b925d6a223ccc1f04c2bd279d15caa95a831047a23275e07dad3ed537 chars:48",
+            "source": "scale:commons/source/10.1039-d5ra08046k"
+          }
+        ],
+        "formula": "*COOH",
+        "object_kind": "thing",
+        "origin": "curated",
+        "smiles": "O=C(O)*",
+        "species_kind": "other"
+      }
+    },
+    {
       "id": "scale:commons/species/al2o3",
       "label": "ChemicalSpecies",
       "props": {
@@ -1752,6 +3283,11 @@
       "label": "ChemicalSpecies",
       "props": {
         "name": "ethylene",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 2,
+          "H": 4
+        },
         "evidence": [
           {
             "kind": "text",
@@ -1759,9 +3295,22 @@
             "note": "quote withheld: sha256:71c91aab7f415d4a574c701489099f76591c04802c5077801a00a1bd8ca51a38 chars:166",
             "passage": "10.1021-ja01629a058/p2/6",
             "source": "scale:commons/source/10.1021-ja01629a058"
+          },
+          {
+            "id": "fe_cap",
+            "kind": "figure",
+            "locator": "Fig. 2 caption; p. 4",
+            "note": "FE values read from the printed white segment labels of the stacked bars in Fig. 2b (as printed; sums 98-99%); error bars are the standard deviation over three samples and are not recorded here.",
+            "quote": "(b) FE of H2 and CO2RR products including CO, CH4, C2H4, HCOO\u0003 and oxygenates. The reaction was conducted in iodide-free and CO2-saturated 0.1 M KHCO3 at \u00031.0 VRHE for 1 hour.",
+            "reading": "vision_ocr",
+            "source": "scale:commons/source/10.1039-d1ta11089f"
           }
         ],
-        "formula": "C2H4"
+        "formula": "C2H4",
+        "inchi": "InChI=1S/C2H4/c1-2/h1-2H2",
+        "object_kind": "thing",
+        "smiles": "C=C",
+        "species_kind": "molecule"
       }
     },
     {
@@ -1769,9 +3318,34 @@
       "label": "ChemicalSpecies",
       "props": {
         "name": "ethanol",
-        "evidence": [],
+        "charge": 0,
+        "elemental_composition": {
+          "C": 2,
+          "H": 6,
+          "O": 1
+        },
+        "evidence": [
+          {
+            "id": "m384_ev-sp-etoh",
+            "kind": "text",
+            "locator": "p. 2, section 2.2",
+            "quote": "the catalyst ink was prepared from K-1, an ionomer (Nafion D521, Sigma-Aldrich), H2O, and ethanol.",
+            "source": "scale:commons/source/10.1021-acsaem.3c01706"
+          },
+          {
+            "id": "as3",
+            "kind": "figure",
+            "locator": "Experimental methods; p. 8",
+            "quote": "Alcohols were detected through liquid–gas chromatography (Shimadzu 2010 plus) equipped with a fused silica capillary column and a FID.",
+            "reading": "text_layer",
+            "source": "scale:commons/source/10.1039-d1ta11089f"
+          }
+        ],
         "formula": "C2H5OH",
-        "note": "'ethyl alcohol' in the source"
+        "note": "'ethyl alcohol' in the source",
+        "object_kind": "thing",
+        "smiles": "CCO",
+        "species_kind": "molecule"
       }
     },
     {
@@ -1779,6 +3353,11 @@
       "label": "ChemicalSpecies",
       "props": {
         "name": "ethane",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 2,
+          "H": 6
+        },
         "evidence": [
           {
             "kind": "text",
@@ -1802,7 +3381,9 @@
             "source": "scale:commons/source/10.1021-ie50242a022"
           }
         ],
-        "formula": "C2H6"
+        "formula": "C2H6",
+        "object_kind": "thing",
+        "species_kind": "molecule"
       }
     },
     {
@@ -1828,8 +3409,15 @@
       "label": "ChemicalSpecies",
       "props": {
         "name": "propane",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 3,
+          "H": 8
+        },
         "evidence": [],
-        "formula": "C3H8"
+        "formula": "C3H8",
+        "object_kind": "thing",
+        "species_kind": "molecule"
       }
     },
     {
@@ -2007,6 +3595,12 @@
       "label": "ChemicalSpecies",
       "props": {
         "name": "acetic acid",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 2,
+          "H": 4,
+          "O": 2
+        },
         "evidence": [
           {
             "kind": "text",
@@ -2014,9 +3608,19 @@
             "note": "quote withheld: sha256:f6ca3aeb5591a786017e787977311e09baedf7179591a149ef3231d43c9cd511 chars:83",
             "passage": "10.1021-ja01629a058/p2/6",
             "source": "scale:commons/source/10.1021-ja01629a058"
+          },
+          {
+            "id": "ev-sp-acac",
+            "kind": "text",
+            "locator": "p. 2, section 2.1",
+            "quote": "K-1 was dispersed in deionized water, and acetic acid in an amount equimolar to the Pt was slowly added and stirred; then organic amine was added to bring the pH from 7 to 9, and the suspension was stirred at 90 °C for 2 h.",
+            "source": "scale:commons/source/10.1021-acsaem.3c01706"
           }
         ],
-        "formula": "CH3COOH"
+        "formula": "CH3COOH",
+        "object_kind": "thing",
+        "smiles": "CC(=O)O",
+        "species_kind": "molecule"
       }
     },
     {
@@ -2040,6 +3644,12 @@
       "label": "ChemicalSpecies",
       "props": {
         "name": "dimethyl ether",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 2,
+          "H": 6,
+          "O": 1
+        },
         "evidence": [
           {
             "kind": "text",
@@ -2047,9 +3657,18 @@
             "note": "quote withheld: sha256:15b8f18fd9e0fccef0ac5f8df3a75fe88face19ddb9e9a6c5e5223fe66a4b140 chars:106",
             "passage": "us2281228a/p2/2",
             "source": "scale:commons/source/us2281228a"
+          },
+          {
+            "id": "ev_dme",
+            "kind": "text",
+            "evidence_type": "ECO:0007672",
+            "locator": "p. 4, section 2",
+            "quote": "an organic solvent, di-methoxy ethane (DME)",
+            "source": "scale:commons/source/10.1039-d5ta09674j"
           }
         ],
-        "formula": "CH3OCH3"
+        "formula": "CH3OCH3",
+        "species_kind": "molecule"
       }
     },
     {
@@ -2057,8 +3676,20 @@
       "label": "ChemicalSpecies",
       "props": {
         "name": "methanol",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 1,
+          "H": 4,
+          "O": 1
+        },
         "evidence": [],
-        "formula": "CH3OH"
+        "formula": "CH3OH",
+        "identifiers": {
+          "inchikey": "OKKJLVBELUTLIA-UHFFFAOYSA-N"
+        },
+        "object_kind": "thing",
+        "smiles": "CO",
+        "species_kind": "molecule"
       }
     },
     {
@@ -2584,8 +4215,26 @@
       "label": "ChemicalSpecies",
       "props": {
         "name": "formic acid",
-        "evidence": [],
-        "formula": "HCOOH"
+        "charge": 0,
+        "elemental_composition": {
+          "C": 1,
+          "H": 2,
+          "O": 2
+        },
+        "evidence": [
+          {
+            "id": "m113_e1",
+            "kind": "text",
+            "locator": "p. 7",
+            "quote": "Finally, the HOCHO intermediate desorbs from the catalyst surface (HOCHO* →HOCHO + *), releasing formic acid (HOCHO) as the end product.",
+            "source": "scale:commons/source/10.3390-inorganics13050146"
+          }
+        ],
+        "formula": "HCOOH",
+        "inchi": "InChI=1S/CH2O2/c2-1-3/h1H,(H,2,3)",
+        "object_kind": "thing",
+        "smiles": "OC=O",
+        "species_kind": "molecule"
       }
     },
     {
@@ -2987,6 +4636,158 @@
       }
     },
     {
+      "id": "scale:commons/species/n-carbamic-acid",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "carbamic acid",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 3,
+          "H": 7,
+          "N": 1,
+          "O": 3
+        },
+        "evidence": [
+          {
+            "id": "ev_rnhcooh",
+            "kind": "text",
+            "evidence_type": "ECO:0007672",
+            "locator": "p. 8, section 3.3",
+            "quote": "facilitates the formation of neutral carbamic acid (RNHCOOH)",
+            "source": "scale:commons/source/10.1039-d5ta09674j"
+          }
+        ],
+        "formula": "RNHCOOH",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/n-n-butane",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "n-butane",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 4,
+          "H": 10
+        },
+        "formula": "C4H10",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/n-organic-amine",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "organic amine",
+        "evidence": [
+          {
+            "id": "ev-sp-amine",
+            "kind": "text",
+            "locator": "p. 2, section 2.1",
+            "quote": "K-1 was dispersed in deionized water, and acetic acid in an amount equimolar to the Pt was slowly added and stirred; then organic amine was added to bring the pH from 7 to 9, and the suspension was stirred at 90 °C for 2 h.",
+            "source": "scale:commons/source/10.1021-acsaem.3c01706"
+          }
+        ],
+        "object_kind": "thing",
+        "origin": "curated"
+      }
+    },
+    {
+      "id": "scale:commons/species/n-tba+",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "TBA+",
+        "charge": 1,
+        "elemental_composition": {
+          "N": 1
+        },
+        "evidence": [
+          {
+            "id": "e1",
+            "kind": "text",
+            "locator": "p. 2",
+            "quote": "a TBA+ salt of\na dipalladium-incorporated POM (Pd2, [g-H2SiW10O36Pd2(-\nOAc)2]4−, Fig. 1a)44",
+            "source": "scale:commons/source/10.1039-d4sc04304a"
+          }
+        ],
+        "formula": "TBA+",
+        "origin": "curated",
+        "species_kind": "ion"
+      }
+    },
+    {
+      "id": "scale:commons/species/n-thionine",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "thionine",
+        "evidence": [
+          {
+            "id": "ev-fig3acap",
+            "kind": "text",
+            "locator": "p. 5, Figure 3 caption",
+            "quote": "Background-corrected SERS spectra of 0.87 µM thionine on uncleaned, plasma cleaned, and piranha cleaned roughened Au substrates.",
+            "source": "scale:commons/source/10.1016-j.electacta.2026.149795"
+          }
+        ],
+        "origin": "curated",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/n-trimethylamine",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "trimethylamine",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 3,
+          "H": 9,
+          "N": 1
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Experimental, Materials",
+            "note": "quote withheld: sha256:0d4d092a245365f7041ce6c090cfeae561c79690de65d99c318821a7be9817f8 chars:67",
+            "source": "scale:commons/source/10.1039-c4ta00558a"
+          }
+        ],
+        "formula": "C3H9N",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "molecule"
+      }
+    },
+    {
+      "id": "scale:commons/species/n-trimethylplatinum",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "trimethyl(methylcyclopentadienyl)platinum(IV)",
+        "elemental_composition": {
+          "C": 9,
+          "H": 16,
+          "Pt": 1
+        },
+        "evidence": [
+          {
+            "id": "ev-fib-pt",
+            "kind": "text",
+            "locator": "p. 6, Experimental Section, FIB Section and Serial Section",
+            "quote": "platinum was deposited above the region of interest. For this purpose, an ion beam deposition was performed over an area of 25 µm × 25 µm. A deposition current of 1.5 nA was employed while providing a platinum precursor gas (trimethyl(methylcyclopentadien)platinum(IV)) using a gas injection system (Orsay Physics, MonoGIS).",
+            "source": "scale:commons/source/10.1002-aenm.202000488"
+          }
+        ],
+        "formula": "C6H7Pt(CH3)3",
+        "origin": "curated",
+        "species_kind": "molecule"
+      }
+    },
+    {
       "id": "scale:commons/species/n2",
       "label": "ChemicalSpecies",
       "props": {
@@ -3304,6 +5105,32 @@
       }
     },
     {
+      "id": "scale:commons/species/oxalic-acid",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "oxalic acid",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 2,
+          "H": 2,
+          "O": 4
+        },
+        "evidence": [
+          {
+            "id": "ev-sp-oxac",
+            "kind": "text",
+            "locator": "p. 2, section 2.1",
+            "quote": "K-1 was dispersed in deionized water, and oxalic acid in an amount equimolar to the Pt was slowly added; the suspension was stirred at 90 °C for 2 h.",
+            "source": "scale:commons/source/10.1021-acsaem.3c01706"
+          }
+        ],
+        "formula": "H2C2O4",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "molecule"
+      }
+    },
+    {
       "id": "scale:commons/species/palladium",
       "label": "ChemicalSpecies",
       "props": {
@@ -3391,6 +5218,22 @@
           }
         ],
         "formula": "Pt"
+      }
+    },
+    {
+      "id": "scale:commons/species/propylene",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "propylene",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 3,
+          "H": 6
+        },
+        "formula": "C3H6",
+        "object_kind": "thing",
+        "origin": "curated",
+        "species_kind": "molecule"
       }
     },
     {
@@ -3536,6 +5379,34 @@
       "props": {
         "name": "titanium",
         "formula": "Ti"
+      }
+    },
+    {
+      "id": "scale:commons/species/toluene",
+      "label": "ChemicalSpecies",
+      "props": {
+        "name": "toluene",
+        "charge": 0,
+        "elemental_composition": {
+          "C": 7,
+          "H": 8
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "p. 2, Experimental, Materials",
+            "note": "quote withheld: sha256:51a5d9ff1d0e4f99c3d2ae6ff95acf35b18dcf8453299d42e80c16766429ca91 chars:87",
+            "source": "scale:commons/source/10.1039-c4ta00558a"
+          }
+        ],
+        "formula": "C7H8",
+        "identifiers": {
+          "inchikey": "YXFVVABEGXRONW-UHFFFAOYSA-N"
+        },
+        "object_kind": "thing",
+        "origin": "curated",
+        "smiles": "Cc1ccccc1",
+        "species_kind": "molecule"
       }
     },
     {

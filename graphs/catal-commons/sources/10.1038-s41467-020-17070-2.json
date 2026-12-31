@@ -1,0 +1,962 @@
+{
+  "nodes": [
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/syn/catalyst/1",
+      "label": "Catalyst",
+      "props": {
+        "name": "Pt100/TiO2 (monometallic)",
+        "catalyst_family": "metal",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "not located; extracted from this paper by machine, no passage recorded",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "nominal_formula": "Pt100/TiO2",
+        "note": "Composition as given in the machine extraction: the metal phase only, support excluded; nominal and measured compositions are not told apart.",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/syn/instrument/quartz-tube-in-a-tubular-furnace-2aba73",
+      "label": "Instrument",
+      "props": {
+        "name": "quartz tube in a tubular furnace",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Then, the catalyst was transferred into a quartz tube, which was heated to 700 °C at 10 °C min −1 in a tubular furnace in a flow of He (50 ml min −1 ).",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After 1 h of treatment the tube was cooled to room temperature in He.",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "instrument_kind": "furnace",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/1",
+      "label": "Sample",
+      "props": {
+        "name": "an aqueous tetraammineplatinum(II) nitrate impregnation solution",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The support was impregnated with a solution of tetraammineplatinum (II) nitrate (99.995%, Sigma Aldrich) dissolved in ultrapure (MilliQ®) water",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/2",
+      "label": "Sample",
+      "props": {
+        "name": "Pt/TiO2 precursor powder with a Pt loading of 2 wt. %",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The support was impregnated with a solution of tetraammineplatinum (II) nitrate (99.995%, Sigma Aldrich) dissolved in ultrapure (MilliQ®) water (incipient wetness impregnation, Pt loading of 2 wt. %).",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/3",
+      "label": "Sample",
+      "props": {
+        "name": "calcined Pt/TiO2 material with the ammine nitrate precursor decomposed on the titania surface",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently the material was calcined for 5 h (heating rate 10 °C min −1 ) in static air at 200 °C.",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/4",
+      "label": "Sample",
+      "props": {
+        "name": "Pt/TiO2 held at 700 °C in flowing helium",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Then, the catalyst was transferred into a quartz tube, which was heated to 700 °C at 10 °C min −1 in a tubular furnace in a flow of He (50 ml min −1 ).",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After 1 h of treatment the tube was cooled to room temperature in He.",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/aqueous-tetraammineplatinum-ii-n-60743a",
+      "label": "Sample",
+      "props": {
+        "name": "aqueous tetraammineplatinum(II) nitrate solution",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The support was impregnated with a solution of tetraammineplatinum (II) nitrate (99.995%, Sigma Aldrich) dissolved in ultrapure (MilliQ®) water (incipient wetness impregnation, Pt loading of 2 wt. %).",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/calcined-pt-tio2-material-fb5f30",
+      "label": "Sample",
+      "props": {
+        "name": "calcined Pt/TiO2 material",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Then, the catalyst was transferred into a quartz tube, which was heated to 700 °C at 10 °C min −1 in a tubular furnace in a flow of He (50 ml min −1 ).",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After 1 h of treatment the tube was cooled to room temperature in He.",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/pt-tio2-in-flowing-he-9108ee",
+      "label": "Sample",
+      "props": {
+        "name": "Pt/TiO2 in flowing He",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After 1 h of treatment the tube was cooled to room temperature in He.",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/pt-tio2-precursor-powder-5cb066",
+      "label": "Sample",
+      "props": {
+        "name": "Pt/TiO2 precursor powder",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently the material was calcined for 5 h (heating rate 10 °C min −1 ) in static air at 200 °C.",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "not_reported",
+        "sample_kind": "other"
+      }
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1",
+      "label": "Preparation",
+      "props": {
+        "name": "Preparation 1: Pt100/TiO2",
+        "description": "Use Titanium(IV) oxide Aeroxide® P25 (Acros Organics) as the support. Dissolve Tetraammineplatinum(II) nitrate (99.995%, Sigma Aldrich) in ultrapure (MilliQ®) water to give the impregnation solution. Impregnate the support with this solution by incipient wetness impregnation to a Pt loading of 2 wt. %. Calcine the material for 5 h in static air at 200 °C with a heating rate of 10 °C min−1. Transfer the calcined catalyst into a quartz tube and heat to 700 °C at 10 °C min−1 in a tubular furnace in a flow of He (50 ml min−1); after 1 h of treatment cool the tube to room temperature in He, yielding platinum nanoparticles of ~12 ± 6 nm dispersed on TiO2 (rutile, anatase phase removed) at a Pt loading of 2 wt. %.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "method": "incipient wetness impregnation followed by calcination and high-temperature inert treatment",
+        "note": "precursor classes: metal ammine complex, metal nitrate; solvent class: water",
+        "origin": "reported",
+        "preparation_methods": [
+          "incipient_wetness_impregnation"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/1",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 1: dissolve",
+        "action": "dissolve",
+        "description": "Dissolve Tetraammineplatinum(II) nitrate (99.995%, Sigma Aldrich) in ultrapure (MilliQ®) water.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The support was impregnated with a solution of tetraammineplatinum (II) nitrate (99.995%, Sigma Aldrich) dissolved in ultrapure (MilliQ®) water",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/2",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 2: impregnate",
+        "action": "impregnate",
+        "description": "Impregnate the titanium (IV) oxide Aeroxide® P25 support with the aqueous tetraammineplatinum(II) nitrate solution by incipient wetness impregnation to a Pt loading of 2 wt. %.",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The support was impregnated with a solution of tetraammineplatinum (II) nitrate (99.995%, Sigma Aldrich) dissolved in ultrapure (MilliQ®) water (incipient wetness impregnation, Pt loading of 2 wt. %).",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "method": "addition: incipient wetness (solution volume set to the pore volume of the support)",
+        "origin": "reported"
+      }
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/3",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 3: calcine",
+        "action": "calcine",
+        "atmosphere": "static air",
+        "description": "Calcine the impregnated material for 5 h in static air at 200 °C with a heating rate of 10 °C min−1.",
+        "duration": {
+          "status": "present",
+          "unit": "h",
+          "value": 5
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently the material was calcined for 5 h (heating rate 10 °C min −1 ) in static air at 200 °C.",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "gas_flow_mode": "static",
+        "origin": "reported",
+        "ramp_rate": {
+          "status": "present",
+          "unit": "°C min−1",
+          "value": 10
+        },
+        "temperature": {
+          "status": "present",
+          "unit": "°C",
+          "value": 200
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/4",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 4: heat",
+        "action": "heat",
+        "atmosphere": "flowing He (50 ml min−1)",
+        "description": "Transfer the calcined catalyst into a quartz tube and heat to 700 °C at 10 °C min−1 in a tubular furnace in a flow of He (50 ml min−1).",
+        "duration": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Then, the catalyst was transferred into a quartz tube, which was heated to 700 °C at 10 °C min −1 in a tubular furnace in a flow of He (50 ml min −1 ).",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After 1 h of treatment the tube was cooled to room temperature in He.",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "gas_flow_mode": "flowing",
+        "origin": "reported",
+        "ramp_rate": {
+          "status": "present",
+          "unit": "°C min−1",
+          "value": 10
+        },
+        "temperature": {
+          "status": "present",
+          "unit": "°C",
+          "value": 700
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/5",
+      "label": "ProcedureStep",
+      "props": {
+        "name": "Step 5: anneal",
+        "action": "anneal",
+        "atmosphere": "flowing He (50 ml min−1)",
+        "conditions": {
+          "cooling": {
+            "status": "present",
+            "text_value": "cooled to room temperature in He"
+          }
+        },
+        "cooling_mode": "natural",
+        "description": "Keep the tube at 700 °C for 1 h in flowing He and then cool to room temperature in He.",
+        "duration": {
+          "status": "present",
+          "unit": "h",
+          "value": 1
+        },
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After 1 h of treatment the tube was cooled to room temperature in He.",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "gas_flow_mode": "flowing",
+        "origin": "reported",
+        "ramp_rate": {
+          "status": "not_reported",
+          "missing_reason": "not_stated_in_source"
+        },
+        "temperature": {
+          "status": "present",
+          "unit": "°C",
+          "value": 700
+        }
+      }
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/syn/sample/1",
+      "label": "CatalystSample",
+      "props": {
+        "name": "Pt100/TiO2, recipe 1",
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "not located; extracted from this paper by machine, no passage recorded",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "origin": "reported",
+        "preparation_status": "prepared",
+        "sample_kind": "batch"
+      }
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/syn/state/1",
+      "label": "CatalystState",
+      "props": {
+        "name": "Pt100/TiO2, as prepared",
+        "architecture": [
+          "nanoparticles",
+          "supported"
+        ],
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "not located; extracted from this paper by machine, no passage recorded",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "note": "From the machine extraction, which mixes what the authors aimed at and what they observed; not tied to a characterization.",
+        "origin": "reported",
+        "state_kind": "as_prepared",
+        "unmodeled": [
+          "material class: monometallic",
+          "structural motif (metals in composition order): M1, read as Pt"
+        ]
+      }
+    },
+    {
+      "id": "scale:commons/source/10.1038-s41467-020-17070-2",
+      "label": "Source",
+      "props": {
+        "name": "The dynamics of overlayer formation on catalyst nanoparticles and strong metal-support interaction.",
+        "kind": "article",
+        "doi": "10.1038/s41467-020-17070-2",
+        "licence": "https://creativecommons.org/licenses/by/4.0",
+        "origin": "curated",
+        "title": "The dynamics of overlayer formation on catalyst nanoparticles and strong metal-support interaction.",
+        "venue": "Nature communications",
+        "year": 2020
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0001-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The support was impregnated with a solution of tetraammineplatinum (II) nitrate (99.995%, Sigma Aldrich) dissolved in ultrapure (MilliQ®) water",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/1",
+      "target": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/1"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0002-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 2,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/2",
+      "target": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0003-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The support was impregnated with a solution of tetraammineplatinum (II) nitrate (99.995%, Sigma Aldrich) dissolved in ultrapure (MilliQ®) water (incipient wetness impregnation, Pt loading of 2 wt. %).",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "origin": "reported",
+        "role": "material",
+        "synthesis_function": [
+          "metal_precursor"
+        ]
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/2",
+      "target": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/aqueous-tetraammineplatinum-ii-n-60743a"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0004-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "The support was impregnated with a solution of tetraammineplatinum (II) nitrate (99.995%, Sigma Aldrich) dissolved in ultrapure (MilliQ®) water (incipient wetness impregnation, Pt loading of 2 wt. %).",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/2",
+      "target": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/2"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0005-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 3,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/3",
+      "target": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0006-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently the material was calcined for 5 h (heating rate 10 °C min −1 ) in static air at 200 °C.",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "note": "role: precursor",
+        "origin": "reported",
+        "role": "material"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/3",
+      "target": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/pt-tio2-precursor-powder-5cb066"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0007-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Subsequently the material was calcined for 5 h (heating rate 10 °C min −1 ) in static air at 200 °C.",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/3",
+      "target": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/3"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0008-uses_instrument",
+      "type": "USES_INSTRUMENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Then, the catalyst was transferred into a quartz tube, which was heated to 700 °C at 10 °C min −1 in a tubular furnace in a flow of He (50 ml min −1 ).",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After 1 h of treatment the tube was cooled to room temperature in He.",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "origin": "reported",
+        "role": "other"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/4",
+      "target": "scale:commons/10.1038-s41467-020-17070-2/syn/instrument/quartz-tube-in-a-tubular-furnace-2aba73"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0009-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 4,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/4",
+      "target": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0010-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Then, the catalyst was transferred into a quartz tube, which was heated to 700 °C at 10 °C min −1 in a tubular furnace in a flow of He (50 ml min −1 ).",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After 1 h of treatment the tube was cooled to room temperature in He.",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "note": "role: precursor",
+        "origin": "reported",
+        "role": "material"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/4",
+      "target": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/calcined-pt-tio2-material-fb5f30"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0011-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "Then, the catalyst was transferred into a quartz tube, which was heated to 700 °C at 10 °C min −1 in a tubular furnace in a flow of He (50 ml min −1 ).",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          },
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After 1 h of treatment the tube was cooled to room temperature in He.",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/4",
+      "target": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/4"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0012-uses_instrument",
+      "type": "USES_INSTRUMENT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After 1 h of treatment the tube was cooled to room temperature in He.",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "origin": "reported",
+        "role": "other"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/5",
+      "target": "scale:commons/10.1038-s41467-020-17070-2/syn/instrument/quartz-tube-in-a-tubular-furnace-2aba73"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0013-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 5,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/5",
+      "target": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0014-has_input",
+      "type": "HAS_INPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After 1 h of treatment the tube was cooled to room temperature in He.",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "flow_rate": {
+          "status": "present",
+          "as_reported": "50 ml min−1",
+          "unit": "mL/min",
+          "value": 50
+        },
+        "note": "role: precursor",
+        "origin": "reported",
+        "role": "material"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/5",
+      "target": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/pt-tio2-in-flowing-he-9108ee"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0015-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "evidence": [
+          {
+            "kind": "text",
+            "locator": "main text",
+            "quote": "After 1 h of treatment the tube was cooled to room temperature in He.",
+            "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+          }
+        ],
+        "note": "machine extraction: produces platinum nanoparticles of ~12 ± 6 nm on rutile TiO2 (anatase phase removed) at 2 wt. % Pt",
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/5",
+      "target": "scale:commons/10.1038-s41467-020-17070-2/syn/sample/1"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0016-has_formulation",
+      "type": "HAS_FORMULATION",
+      "props": {
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/sample/1",
+      "target": "scale:commons/10.1038-s41467-020-17070-2/syn/catalyst/1"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0017-state_of",
+      "type": "STATE_OF",
+      "props": {
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/state/1",
+      "target": "scale:commons/10.1038-s41467-020-17070-2/syn/sample/1"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0018-reached_by",
+      "type": "REACHED_BY",
+      "props": {
+        "origin": "reported",
+        "timing": "after"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/state/1",
+      "target": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0019-has_output",
+      "type": "HAS_OUTPUT",
+      "props": {
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1",
+      "target": "scale:commons/10.1038-s41467-020-17070-2/syn/sample/1"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0020-part_of",
+      "type": "PART_OF",
+      "props": {
+        "order": 1,
+        "origin": "reported"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/1",
+      "target": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0021-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "not located; extracted from this paper by machine, no passage recorded"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/catalyst/1",
+      "target": "scale:commons/source/10.1038-s41467-020-17070-2"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0022-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/instrument/quartz-tube-in-a-tubular-furnace-2aba73",
+      "target": "scale:commons/source/10.1038-s41467-020-17070-2"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0023-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/1",
+      "target": "scale:commons/source/10.1038-s41467-020-17070-2"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0024-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/2",
+      "target": "scale:commons/source/10.1038-s41467-020-17070-2"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0025-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/3",
+      "target": "scale:commons/source/10.1038-s41467-020-17070-2"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0026-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/4",
+      "target": "scale:commons/source/10.1038-s41467-020-17070-2"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0027-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/aqueous-tetraammineplatinum-ii-n-60743a",
+      "target": "scale:commons/source/10.1038-s41467-020-17070-2"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0028-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/calcined-pt-tio2-material-fb5f30",
+      "target": "scale:commons/source/10.1038-s41467-020-17070-2"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0029-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/pt-tio2-in-flowing-he-9108ee",
+      "target": "scale:commons/source/10.1038-s41467-020-17070-2"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0030-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/inter/1/pt-tio2-precursor-powder-5cb066",
+      "target": "scale:commons/source/10.1038-s41467-020-17070-2"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0031-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1",
+      "target": "scale:commons/source/10.1038-s41467-020-17070-2"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0032-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/1",
+      "target": "scale:commons/source/10.1038-s41467-020-17070-2"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0033-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/2",
+      "target": "scale:commons/source/10.1038-s41467-020-17070-2"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0034-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/3",
+      "target": "scale:commons/source/10.1038-s41467-020-17070-2"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0035-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/4",
+      "target": "scale:commons/source/10.1038-s41467-020-17070-2"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0036-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "main text"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/prep/1/step/5",
+      "target": "scale:commons/source/10.1038-s41467-020-17070-2"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0037-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "not located; extracted from this paper by machine, no passage recorded"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/sample/1",
+      "target": "scale:commons/source/10.1038-s41467-020-17070-2"
+    },
+    {
+      "id": "scale:commons/10.1038-s41467-020-17070-2/link/0038-reported_in",
+      "type": "REPORTED_IN",
+      "props": {
+        "locators": [
+          "not located; extracted from this paper by machine, no passage recorded"
+        ],
+        "origin": "curated"
+      },
+      "source": "scale:commons/10.1038-s41467-020-17070-2/syn/state/1",
+      "target": "scale:commons/source/10.1038-s41467-020-17070-2"
+    }
+  ],
+  "schema_version": "0.8.7",
+  "source": "scale:commons/source/10.1038-s41467-020-17070-2"
+}
