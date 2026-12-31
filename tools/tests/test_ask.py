@@ -259,8 +259,8 @@ def test_no_model_package_is_imported_by_the_steps_or_the_toolkit():
 
 # ---------------------------------------------------------------------------------------------------------- depths
 def test_the_depths_are_one_table():
-    assert A.DEPTHS == {"fast": {"k": 8, "worked_plans": 3, "max_revisions": 2, "second_route": False},
-                        "thorough": {"k": 16, "worked_plans": 5, "max_revisions": 4, "second_route": True}}
+    assert A.DEPTHS == {"fast": {"k": 8, "worked_plans": 3, "max_revisions": 2, "second_route": False, "rows": 40},
+                        "thorough": {"k": 16, "worked_plans": 5, "max_revisions": 4, "second_route": True, "rows": 100}}
     assert A.DEFAULT_DEPTH == "fast" and A.settings() == A.DEPTHS["fast"]
     assert A.settings("thorough", 1)["max_revisions"] == 1 and A.DEPTHS["thorough"]["max_revisions"] == 4
     with pytest.raises(ScaleError, match="query-graph skill"):           # deep is the tool loop, not a depth here
@@ -357,3 +357,184 @@ def test_a_value_claim_may_name_its_path_as_the_rows_do():
     for value in ({"value": 60, "unit": "%"}, [{"value": 60, "unit": "%"}]):
         assert A._own_path(loaded, {**claim, "path": "test.fe", "value": value})["path"] == "fe.1"
     assert A._own_path(loaded, {**claim, "path": "test.fe", "value": {"value": 61}})["path"] == "fe"           # none reported so
+
+
+# ---------------------------------------------------------------------------------------------------- the rows picked
+def _many(per_source: dict) -> tuple:
+    """A result of ``{source: [(temperature, rate or None, quote)]}`` in the graph's order, and the graph it is of."""
+    from types import SimpleNamespace
+    rows = [{"bound": {"t": f"t{s}{i}", "src": s}, "values": {"t.temperature": {"status": "present", "value": t, "unit": "K"},
+             "t.rate": {"status": "present", "value": r} if r is not None else {"status": "not_reported"}},
+             "evidence": [{"source": s, "quote": q}]} for s, xs in per_source.items() for i, (t, r, q) in enumerate(xs)]
+    loaded = SimpleNamespace(graph=SimpleNamespace(nodes={s: {"label": "Source"} for s in per_source}))
+    return loaded, {"result_kind": "rows", "rows": rows, "plan": {}}
+
+
+def test_the_rows_the_writer_reads_are_picked_across_the_sources():
+    loaded, res = _many({"a": [(500, 1, "x")] * 8 + [(550, 1, "x")], "b": [(500, None, "x"), (510, 2, "x")],
+                         "c": [(500, 3, "x"), (500, 3, "the sintering of copper")]})
+    q = "Does sintering lower the rate?"
+    out, how = A.pick_rows(loaded, q, res, 4)
+    first = [r["bound"]["t"] for r in out["rows"][:4]]
+    # every source; b's row that reports the rate, c's that speaks of sintering, then the new value of a source
+    assert {"tb1", "tc1"} <= set(first) and how == {"shown": 4, "of": 13, "sources_shown": 3, "sources": 3,
+                                                              "by": "closeness to the question, shared among the sources"}
+    more = [r["bound"]["t"] for r in A.pick_rows(loaded, q, res, 6)[0]["rows"][:6]]
+    assert "ta8" in more                                     # a's other temperature, before a row that repeats the first
+    assert first == sorted(first) and len(out["rows"]) == 13 and A.pick_rows(loaded, q, res, 4) == (out, how)
+    # all of a result that fits; a plan's own order and groups are kept
+    assert A.pick_rows(loaded, q, res, 13) == (res, None)
+    ordered = {**res, "plan": {"order_by": [{"var": "t", "prop": "temperature"}]}}
+    assert A.pick_rows(loaded, q, ordered, 4)[0] is ordered
+    # a question about an effect: what says how the rate changes, before what only names the condition
+    loaded, res = _many({"a": [(500, 1, "a process at elevated temperature")] * 5, "b": [(500, 1, "made at a temperature of 500 K")],
+                         "c": [(500, 1, "raising the temperature lowers the yield"), (500, 1, "the yield falls at a higher temperature")]})
+    assert {r["bound"]["src"] for r in A.pick_rows(loaded, "What is the effect of temperature?", res, 2)[0]["rows"][:2]} == {"c"}
+    # a claim joined to each of its source's tests is read once, before its repeats
+    claims = {"c1": "raising the temperature lowers the yield of methanol", "c2": "the yield has an optimum near this temperature",
+              "c3": "the gas is made in a separate furnace"}
+    loaded.graph.nodes.update({c: {"label": "Claim"} for c in claims})
+    joined = {"result_kind": "rows", "plan": {}, "rows": [
+        {"bound": {"c": c, "src": "a", "t": f"t{i}"}, "values": {"c.statement": said, "t.temperature": 500 + i}, "evidence": []}
+        for c, said in claims.items() for i in range(5)]}
+    out, how = A.pick_rows(loaded, "What is the effect of temperature?", joined, 3)
+    assert {r["bound"]["c"] for r in out["rows"][:3]} == set(claims) and (how["claims_shown"], how["claims"]) == (3, 3)
+    assert "3 of the 3 different claims" in A._picked_text(how)
+    groups = {"result_kind": "groups", "groups": [{}] * 9}
+    assert A.pick_rows(loaded, q, groups, 4) == (groups, None)
+
+
+def test_a_comparison_reads_a_sources_series_first():
+    """A source that tested catalysts with and without what the question names gives its series; others share the rest."""
+    from types import SimpleNamespace
+    nodes = {"Cu": {"label": "ChemicalSpecies", "props": {"name": "copper(II) oxide", "formula": "CuO"}},
+             "Zn": {"label": "ChemicalSpecies", "props": {"name": "zinc oxide", "formula": "ZnO"}}}
+    out, rows = {}, []
+    for s in "abcdefgh":
+        nodes[s] = {"label": "Source"}
+        for i in range(8):
+            c = f"c{s}{i}"
+            nodes[c] = {"label": "Catalyst", "props": {"name": f"batch {i}"}}
+            out[c] = [{"type": "HAS_COMPONENT", "target": x} for x in (["Zn", "Cu"] if s == "h" and i % 2 else ["Zn"])]
+            rows += [{"bound": {"t": f"t{s}{i}", "c": c, "src": s}, "values": {"t.yield": i, "x.name": x}, "evidence": []} for x in ("1", "2")]
+    loaded = SimpleNamespace(graph=SimpleNamespace(nodes=nodes, out=out))
+    res = {"result_kind": "rows", "rows": rows, "plan": {}}
+
+    def tests(q):
+        first = A.pick_rows(loaded, q, res, 12)[0]["rows"][:12]
+        return {r["bound"]["t"] for r in first if r["bound"]["src"] == "h"}, len({r["bound"]["src"] for r in first})
+    assert tests("How does adding copper to zinc oxide change the yield within each study?") == ({f"th{i}" for i in range(8)}, 5)
+    assert len(tests("Which yields were reported?")[0]) < 3          # no comparison asked: the sources share the rows
+
+
+def test_the_depth_sets_how_many_rows_are_read_and_the_answer_says_so(tk):
+    wide = {"match": {"label": "CatalyticTest", "as": "test", "where": [{"prop": "temperature", "op": "exists"}]},
+            "steps": [], "return": ["test.name", "test.temperature"]}
+    for depth, n in (("fast", 40), ("thorough", 100)):
+        stub = Stub(_block(wide), answer_from_rows)
+        out = A.ask(str(GRAPH), QUESTION, stub, depth=depth, toolkit=tk)
+        sent = _result_of(stub.calls[1][-1]["content"])
+        assert len(sent["rows"]) == n and out["plan"]["limit"] == A.PLAN_LIMIT and out["check"]["passes"], out["check"]
+        assert f"The answer was written from {n} of the " in out["answer"]
+        assert len({r["evidence"][0]["source"] for r in sent["rows"]}) > n // 4
+    # a limit that cuts the rows before they are picked is raised; one the writer reads whole is the plan's own
+    for limit, ran in ((101, A.PLAN_LIMIT), (20, 20)):
+        out = A.ask(str(GRAPH), QUESTION, Stub(_block({**wide, "limit": limit}), answer_from_rows), depth="thorough", toolkit=tk)
+        assert out["plan"]["limit"] == ran
+
+
+def test_a_source_that_varies_the_component_asked_about_comes_first():
+    """Copper, not the zinc oxide every catalyst holds, tells the catalysts apart: a source whose catalysts all hold
+    some copper in different amounts is a comparison, and one that varies chromium is not."""
+    def cat(i, *parts):
+        nodes[i] = {"id": i, "label": "Catalyst", "props": {"name": " ".join(parts)}}
+        return i
+    nodes = {s: {"id": s, "label": "Source", "props": {}} for s in ("cr", "cu")}
+    rows = [{"bound": {"t": f"cr{i}", "c": cat(f"k-cr{i}", "zinc oxide", "chromium", str(i)), "src": "cr"},
+             "values": {"t.yield": i}} for i in range(20)]
+    rows += [{"bound": {"t": f"cu{i}", "c": cat(f"k-cu{i}", "zinc oxide", "copper", str(i)), "src": "cu"},
+              "values": {"t.yield": i}} for i in range(8)]
+    loaded = type("L", (), {"graph": type("G", (), {"nodes": nodes, "out": {}})()})()
+    first = A.pick_rows(loaded, "How does adding copper to catalysts containing zinc oxide change their activity?",
+                        {"rows": rows}, 12)[0]["rows"][:12]
+    assert sum(r["bound"]["src"] == "cu" for r in first) == 8
+    # what is added tells the catalysts apart, not a base that some of them lack too
+    bare = [{"bound": {"t": f"no{i}", "c": cat(f"k-no{i}", "chromium", str(i)), "src": "cr"}, "values": {"t.yield": i}} for i in range(9)]
+    first = A.pick_rows(loaded, "How does adding copper to catalysts containing zinc oxide change their activity?",
+                        {"rows": bare + rows}, 12)[0]["rows"][:12]
+    assert sum(r["bound"]["src"] == "cu" for r in first) == 8
+    # a long series is read whole where the rows allow it, and one that is cut is named
+    rows += [{"bound": {"t": f"cu{i}", "c": cat(f"k-cu{i}", "zinc oxide", "copper", str(i)), "src": "cu"},
+              "values": {"t.yield": i}} for i in range(8, 23)]
+    q = "How does adding copper to catalysts containing zinc oxide change their activity?"
+    out, how = A.pick_rows(loaded, q, {"rows": rows + [{"bound": {"t": f"x{i}", "src": "x"}, "values": {"t.yield": i}} for i in range(80)]}, 100)
+    assert sum(r["bound"]["src"] == "cu" for r in out["rows"][:100]) == 23 and "series_cut" not in how
+    assert A.pick_rows(loaded, q, {"rows": rows}, 12)[1]["series_cut"] == {"cu": "12 of 23 rows"}
+    # a plan that starts from the reaction still reads its tests apart
+    nodes.update({r["bound"]["t"]: {"id": r["bound"]["t"], "label": "CatalyticTest", "props": {}} for r in rows}, rx={"id": "rx", "label": "Reaction", "props": {}})
+    led = [{**r, "bound": {"rx": "rx", **r["bound"]}} for r in rows]
+    assert A.pick_rows(loaded, q, {"rows": led}, 12)[1]["series_cut"] == {"cu": "12 of 23 rows"}
+    # a test returned once for each of its components is one test: a series whose every test is read is not cut
+    twice = [{**r, "values": {**r["values"], "comp.name": x}} for r in rows for x in ("zinc oxide", "copper")]
+    assert "cu" not in A.pick_rows(loaded, q, {"rows": twice}, 60)[1].get("series_cut", {})
+
+
+def test_a_test_shows_the_outcomes_the_plan_did_not_return():
+    """One source reports a conversion and the next a yield: a plan that returns one shows both sources' results."""
+    nodes = {"a": {"label": "CatalyticTest", "props": {"conversion": {"value": 95}, "yield": {"status": "not_reported"}}},
+             "b": {"label": "CatalyticTest", "props": {"yield": {"value": 18}, "duration": {"value": 1}}}}
+    loaded = type("L", (), {"graph": type("G", (), {"nodes": nodes})()})()
+    res = {"rows": [{"bound": {"t": "a"}, "values": {"t.conversion": {"value": 95}}},
+                    {"bound": {"t": "b"}, "values": {"t.conversion": None}}]}
+    rows = A._with_outcomes(loaded, res)["rows"]
+    assert rows[0]["values"] == {"t.conversion": {"value": 95}}
+    assert rows[1]["values"] == {"t.conversion": None, "t.yield": {"value": 18}}
+    assert A.compact_result({"rows": rows})["rows"][1]["values"] == {"t.yield": {"value": 18}}
+
+
+def test_a_plan_written_nearly_right_runs_as_meant(tk):
+    """Search words written inside match are the plan's text query, and a list of labels to reach is any label."""
+    plan = {"match": {"label": "Claim", "as": "c", "text": {"query": "temperature equilibrium", "vars": ["c"]}},
+            "steps": [{"from": "c", "edge": "REPORTED_IN", "to": ["Source", "Material"], "as": "src"}],
+            "return": ["c.statement", "src.title"]}
+    r = A.run_plan(str(GRAPH), A.prepare(str(GRAPH), "What is said of temperature?", toolkit=tk)["state"], _block(plan), toolkit=tk)
+    ran = r["state"]["plan"]
+    assert ran["text"]["query"] == "temperature equilibrium" and "text" not in ran["match"] and "to" not in ran["steps"][0]
+    assert r["state"]["stage"] == "answer"
+
+
+def test_a_text_query_matched_to_the_records_words_counts_what_it_returns(tk):
+    """Its rows, counts and coverage are of one run, so a count of them passes the check; it still says which search ran."""
+    plan = {"match": {"label": "Claim", "as": "c"}, "steps": [], "text": {"query": "temperature equilibrium methanol", "vars": ["c"]},
+            "return": ["c.statement"], "limit": A.PLAN_LIMIT}
+    loaded = A._loaded(A._kit(tk), str(GRAPH))
+    from scale import pgraph_query
+    quotes, res = pgraph_query.run(loaded.doc, loaded.spec, plan, loaded.index(), loaded.graph), loaded.run(plan)
+    n = len(res["rows"])
+    assert n > len(quotes["rows"]) and res["plan"] == plan and res["search"] == quotes["search"]
+    assert {r["bound"]["c"] for r in quotes["rows"]} <= {r["bound"]["c"] for r in res["rows"]}
+    assert res["row_count"] == n and res["returned"] == {"kind": "rows", "matched": n, "returned": n}
+    assert not any("narrows nothing" in x for x in res["limitations"]) and any("own words" in x for x in res["limitations"])
+
+    def counted(n):
+        state = A.run_plan(str(GRAPH), A.prepare(str(GRAPH), "What is said of temperature?", toolkit=tk)["state"], _block(plan), toolkit=tk)["state"]
+        said = {"kind": "count", "value": n, "plan": "final", "var": "c", "says": f"The graph holds {n} such statements."}
+        return A.finish(str(GRAPH), state, _block({"lead": f"There are {n} statements.", "claims": [said], "limits": ""}), toolkit=tk)
+    assert counted(n).get("done") and not counted(n + 1).get("done")
+    grouped = {**plan, "group_by": ["c"], "aggregate": [{"fn": "count", "as": "k"}]}
+    assert "ran_as" not in loaded.run(grouped)
+
+
+def test_a_text_query_reads_the_records_own_words_where_no_quote_is_held():
+    nodes = {f"c{i}": {"id": f"c{i}", "label": "Claim", "props": {"name": f"c{i}", "statement": s}} for i, s in enumerate(
+        ["A higher temperature lowers the equilibrium yield of methanol.", "Copper is poisoned by sulfur.",
+         "The apparatus is described.", "Methanol was made."])}
+    loaded = type("L", (), {"graph": type("G", (), {"nodes": nodes, "links": {}})()})()
+    rows = [{"bound": {"c": c}} for c in nodes]
+    text = {"query": "effect of temperature on methanol equilibrium", "vars": ["c"]}
+    assert [r["bound"]["c"] for r in A._worded(loaded, text, rows, set())] == ["c0", "c3"]
+    assert [r["bound"]["c"] for r in A._worded(loaded, text, rows, {A._dump({"c": "c2"})})] == ["c0", "c2", "c3"]   # its quote
+    listed = {"query": "arsenic phosphorus sulfur poisoned copper", "vars": ["c"]}       # words no record holds rule none out
+    assert [r["bound"]["c"] for r in A._worded(loaded, listed, rows, set())] == ["c1"]
+    assert A._worded(loaded, {"query": "photocatalytic apparatus splitting", "vars": ["c"]}, rows, set()) == []
+    assert A._worded(loaded, {"query": "zeolite cracking", "vars": ["c"]}, rows, set()) == []

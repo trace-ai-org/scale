@@ -12,8 +12,8 @@ The model never calls a tool. Code does the reading and the checking; the model 
 3. **Run, in code.** The plan runs through SCALE's own executor (:func:`scale.pgraph_query.run`, on the toolkit's cached
    graph). A plan that does not run, or returns no rows, goes back to the model with ``scale graph explain``'s
    diagnostics (:func:`scale.grounding.explain`) and the rows each stage kept, at most ``max_revisions`` times.
-4. **Answer (one model call).** From the returned rows only (at most :data:`ROWS_SENT`, with the result's counts,
-   coverage, limitations and access), as typed claims, a lead and limits; code checks them and writes them in the
+4. **Answer (one model call).** From the returned rows only (at most the depth's ``rows``, picked across the sources by
+   how close each is to the question, :func:`pick_rows`; with the result's counts, coverage, limitations and access), as typed claims, a lead and limits; code checks them and writes them in the
    cited form (:func:`scale.answering.render_answer` with ``style="cited"``: a prose lead and bullets with citation
    numbers given by code, a Limits line with the result's counts, numbered sources, the rows and how it was answered).
    A failed check goes back once with its failures.
@@ -22,7 +22,8 @@ The model never calls a tool. Code does the reading and the checking; the model 
    filled.
 
 How much context and room the loop takes is one setting, ``depth`` (:data:`DEPTHS`): ``fast`` (the default) and
-``thorough``, which gives the plan writer more search hits and worked plans and more revisions, and before an absence is
+``thorough``, which gives the plan writer more search hits and worked plans and more revisions, the answer writer more
+rows, and before an absence is
 reported runs a second retrieval route in code (a keyword search over the whole graph's evidence for the question's
 terms, :func:`second_route`), given to the reviser and reported in "How it was answered" and the absence's retrieval. The
 depth travels in the step state, so the steps, :func:`ask`, ``scale ask --depth`` and the toolkit use the same numbers.
@@ -54,11 +55,12 @@ from .util import ScaleError, load_yaml
 DEFAULT_MODEL = "claude-opus-5-5"
 DEFAULT_ENDPOINT = "anthropic"      # the endpoint the default client sends to, as an egress policy names it
 # The depths of the fixed loop: evidence hits (k) and worked plans shown to the plan writer, plan revisions after an
-# error or an empty result, and whether a second retrieval route runs before an absence is reported. Deep answering
+# error or an empty result, whether a second retrieval route runs before an absence is reported, and the rows (or
+# groups) of the result the answer writer reads, picked by :func:`pick_rows`. Deep answering
 # (the query-graph skill's tool loop) is not a depth of this loop.
 DEPTHS: dict[str, dict[str, Any]] = {
-    "fast": {"k": 8, "worked_plans": 3, "max_revisions": 2, "second_route": False},
-    "thorough": {"k": 16, "worked_plans": 5, "max_revisions": 4, "second_route": True},
+    "fast": {"k": 8, "worked_plans": 3, "max_revisions": 2, "second_route": False, "rows": 40},
+    "thorough": {"k": 16, "worked_plans": 5, "max_revisions": 4, "second_route": True, "rows": 100},
 }
 DEFAULT_DEPTH = "fast"
 SEARCH_K = DEPTHS["fast"]["k"]                    # evidence hits shown to the plan writer (fast)
@@ -66,7 +68,8 @@ WORKED_PLANS = DEPTHS["fast"]["worked_plans"]     # worked plans shown to the pl
 WIDE_K = 50                         # passages the second route (thorough) reads, by keyword, over the whole graph
 WIDE_LISTED = 12                    # records of the second route listed to the reviser and the reader
 WIDE_COMMON = 0.05                  # a question's word in more passages than this share is too common to search by
-ROWS_SENT = 30                      # rows (or groups) shown to the answer writer
+ROWS_SENT = DEPTHS["fast"]["rows"]                # rows (or groups) shown to the answer writer (fast)
+PLAN_LIMIT = 5000                   # the rows a plan without an order returns here, for the writer's rows to be picked from
 ROWS_SHOWN = 100                    # rows (or groups) in the answer's "Data" table
 EVIDENCE_PER_ROW = 3
 TEXT_CHARS = 300                    # a quote shown to a model, cut here
@@ -90,20 +93,25 @@ A plan:
 "op": "eq", "value": "ZnO"}]},
            {"from": "t", "edge": "REPORTED_IN", "to": "Source", "as": "src", "optional": true}],
  "where": [{"var": "t", "prop": "temperature", "op": "le", "value": 250, "unit": "°C"}],
- "return": ["t.name", "t.temperature", "c.name"], "evidence": true, "limit": 200}
+ "return": ["t.name", "t.temperature", "c.name"], "evidence": true}
 
-- A step follows a link (direction: in | both for the reverse); `to` includes the labels that are it; omit `to` for any \
-label; `edge: [A, B]` is either. `optional: true` keeps rows without the link.
+- A step follows a link (direction: in | both for the reverse); `to` is one label (never a list) and includes the labels that are it; omit `to` for any \
+label, as where the digest shows the edge reaching several (a component is a ChemicalSpecies in one source and a \
+Material in the next); `edge: [A, B]` is either. `optional: true` keeps rows without the link.
 - Ops: eq ne in contains matches lt le gt ge exists missing. Text ignores case except formulas (CO is not Co).
-- Words no property holds: "text": {"query": "...", "vars": ["<var>"], "min_score": 0.2} ranks records by their quotes; \
+- Words no property holds: at the plan's top level (beside "match", not in it) "text": {"query": "...", "vars": ["<var>"], "min_score": 0.2} ranks records by their quotes; \
 prefer a structured filter when the digest lists the property.
 - What is or is not there: {"from": "x", "exists": [steps]} / {"from": "x", "absent": [steps]}. Counts and top k: \
 "group_by": ["x"], "aggregate": [{"fn": "count_distinct", "var": "src", "as": "n"}], "order_by": [{"prop": "n", \
 "desc": true}]. A date: "published_before": "1966-01-01".
 
 Rules:
+- A reaction the question names is a Reaction record: reach it by its link (a claim is ABOUT it, a test is OF_REACTION \
+it) and filter by its name in the digest, not by words of the claim. For what is explained or concluded, take every kind \
+of claim: a filter on claim_kind drops most of them.
 - Use only the labels, edge types and properties the digest lists for this graph; a link only between the labels the \
-digest shows it joins.
+digest shows it joins. Where several links lead from one label towards another (a test to its catalyst, through a \
+sample or directly), follow the one with the largest count: the example's route may be rare in this graph.
 - Keep units and bases apart: a numeric filter states its unit (compared only as spelled; "convert": true converts \
 temperature, absolute pressure and time exactly, nothing else).
 - A plan that compares or ranks values takes "comparison": "scientific" (it keeps units, bases, reference scales and \
@@ -112,6 +120,13 @@ contexts apart).
 "selectivity", "as": "r"}), so its value, product, assay and evidence are that result's: a yield never stands in for a \
 selectivity.
 - Return the properties the answer needs and set "evidence": true.
+- Write no limit and no order_by unless the question asks for the highest, lowest, first or latest: when many rows \
+match, code picks the ones the answer is written from, across the sources and closest to the question.
+- A comparison of catalysts is read within each source: match every test of the reaction whose catalyst holds the \
+component they share (not only those that also hold the other), and return the catalyst's name and composition, the \
+conditions, the outcomes and the source, so that a source's series is whole.
+- Every row is one combination of the records the plan binds, so a step only for context (a source's other tests beside \
+its claims) repeats each record once per match: add only the steps the question needs.
 """
 
 REVISE = """The plan {what}. Diagnostics from `scale graph explain` and the rows each stage kept:
@@ -129,6 +144,23 @@ with one JSON object in a ```json block:
  "lead_claims": [<the indexes of the claims the lead rests on, the first claim being 0>],
  "claims": [ ...typed claims, each checked by code against the graph... ],
  "limits": "one or two sentences: what the result does not cover, from its status, coverage and limitations"}
+
+A row shows only the values its record holds: a returned property that is missing from it was not reported. Sources name \
+one outcome differently (the CO converted to methanol is a conversion in one and a yield in the next): read them all.
+
+Comparing catalysts: compare results of one source, for one outcome at the same conditions. Where two sources are set \
+side by side, the same sentence says what differs (reactor, catalyst amount, space velocity, basis), and neither is \
+called better. Name each catalyst by its composition as the row gives it, with the amount of each component, never as a \
+first or second batch. Two names can be one catalyst (a composition "as in the preceding study"): never set it against \
+itself. A trend is told with its ends and its turning point (the best and the worst composition), not its middle, and \
+with what changes it (a heat treatment, the temperature).
+
+A source named in series_cut is shown in part: call no value of it the best, highest or lowest without "of those read".
+
+The lead answers the question first: the direction of the effect and where it is best, in at most three sentences, never a \
+list of values. Before writing it, set the sources' findings beside each other. When they conflict (one source's best is \
+near another's worst), the lead says so and the conditions that differ between them, as differences and not as the cause \
+unless a source says it is.
 
 The answer is shown as the lead, then one bullet per claim (its "says"), then a Limits line and the numbered sources. \
 Code numbers the citations: each claim cites its evidence ("cite": "auto"), and the lead takes the citations of the \
@@ -229,7 +261,28 @@ class _Loaded:
 
     def run(self, plan: dict) -> dict:
         from . import pgraph_query
-        return pgraph_query.run(self.doc, self.spec, plan, self.index() if plan.get("text") else None, self.graph)
+        t = plan.get("text")
+        res = pgraph_query.run(self.doc, self.spec, plan, self.index() if t else None, self.graph)
+        if not isinstance(t, dict) or plan.get("group_by") or plan.get("order_by") or not isinstance(t.get("query"), str):
+            return res
+        # a text query reads quotes, and a graph need not hold any for most of its sources (a closed paper's text is not
+        # in it): the records' own words are searched too. The plan then runs on the records either found, by their ids,
+        # so that its counts, coverage and limitations are those of the rows it returns.
+        match = plan.get("match") if isinstance(plan.get("match"), dict) else {}
+        var = (t.get("vars") or [match.get("as", "self")])
+        if len(var) != 1:                           # records of one variable; several are one query over them together
+            return res
+        rest = {k: v for k, v in plan.items() if k != "text"}
+        wide = pgraph_query.run(self.doc, self.spec, {**rest, "limit": WORDED_ROWS}, None, self.graph).get("rows") or []
+        quoted = {str(_bound((r.get("bound") or {}).get(var[0]))) for r in res.get("rows") or []}
+        ids = sorted(quoted | {str(_bound(r["bound"].get(var[0]))) for r in _worded(self, {**t, "vars": var}, wide, set())})
+        if len(ids) <= len(quoted) or any("#" in i or i not in self.graph.nodes for i in ids):
+            return res
+        ran = {**rest, "where": [*(plan.get("where") or []), {"var": var[0], "prop": "id", "op": "in", "value": ids}]}
+        both = pgraph_query.run(self.doc, self.spec, ran, None, self.graph)
+        return {**both, "plan": plan, "ran_as": ran, **({"search": res["search"]} if res.get("search") else {}),
+                "limitations": [*(both.get("limitations") or []),
+                                "The text query was matched to the records' own words as well as to their quotes."]}
 
 
 # ------------------------------------------------------------------------------------------------- context, in code
@@ -262,6 +315,9 @@ def search_hits(loaded: _Loaded, question: str, k: int = SEARCH_K) -> dict:
     return {"query": question, "search": loaded.route(), "hits": hits}
 
 
+REACTIONS = 15                      # the reactions the digest names
+
+
 def schema_digest(loaded: _Loaded) -> dict:
     """What the graph uses of its schema, from ``scale graph stats``: each label with its count, its properties (with
     how many records fill each, the units in use and an enumeration's values), and the link patterns between labels."""
@@ -287,7 +343,14 @@ def schema_digest(loaded: _Loaded) -> dict:
             props[prop] = d
         labels[label] = {"count": n, "properties": props}
     links = [f"{p['source']} -{p['type']}-> {p['target']} ({p['count']})" for p in st["link_patterns"][:LINK_PATTERNS]]
-    return {"graph_id": st.get("graph_id"), "labels": labels, "links": links}
+    # the reactions by name, most linked first: a question names one, and a plan filters by the name the graph gives it
+    linked: dict[str, int] = {}
+    for e in loaded.doc.get("links") or []:
+        if e.get("type") in ("ABOUT", "OF_REACTION") and (loaded.graph.nodes.get(e["target"]) or {}).get("label") == "Reaction":
+            linked[e["target"]] = linked.get(e["target"], 0) + 1
+    names = [str((loaded.graph.nodes[i].get("props") or {}).get("name") or "")[:120] for i in sorted(linked, key=lambda i: (-linked[i], i))]
+    return {"graph_id": st.get("graph_id"), "labels": labels, "links": links,
+            "reactions": list(dict.fromkeys(x for x in names if x))[:REACTIONS]}
 
 
 def _plan_terms(plan: Any, out: set[str] | None = None) -> set[str]:
@@ -508,6 +571,8 @@ def _digest_text(d: dict) -> str:
         lines.append(f"- {label} ({x['count']}): " + "; ".join(parts))
     lines.append("Links (source -EDGE-> target (count)):")
     lines += [f"- {x}" for x in d["links"]]
+    if d.get("reactions"):
+        lines += ["Reactions by name (the most linked):", *(f"- {x}" for x in d["reactions"])]
     return "\n".join(lines)
 
 
@@ -535,6 +600,236 @@ def _value(v: Any) -> Any:
     return _cut(v, VALUE_CHARS)
 
 
+def _source_of(loaded: _Loaded, row: dict) -> str:
+    """The source a row is from: the one it binds, else that of its first evidence item."""
+    for b in (row.get("bound") or {}).values():
+        if isinstance(b, str) and (loaded.graph.nodes.get(b) or {}).get("label") == "Source":
+            return b
+    return next((str(e["source"]) for e in row.get("evidence") or [] if e.get("source")), "")
+
+
+# How a text says that one thing changes with another, by the root of the word, and how a question asks for it. A row that
+# only names a condition ("at elevated temperature and pressure") shares the question's words as much as one that says
+# what the condition does; these tell the two apart.
+_CHANGE = re.compile(r"\b(increas|decreas|rais|lower|higher|ris(?:e|es|ing)\b|fall|drop|reduc(?:es|ed by)\b|improv|enhanc|favou?r|unfavou?r|"
+                     r"optim(?:um|al)|maxim|minim|var(?:y|ies)\b|affect|effect|influenc|depend|sensitiv|exceed|fast|slow|small|large|"
+                     r"chang|shift|accelerat|suppress|promot|limit|less\b|more\b|greater|better|worse|too\b)", re.I)
+_ASKS_CHANGE = re.compile(r"\b(effects?|affects?|influences?|impacts?|depends?|chang(?:e|es)|var(?:y|ies)|increases?|decreases?|raises?|"
+                          r"lowers?|improves?|trends?|sensitive)\b", re.I)
+_ASKS_COMPARISON = re.compile(r"\b(compar(?:e|es|ed|ison)|versus|vs|adding|better|differ|within each study)\b", re.I)
+SERIES = 12                         # rows a source that varies what a comparison asks about gives before its next counts less
+PROSE_WORDS = 6                     # a returned text of this many words says something: read once, it is known
+SHARE = 0.3                         # each row a source has given makes its next one worth less: 1, 1/1.3, 1/1.6, …
+
+
+WORDED_ROWS = 50000                 # the rows whose records' own words a text query is matched to
+TEXT_SHARE = 0.4                    # of a text query's words, by weight, that a record's own words hold to match it
+TEXT_BEST, TEXT_SOME = 200, 0.12    # and the best rows kept under it, with the least they hold: the query ranks, one rare
+#                                     word of a list (sulfur, arsenic, phosphorus) never rules the others' records out
+
+
+def _worded(loaded: _Loaded, text: dict, rows: list[dict], quoted: set[str]) -> list[dict]:
+    """The rows a text query keeps: those whose quotes matched (``quoted``, by their bound ids) and those with a record
+    of its ``vars`` whose own text, with the names of what it is about, holds at least :data:`TEXT_SHARE` of the query's
+    words, or is among the :data:`TEXT_BEST` best where the rows hold most of its words; a rarer word weighs more, one that no row holds as the average."""
+    from .passages import tokens
+    ask = {_stem(w) for w in tokens(text["query"]) if w not in _STOP and w not in _ASKING and len(w) > 1}
+    held: dict[str, set[str]] = {}
+
+    def words(i: Any) -> set[str]:
+        i = str(_bound(i)).split("#")[0]
+        if i not in held:
+            props = (loaded.graph.nodes.get(i) or {}).get("props") or {}
+            about = [(loaded.graph.nodes.get(e["target"]) or {}).get("props") or {}
+                     for e in (getattr(loaded.graph, "out", {}).get(i) or []) if e["type"] in ("ABOUT", "OF_REACTION")]
+            said = [v for v in props.values() if isinstance(v, str)] + [str(p.get("name") or "") for p in about]
+            held[i] = ask & {_stem(w) for v in said for w in tokens(v)}
+        return held[i]
+    has = []
+    for r in rows:
+        bound = r.get("bound") or {}
+        has.append(set().union(*(words(bound[v]) for v in text.get("vars") or list(bound)[:1] if bound.get(v))))
+    weight = {w: math.log(1 + len(rows) / c) for w in ask if (c := sum(w in h for h in has))}
+    whole = sum(weight.values()) * len(ask) / max(len(weight), 1) or 1.0
+    share = [round(sum(weight[w] for w in sorted(h)) / whole, 6) for h in has]
+    known = 2 * len(weight) > len(ask)              # a query most of whose words no row holds is about something else
+    best = set(sorted((i for i, s in enumerate(share) if known and s >= TEXT_SOME), key=lambda i: (-share[i], i))[:TEXT_BEST])
+    return [r for i, r in enumerate(rows) if share[i] >= TEXT_SHARE or i in best or _dump(r.get("bound")) in quoted]
+
+
+# What a test reports, by the name its source uses: one gives a conversion, the next a yield or a rate for the same thing.
+OUTCOMES = ("conversion", "yield", "selectivity", "production_rate", "space_time_yield", "faradaic_efficiency",
+            "current_density", "partial_current_density", "turnover_frequency", "results", "temperature", "pressure",
+            "electrode_potential", "space_velocity")
+
+
+def _with_outcomes(loaded: _Loaded, res: dict) -> dict:
+    """The result with, for each test a row binds, the outcomes and conditions it reports that the plan did not return
+    (:data:`OUTCOMES`): a plan that returns the conversion alone would show a source that reports yields as without any."""
+    rows = []
+    for r in res.get("rows") or []:
+        more = {}
+        for v, b in (r.get("bound") or {}).items():
+            n = loaded.graph.nodes.get(b) if isinstance(b, str) else None
+            if n and n.get("label") == "CatalyticTest":
+                props = n.get("props") or {}
+                more.update({f"{v}.{k}": props[k] for k in OUTCOMES if props.get(k) not in (None, [], {})
+                             and f"{v}.{k}" not in (r.get("values") or {})
+                             and not (isinstance(props[k], dict) and props[k].get("status") not in (None, "present"))})
+        rows.append({**r, "values": {**(r.get("values") or {}), **more}} if more else r)
+    return {**res, "rows": rows} if rows else res
+
+
+def pick_rows(loaded: _Loaded, question: str, res: dict, n: int) -> tuple[dict, dict | None]:
+    """The result with the ``n`` rows the answer writer reads first, and how they were picked (None when nothing was
+    left out). A result comes in the graph's order, one source after another, so its first rows are often a few sources'
+    only. Here the best row left is taken each time, a source's next row being worth less the more it has given
+    (:data:`SHARE`), so that the sources share the rows and a close second row still comes before a remote first one. For
+    a question about an effect, a row is better the more it speaks of change (:data:`_CHANGE`). A row is better the more
+    of the returned properties it reports and the more of the question's words its values and quotes hold, a word
+    counting for more the fewer of the rows hold it (one that every row holds, as the plan's own filters make them,
+    tells nothing apart). A text of a record (a claim's statement, a quote) counts once: a plan that joins a claim to
+    each of its source's tests returns the claim once per test, and the repeats say nothing new. Of equal rows, the one
+    that adds most values its source has not shown yet, so that a source's series is seen; then the graph's order. The
+    picked rows stay in the graph's order, a source's together. A comparison is read within a source: for a question
+    that asks one, a source comes first when it has several catalysts and one holds the word of the question that tells
+    the result's catalysts apart (copper with and without, or its amounts), the more of them the sooner,
+    and gives its series (a quarter of the rows, at least :data:`SERIES`) before its next row counts for less; a test
+    counts once, and a source still read in part is named (``series_cut``). This ranks closeness to the question, never how good a
+    source is. A plan that orders its rows, and a grouped result, keep their own order."""
+    from .passages import tokens
+    rows = res.get("rows") or []
+    if res.get("result_kind") == "groups" or len(rows) <= n:
+        return res, None
+    if (res.get("plan") or {}).get("order_by"):
+        return res, {"shown": n, "of": len(rows), "by": "the plan's order"}
+
+    def filled(v: Any) -> bool:
+        return v not in (None, "", []) and not (isinstance(v, dict) and v.get("status") not in (None, "present")
+                                                 and v.get("value") is None)
+    def label(b: Any) -> Any:
+        return (loaded.graph.nodes.get(b) or {}).get("label") if isinstance(b, str) else None
+    asked = {_stem(w) for w in tokens(question) if w not in _STOP and w not in _ASKING and len(w) > 1}
+    effect = bool(_ASKS_CHANGE.search(question))
+    read: dict[str, tuple[frozenset, frozenset]] = {}
+
+    def says(text: str) -> tuple[frozenset, frozenset]:       # the question's words and the words of change it holds
+        if text not in read:
+            read[text] = (frozenset(asked & {_stem(w) for w in tokens(text)}),
+                          frozenset(m.lower() for m in _CHANGE.findall(text)) if effect else frozenset())
+        return read[text]
+    always, once, values, full = [], [], [], []               # each row's short values, and its texts by record
+    for row in rows:
+        vals, bound = row.get("values") or {}, row.get("bound") or {}
+        texts = {}
+        short = []
+        for k, v in vals.items():
+            d = _dump(v)
+            if isinstance(v, str) and len(v.split()) >= PROSE_WORDS:
+                texts[(str(_bound(bound.get(k.split(".")[0]))), d)] = says(d)
+            else:
+                short.append(says(d))
+        for e in row.get("evidence") or []:
+            if e.get("quote"):
+                texts[(str(e.get("record") or e.get("source")), str(e["quote"]))] = says(str(e["quote"]))
+        for b in bound.values():                      # a statement is also about the reactions and catalysts it is linked to
+            if label(b) in ("Claim", "Hypothesis"):
+                short += [says(str(((loaded.graph.nodes.get(e["target"]) or {}).get("props") or {}).get("name") or ""))
+                          for e in getattr(loaded.graph, "out", {}).get(b) or [] if e["type"] == "ABOUT"]
+        always.append((frozenset().union(*(w for w, _ in short)), frozenset().union(*(c for _, c in short))))
+        once.append(texts)
+        values.append({(k, _dump(v)) for k, v in vals.items() if filled(v)})
+        full.append(min(1.0, len(values[-1]) / max(len(vals), 1)))
+    words = [always[i][0].union(*(w for w, _ in once[i].values())) for i in range(len(rows))]
+    held = {w: sum(w in ws for ws in words) for w in asked}
+    weight = {w: math.log(len(rows) / c) for w, c in held.items() if c}
+    most = sum(weight.values()) or 1.0
+    # what a row is about: the test it binds, wherever the plan starts (from its reaction, all rows would share that one)
+    about = [str(_bound(next((b for b in (r.get("bound") or {}).values() if label(b) == "CatalyticTest"),
+                             next(iter((r.get("bound") or {}).values()), i)))) for i, r in enumerate(rows)]
+    known: set[tuple[str, str]] = set()                       # the texts the picked rows hold
+    tested: set[str] = set()                                  # the records the picked rows are about
+    left: dict[str, list[int]] = {}
+    source = [_source_of(loaded, row) for row in rows]
+    for i, of in enumerate(source):
+        left.setdefault(of, []).append(i)
+    sources, source_rows = len(left), {s: tuple(of) for s, of in left.items()}
+    seen: dict[str, set] = {s: set() for s in left}
+    gave = dict.fromkeys(left, 0)
+
+    def holds(cat: str) -> set[str]:               # the question's words a catalyst's name and components hold
+        out = getattr(loaded.graph, "out", {}).get(cat) or []
+        props = [(loaded.graph.nodes.get(i) or {}).get("props") or {}
+                 for i in [cat, *(e["target"] for e in out if e["type"] == "HAS_COMPONENT")]]
+        return asked & {_stem(w) for p in props for w in tokens(f"{p.get('name') or ''} {p.get('formula') or ''}")}
+    # a comparison: the sources with two catalysts or more of which one holds a word of the question that tells the
+    # result's catalysts apart (copper, not the zinc oxide that they all hold): with and without it, or its amounts
+    apart: dict[str, int] = {}
+    if _ASKS_COMPARISON.search(question):
+        cats = {s: [holds(c) for c in sorted({b for i in of for b in (rows[i].get("bound") or {}).values()
+                                              if label(b) == "Catalyst"})] for s, of in left.items()}
+        every = [c for cs in cats.values() for c in cs]
+        telling = {w for w in asked if 0 < sum(w in c for c in every) < 0.9 * len(every)}
+        added = re.search(r"\badding (.+?) to\b", question, re.I)       # what is added tells them apart, not what it is added to
+        telling = telling & {_stem(w) for w in tokens(added.group(1))} or telling if added else telling
+        for s, cs in cats.items():                 # with it, and once more the weight where some are without it
+            have = sum(bool(c & telling) for c in cs)
+            apart[s] = 0 if len(cs) < 2 else min(have, 8) * (2 if 0 < have < len(cs) else 1)
+
+    whole = max(SERIES, n // 4)                    # a series is read whole: the best of half a series is no finding
+    series = any(apart.values())                   # then a row without the word matters as much, and a test counts once
+
+    def score(i: int) -> float:
+        new = [x for k, x in once[i].items() if k not in known]
+        ws, cs = always[i][0].union(*(w for w, _ in new)), always[i][1].union(*(c for _, c in new))
+        if series:
+            return round(full[i] * (1.0 + 0.3 * sum(weight[w] for w in sorted(ws)) / most) * (0.1 if about[i] in tested else 1), 6)
+        return round(full[i] * (0.05 + min(len(cs), 3) / 3
+                                + (0.3 if effect else 1.0) * sum(weight[w] for w in sorted(ws)) / most), 6)
+
+    def worth(s: str) -> float:
+        return offer[s][0] * (1 + apart.get(s, 0) / 2) / (1 + SHARE * max(0, gave[s] - (whole - 1 if apart.get(s) else 0)))
+
+    def best(s: str) -> tuple[float, int]:
+        lack, _, i = min((-score(j), -len(values[j] - seen[s]), j) for j in left[s])
+        return -lack, i
+    offer = {s: best(s) for s in left}             # each source's best row left, and its score
+    picked: list[int] = []
+    while len(picked) < n:
+        s = min(offer, key=lambda s: (-worth(s), gave[s], offer[s][1]))
+        _, i = offer.pop(s)
+        left[s].remove(i)
+        seen[s] |= values[i]
+        known.update(once[i])
+        tested.add(about[i])
+        gave[s] += 1
+        picked.append(i)
+        if left[s]:
+            offer[s] = best(s)
+    chosen = set(picked)
+
+    def claims(of: Any) -> int:
+        return len({b for i in of for b in (rows[i].get("bound") or {}).values() if label(b) == "Claim"})
+    stated = claims(range(len(rows)))
+    # a series is cut when a test of it is left out, not when a test's repeats are (a row for each of its components)
+    read_of = {s: (len({about[i] for i in of if i in chosen}), len({about[i] for i in of})) for s, of in source_rows.items()}
+    return ({**res, "rows": [rows[i] for i in sorted(chosen)] + [r for i, r in enumerate(rows) if i not in chosen]},
+            {"shown": n, "of": len(rows), "by": "closeness to the question, shared among the sources",
+             "sources_shown": len({source[i] for i in chosen}), "sources": sources,
+             **({"series_cut": cut} if (cut := {s: f"{got} of {all_} rows" for s, (got, all_) in sorted(read_of.items())
+                                                if apart.get(s) and 0 < got < all_}) else {}),
+             **({"claims_shown": claims(chosen), "claims": stated} if stated else {})})
+
+
+def _picked_text(p: dict) -> str:
+    """How the writer's rows were picked, in words."""
+    if "sources" not in p:
+        return f"{p['shown']} of the {p['of']} rows, the first in {p['by']}"
+    return (f"{p['shown']} of the {p['of']} rows, picked by code: those closest to the question, shared among "
+            f"{p['sources_shown']} of the {p['sources']} sources"
+            + (f"; they hold {p['claims_shown']} of the {p['claims']} different claims" if p.get("claims") else ""))
+
+
 def compact_result(res: dict, rows: int = ROWS_SENT) -> dict:
     """What the answer writer reads: the result's status and counts, coverage and limitations, and its first rows (or
     groups) with their bound ids, values as reported and a few evidence items each."""
@@ -556,7 +851,7 @@ def compact_result(res: dict, rows: int = ROWS_SENT) -> dict:
         shown = []
         for r in (res.get("rows") or [])[:rows]:
             shown.append({"bound": {k: _bound(v) for k, v in (r.get("bound") or {}).items()},
-                          "values": {k: _value(v) for k, v in (r.get("values") or {}).items()},
+                          "values": {k: _value(v) for k, v in (r.get("values") or {}).items() if v is not None},
                           "evidence": [{k: _cut(e.get(k)) for k in ("record", "source", "locator", "quote") if e.get(k)}
                                        for e in (r.get("evidence") or [])[:EVIDENCE_PER_ROW]]})
         out["rows"] = shown
@@ -797,6 +1092,13 @@ def run_plan(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict
     if new is not None:
         new.setdefault("question", question)
         new.setdefault("evidence", True)
+        if isinstance(new.get("match"), dict) and isinstance(new["match"].get("text"), dict):    # written one level down
+            new.setdefault("text", new["match"].pop("text"))
+        for s in new.get("steps") or [] if isinstance(new.get("steps"), list) else []:
+            if isinstance(s, dict) and isinstance(s.get("to"), list):      # one of several labels: any label, as the engine reads it
+                s.pop("to")
+        if not new.get("group_by"):
+            new.setdefault("limit", PLAN_LIMIT)
         if attempts and new == plan and state["ran"] is not None:      # the same plan again: its empty result stands
             attempts.append({"plan": new, "status": state["ran"]["status"], "rows": state["ran"]["rows"], "kept": True})
             kept = True
@@ -804,6 +1106,10 @@ def run_plan(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict
             state["tried"] = new
             try:
                 res = loaded.run(copy.deepcopy(new))
+                if (not new.get("group_by") and not new.get("order_by") and (res.get("row_count") or 0) > _rows(res)
+                        and state["settings"]["rows"] < new["limit"] < PLAN_LIMIT):
+                    new["limit"] = PLAN_LIMIT      # a cut in the graph's order loses whole sources: pick from them all
+                    res = loaded.run(copy.deepcopy(new))
             except ScaleError as e:
                 error = str(e)
             except (KeyError, TypeError, ValueError) as e:        # a plan of a shape the executor cannot read
@@ -813,6 +1119,7 @@ def run_plan(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict
                 state["ran"] = {"status": res.get("status"), "rows": _rows(res), "row_count": res.get("row_count"),
                                 "access": res.get("access"), "records": _returned(res),
                                 "display": display_rows(loaded, res),
+                                **({"ran_as": res["ran_as"]} if res.get("ran_as") else {}),    # a text query's, by ids
                                 "result": {k: v for k, v in compact_result(res, 0).items()
                                            if k not in ("rows", "groups", "shown")}}
     t = _lap(state, "run", t)
@@ -871,13 +1178,20 @@ def run_plan(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict
         _lap(state, "check", t)
         return _done(state, "absence", rendered["cited"], {"lead": lead, "claims": claims, "limits": limits},
                      rendered.get("check"))
-    shown = compact_result(res)                     # the answer, from the returned rows only
+    n = state["settings"]["rows"]
+    res = _with_outcomes(loaded, res)
+    chosen, picked = pick_rows(loaded, question, res, n)       # the answer, from the returned rows only
+    shown = compact_result(chosen, n)
+    if picked and picked.get("series_cut"):         # a source read in part, by its id: the writer names no best of it
+        shown = {"series_cut": picked["series_cut"], **shown}
+    state["ran"]["picked"] = picked
+    if picked:                                      # the reader's table opens with the rows the answer was written from
+        state["ran"]["display"] = display_rows(loaded, chosen)
     state["stage"], state["repaired"] = "answer", False
     state["answer_conv"] = [
         {"role": "system", "content": ANSWER_SYSTEM},
         {"role": "user", "content": f"Question: {question}\n\nThe plan that ran:\n```json\n{_dump(state['plan'])}\n```\n\n"
-                                    f"Its result (first {shown['shown']} of {_rows(res)} "
-                                    f"{shown['result_kind']}):\n```json\n{_dump(shown)}\n```"}]
+                                    f"Its result ({_picked_text(picked) if picked else str(shown['shown']) + ' of ' + str(_rows(res)) + ' ' + shown['result_kind']}):\n```json\n{_dump(shown)}\n```"}]
     return {"state": state, "messages": state["answer_conv"]}
 
 
@@ -930,7 +1244,10 @@ def finish(doc_or_path: Any, state: dict, reply: str, *, toolkit=None) -> dict:
                    and c.get("plan") in (None, "final") else c) for c in claims]
         claims = [_own_path(loaded, c) for c in claims]
         spec["claims"] = claims
-        rendered = answering.render_answer(loaded.doc, claims, spec["lead"], spec.get("limits"), spec=loaded.spec,
+        ran_as = state["ran"].get("ran_as")        # a count is checked on the plan as it ran
+        checked = [{**c, "plan": ran_as} if ran_as and isinstance(c, dict) and c.get("kind") == "count" and c.get("plan") == plan
+                   else c for c in claims]
+        rendered = answering.render_answer(loaded.doc, checked, spec["lead"], spec.get("limits"), spec=loaded.spec,
                                            search=loaded.search, graph=loaded.graph, evidence_index=loaded.index(),
                                            style="cited", result=state["ran"]["result"],
                                            lead_claims=spec.get("lead_claims"), counts=_counts(state["ran"]))
@@ -980,6 +1297,7 @@ def _how(state: dict) -> dict:
                          for i, a in enumerate(state["attempts"])],
             "plan": state["plan"] if ran else state["tried"],
             "ran": {k: ran[k] for k in ("status", "rows", "row_count")} if ran else None,
+            "read": _picked_text(ran["picked"]) if ran and ran.get("picked") else None,
             "search": {"route": state["context"]["search"], "hits": state["context"]["search_hits"]},
             "second": (_second_text(state["second"]) + (" The plan did not return them: read them before taking this as "
                                                        "an absence." if state["second"]["of_label"] else ""))
@@ -1046,5 +1364,5 @@ def ask(doc_or_path: Any, question: str, model: Model | str | None = None, *, de
 
 
 __all__ = ["ask", "prepare", "run_plan", "finish", "step", "context", "messages_client", "compact_result",
-           "extract_json", "schema_digest", "search_hits", "worked_plans", "second_route", "settings", "DEFAULT_MODEL",
+           "extract_json", "schema_digest", "search_hits", "worked_plans", "second_route", "settings", "pick_rows", "DEFAULT_MODEL",
            "DEPTHS", "DEFAULT_DEPTH"]

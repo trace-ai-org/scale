@@ -1160,6 +1160,8 @@ def how_markdown(how: dict) -> list[str]:
     lines += ["The query plan, run by SCALE's executor"
               + ((f" (status {ran['status']}; {_plural(ran.get('row_count') or 0, 'row')})" if ran else " (it did not run)")) + ":",
               "", "```json", json.dumps(how.get("plan"), ensure_ascii=False, indent=1), "```", ""]
+    if how.get("read"):
+        lines += [f"The answer was written from {how['read']}.", ""]
     srch = how.get("search") or {}
     if srch:
         lines += [f"The evidence search for the question (search: {srch.get('route')}) returned "
