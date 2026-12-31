@@ -1036,3 +1036,46 @@ def test_a_listed_species_under_another_id_keeps_brace_lists_in_step(short, line
     said = 'species/{co,h2} ChemicalSpecies @1.1 | name="{CO,H2}"; formula="{CO,H2}"\nprobe/{co,h2} Characterization @1.1 | name="{CO,H2} TPD"\n' + line
     got = linked_lines(short.next_stretch(have, said))
     assert got == ["L EXAMINES probe/co gas/co", "L EXAMINES probe/h2 species/h2"]
+
+
+def test_an_ion_is_not_the_molecule_its_id_starts_with(short):
+    text = ('species/co2 ChemicalSpecies @1.1 | name="CO2"\nspecies/co2- ChemicalSpecies @1.1 | name="CO2-"\n'
+            'probe/a Characterization @1.1 | name="EPR"\n> EXAMINES species/co2- @1.1')
+    assert linked_lines(short.mend(text)) == ["L EXAMINES probe/a species/co2-"]
+
+
+@pytest.mark.parametrize("ids, n", [("{cu,ag}-{1,2}", 4), ("cu-{1..3}", 3), ("{a,b}-300", 2)])
+def test_ids_with_several_braces_or_a_range_go_item_by_item(short, ids, n):
+    text = f'sample/{ids} CatalystSample @1.1 | name="s"\ntest/{ids} CatalyticTest @1.1 | name="t"; test_kind=activity\n> USES_CATALYST sample/{ids} @1.1'
+    got = [x.split()[2:] for x in linked_lines(short.mend(text))]
+    assert len(got) == n and all(a.split("/")[1] == b.split("/")[1] for a, b in got)
+
+
+@pytest.mark.parametrize("line", ["> USES_CATALYST sample/cu-1. @1.1", "L USES_CATALYST test/z sample/cu-1, @1.1", "> USES_CATALYST sample/cu-1 @1.1"])
+def test_an_id_before_a_comma_or_stop_gets_its_new_id_too(short, line):
+    have = 'sample/cu-1 CatalystSample @1.1 | name="copper foil"'
+    said = 'sample/cu-1 CatalystSample @1.1 | name="silver mesh"\ntest/z CatalyticTest @1.1 | name="run z"; test_kind=activity\n' + line
+    assert linked_lines(short.mend(short.next_stretch(have, said))) == ["L USES_CATALYST test/z sample/cu-1-2"]
+
+
+def test_links_under_a_renamed_heading_are_of_its_records(short):
+    have = ('sample/{a,b}-300 CatalystSample @1.1 | name="{copper foil,zinc foil}"\n'
+            'test/{a,b}-300 CatalyticTest @1.1 | name="{copper run,zinc run}"; test_kind=activity')
+    said = ('sample/{a,b}-300 CatalystSample @1.1 | name="{silver mesh,gold mesh}"\n'
+            'test/{a,b}-300 CatalyticTest @1.1 | name="{silver trial,gold trial}"; test_kind=activity\n'
+            'test/x CatalyticTest @1.1 | name="other"; test_kind=activity\nUSE test/{a,b}-300\n> USES_CATALYST sample/{a,b}-300 @1.1')
+    assert linked_lines(short.mend(short.next_stretch(have, said))) == [
+        "L USES_CATALYST test/a-300-2 sample/a-300-2", "L USES_CATALYST test/b-300-2 sample/b-300-2"]
+
+
+@pytest.mark.parametrize("line", ["USE test/{cu-1,cu-2", "USE test/{cu-{1,9}}", "USE test/-", "USE test/."])
+def test_a_heading_that_is_no_id_stops_nothing(short, line):
+    got = short.mend(short.next_stretch(TWO, 'sample/new CatalystSample @1.1 | name="silver mesh"\n' + line + "\n> USES_CATALYST sample/new @1.1"))
+    assert "sample/new CatalystSample" in got and not linked_lines(got)
+
+
+@pytest.mark.parametrize("line", ["L USES_CATALYST test/cu-1 sample/cu-1,cu-2 @1.1", "USE test/cu-1\n> USES_CATALYST sample/cu-1,cu-2 @1.1",
+                                  "USE test/cu-1\n> USES_CATALYST sample/cu-1, cu-2 @1.1"])
+def test_a_list_that_gives_its_kind_once_is_all_linked(short, line):
+    assert linked_lines(short.mend(short.tidy(TWO + "\n" + line))) == ["L USES_CATALYST test/cu-1 sample/cu-1", "L USES_CATALYST test/cu-1 sample/cu-2"]
+    assert linked_lines(short.mend(short.next_stretch(TWO, line))) == ["L USES_CATALYST test/cu-1 sample/cu-1", "L USES_CATALYST test/cu-1 sample/cu-2"]

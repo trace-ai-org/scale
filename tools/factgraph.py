@@ -442,8 +442,22 @@ def series_named(text: str) -> list[str]:
     return list(dict.fromkeys(out))
 
 
-REF = r"[\w.-]+/(?:[\w.-]*(?:\{[^{}\s]*\}|\w))+"             # one id, braces and all, without the comma or stop after it
 CITED = r"@\s*[\w.:-]+(?:\s*[,;]\s*@?[\w.:-]+|\s+@?S?\d+\.\d+(?!\w))*[,;]?"      # "@1.2", "@1.2, 1.3", "@1.2 1.3"
+
+
+def refs(text: str) -> list[str]:
+    """The record ids of a line, each whole with its braces and without the comma or stop after it; "sample/a,b" is two."""
+    out, kind = [], ""
+    for sep, x in re.findall(r"([\s,;]*)((?:\{[^{}]*\}|[^\s,;])+)", text):
+        x = x.strip("`*\"'()").rstrip(".:")
+        if re.match(r"[\w.-]+/\S", x):
+            kind = x.split("/")[0]
+            out.append(x)
+        elif "," in sep and kind and re.match(r"[\w{]", x):
+            out.append(f"{kind}/{x}")
+        else:
+            kind = ""
+    return out
 
 
 def each(line: str, named: bool = False) -> list[str]:
@@ -630,26 +644,33 @@ class Short(Run):
                 taken.add(new[rid].lower())
                 self.again.add(new[rid].lower())
 
-        def renamed(m: re.Match) -> str:
-            ids = [i for i, _ in expand(m.group())]
+        def renamed(m: re.Match | str) -> str:
+            whole = m if isinstance(m, str) else m.group()
+            one = whole.rstrip(".,:;")
+            ids = [i for i, _ in expand(one)]
             if not any(new.get(i, i) != i for i in ids):
-                return m.group()
-            tail = re.fullmatch(r"([^{}]*)\{[^{}]*\}", m.group())       # "sample/{a,c}": the names stay in their braces, in step with others
+                return whole
+            tail = re.fullmatch(r"([^{}]*)\{[^{}]*\}", one)       # "sample/{a,c}": the names stay in their braces, in step with others
             got = [new.get(i, i) for i in ids]
             tail = tail if tail and all(i.startswith(tail.group(1)) for i in got) else None
             return f"{tail.group(1)}{{{','.join(i[len(tail.group(1)):] for i in got)}}}" if tail else " ".join(got)
-        apart = lambda x: len(expand(x)) > 1 and " " in re.sub(r"^.*$", renamed, x)      # its ids are of two kinds now  # noqa: E731
+        apart = lambda x: " " in renamed(x)      # its ids are of two kinds now  # noqa: E731
         out, under, whose = [], False, ""
         for raw in rows:
             link = re.match(rf"^(?:([<>])|L\b)\s*([A-Z_]+)\s+(.*?)\s*({CITED})?$", raw)
-            refs = re.findall(REF, link.group(3)) if link else []
-            if link and refs and link.group(1) and whose:
-                refs = [whose, *refs]
-            if len(refs) > 1 and any(apart(x) for x in refs):       # no one line can say it: a line per link
-                for two in refs[1:]:
-                    for a, b in self.paired(refs[0], two):
-                        a, b = new.get(a, a), new.get(b, b)
-                        out.append(f"L {link.group(2)} {b if link.group(1) == '<' else a} {a if link.group(1) == '<' else b} {link.group(4) or ''}".strip())
+            ids = refs(link.group(3)) if link and not any(x in named for x in link.group(3).split()) else []
+            if ids and (whose or not link.group(1)):
+                mark, cited = link.group(1), link.group(4) or ""
+                own = {i for i, _ in expand(whose)} if whose else set()
+                if mark and not (len(ids) > 1 and {i for i, _ in expand(ids[0])} <= own):
+                    ids = [whose, *ids]
+                elif mark:                               # the line names its own record
+                    mark = ">"
+                if any(apart(x) for x in ids):           # no one line can say it: a line per link
+                    out += [f"L {link.group(2)} {' '.join(new.get(i, i) for i in ((b, a) if mark == '<' else (a, b)))} {cited}".strip()
+                            for two in ids[1:] for a, b in self.paired(ids[0], two)]
+                else:
+                    out.append(f"{mark or 'L'} {link.group(2)} {' '.join(renamed(x) for x in ids[1 if mark else 0:])} {cited}".strip())
                 continue
             head, bar, rest = raw.partition("|")
             head = re.sub(r"[\w.-]+/[\w.{},-]+", renamed, head).strip()
@@ -666,10 +687,11 @@ class Short(Run):
                     front, _, more = x.partition("|")
                     keep = [y.strip() for y in split_top(more, ";") if y.strip() and not (i in have and y.partition("=")[0].strip() in have[i][1])]
                     out.append(front.strip() + (" | " + "; ".join(keep) if keep else ""))
-                out += [f"USE {re.sub(REF, renamed, whose)}"] if under else []
-            elif re.match(r"^(?:USE\s+)?[\w.-]+/[\w.{},-]+:?\s*(?:@\S+)?$", line):
-                whose, under = re.search(REF, raw).group(), True
-                out.append("USE " + re.search(r"[\w.-]+/[\w.{},-]+", line).group())
+                out += [f"USE {renamed(whose)}"] if under else []
+            elif re.match(r"^(?:USE\s+)?[\w.-]+/[\w.{},-]+:?\s*(?:@\S+)?$", raw):
+                whose = next(iter(refs(raw)), "")
+                under = bool(whose) and not apart(whose)
+                out += [f"USE {renamed(whose)}"] if under else []
             elif line[0] in "<>" and not under:
                 self.dropped.append(f"{raw} (no record above it)"[:160])
             else:
@@ -681,9 +703,8 @@ class Short(Run):
     def paired(self, one: str, two: str) -> list[tuple[str, str]]:
         """The ids of ``one`` with those of ``two`` each is linked to. Two brace lists go item by item when they name the same
         items ("{a,b}", "{cu-a,cu-b}"), whatever their order; else each goes with all."""
-        a, b = ([i for i, _ in expand(t)] for t in (one, two))
-        x, y = ([w.strip().lower() for w in m.group(1).split(",")] if m else [] for m in (re.search(r"\{([^{}]*)\}", t) for t in (one, two)))
-        if len(a) == len(b) == len(x) == len(y) > 1:
+        (a, x), (b, y) = (([i for i, _ in got], ["-".join(parts).lower() for _, parts in got]) for got in (expand(one), expand(two)))
+        if len(a) == len(b) > 1 and all(x) and all(y):
             if len(set(x)) == len(x) and set(x) == set(y):
                 return [(a[k], b[y.index(w)]) for k, w in enumerate(x)]
             old = lambda w: re.sub(r"(?<=\w)-\d+$", "", w) if any(i.endswith(w) for i in self.again) else w  # noqa: E731
@@ -829,7 +850,7 @@ class Short(Run):
                 self.dropped.append(f"{raw.strip()} (no such fact)"[:160])
                 out.append("USE -")
                 continue
-            by = list(dict.fromkeys(re.findall(REF, m.group(2))))
+            by = list(dict.fromkeys(refs(m.group(2))))
             if sid in claimed:                           # told twice: what the second line adds supports the one claim
                 out += [*(f"L SUPPORTS {r} {claimed[sid]} @{sid}" for r in by), f"USE {claimed[sid]}"]
                 continue
@@ -901,7 +922,11 @@ class Short(Run):
         for s in rows:
             m = re.match(r"^(?:(\S+)\s+)?([<>])\s*([A-Z_]+)\s+([^@|]+?)\s*(@.*)?$", s)
             if m and m.group(3) in edges:
-                target = " ".join(ids.get(x) or ids.get(slug(x), x) for x in re.split(r"\s*,\s*(?![^{}]*\})|\s+(?=\S+/)", m.group(4)))
+                names, kind = [], ""
+                for x in re.split(r"\s*,\s*(?![^{}]*\})|\s+(?=\S+/)", m.group(4)):
+                    kind = x.split("/")[0] if re.match(r"[\w.-]+/\S", x) else kind if x not in ids and slug(x) not in ids and re.fullmatch(r"[\w{},.-]+", x) else ""
+                    names.append(ids.get(x) or ids.get(slug(x)) or (f"{kind}/{x}" if kind and "/" not in x else x))
+                target = " ".join(names)
                 at = f" {m.group(5)}" if m.group(5) else ""
                 if m.group(1):
                     own = ids.get(m.group(1)) or ids.get(slug(m.group(1)), m.group(1))
@@ -988,7 +1013,7 @@ class Short(Run):
                     self.dropped.append(f"{s} (no link the schema has)"[:160])
                 continue
             at = re.search(CITED, s)
-            named = re.findall(REF, s.split("@")[0])
+            named = refs(s.split("@")[0])
             own = {x.lower() for x, _ in expand(cur)} if cur else set()
             if named and (s[0] == "L" or len(named) > 1 and own and {x.lower() for x, _ in expand(named[0])} <= own):
                 one, others, turned = named[0], named[1:], False                  # the line names its own record
