@@ -1108,7 +1108,8 @@ def test_a_name_after_a_comma_keeps_its_own_kind(short):
     ("supports=test/cu-1,test/cu-2", ["test/cu-1", "test/cu-2"]), ("supported by:test/cu-1", ["test/cu-1"]), ("[test/cu-1, test/cu-2]", ["test/cu-1", "test/cu-2"]),
     ("<test/cu-1>", ["test/cu-1"]), ("test/cu-1->sample/cu-1", ["test/cu-1", "sample/cu-1"]), ("test/cu-1+test/cu-2", ["test/cu-1", "test/cu-2"]),
     ("test/cu-1 and cu-2", ["test/cu-1", "test/cu-2"]), ("test/cu-1, finding", ["test/cu-1"]), ("test/a, and test/b", ["test/a", "test/b"]),
-    ("species/ag+ species/co2-, species/{h2,co}.", ["species/ag+", "species/co2-", "species/{h2,co}"]), ("sample/a CO", ["sample/a"])])
+    ("species/ag+ species/co2-, species/{h2,co}.", ["species/ag+", "species/co2-", "species/{h2,co}"]), ("sample/a CO", ["sample/a"]),
+    ("(test/cu-1), (test/a,test/b)", ["test/cu-1", "test/a", "test/b"]), ("sample/cu(111) species/co*", ["sample/cu(111)", "species/co*"])])
 def test_the_ids_of_a_line_are_read_without_the_marks_around_them(text, ids):
     assert factgraph.refs(text) == ids
 
@@ -1124,3 +1125,19 @@ def test_a_citation_with_words_after_it_stays(short, tail, stretch):
 def test_each_target_may_have_its_own_citation(short):
     got = short.mend(short.next_stretch(TWO, "USE test/cu-1\n> USES_CATALYST sample/cu-1 @1.2, sample/cu-2 @1.2"))
     assert got.splitlines()[-2:] == ["L USES_CATALYST test/cu-1 sample/cu-1 @1.2", "L USES_CATALYST test/cu-1 sample/cu-2 @1.2"]
+
+
+@pytest.mark.parametrize("line, n, listed", [
+    ("> USES_CATALYST sample/{cu-1,cu-2}, and sample/cu-3", 3, False), ("> USES_CATALYST sample/cu-1, cu-2 and cu-3", 3, False),
+    ("> USES_CATALYST sample/cu-1, CO", 1, True), ("L USES_CATALYST test/z sample/cu-1, Nobody", 1, True),
+    ("L USES_CATALYST test/z sample/cu(111)", 0, True), ("L USES_CATALYST test/z->sample/cu-1", 1, False), ("> USES_CATALYST sample/cu-1 | @1.2", 1, False)])
+@pytest.mark.parametrize("stretch", [True, False])
+def test_every_item_of_a_link_is_linked_or_listed(short, line, n, listed, stretch):
+    short.dropped = []
+    have = ('sample/{cu,cu-1,cu-2,cu-3} CatalystSample @1.1 | name="{Cu,Cu one,Cu two,Cu three}"\n'
+            'test/z CatalyticTest @1.1 | name="run"; test_kind=activity')
+    line += "" if "@" in line else " @1.2"
+    got = short.mend(short.next_stretch(have, "USE test/z\n" + line) if stretch else short.tidy(have + "\n" + line))
+    links = [x for x in got.splitlines() if x.startswith("L ")]
+    assert len(links) == n and all(x.endswith(" @1.2") and not x.startswith("L USES_CATALYST test/z sample/cu @") for x in links)
+    assert bool(short.dropped) is listed

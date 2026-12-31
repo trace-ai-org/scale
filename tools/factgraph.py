@@ -447,13 +447,22 @@ CITED = r"@\s*[\w.:-]+(?:\s*[,;]\s*@?[\w.:-]+(?![\w.:/-])|\s+@?S?\d+\.\d+(?!\w))
 ITEM = r"[a-z0-9{][\w{},.-]*$"           # what may follow an id and a comma: "cu-2", not the name "CO"
 
 
-def refs(text: str) -> list[str]:
-    """The record ids of a line, each whole with its braces and without the marks around it; "sample/a,b" is two."""
-    text = re.sub(r"\s+(?:and|&)\s+(?=[a-z][\w.]*[\d{-])", ", ", text)
-    text = re.sub(r"->|[\[\]()<>\"'`=]|[:+](?=[\w.-]+/)", " ", text)      # "supports=[test/a]"
+def listing(text: str) -> str:
+    """ "a, b and c-1" with a comma for the word."""
+    return re.sub(r",\s*(?:and|&)\s+|\s+(?:and|&)\s+(?=[a-z][\w.]*[\d{-])", ", ", text)
+
+
+def refs(text: str, rest: list[str] | None = None) -> list[str]:
+    """The record ids of a line, each whole with its braces and without the marks around it; "sample/a,b" is two. The words
+    that are none go to ``rest``."""
+    text = re.sub(r"->|\*\*|[\[\]<>\"'`=]|[:+](?=[\w.-]+/)", " ", listing(text))      # "supports=[test/a]"
     out, kind = [], ""
-    for sep, x in re.findall(r"([\s,;]*)((?:\{[^{}]*\}|[^\s,;])+)", text):
-        x = x.strip("*").rstrip(".:")
+    for sep, x in re.findall(r"([\s,;()]*)((?:\{[^{}]*\}|\([^()\s]*\)|[^\s,;()])+)", text):      # "sample/cu(111)" is one id
+        if x[0] == "(":
+            out += refs(x.strip("()"), rest)
+            kind = ""
+            continue
+        x = (x.strip("*") if x[0] == "*" else x).rstrip(".:")
         if re.match(r"[\w.-]+/\S", x):
             kind = x.split("/")[0]
             out.append(x)
@@ -461,6 +470,8 @@ def refs(text: str) -> list[str]:
             out.append(f"{kind}/{x}")
         else:
             kind = ""
+            if rest is not None and re.search(r"\w", x):
+                rest.append(x)
     return out
 
 
@@ -663,9 +674,11 @@ class Short(Run):
         for raw in rows:
             link = re.match(r"^(?:([<>])|L\b)\s*([A-Z_]+)\s+([^|]*)", raw)
             said = re.sub(CITED, " ", link.group(3)) if link else ""
-            ids = refs(said) if not any(x in named for x in re.split(r"[\s,;]+", said)) else []
+            other: list[str] = []
+            ids = refs(said, other) if not any(x in named for x in re.split(r"[\s,;]+", said)) else []
             if ids and (whose or not link.group(1)):
-                mark, cited = link.group(1), " ".join(re.findall(CITED, link.group(3)))
+                self.unread(raw, other)
+                mark, cited = link.group(1), " ".join(re.findall(CITED, raw))
                 own = {i for i, _ in expand(whose)} if whose else set()
                 if mark and not (len(ids) > 1 and {i for i, _ in expand(ids[0])} <= own):
                     ids = [whose, *ids]
@@ -704,6 +717,12 @@ class Short(Run):
                     line = " ".join(named.get(x, x) if n > 1 else x for n, x in enumerate(line.split()))
                 out.append(line)
         return "\n".join([text, *out]).strip()
+
+    def unread(self, line: str, words: list[str]) -> None:
+        """Lists the words of a link that are no id: a name, or something nobody could read."""
+        words = [x for x in words if x not in ("and", "or")]
+        if words:
+            self.dropped.append(f"{line.strip()} (not read: {' '.join(words)})"[:160])
 
     def paired(self, one: str, two: str) -> list[tuple[str, str]]:
         """The ids of ``one`` with those of ``two`` each is linked to. Two brace lists go item by item when they name the same
@@ -878,6 +897,9 @@ class Short(Run):
 
         def slug(x: str) -> str:
             return re.sub(r"[^a-z0-9]+", "-", re.sub(r"[+⁺]", "-plus-", "".join(greek.get(c, c) for c in x)).lower()).strip("-")
+
+        def one_slash(m: re.Match) -> str:
+            return m.group() if re.search(r"->|[+=:][\w.-]+/", m.group(2)) else m.group(1) + m.group(2).replace("/", "-")
         text = two_parts(text)
         given: dict[str, str] = {}                       # {id: the name it was made of}
 
@@ -898,7 +920,7 @@ class Short(Run):
             s = re.sub(r"^(?:[-*]|\d+[.)])\s+", "", s)
             s = re.sub(r"^\*\*([^*]+)\*\*", r"\1", s)
             head, bar, rest = s.partition("|")           # "sample/cu-1/foil": an id has one slash, everywhere
-            s = re.sub(r"(?<![^\s,;])([a-z][a-z_-]*/)((?:\{[^{}]*\}|[^\s,;@{}])+)", lambda m: m.group(1) + m.group(2).replace("/", "-"), head) + bar + rest
+            s = re.sub(r"(?<![^\s,;])([a-z][a-z_-]*/)((?:\{[^{}]*\}|[^\s,;@{}])+)", one_slash, head) + bar + rest
             m = re.match(r"^([\w.-]+/[\w.{},-]+)\s+([A-Z][A-Z_]+)\s+([\w.-]+/\S+.*)$", s)
             if m and m.group(2) in edges and m.group(2) not in labels:              # a link written as a sentence
                 s = f"L {m.group(2)} {m.group(1)} {m.group(3)}"
@@ -930,7 +952,7 @@ class Short(Run):
             m = re.match(r"^(?:(\S+)\s+)?([<>])\s*([A-Z_]+)\s+([^@|]+?)\s*(@.*)?$", s)
             if m and m.group(3) in edges:
                 names, kind = [], ""
-                for x in re.split(r"\s*,\s*(?![^{}]*\})|\s+(?=\S+/)", m.group(4)):
+                for x in re.split(r"\s*,\s*(?![^{}]*\})|\s+(?=\S+/)", listing(m.group(4))):
                     kind = x.split("/")[0] if re.match(r"[\w.-]+/\S", x) else kind if x not in ids and slug(x) not in ids and re.match(ITEM, x) else ""
                     names.append(ids.get(x) or ids.get(slug(x)) or (f"{kind}/{x}" if kind and "/" not in x else x))
                 target = " ".join(names)
@@ -1021,7 +1043,9 @@ class Short(Run):
                     self.dropped.append(f"{s} (no link the schema has)"[:160])
                 continue
             at = re.search(CITED, s)
-            named = refs(re.sub(CITED, " ", s.partition("|")[0]))
+            other: list[str] = []
+            named = refs(re.sub(CITED, " ", s.partition("|")[0]), other)
+            self.unread(s, [x for x in other if x not in ("L", kind)])
             own = {x.lower() for x, _ in expand(cur)} if cur else set()
             if named and (s[0] == "L" or len(named) > 1 and own and {x.lower() for x, _ in expand(named[0])} <= own):
                 one, others, turned = named[0], named[1:], False                  # the line names its own record
