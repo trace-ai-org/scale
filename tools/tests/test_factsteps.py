@@ -159,9 +159,11 @@ def test_the_facts_worker_gets_no_key_and_the_page_says_where_the_text_goes():
     assert "ownKey" not in worker and "ownKey" not in FACTS_JS.read_text() and "fetch(" not in FACTS_JS.read_text()
     assert worker.count("fetch(") == 1 and 'fetch("py/scale-py.zip")' in worker
     row = page[page.index('id="facts-row"'):page.index("</details>", page.index('id="facts-row"'))]
-    assert "The PDF" in row and "SCALE receives" in row and "do not replace the paper" in row
+    assert "The PDF" in row and "SCALE collects facts, not papers" in row and "do not replace the paper" in row
     facts = js[js.index("async function startFacts("):js.index("// The commons holds the source already")]
-    assert "copies" not in facts and "contribute" not in facts                 # nothing is held for a private copy or sent on
+    send = (site / "sendfacts.js").read_text()
+    assert "contribute" not in facts and facts.count("offerToSend(") == 1 and "aboutOf(rec, factsWho.crossref" in facts   # the record, not the file
+    assert "pdf" not in send.lower().replace("neither the pdf nor its text", "") and "SCALE does not collect original papers" in page
 
 
 def test_an_old_table_finders_grid_is_only_a_fallback(folder, monkeypatch):  # noqa: F811

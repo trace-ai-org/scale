@@ -21,6 +21,9 @@ let r = await get("/login?origin=https%3A%2F%2Ftrace-ai-org.github.io&nonce=0011
 const to = new URL(r.headers.get("location"));
 out.login = { status: r.status, host: to.host, scope: to.searchParams.get("scope"), redirect: to.searchParams.get("redirect_uri"), client: to.searchParams.get("client_id") };
 const state = to.searchParams.get("state");
+const who = new URL((await get("/login?origin=https%3A%2F%2Ftrace-ai-org.github.io&nonce=00112233445566778899aabbccddeeff&for=identity")).headers.get("location"));
+out.identity = { scope: who.searchParams.get("scope"), html: await (await get(`/callback?code=good&state=${who.searchParams.get("state")}`)).text() };
+sent.length = 0;
 out.other_origin = (await get("/login?origin=https%3A%2F%2Fevil.example&nonce=00112233445566778899aabbccddeeff")).status;
 out.bad_nonce = (await get("/login?origin=https%3A%2F%2Ftrace-ai-org.github.io&nonce=x")).status;
 r = await get(`/callback?code=good&state=${state}`);
@@ -42,6 +45,8 @@ def test_the_sign_in_hands_the_token_only_to_the_explorers_origin(tmp_path):
     # GitHub's sign-in, asking only public_repo, coming back to this worker
     assert out["login"] == {"status": 302, "host": "github.com", "scope": "public_repo",
                             "redirect": "https://login.example/callback", "client": "cid"}
+    # to send facts the mailbox needs only the login: no right to write anything
+    assert out["identity"]["scope"] == "" and "pull request" not in out["identity"]["html"] and "gho_token" in out["identity"]["html"]
     # only an allowed origin, with a nonce, may start a sign-in; a state it did not make is refused
     assert out["other_origin"] == 403 and out["bad_nonce"] == 403 and out["forged_state"] == 403
     # the code is traded with the app's secret, and the token goes to the explorer's origin only, never cached

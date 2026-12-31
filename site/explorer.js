@@ -9,7 +9,7 @@ import { readBundle, readBundleDocument, streamDocument, documentFits, notAnswer
 import { closedLevels, openness, todayISO, gate as egressGate, approve as egressApprove } from "./egress.js";
 import { addSource, labs, privateGraphIn, readZip } from "./addsource.js";
 import { questionsFor, verifyQuestions } from "./questions.js";
-import { privateCopies } from "./privatecopy.js";
+import { aboutOf, offerToSend } from "./sendfacts.js";
 import { makeFacts, factsView, recordFile } from "./facts.js";
 import { LocalScale, renderMenu as localMenu } from "./localscale.js";
 import { draw as drawChart, specFrom, choices, csvHeader, sha256Hex, digestCheck, splitFacets, targetOf, shown as shownValue } from "./analyze.js";
@@ -750,7 +750,6 @@ async function curateCore(f, job, bound = null, supporting = []) {
     const who = await identifySource(src.text);
     st.go("prepare", who.doi ? `DOI ${who.doi} found on the first pages${who.confirmed ? ", confirmed by Crossref (only the DOI was sent)" : " (not confirmed by Crossref)"}. Preparing SCALE in your browser`
       : `No DOI found on the first pages: the model will read the title page for it. Preparing SCALE in your browser`);
-    if (isPdf) copies?.hold(f, supporting);                    // in this tab's memory only, should the reader agree to a private copy
     const s = await rpc({ op: "curate_start", text: src.text, name: `${stem}.txt`, version: commonsVersion, ...(bound ? { stewardship: bound } : {}),
       ...(who.doi ? { doi: who.doi } : {}), ...(who.crossref ? { crossref: who.crossref } : {}), ...(isPdf ? { pdf_sha256: await fileSha256(f) } : {}), ...(supporting.length ? { supporting } : {}) });
     $("curate-schema").textContent = `Curated under SCALE Catalysis, schema scale-catal v${s.started.schema_version}, in this browser.`;
@@ -805,8 +804,8 @@ async function curateOwnKey() {
   await openOwn({ id: `curated-${c.stem}`, title: c.title, from: "own-key" }, JSON.stringify(c.doc), null, c.doc);
   curateDone({ doc: c.doc, check: c.check, r: c.r, pages: c.pages, secs: c.secs, title: c.title, log: c.st.log });
 }
-// The paper's facts instead of its graph (facts.js): made in this page with the reader's key, kept nowhere, sent to no
-// one but the provider that reads the text. On Anthropic a small model writes and a larger one checks and reads the tables' pictures, whatever model
+// The paper's facts instead of its graph (facts.js): made in this page with the reader's key and kept nowhere. The text
+// goes to the provider that reads it and to no one else; the facts go to the maintainers if the reader sends them (sendfacts.js). On Anthropic a small model writes and a larger one checks and reads the tables' pictures, whatever model
 // the key is set to: the text is read many times over, and the check is what finds a wrong value.
 const FACT_MODELS = { write: "claude-haiku-5-5", look: "claude-sonnet-5-6", check: "claude-sonnet-5-6" };
 async function factCall(provider, q) {
@@ -837,7 +836,8 @@ async function factAsk(provider, q) {
   return text.trim() && !c.message?.refusal && !["length", "content_filter"].includes(c.finish_reason) ? { text, usage }
     : { error: `the model gave no whole answer (${c.finish_reason || "empty"})`, usage, ...(c.finish_reason === "length" ? { partial: text } : {}) };
 }
-let factsRun = null, factsBusy = false;                   // the run under way or stopped short, so that it can go on
+const MAILBOX = (window.SCALE_MAILBOX_URL || "").replace(/\/$/, "");
+let factsRun = null, factsWho = {}, factsBusy = false;                   // the run under way or stopped short, so that it can go on
 function syncFacts() {
   $("facts-start").disabled = factsBusy || !$("facts-pdf").files[0] || !$("facts-attest").checked || !ownKey;
   $("facts-pdf").disabled = factsBusy;
@@ -856,12 +856,13 @@ async function startFacts(again = false) {
     if (!again) {
       factsRun = null;
       say(`Reading ${f.name}`, true);
-      const who = await identifySource((await pdfText(f)).text);
+      const who = factsWho = await identifySource((await pdfText(f)).text);
       factsRun = makeFacts({ file: f, name: f.name, doi: who.doi, crossref: who.crossref, version: commonsVersion, call: (q) => factCall(provider, q), say });
     }
     const rec = await factsRun.go();
     factsRun = null;
     factsView(job, rec, { esc, save: () => download(recordFile(rec, f.name), new Blob([JSON.stringify(rec, null, 1)], { type: "application/json" })) });
+    if (GH_LOGIN && rec.facts.length) offerToSend(job, rec, aboutOf(rec, factsWho.crossref, commonsVersion), { esc, url: MAILBOX, signIn: () => githubSignIn(true) });
   } catch (e) {
     const on = factsRun?.begun();
     job.innerHTML = `<div class="gx-err">${esc(e.message || String(e))}</div>${on ? `<p class="gx-subtle">The answers so far are kept in this tab.</p>
@@ -1046,10 +1047,10 @@ async function contributeOnGitHub() {
 const GH_API = "https://api.github.com";
 const GH_LOGIN = (window.SCALE_GITHUB_LOGIN || "").replace(/\/$/, "");
 let ghToken = "";                                // this contribution's token, forgotten when it ends
-function githubSignIn() {                        // called in the click itself, so that no blocker stops the window
+function githubSignIn(identity = false) {        // identity: only who the reader is, no right to write; called in the click itself, so that no blocker stops the window
   return new Promise((resolve, reject) => {
     const nonce = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
-    const w = window.open(`${GH_LOGIN}/login?origin=${encodeURIComponent(location.origin)}&nonce=${nonce}`, "scale-github", "width=640,height=760");
+    const w = window.open(`${GH_LOGIN}/login?origin=${encodeURIComponent(location.origin)}&nonce=${nonce}${identity ? "&for=identity" : ""}`, "scale-github", "width=640,height=760");
     if (!w) { reject(new Error("your browser blocked the GitHub sign-in window: allow pop-ups for this page")); return; }
     const from = new URL(GH_LOGIN).origin;
     const end = (fn, v) => { window.removeEventListener("message", on); clearInterval(watch); fn(v); };
@@ -1160,12 +1161,9 @@ async function contributeWithToken(B, win = null) {
       "", "The commons intake folds it into catal-commons and opens the fold pull request crediting the contributor, for a person to review."].join("\n");
     const compare = `https://github.com/${REPO}/compare/main...${encodeURIComponent(me.login)}:${encodeURIComponent(branch)}?expand=1`
       + `&title=${encodeURIComponent(prTitle)}&body=${encodeURIComponent(prBody)}`;
-    const signed = ghToken;                        // the private copies the reader agreed to go with it, then it is forgotten
     ghToken = "";
     if (win && !win.closed) win.location = compare; else window.open(compare, "_blank");
-    const next = "On GitHub: review your pull request, then Create pull request.";
-    status(next);
-    copies?.send(signed).then((said) => { if (said) status(next + said); });
+    status("On GitHub: review your pull request, then Create pull request.");
     contribBusy = false; renderGraphs();
     watchForPullRequest(`${me.login}:${branch}`, compare, lab, B.entry);
   } catch (e) {
@@ -1197,21 +1195,6 @@ async function contributeSignedIn(B) {
   let win;
   try { ({ token: ghToken, win } = await signIn); } catch (e) { contribBusy = false; renderGraphs(); status(`Contributing stopped: ${e.message}.`); return; }
   await contributeWithToken(B, win);
-}
-// With a mailbox (site/config.js), Contribute first asks whether the maintainers may keep a private copy of the paper
-const MAILBOX = (window.SCALE_MAILBOX_URL || "").replace(/\/$/, "");
-const copies = MAILBOX ? privateCopies({ $, esc, url: MAILBOX, pdfText, sha256: fileSha256 }) : null;
-let nothingToAsk = "";                           // the graph with no paper to ask about: the next click goes on
-async function contributeAsking(B) {
-  if (!copies || nothingToAsk === B.entry.id) return contributeSignedIn(B);
-  contribBusy = true; renderGraphs(); status("Contributing to catal-commons: reading the source's licence at Crossref (only its DOI is sent)…");
-  let asked = false;
-  try { asked = await copies.ask(B.doc, await licenceRecords(B.doc), B.doc.graph?.schema_version || "", () => contributeSignedIn(B)); } catch { /* the question is optional */ }
-  contribBusy = false; renderGraphs(); status(ready());
-  if (asked) return;
-  if (navigator.userActivation?.isActive !== false) return contributeSignedIn(B);
-  nothingToAsk = B.entry.id;                       // the click is too long ago to open the sign-in window
-  status("Ready: press Contribute once more to sign in with GitHub.");
 }
 let unrecognizedOk = "";                         // the graph whose unrecognizable sources the reader chose to contribute anyway
 // A private graph opened from a file: its public copy is the same document with its header's access public. A record
@@ -1256,9 +1239,9 @@ async function contribute(only = null) {
   }
   if (labOf(B.entry)) {                           // a private graph: always signed in with GitHub, one file per source
     if (!GH_LOGIN) { status("Not contributed: this page has no GitHub sign-in configured (site/config.js)."); return; }
-    return contributeAsking(B);
+    return contributeSignedIn(B);
   }
-  if (!SERVICE || !madeHere(B.entry) && !B.receipt) return GH_LOGIN ? contributeAsking(B) : contributeOnGitHub();
+  if (!SERVICE || !madeHere(B.entry) && !B.receipt) return GH_LOGIN ? contributeSignedIn(B) : contributeOnGitHub();
   if (!token) { store.set(CONTRIB_PENDING, B.entry.id); signIn("contribute"); return; }
   contribBusy = true; renderGraphs();
   status("Contributing to catal-commons…");
