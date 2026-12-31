@@ -493,6 +493,18 @@ def each(line: str, named: bool = False) -> list[str]:
     return out
 
 
+def valued(v: str) -> tuple[str, list[str]]:
+    """Named values written as JSON: (those that are values, the entries that are bare words or numbers)."""
+    try:
+        got = json.loads(v)
+    except ValueError:
+        return v, []
+    if not isinstance(got, dict):
+        return "", [v]
+    fine = {k: x for k, x in got.items() if isinstance(x, dict) and {"value", "lower", "upper"} & set(x)}
+    return json.dumps(fine, ensure_ascii=False) if fine else "", [f"{k}: {x}" for k, x in got.items() if k not in fine]
+
+
 class Short(Run):
     """The records and the assignment of a fact record's facts (module docstring)."""
 
@@ -987,7 +999,10 @@ class Short(Run):
         for s in text.splitlines():
             m = re.match(r"^[a-z]+/([^\s{}]+) (\w+) @[^|]*\|", s)
             how = re.search(r'\btechnique=(?:"([^"]+)"|([^;"]+))', s)
-            if m and m.group(2) in RUNS and how and not re.search(r"\bname=", s):
+            called = re.search(r'\bname=("[^"]+")', s)
+            if m and m.group(2) == "Characterization" and not how:           # required: what its name calls it
+                s += f"; technique={called.group(1) if called else chr(34) + 'not stated' + chr(34)}"
+            if m and m.group(2) in RUNS and how and not called:
                 of = max((k for k in named if m.group(1).endswith("-" + k)), key=len, default=None)
                 s += f'; name="{(how.group(1) or how.group(2)).strip()}{", " + named[of] if of else ""}"'
             out.append(s)
@@ -1089,11 +1104,41 @@ class Short(Run):
                 if "other" not in allowed:
                     continue
                 part = f"{k.strip()}=other"
-            if eq and (declared.get(k.strip()) or {}).get("type") in ("map", "object") and not v.strip().startswith("{"):
+            of = declared.get(k.strip()) or {}
+            if eq and of.get("type") in ("map", "object") and not v.strip().startswith("{"):
                 self.dropped.append(f"{head.split()[0]} {part.strip()}"[:160])    # words where named values go
                 continue
+            if eq and of.get("type") == "map" and (of.get("items") or {}).get("type") == "value":
+                fine, words = valued(v.strip())
+                self.dropped += [f"{head.split()[0]} {k.strip()}.{x}"[:160] for x in words]
+                if not fine:
+                    continue
+                part = f"{k.strip()}={fine}" if words else part
+            if eq and of.get("type") == "list":
+                part = f"{k.strip()}={self.choices(head, k.strip(), v.strip(), (of.get('items') or {}).get('values'))}"
+                if part.endswith("=[]"):
+                    continue
             keep.append(part.strip())
         return head + (" | " + "; ".join(x for x in keep if x) if bar else "")
+
+    def choices(self, head: str, k: str, v: str, allowed: list | dict | None) -> str:
+        """A list as the lines write one, ``[a, b]``, also when it came as ``list(a, b)``; where the schema names the words
+        a list may hold, words parted by commas are its items and one it does not allow is ``other``, or listed as left out."""
+        m = re.fullmatch(r"list\((.*)\)", v, re.S)
+        v = f"[{m.group(1)}]" if m else v
+        if not allowed:
+            return v
+        got = []
+        for x in re.split(r"[,|]", v.strip('[]"')):
+            x = x.strip(" \"'")
+            if x and x not in allowed:
+                if "other" not in allowed:
+                    self.dropped.append(f"{head.split()[0]} {k}={x}"[:160])
+                    continue
+                x = "other"
+            if x and x not in got:
+                got.append(x)
+        return f"[{', '.join(got)}]"
 
     def known_id(self, sid: str) -> bool:
         try:

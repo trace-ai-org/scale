@@ -1141,3 +1141,31 @@ def test_every_item_of_a_link_is_linked_or_listed(short, line, n, listed, stretc
     links = [x for x in got.splitlines() if x.startswith("L ")]
     assert len(links) == n and all(x.endswith(" @1.2") and not x.startswith("L USES_CATALYST test/z sample/cu @") for x in links)
     assert bool(short.dropped) is listed
+
+
+@pytest.mark.parametrize("said, kept, left", [
+    ("prep/x Preparation @1.1 | preparation_methods=list(coating)", "preparation_methods=[coating]", 0),
+    ("prep/x Preparation @1.1 | preparation_methods=coating", "preparation_methods=[coating]", 0),
+    ('prep/x Preparation @1.1 | preparation_methods="spray_drying,coating"', "preparation_methods=[spray_drying, coating]", 0),
+    ('prep/x Preparation @1.1 | preparation_methods=["coating", "coating"]', "preparation_methods=[coating]", 0),
+    ("test/x CatalyticTest @1.1 | driving_forces=list(electro)", "driving_forces=[electro]", 0),
+    ("test/x CatalyticTest @1.1 | driving_forces=[magic]", "driving_forces=[other]", 0),
+    ('sp/x ChemicalSpecies @1.1 | name="CO"; properties={"role": "intermediate"}', 'name="CO"', 1),
+    ('feed/x Feed @1.1 | name="CO2"; ratios={"CO2": "1"}', 'name="CO2"', 1),
+])
+def test_a_list_or_named_values_are_written_as_the_schema_takes_them(short, said, kept, left):
+    """A list keeps its allowed words however it was written; words where values go are left out, and listed."""
+    assert short.enums(said) == f"{said.split(' | ')[0]} | {kept}"
+    assert len(short.dropped) == left
+
+
+def test_named_values_that_are_values_stay(short):
+    said = 'sp/x ChemicalSpecies @1.1 | properties={"a": {"value": 1, "unit": "K"}, "role": "adsorbed"}'
+    assert short.enums(said).endswith('properties={"a": {"value": 1, "unit": "K"}}')
+    assert short.dropped == ["sp/x properties.role: adsorbed"]
+
+
+def test_a_characterization_without_a_technique_takes_it_from_its_name():
+    got = factgraph.Short.name_runs('char/x Characterization @1.1 | name="water ATR-SEIRAS"\nchar/y Characterization @1.1 | observation_mode=in_situ')
+    assert got.splitlines() == ['char/x Characterization @1.1 | name="water ATR-SEIRAS"; technique="water ATR-SEIRAS"',
+                                'char/y Characterization @1.1 | observation_mode=in_situ; technique="not stated"']
