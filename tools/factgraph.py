@@ -442,18 +442,22 @@ def series_named(text: str) -> list[str]:
     return list(dict.fromkeys(out))
 
 
-CITED = r"@\s*[\w.:-]+(?:\s*[,;]\s*@?[\w.:-]+|\s+@?S?\d+\.\d+(?!\w))*[,;]?"      # "@1.2", "@1.2, 1.3", "@1.2 1.3"
+CITED = r"@\s*[\w.:-]+(?:\s*[,;]\s*@?[\w.:-]+(?![\w.:/-])|\s+@?S?\d+\.\d+(?!\w))*[,;]?"      # "@1.2", "@1.2, 1.3", "@1.2 1.3"
+
+ITEM = r"[a-z0-9{][\w{},.-]*$"           # what may follow an id and a comma: "cu-2", not the name "CO"
 
 
 def refs(text: str) -> list[str]:
-    """The record ids of a line, each whole with its braces and without the comma or stop after it; "sample/a,b" is two."""
+    """The record ids of a line, each whole with its braces and without the marks around it; "sample/a,b" is two."""
+    text = re.sub(r"\s+(?:and|&)\s+(?=[a-z][\w.]*[\d{-])", ", ", text)
+    text = re.sub(r"->|[\[\]()<>\"'`=]|[:+](?=[\w.-]+/)", " ", text)      # "supports=[test/a]"
     out, kind = [], ""
     for sep, x in re.findall(r"([\s,;]*)((?:\{[^{}]*\}|[^\s,;])+)", text):
-        x = x.strip("`*\"'()").rstrip(".:")
+        x = x.strip("*").rstrip(".:")
         if re.match(r"[\w.-]+/\S", x):
             kind = x.split("/")[0]
             out.append(x)
-        elif "," in sep and kind and re.match(r"[\w{]", x):
+        elif "," in sep and kind and re.match(ITEM, x) and x not in CLAIM_KINDS and x not in ("and", "or"):
             out.append(f"{kind}/{x}")
         else:
             kind = ""
@@ -657,15 +661,16 @@ class Short(Run):
         apart = lambda x: " " in renamed(x)      # its ids are of two kinds now  # noqa: E731
         out, under, whose = [], False, ""
         for raw in rows:
-            link = re.match(rf"^(?:([<>])|L\b)\s*([A-Z_]+)\s+(.*?)\s*({CITED})?$", raw)
-            ids = refs(link.group(3)) if link and not any(x in named for x in link.group(3).split()) else []
+            link = re.match(r"^(?:([<>])|L\b)\s*([A-Z_]+)\s+([^|]*)", raw)
+            said = re.sub(CITED, " ", link.group(3)) if link else ""
+            ids = refs(said) if not any(x in named for x in re.split(r"[\s,;]+", said)) else []
             if ids and (whose or not link.group(1)):
-                mark, cited = link.group(1), link.group(4) or ""
+                mark, cited = link.group(1), " ".join(re.findall(CITED, link.group(3)))
                 own = {i for i, _ in expand(whose)} if whose else set()
                 if mark and not (len(ids) > 1 and {i for i, _ in expand(ids[0])} <= own):
                     ids = [whose, *ids]
                 elif mark:                               # the line names its own record
-                    mark = ">"
+                    mark = ""
                 if any(apart(x) for x in ids):           # no one line can say it: a line per link
                     out += [f"L {link.group(2)} {' '.join(new.get(i, i) for i in ((b, a) if mark == '<' else (a, b)))} {cited}".strip()
                             for two in ids[1:] for a, b in self.paired(ids[0], two)]
@@ -892,6 +897,8 @@ class Short(Run):
             s = raw.strip().strip("`").strip()
             s = re.sub(r"^(?:[-*]|\d+[.)])\s+", "", s)
             s = re.sub(r"^\*\*([^*]+)\*\*", r"\1", s)
+            head, bar, rest = s.partition("|")           # "sample/cu-1/foil": an id has one slash, everywhere
+            s = re.sub(r"(?<![^\s,;])([a-z][a-z_-]*/)((?:\{[^{}]*\}|[^\s,;@{}])+)", lambda m: m.group(1) + m.group(2).replace("/", "-"), head) + bar + rest
             m = re.match(r"^([\w.-]+/[\w.{},-]+)\s+([A-Z][A-Z_]+)\s+([\w.-]+/\S+.*)$", s)
             if m and m.group(2) in edges and m.group(2) not in labels:              # a link written as a sentence
                 s = f"L {m.group(2)} {m.group(1)} {m.group(3)}"
@@ -924,7 +931,7 @@ class Short(Run):
             if m and m.group(3) in edges:
                 names, kind = [], ""
                 for x in re.split(r"\s*,\s*(?![^{}]*\})|\s+(?=\S+/)", m.group(4)):
-                    kind = x.split("/")[0] if re.match(r"[\w.-]+/\S", x) else kind if x not in ids and slug(x) not in ids and re.fullmatch(r"[\w{},.-]+", x) else ""
+                    kind = x.split("/")[0] if re.match(r"[\w.-]+/\S", x) else kind if x not in ids and slug(x) not in ids and re.match(ITEM, x) else ""
                     names.append(ids.get(x) or ids.get(slug(x)) or (f"{kind}/{x}" if kind and "/" not in x else x))
                 target = " ".join(names)
                 at = f" {m.group(5)}" if m.group(5) else ""
@@ -983,6 +990,7 @@ class Short(Run):
         def cite(line: str) -> str:
             head, bar, rest = line.partition("|")
             ids = [x for x in re.findall(r"(?<![\w.])S?\d+\.\d+(?!\w|\.\d)", " ".join(re.findall(CITED, head))) if self.known_id(x)]
+            ids = list(dict.fromkeys(ids))
             if not ids:                                  # the fact that shares most words with the line
                 own = set(re.findall(r"[a-z0-9]{2,}", (cur + " " + line).lower()))
                 ids = [max(words, key=lambda s: len(words[s] & own) / (4 + len(words[s])))] if words else []
@@ -1013,7 +1021,7 @@ class Short(Run):
                     self.dropped.append(f"{s} (no link the schema has)"[:160])
                 continue
             at = re.search(CITED, s)
-            named = refs(s.split("@")[0])
+            named = refs(re.sub(CITED, " ", s.partition("|")[0]))
             own = {x.lower() for x, _ in expand(cur)} if cur else set()
             if named and (s[0] == "L" or len(named) > 1 and own and {x.lower() for x, _ in expand(named[0])} <= own):
                 one, others, turned = named[0], named[1:], False                  # the line names its own record

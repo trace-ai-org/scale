@@ -1079,3 +1079,48 @@ def test_a_heading_that_is_no_id_stops_nothing(short, line):
 def test_a_list_that_gives_its_kind_once_is_all_linked(short, line):
     assert linked_lines(short.mend(short.tidy(TWO + "\n" + line))) == ["L USES_CATALYST test/cu-1 sample/cu-1", "L USES_CATALYST test/cu-1 sample/cu-2"]
     assert linked_lines(short.mend(short.next_stretch(TWO, line))) == ["L USES_CATALYST test/cu-1 sample/cu-1", "L USES_CATALYST test/cu-1 sample/cu-2"]
+
+
+def test_an_id_with_two_slashes_is_one_id_in_records_links_and_claims(short):
+    claim = next(sid for sid, f in short.ids.items() if f["type"] == "claim")
+    text = ('sample/cu-{1..2}/foil CatalystSample @1.1 | name="Cu-{1}/foil"\ntest/cpe/cu-{1..2} CatalyticTest @1.1 | name="run {1}"; test_kind=activity\n'
+            f'> USES_CATALYST sample/cu-{{1..2}}/foil @1.1\nCLAIM {claim} finding test/cpe/cu-1')
+    got = short.mend(short.claims(short.tidy(text)))
+    assert linked_lines(got) == ["L USES_CATALYST test/cpe-cu-1 sample/cu-1-foil", "L USES_CATALYST test/cpe-cu-2 sample/cu-2-foil",
+                                 "L SUPPORTS test/cpe-cu-1 claim/c1"]
+    assert 'name="Cu-1/foil"' in got.replace("{1}", "1")
+
+
+@pytest.mark.parametrize("lines", ["> USES_CATALYST test/cu-1 sample/cu-1 @1.1\n> USES_CATALYST test/cu-2 sample/cu-2 @1.1",
+                                   "< USES_CATALYST test/cu-1 sample/cu-1 @1.1\n< USES_CATALYST test/cu-2 sample/cu-2 @1.1"])
+def test_a_link_that_names_one_record_of_its_heading_is_of_that_one(short, lines):
+    got = short.mend(short.next_stretch(TWO, "USE test/{cu-1,cu-2}\n" + lines))
+    assert linked_lines(got) == ["L USES_CATALYST test/cu-1 sample/cu-1", "L USES_CATALYST test/cu-2 sample/cu-2"]
+
+
+def test_a_name_after_a_comma_keeps_its_own_kind(short):
+    have = TWO + '\nspecies/co ChemicalSpecies @1.1 | name="CO"\nsample/co CatalystSample @1.1 | name="cobalt foil"'
+    said = 'probe/p Characterization @1.1 | name="TPD"\n> EXAMINES species/co, CO @1.1\n> CHARACTERIZES sample/cu-1, CO @1.1'
+    assert "L CHARACTERIZES probe/p sample/co" not in linked_lines(short.mend(short.next_stretch(have, said)))
+
+
+@pytest.mark.parametrize("text, ids", [
+    ("supports=test/cu-1,test/cu-2", ["test/cu-1", "test/cu-2"]), ("supported by:test/cu-1", ["test/cu-1"]), ("[test/cu-1, test/cu-2]", ["test/cu-1", "test/cu-2"]),
+    ("<test/cu-1>", ["test/cu-1"]), ("test/cu-1->sample/cu-1", ["test/cu-1", "sample/cu-1"]), ("test/cu-1+test/cu-2", ["test/cu-1", "test/cu-2"]),
+    ("test/cu-1 and cu-2", ["test/cu-1", "test/cu-2"]), ("test/cu-1, finding", ["test/cu-1"]), ("test/a, and test/b", ["test/a", "test/b"]),
+    ("species/ag+ species/co2-, species/{h2,co}.", ["species/ag+", "species/co2-", "species/{h2,co}"]), ("sample/a CO", ["sample/a"])])
+def test_the_ids_of_a_line_are_read_without_the_marks_around_them(text, ids):
+    assert factgraph.refs(text) == ids
+
+
+@pytest.mark.parametrize("tail", ["@1.2 (Fig. 2)", "@1.2, Fig. 2", '@1.2 | note="x"', "@1.2.", "(@1.2)"])
+@pytest.mark.parametrize("stretch", [True, False])
+def test_a_citation_with_words_after_it_stays(short, tail, stretch):
+    line = f"L USES_CATALYST test/cu-1 sample/cu-1 {tail}"
+    got = short.mend(short.next_stretch(TWO, line) if stretch else TWO + "\n" + line)
+    assert got.splitlines()[-1] == "L USES_CATALYST test/cu-1 sample/cu-1 @1.2"
+
+
+def test_each_target_may_have_its_own_citation(short):
+    got = short.mend(short.next_stretch(TWO, "USE test/cu-1\n> USES_CATALYST sample/cu-1 @1.2, sample/cu-2 @1.2"))
+    assert got.splitlines()[-2:] == ["L USES_CATALYST test/cu-1 sample/cu-1 @1.2", "L USES_CATALYST test/cu-1 sample/cu-2 @1.2"]
