@@ -225,6 +225,35 @@ def _page_texts(folder: Path, slug: str) -> dict[str, str]:
     return {parts[i].strip(): match_text(parts[i + 1]) for i in range(1, len(parts) - 1, 2)}
 
 
+def caption_text(folder: Path, fig: dict, most: int = 1800) -> str:
+    """The whole caption of a figure, from its page's text: the map keeps the title sentence only, and which panel shows what
+    comes after it. Up to the next caption, the end of the page or ``most`` characters, so words of the page can follow; for
+    a model to read, never to store. The title where the page's text does not have it."""
+    title = fig.get("caption") or ""
+    if not title.split():
+        return title
+
+    def begin(caption: str) -> str:
+        return r"\s+".join(map(re.escape, caption.split()[:7])) + r"(?!\w)"
+    m = load(folder) or {}
+    others = [begin(x["caption"]) for x in (m.get("figures") or []) + (m.get("tables") or []) if x.get("caption") and x["caption"] != title]
+    label_ = r"(?:(?:Supplementary|Supp\.|Extended\s+Data)\s+)?(?:Fig(?:ure)?|FIG(?:URE)?|Table|TABLE|Scheme|SCHEME)\.?\s*S?(?:\d+|[IVXL]+)"
+    stops = re.compile("|".join([rf"(?<!\bin)(?<!\bsee)(?<!\bof)(?<!\bfrom)(?<!\band)(?<!\bwith)(?<!\bas)(?<!\bto)(?<!\bby)(?<!\bthan)(?<![(,])\n\s*{label_}(?:\s*[|.:\n]|\s+[A-Z])", *(rf"\n\s*{x}" for x in others)]))
+    for f in sorted((Path(folder) / layout.SOURCE_TEXTS).glob("*.txt")):
+        parts = PAGE_HEAD.split(f.read_text(encoding="utf-8", errors="ignore"))
+        for label, text in zip(parts[1::2], parts[2::2]):
+            if label.strip() != str(fig.get("caption_page") or fig.get("page")):
+                continue
+            m = re.search(rf"(?m)^[ \t]*{begin(title)}", text) or (re.search(begin(title), text) if len(title.split()) > 3 else None)
+            if m:
+                rest = text[m.end():m.end() + most]
+                stop = stops.search(rest)
+                got = m.group() + (rest[:stop.start()] if stop else rest)
+                got = re.sub(r"(\S+)-\n(?=[a-z])", lambda w: w[1] + ("-" if re.search(r"[A-Z\d]|^(?:as|non|pre|post|co|self|well|high|low)$", w[1]) else ""), got)
+                return " ".join(got.split())
+    return title
+
+
 def _quotable(text: str, page_text: str | None) -> bool | None:
     return None if page_text is None else bool(text) and match_text(text) in page_text
 

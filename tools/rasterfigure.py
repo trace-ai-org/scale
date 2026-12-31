@@ -57,7 +57,8 @@ NUMBER = re.compile(r"^[-−+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?$")
 
 PROMPT = """Read the plotted values of figure panel `{job}` from the image.
 
-Caption: {caption}
+Caption, as the page prints it (words of the page can follow it; take names from it, never a value):
+{caption}
 
 Answer in lines of these forms only. For each plot in the image:
 
@@ -96,7 +97,7 @@ Someone with weaker eyes has read this part already; the reading is below. Proof
 
 1. Every series that is wrong: read as the wrong colour, symbol or legend entry, on the wrong axis, or with values off by more than about 2 % of the axis where you look closely. Test each one at its start, its end, its highest and lowest point, and in between where it is steep. Write the whole series again, right, under its own panel and its own number (`panel b`, then `series s2 ...`, then `s2: x y; x y`), a curve with as many points as its shape needs (more where it is steep or peaked).
 2. Every plotted series, path, reference pattern, inset or second plot that the reading lacks, numbered on from {n}, with its `panel` and `axes` lines.
-3. Then, in the bar form described above, what else the image shows that the reading has wrong or does not say.
+3. Then, in the bar form described above, what else the image shows that the reading does not say; and each note of the reading ([n1], [n2], ...) that the image contradicts, written again in full as it should be, with everything in it that is right, after its number: `[n2] b | O | ...`. Write what is so, never about the reading ("replaces", "not 5 as stated"): only the last form is kept.
 
 4. One line `unsettled "<what, and why>"` for each part of a plot whose values even the enlarged image does not give: curves that lie on each other, marks too small or too many to tell apart. Not for what you read or corrected.
 
@@ -147,7 +148,7 @@ def jobs(folder: Path, readings: dict[str, dict]) -> list[dict]:
                 whole = page.get_pixmap(clip=clip, dpi=DPI)
                 whole.save(png)
                 pieces, places = _pieces(fitz, page, whole, clip, fitz.Rect(x0 * W, y0 * H, x1 * W, y1 * H), d / name)
-                (d / f"{name}.md").write_text(PROMPT.format(job=name, caption=r.get("caption") or ""), encoding="utf-8")
+                (d / f"{name}.md").write_text(PROMPT.format(job=name, caption=docmap.caption_text(folder, drawn.get(key) or r)), encoding="utf-8")
                 out.append({"job": name, "figure": key, "panel": p["panel"], "page": r.get("page"),
                             "pdf_page": r["pdf_page"], "region": p["region"], "png": str(png), "why": p["refused"],
                             **({"pieces": pieces, "places": places} if pieces else {}), **({"whole": True} if whole_figure else {})})
