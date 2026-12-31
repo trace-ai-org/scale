@@ -813,10 +813,18 @@ def test_records_too_long_for_one_answer_are_written_in_stretches(short, monkeyp
     ("test/t1:\n> USES_CATALYST sample/b @1.1", "L USES_CATALYST test/t1 sample/b @1.1"),
     ("USE sample/b\n< USES_CATALYST test/t1 @1.1", "L USES_CATALYST test/t1 sample/b @1.1"),
     ("test/t1 CatalyticTest @1.1 | name=\"test of Cu a\"\n> USES_CATALYST sample/b @1.1", "L USES_CATALYST test/t1 sample/b @1.1"),
+    ("**test/t1**\n> USES_CATALYST sample/b @1.1", "L USES_CATALYST test/t1 sample/b @1.1"),
+    ("test/t1 USES_CATALYST sample/b @1.1", "L USES_CATALYST test/t1 sample/b @1.1"),
+    ("test/t1 USES_CATALYST sample/b", "L USES_CATALYST test/t1 sample/b @"),
+    ("USE test/t1\n> USES_CATALYST Cu b @1.1".replace("Cu b", "sample/b"), "L USES_CATALYST test/t1 sample/b @1.1"),
+    ("USE test/t1\nUSE test/nobody\n> USES_CATALYST sample/b @1.1", None),
+    ("USE test/t1\n> USES_CATALYST sample/b,sample/nobody @1.1", "L USES_CATALYST test/t1 sample/b @1.1"),
+    ("L USES_CATALYST test/t1 sample/nobody @1.1", None),
     ("> USES_CATALYST sample/b @1.1", None)])
 def test_a_later_stretch_links_the_record_it_names(short, said, line):
     got = short.mend(short.next_stretch(FIRST, said)).splitlines()
-    assert [x for x in got if "sample/b" in x and x.startswith("L ")] == ([line] if line else [])
+    links = [x for x in got if "sample/b" in x and x.startswith("L ")]
+    assert len(links) == bool(line) and all(x.startswith(line) for x in links)
     assert bool(short.dropped) is (line is None)         # a link of nobody is listed, not given to the record before
 
 
@@ -834,6 +842,40 @@ def test_another_thing_under_a_taken_id_gets_its_own(short):
     assert "duration_class" in again and "name=" not in again and "test_kind" not in again      # what it adds, not what it repeats
     same = short.next_stretch(FIRST, 'test/t1 CatalyticTest @1.1 | name="the test of Cu a"')
     assert "test/t1-2" not in same
+
+
+def test_ids_in_braces_are_told_from_the_taken_ones_too(short):
+    said = """sample/{a,c} CatalystSample @1.1 | name="Ni {a,c}"; sample_kind=powder
+test/{run-a,run-c} CatalyticTest @1.1 | name="run of {a,c}"
+> USES_CATALYST sample/{a,c} @1.1
+USE test/{t1,t2}
+> USES_CATALYST sample/c @1.1"""
+    text = short.next_stretch(FIRST, said)
+    have = short.listed(text)
+    assert have["sample/a"][1]["name"] == "Cu a" and have["sample/a-2"][1]["name"] == "Ni a" and have["sample/c"][1]["name"] == "Ni c"
+    got = {tuple(x.split()[2:4]) for x in short.mend(text).splitlines() if x.startswith("L ")}
+    assert got == {("test/t1", "sample/a"), ("test/run-a", "sample/a-2"), ("test/run-c", "sample/c"), ("test/t1", "sample/c"), ("test/t2", "sample/c")}
+    text = short.next_stretch(FIRST, 'sample/{b,d} CatalystSample @1.1 | name="Cu {b,d}"\n< USES_CATALYST test/t1 @1.1')
+    assert short.listed(text)["sample/d"][1]["name"] == "Cu d" and "sample/b-2" not in text
+    got = {tuple(x.split()[2:4]) for x in short.mend(text).splitlines() if x.startswith("L ")}
+    assert got == {("test/t1", "sample/a"), ("test/t1", "sample/b"), ("test/t1", "sample/d")}
+
+
+def test_a_name_a_later_stretch_uses_is_the_listed_record_and_two_new_species_stay_two(short):
+    text = short.next_stretch(FIRST, 'CO ChemicalSpecies @1.2 | name="CO"; formula="CO"')
+    more = short.next_stretch(text, 'Co ChemicalSpecies @1.2 | name="Co"; formula="Co"\nCO ChemicalSpecies @1.2 | name="CO"; formula="CO"\nUSE test/t2\n> DETECTS CO @1.2')
+    names = [props["name"] for i, (_, props) in short.listed(more).items() if i.startswith("species/")]
+    assert sorted(names) == ["CO", "Co"] and "species/co" in short.listed(more)
+    third = short.next_stretch(more, 'Co ChemicalSpecies @1.2 | name="Co"; formula="Co"')
+    assert sorted(i for i in short.listed(third) if i.startswith("species/")) == sorted(i for i in short.listed(more) if i.startswith("species/"))
+
+
+@pytest.mark.parametrize("line, kept", [("CLAIM [{}] mechanism test/t1", 1), ("CLAIM fact {} mechanism test/t1", 1), ("CLAIM **{}** mechanism", 1),
+                                        ("CLAIM Grain boundaries set the activity, from the rates of Cu-1", 1), ("CLAIM 77.7 finding", 0), ("CLAIM nothing", 0)])
+def test_a_claim_line_is_a_claim_or_is_listed(short, line, kept):
+    claim = next(sid for sid, f in short.ids.items() if f["type"] == "claim")
+    got = short.claims(line.format(claim))
+    assert got.count(" Claim @") == kept and len(short.dropped) == 1 - kept
 
 
 def test_a_table_in_two_stretches_keeps_its_name_and_columns(short, monkeypatch):

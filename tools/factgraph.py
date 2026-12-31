@@ -32,6 +32,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 from . import curate, factrecord
@@ -439,6 +440,24 @@ def series_named(text: str) -> list[str]:
     return list(dict.fromkeys(out))
 
 
+def each(line: str, named: bool = False) -> list[str]:
+    """A record line for several records as a line for each, an item of their names' braces for each too; with ``named`` only
+    where the names are in braces."""
+    head, bar, rest = line.partition("|")
+    ids = expand(head.split()[0])
+    group = re.compile(r"\{([^{}:\"]*,[^{}:\"]*)\}")
+    if len(ids) < 2 or named and ("{1}" in rest or not any(m.group(1).count(",") + 1 == len(ids) for m in group.finditer(rest))):
+        return [line]
+    pick = lambda k: lambda m: m.group(1).split(",")[k].strip() if m.group(1).count(",") + 1 == len(ids) else m.group()  # noqa: E731
+    out = []
+    for k, (rid, parts) in enumerate(ids):
+        own = group.sub(pick(k), rest)
+        for n, x in enumerate(parts, 1):
+            own = own.replace(f"{{{n}}}", x)
+        out.append(" ".join([rid, *head.split()[1:]]) + (f" | {own.strip()}" if bar else ""))
+    return out
+
+
 class Short(Run):
     """The records and the assignment of a fact record's facts (module docstring)."""
 
@@ -574,48 +593,69 @@ class Short(Run):
         return {"/".join(i.rsplit("/", 2)[-2:]): (n["label"], n["props"]) for i, n in b.nodes.items() if n["label"] not in ("Claim", "Variable")}
 
     def next_stretch(self, text: str, said: str) -> str:
-        """The lines ``said`` of one more stretch, fit to stand after ``text``: another record under an id that is taken gets
-        its own id, a record written again keeps what it says first, and a link line without its record above it is written out."""
+        """The lines ``said`` of one more stretch, fit to stand after ``text``: another thing under an id that is taken gets
+        its own id, and a record written again keeps what it says first. A ``USE`` line says whose the links after it are."""
         have = self.listed(text)
-        taken = {k.lower() for k in have}
+        nodes, known = self.b0.spec["nodes"], {k.lower(): k for k in have}
+        named = {str(v): k for k, (_, props) in have.items() for v in (props.get("name"), props.get("formula")) if v}
         rows = [x for x in self.tidy(said).splitlines() if x.strip() and not re.match(r"\W*(?:CLAIM\b|none\W*$)", x)]
-        new: dict[str, str] = {}
+        record = lambda x: next((m for m in [re.match(r"^(\S+/\S+)\s+([A-Z]\w*)\b", x)] if m and m.group(2) in nodes), None)  # noqa: E731
+        taken = set(known) | {i.lower() for x in rows for m in [record(x)] if m for i, _ in expand(m.group(1))}
+        new: dict[str, str] = {}                         # {an id of this stretch: the id it gets}
         for raw in rows:
-            m = re.match(r"^(\S+/[^\s{}]+)\s+([A-Z]\w*)\b", raw)
-            if m and m.group(1) in have and m.group(1) not in new and self.another(have[m.group(1)], m.group(2), raw):
+            m = record(raw)
+            for one in each(raw) if m else []:
+                rid = one.split()[0]
+                same = next((i for i, (label, props) in have.items() if label == m.group(2) in ("ChemicalSpecies", "Material")
+                             and re.search(rf'\bname="{re.escape(str(props.get("name")))}"', one)), None)
+                if same and rid not in new:              # a listed species or material, whatever id it got here
+                    new[rid] = same
+                if rid in new or rid.lower() not in known:
+                    continue
+                new[rid] = known[rid.lower()]
+                if "|" not in one or not self.another(have[new[rid]], m.group(2), one):
+                    continue                             # the record itself, or a heading
                 k = 2
-                while f"{m.group(1)}-{k}".lower() in taken:
+                while f"{rid}-{k}".lower() in taken and not (
+                        f"{rid}-{k}".lower() in known and not self.another(have[known[f"{rid}-{k}".lower()]], m.group(2), one)):
                     k += 1
-                new[m.group(1)] = f"{m.group(1)}-{k}"
-                taken.add(new[m.group(1)].lower())
-        out, cur = [], None                              # cur: the record links are under; None: none in this stretch, "": its own line is above
+                new[rid] = known.get(f"{rid}-{k}".lower(), f"{rid}-{k}")
+                taken.add(new[rid].lower())
+
+        def renamed(m: re.Match) -> str:
+            ids = [i for i, _ in expand(m.group())]
+            if not any(new.get(i, i) != i for i in ids):
+                return m.group()
+            tail = re.fullmatch(r"([^{}]*)\{[^{}]*\}", m.group())       # "sample/{a,c}": the names stay in their braces, in step with others
+            got = [new.get(i, i) for i in ids]
+            return f"{tail.group(1)}{{{','.join(i[len(tail.group(1)):] for i in got)}}}" if tail else " ".join(got)
+        out, under = [], False
         for raw in rows:
             head, bar, rest = raw.partition("|")
-            head = re.sub(r"[\w.-]+/[\w.-]+(?![\w./{-])", lambda m: new.get(m.group(), m.group()), head)
-            m = re.match(r"^(\S+/\S+)\s+([A-Z]\w*)\b", head)
-            use = re.match(r"^(?:USE\s+)?([\w.-]+/[\w.-]+):?\s*(?:@.*)?$", head.strip())
-            link = re.match(r"^([<>])\s*([A-Z_]+)\s+([^@]+?)\s*(@.*)?$", head.strip())
+            head = re.sub(r"[\w.-]+/[\w.{},-]+", renamed, head).strip()
+            line = f"{head} |{rest}" if bar else head
+            m = record(head)
             if m:
-                cur = ""
-                if m.group(1) in have:
-                    first = have[m.group(1)][1]
-                    keep = [x.strip() for x in split_top(rest, ";") if x.strip() and x.partition("=")[0].strip() not in first]
-                    raw = head.strip() + (" | " + "; ".join(keep) if keep else "")
-                else:
-                    raw = head + bar + rest
-            elif use and not bar:
-                cur = use.group(1)
-                continue
-            elif link and cur != "":
-                if cur is None:
-                    self.dropped.append(f"{raw} (no record above it)"[:160])
+                under = True
+                mine = [(i, x) for x in each(line) for i in [x.split()[0]]]
+                if not any(i in have for i, _ in mine):
+                    lines = each(line, named=True)
+                    out += lines + ([f"USE {m.group(1)}"] if len(lines) > 1 else [])
                     continue
-                at = f" {link.group(4)}" if link.group(4) else ""
-                out += [f"L {link.group(2)} " + (f"{cur} {t}" if link.group(1) == ">" else f"{t} {cur}") + at for t in link.group(3).split()]
-                continue
+                for i, x in mine:
+                    front, _, more = x.partition("|")
+                    keep = [y.strip() for y in split_top(more, ";") if y.strip() and not (i in have and y.partition("=")[0].strip() in have[i][1])]
+                    out.append(front.strip() + (" | " + "; ".join(keep) if keep else ""))
+                out.append(f"USE {m.group(1)}")
+            elif re.match(r"^(?:USE\s+)?[\w.-]+/[\w.{},-]+:?\s*(?:@\S+)?$", line):
+                under = True
+                out.append("USE " + re.search(r"[\w.-]+/[\w.{},-]+", line).group())
+            elif line[0] in "<>" and not under:
+                self.dropped.append(f"{raw} (no record above it)"[:160])
             else:
-                raw = head + bar + rest
-            out.append(raw)
+                if line[0] in "<>":                      # a record named by its name
+                    line = " ".join(named.get(x, x) if n > 1 else x for n, x in enumerate(line.split()))
+                out.append(line)
         return "\n".join([text, *out]).strip()
 
     @staticmethod
@@ -624,8 +664,8 @@ class Short(Run):
         formula, a name the same but for its capitals (Co, CO), or, for what has no formula, a name neither of which holds the other."""
         if have[0] != label:
             return True
-        said = {k: m.group(1).strip() for k in ("name", "formula") for m in [re.search(rf'\b{k}="?([^";]+)', line)] if m}
-        was = {k: str(have[1].get(k) or "") for k in ("name", "formula")}
+        said = {k: unicodedata.normalize("NFKC", m.group(1)).strip() for k in ("name", "formula") for m in [re.search(rf'\b{k}="?([^";]+)', line)] if m}
+        was = {k: unicodedata.normalize("NFKC", str(have[1].get(k) or "")) for k in ("name", "formula")}
         if said.get("formula") and was["formula"]:
             return said["formula"] != was["formula"]
         one, two = said.get("name", ""), was["name"]
@@ -662,7 +702,8 @@ class Short(Run):
         if claims:
             try:
                 said = self.tidy(self.ask("claims", CLAIMS, context=f"# The records\n\n{told()}\n\n# The claims\n\n{claims}"))
-                own = [m.group(1) for x in said.splitlines() for m in [re.match(r"\W*(?:CLAIM\b\s*)?(@?S?\d+\.\d+\b.*)$", x)] if m]
+                own = [m.group(1) for x in said.splitlines() for m in [re.match(r"\W*(?:CLAIM\b\s*(.*)|(?=@?S?\d+\.\d+\b))", x)] if m
+                       for m in [re.match(r"\W*(?:CLAIM\b\s*)?(.*)$", x)]]
                 text += "".join(f"\nCLAIM {x}" for x in own)
                 if not own:
                     self.failures["claims"] = "claims: the answer names no claim"
@@ -723,18 +764,21 @@ class Short(Run):
             if not re.match(r"^\s*CLAIM\b", raw):
                 out.append(raw)
                 continue
-            m = re.match(r"^\s*CLAIM\s+@?\s*(S?\d+\.\d+)\S*\s*(.*)$", raw)
+            m = re.match(r"^\s*CLAIM\b\W*(?:facts?\W+)?(S?\d+\.\d+)\S*\s*(.*)$", raw)
             if not m:                                    # the claim in words: the claim fact that says it
                 own = set(re.findall(r"[a-z0-9]{3,}", raw.lower()))
                 near = {sid: len(own & set(re.findall(r"[a-z0-9]{3,}", f"{f['subject']} {f['statement']} {f['context']}".lower())))
                         for sid, f in self.ids.items() if f["type"] in ("claim", "result", "observation")}
                 sid = max(near, key=near.get, default=None)
                 if sid is None or near[sid] < 4:
+                    self.dropped.append(f"{raw.strip()} (no fact says it)"[:160])
                     continue
                 m = re.match(r"^()(.*)$", f"{raw.strip()} ")
             else:
                 sid = m.group(1)
             f = self.ids.get(sid)
+            if f is None:
+                self.dropped.append(f"{raw.strip()} (no such fact)"[:160])
             if f is None or sid in claimed:
                 continue
             claimed.add(sid)
@@ -774,6 +818,10 @@ class Short(Run):
         for raw in text.splitlines():
             s = raw.strip().strip("`").strip()
             s = re.sub(r"^(?:[-*]|\d+[.)])\s+", "", s)
+            s = re.sub(r"^\*\*([^*]+)\*\*", r"\1", s)
+            m = re.match(r"^([\w.-]+/[\w.{},-]+)\s+([A-Z][A-Z_]+)\s+([\w.-]+/\S+.*)$", s)
+            if m and m.group(2) in edges and m.group(2) not in labels:              # a link written as a sentence
+                s = f"L {m.group(2)} {m.group(1)} {m.group(3)}"
             m = re.match(r"^([A-Z]\w+)\s+([\w.-]+/\S+)\s*(?=[@|])", s)
             if m and m.group(1) in labels:               # the label before the id
                 s = f"{m.group(2)} {m.group(1)} {s[m.end():]}"
@@ -860,17 +908,6 @@ class Short(Run):
             x, y = ([w.strip().lower() for w in m.group(1).split(",")] if m else [] for m in (re.search(r"\{([^{}]*)\}", t) for t in (one, two)))
             return len(x) == len(y) and all(a in b or b in a for a, b in zip(x, y))
 
-        def one_each(line: str) -> list[str]:
-            """A line for several records whose names are written in braces too, as a line for each."""
-            head, bar, rest = line.partition("|")
-            ids = expand(head.split()[0])
-            group = re.compile(r"\{([^{}:\"]*,[^{}:\"]*)\}")
-            if len(ids) < 2 or "{1}" in rest or not any(m.group(1).count(",") + 1 == len(ids) for m in group.finditer(rest)):
-                return [line]
-            pick = lambda k: lambda m: m.group(1).split(",")[k].strip() if m.group(1).count(",") + 1 == len(ids) else m.group()  # noqa: E731
-            return [" ".join([rid, *head.split()[1:]]) + f" | {group.sub(pick(k), rest).strip()}"
-                    for k, (rid, _) in enumerate(ids)]
-
         def cite(line: str) -> str:
             m = re.search(r"@\s*([S\d.,\s-]+?)(?=\s*(?:\||$))", line)
             ids = [x for x in re.findall(r"S?\d+\.\d+", m.group(1)) if self.known_id(x)] if m else []
@@ -886,12 +923,14 @@ class Short(Run):
                 continue
             if re.match(r"^\S+/\S+\s+[A-Z]\w*\b", s):
                 cur = s.split()[0]
-                lines += [cite(self.enums(x)) for x in one_each(s)]
+                lines += [cite(self.enums(x)) for x in each(s, named=True)]
                 continue
             m = re.match(r"^(?:USE\s+)?([\w.-]+/[\w.{},-]+):?\s*(?:@\S+)?$", s)
             if m and all(x.lower() in label for x, _ in expand(m.group(1))):       # the links after it are of this record
                 cur = m.group(1)
                 continue
+            if m or s.startswith("USE "):                # of a record nobody wrote: the links after it are of no other
+                cur = ""
             kind = next((t for t in s.split() if t in edges), None)
             if not re.match(r"^(?:[<>]|L\b)", s) or kind is None:
                 if not s.startswith("L ") and s[0] not in "<>":
@@ -907,6 +946,8 @@ class Short(Run):
                 pairs = [(refs[0], r) for r in refs[1:]]
             else:
                 pairs = [(h, r) if s[0] == ">" else (r, h) for h in here for r in refs]
+            if not pairs:
+                self.dropped.append(f"{s} (a record it names is not there)"[:160])
             for one, two in pairs:
                 if not fits(kind, one, two):
                     if fits(kind, two, one):
@@ -914,6 +955,7 @@ class Short(Run):
                     elif kind == "SUPPORTS" and two[1] == "Claim" and fits("ABOUT", two, one):
                         kind, one, two = "ABOUT", two, one
                     else:
+                        self.dropped.append(f"L {kind} {one[0]} {two[0]} (the schema has no such link)"[:160])
                         continue
                 lines.append(cite(f"L {kind} {one[0]} {two[0]} {at.group() if at else ''}"))
                 kind = "SUPPORTS" if kind == "ABOUT" else kind
