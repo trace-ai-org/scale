@@ -237,9 +237,11 @@ def _near(a: float, b: float) -> bool:
     return abs(a - b) <= 1e-9 * max(1.0, abs(a), abs(b))
 
 
-def figurerows_ok() -> bool:
-    """Figures are read when the PDF reader (the pdf extra) is installed."""
-    return docmap.available()
+def figurerows_ok(folder: Path) -> bool:
+    """Figures are read when the PDF reader (the pdf extra) is installed; a folder made from a fact record has their
+    points already, and needs no reader."""
+    figs = (docmap.load(folder) or {}).get("figures") or []
+    return docmap.available() or bool(figs) and all(f.get("given") for f in figs)
 
 
 def rules(repo: Path) -> str:
@@ -428,7 +430,7 @@ class Run:
                        "below. Write only lines, in one fenced block. Cite sentence ids from the source's text; never "
                        "invent a number, and leave out what the source does not state.\n\n" + WHOSE + "\n\n" + rules(self.repo)
                        + "\n\n# Schema\n\n" + schema_card(b.spec) + kinds_card(b.spec))
-        self.figures = figurerows.read_figures(self.folder, workers) if figurerows_ok() else {}
+        self.figures = figurerows.read_figures(self.folder, workers) if figurerows_ok(self.folder) else {}
         self.raster_jobs: list[dict] = []
         if self.figures:                    # panels the drawing cannot give: cropped, read by eye, then merged
             self.raster_jobs = rasterfigure.jobs(self.folder, self.figures)
@@ -452,7 +454,8 @@ class Run:
         try:
             answer = m(messages)
         except Exception as e:                              # noqa: BLE001 - one failed call costs its section
-            self.calls.append({"label": label, "seconds": round(time.time() - t, 1), "error": str(e)[:500]})
+            usage = getattr(getattr(m, "last", None), "usage", None) or {}      # an answer cut short is paid for too
+            self.calls.append({"label": label, "seconds": round(time.time() - t, 1), "error": str(e)[:500], **usage})
             raise CallFailed(f"{label}: {e}") from e
         usage = getattr(getattr(m, "last", None), "usage", None) or {}
         self.calls.append({"label": label, "seconds": round(time.time() - t, 1), **usage})
@@ -851,8 +854,8 @@ def chat_client(base_url: str, model: str, key: str | None, max_tokens: int = 32
         if not text.strip():
             raise RuntimeError(f"{model} gave no text (finish_reason {finish}): at max_tokens={max_tokens} it may "
                                "have spent the answer reasoning; lower its reasoning effort")
-        if whole and finish == "length":
-            raise CutAnswer(f"{model} gave no whole answer (finish_reason length)", text)
+        if whole and finish in ("length", "content_filter"):
+            raise CutAnswer(f"{model} gave no whole answer (finish_reason {finish})", text)
         return text
 
     def call(messages: list[dict]) -> str:
