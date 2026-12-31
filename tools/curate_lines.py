@@ -454,7 +454,8 @@ class Run:
         try:
             answer = m(messages)
         except Exception as e:                              # noqa: BLE001 - one failed call costs its section
-            self.calls.append({"label": label, "seconds": round(time.time() - t, 1), "error": str(e)[:500]})
+            usage = getattr(getattr(m, "last", None), "usage", None) or {}      # an answer cut short is paid for too
+            self.calls.append({"label": label, "seconds": round(time.time() - t, 1), "error": str(e)[:500], **usage})
             raise CallFailed(f"{label}: {e}") from e
         usage = getattr(getattr(m, "last", None), "usage", None) or {}
         self.calls.append({"label": label, "seconds": round(time.time() - t, 1), **usage})
@@ -853,8 +854,8 @@ def chat_client(base_url: str, model: str, key: str | None, max_tokens: int = 32
         if not text.strip():
             raise RuntimeError(f"{model} gave no text (finish_reason {finish}): at max_tokens={max_tokens} it may "
                                "have spent the answer reasoning; lower its reasoning effort")
-        if whole and finish == "length":
-            raise CutAnswer(f"{model} gave no whole answer (finish_reason length)", text)
+        if whole and finish in ("length", "content_filter"):
+            raise CutAnswer(f"{model} gave no whole answer (finish_reason {finish})", text)
         return text
 
     def call(messages: list[dict]) -> str:

@@ -6,7 +6,7 @@ import re
 import pytest
 
 from conftest import REPO
-from scale import factgraph, factplace, factrecord
+from scale import curate_lines, factgraph, factplace, factrecord
 from scale.factrecord import as_folder
 
 
@@ -771,32 +771,111 @@ def test_the_records_are_asked_for_again_when_the_answer_ran_out(short, monkeypa
     assert "test/t1 CatalyticTest" in short.records() and "at once" in asked[1] and "at once" not in asked[0]
 
 
+FIRST = """sample/a CatalystSample @1.1 | name="Cu a"
+sample/b CatalystSample @1.1 | name="Cu b"
+test/t1 CatalyticTest @1.1 | name="test of Cu a"
+> USES_CATALYST sample/a @1.1
+test/t2 CatalyticTest @1.1 | name="test of Cu b"; test_kind=activity"""
+
+
 @pytest.mark.parametrize("long", [True, False])
 def test_records_too_long_for_one_answer_are_written_in_stretches(short, monkeypatch, long):
-    asked, short.dropped, short.failures = [], [], {}
+    asked = []
+    claim = next(sid for sid, f in short.ids.items() if f["type"] == "claim")
     monkeypatch.setattr(factgraph, "STRETCH", 200)
     if long:
         monkeypatch.setattr(factgraph, "LONG", 10)
-    first = 'sample/a CatalystSample @1.1 | name="Cu a"\ntest/t1 CatalyticTest @1.1 | name="test of Cu a"\n> USES_CATALYST sample/a @1.1'
-    later = 'sample/a CatalystSample @1.1 | name="another name"\ntest/t2 CatalyticTest @1.1 | name="second"\n> USES_CATALYST sample/a @1.1\nCLAIM 1.1 finding'
+    later = 'test/t3 CatalyticTest @1.1 | name="third"\n> USES_CATALYST sample/a @1.1\nCLAIM 1.1 finding'
 
     def ask(label, task, context=None, **k):
         asked.append((label, task, context))
-        if label == "records" or label == "records3":
+        if label in ("records", "records3"):
             raise factgraph.CallFailed(f"{label}: gave no whole answer")
-        return {"records1": first, "records2": later}.get(label, "none")
+        return {"records1": FIRST, "records2": later, "claims": f"1. CLAIM {claim} mechanism test/t3"}.get(label, "none")
     monkeypatch.setattr(short, "ask", ask)
     parts = short.stretches()
     lines = [x for x in (short.facts_text(lambda f: True) + "\n" + short.plotted()).splitlines() if re.match(r"(?:\d+\.\d+|\S+:s\d+) ", x)]
     assert len(parts) >= 3 and all(any(x in p.splitlines() for p in parts) for x in lines)      # no fact is left out
     text = short.records()
     assert sum(a[0] == "records" for a in asked) == (0 if long else 2)
-    assert text.count('name="') and "another name" not in text and "test/t2 CatalyticTest" in text
-    assert "sample/a CatalystSample | " in next(a[1] for a in asked if a[0] == "records2")
-    assert list(short.failures) == ["records3"] and "claims" in [a[0] for a in asked]
+    assert "L USES_CATALYST test/t3 sample/a" in text and "L USES_CATALYST test/t1 sample/a" in text
+    assert text.count(" Claim @") == 1 and "SUPPORTS test/t3 claim/c1" in text
+    second = next(a for a in asked if a[0] == "records2")
+    assert "sample/a CatalystSample | Cu a" in second[1] and "Name: Cu-1 | oxide-derived copper\n" in second[2]      # not the source's sentence
+    assert set(short.failures) >= {"records3"} and "claims" not in short.failures
     monkeypatch.setattr(short, "ask", lambda label, *a, **k: (_ for _ in ()).throw(factgraph.CallFailed(label)))
     with pytest.raises(factgraph.CallFailed):
         short.records()
+
+
+@pytest.mark.parametrize("said, line", [
+    ("USE test/t1\n> USES_CATALYST sample/b @1.1", "L USES_CATALYST test/t1 sample/b @1.1"),
+    ("test/t1:\n> USES_CATALYST sample/b @1.1", "L USES_CATALYST test/t1 sample/b @1.1"),
+    ("USE sample/b\n< USES_CATALYST test/t1 @1.1", "L USES_CATALYST test/t1 sample/b @1.1"),
+    ("test/t1 CatalyticTest @1.1 | name=\"test of Cu a\"\n> USES_CATALYST sample/b @1.1", "L USES_CATALYST test/t1 sample/b @1.1"),
+    ("> USES_CATALYST sample/b @1.1", None)])
+def test_a_later_stretch_links_the_record_it_names(short, said, line):
+    got = short.mend(short.next_stretch(FIRST, said)).splitlines()
+    assert [x for x in got if "sample/b" in x and x.startswith("L ")] == ([line] if line else [])
+    assert bool(short.dropped) is (line is None)         # a link of nobody is listed, not given to the record before
+
+
+def test_another_thing_under_a_taken_id_gets_its_own(short):
+    text = short.next_stretch("", 'Co ChemicalSpecies @1.2 | name="Co"\n' + FIRST)
+    text = short.next_stretch(text, 'CO ChemicalSpecies @1.2 | name="CO"\ntest/t1 CatalyticTest @1.1 | name="long run of Cu b"\n'
+                              '> USES_CATALYST sample/b @1.1\n> DETECTS species/co @1.1\nsample/a Material @1.1 | name="alumina"\n'
+                              'test/t2 CatalyticTest @1.1 | name="test of Cu b"; test_kind=stability; duration_class="long"')
+    have = short.listed(text)
+    assert have["species/co"][1]["name"] == "Co" and have["species/co-2"][1]["name"] == "CO"
+    assert have["test/t1"][1]["name"] == "test of Cu a" and have["test/t1-2"][1]["name"] == "long run of Cu b"
+    assert have["sample/a"][0] == "CatalystSample" and have["sample/a-2"][0] == "Material"
+    assert "L USES_CATALYST test/t1-2 sample/b" in short.mend(text) and "test/t1 sample/b" not in short.mend(text)
+    again = [x for x in text.splitlines() if x.startswith("test/t2 ")][1]
+    assert "duration_class" in again and "name=" not in again and "test_kind" not in again      # what it adds, not what it repeats
+    same = short.next_stretch(FIRST, 'test/t1 CatalyticTest @1.1 | name="the test of Cu a"')
+    assert "test/t1-2" not in same
+
+
+def test_a_table_in_two_stretches_keeps_its_name_and_columns(short, monkeypatch):
+    rows = [f"  row {i}: Cu-{i}" for i in range(1, 9)]
+    monkeypatch.setattr(short, "plotted", lambda *a, **k: "\n".join(["# Plotted series (id)", "fig1:s1 Cu", "# Tables (rows)", "tab1: [1] conv (%)", *rows]))
+    monkeypatch.setattr(factgraph, "STRETCH", 80)
+    parts = [p for p in short.stretches() if "  row " in p]
+    assert len(parts) > 1 and all("# Tables (rows)\ntab1: [1] conv (%)\n" in p for p in parts)
+    assert [x for p in parts for x in p.splitlines() if x.startswith("  row ")] == rows
+
+
+def test_plots_whose_answer_was_cut_are_asked_for_in_halves_and_the_tables_apart(short):
+    first = next(iter(short.series))
+    base = short.series[first]
+    short.series = {f"fig2a:s{n}": dict(base) for n in range(1, 5)}
+    asked = []
+
+    def ask(label, *a, messages=None, **k):
+        asked.append((label, messages[-1]["content"]))
+        if label == "assign_plots":
+            raise factgraph.CallFailed("assign_plots: gave no whole answer")
+        return ""
+    short.ask = ask
+    short.assign(BASE)
+    got = {k: re.findall(r"(?m)^(fig2a:s\d) ", v) for k, v in asked if re.fullmatch(r"assign_plots[ab]", k)}
+    assert got == {"assign_plotsa": ["fig2a:s1", "fig2a:s2"], "assign_plotsb": ["fig2a:s3", "fig2a:s4"]} and not short.failures
+
+
+def test_a_fix_no_call_gave_is_named(short, monkeypatch):
+    def ask(label, *a, **k):
+        if "fix" in label:
+            raise factgraph.CallFailed(f"{label}: gave no whole answer")
+        return "\n".join(f'test/x{n} CatalyticTest @1.1 | name="run {n}"' for n in range(5)) if label == "records" else ""
+    monkeypatch.setattr(short, "ask", ask)
+    short.records()
+    assert list(short.failures) == ["records.fix1"]
+
+
+def test_the_scale_bar_of_a_picture_named_after_its_sample_is_no_property_of_it():
+    f = fact("observation", "Cu-300", "length (scale bar)", "5", "nm", "TEM")
+    assert factgraph.of_scale_bar(f, None) and factgraph.of_scale_bar(dict(f, statement="scale bar length (scale bar)"), "5 nm")
+    assert not factgraph.of_scale_bar(dict(f, statement="particle size"), None)
 
 
 def test_an_answer_cut_short_is_an_error(monkeypatch, tmp_path):
@@ -807,4 +886,11 @@ def test_an_answer_cut_short_is_an_error(monkeypatch, tmp_path):
     (out / "work" / "facts" / "record.json").write_text(json.dumps(REC), encoding="utf-8")
     monkeypatch.setattr(factgraph.Short, "run", lambda self: {"written": True, "failed": {}})
     assert factgraph.main([str(out), "--out", str(tmp_path / "g"), "--model", "m", "--review-model", "r", "--base-url", "http://x/v1"]) == 0
-    assert made == ["m", "m", "r"]                       # the client that refuses a cut answer
+    assert made == ["m", "m", "r"]
+
+
+def test_the_client_takes_no_cut_answer(monkeypatch):
+    said = {}
+    monkeypatch.setattr(curate_lines, "chat_client", lambda *a, **k: said.update(k))
+    factrecord.client("http://x/v1", "m", None, {})
+    assert said["whole"] is True

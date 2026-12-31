@@ -87,8 +87,9 @@ AT_ONCE = "\n\nWrite the lines at once, without drafting them first."
 
 SOME = """The facts above are one stretch of a longer source. The records written from the stretches before it are listed below by id,
 label and name. Write only the records this stretch needs that the list lacks, and the links between them and the listed
-ones; use a listed record by its id and never write it, or the same thing under another name, again. When the stretch needs
-no new record, answer `none`. Write no CLAIM line."""
+ones; never write a listed record, or the same thing under another name, again, and give a new record an id the list does
+not have. A link of a listed record is a line of its own, `L <TYPE> <record> <other record> @<fact>`. When the stretch needs
+no new record and no link, answer `none`. Write no CLAIM line."""
 
 CLAIMS = """The records of this source are listed above by id, label and name, and its claims by their fact ids. Write the claims of this
 work, one line each, at most 30, the main ones when there are more: `CLAIM <claim fact> <finding, mechanism, comparison,
@@ -229,6 +230,7 @@ def of_scale_bar(f: dict, said: str | None) -> bool:
     n = rf"(?<![\d.]){re.escape(n.group())}(?![\d]|\.\d)"
     label = re.fullmatch(r"(?!.*\b(?:with|from)\b.*scale bar)(?:[\w-]+ ){0,4}scale bars?(?:\s*\([^()]*\))?(?: [\w.-]+){0,6}", str(f["statement"] or "").strip(), re.I) \
         or re.fullmatch(r"(?:[\w-]+ ){0,3}scale bars?", str(f["subject"] or "").strip(), re.I) and not re.search(r"\bfield\b|\bestimated\b", str(f["statement"] or ""), re.I)
+    label = label or re.search(r"\((?:[\w-]+ ){0,3}scale bars?\)\s*$", str(f["statement"] or ""), re.I)      # of a picture named after its sample
     return bool(label and (said is None or prints(f["value"], said.split()[0]))
                 or re.search(rf"\b(?:scale bar|intensity scale)s?\b[^\d;,]{{0,14}}{n}|{n}\s?[a-zµ.]{{1,4}}\s(?:scale bar|intensity scale)\b", text, re.I))
 
@@ -444,6 +446,8 @@ class Short(Run):
                  placer: Model | None = None):
         super().__init__(folder, model, repo, workers, fix_rounds=1, more_parts=0)
         self.rec = rec
+        self.dropped: list[str] = []
+        self.failures: dict[str, str] = {}              # {call: why it failed}
         self.placer = placer or model                    # the assignment: many short lines, little to think about
         self.b0 = Builder(self.folder, self.repo)
         self.ids = self.sentence_ids()               # by the text, which prints the record's own cell addresses
@@ -457,7 +461,6 @@ class Short(Run):
 
     reviewer: Model | None = None                        # the model that reviews the placements (default: the graph's)
     told: dict[tuple, str] = {}                          # what the review said, set by :meth:`review`
-    failures: dict[str, str] = {}                        # {call: why it failed}; :meth:`run` sets its own
     reviewed = 0
 
     def sentence_ids(self) -> dict[str, dict]:
@@ -483,12 +486,16 @@ class Short(Run):
                     best[k] = sid
         for k, sid in best.items():
             out[sid] = _unit_apart(told[k])
-        self.unmatched = [f"{f['subject']} | {f['statement']} | {f['value']}" for k, f in enumerate(told) if k not in best and f["value"]]
+        self.unmatched = [f"{f['subject']} | {f['statement']} | {f['value']}" for k, f in enumerate(told) if k not in best and (f["value"] or f["type"] == "claim")]
         return out
+
+    def names(self) -> list[str]:
+        """The record's names, without the sentences of the source they are from: a fact's id looks the same."""
+        return ["Name: " + re.sub(r"\s*\|\s*[S\d., -]*$", "", n) for n in self.rec["names"]]
 
     def facts_text(self, keep) -> str:
         """One line per fact: id, type (* a cited work's), subject | statement | value | context."""
-        out = ["Name: " + re.sub(r"\s*\|\s*[S\d., -]*$", "", n) for n in self.rec["names"]]
+        out = self.names()
         for sid, f in self.ids.items():
             if keep(f):
                 out.append(f"{sid} {f['type'][:1].upper()}{'*' if f['cited'] else ''} "
@@ -511,10 +518,12 @@ class Short(Run):
         if not tables:
             return "\n".join(out)
         out.append("\n# Tables (data rows from 1; columns by number)")
+        under = {tuple(f["table"].split(":")[:2]): m.group(1) for f in self.rec["facts"] if "table" in f
+                 for m in [re.search(r"in the rows under the header ([^;]+)", f["context"] or "")] if m}
         for t in (json.loads((self.folder / "work" / "doc_map.json").read_text(encoding="utf-8")) or {}).get("tables") or []:
             rows = [r.split("\t") for s in t["segments"] for r in (self.folder / s["tsv"]).read_text(encoding="utf-8").splitlines()]
             out.append(f"{t['key']}: " + " | ".join(f"[{j}] {h}" for j, h in enumerate(rows[0]) if j))
-            out += [f"  row {i}: {r[0]}" for i, r in enumerate(rows[1:], 1)]
+            out += [f"  row {i}: {r[0]}" + (f" (under {under[t['key'], str(i)]})" if (t["key"], str(i)) in under else "") for i, r in enumerate(rows[1:], 1)]
         return "\n".join(out)
 
     # ---- the records
@@ -533,60 +542,130 @@ class Short(Run):
         if len(problems) > 2:                            # what only the source's facts can say goes back once
             try:
                 text = self.fix("records", text, problems, 1)
-            except CallFailed:
-                pass
+            except CallFailed as e:
+                self.failures["records.fix1"] = str(e)
         return self.drop(self.apart(text))
 
     def stretches(self) -> list[str]:
-        """The facts, and then the plotted series and tables, in pieces of about ``STRETCH`` characters."""
+        """The facts, and then the plotted series and tables, in pieces of about ``STRETCH`` characters. Each piece starts with
+        the heading, and the table, its first line is under."""
         out: list[str] = []
         for whole in (self.facts_text(lambda f: True), self.plotted()):
             piece: list[str] = []
+            part, table = "", ""
             for line in whole.splitlines():
+                if line.startswith("Name: "):            # every stretch is told them
+                    continue
                 if piece and sum(map(len, piece)) + len(line) > STRETCH:
                     out.append("\n".join(piece))
-                    piece = []
+                    piece = [x for x in (part, table if line.startswith("  row ") else "") if x and x != line]
+                if line.startswith("# "):
+                    part, table = line, ""
+                elif part.startswith("# Tables") and not line.startswith("  row "):
+                    table = line
                 piece.append(line)
             out.append("\n".join(piece))
         return [x for x in out if re.search(r"(?m)^(?:S?\d+\.\d+ |\S+:s\d+ |  row \d+:)", x)]
 
-    def listed(self, text: str) -> str:
-        """The records of ``text``, one line each: id, label | name."""
+    def listed(self, text: str) -> dict[str, tuple[str, dict]]:
+        """The records of ``text``: {id: (label, properties)}."""
         b = Builder(self.folder, self.repo)
         compile_lines(b, text, self.figures)
-        return "\n".join(f"{'/'.join(i.rsplit('/', 2)[-2:])} {n['label']} | {str(n['props'].get('name', ''))[:80]}"
-                         for i, n in b.nodes.items() if n["label"] not in ("Claim", "Variable"))
+        return {"/".join(i.rsplit("/", 2)[-2:]): (n["label"], n["props"]) for i, n in b.nodes.items() if n["label"] not in ("Claim", "Variable")}
+
+    def next_stretch(self, text: str, said: str) -> str:
+        """The lines ``said`` of one more stretch, fit to stand after ``text``: another record under an id that is taken gets
+        its own id, a record written again keeps what it says first, and a link line without its record above it is written out."""
+        have = self.listed(text)
+        taken = {k.lower() for k in have}
+        rows = [x for x in self.tidy(said).splitlines() if x.strip() and not re.match(r"\W*(?:CLAIM\b|none\W*$)", x)]
+        new: dict[str, str] = {}
+        for raw in rows:
+            m = re.match(r"^(\S+/[^\s{}]+)\s+([A-Z]\w*)\b", raw)
+            if m and m.group(1) in have and m.group(1) not in new and self.another(have[m.group(1)], m.group(2), raw):
+                k = 2
+                while f"{m.group(1)}-{k}".lower() in taken:
+                    k += 1
+                new[m.group(1)] = f"{m.group(1)}-{k}"
+                taken.add(new[m.group(1)].lower())
+        out, cur = [], None                              # cur: the record links are under; None: none in this stretch, "": its own line is above
+        for raw in rows:
+            head, bar, rest = raw.partition("|")
+            head = re.sub(r"[\w.-]+/[\w.-]+(?![\w./{-])", lambda m: new.get(m.group(), m.group()), head)
+            m = re.match(r"^(\S+/\S+)\s+([A-Z]\w*)\b", head)
+            use = re.match(r"^(?:USE\s+)?([\w.-]+/[\w.-]+):?\s*(?:@.*)?$", head.strip())
+            link = re.match(r"^([<>])\s*([A-Z_]+)\s+([^@]+?)\s*(@.*)?$", head.strip())
+            if m:
+                cur = ""
+                if m.group(1) in have:
+                    first = have[m.group(1)][1]
+                    keep = [x.strip() for x in split_top(rest, ";") if x.strip() and x.partition("=")[0].strip() not in first]
+                    raw = head.strip() + (" | " + "; ".join(keep) if keep else "")
+                else:
+                    raw = head + bar + rest
+            elif use and not bar:
+                cur = use.group(1)
+                continue
+            elif link and cur != "":
+                if cur is None:
+                    self.dropped.append(f"{raw} (no record above it)"[:160])
+                    continue
+                at = f" {link.group(4)}" if link.group(4) else ""
+                out += [f"L {link.group(2)} " + (f"{cur} {t}" if link.group(1) == ">" else f"{t} {cur}") + at for t in link.group(3).split()]
+                continue
+            else:
+                raw = head + bar + rest
+            out.append(raw)
+        return "\n".join([text, *out]).strip()
+
+    @staticmethod
+    def another(have: tuple[str, dict], label: str, line: str) -> bool:
+        """Whether a record line under a taken id is of another thing than the record that has it: another label, another
+        formula, a name the same but for its capitals (Co, CO), or, for what has no formula, a name neither of which holds the other."""
+        if have[0] != label:
+            return True
+        said = {k: m.group(1).strip() for k in ("name", "formula") for m in [re.search(rf'\b{k}="?([^";]+)', line)] if m}
+        was = {k: str(have[1].get(k) or "") for k in ("name", "formula")}
+        if said.get("formula") and was["formula"]:
+            return said["formula"] != was["formula"]
+        one, two = said.get("name", ""), was["name"]
+        if not one or not two or one == two:
+            return False
+        if one.lower() == two.lower():
+            return len(one) < 4                          # a formula or an element, not a word written with a capital
+        if label in ("ChemicalSpecies", "Material", "Reaction"):
+            return False                                 # one thing has many names: CO, carbon monoxide
+        a, b = (set(re.findall(r"\w+", x.lower())) for x in (one, two))
+        return not (a <= b or b <= a)
 
     def in_stretches(self) -> str:
         """The records of a source too long for one answer: a call per stretch of its facts, each told the records there
         are, and one for the claims. A stretch no call answers is named in ``failures``."""
-        names = "\n".join("Name: " + n for n in self.rec["names"])
         text, parts, failed = "", self.stretches(), ""
+        names = "\n".join(self.names())
+
+        def told() -> str:
+            return "\n".join(f"{i} {label} | {str(props.get('name', ''))[:80]}" for i, (label, props) in self.listed(text).items())
         for k, part in enumerate(parts, 1):
-            have = self.listed(text)
-            known = {x.split(" ", 1)[0] for x in have.splitlines()}
             for n in range(3):
                 try:
                     said = self.ask(f"records{k}", RECORDS + "\n\n" + SOME + (AT_ONCE if n else "") + "\n\n# The records there are\n\n"
-                                    + (have or "none yet"), context=f"# The facts, stretch {k} of {len(parts)}\n\n{names}\n\n{part}")
+                                    + (told() or "none yet"), context=f"# The facts, stretch {k} of {len(parts)}\n\n{names}\n\n{part}")
+                    text = self.next_stretch(text, said)
                     self.failures.pop(f"records{k}", None)
                     break
                 except CallFailed as e:
                     self.failures[f"records{k}"] = failed = str(e)
-            else:
-                continue
-            for raw in self.tidy(said).splitlines():
-                if re.match(r"\W*(?:CLAIM\b|none\W*$)", raw):
-                    continue
-                again = raw.split(" ", 1)[0] in known    # a record written again keeps its first line; the links under it stand
-                text += "\n" + (re.sub(r"\s*(?<!\|)\|(?!\|).*$", "", raw) if again else raw)
         if not self.listed(text):
             raise CallFailed(failed or "records: the answers name no record")
         claims = "\n".join(f"{sid} {self.line_of(sid)}" for sid, f in self.ids.items() if f["type"] == "claim" and not f["cited"])
         if claims:
             try:
-                said = self.ask("claims", CLAIMS, context=f"# The records\n\n{self.listed(text)}\n\n# The claims\n\n{claims}")
-                text += "\n" + "\n".join(x for x in said.splitlines() if re.match(r"\W*CLAIM\b", x))
+                said = self.tidy(self.ask("claims", CLAIMS, context=f"# The records\n\n{told()}\n\n# The claims\n\n{claims}"))
+                own = [m.group(1) for x in said.splitlines() for m in [re.match(r"\W*(?:CLAIM\b\s*)?(@?S?\d+\.\d+\b.*)$", x)] if m]
+                text += "".join(f"\nCLAIM {x}" for x in own)
+                if not own:
+                    self.failures["claims"] = "claims: the answer names no claim"
             except CallFailed as e:
                 self.failures["claims"] = str(e)
         return text.strip()
@@ -809,6 +888,10 @@ class Short(Run):
                 cur = s.split()[0]
                 lines += [cite(self.enums(x)) for x in one_each(s)]
                 continue
+            m = re.match(r"^(?:USE\s+)?([\w.-]+/[\w.{},-]+):?\s*(?:@\S+)?$", s)
+            if m and all(x.lower() in label for x, _ in expand(m.group(1))):       # the links after it are of this record
+                cur = m.group(1)
+                continue
             kind = next((t for t in s.split() if t in edges), None)
             if not re.match(r"^(?:[<>]|L\b)", s) or kind is None:
                 if not s.startswith("L ") and s[0] not in "<>":
@@ -914,10 +997,12 @@ class Short(Run):
             if shown:
                 jobs.append((f"assign{k + 1}", "# The facts\n\n" + shown))
         curves = list(self.series)
+        plots: dict[str, tuple[list[str], bool]] = {}    # {call: its series, whether it has the tables}
         for k in range(0, max(1, len(curves)), CURVES):  # the tables go with the first
             some = self.plotted(curves[k:k + CURVES], tables=not k)
             if curves or "\n  row " in some:
                 jobs.append((f"assign_plots{k // CURVES + 1 if k else ''}", some))
+                plots[jobs[-1][0]] = (curves[k:k + CURVES], "\n  row " in some)
 
         def one(job):
             return self.ask(job[0], "", model=self.placer, messages=[{"role": "system", "content": ASSIGN + "\n\n" + head},
@@ -933,8 +1018,13 @@ class Short(Run):
             got = list(pool.map(lambda j: self._tried(one, j), jobs))
         again = []                                       # a call that failed is asked again in halves
         for j, g in zip(jobs, got):
-            if isinstance(g, CallFailed):
-                facts = j[1].splitlines()[2:] if not j[0].startswith("assign_plots") else []
+            if isinstance(g, CallFailed) and j[0] in plots:
+                some, tables = plots[j[0]]
+                half = (len(some) + 1) // 2
+                again += [(f"{j[0]}{c}", self.plotted(x, tables=False)) for c, x in (("a", some[:half]), ("b", some[half:])) if x]
+                again += [(f"{j[0]}t", self.plotted([]))] if tables else []
+            elif isinstance(g, CallFailed):
+                facts = j[1].splitlines()[2:]
                 half = (len(facts) + 1) // 2
                 again += [(f"{j[0]}{c}", "# The facts\n\n" + "\n".join(x)) for c, x in (("a", facts[:half]), ("b", facts[half:])) if x] or [j]
         with ThreadPoolExecutor(self.workers) as pool:
@@ -1537,7 +1627,7 @@ def main(argv: list[str] | None = None) -> int:
     s = graph.run()
     print(json.dumps({**{k: s.get(k) for k in ("records", "links", "written", "facts", "tokens", "failed", "problems")},
                       "check_errors": len(s.get("check_errors") or []), "not_assigned": len(s.get("not_assigned") or []),
-                      "dropped": len(s.get("dropped_values") or [])}, indent=1))
+                      "not_matched": len(s.get("not_matched") or []), "dropped": len(s.get("dropped_values") or [])}, indent=1))
     return 0 if s["written"] and not s["failed"] else 1        # a failed call: values may be missing or not reviewed
 
 

@@ -2127,10 +2127,11 @@ def claude_client(model: str, effort: str | None = None, max_tokens: int = 64000
         call.last.usage = {"model": model, "prompt": u.input_tokens + read + wrote, "cached": read,
                            "cache_written": wrote, "completion": u.output_tokens}
         text = "".join(b.text for b in r.content if b.type == "text")
-        if r.stop_reason == "max_tokens" and text.strip():
+        cut = r.stop_reason in ("max_tokens", "model_context_window_exceeded")
+        if cut and text.strip():
             from .curate_lines import CutAnswer
-            raise CutAnswer(f"{model} gave no whole answer (stop_reason max_tokens)", text)
-        if r.stop_reason in ("refusal", "max_tokens") or not text.strip():
+            raise CutAnswer(f"{model} gave no whole answer (stop_reason {r.stop_reason})", text)
+        if cut or r.stop_reason == "refusal" or not text.strip():
             raise RuntimeError(f"{model} gave no whole answer (stop_reason {r.stop_reason})")
         return text
     call.last, call.model = threading.local(), model    # the token use of this thread's last call
