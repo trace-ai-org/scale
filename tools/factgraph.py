@@ -493,16 +493,10 @@ def each(line: str, named: bool = False) -> list[str]:
     return out
 
 
-def valued(v: str) -> tuple[str, list[str]]:
-    """Named values written as JSON: (those that are values, the entries that are bare words or numbers)."""
-    try:
-        got = json.loads(v)
-    except ValueError:
-        return v, []
-    if not isinstance(got, dict):
-        return "", [v]
-    fine = {k: x for k, x in got.items() if isinstance(x, dict) and {"value", "lower", "upper"} & set(x)}
-    return json.dumps(fine, ensure_ascii=False) if fine else "", [f"{k}: {x}" for k, x in got.items() if k not in fine]
+def word_of(x: str, allowed: list | dict) -> str | None:
+    """The schema's word for one written another way: ``Sol-gel`` is ``sol_gel``."""
+    plain = lambda w: re.sub(r"[\s_-]+", "_", w.strip(" \"'").lower())  # noqa: E731
+    return x if x in allowed else next((w for w in allowed if plain(str(w)) == plain(x)), None)
 
 
 class Short(Run):
@@ -911,8 +905,10 @@ class Short(Run):
             return re.sub(r"[^a-z0-9]+", "-", re.sub(r"[+⁺]", "-plus-", "".join(greek.get(c, c) for c in x)).lower()).strip("-")
 
         def one_slash(m: re.Match) -> str:
-            return m.group() if re.search(r"->|[+=:][\w.-]+/", m.group(2)) else m.group(1) + m.group(2).replace("/", "-")
+            second = re.search(r"->|[+=:]([\w.-]+)/", m.group(2))         # "cu+sample/zn" is two ids, "cu+zno/al2o3" one
+            return m.group() if second and (not second[1] or second[1] in kinds) else m.group(1) + m.group(2).replace("/", "-")
         text = two_parts(text)
+        kinds = {*OF_KIND, *KINDS.values(), *re.findall(r"(?m)^\W*([a-z][a-z_-]*)/\S+\s+[A-Z]", text)}
         given: dict[str, str] = {}                       # {id: the name it was made of}
 
         def new_id(kind: str, name: str) -> str:
@@ -964,7 +960,8 @@ class Short(Run):
             m = re.match(r"^(?:(\S+)\s+)?([<>])\s*([A-Z_]+)\s+([^@|]+?)\s*(@.*)?$", s)
             if m and m.group(3) in edges:
                 names, kind = [], ""
-                for x in re.split(r"\s*,\s*(?![^{}]*\})|\s+(?=\S+/)", listing(m.group(4))):
+                whole = m.group(4).strip()               # a name may hold an "and" of its own
+                for x in [whole] if whole in ids or slug(whole) in ids else re.split(r"\s*,\s*(?![^{}]*\})|\s+(?=\S+/)", listing(whole)):
                     kind = x.split("/")[0] if re.match(r"[\w.-]+/\S", x) else kind if x not in ids and slug(x) not in ids and re.match(ITEM, x) else ""
                     names.append(ids.get(x) or ids.get(slug(x)) or (f"{kind}/{x}" if kind and "/" not in x else x))
                 target = " ".join(names)
@@ -998,11 +995,8 @@ class Short(Run):
         out = []
         for s in text.splitlines():
             m = re.match(r"^[a-z]+/([^\s{}]+) (\w+) @[^|]*\|", s)
-            how = re.search(r'\btechnique=(?:"([^"]+)"|([^;"]+))', s)
-            called = re.search(r'\bname=("[^"]+")', s)
-            if m and m.group(2) == "Characterization" and not how:           # required: what its name calls it
-                s += f"; technique={called.group(1) if called else chr(34) + 'not stated' + chr(34)}"
-            if m and m.group(2) in RUNS and how and not called:
+            how = re.search(r'\btechnique\s*=\s*(?:"([^"]+)"|([^;"]+))', s)
+            if m and m.group(2) in RUNS and how and not re.search(r"\bname\s*=", s):
                 of = max((k for k in named if m.group(1).endswith("-" + k)), key=len, default=None)
                 s += f'; name="{(how.group(1) or how.group(2)).strip()}{", " + named[of] if of else ""}"'
             out.append(s)
@@ -1087,58 +1081,86 @@ class Short(Run):
                         self.dropped.append(f"L {kind} {one[0]} {two[0]} (the schema has no such link)"[:160])
                         continue
                 lines.append(cite(f"L {how} {one[0]} {two[0]} {at.group() if at else ''}"))
-        return "\n".join(lines)
+        return "\n".join(self.techniques(lines))
 
     def enums(self, line: str) -> str:
         """A record line without the words its label does not allow for a property (``other`` where it has that)."""
         head, bar, rest = line.partition(" | ")
         lab = self.b0.spec["nodes"].get(head.split()[1]) or {}
         declared = self.b0._declared(label=head.split()[1]) if lab else {}
+        parts: list[str] = []
+        for x in split_top(rest, ";"):
+            for n, y in enumerate(split_top(x, "|")):    # "|" between two properties parts them as ";" does
+                if n and not re.match(r"\s*[a-z_]+\s*=", y):
+                    parts[-1] += "|" + y
+                else:
+                    parts.append(y)
         keep = []
-        for part in split_top(rest, ";"):
-            k, eq, v = part.strip().partition("=")
-            allowed = (declared.get(k.strip()) or {}).get("enum") or (declared.get(k.strip()) or {}).get("values")
-            if k.strip() in (lab.get("fixed") or lab.get("fixes") or {}):
+        for part in parts:
+            k, eq, v = (x.strip() for x in part.partition("="))
+            of = declared.get(k) or {}
+            allowed = of.get("enum") or of.get("values")
+            if k in (lab.get("fixed") or lab.get("fixes") or {}):
                 continue
-            if eq and isinstance(allowed, (list, dict)) and v.strip().strip('"') not in allowed:
-                if "other" not in allowed:
-                    continue
-                part = f"{k.strip()}=other"
-            of = declared.get(k.strip()) or {}
-            if eq and of.get("type") in ("map", "object") and not v.strip().startswith("{"):
-                self.dropped.append(f"{head.split()[0]} {part.strip()}"[:160])    # words where named values go
+            if eq and of.get("type") in ("map", "object"):                # words or JSON where values with evidence go
+                self.dropped.append(f"{head.split()[0]} {part.strip()}"[:160])
                 continue
-            if eq and of.get("type") == "map" and (of.get("items") or {}).get("type") == "value":
-                fine, words = valued(v.strip())
-                self.dropped += [f"{head.split()[0]} {k.strip()}.{x}"[:160] for x in words]
-                if not fine:
-                    continue
-                part = f"{k.strip()}={fine}" if words else part
-            if eq and of.get("type") == "list":
-                part = f"{k.strip()}={self.choices(head, k.strip(), v.strip(), (of.get('items') or {}).get('values'))}"
-                if part.endswith("=[]"):
-                    continue
+            if eq and isinstance(allowed, (list, dict)):
+                part = f"{k}={self.allowed(head, k, v.strip(chr(34)), allowed) or ''}"
+            elif eq and of.get("type") == "list":
+                part = f"{k}=[{', '.join(self.choices(head, k, v, of.get('items') or {}))}]"
+            if part.endswith(("=", "=[]")):
+                continue
             keep.append(part.strip())
         return head + (" | " + "; ".join(x for x in keep if x) if bar else "")
 
-    def choices(self, head: str, k: str, v: str, allowed: list | dict | None) -> str:
-        """A list as the lines write one, ``[a, b]``, also when it came as ``list(a, b)``; where the schema names the words
-        a list may hold, words parted by commas are its items and one it does not allow is ``other``, or listed as left out."""
-        m = re.fullmatch(r"list\((.*)\)", v, re.S)
-        v = f"[{m.group(1)}]" if m else v
-        if not allowed:
-            return v
-        got = []
-        for x in re.split(r"[,|]", v.strip('[]"')):
-            x = x.strip(" \"'")
-            if x and x not in allowed:
-                if "other" not in allowed:
-                    self.dropped.append(f"{head.split()[0]} {k}={x}"[:160])
-                    continue
-                x = "other"
-            if x and x not in got:
-                got.append(x)
-        return f"[{', '.join(got)}]"
+    def allowed(self, head: str, k: str, x: str, words: list | dict) -> str | None:
+        """The schema's word for ``x``; else ``other`` or nothing, and ``x`` is listed as left out."""
+        got = word_of(x, words)
+        if got is None:
+            self.dropped.append(f"{head.split()[0]} {k}={x}"[:160])
+            got = "other" if "other" in words else None
+        return got
+
+    def choices(self, head: str, k: str, v: str, item: dict) -> list[str]:
+        """The items of a list, also of one that came as ``list(a, b)``; where the schema names the words a list may hold,
+        words parted by commas or "and" are its items."""
+        m = re.fullmatch(r"list\((.*)\)", v, re.S) or re.fullmatch(r"\[(.*)\]", v, re.S)
+        inner = m.group(1) if m else v
+        words = item.get("values")
+        if not words:
+            got = split_top(inner, ",") if m else [v]
+            return [f'"{x}"' if item.get("type") in ("text", "string") and re.fullmatch(r"[-+\d.]+", x) else x for x in got if x]
+        out: list[str] = []
+        for x in split_top(inner, ",") if m else [v]:
+            whole = word_of(x, words)
+            for y in [whole] if whole else re.split(r"[,|]|\band\b", x.strip(" \"'")):
+                y = self.allowed(head, k, y.strip(" \"'"), words) if y.strip(" \"'") else None
+                if y and y not in out:
+                    out.append(y)
+        return out
+
+    @staticmethod
+    def techniques(lines: list[str]) -> list[str]:
+        """The record lines with a technique for each characterization no line gives one: what its name calls it."""
+        said, called, first = set(), {}, {}
+        for n, s in enumerate(lines):
+            m = re.match(r"^(\S+/\S+)\s+Characterization\b", s)
+            if not m:
+                continue
+            rest = s.partition("|")[2]
+            name = re.search(r'(?:^|[\s;|])name\s*=\s*("[^"]+")', rest)
+            for rid in {x.lower() for x, _ in expand(m.group(1))}:
+                first.setdefault(rid, n)
+                if re.search(r"(?:^|[\s;|])technique\s*=", rest):
+                    said.add(rid)
+                if name:
+                    called.setdefault(rid, name.group(1))
+        out = list(lines)
+        for n in sorted({n for rid, n in first.items() if rid not in said}):
+            rid = next(x for x, at in first.items() if at == n and x not in said)
+            out[n] += ("; " if "|" in out[n] else " | ") + f"technique={called.get(rid) or chr(34) + 'not stated' + chr(34)}"
+        return out
 
     def known_id(self, sid: str) -> bool:
         try:

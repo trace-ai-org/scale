@@ -1148,24 +1148,40 @@ def test_every_item_of_a_link_is_linked_or_listed(short, line, n, listed, stretc
     ("prep/x Preparation @1.1 | preparation_methods=coating", "preparation_methods=[coating]", 0),
     ('prep/x Preparation @1.1 | preparation_methods="spray_drying,coating"', "preparation_methods=[spray_drying, coating]", 0),
     ('prep/x Preparation @1.1 | preparation_methods=["coating", "coating"]', "preparation_methods=[coating]", 0),
+    ("prep/x Preparation @1.1 | preparation_methods=[Sol-gel, spray drying]", "preparation_methods=[sol_gel, spray_drying]", 0),
+    ("prep/x Preparation @1.1 | preparation_methods=sol_gel and coating", "preparation_methods=[sol_gel, coating]", 0),
+    ('prep/x Preparation @1.1 | preparation_methods=coating | name="ink"', 'preparation_methods=[coating]; name="ink"', 0),
     ("test/x CatalyticTest @1.1 | driving_forces=list(electro)", "driving_forces=[electro]", 0),
-    ("test/x CatalyticTest @1.1 | driving_forces=[magic]", "driving_forces=[other]", 0),
+    ("test/x CatalyticTest @1.1 | driving_forces=[magic]", "driving_forces=[other]", 1),
+    ("state/x CatalystState @1.1 | exposed_facets=list(111, 100)", 'exposed_facets=["111", "100"]', 0),
     ('sp/x ChemicalSpecies @1.1 | name="CO"; properties={"role": "intermediate"}', 'name="CO"', 1),
-    ('feed/x Feed @1.1 | name="CO2"; ratios={"CO2": "1"}', 'name="CO2"', 1),
+    ('sp/x ChemicalSpecies @1.1 | name="CO"; properties={"t": {"value": 1, "unit": "K"}}', 'name="CO"', 1),
+    ('feed/x Feed @1.1 | name="CO2"; ratios={CO2: 1, H2: 3}', 'name="CO2"', 1),
+    ('sp/x ChemicalSpecies @1.1 | name="a | b; c"', 'name="a | b; c"', 0),
 ])
 def test_a_list_or_named_values_are_written_as_the_schema_takes_them(short, said, kept, left):
-    """A list keeps its allowed words however it was written; words where values go are left out, and listed."""
+    """A list keeps its allowed words however it was written; what the lines cannot hold is left out, and listed."""
     assert short.enums(said) == f"{said.split(' | ')[0]} | {kept}"
     assert len(short.dropped) == left
 
 
-def test_named_values_that_are_values_stay(short):
-    said = 'sp/x ChemicalSpecies @1.1 | properties={"a": {"value": 1, "unit": "K"}, "role": "adsorbed"}'
-    assert short.enums(said).endswith('properties={"a": {"value": 1, "unit": "K"}}')
-    assert short.dropped == ["sp/x properties.role: adsorbed"]
+@pytest.mark.parametrize("said, technique", [
+    ('char/x Characterization @1.1 | name="water ATR-SEIRAS"', ['"water ATR-SEIRAS"']),
+    ('char/x Characterization @1.1 | name = "Cu XPS"', ['"Cu XPS"']),
+    ('char/x Characterization @1.1 | name="Cu surface"; technique = XPS', ["XPS"]),
+    ('char/x Characterization @1.1 | name="Cu surface"\nchar/x Characterization @1.2 | technique=XPS', ["XPS"]),
+    ('char/{a,b} Characterization @1.2 | name="{XPS,XRD} of Cu"', ['"XPS of Cu"', '"XRD of Cu"']),
+    ("char/x Characterization @1.1", ['"not stated"']),
+])
+def test_a_characterization_without_a_technique_takes_it_from_its_name(short, said, technique):
+    got = short.mend(short.name_runs(short.tidy(said)))
+    assert re.findall(r'technique\s*=\s*("[^"]*"|[^\s;]+)', got) == technique
 
 
-def test_a_characterization_without_a_technique_takes_it_from_its_name():
-    got = factgraph.Short.name_runs('char/x Characterization @1.1 | name="water ATR-SEIRAS"\nchar/y Characterization @1.1 | observation_mode=in_situ')
-    assert got.splitlines() == ['char/x Characterization @1.1 | name="water ATR-SEIRAS"; technique="water ATR-SEIRAS"',
-                                'char/y Characterization @1.1 | observation_mode=in_situ; technique="not stated"']
+@pytest.mark.parametrize("records, target, linked", [
+    (['sample/cu+zno/al2o3 CatalystSample @1.1 | name="a"', 'sample/cu CatalystSample @1.1 | name="b"'], "sample/cu+zno/al2o3", "sample/cu+zno-al2o3"),
+    (['Cu and n-doped carbon CatalystSample @1.1 | name="a"', 'Cu CatalystSample @1.1 | name="b"'], "Cu and n-doped carbon", "catalyst-sample/cu-and-n-doped-carbon"),
+])
+def test_a_link_finds_the_record_whose_id_or_name_holds_a_separator(short, records, target, linked):
+    got = short.mend(short.tidy("\n".join([*records, 'test/z CatalyticTest @1.1 | name="r"; test_kind=activity', f"> USES_CATALYST {target} @1.2"])))
+    assert got.splitlines()[-1] == f"L USES_CATALYST test/z {linked} @1.2"
