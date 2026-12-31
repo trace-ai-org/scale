@@ -9,3 +9,6 @@
 - **A value keeps the words of its fact (tools).** Each value a fact gives carries the fact's subject, statement and context as
   its note, so that a price or a time says of what. A reference material gets a record of its own, a treated sample is
   told from the untreated one, a unit is kept whole and a bound stays a bound.
+- **Long sources, whole answers (tools).** The records of a source too long for one answer are written a stretch of its facts
+  at a time, each told the records there are. An answer the model did not finish counts as a failed call and is not read as a
+  short one.
