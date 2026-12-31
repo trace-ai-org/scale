@@ -757,3 +757,21 @@ def test_the_value_of_the_sample_compared_with_keeps_its_name(tmp_path):
     got, _ = placed(tmp_path, [fact("result", "Cu-1", "CO faradaic efficiency", "43", "%", "higher than Cu-1 (30 %)")],
                     "2 test/t1 result_values faradaic_efficiency = 30 %")
     assert len(got["t1"]) == 1 and got["t1"][0][0] == 30
+
+
+@pytest.mark.parametrize("fails", [2, 3])
+def test_the_records_are_asked_for_again_when_the_answer_ran_out(short, monkeypatch, fails):
+    asked, short.dropped = [], []
+
+    def ask(label, task, *a, **k):
+        asked.append(task)
+        if label == "records" and len(asked) <= fails:
+            raise factgraph.CallFailed("records: gave no text (finish_reason length)")
+        return RECORDS.strip("`\n") if label == "records" else ""
+    monkeypatch.setattr(short, "ask", ask)
+    if fails == 3:
+        with pytest.raises(factgraph.CallFailed):
+            short.records()
+        assert len(asked) == 3
+    else:
+        assert "test/t1 CatalyticTest" in short.records() and "at once" in asked[1] and "at once" not in asked[0]

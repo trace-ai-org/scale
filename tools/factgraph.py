@@ -506,7 +506,14 @@ class Short(Run):
 
     # ---- the records
     def records(self) -> str:
-        text = self.linked(self.mend(self.claims(self.name_runs(self.tidy(self.ask("records", RECORDS))))))
+        for n in range(3):                               # without the records there is no graph
+            try:
+                said = self.ask("records", RECORDS + ("\n\nWrite the lines at once, without drafting them first." if n else ""))
+                break
+            except CallFailed:
+                if n == 2:
+                    raise
+        text = self.linked(self.mend(self.claims(self.name_runs(self.tidy(said)))))
         problems = [p for p in self.trouble(text) if "(required for a" in p or "is not one of" in p]
         if len(problems) > 2:                            # what only the source's facts can say goes back once
             try:
