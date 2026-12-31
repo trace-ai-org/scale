@@ -359,7 +359,7 @@ class Homes:
         rid = self._edge(rid, fact)
         n = self.nodes[rid]
         own = self.own(rid)
-        other_form = self._reference(rid, fact, own) or self._variant(fact, own) or self._treated(rid, fact, own)
+        other_form = self._reference(rid, fact, own) or self._variant(fact, own) or self._treated(rid, fact, own) or self._before(rid, fact, own)
         if other_form:
             return self._sibling(rid, other_form, own, self._other_condition(rid, fact), 0.6)
         wide = self._group(rid, fact, own)
@@ -387,6 +387,54 @@ class Homes:
         if not other and at is None:
             return rid
         return self._sibling(rid, x if other else None, own, at)
+
+    def _before(self, rid: str, fact: dict, own: set[tuple]) -> tuple | None:
+        """The sample as made, when the fact says "fresh" and the record is of the activated or the spent one only."""
+        m = re.match(r"\s*(?:the )?(fresh|pristine|as-prepared|as-synthesi[sz]ed|unreacted)\b", fact["subject"], re.I)
+        name = " ; ".join([_name(self.nodes[rid]), *(" ".join(o) for o in own)])
+        if not m or not re.search(r"\b(?:activated|spent|used|post|after)\b", name, re.I) or re.search(r"\b(?:fresh|pristine|as-prepared|before|and|vs|versus)\b", _name(self.nodes[rid]), re.I):
+            return None
+        base = set(words(fact["subject"][m.end():])) - GENERIC
+        if not base or not any(base <= set(o) for o in own) or any(set(o) - GENERIC == base for o in own):
+            return None
+        x = bare(fact["subject"])
+        x = x if x in self.of else words(fact["subject"])[:8]
+        self.spelled.setdefault(x, " ".join(fact["subject"].split()[:8]))
+        return x
+
+    def tie_named(self) -> None:
+        """A run named after one sample and linked only with others gets the link with its own."""
+        for rid, n in list(self.nodes.items()):
+            if n["label"] not in ("CatalyticTest", "Characterization") or not self.tied(rid):
+                continue
+            named = [x for x in self.named(_name(n)) if x in self.of]
+            linked = {self.things[b] for _, a, b in self.links if a == rid and b in self.things and self.nodes[b]["label"] in TESTED}
+            if len(named) != 1 or not linked or any(self._same(named[0], o) or named[0] == o for o in linked) or any(set(o) & set(named[0]) - GENERIC >= set(named[0]) for o in linked):
+                continue
+            got = self.tie(rid, named[0])
+            if got and (got[0], rid, got[1]) not in self.links and any(t == got[0] and a == rid for t, a, _ in self.links):
+                self.links.append((got[0], rid, got[1]))
+                self.lines.append(f"L {got[0]} {self.short(rid)} {self.short(got[1])} @{{at}}")
+
+    def of_several(self, fact: dict, count: int) -> list[tuple]:
+        """The samples of a fact that lists more numbers than samples and does not say which is whose."""
+        got, value = self.named(fact["subject"]), str(fact.get("value") or "")
+        if len(got) < 2 or count <= len(got) or not fact.get("unit") or re.search(r"[A-Za-z;:(]", re.sub(r"\band\b|e(?=[-+]?\d)", "", value)):
+            return []
+        return got
+
+    def for_all(self, rid: str, xs: list[tuple]) -> str:
+        """The record like ``rid`` of all the samples a fact names together."""
+        own = self.own(rid)
+        same = next((i for i, m in self.nodes.items() if m["label"] == self.nodes[rid]["label"] and set(xs) <= self.own(i)
+                     and m["props"].get("technique") == self.nodes[rid]["props"].get("technique")
+                     and self._rest(_name(m), self.own(i)) & self._rest(_name(self.nodes[rid]), own)), None)
+        if same:
+            return same
+        spell = lambda x: next((_name(self.nodes[i]) for i in self.of.get(x, [])), None) or self.spelled.get(x) or " ".join(x)  # noqa: E731
+        x = tuple(w for y in xs for w in y)
+        self.spelled.setdefault(x, " and ".join(spell(y) for y in xs))
+        return self._sibling(rid, x, own, None, 2.0)     # a new record always: none is of them all
 
     def _plain(self, rid: str, x: tuple, fact: dict) -> bool:
         """Whether a record is named for the treated form of a sample and the fact is of the sample as it was."""
@@ -422,7 +470,14 @@ class Homes:
     def _same(self, x: tuple, o: tuple) -> bool:
         """One name inside the other, unless both are records of their own."""
         inside = set(x) <= set(o) or set(o) <= set(x)
-        return inside and not (x in self.of and o in self.of)
+        more = {w for w in set(x) ^ set(o) if self._formula(w)}      # Bi2S3 is not CuS-Bi2S3
+        return inside and not (x in self.of and o in self.of) and not (more and x in self.samples and o in self.samples)
+
+    def _formula(self, word: str) -> bool:
+        """Whether a word of a sample's name is a compound: "cus" of "CuS-Bi2S3"."""
+        said = {m for w in self.samples for m in re.findall(r"[A-Za-z0-9]+", self.spelled.get(w) or next((_name(self.nodes[i]) for i in self.of.get(w, [])), ""))
+                if m.lower() == word}
+        return any(re.fullmatch(r"(?:[A-Z][a-z]?\d*){2,}", m) and re.search(r"[a-z]|\d", m) and set(re.findall(r"[A-Z][a-z]?", m)) <= ELEMENTS for m in said)
 
     def _thing(self, rid: str, fact: dict) -> str | None:
         name, said = self.things.get(rid) or (), " ".join((fact["subject"], fact["statement"], fact["context"] or ""))
@@ -651,11 +706,48 @@ def a_condition(text: str, number: str) -> bool:
     return bool(m and re.search(r"\b(?:at|in|under|with|after|for)\s+(?:~|≈|about |ca\.? )?$", text[:m.start()], re.I))
 
 
+def beside_the_value(fact: dict, number: str, unit: str | None, key: str) -> str:
+    """What to call a number a fact prints beside its own value, when a line files it under the value's quantity: "a peak at 241 cm-1, 150-350 cm-1
+    region" gives a peak and a range looked at. ``""`` when the fact has no value of its own in that unit or the key is another quantity's."""
+    value, text = str(fact.get("value") or ""), "; ".join(str(fact.get(k) or "") for k in ("context", "statement"))
+    plain = lambda u: re.sub(r"\s*(?:vs\.?|versus)\s.*$", "", str(u or "").replace("−", "-")).strip()  # noqa: E731
+    if not re.search(r"\d", value) or not unit or plain(unit) != plain(fact.get("unit")):
+        return ""
+    said = {w[:5] for w in words(fact["statement"])}
+    sure = [w for w in key.lower().split("_") if len(w) > 2 and w not in UNLIKE] or [w for w in key.lower().split("_") if len(w) > 2]
+    m = re.search(rf"(?<![\w.]){re.escape(number.lstrip('<>=~ '))}(?!\d)", text)
+    if not m:
+        return ""
+    clause, after = re.split(r"[;,]", text[:m.start()])[-1], re.split(r"[;,]", text[m.end():])[0]
+    if re.search(r"\b(?:region|window|range|scan(?:ned)?)\b", clause + after, re.I) and re.search(r"\d\s*(?:-|–|—|−|to|\.\.)\s*[-−]?\d", number):
+        return "range_examined"
+    if re.search(r"\bvs\.?\s|\bversus\s", str(unit)) and not re.search(r"\bvs\.?\s|\bversus\s", str(fact.get("unit") or "")):
+        return "applied_potential"
+    if a_condition(text, number.lstrip("<>=~ ")) or not all(w[:5] in said for w in sure):
+        return ""                                        # a setting, or a quantity the line names itself
+    other = re.search(r"\b(?:than|vs\.?|versus|compared (?:to|with)|relative to)\s+(?:the |that of |for )*([A-Za-z][\w./-]*(?: [\w./-]+){0,3}?)\s*\(\s*(?:~|≈|about )?$", clause, re.I)
+    return f"{key}_of_{'_'.join(words(other[1]))}" if other else ""      # "lower than the plain film (5.9)"
+
+
+def said_kind(key: str, fact: dict, unit: str, record: str) -> str | None:
+    """The quantity a key names, without what the fact does not say: a level is no activation energy, the energy of an absorption edge no binding
+    energy, 9:1 no amount. None when the key stands."""
+    text = " ; ".join(str(fact.get(k) or "") for k in ("subject", "statement", "context"))
+    if re.match(r"activation_(?:free_)?energy$", key) and not re.search(r"activat|barrier|\bE\s?a\b|transition|\bTS|kinetic|Arrhenius", text, re.I) and re.search(r"level|path|profile|diagram", text, re.I):
+        free = "free_" if re.search(r"free|\bG\b|ΔG", text, re.I) else ""
+        return f"{free}energy_change" if re.search(r"change|difference|ΔG|ΔE", fact["statement"]) else f"{free}energy_level"
+    if key == "electron_binding_energy" and re.search(r"\bXANES|\bEXAFS|\bXAS\b|[- ]edge\b", f"{text} ; {record}") and not re.search(r"\bXPS\b|photoelectron|binding energ", f"{text} ; {record}", re.I):
+        return "photon_energy"
+    if unit.strip().startswith(":") and re.search(r"(?:^|_)(?:amount|mass|volume|weight)$", key):
+        return "molar_ratio" if re.search(r"\bmolar ratio", text, re.I) else "ratio"
+    return None
+
+
 def relative(key: str, fact: dict) -> str | None:
     """The name of a change in per cent filed under the quantity that changed ("CO2 conversion increase vs unfilled")."""
     if not key or CHANGE.search(key.replace("_", " ")) or str(fact.get("unit") or "").strip() != "%":
         return None
-    text = fact["statement"]
+    text = re.split(r"\s(?:as|when|while)\s", fact["statement"])[0]      # "stays above 90 % as the flow decreases"
     m = CHANGE.search(text)
     if m and len(re.findall(r"(?<![\d.])\d+(?:\.\d+)?", re.sub(r"±\s*[\d.]+", "", str(fact.get("value") or "")))) > 1 and not re.match(
             r"\s*(?:vs\b|versus|over|relative|compared|in\b|of\b)", text[m.end():]) and (

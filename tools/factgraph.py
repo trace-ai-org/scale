@@ -36,7 +36,8 @@ from pathlib import Path
 
 from . import curate, factrecord
 from .build import Builder
-from .factplace import FORMULAS, RUNS, TESTED, TREATED, UNLIKE, Homes, a_condition, about_said, at_quantity, bare, earlier_step, named_in, other_quantity, printed_beside, printed_label, relative, words
+from .factplace import (FORMULAS, RUNS, TESTED, TREATED, UNLIKE, Homes, a_condition, about_said, at_quantity, bare, beside_the_value, earlier_step,
+                        named_in, other_quantity, printed_beside, printed_label, relative, said_kind, words)
 from .lines import expand, split_top
 from .sentences import numbers
 from .curate_lines import (CARD_LABELS, WHOSE, CallFailed, Model, Run, chat_client, compile_lines, kinds_card,
@@ -53,7 +54,8 @@ OF_KIND = {"species": "ChemicalSpecies", "chemicalspecies": "ChemicalSpecies", "
            "model": "Model"}                             # the label an id's kind stands for, when its line gives none the schema has
 LABELS = re.compile(r"\b(?:refs?|references?|tables?|figs?|figures?|schemes?|entr(?:y|ies)|eqs?|section|page|pp?)\b\.?\s*\(?[A-Z]?\d+[a-z]?(?:\s*(?:[,–-]|and|to)\s*[A-Z]?\d+[a-z]?)*|\b(?:19|20)\d\d\b", re.I)
 NOTE = 400                 # characters of a fact kept beside its value
-PART = 70                  # facts, series and table columns assigned in one call
+PART = 70                  # facts assigned in one call
+CURVES = 40                # plotted series assigned in one call: of a longer list a model leaves out many
 REVIEWED = 40                                            # values in one review call
 GENERAL = ("fraction", "ratio", "time", "length", "temperature", "pressure", "mass", "volume", "concentration", "electric_potential",
            "electric_current", "current_density", "electric_charge", "electronic_energy", "reaction_energy", "power", "frequency",
@@ -209,8 +211,8 @@ def of_scale_bar(f: dict, said: str | None) -> bool:
     """Whether the number a line gives is the length of a scale bar, not another one of an image that has a scale bar."""
     n = re.search(r"\d[\d.]*", str(said or f["value"] or ""))
     text = " ; ".join(plain(f[k]) for k in ("subject", "statement", "value", "context"))
-    if not n or not re.search(r"\b(?:scale bar|intensity scale)\b", text, re.I):
-        return False
+    if not n or not re.search(r"\b(?:scale bar|intensity scale)\b", text, re.I) or re.search(r"\d\s*(?:s|min|h|hours?|minutes?)$", str(said or "").strip()):
+        return False                                     # "scale bar 5 µm; 5 min": the time is no length
     n = rf"(?<![\d.]){re.escape(n.group())}(?![\d]|\.\d)"
     label = re.fullmatch(r"(?!.*\b(?:with|from)\b.*scale bar)(?:[\w-]+ ){0,4}scale bars?(?:\s*\([^()]*\))?(?: [\w.-]+){0,6}", str(f["statement"] or "").strip(), re.I) \
         or re.fullmatch(r"(?:[\w-]+ ){0,3}scale bars?", str(f["subject"] or "").strip(), re.I) and not re.search(r"\bfield\b|\bestimated\b", str(f["statement"] or ""), re.I)
@@ -300,7 +302,7 @@ def _exponent(text: str, m: re.Match) -> bool:
 def prints(text, number: str) -> list[re.Match]:
     """Where a text prints a number, as a whole one: 5 is not in "43.5", and 7 not in "Cu-7C"."""
     n = re.escape(plain(number).lstrip("<>=~ "))
-    return [m for m in re.finditer(rf"(?<![\d.])(?<!\d,){n}(?!\d|\.\d|,\d{{3}}(?!\d))", plain(text))
+    return [m for m in re.finditer(rf"(?<![\d.])(?<!\d,)(?<!\de)(?<!\de[-+]){n}(?!\d|\.\d|,\d{{3}}(?!\d))", plain(text))
             if not _exponent(plain(text), m) and not (re.search(r"(?<![\dA-Za-z])[A-Z][A-Za-z]*-$", plain(text)[:m.start()]) and re.match(r"(?![VKAMW]\b)[A-Z]", plain(text)[m.end():]))] if n else []
 
 
@@ -400,6 +402,26 @@ def as_rebuilt(facts: list[dict]) -> list[dict]:
     return [moved(f) if "table" in f else f for f in facts]
 
 
+def two_parts(text: str) -> str:
+    """The records' ids with one slash, as every later step reads them: "test/cpe/cu-1" is test/cpe-cu-1, in its links too."""
+    deep = set(re.findall(r"(?m)^[\s`*-]*(?:[A-Z]\w+\s+)?([a-z]\w*/[\w.-]+/)(?=[\w.{-]+[\w.{},/-]*\s)", text))
+    for x in sorted(deep, key=len, reverse=True):
+        text = re.sub(rf"(?<![\w/.-]){re.escape(x)}(?=[\w.{{-])", x[:-1] + "-", text)
+    return two_parts(text) if deep else text
+
+
+def series_named(text: str) -> list[str]:
+    """The series and cells an assignment's first word names: "fig2:s1,fig2:s3..s5" is four."""
+    out = []
+    for part in re.split(r",\s*", text):
+        m = re.fullmatch(r"(\w+):s(\d+)(?:\.\.|-|–)(?:\1:)?s?(\d+)", part)
+        if m and int(m[2]) <= int(m[3]) < int(m[2]) + 200:
+            out += [f"{m[1]}:s{n}" for n in range(int(m[2]), int(m[3]) + 1)]
+        else:
+            out += [part] if ":s" in part else []
+    return out
+
+
 class Short(Run):
     """The records and the assignment of a fact record's facts (module docstring)."""
 
@@ -462,13 +484,17 @@ class Short(Run):
         f = self.ids[sid]
         return " | ".join(x for x in (f["subject"], f["statement"], f"{f['value'] or ''} {f['unit'] or ''}".strip(), f["context"]) if x)
 
-    def plotted(self) -> str:
-        """The series and tables, without their points and cells."""
+    def plotted(self, only: list[str] | None = None, tables: bool = True) -> str:
+        """The series (``only`` these) and tables, without their points and cells."""
         out = ["# Plotted series (id, subject | quantity (unit) against x | context | values)"]
         for key, f in self.series.items():
+            if only is not None and key not in only:
+                continue
             ys = [y for _, y in f["points"] if isinstance(y, (int, float))]
             out.append(f"{key} {f['subject']} | {f['statement']} ({f['unit'] or '1'}) against {f['x']} ({f['x_unit'] or '1'})"
                        + (f" | {f['context']}" if f["context"] else "") + (f" | {len(ys)}: {min(ys):g}..{max(ys):g}" if ys else ""))
+        if not tables:
+            return "\n".join(out)
         out.append("\n# Tables (data rows from 1; columns by number)")
         for t in (json.loads((self.folder / "work" / "doc_map.json").read_text(encoding="utf-8")) or {}).get("tables") or []:
             rows = [r.split("\t") for s in t["segments"] for r in (self.folder / s["tsv"]).read_text(encoding="utf-8").splitlines()]
@@ -573,6 +599,7 @@ class Short(Run):
 
         def slug(x: str) -> str:
             return re.sub(r"[^a-z0-9]+", "-", re.sub(r"[+⁺]", "-plus-", "".join(greek.get(c, c) for c in x)).lower()).strip("-")
+        text = two_parts(text)
         given: dict[str, str] = {}                       # {id: the name it was made of}
 
         def new_id(kind: str, name: str) -> str:
@@ -808,16 +835,19 @@ class Short(Run):
             shown = "\n".join(f"{numeric.index(sid) + 1} {'(another work) ' if self.ids[sid]['cited'] else ''}{self.line_of(sid)}" for sid in part)
             if shown:
                 jobs.append((f"assign{k + 1}", "# The facts\n\n" + shown))
-        if self.series or "\n  row " in self.plotted():
-            jobs.append(("assign_plots", self.plotted()))
+        curves = list(self.series)
+        for k in range(0, max(1, len(curves)), CURVES):  # the tables go with the first
+            some = self.plotted(curves[k:k + CURVES], tables=not k)
+            if curves or "\n  row " in some:
+                jobs.append((f"assign_plots{k // CURVES + 1 if k else ''}", some))
 
         def one(job):
             return self.ask(job[0], "", model=self.placer, messages=[{"role": "system", "content": ASSIGN + "\n\n" + head},
                                                   {"role": "user", "content": job[1] + "\n\n# Now the lines\n\n" + (
                                                    "This message has no numbered facts, only series and tables. Write a line for every one of: "
-                                                   + ", ".join(self.series) + "".join(f"; the columns of {t}" for t in re.findall(r"(?m)^(tab\w+): ", job[1]))
+                                                   + ", ".join(re.findall(r"(?m)^(\S+:s\d+) ", job[1])) + "".join(f"; the columns of {t}" for t in re.findall(r"(?m)^(tab\w+): ", job[1]))
                                                    + ". Series of one figure with the same record, key and about share a line. "
-                                                   if job[0] == "assign_plots" else "") + "`<facts> <record> <property> "
+                                                   if job[0].startswith("assign_plots") else "") + "`<facts> <record> <property> "
                                                    "<key> <about>`, with ` = <number> <unit>` where a fact prints several. Use only records of the "
                                                    "list. A fact that fits none gets no line. Start with the first line; no word of explanation."}])
         from concurrent.futures import ThreadPoolExecutor
@@ -826,7 +856,7 @@ class Short(Run):
         again = []                                       # a call that failed is asked again in halves
         for j, g in zip(jobs, got):
             if isinstance(g, CallFailed):
-                facts = j[1].splitlines()[2:] if j[0] != "assign_plots" else []
+                facts = j[1].splitlines()[2:] if not j[0].startswith("assign_plots") else []
                 half = (len(facts) + 1) // 2
                 again += [(f"{j[0]}{c}", "# The facts\n\n" + "\n".join(x)) for c, x in (("a", facts[:half]), ("b", facts[half:])) if x] or [j]
         with ThreadPoolExecutor(self.workers) as pool:
@@ -836,16 +866,25 @@ class Short(Run):
         self.values(text, got)                           # what no line took goes back once, on its own
         series = [x for x in self.series if x not in self.taken]
         open_ = self.unplaced(numeric)
-        if series or len(open_) > 5:
-            plots = "\n".join(x for x in self.plotted().splitlines() if x.split(" ", 1)[0] in series)
-            shown = "\n".join(f"{numeric.index(sid) + 1} {self.line_of(sid)} || not placed: {', '.join(n)}" for sid, n in open_.items())
-            more = self._tried(one, ("assign_rest", "# Not placed yet\n\nPlace each series, and in each fact each number after `not placed:` "
-                                     "with its own line (` = <number> <unit>`); skip a number that is no quantity of the work (an "
-                                     "address, a date, a label).\n\n" + plots + "\n\n" + shown))
-            if isinstance(more, CallFailed):
-                self.failures["assign_rest"] = str(more)
-            else:
-                got.append(more)
+        for sid in numeric:                              # a fact no line took, though its number stands elsewhere too
+            f = self.ids[sid]
+            if sid not in self.taken | set(open_) and re.search(r"\d", str(f["value"] or "")) and not f["cited"] \
+                    and not (f["type"] in ("material", "limitation") and not f["unit"]):
+                open_[sid] = [str(f["value"])]
+        rest = [("", series[k:k + CURVES]) for k in range(0, len(series), CURVES)]
+        if len(open_) > 5:
+            rest += [(k, []) for k in range(0, len(open_), PART)]
+        told = ("# Not placed yet\n\nPlace each series, and in each fact each number after `not placed:` with its own line (` = <number> <unit>`); "
+                "skip a number that is no quantity of the work (an address, a date, a label).\n\n")
+        again = [(f"assign_rest{n or ''}", told + (self.plotted(some, tables=False) if some else "# The facts\n\n" + "\n".join(
+            f"{numeric.index(sid) + 1} {self.line_of(sid)} || not placed: {', '.join(xs)}" for sid, xs in list(open_.items())[at:at + PART])))
+            for n, (at, some) in enumerate(rest)]
+        with ThreadPoolExecutor(self.workers) as pool:
+            for j, more in zip(again, pool.map(lambda j: self._tried(one, j), again)):
+                if isinstance(more, CallFailed):
+                    self.failures[j[0]] = str(more)
+                else:
+                    got.append(more)
         return got
 
     def review(self, text: str) -> None:
@@ -912,6 +951,7 @@ class Short(Run):
         self.main: set[str] = set()                      # the facts whose own value, not only a condition of it, was placed
         self.cells: set[str] = set()                     # the table cells a line took
         self.unprinted: list[str] = []
+        self.unknown: list[str] = []                     # lines that name a record there is not
         self.placed: list[str] = []
         self.put: dict[tuple, str] = {}                  # {(assignment line, fact): the fact and where its value went}
 
@@ -964,6 +1004,8 @@ class Short(Run):
         homes = Homes(b.nodes, [(k["type"], k["source"], k["target"]) for k in b.links], self.rec["names"],
                       lambda i: i[len(prefix):] if i.startswith(prefix) else i, b.spec["edges"])
         homes.kept = {k: tuple(v.get("required") or ()) for k, v in b.spec["nodes"].items()}
+        homes.tie_named()
+        heads.extend(x.replace("{at}", first) for x in homes.lines)
         meaning = {}
         for x in self.rec["names"]:                      # what the source's abbreviations stand for
             short, _, what = x.partition("|")
@@ -1033,6 +1075,10 @@ class Short(Run):
                 to = sent(to, self.told.get(key), at, f)
             return to if to is None or "result_values" in b._declared(label=b.nodes[b.rid(to)]["label"]) else None
 
+        def kind_is_open(declared: dict, prop: str) -> bool:
+            """Whether a property takes any quantity, so that the line's key says which."""
+            return prop in ("result_values", "conditions", "settings", "outcomes") or (declared.get(prop) or {}).get("type") == "map"
+
         def label_of(f: dict, number: str, key: str) -> str:
             """The key, unless the fact prints the number under another quantity's name."""
             for part in (str(f["context"] or ""), str(f["value"] or ""), str(f["statement"] or "")):
@@ -1059,6 +1105,8 @@ class Short(Run):
             tok = [t for n, t in enumerate(s.split()) if not (n == 1 and re.fullmatch(r"[A-Z]\*?", t))]
             if len(tok) > 2 and "/" in tok[1] and "/" not in tok[0]:    # the record on the line itself
                 rec_ids = [tok[1]] if b.rid(tok[1]) in b.nodes else []
+                if not rec_ids:
+                    self.unknown.append(raw.strip()[:120])
                 tok = [tok[0], *tok[2:]]
             elif any(b.rid(t) in b.nodes and b.nodes[b.rid(t)]["label"] not in ("ChemicalSpecies", "Material") for t in tok[1:] if "/" in t):
                 rec_ids = []                             # it names a record where none belongs: not the last line's
@@ -1070,7 +1118,7 @@ class Short(Run):
             about = next((t for t, lab in of_ if lab in ("ChemicalSpecies", "Material")), "")      # by its label, whatever its id's kind
             whose = next((t for t, lab in of_ if lab in TESTED and lab != "Material"), "")
             declared = b._declared(label=b.nodes[b.rid(rid)]["label"])
-            which = re.findall(r"tab\w+:[\d.,]+:\d+|\w+:s\d+", tok[0])
+            which = re.findall(r"tab\w+:[\d.,]+:\d+", tok[0]) or [x for x in series_named(tok[0]) if re.fullmatch(r"\w+:s\d+", x)]
             for a, z in re.findall(r"(?<![\w:.])(\d+)(?:-(\d+))?(?![\w:.])", tok[0]) if ":" not in tok[0] else []:
                 which += [self.numeric[n - 1] for n in range(int(a), int(z or a) + 1) if 0 < n <= len(self.numeric)]
             named_ = [str(v) for v in (b.nodes[b.rid(about)]["props"].get("name"), b.nodes[b.rid(about)]["props"].get("formula"),
@@ -1181,6 +1229,8 @@ class Short(Run):
                     num_said = bounded(f, num_said) + num_said      # "below 10" neither
                     for a, z in several(f["value"]):     # one end of a range is not the value
                         part = as_range(str(f["value"]))[a:z].strip()
+                        if num_said[:1] == "~" and re.match(rf"{re.escape(num_said[1:])}\s*(?:\.\.|–|—|-|to)\s*(?:~|≈)?\d", part):
+                            num_said = num_said[1:]      # "~140-165" is a range too
                         if part != num_said and part.startswith(num_said) and re.match(r"\s*(?:\.\.|–|—|-|to|±)\s*(?:about |~|≈)?\d", part[len(num_said):]):
                             num_said = part
                         elif part != num_said and re.search(rf"\d\s*(?:\.\.|–|—|-|to)\s*(?:about |~|≈)?{re.escape(num_said)}$", part):
@@ -1193,6 +1243,7 @@ class Short(Run):
                         continue
                     of_value = bool(prints(whole["value"], num_said) or num_said in str(whole["value"] or "") and ".." in num_said) and not (
                         unit_ and whole["unit"] and plain(unit_) != plain(whole["unit"]) and plain(unit_) not in plain(whole["unit"]))
+                    aside = "" if of_value else beside_the_value(whole, num_said, unit_, key if kind_is_open(declared, prop) else prop)
                     f = dict(f, value=num_said, unit=unit_,
                              statement=(key or prop).replace("_", " "))
                 elif one in self.main:                   # a fact is one value of one record
@@ -1204,7 +1255,16 @@ class Short(Run):
                     if beside_:
                         whole = dict(whole, subject=next((n for i in homes.of.get(beside_, []) for n in [b.nodes[i]["props"]["name"]]),
                                                          homes.spelled.get(beside_) or " ".join(beside_)))
-                to = home(rid, whole, at)
+                if said and of_value:
+                    of_all = homes.of_several(whole, len(several(whole["value"])))
+                    if of_all and b.nodes[b.rid(rid)]["label"] in RUNS and len(homes.own(b.rid(rid))) == 1:
+                        n_ = len(homes.lines)            # which of the samples a number is of, the fact does not say
+                        to = homes.short(homes.for_all(b.rid(rid), of_all))
+                        heads.extend(x.replace("{at}", at) for x in homes.lines[n_:])
+                    else:
+                        to = home(rid, whole, at)
+                else:
+                    to = home(rid, whole, at)
                 if to is None and whole["type"] == "material" and whole["subject"]:
                     to = material(whole["subject"], at)      # an amount or grade of a thing nobody wrote a record for
                 told_ = self.told.get((raw, one))         # what the review said of this value
@@ -1258,7 +1318,18 @@ class Short(Run):
                         printed_as = changed_
                         if kind_of != "map" and prop_ != "result_values" and "result_values" in declared_:
                             prop_, kind_of = "result_values", "list"
-                if told_ and told_.startswith("as "):
+                if said and aside and not printed_as:
+                    printed_as = aside                   # a number beside the fact's value is not another value of it
+                    if kind_of != "map" and prop_ != "result_values":
+                        prop_ = next((x for x in ("conditions", "result_values", "properties") if x in declared_), prop_)
+                        kind_of = declared_[prop_].get("type")
+                asked = printed_as or (key if kind_of == "map" or prop_ == "result_values" else prop_)
+                right = said_kind(asked or "", whole, str(f["unit"] or ""), str(b.nodes[b.rid(rid_)]["props"].get("name", "")))
+                if right and right != asked:
+                    printed_as = right
+                    if kind_of != "map" and prop_ != "result_values" and "result_values" in declared_:
+                        prop_, kind_of = "result_values", "list"
+                if told_ and told_.startswith("as ") and not (aside if said else ""):
                     printed_as = key_of(told_[3:])[:60] or printed_as
                     if kind_of == "value" or kind_of == "list" and prop_ != "result_values":
                         alt = next((p for p in ("result_values", "conditions", "properties", "settings") if p in declared_), None)
@@ -1345,7 +1416,7 @@ class Short(Run):
         left += [s for s in self.series if s not in self.taken]
         left += [f["table"] for f in self.rec["facts"] if "table" in f and digit(f) and f["table"] not in self.cells | by_words | shown]
         out: dict = {"failed": self.failures, "records": len(nodes), "links": len(links), "dropped_records": self.dropped[:n],
-                     "dropped_values": self.dropped[n:], "not_printed": self.unprinted, "facts": len(self.numeric) + len(self.series), "not_assigned": left,
+                     "dropped_values": self.dropped[n:], "not_printed": self.unprinted, "unknown_record": self.unknown, "facts": len(self.numeric) + len(self.series), "not_assigned": left,
                      "numbers_not_placed": self.unplaced(self.numeric), "not_matched": self.unmatched,
                      "reviewed": self.reviewed, "moved_by_review": len(self.told), "written": False}
         if not b.problems and nodes:

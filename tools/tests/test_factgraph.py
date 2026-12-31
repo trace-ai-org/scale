@@ -630,6 +630,8 @@ def test_only_an_error_bar_is_one():
     ("18−20", "nm", "", "2 test/t1 result_values size = 18 nm", ((18, 20), "nm")), ("≤2", "%", "at 500−600 °C", "2 test/t1 conditions temperature = 500 °C", ((500, 600), "°C")),
     ("138 mA cm⁻² from 10⁻⁷ to about 10⁻³ $ mg⁻¹", None, "", "2 test/t1 conditions catalyst_cost = 10⁻³ $ mg⁻¹", (0.001, None)),
     ("4 / 8", "cm-1 / -", "", "2 test/t1 conditions spectral_resolution = 4", (4, "cm-1")), ("100 / 5 × 5", "µL / mm2", "100 µL of 1 M KOH", "2 test/t1 conditions volume = 100", (100, "µL")),
+    ("5 / 1e-2..1e-5", "mV / Hz", "5 mV amplitude", "2 test/t1 conditions amplitude = 5", (5, "mV")),
+    ("~140-165", "cm-1", "", "2 test/t1 result_values wavenumber = 140 cm-1", ((140, 165), "cm-1")),
     ("0.24", "V / µm", "", "2 test/t1 result_values ratio = 0.24", (0.24, "V / µm"))])
 def test_a_range_a_power_and_a_pair_of_units_are_taken_whole(tmp_path, value, unit, context, line, want):
     got, s = placed(tmp_path, [fact("result", "Cu-1", "a result", value, unit, context)], line)
@@ -657,7 +659,7 @@ def test_a_number_of_a_list_says_what_the_list_is(short):
 
 @pytest.mark.parametrize("statement, value, said, want", [
     ("scale bar", "5", None, True), ("HRTEM scale bar and layer", "10", None, True), ("SEM image, scale bar 20 µm", "20", None, True), ("20 µm scale bar", None, "20 µm", True),
-    ("simulation with a white scale bar", "CA:156", "156 °", False), ("z-axis decay distance", "1.16", None, False), ("scale bar", "5", "0.1", False)])
+    ("simulation with a white scale bar", "CA:156", "156 °", False), ("z-axis decay distance", "1.16", None, False), ("scale bar", "5", "0.1", False), ("scale bar 5 µm (film, 5 min)", "5 µm", "5 min", False)])
 def test_only_the_length_of_a_scale_bar_is_one(statement, value, said, want):
     assert factgraph.of_scale_bar(fact("result", "Cu", statement, value, context="0.1 M KOH; scale bar 10 nm" if "white" in statement else ""), said) is want
 
@@ -695,3 +697,43 @@ def test_a_number_beside_a_letter_is_still_one():
 def test_a_scale_bar_named_in_other_words(subject, statement):
     assert factgraph.of_scale_bar(fact("result", subject, statement, "20", "nm"), None)
     assert not factgraph.of_scale_bar(fact("result", subject, "field width estimated from scale bar", "20", "nm"), None)
+
+
+def test_many_curves_are_assigned_in_parts_and_what_is_left_out_is_asked_again(short):
+    first = next(iter(short.series))
+    fig, base = first.split(":")[0], short.series[first]
+    short.series = {f"{fig}:s{n}": dict(base) for n in range(1, factgraph.CURVES + 6)}
+    asked = []
+
+    def model(messages):
+        text = messages[-1]["content"]
+        asked.append(text)
+        keys = re.findall(r"(?m)^(\S+:s\d+) ", text)
+        return "\n".join(f"{k} test/t1 result_values faradaic_efficiency species/co" for k in (keys if "Not placed" in text else keys[1:]))
+    short.model = short.fixer = short.placer = model
+    answers = short.assign(BASE)
+    plots = [x for x in asked if "series and tables" in x and "# Plotted" in x and "Not placed" not in x]
+    assert len(plots) == 2 and all(len(re.findall(r"(?m)^\S+:s\d+ ", x)) <= factgraph.CURVES for x in plots)
+    assert sum("# Tables" in x for x in plots) == 1
+    short.values(BASE, answers)
+    assert set(short.series) <= short.taken              # the one each part left out came back
+
+
+def test_an_id_of_three_parts_is_one_record_everywhere(tmp_path):
+    text = """test/cpe/{cu-1,cu-2} CatalyticTest @1.1 | name="run of {Cu-1, Cu-2}"
+L USES_CATALYST test/cpe/cu-1 sample/s/cu-1
+sample/s/cu-1 Sample @1.1 | name="Pt/C/test/cpe"
+char/a Characterization @1.1 | name="x"; note="see test/cpe"
+"""
+    got = factgraph.two_parts(text)
+    assert "test/cpe-{cu-1,cu-2} CatalyticTest" in got and "L USES_CATALYST test/cpe-cu-1 sample/s-cu-1" in got
+    assert 'name="Pt/C/test/cpe"' in got and factgraph.two_parts(got) == got
+
+
+def test_a_range_of_series_is_all_of_them_and_an_unknown_record_is_reported(short):
+    assert factgraph.series_named("fig2:s1,fig2:s3..s5,fig2:s7-s8,fig4b:s2..fig4b:s3") == [
+        "fig2:s1", "fig2:s3", "fig2:s4", "fig2:s5", "fig2:s7", "fig2:s8", "fig4b:s2", "fig4b:s3"]
+    assert factgraph.series_named("fig2:s5..s2") == ["fig2:s5..s2"] and factgraph.series_named("1,2-4") == []
+    short.numeric = list(short.ids)
+    short.values(BASE, ["2 test/nobody result_values faradaic_efficiency"])
+    assert short.unknown == ["2 test/nobody result_values faradaic_efficiency"]

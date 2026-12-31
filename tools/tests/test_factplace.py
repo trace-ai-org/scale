@@ -1,8 +1,8 @@
 """Whose value is it (tools/factplace.py)."""
 import pytest
 
-from scale.factplace import (Homes, a_condition, at_quantity, bare, named_in, other_quantity, printed_beside, printed_label,
-                             relative, words)
+from scale.factplace import (Homes, a_condition, at_quantity, bare, beside_the_value, named_in, other_quantity, printed_beside,
+                             printed_label, relative, said_kind, words)
 
 P = "ex:p/"
 
@@ -395,3 +395,79 @@ def test_a_part_of_a_samples_name_is_not_the_sample():
     assert h.home("cat/cu", f("Cu/ZnO")) == "cat/cuzno" and h.home("cat/cu", f("Cu")) == "cat/cu"
     assert h.home("cat/fe", f("Fe/CeO2", "217 vs 162", "mass before vs after")) == "cat/feceo2"
     assert h.home("species/co", f("Co")) == "material/co" == h.home("species/co", f("metallic Co")) and h.home("material/co", f("CO")) == "species/co"
+
+
+def graph(nodes, links, listed=()):
+    edges = {"CHARACTERIZES": {"from": ["Characterization"], "to": ["Catalyst"]}, "USES_CATALYST": {"from": ["CatalyticTest"], "to": ["Catalyst"]}}
+    return Homes({P + i: {"label": lab, "props": {"name": name}} for i, lab, name in nodes}, [(t, P + a, P + b) for t, a, b in links],
+                 list(listed), lambda i: i[len(P):], edges)
+
+
+def test_a_fresh_sample_is_not_the_activated_one():
+    h = graph([("catalyst/a", "Catalyst", "activated CuFeO2"), ("char/x", "Characterization", "XPS of activated CuFeO2")],
+              [("CHARACTERIZES", "char/x", "catalyst/a")], ["CuFeO2 | oxide catalyst", "activated CuFeO2 | reduced catalyst"])
+    new = h.home(P + "char/x", fact("fresh CuFeO2", "O 1s peak"))
+    assert new != P + "char/x" and "fresh CuFeO2" in h.nodes[new]["props"]["name"]
+    assert h.home(P + "char/x", fact("activated CuFeO2", "O 1s peak")) == P + "char/x"
+    both = graph([("catalyst/a", "Catalyst", "activated CuFeO2"), ("char/x", "Characterization", "XPS of fresh and activated CuFeO2")],
+                 [("CHARACTERIZES", "char/x", "catalyst/a")])
+    assert both.home(P + "char/x", fact("fresh CuFeO2")) == P + "char/x"
+
+
+def test_a_compound_is_not_the_composite_it_is_in():
+    h = graph([("catalyst/c", "Catalyst", "CuS-Bi2S3"), ("char/x", "Characterization", "XRD of CuS-Bi2S3")], [("CHARACTERIZES", "char/x", "catalyst/c")],
+              ["CuS-Bi2S3 | precursor catalyst", "Bi2S3 | sulfide catalyst"])
+    h.spelled.update({words("Bi2S3"): "Bi2S3", words("CuS-Bi2S3"): "CuS-Bi2S3"})
+    new = h.home(P + "char/x", fact("Bi2S3", "peak position"))
+    assert h.nodes[new]["props"]["name"] == "XRD of Bi2S3" and h.home(P + "char/x", fact("CuS-Bi2S3")) == P + "char/x"
+
+
+def test_a_run_named_after_a_sample_is_linked_with_it():
+    nodes = [("catalyst/er", "Catalyst", "Er SAC"), ("catalyst/fe", "Catalyst", "Fe SAC"), ("char/x", "Characterization", "EXAFS of Er SAC")]
+    h = graph(nodes, [("CHARACTERIZES", "char/x", "catalyst/fe")])
+    h.tie_named()
+    assert h.lines == ["L CHARACTERIZES char/x catalyst/er @{at}"]
+    h.tie_named()
+    assert len(h.lines) == 1
+    h = graph(nodes, [("CHARACTERIZES", "char/x", "catalyst/er"), ("CHARACTERIZES", "char/x", "catalyst/fe")])
+    h.tie_named()
+    assert h.lines == []
+
+
+def test_a_list_for_several_samples_is_put_on_none_alone():
+    h = graph([("catalyst/a", "Catalyst", "Cu-1"), ("catalyst/b", "Catalyst", "Cu-2"), ("char/x", "Characterization", "XPS of Cu-1")],
+              [("CHARACTERIZES", "char/x", "catalyst/a")])
+    many = fact("Cu-1, Cu-2", value="1, 2, 3, 4", unit="eV")
+    assert h.of_several(fact("Cu-1, Cu-2", value="H2:CO2 = 3:1; 1 bar; 320 °C", unit=None), 4) == []      # what all were run at
+    xs = h.of_several(many, 4)
+    assert len(xs) == 2 and h.of_several(many, 2) == [] and h.of_several(fact("Cu-1", value="1, 2, 3", unit="eV"), 3) == []
+    new = h.for_all(P + "char/x", xs)
+    assert h.nodes[new]["props"]["name"] == "XPS of Cu-1 and Cu-2" and h.for_all(P + "char/x", xs) == new
+
+
+@pytest.mark.parametrize("statement, value, unit, context, number, own, key, want", [
+    ("Raman peak wavenumber", "241.2 → 237.8", "cm-1", "shifted, 150-350 cm-1 region", "150-350", "cm-1", "wavenumber", "range_examined"),
+    ("Overpotential for ethanol", "0.48", "V", "in KCl at -0.4 V vs RHE", "-0.4", "V vs RHE", "overpotential", "applied_potential"),
+    ("charge-transfer resistance", "2.1", "Ω", "lower than the plain film (5.9 Ω)", "5.9", "Ω", "resistance", "resistance_of_plain_film"),
+    ("cross-section feature position", "10.25", "eV", "rapid rise above 10.3 eV", "10.3", "eV", "feature_position", ""),
+    ("CO faradaic efficiency", "94", "%", "30 % CO2 in the feed", "30", "%", "co2_share", ""),
+    ("CO faradaic efficiency", "94", "%", "with 30 % CO2", "30", "%", "faradaic_efficiency", ""),
+    ("CO faradaic efficiency", None, None, "94 % at first", "94", "%", "faradaic_efficiency", ""),
+    ("CO faradaic efficiency", "94", "%", "10 h", "10", "h", "faradaic_efficiency", "")])
+def test_a_number_beside_the_value_is_not_the_value(statement, value, unit, context, number, own, key, want):
+    assert beside_the_value(fact("Cu", statement, context, value=value, unit=unit), number, own, key) == want
+
+
+@pytest.mark.parametrize("key, statement, unit, record, want", [
+    ("activation_free_energy", "Free-energy levels on the H2 path", "eV", "DFT", "free_energy_level"), ("activation_free_energy", "maximum free energy change ΔGmax, H2 pathway", "eV", "DFT", "free_energy_change"),
+    ("activation_free_energy", "free energy barrier level", "eV", "DFT", None),
+    ("electron_binding_energy", "peaks labelled pyridinic N", "eV", "N K-edge XANES", "photon_energy"), ("electron_binding_energy", "N 1s peak", "eV", "XPS", None),
+    ("nitrate_amount", "co-precipitation with molar ratios of 9:1", ":1", "", "molar_ratio"), ("nitrate_amount", "used", "g", "", None)])
+def test_a_key_says_no_more_than_the_fact(key, statement, unit, record, want):
+    assert said_kind(key, fact("Cu", statement), unit, record) == want
+
+
+def test_what_happens_as_something_else_falls_is_no_fall():
+    f = fact("Er SAC", "FE remains above 90% as CO2 flow rate decreases", value="94", unit="%")
+    assert relative("faradaic_efficiency", f) is None
+    assert relative("faradaic_efficiency", fact("Er SAC", "FE decrease after 10 h", value="4", unit="%")) == "faradaic_efficiency_decrease"
