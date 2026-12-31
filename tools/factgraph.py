@@ -40,7 +40,7 @@ from .factplace import (FORMULAS, RUNS, TESTED, TREATED, UNLIKE, Homes, a_condit
                         named_in, other_quantity, printed_beside, printed_label, relative, said_kind, words)
 from .lines import expand, split_top
 from .sentences import numbers
-from .curate_lines import (CARD_LABELS, WHOSE, CallFailed, Model, Run, chat_client, compile_lines, kinds_card,
+from .curate_lines import (CARD_LABELS, WHOSE, CallFailed, Model, Run, compile_lines, kinds_card,
                            missing_required, rules, schema_card)
 
 CLAIM_KINDS = ("conclusion", "generalization", "law", "mechanism", "comparison", "causal", "structure_property", "data_quality", "finding")
@@ -55,6 +55,8 @@ OF_KIND = {"species": "ChemicalSpecies", "chemicalspecies": "ChemicalSpecies", "
 LABELS = re.compile(r"\b(?:refs?|references?|tables?|figs?|figures?|schemes?|entr(?:y|ies)|eqs?|section|page|pp?)\b\.?\s*\(?[A-Z]?\d+[a-z]?(?:\s*(?:[,–-]|and|to)\s*[A-Z]?\d+[a-z]?)*|\b(?:19|20)\d\d\b", re.I)
 NOTE = 400                 # characters of a fact kept beside its value
 PART = 70                  # facts assigned in one call
+LONG = 230_000             # characters of facts whose records one answer still holds
+STRETCH = 60_000           # characters of facts whose records one call of several writes
 CURVES = 40                # plotted series assigned in one call: of a longer list a model leaves out many
 REVIEWED = 40                                            # values in one review call
 GENERAL = ("fraction", "ratio", "time", "length", "temperature", "pressure", "mass", "volume", "concentration", "electric_potential",
@@ -80,6 +82,17 @@ characterization, test, computation and electrolyte or reactor the facts are abo
   structure_property or conclusion> <supporting record> <supporting record>`. Never write a
   claim's text again; leave out a claim of a cited work.
 - No comments, no headings."""
+
+AT_ONCE = "\n\nWrite the lines at once, without drafting them first."
+
+SOME = """The facts above are one stretch of a longer source. The records written from the stretches before it are listed below by id,
+label and name. Write only the records this stretch needs that the list lacks, and the links between them and the listed
+ones; use a listed record by its id and never write it, or the same thing under another name, again. When the stretch needs
+no new record, answer `none`. Write no CLAIM line."""
+
+CLAIMS = """The records of this source are listed above by id, label and name, and its claims by their fact ids. Write the claims of this
+work, one line each, at most 30, the main ones when there are more: `CLAIM <claim fact> <finding, mechanism, comparison,
+causal, structure_property or conclusion> <supporting record> <supporting record>`. Nothing else."""
 
 LINKS = """These records do not say what they are of. For each, give the samples, catalysts, electrodes or materials of the list it was made
 on, and what else the schema links it with. One line per link, both records by their ids:
@@ -506,13 +519,15 @@ class Short(Run):
 
     # ---- the records
     def records(self) -> str:
-        for n in range(3):                               # without the records there is no graph
+        said = None
+        for n in range(2 if len(self.context) <= LONG else 0):
             try:
-                said = self.ask("records", RECORDS + ("\n\nWrite the lines at once, without drafting them first." if n else ""))
+                said = self.ask("records", RECORDS + (AT_ONCE if n else ""))
                 break
             except CallFailed:
-                if n == 2:
-                    raise
+                continue
+        if said is None:                                 # too much for one answer
+            said = self.in_stretches()
         text = self.linked(self.mend(self.claims(self.name_runs(self.tidy(said)))))
         problems = [p for p in self.trouble(text) if "(required for a" in p or "is not one of" in p]
         if len(problems) > 2:                            # what only the source's facts can say goes back once
@@ -521,6 +536,60 @@ class Short(Run):
             except CallFailed:
                 pass
         return self.drop(self.apart(text))
+
+    def stretches(self) -> list[str]:
+        """The facts, and then the plotted series and tables, in pieces of about ``STRETCH`` characters."""
+        out: list[str] = []
+        for whole in (self.facts_text(lambda f: True), self.plotted()):
+            piece: list[str] = []
+            for line in whole.splitlines():
+                if piece and sum(map(len, piece)) + len(line) > STRETCH:
+                    out.append("\n".join(piece))
+                    piece = []
+                piece.append(line)
+            out.append("\n".join(piece))
+        return [x for x in out if re.search(r"(?m)^(?:S?\d+\.\d+ |\S+:s\d+ |  row \d+:)", x)]
+
+    def listed(self, text: str) -> str:
+        """The records of ``text``, one line each: id, label | name."""
+        b = Builder(self.folder, self.repo)
+        compile_lines(b, text, self.figures)
+        return "\n".join(f"{'/'.join(i.rsplit('/', 2)[-2:])} {n['label']} | {str(n['props'].get('name', ''))[:80]}"
+                         for i, n in b.nodes.items() if n["label"] not in ("Claim", "Variable"))
+
+    def in_stretches(self) -> str:
+        """The records of a source too long for one answer: a call per stretch of its facts, each told the records there
+        are, and one for the claims. A stretch no call answers is named in ``failures``."""
+        names = "\n".join("Name: " + n for n in self.rec["names"])
+        text, parts, failed = "", self.stretches(), ""
+        for k, part in enumerate(parts, 1):
+            have = self.listed(text)
+            known = {x.split(" ", 1)[0] for x in have.splitlines()}
+            for n in range(3):
+                try:
+                    said = self.ask(f"records{k}", RECORDS + "\n\n" + SOME + (AT_ONCE if n else "") + "\n\n# The records there are\n\n"
+                                    + (have or "none yet"), context=f"# The facts, stretch {k} of {len(parts)}\n\n{names}\n\n{part}")
+                    self.failures.pop(f"records{k}", None)
+                    break
+                except CallFailed as e:
+                    self.failures[f"records{k}"] = failed = str(e)
+            else:
+                continue
+            for raw in self.tidy(said).splitlines():
+                if re.match(r"\W*(?:CLAIM\b|none\W*$)", raw):
+                    continue
+                again = raw.split(" ", 1)[0] in known    # a record written again keeps its first line; the links under it stand
+                text += "\n" + (re.sub(r"\s*(?<!\|)\|(?!\|).*$", "", raw) if again else raw)
+        if not self.listed(text):
+            raise CallFailed(failed or "records: the answers name no record")
+        claims = "\n".join(f"{sid} {self.line_of(sid)}" for sid, f in self.ids.items() if f["type"] == "claim" and not f["cited"])
+        if claims:
+            try:
+                said = self.ask("claims", CLAIMS, context=f"# The records\n\n{self.listed(text)}\n\n# The claims\n\n{claims}")
+                text += "\n" + "\n".join(x for x in said.splitlines() if re.match(r"\W*CLAIM\b", x))
+            except CallFailed as e:
+                self.failures["claims"] = str(e)
+        return text.strip()
 
     def linked(self, text: str) -> str:
         """The records with a link from each test, characterization and computation to what it is of: the sample its name or
@@ -1454,17 +1523,17 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     rec = json.loads((a.record / "work" / "facts" / "record.json").read_text(encoding="utf-8"))
     rec["facts"] = [factrecord.in_place(f) for f in rec["facts"]]
-    model = (chat_client(a.base_url, a.model, os.environ.get(a.key_env) if a.key_env else None, extra=a.extra) if a.base_url
-             else factrecord.claude_client(a.model, a.effort))
-    name = a.assign_model or a.model
-    placer = (chat_client(a.base_url, name, os.environ.get(a.key_env) if a.key_env else None, extra=a.assign_extra or a.extra) if a.base_url
-              else factrecord.claude_client(name, a.effort))
+    key = os.environ.get(a.key_env) if a.key_env else None
+
+    def client(name: str, extra: dict | None) -> Model:  # an answer cut short is an error, never taken as the answer
+        return factrecord.client(a.base_url, name, key, extra or {}, a.effort)
+    model = client(a.model, a.extra)
+    placer = client(a.assign_model or a.model, a.assign_extra or a.extra)
     if not a.out.is_dir():
         factrecord.as_folder(rec, a.out)
     graph = Short(a.out, rec, model, workers=a.workers, placer=placer)
     if a.review_model:
-        graph.reviewer = (chat_client(a.base_url, a.review_model, os.environ.get(a.key_env) if a.key_env else None, extra=a.extra) if a.base_url
-                          else factrecord.claude_client(a.review_model, a.effort))
+        graph.reviewer = client(a.review_model, a.extra)
     s = graph.run()
     print(json.dumps({**{k: s.get(k) for k in ("records", "links", "written", "facts", "tokens", "failed", "problems")},
                       "check_errors": len(s.get("check_errors") or []), "not_assigned": len(s.get("not_assigned") or []),

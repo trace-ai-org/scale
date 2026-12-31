@@ -6,7 +6,7 @@ import re
 import pytest
 
 from conftest import REPO
-from scale import factgraph, factplace
+from scale import factgraph, factplace, factrecord
 from scale.factrecord import as_folder
 
 
@@ -759,19 +759,52 @@ def test_the_value_of_the_sample_compared_with_keeps_its_name(tmp_path):
     assert len(got["t1"]) == 1 and got["t1"][0][0] == 30
 
 
-@pytest.mark.parametrize("fails", [2, 3])
-def test_the_records_are_asked_for_again_when_the_answer_ran_out(short, monkeypatch, fails):
+def test_the_records_are_asked_for_again_when_the_answer_ran_out(short, monkeypatch):
     asked, short.dropped = [], []
 
     def ask(label, task, *a, **k):
         asked.append(task)
-        if label == "records" and len(asked) <= fails:
+        if label == "records" and len(asked) == 1:
             raise factgraph.CallFailed("records: gave no text (finish_reason length)")
         return RECORDS.strip("`\n") if label == "records" else ""
     monkeypatch.setattr(short, "ask", ask)
-    if fails == 3:
-        with pytest.raises(factgraph.CallFailed):
-            short.records()
-        assert len(asked) == 3
-    else:
-        assert "test/t1 CatalyticTest" in short.records() and "at once" in asked[1] and "at once" not in asked[0]
+    assert "test/t1 CatalyticTest" in short.records() and "at once" in asked[1] and "at once" not in asked[0]
+
+
+@pytest.mark.parametrize("long", [True, False])
+def test_records_too_long_for_one_answer_are_written_in_stretches(short, monkeypatch, long):
+    asked, short.dropped, short.failures = [], [], {}
+    monkeypatch.setattr(factgraph, "STRETCH", 200)
+    if long:
+        monkeypatch.setattr(factgraph, "LONG", 10)
+    first = 'sample/a CatalystSample @1.1 | name="Cu a"\ntest/t1 CatalyticTest @1.1 | name="test of Cu a"\n> USES_CATALYST sample/a @1.1'
+    later = 'sample/a CatalystSample @1.1 | name="another name"\ntest/t2 CatalyticTest @1.1 | name="second"\n> USES_CATALYST sample/a @1.1\nCLAIM 1.1 finding'
+
+    def ask(label, task, context=None, **k):
+        asked.append((label, task, context))
+        if label == "records" or label == "records3":
+            raise factgraph.CallFailed(f"{label}: gave no whole answer")
+        return {"records1": first, "records2": later}.get(label, "none")
+    monkeypatch.setattr(short, "ask", ask)
+    parts = short.stretches()
+    lines = [x for x in (short.facts_text(lambda f: True) + "\n" + short.plotted()).splitlines() if re.match(r"(?:\d+\.\d+|\S+:s\d+) ", x)]
+    assert len(parts) >= 3 and all(any(x in p.splitlines() for p in parts) for x in lines)      # no fact is left out
+    text = short.records()
+    assert sum(a[0] == "records" for a in asked) == (0 if long else 2)
+    assert text.count('name="') and "another name" not in text and "test/t2 CatalyticTest" in text
+    assert "sample/a CatalystSample | " in next(a[1] for a in asked if a[0] == "records2")
+    assert list(short.failures) == ["records3"] and "claims" in [a[0] for a in asked]
+    monkeypatch.setattr(short, "ask", lambda label, *a, **k: (_ for _ in ()).throw(factgraph.CallFailed(label)))
+    with pytest.raises(factgraph.CallFailed):
+        short.records()
+
+
+def test_an_answer_cut_short_is_an_error(monkeypatch, tmp_path):
+    made = []
+    monkeypatch.setattr(factrecord, "client", lambda *a: made.append(a[1]) or (lambda m: ""))
+    out = tmp_path / "rec"
+    (out / "work" / "facts").mkdir(parents=True)
+    (out / "work" / "facts" / "record.json").write_text(json.dumps(REC), encoding="utf-8")
+    monkeypatch.setattr(factgraph.Short, "run", lambda self: {"written": True, "failed": {}})
+    assert factgraph.main([str(out), "--out", str(tmp_path / "g"), "--model", "m", "--review-model", "r", "--base-url", "http://x/v1"]) == 0
+    assert made == ["m", "m", "r"]                       # the client that refuses a cut answer
