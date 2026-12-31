@@ -628,17 +628,19 @@ class Short(Run):
                 return m.group()
             tail = re.fullmatch(r"([^{}]*)\{[^{}]*\}", m.group())       # "sample/{a,c}": the names stay in their braces, in step with others
             got = [new.get(i, i) for i in ids]
+            tail = tail if tail and all(i.startswith(tail.group(1)) for i in got) else None
             return f"{tail.group(1)}{{{','.join(i[len(tail.group(1)):] for i in got)}}}" if tail else " ".join(got)
         out, under = [], False
         for raw in rows:
             head, bar, rest = raw.partition("|")
             head = re.sub(r"[\w.-]+/[\w.{},-]+", renamed, head).strip()
             line = f"{head} |{rest}" if bar else head
-            m = record(head)
+            m = record(raw)
             if m:
-                under = True
-                mine = [(i, x) for x in each(line) for i in [x.split()[0]]]
-                if not any(i in have for i, _ in mine):
+                whose = re.sub(r"^[\w.-]+/[\w.{},-]+", renamed, m.group(1))
+                under = " " not in whose                 # ids of two kinds: no one line can say whose its links are
+                mine = [(i, i + x[len(x.split()[0]):]) for x in each(raw) for i in [new.get(x.split()[0], x.split()[0])]]
+                if head == raw.partition("|")[0].strip() and not any(i in have for i, _ in mine):
                     lines = each(line, named=True)
                     out += lines + ([f"USE {m.group(1)}"] if len(lines) > 1 else [])
                     continue
@@ -646,7 +648,7 @@ class Short(Run):
                     front, _, more = x.partition("|")
                     keep = [y.strip() for y in split_top(more, ";") if y.strip() and not (i in have and y.partition("=")[0].strip() in have[i][1])]
                     out.append(front.strip() + (" | " + "; ".join(keep) if keep else ""))
-                out.append(f"USE {m.group(1)}")
+                out += [f"USE {whose}"] if under else []
             elif re.match(r"^(?:USE\s+)?[\w.-]+/[\w.{},-]+:?\s*(?:@\S+)?$", line):
                 under = True
                 out.append("USE " + re.search(r"[\w.-]+/[\w.{},-]+", line).group())
@@ -759,12 +761,12 @@ class Short(Run):
 
     def claims(self, text: str) -> str:
         """``CLAIM`` lines written out from their facts."""
-        out, n, claimed = [], 0, set()
+        out, n, claimed = [], 0, {}
         for raw in text.splitlines():
-            if not re.match(r"^\s*CLAIM\b", raw):
+            if not re.match(r"^\W*CLAIM\b", raw):
                 out.append(raw)
                 continue
-            m = re.match(r"^\s*CLAIM\b\W*(?:facts?\W+)?(S?\d+\.\d+)\S*\s*(.*)$", raw)
+            m = re.match(r"^\W*CLAIM\b\W*(?:facts?\W+)?(S?\d+\.\d+)\S*\s*(.*)$", raw)
             if not m:                                    # the claim in words: the claim fact that says it
                 own = set(re.findall(r"[a-z0-9]{3,}", raw.lower()))
                 near = {sid: len(own & set(re.findall(r"[a-z0-9]{3,}", f"{f['subject']} {f['statement']} {f['context']}".lower())))
@@ -779,10 +781,13 @@ class Short(Run):
             f = self.ids.get(sid)
             if f is None:
                 self.dropped.append(f"{raw.strip()} (no such fact)"[:160])
-            if f is None or sid in claimed:
                 continue
-            claimed.add(sid)
+            by = list(dict.fromkeys(re.findall(r"[\w.-]+/[\w.{},-]+", m.group(2))))
+            if sid in claimed:                           # told twice: what the second line adds supports the one claim
+                out += [f"L SUPPORTS {r} {claimed[sid]} @{sid}" for r in by]
+                continue
             n += 1
+            claimed[sid] = f"claim/c{n}"
             kind = next((k for k in CLAIM_KINDS if re.search(rf"\b{k}\b", m.group(2))), "finding")
             said = ": ".join(x for x in (f["subject"], f["statement"]) if x) + (f" = {f['value']} {f['unit'] or ''}".rstrip() if f["value"] else "")
             said += f" ({f['context']})" if f["context"] else ""
@@ -790,7 +795,7 @@ class Short(Run):
             sure = re.match(r"(shown|suggested|speculated)", f["context"] or "")
             status = {"suggested": "proposed", "speculated": "proposed"}.get(sure.group(1) if sure else "", "supported")
             out.append(f'claim/c{n} Claim @{sid} | name="{said[:70]}"; statement="{said}"; claim_kind={kind}; claim_status={status}')
-            out += [f"< SUPPORTS {r} @{sid}" for r in dict.fromkeys(re.findall(r"[\w.-]+/[\w.-]+", m.group(2)))]
+            out += [f"< SUPPORTS {r} @{sid}" for r in by]
         return "\n".join(out)
 
     def tidy(self, text: str) -> str:
@@ -906,16 +911,17 @@ class Short(Run):
         def alongside(one: str, two: str) -> bool:
             """Whether two brace lists go item by item: each names the other's ("{a,b}", "{cu-a,cu-b}")."""
             x, y = ([w.strip().lower() for w in m.group(1).split(",")] if m else [] for m in (re.search(r"\{([^{}]*)\}", t) for t in (one, two)))
-            return len(x) == len(y) and all(a in b or b in a for a, b in zip(x, y))
+            old = lambda w: re.sub(r"(?<=\w)-\d+$", "", w)         # "a-2": an a whose id was taken  # noqa: E731
+            return len(x) == len(y) and all(a in b or b in a or old(a) in b or old(b) in a for a, b in zip(x, y))
 
         def cite(line: str) -> str:
-            m = re.search(r"@\s*([S\d.,\s-]+?)(?=\s*(?:\||$))", line)
-            ids = [x for x in re.findall(r"S?\d+\.\d+", m.group(1)) if self.known_id(x)] if m else []
+            head, bar, rest = line.partition("|")
+            said = r"@\s*([\w.:-]+(?:\s*,\s*[\w.:-]+)*)"
+            ids = [x for x in re.findall(r"(?<![\w.])S?\d+\.\d+(?![\w.])", " ".join(re.findall(said, head))) if self.known_id(x)]
             if not ids:                                  # the fact that shares most words with the line
                 own = set(re.findall(r"[a-z0-9]{2,}", (cur + " " + line).lower()))
                 ids = [max(words, key=lambda s: len(words[s] & own) / (4 + len(words[s])))] if words else []
-            line = (line[:m.start()] + line[m.end():]) if m else line
-            head, bar, rest = line.partition("|")
+            head = re.sub(said, "", head)                # "@6b", a figure, is no fact
             return f"{head.strip()} @{','.join(ids[:3])}" + (f" | {rest.strip()}" if bar else "")
         for raw in text.splitlines():
             s = raw.strip()
@@ -935,19 +941,27 @@ class Short(Run):
             if not re.match(r"^(?:[<>]|L\b)", s) or kind is None:
                 if not s.startswith("L ") and s[0] not in "<>":
                     lines.append(s)
+                else:
+                    self.dropped.append(f"{s} (no link the schema has)"[:160])
                 continue
             at = re.search(r"@\S+", s)
-            refs = list(dict.fromkeys(label[x.lower()] for t in re.findall(r"[\w.-]+/[\w.{},-]+", s.split("@")[0])
-                                      for x, _ in expand(t) if x.lower() in label))
-            here = [label[x.lower()] for x, _ in expand(cur) if x.lower() in label] if cur else []
-            if "{" in cur and "{" in s and s[0] != "L" and len(refs) == len(here) and alongside(cur, s):
-                pairs = list(zip(here, refs)) if s[0] == ">" else list(zip(refs, here))
-            elif s[0] == "L" or len(refs) > 1 and refs[0] in here:
-                pairs = [(refs[0], r) for r in refs[1:]]
+            named = re.findall(r"[\w.-]+/[\w.{},-]+", s.split("@")[0])
+            own = {x.lower() for x, _ in expand(cur)} if cur else set()
+            if named and (s[0] == "L" or len(named) > 1 and own and {x.lower() for x, _ in expand(named[0])} <= own):
+                one, others, turned = named[0], named[1:], False                  # the line names its own record
             else:
-                pairs = [(h, r) if s[0] == ">" else (r, h) for h in here for r in refs]
-            if not pairs:
-                self.dropped.append(f"{s} (a record it names is not there)"[:160])
+                one, others, turned = cur, named, s[0] == "<"
+            pairs = []
+            for two in others if one else []:
+                a, b = ([x.lower() for x, _ in expand(t)] for t in (one, two))
+                both = list(zip(a, b)) if "{" in one and "{" in two and len(a) == len(b) and alongside(one, two) else [(x, y) for x in a for y in b]
+                gone = sorted({x for xy in both for x in xy if x not in label})
+                if gone:
+                    self.dropped.append(f"{kind} {one} {two} (not there: {', '.join(gone)})"[:160])
+                pairs += [(label[y], label[x]) if turned else (label[x], label[y]) for x, y in both if x in label and y in label]
+            pairs = list(dict.fromkeys(pairs))
+            if not pairs and not (one and others):
+                self.dropped.append(f"{s} (it does not say of which record)"[:160])
             for one, two in pairs:
                 if not fits(kind, one, two):
                     if fits(kind, two, one):

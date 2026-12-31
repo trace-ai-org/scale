@@ -825,7 +825,7 @@ def test_a_later_stretch_links_the_record_it_names(short, said, line):
     got = short.mend(short.next_stretch(FIRST, said)).splitlines()
     links = [x for x in got if "sample/b" in x and x.startswith("L ")]
     assert len(links) == bool(line) and all(x.startswith(line) for x in links)
-    assert bool(short.dropped) is (line is None)         # a link of nobody is listed, not given to the record before
+    assert bool(short.dropped) is (line is None or "nobody" in said)         # a link of nobody is listed, not given to the record before
 
 
 def test_another_thing_under_a_taken_id_gets_its_own(short):
@@ -876,6 +876,36 @@ def test_a_claim_line_is_a_claim_or_is_listed(short, line, kept):
     claim = next(sid for sid, f in short.ids.items() if f["type"] == "claim")
     got = short.claims(line.format(claim))
     assert got.count(" Claim @") == kept and len(short.dropped) == 1 - kept
+
+
+@pytest.mark.parametrize("line, links", [
+    ("test/{a,b} > USES_CATALYST sample/{a,b} @1.1", {"test/a sample/a", "test/b sample/b"}),
+    ("L USES_CATALYST test/{a,b} sample/{a,b} @1.1", {"test/a sample/a", "test/b sample/b"}),
+    ("L USES_CATALYST test/{a,b} sample/a @1.1", {"test/a sample/a", "test/b sample/a"}),
+    ("L USES_CATALYST test/a sample/{a,b} @1.1", {"test/a sample/a", "test/a sample/b"}),
+    ("USE test/b\n> USES_CATALYST test/b sample/a @1.1", {"test/b sample/a"}),
+    ("USE test/{a,b}\n> USES_CATALYST sample/{a,b} @6b", {"test/a sample/a", "test/b sample/b"}),
+    ("USE sample/{a,b}\n< USES_CATALYST test/{a,b}", {"test/a sample/a", "test/b sample/b"})])
+def test_a_link_line_for_several_records_goes_item_by_item(short, line, links):
+    text = short.tidy('sample/{a,b} CatalystSample @1.1 | name="Cu {a,b}"\ntest/{a,b} CatalyticTest @1.1 | name="run {a,b}"\n' + line)
+    got = [x for x in short.mend(text).splitlines() if x.startswith("L ")]
+    assert {" ".join(x.split()[2:4]) for x in got} == links and not short.dropped
+    assert all(re.fullmatch(r"L \S+ \S+ \S+ @[\d.,]+", x) for x in got)      # one citation, of a fact there is
+
+
+def test_a_claim_told_twice_keeps_all_its_supports_and_an_unknown_link_is_listed(short):
+    claim = next(sid for sid, f in short.ids.items() if f["type"] == "claim")
+    base = 'test/{a,b,c} CatalyticTest @1.1 | name="run {a,b,c}"\n'
+    got = short.mend(short.claims(base + f"> CLAIM {claim} finding test/{{a,b}}\nCLAIM {claim} mechanism test/c\n> MADE_UP test/a @1.1"))
+    assert got.count(" Claim @") == 1 and len(short.dropped) == 1 and "MADE_UP" in short.dropped[0]
+    assert {x.split()[2] for x in got.splitlines() if x.startswith("L SUPPORTS")} == {"test/a", "test/b", "test/c"}
+
+
+def test_what_a_renamed_brace_id_is_called(short):
+    text = short.next_stretch(FIRST, 'sample/{a,c} CatalystSample @1.1 | name="Ni {1}"; sample_kind=powder')
+    assert {i: p["name"] for i, (_, p) in short.listed(text).items() if p["name"].startswith("Ni")} == {"sample/a-2": "Ni a", "sample/c": "Ni c"}
+    text = short.next_stretch('material/chitosan Material @1.1 | name="chitosan"', 'binder/{chitosan,pvdf} Material @1.1 | name="{chitosan,PVDF}"')
+    assert set(short.listed(text)) == {"material/chitosan", "binder/pvdf"} and not short.dropped
 
 
 def test_a_table_in_two_stretches_keeps_its_name_and_columns(short, monkeypatch):
