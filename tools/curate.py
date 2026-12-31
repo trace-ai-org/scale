@@ -220,13 +220,14 @@ def start(out: Path, doi: str | None = None, pdf: Path | None = None, text: Path
           contributor: str | None = None, project: str | None = None, repo: Path | None = None,
           get: Fetch = fetch, today: _dt.date | None = None, stewardship: dict | None = None,
           source_kind: str | None = None, slug: str | None = None, text_sha256: str | None = None,
-          lookup_optional: bool = False) -> dict:
+          lookup_optional: bool = False, ocr: str = "auto") -> dict:
     """Write the working folder for one source (see the module docstring) and return what was done.
 
     ``text_sha256``: the sha256 of the PDF a ``text`` was read from, when the caller read it (the graph explorer reads
     the PDF in the browser), recorded on the Source as a PDF read here records it, so that catal-commons knows the
     same file however it was curated. ``lookup_optional``: a DOI Crossref cannot resolve (no network, as in a browser
-    worker) is kept with a note instead of stopping the start.
+    worker) is kept with a note instead of stopping the start. ``ocr``: ``never`` leaves a page without a text layer empty
+    where there is no OCR to read it (``sourcetext.extract_pages``).
 
     The graph's stewardship is ``stewardship`` when given (a destination's, by ``scale add-source``), else the
     ``defaults.stewardship`` of the data repository holding ``out`` (``scale data init``), else ``access: public``;
@@ -309,7 +310,7 @@ def start(out: Path, doi: str | None = None, pdf: Path | None = None, text: Path
     elif pdf_path.exists():
         from . import sourcetext
         try:
-            ex = sourcetext.extract_pages(pdf_path)
+            ex = sourcetext.extract_pages(pdf_path, ocr=ocr)
         except ImportError as exc:
             raise ScaleError(f"reading a PDF needs PyMuPDF: pip install \"scale-catal[pdf]\" ({exc}); or give --text") from None
         pages = ex["pages"]

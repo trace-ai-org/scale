@@ -10,6 +10,7 @@ import { closedLevels, openness, todayISO, gate as egressGate, approve as egress
 import { addSource, labs, privateGraphIn, readZip } from "./addsource.js";
 import { questionsFor, verifyQuestions } from "./questions.js";
 import { privateCopies } from "./privatecopy.js";
+import { makeFacts, factsView, recordFile } from "./facts.js";
 import { LocalScale, renderMenu as localMenu } from "./localscale.js";
 import { draw as drawChart, specFrom, choices, csvHeader, sha256Hex, digestCheck, splitFacets, targetOf, shown as shownValue } from "./analyze.js";
 const $ =(id) => document.getElementById(id);
@@ -804,6 +805,73 @@ async function curateOwnKey() {
   await openOwn({ id: `curated-${c.stem}`, title: c.title, from: "own-key" }, JSON.stringify(c.doc), null, c.doc);
   curateDone({ doc: c.doc, check: c.check, r: c.r, pages: c.pages, secs: c.secs, title: c.title, log: c.st.log });
 }
+// The paper's facts instead of its graph (facts.js): made in this page with the reader's key, kept nowhere, sent to no
+// one but the provider that reads the text. On Anthropic a small model writes and a larger one checks and reads the tables' pictures, whatever model
+// the key is set to: the text is read many times over, and the check is what finds a wrong value.
+const FACT_MODELS = { write: "claude-haiku-5-5", look: "claude-sonnet-5-6", check: "claude-sonnet-5-6" };
+async function factCall(provider, q) {
+  if (q.role !== "look") return factAsk(provider, q);
+  try { return await factAsk(provider, q); } catch (e) {   // a model that reads no images: the table is listed as not read
+    const picture = /image|vision|visual|multi-?modal|must be a string|too (?:long|large)|context/i.test(e.message);
+    const account = /api.?key|credit|billing|quota|balance|permission|model.{0,40}(?:not (?:found|exist)|does not exist)/i.test(e.message);
+    if (account || !e.changeModel && !([400, 404, 413, 415, 422].includes(e.status) && picture)) throw e;   // the key or the model's name: asked again when put right
+    return { error: e.message };
+  }
+}
+async function factAsk(provider, q) {
+  if (provider === "anthropic") {
+    const r = await claude({ model: FACT_MODELS[q.role], max_tokens: OWN_OUTPUT, output_config: { effort: "low" },
+      ...(q.system ? { system: [{ type: "text", text: q.system, cache_control: { type: "ephemeral" } }] } : {}),
+      messages: [{ role: "user", content: q.image ? [{ type: "image", source: { type: "base64", media_type: "image/png", data: q.image } }, { type: "text", text: q.user }] : q.user }] });
+    const u = r.usage || {}, read = u.cache_read_input_tokens || 0, wrote = u.cache_creation_input_tokens || 0;
+    const usage = { model: FACT_MODELS[q.role], prompt: (u.input_tokens || 0) + read + wrote, cached: read, cache_written: wrote, completion: u.output_tokens || 0 };
+    const text = (r.content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
+    return r.stop_reason === "end_turn" && text.trim() ? { text, usage }
+      : { error: `the model gave no whole answer (${r.stop_reason})`, usage, ...(r.stop_reason === "max_tokens" ? { partial: text } : {}) };
+  }
+  const p = PROVIDERS[provider], model = ownModel;
+  const r = await chat(provider, { model, messages: [...(q.system ? [{ role: "system", content: q.system }] : []),
+    { role: "user", content: q.image ? [{ type: "text", text: q.user }, { type: "image_url", image_url: { url: `data:image/png;base64,${q.image}` } }] : q.user }], [p.limit]: p.output || OWN_OUTPUT });
+  const c = r.choices?.[0] || {}, text = typeof c.message?.content === "string" ? c.message.content : (c.message?.content || []).map((x) => x.text || "").join("");
+  const usage = { model, prompt: r.usage?.prompt_tokens || 0, cached: r.usage?.prompt_tokens_details?.cached_tokens || 0, completion: r.usage?.completion_tokens || 0 };
+  return text.trim() && !c.message?.refusal && !["length", "content_filter"].includes(c.finish_reason) ? { text, usage }
+    : { error: `the model gave no whole answer (${c.finish_reason || "empty"})`, usage, ...(c.finish_reason === "length" ? { partial: text } : {}) };
+}
+let factsRun = null, factsBusy = false;                   // the run under way or stopped short, so that it can go on
+function syncFacts() {
+  $("facts-start").disabled = factsBusy || !$("facts-pdf").files[0] || !$("facts-attest").checked || !ownKey;
+  $("facts-pdf").disabled = factsBusy;
+  $("facts-who").textContent = ownKey ? `${providerName()}, with your key` : "the model provider whose API key you set (none is set yet)";
+}
+async function startFacts(again = false) {
+  const job = $("facts-job"), f = $("facts-pdf").files[0], provider = ownProvider;
+  job.hidden = false;
+  const say = (line, halt = false) => {
+    job.innerHTML = `<div class="gx-cj-head"><b>Making facts</b></div><div class="gx-cj-detail" role="status">${esc(line)}</div>
+      <button type="button" class="gx-btn gx-btn-tiny" id="facts-stop"${halt ? " disabled" : ""}>Stop</button>`;
+    $("facts-stop").onclick = () => { factsRun?.stop(); say("Stopping after the calls under way…", true); };
+  };
+  factsBusy = true; syncFacts();
+  try {
+    if (!again) {
+      factsRun = null;
+      say(`Reading ${f.name}`, true);
+      const who = await identifySource((await pdfText(f)).text);
+      factsRun = makeFacts({ file: f, name: f.name, doi: who.doi, crossref: who.crossref, version: commonsVersion, call: (q) => factCall(provider, q), say });
+    }
+    const rec = await factsRun.go();
+    factsRun = null;
+    factsView(job, rec, { esc, save: () => download(recordFile(rec, f.name), new Blob([JSON.stringify(rec, null, 1)], { type: "application/json" })) });
+  } catch (e) {
+    const on = factsRun?.begun();
+    job.innerHTML = `<div class="gx-err">${esc(e.message || String(e))}</div>${on ? `<p class="gx-subtle">The answers so far are kept in this tab.</p>
+      <button type="button" class="gx-btn gx-btn-tiny gx-btn-primary" id="facts-on">Go on</button>` : ""}`;
+    if (on) $("facts-on").onclick = () => startFacts(true);
+  } finally { factsBusy = false; syncFacts(); }
+}
+$("facts-start").onclick = () => startFacts();
+$("facts-row").addEventListener("toggle", syncFacts);
+for (const id of ["facts-pdf", "facts-attest"]) $(id).addEventListener("change", syncFacts);
 // The commons holds the source already, or an open contribution adds it: nothing was curated and nothing spent.
 function showKnown(k) {
   const commons = manifest.find((e) => e.id === "catal-commons");
@@ -2744,6 +2812,8 @@ function otherProvider(text) {
 try {                                                     // the addresses of the saved keys, before the keys are read
   for (const k of JSON.parse(store.get("scale-own-keys") || "[]")) if (String(k?.provider).startsWith("other:")) otherProvider(k.provider.slice(6));
 } catch { /* an entry that cannot be read is left out below */ }
+// A provider's refusal, with the HTTP status it came with: what may be asked again (429, 5xx) is told by that alone.
+const refused = (r, why) => Object.assign(new Error(why), { status: r.status });
 // A question runs until the model answers: no token budget, no turn limit and no tool result cut short, so that the
 // answer rests on every row the model asked for. The reader may stop it (Answer now), and the model then answers from
 // the rows it has; the cost line says what it spent.
@@ -2865,12 +2935,12 @@ async function claude(body) {
   const j = await r.json().catch(() => ({}));
   if (r.ok) return j;
   const why = j.error?.message || `HTTP ${r.status}`;
-  if (r.status === 401) throw new Error(`Anthropic did not accept the API key (${why}). Check it under Your API key.`);
-  if (r.status === 429) throw new Error(`Your API account's rate limit was reached; ask again in a minute (${why}).`);
-  if (/usage limit|spend limit|credit balance/i.test(why)) throw new Error(`Anthropic's API answered: ${why} The spend limit is set in the Claude Console (Settings, Limits, or the workspace's own limits under Settings, Workspaces), or switch to another key under Your API key.`);
-  if (/prompt is too long|context window|too many tokens/i.test(why)) throw new Error(`Anthropic's API answered: ${why} The work so far outgrew what the model can read at once: ask a narrower question, or press Answer now (or Finish now) earlier.`);
-  if (/anthropic-workspace-id|scoped to a workspace/i.test(why)) throw new Error(`Anthropic's API answered: ${why} Under Your API key, edit the key and give its Workspace ID (Claude Console, Settings, Workspaces), or use a key created inside a workspace.`);
-  throw new Error(`Anthropic's API answered: ${why}`);
+  if (r.status === 401) throw refused(r, `Anthropic did not accept the API key (${why}). Check it under Your API key.`);
+  if (r.status === 429) throw refused(r, `Your API account's rate limit was reached; ask again in a minute (${why}).`);
+  if (/usage limit|spend limit|credit balance/i.test(why)) throw refused(r, `Anthropic's API answered: ${why} The spend limit is set in the Claude Console (Settings, Limits, or the workspace's own limits under Settings, Workspaces), or switch to another key under Your API key.`);
+  if (/prompt is too long|context window|too many tokens/i.test(why)) throw refused(r, `Anthropic's API answered: ${why} The work so far outgrew what the model can read at once: ask a narrower question, or press Answer now (or Finish now) earlier.`);
+  if (/anthropic-workspace-id|scoped to a workspace/i.test(why)) throw refused(r, `Anthropic's API answered: ${why} Under Your API key, edit the key and give its Workspace ID (Claude Console, Settings, Workspaces), or use a key created inside a workspace.`);
+  throw refused(r, `Anthropic's API answered: ${why}`);
 }
 // A streamed reply put together into the one object a reply that is not streamed would be. A service may refuse, or give
 // up on, a long reply that is not streamed. One that breaks off before its end is an error, never a short answer.
@@ -2916,19 +2986,19 @@ async function chat(provider, body) {
   const p = PROVIDERS[provider];
   if (provider !== ownProvider) throw new Error("The key in use was changed while this was running: start it again.");   // never one provider's key to another
   const r = await fetch(p.url, { method: "POST", headers: { "content-type": "application/json", "Authorization": `Bearer ${ownKey}` },
-    body: JSON.stringify(p.stream ? { ...body, stream: true, stream_options: { include_usage: true } } : body) }).catch(() => { throw new Error(`${p.name} could not be reached from this page. It may need a VPN, `
-      + `or not accept requests from web pages${p.here ? " (a model on this computer has to allow this site: for Ollama, its OLLAMA_ORIGINS setting)" : ""}.`); });
+    body: JSON.stringify(p.stream ? { ...body, stream: true, stream_options: { include_usage: true } } : body) }).catch(() => { throw Object.assign(new Error(`${p.name} could not be reached from this page. It may need a VPN, `
+      + `or not accept requests from web pages${p.here ? " (a model on this computer has to allow this site: for Ollama, its OLLAMA_ORIGINS setting)" : ""}.`), { unreachable: true }); });
   const j = r.ok && /event-stream/.test(r.headers.get("content-type") || "") ? await streamed(r, p.name) : await r.json().catch(() => ({}));
   if (r.ok && !j.error) return j;
   const said = j.error?.message || j.error || j.detail || j.message;
   const why = !said ? `HTTP ${r.status}` : typeof said === "string" ? said : JSON.stringify(said);
-  if (r.status === 401) throw new Error(`${p.name} did not accept the API key (${why}). Check it under Your API key.`);
-  if (r.status === 402) throw new Error(`Your ${p.name} account has no credit left for this (${why}).`);
-  if (r.status === 429) throw new Error(`Your API account's rate limit was reached; ask again in a minute (${why}).`);
+  if (r.status === 401) throw refused(r, `${p.name} did not accept the API key (${why}). Check it under Your API key.`);
+  if (r.status === 402) throw refused(r, `Your ${p.name} account has no credit left for this (${why}).`);
+  if (r.status === 429) throw refused(r, `Your API account's rate limit was reached; ask again in a minute (${why}).`);
   if (/context (length|window|size)|maximum.{0,20}(context|tokens)|prompt is too long|too many (input )?tokens/i.test(why)) throw modelFault(`${p.name} answered: ${why} The paper and the work so far no longer fit in what this model reads at once.`);
   if (r.status < 500 && /\btools?\b|function.?call/i.test(why)) throw modelFault(`${p.name} answered: ${why} This model may not be able to call tools, which SCALE needs.`);
-  if (r.status === 404 || /model/i.test(why)) throw new Error(`${p.name} answered: ${why}. Check the model name under Your API key.`);
-  throw new Error(`${p.name}'s API answered: ${why}`);
+  if (r.status === 404 || /model/i.test(why)) throw refused(r, `${p.name} answered: ${why}. Check the model name under Your API key.`);
+  throw refused(r, `${p.name}'s API answered: ${why}`);
 }
 let proposeText = null;
 async function ownTool(name, a, plans, charts = []) {

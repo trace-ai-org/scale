@@ -33,7 +33,7 @@ from . import commons, graphparts, layout
 from .util import ScaleError, write_canonical
 
 SITE = "site"
-PAGES = ("index.html", "explorer.css", "explorer.js", "analyze.js", "addsource.js", "bundle.js", "questions.js", "egress.js", "localscale.js", "privatecopy.js", "layout.js", "worker.js", "publication.html", "app.js", "config.js", "style.css")
+PAGES = ("index.html", "explorer.css", "explorer.js", "analyze.js", "addsource.js", "bundle.js", "questions.js", "egress.js", "localscale.js", "privatecopy.js", "facts.js", "layout.js", "worker.js", "factsworker.js", "publication.html", "app.js", "config.js", "style.css")
 PACKAGE_ZIP = "py/scale-py.zip"
 
 
@@ -160,8 +160,10 @@ def answering_parts(skill: str) -> tuple[str, str]:
 # browser never runs a page of one build with a worker or package of another it kept in its cache.
 STAMPED = {
     "index.html": ['href="explorer.css"', 'src="explorer.js"'],
-    "explorer.js": ['"./bundle.js"', '"./egress.js"', '"./analyze.js"', '"./addsource.js"', '"./questions.js"', '"./localscale.js"', '"./privatecopy.js"', 'new Worker("worker.js")', 'new Worker("layout.js")', 'fetch("data/query-graph.md")'],
+    "explorer.js": ['"./bundle.js"', '"./egress.js"', '"./analyze.js"', '"./addsource.js"', '"./questions.js"', '"./localscale.js"', '"./privatecopy.js"', '"./facts.js"', 'new Worker("worker.js")', 'new Worker("layout.js")', 'fetch("data/query-graph.md")'],
     "worker.js": ['fetch("py/scale-py.zip")'],
+    "facts.js": ['new Worker("factsworker.js")'],
+    "factsworker.js": ['fetch("py/scale-py.zip")'],
     "publication.html": ['href="style.css"', 'src="app.js"'],
 }
 
