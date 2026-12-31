@@ -1,0 +1,1 @@
+- **GitHub sign-in shares the mailbox's Cloudflare account (site; no schema change).** The explorer uses the sign-in worker in the shared project account, so both services can be maintained together.
